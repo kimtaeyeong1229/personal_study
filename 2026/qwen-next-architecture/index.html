@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen3.8-Next의 아키텍처 설계: Loss, 효율, 안정성을 한 문제로 풀기</title>
+<link rel="stylesheet" href="../../assets/thread.css?v=3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="figures.css?v=1">
+</head>
+<body>
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">Interpretability Thread</a>
+</div>
+
+<d-title>
+    <h1>Qwen3.8-Next의 아키텍처 설계:<br>Loss, 효율, 안정성을 한 문제로 풀기</h1>
+    <div class="hero">
+        <div id="hero-viz" class="viz-root"></div>
+        <div class="hero-hint">Qwen3.8-Flash-Next의 구성 요소. 각 부품에 마우스를 올리거나 클릭해 보세요. (층 배치와 수치는 기술 보고서 기준, 층 수는 생략)</div>
+    </div>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Taeyeong Kim</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Affiliations</h3>
+            <div>Independent Study</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 16, 2026</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px; white-space: nowrap;">LLM · Part 7;</span>
+                <span style="margin-right: 10px; white-space: nowrap;">논문 그림은 모두 원 논문 PDF에서 직접 캡처</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#introduction">Introduction</a></div>
+        <div><a href="#part1">Part 1: 세 개의 평가 축</a></div>
+        <div><a href="#part2">Part 2: Gated DeltaNet Hybrid</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#fastweight">Fast-Weight 기억과 Delta Rule</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#gdn-layer">GDN 층의 세부</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#ratio">왜 GDN 3 : Attention 1인가</a></div>
+        <div><a href="#part3">Part 3: Qwen Sparse Attention</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#indexer">Indexer가 병목이 될 때</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#qsa-train">두 단계 학습</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#qsa-results">품질과 속도</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#qsa-compare">CSA, MSA와의 비교</a></div>
+        <div><a href="#part4">Part 4: Gated Residual</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#widen">넓히기만 해도</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#hc-to-gr">HC에서 GR로</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#gr-def">GR의 정의</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#branches">넓어진 폭은 어디에 쓰이나</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#gr-cost">추론 비용 줄이기</a></div>
+        <div><a href="#part5">Part 5: N-gram Embedding</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#ngram-idea">Backbone 밖의 용량</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#ngram-size">어디에, 얼마나</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#ngram-moe">MoE와 무엇이 다른가</a></div>
+        <div><a href="#part6">Part 6: Optimizer와 학습 안정성</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#muon">Muon을 어디에 쓰나</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#hp">Scaling Law 다시 맞추기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#stress">Stress Test</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#gate-role">Gate가 하는 일</a></div>
+        <div><a href="#part7">Part 7: 세 축이 엇갈릴 때</a></div>
+        <div><a href="#part8">Part 8: 해석 가능성의 관점에서</a></div>
+        <div><a href="#part9">Part 9: 결과와 세 연구실 비교</a></div>
+        <div><a href="#conclusion">Conclusion</a></div>
+    </nav>
+</d-contents>
+
+<p>
+    <a href="../deepseek-v4-architecture/index.html">Part 4</a>에서는 DeepSeek-V4를 기준점으로 GPT-2 이후의 아키텍처 변화를 정리했고, <a href="../minimax-pipeline/index.html">Part 6</a>에서는 MiniMax가 Linear Attention에서 Sparse Attention으로 옮겨 간 기록을 따라갔다.
+    이 글은 그 뒤에 나온 세 번째 연구실의 보고서를 읽는다. 2026년 8월 31일 arXiv에 올라온 Qwen 팀의 <i>On the Design of Qwen3.8-Next Architecture</i><span class="cite" data-cite="qwen38"></span>다.<span class="fn">PDF 머리에는 2026-09-01로 찍혀 있고, arXiv 스탬프는 2026년 8월 31일이다. 이 글은 arXiv 제출일을 따랐다.</span>
+</p>
+<p>
+    이 보고서가 흥미로운 이유는 결과보다 <b>결정을 내린 방식</b>에 있다. 대상 모델 Qwen3.8-Flash-Next는 전체 125B, 토큰당 활성 6B의 Sparse Mixture-of-Experts(희소 전문가 혼합, MoE) 모델에 51B 파라미터의 N-gram Embedding(N-gram 임베딩) 테이블을 가속기 밖에 따로 둔 모델이다.
+    보고서는 이 모델의 부품 하나하나를 고를 때마다 같은 세 가지 질문을 던졌다고 말한다. <em>모델이 더 잘하게 되는가, 학습과 서비스가 얼마나 비싸지는가, 최적 Hyperparameter(하이퍼파라미터)와 학습 안정성은 어떻게 바뀌는가.</em>
+    그리고 그 셋이 서로 다른 답을 내는 순간들을 숨기지 않고 기록했다.
+</p>
+<ul>
+    <li><b>Part 1</b>에서는 세 개의 평가 축을 정리하고, Loss(손실)와 벤치마크가 왜 따로 움직일 수 있는지 짚는다.</li>
+    <li><b>Part 2–5</b>는 네 부품을 하나씩 본다. Token Mixing의 Gated DeltaNet Hybrid, 그 전역 Attention 층을 대체하는 Qwen Sparse Attention, 넓힌 Residual Stream을 읽는 Gated Residual, 그리고 Backbone 밖에 용량을 붙이는 N-gram Embedding이다.</li>
+    <li><b>Part 6</b>은 Muon Optimizer, 다시 맞춘 Hyperparameter Scaling Law, 그리고 일부러 학습을 불안정하게 만드는 Stress Test를 다룬다.</li>
+    <li><b>Part 7</b>에서는 세 축이 엇갈린 사례를 한 화면에 모으고, <b>Part 8</b>에서는 이 설계들이 회로 분석 같은 해석 가능성 도구에 어떤 질문을 던지는지 생각해 본다. <b>Part 9</b>에서 최종 결과와 DeepSeek-V4, MiniMax-M4를 나란히 놓는다.</li>
+</ul>
+
+<div class="callout">
+    <p><b>이 글을 읽는 방법.</b> 본문의 수치는 모두 Qwen3.8-Next 기술 보고서<span class="cite" data-cite="qwen38"></span>에서 가져왔고, Gated DeltaNet의 배경은 원 논문<span class="cite" data-cite="gdn"></span>을 직접 읽고 정리했다. 논문 그림과 표는 모두 원 PDF에서 직접 캡처한 것이다.
+    인터랙티브 그림은 가능한 한 정확한 공식(Gated Delta Rule, GR의 읽기 분해식, 캐시 크기 공식)을 브라우저에서 그대로 계산하고, 입력값이나 층 차원이 설명용 예시일 때는 캡션에 표시했다. 마지막의 평가 보드에 나오는 수치는 보고서의 표에서 옮겨 적은 것이다.
+    Attention과 KV Cache의 기본은 <a href="../transformer-gpt2/index.html">Part 1</a>, MoE·mHC·Muon은 <a href="../deepseek-v4-architecture/index.html">Part 4</a>, Linear Attention과 Sparse Attention의 흐름은 <a href="../minimax-pipeline/index.html">Part 6</a>을 먼저 보면 좋다.</p>
+</div>
+
+<h2 id="introduction"><a href="#introduction">Introduction</a></h2>
+
+<p>
+    보고서가 세운 목표는 분명하다. 이전 세대의 397B-A17B 플래그십 모델의 품질을 훨씬 적은 계산으로 유지하는 것이다.
+    결과적으로 Qwen3.8-Flash-Next의 Base 모델은 14개 사전학습 벤치마크에서 그 모델(Qwen3.7-Plus-Base)을 8개에서 앞서고, 나머지 6개에서는 최대 2.6점 뒤진다.<span class="fn">보고서의 초록과 서론은 비교 대상을 “397B-A17B 이전 세대 플래그십”이라고 부르며 Qwen3.5 블로그를 인용하지만, 최종 비교표(Table 11)는 같은 397B/17B 모델을 Qwen3.7-Plus-Base로 표기한다. 이 글은 Table 11의 이름을 따랐다.</span>
+    활성 파라미터는 약 1/3, 학습 토큰도 약 1/3, 학습 FLOPs는 대략 1/9이다<span class="cite" data-cite="qwen38"></span>.
+</p>
+<p>
+    이것을 가능하게 한 부품은 네 가지다. 아래 그림은 보고서의 전체 구조도다. 위의 Hero 그림은 이 구조도를 가로로 눕혀 다시 그린 것이다.
+</p>
+<ol>
+    <li><b>Token Mixing</b>: 네 층 중 세 층은 Gated DeltaNet(게이트 델타넷, GDN)이라는 순환형 층이 맡고, 네 번째 층만 전역 Attention이다.</li>
+    <li><b>Qwen Sparse Attention(QSA)</b>: 그 전역 Attention 층을, 지속 사전학습 단계에서 압축된 가벼운 Indexer(인덱서)가 고른 토큰만 보는 Sparse Attention(희소 어텐션)으로 바꾼다.</li>
+    <li><b>Gated Residual(게이트 잔차, GR)</b>: Residual Stream(잔차 스트림)을 4개 Branch로 넓히고, 각 층은 채널별 Gate를 거쳐 이를 읽는다.</li>
+    <li><b>N-gram Embedding</b>: 직전 몇 개 토큰의 조합을 해시해 큰 테이블에서 벡터를 꺼내 2번째 층에 더한다. 테이블은 GPU가 아니라 Host(호스트) 메모리에 둔다.</li>
+</ol>
+
+<figure class="paper-capture">
+    <div class="capture" style="max-width: 620px; margin: 0 auto;"><img src="paper-figures/q-fig1-architecture.png" alt="Qwen3.8-Flash-Next architecture"></div>
+    <figcaption><span class="fignum"></span>Qwen3.8-Flash-Next의 전체 구조. 왼쪽 세로 기둥에서 GDN 층 3개와 QSA 층 1개가 한 블록을 이룬다. 오른쪽 확대 그림에서 ○○○○는 4개로 넓힌 Residual이고, 각 Sublayer는 주황색 GR Read로 읽고 파란색 GR Write로 쓴다. 맨 아래 N-gram Embedding Layer는 2번째 층에만 붙는다.
+    <span class="src">원 논문 Figure 1 캡처 — Qwen Team, 2026, <i>On the Design of Qwen3.8-Next Architecture</i>, p.2</span></figcaption>
+</figure>
+
+<p>
+    DeepSeek-V4를 기억한다면 익숙한 모양이 여럿 보일 것이다. 4배로 넓힌 Residual은 mHC와 같은 계열이고, Indexer로 토큰을 고르는 Sparse Attention은 DeepSeek의 DSA·CSA와 같은 계보다. 차이는 각 부품의 <em>세부 선택</em>에 있고, 보고서는 그 선택마다 근거가 된 Ablation(제거 실험)을 남겼다. 이 글은 그 근거를 따라간다.
+</p>
+
+<hr>
+
+<h2 id="part1"><a href="#part1">Part 1: 세 개의 평가 축</a></h2>
+
+<p>
+    아키텍처를 하나 바꾸면 세 가지가 동시에 바뀐다. 보고서는 모든 후보 변경을 다음 세 축으로 평가했다고 밝힌다<span class="cite" data-cite="qwen38"></span>.
+</p>
+<table>
+    <thead><tr><th>축</th><th>무엇을 보나</th><th>왜 따로 봐야 하나</th></tr></thead>
+    <tbody>
+        <tr><td>① 품질</td><td>사전학습 Loss와 다운스트림 벤치마크를 <em>함께</em></td><td>둘은 항상 같이 움직이지 않는다. 양방향으로 어긋나는 사례가 있다.</td></tr>
+        <tr><td>② 비용</td><td>학습, Prefill(프리필), Decode(디코드)를 <em>각각</em></td><td>병목이 단계마다 다르다. Prefill은 긴 문맥의 Attention 계산이, Decode는 메모리 트래픽이 지배한다.</td></tr>
+        <tr><td>③ 최적화</td><td>최적 Hyperparameter의 이동과 학습 안정성</td><td>구조와 Optimizer가 바뀌면 이전 세대의 학습률과 Batch Size가 더 이상 최적이 아니다.</td></tr>
+    </tbody>
+</table>
+<p>
+    첫 번째 축에서 Loss와 벤치마크를 굳이 둘 다 보는 이유가 이 보고서의 가장 흥미로운 대목이다. 보고서는 두 방향의 불일치를 모두 보고한다.
+    N-gram 어휘를 키우면 Loss는 계속 내려가는데 벤치마크는 포화한다. 반대로 Residual의 읽기·쓰기를 데이터 의존적으로 만들면 Loss는 거의 그대로인데 벤치마크는 뚜렷이 오른다.
+    더 까다로운 것은 <em>늦게 드러나는</em> 불일치다. 사전학습 지표로는 차이가 없던 변경이 Post-Training(사후학습) 이후에야 문제를 일으킨 사례가 두 번 나온다<span class="cite" data-cite="qwen38"></span>.
+</p>
+<p>
+    이 시리즈를 따라온 독자에게 이 문제는 낯설지 않다. <a href="../scaling-laws/index.html">Part 2</a>의 Scaling Law는 Loss를 계획의 기준으로 삼는다. Loss는 매끄럽고 예측 가능하기 때문이다.
+    한편 <a href="../grokking/index.html#mirage">Part 3</a>에서는 같은 모델이라도 어떤 지표로 재느냐에 따라 급변처럼 보이기도 하고 아니기도 하다는 것을 보았다. 평균 토큰 Loss와 과제 정확도는 서로 다른 것을 잰다.
+    Qwen 보고서의 태도는 이 둘 사이에 있다. Hyperparameter를 예측할 때는 여전히 Loss 기반 Scaling Law를 쓰지만, 아키텍처 부품을 고를 때는 Loss만으로 결정하지 않는다. 이 글 전체에서 그 판단이 갈린 지점을 표시해 두고, <a href="#part7">Part 7</a>에서 한꺼번에 모아 본다.
+</p>
+
+<hr>
+
+<h2 id="part2"><a href="#part2">Part 2: Gated DeltaNet Hybrid</a></h2>
+
+<h3 id="fastweight"><a href="#fastweight">Fast-Weight 기억과 Delta Rule</a></h3>
+
+<p>
+    <a href="../minimax-pipeline/index.html#lightning">Part 6</a>에서 본 Linear Attention(선형 어텐션)은 Softmax를 빼고 곱셈 순서를 바꿔, 과거 전체를 Head마다 행렬 하나 \(S_t\)에 누적한다.
+    이 행렬을 일종의 <b>Fast Weight(빠른 가중치)</b> 기억으로 볼 수 있다<span class="cite" data-cite="schlag2021"></span>. Key \(k_t\)와 Value \(v_t\)의 외적 \(k_t v_t^\top\)을 더해 연관을 저장하고, 나중에 Query \(q\)로 \(S^\top q\)를 계산해 꺼낸다.
+    문제는 이 기억이 <em>더하기만</em> 한다는 것이다. 같은 Key에 새 값을 쓰면 옛 값과 새 값이 합쳐지고, 저장할 수 있는 직교 Key의 수는 Head 차원으로 제한된다. Gated DeltaNet 논문은 이를 “memory collision(기억 충돌)”이라고 부른다<span class="cite" data-cite="gdn"></span>.
+</p>
+<p>
+    두 가지 처방이 있었다. 하나는 <b>Decay(감쇠)</b>다. Mamba2는 매 단계 상태 전체에 데이터 의존적인 \(\alpha_t\in(0,1)\)을 곱해 오래된 기억을 지운다. GDN 논문은 \(\alpha\)가 데이터와 무관한 상수이면 이 형태가 MiniMax의 Lightning Attention과 같은 꼴이 된다고 정리한다<span class="cite" data-cite="gdn"></span>.
+    다른 하나는 <b>Delta Rule(델타 규칙)</b>이다. 쓰기 전에 “이 Key에 지금 저장된 값”을 \(S^\top k_t\)로 예측하고, 새 값과의 <em>오차</em>만 쓴다. 온라인 회귀 손실 \(\tfrac12\|S^\top k_t - v_t\|^2\)에 경사하강을 한 번 하는 것과 같다.
+    Decay는 모든 기억을 똑같이 줄이므로 특정 연관만 고치지 못하고, Delta Rule은 특정 연관을 고칠 수는 있지만 한꺼번에 지우는 수단이 없다. Gated DeltaNet은 둘을 합친다<span class="cite" data-cite="gdn"></span>.
+</p>
+<p>
+    Qwen 보고서는 상태를 \(S_t\in\mathbb{R}^{d_k\times d_v}\)로 두고(원 논문 표기의 전치), Gated Delta Rule을 다음 네 줄로 쓴다<span class="cite" data-cite="qwen38"></span>.
+</p>
+\[
+\tilde S_{t-1} = \alpha_t S_{t-1},\qquad
+e_t = v_t - \tilde S_{t-1}^{\top} k_t,\qquad
+S_t = \tilde S_{t-1} + \beta_t\, k_t e_t^{\top},\qquad
+y_t = S_t^{\top} q_t
+\]
+<p>
+    정리하면 \(S_t = \alpha_t\,(I-\beta_t k_t k_t^\top)\,S_{t-1} + \beta_t k_t v_t^\top\)이다. \(\alpha_t\)는 기존 상태 전체의 수명을, \(\beta_t\)는 이번 쓰기의 세기를 정한다. \(\alpha_t = 1\)이면 순수 Delta Rule, \(\alpha_t\to 0\)이면 기억을 비우는 것이다.
+    아래 표는 GDN 원 논문이 이 관계를 온라인 학습 목적 함수로 정리한 것과, 단일 “건초더미 속 바늘” 검색 과제에서 세 방식이 갈리는 모습이다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/gdn-table1-2.png" alt="Gated DeltaNet Table 1 and 2"></div>
+    <figcaption><span class="fignum"></span>(위) Linear Attention, Mamba2, DeltaNet, Gated DeltaNet의 상태 갱신을 온라인 학습 목적 함수로 비교한 표. (아래) 1.3B 모델의 S-NIAH 검색 결과. Decay만 있는 Mamba2는 길이가 길어지면 단순 검색(S-NIAH-1)에서 무너지고, 지우는 수단이 없는 DeltaNet은 실제 문서가 섞인 S-NIAH-2에서 무너진다. Gated DeltaNet은 양쪽에서 대체로 버틴다.
+    <span class="src">원 논문 Table 1, 2 캡처 — Yang, Kautz &amp; Hatamizadeh, 2025, <i>Gated Delta Networks: Improving Mamba2 with Delta Rule</i>, p.5</span></figcaption>
+</figure>
+
+<p>
+    아래 인터랙티브에서 3차원 기억에 Key-Value 쌍 여섯 개를 차례로 써 보자. Key A와 B는 나중에 다른 값으로 다시 쓰이고, Key D는 A·B와 겹친다. 계산은 위 식 그대로다.
+</p>
+
+<figure class="figure l-page" id="fig-delta">
+    <div class="viz-head"><span class="pill">Interactive</span> 더하기 기억 vs. 고쳐 쓰는 기억: Gated Delta Rule의 상태 갱신</div>
+    <div id="delta-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>\(d_k = d_v = 3\)인 Head 하나의 상태 \(S\)에 여섯 번 쓴 뒤, 각 Key로 읽은 값 \(S^\top k\)가 그 Key에 <em>마지막으로</em> 쓴 값과 얼마나 다른지(상대 오차)를 네 가지 갱신 규칙으로 비교한다. 갱신식은 정확하고, Key·Value와 \(\alpha,\beta\)는 설명용 예시다. 실제 GDN에서는 \(\alpha_t,\beta_t\)가 토큰마다 입력에서 계산된다. \(\beta=1\), \(\alpha=1\)로 두면 직교하는 Key A·B·C는 정확히 교체되지만 D를 쓰는 순간 A와 B의 기억이 흔들리는 것을 볼 수 있다. Key가 차원보다 많으면 어떤 규칙도 완벽할 수 없다.</figcaption>
+</figure>
+
+<h3 id="gdn-layer"><a href="#gdn-layer">GDN 층의 세부</a></h3>
+
+<p>
+    실제 GDN 층은 이 순환식 앞뒤에 몇 가지 장치를 붙인다. \(q, k, v\)는 선형 투영 뒤 짧은 Causal Convolution(인과 합성곱)과 SiLU를 거치고, \(q\)와 \(k\)는 L2 정규화된다. 보고서는 짧은 Convolution이 정보를 상태로 압축하기 전에 국소적 귀납 편향을 주고, L2 정규화가 Rank-1 Delta 전이를 안정시킨다고 설명한다<span class="cite" data-cite="qwen38"></span>.
+    두 Gate는 \(\beta_t=\sigma(W_\beta x_t)\), \(\alpha_t=\exp[-\exp(A)\,\mathrm{softplus}(W_\alpha x_t+b_\alpha)]\)로 만든다.
+</p>
+\[ o_t = W_o\big[\sigma(W_z x_t)\odot \mathrm{RMSNorm}(y_t)\big] \]
+<p>
+    출력에는 입력 의존 Output Gate가 붙는데, 원래 GDN의 SiLU Gate 대신 값이 0과 1 사이로 묶이는 Sigmoid Gate를 썼고 실험 전반에서 일관되게 나았다고 한다. 또 Qwen3-Next를 따라 RMSNorm의 가중치가 커지지 않도록 Zero-Centered RMSNorm을 모델 전체에 쓴다.
+    이 “Sigmoid가 SiLU나 tanh보다 낫다”는 관찰은 뒤에서 GR을 설계할 때도 다시 나온다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture" style="max-width: 560px; margin: 0 auto;"><img src="paper-figures/q-fig2-gdn.png" alt="Gated DeltaNet token mixer"></div>
+    <figcaption><span class="fignum"></span>Qwen3.8-Next의 GDN Token Mixer. 왼쪽 세 갈래가 \(q,k,v\)(Conv와 SiLU, \(q,k\)는 L2), 가운데 두 개의 작은 투영이 \(\alpha,\beta\), 오른쪽이 Sigmoid Output Gate다.
+    <span class="src">원 논문 Figure 2 캡처 — Qwen Team, 2026, <i>On the Design of Qwen3.8-Next Architecture</i>, p.3</span></figcaption>
+</figure>
+
+<p>
+    한 가지 결정은 “늦게 드러나는 불일치”의 첫 사례다. 전역 Attention 층에서 위치 인코딩을 빼는 NoPE 변형은 RoPE와 사전학습 내내 구별되지 않았다. 그런데 Post-Training 이후 NoPE 모델은 생성을 끝내지 못하고 끝없이 이어 가는 비율이 크게 높았다. 그래서 전역 Attention 층에는 RoPE를 남겼다<span class="cite" data-cite="qwen38"></span>.
+</p>
+
+<h3 id="ratio"><a href="#ratio">왜 GDN 3 : Attention 1인가</a></h3>
+
+<p>
+    순환형 층만으로는 부족하다는 것이 이 계열의 공통 결론이다. 유한한 상태로는 토큰 단위의 정확한 검색을 그대로 재현하기 어렵기 때문이다. 그래서 네 층마다 전역 Attention 층 하나를 둔다.
+    보고서는 Sliding Window Attention(SWA, 창 128)과 섞은 Hybrid와 비교하는 Ablation을 보고한다. 세 모델 모두 Qwen3.5 구조의 28층 25B-A3B MoE이고, 4K 길이로 400B 토큰, 32K 길이로 80B 토큰을 더 학습했다<span class="cite" data-cite="qwen38"></span>.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/q-table1-hybrid.png" alt="Architecture comparison table"></div>
+    <figcaption><span class="fignum"></span>Full Attention, SWA Hybrid, GDN Hybrid의 비교. 두 Hybrid 모두 네 층마다 전역 Attention을 하나 둔다. GDN Hybrid는 9개 벤치마크 중 8개에서 Full Attention보다 높고, 평균은 49.87에서 53.81로 오른다. SWA Hybrid는 MMLU와 EvalPlus에서만 약간 앞선다.
+    <span class="src">원 논문 Table 1 캡처 — Qwen Team, 2026, <i>On the Design of Qwen3.8-Next Architecture</i>, p.5</span></figcaption>
+</figure>
+
+<p>
+    보고서도 인정하듯, 이 표만으로는 어느 부품이 어떤 개선을 만들었는지 분리되지 않는다. 그래도 방향은 명확하다. 고정 크기 상태를 가진 GDN 층이 대부분의 Token Mixing을 맡고, 드문드문 놓인 전역 Attention이 정확한 검색을 보충한다.
+    학습 쪽 비용은 TileLang 기반 커널 라이브러리 FlashQLA로 줄였다. 여러 NVIDIA GPU 설정에서 FLA Triton 커널 대비 Forward 2–3배, Backward 약 2배 빠르다고 한다.
+</p>
+<p>
+    MiniMax-01이 Lightning Attention 7층마다 Softmax 1층을 둔 것<span class="cite" data-cite="minimax01"></span>과 비교하면 두 가지가 다르다. 순환 층 자체가 상수 Decay의 Lightning에서 데이터 의존 Decay와 Delta Rule을 가진 GDN으로 바뀌었고, 전역 Attention의 비율이 1/8에서 1/4로 높다.
+    아래 인터랙티브에서 이 비율이 요청 하나의 메모리와 Decode 비용을 어떻게 바꾸는지 계산해 볼 수 있다.
+</p>
+
+<figure class="figure l-page" id="fig-hybrid">
+    <div class="viz-head"><span class="pill">Interactive</span> Hybrid 비율과 문맥 길이에 따른 캐시 메모리와 Decode 읽기량</div>
+    <div id="hybrid-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>48층 모델에서 \(i\)번째 층은 \(i\)가 \((r+1)\)의 배수일 때만 전역 Attention이다(\(r\)은 Linear 층 대 전역 층 비율). 공식은 정확하다. Full Attention 층은 토큰당 \(2\times n_{kv}\times d_h\times 2\)바이트의 KV를 쌓고, GDN 층은 Head마다 \(d_k\times d_v\) 상태 하나만 가진다. QSA를 켜면 Decode 때 \(\min(n, K)\)개 토큰의 KV와 \(\lceil n/r\rceil\)개의 압축 Indexer Key(128차원)만 읽는다. \(K=2048\), \(r=4\), Indexer 차원은 보고서 값이고, 층 수 48, KV Head 2개 × 256차원(BF16), GDN 32 Head × \(128\times128\) 상태(FP32)는 <span class="tag-ill">설명용 상수</span>다. Qwen3.8-Flash-Next의 실제 층 차원은 보고서에 나오지 않는다.</figcaption>
+</figure>
+
+<p>
+    1M 길이에서 3 : 1 비율은 Full Attention만 쓴 모델 대비 캐시 메모리를 약 1/4로 줄인다. 남은 메모리는 거의 전부 전역 Attention 층의 KV다. 그래서 다음 단계는 그 층을 손보는 것이다.
+</p>
+
+<hr>
+
+<h2 id="part3"><a href="#part3">Part 3: Qwen Sparse Attention</a></h2>
+
+<h3 id="indexer"><a href="#indexer">Indexer가 병목이 될 때</a></h3>
+
+<p>
+    <a href="../deepseek-v4-architecture/index.html#dsa">Part 4</a>에서 본 DeepSeek Sparse Attention(DSA)<span class="cite" data-cite="dsv32"></span>은 가벼운 Indexer가 모든 이전 토큰에 점수를 매기고, 상위 \(K\)개만 본 Attention(Core Attention)에 넘긴다. Core Attention은 싸지지만 Indexer 자체는 여전히 모든 쿼리-토큰 쌍을 채점하므로 \(O(n^2)\)이다.
+    문맥이 1M에 이르면 이 Indexer가 무시할 수 없는 비용이 된다. QSA의 아이디어는 <b>Indexer가 보는 Key 쪽 시퀀스를 압축</b>하는 것이다<span class="cite" data-cite="qwen38"></span>.
+</p>
+<p>
+    Indexer는 \(H\)개 Query Head와 하나의 공유 Key Head를 가진 MQA다. Key를 \(r\)개 토큰씩 겹치지 않는 블록으로 나눠 평균 풀링하고 RMSNorm을 건다. 블록 \(b\)의 시작 위치를 \(p_b=b\cdot r\)이라 하면
+</p>
+\[ \hat k_b = \mathrm{RMSNorm}\big(\mathrm{AvgPool}(k_{p_b:p_b+r-1})\big), \qquad
+I_{ib} = \begin{cases} \sum_{h=1}^{H} \mathrm{ReLU}\big(\langle q^h_i, \bar k_b\rangle\big) & p_b + r - 1 \le i \\ -\infty & \text{otherwise} \end{cases} \]
+<p>
+    다. 쿼리는 자신이 <em>완전히 본</em> 블록만 채점하고(Block-Causal), 토큰 예산 \(K\)에 맞춰 \(K_B=\lceil K/r\rceil\)개 블록을 고른다. 고른 블록은 원래 토큰으로 펼쳐지고, 아직 다 차지 않은 마지막 블록의 토큰은 항상 포함된다.
+    세부 하나가 눈에 띈다. 위치 인코딩(Partial RoPE, 128차원 중 64차원)을 <em>압축한 뒤에</em> 건다. 블록을 먼저 내용으로 요약하고 블록 시작 위치 \(p_b\)를 하나 부여하는 순서다. 회전 위상이 서로 다른 토큰 표현을 평균하는 일을 피하기 위해서다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/q-fig3-qsa.png" alt="Qwen Sparse Attention overview"></div>
+    <figcaption><span class="fignum"></span>QSA의 구조. 왼쪽 Compressed Lightweight Indexer는 Key 쪽에만 AvgPool이 있다. 압축된 Causal Mask(아래 왼쪽)로 블록을 채점해 Top-k를 고르면, 이것이 Micro-Block 단위의 Sparse Mask(아래 오른쪽)로 펼쳐져 오른쪽 Sparse Core Attention에 쓰인다. Core Attention의 \(q,k,v\)는 압축하지 않는다.
+    <span class="src">원 논문 Figure 3 캡처 — Qwen Team, 2026, <i>On the Design of Qwen3.8-Next Architecture</i>, p.5</span></figcaption>
+</figure>
+
+<p>
+    Qwen3.8-Flash-Next의 설정은 \(K=2048\), \(r=4\)이므로 쿼리마다 최대 512개의 완전한 블록과 꼬리 토큰을 본다. Indexer는 Query Head 4개짜리 MQA다. 백본과 MTP 모듈의 모든 전역 Attention 층이 QSA로 바뀐다.
+</p>
+
+<h3 id="qsa-train"><a href="#qsa-train">두 단계 학습</a></h3>
+
+<p>
+    QSA는 처음부터 쓰지 않는다. 256K 길이의 Continued Pre-Training(지속 사전학습, CPT) 단계에서 도입하며, 두 단계로 학습한다<span class="cite" data-cite="qwen38"></span>.
+</p>
+<ul>
+    <li><b>Stage 1: Dense Distillation(밀집 증류).</b> 백본의 Full Attention 분포를 Indexer에 증류한다. 모든 Head의 Softmax 분포를 더해 L1 정규화한 것을 교사로 삼고, 블록 안에서 <em>최댓값</em>으로 풀링해 블록 점수와 차원을 맞춘다. 평균이 아니라 최댓값을 쓰는 것은 블록 안의 두드러진 토큰 신호가 희석되지 않게 하기 위해서다. 이 단계에서는 Indexer만 학습한다(1,000 step, 학습률 \(10^{-3}\), step당 256K 길이 8개, 약 2B 토큰).</li>
+    <li><b>Stage 2: Sparse Training(희소 학습).</b> 이제 Indexer가 고른 블록만으로 백본 전체를 학습한다. KL 손실은 선택된 블록 안에서만, 교사 확률을 그 안에서 다시 정규화해 계산한다. 8,000 step, 학습률 \(2.5\times10^{-5}\), step당 256K 길이 96개로 약 200B 토큰이다.</li>
+</ul>
+<p>
+    보고서의 Figure 4는 이 Stage 2 동안 QSA와 Full Attention의 학습 Loss 곡선이 거의 겹치며, 차이가 \(10^{-4}\) 수준이라고 보여 준다. 또 Indexer Head 수를 바꾼 Ablation에서 Dense 초기화 직후 곧바로 Sparse로 바꾸면 성능이 분명히 떨어지지만, 짧은 공동 학습으로 Full Attention 수준을 회복했다. Core Attention보다 훨씬 적은 4개 Head로도 충분했다.
+    학습용 커널은 Sparse Attention 출력과 KL 손실을 중간 결과를 만들지 않고 한 번에 계산하도록 융합했다.
+</p>
+
+<h3 id="qsa-results"><a href="#qsa-results">품질과 속도</a></h3>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/q-table2-3-qsa-bench.png" alt="QSA benchmark tables"></div>
+    <figcaption><span class="fignum"></span>(위) 짧은 문맥 벤치마크. QSA를 켠 모델이 8개 중 7개에서 같거나 높고 평균은 75.9에서 76.8로 오른다. (아래) 긴 문맥 검색. 짧은 길이에서는 비슷하고, 길어질수록 QSA가 앞선다. RULER 512K–1M 구간 90.08 → 93.00, 8-needle MRCR 512K 30.66 → 40.53, 1M 20.71 → 26.44.
+    <span class="src">원 논문 Table 2, 3 캡처 — Qwen Team, 2026, <i>On the Design of Qwen3.8-Next Architecture</i>, p.8</span></figcaption>
+</figure>
+
+<p>
+    Sparse Attention이 Full Attention보다 긴 문맥에서 <em>더 잘</em> 검색한다는 결과는 직관에 반하는 것처럼 보인다. 보고서는 원인을 따로 분석하지 않는다. 다만 1M 길이에서 Full Attention의 확률 질량은 수많은 무관한 토큰에 조금씩 퍼질 수 있는데, 상위 블록만 남기는 선택이 이를 걸러 주는 효과가 있을 수 있다. 이것은 이 글의 추측이다.
+    Speculative Decoding에 쓰는 MTP의 평균 수락 길이도 4.06에서 4.07로 그대로였다(Table 4).
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/q-fig6-qsa-latency.png" alt="QSA kernel latency"></div>
+    <figcaption><span class="fignum"></span>문맥 길이에 따른 커널 지연 시간. (a, b) 압축률 \(r=4\)인 Indexer는 압축하지 않은 Indexer보다 1M에서 Prefill 3.8배, Decode 4.4배 빠르다. (c, d) Indexer와 Sparse Core Attention을 합친 QSA는 FlashInfer의 Dense GQA 대비 1M에서 Prefill 7.6배, Decode 4.9배 빠르다. Prefill은 마지막 16K 청크, Decode는 Batch 4에 MTP 세 단계 포함.
+    <span class="src">원 논문 Figure 6 캡처 — Qwen Team, 2026, <i>On the Design of Qwen3.8-Next Architecture</i>, p.9</span></figcaption>
+</figure>
+
+<p>
+    Indexer 비용을 줄이는 다른 길도 있다. 인접한 전역 Attention 층들이 같은 Top-k 인덱스를 공유하는 IndexShare 방식이다. 35B-A3B 규모의 Ablation에서 QSA는 상대 Indexer 지연 0.25에서 Full Attention과 같은 RULER 점수를 냈지만, IndexShare는 0.5에서도 기준선 아래에 머물렀다<span class="cite" data-cite="qwen38"></span>.
+    보고서의 해석은 Hybrid 구조와 관련이 있다. 이 모델에서 전역 Attention 층 사이에는 GDN 층이 세 개씩 끼어 있으므로 층 간 Attention 패턴의 유사도가 낮고, 층을 건너 인덱스를 공유하기 어렵다. 같은 층 안에서 시퀀스를 압축하는 QSA는 그런 유사도에 기대지 않는다.
+</p>
+
+<h3 id="qsa-compare"><a href="#qsa-compare">CSA, MSA와의 비교</a></h3>
+
+<p>
+    세 연구실 모두 “가볍게 채점하고, 고른 것만 정확히 본다”는 같은 뼈대를 쓰지만, <em>무엇을 압축하는지</em>가 다르다.
+</p>
+<table>
+    <thead><tr><th></th><th>무엇을 압축하나</th><th>Core Attention이 보는 것</th><th>Indexer 비용을 줄이는 방법</th></tr></thead>
+    <tbody>
+        <tr><td>DeepSeek-V4 CSA<span class="cite" data-cite="deepseekv4"></span></td><td>KV 자체를 \(m=4\) 토큰마다 한 항목으로</td><td>압축된 KV 항목 중 Top-k + Sliding Window</td><td>압축된 항목을 채점. HCA 층은 128배 압축 후 전부 봄</td></tr>
+        <tr><td>MiniMax-M4 MSA2<span class="cite" data-cite="minimaxm4"></span></td><td>Index Key를 4배</td><td>블록 단위로 고른 원래 토큰 (MQA)</td><td>Index 계산을 두 층 앞에서 미리 해 다른 GPU에서 겹쳐 실행</td></tr>
+        <tr><td>Qwen3.8-Next QSA<span class="cite" data-cite="qwen38"></span></td><td>Indexer Key만 \(r=4\) 토큰씩 (풀링 후 RoPE)</td><td>고른 Micro-Block의 원래 토큰 + 꼬리</td><td>층 안 압축으로 \(O(n^2)\to O(n^2/r)\). 전역 층은 네 층에 하나뿐</td></tr>
+    </tbody>
+</table>
+<p>
+    DeepSeek-V4는 KV Cache 자체를 시퀀스 방향으로 줄이는 쪽에 무게를 두었다. 반면 QSA는 KV는 그대로 저장하고 <em>읽는 양</em>만 줄인다. KV Cache의 크기는 이미 GDN 층이 3/4를 덜어 냈기 때문에, 남은 문제는 저장보다 Prefill 계산과 Decode 읽기였던 셈이다.
+    MSA2와 QSA는 Index Key만 압축한다는 점에서 가깝지만, MSA2가 모든 층에 Sparse Attention을 쓰고 시스템 수준의 겹치기에 집중한 반면, QSA는 전역 층이 네 층에 하나뿐인 Hybrid 안에 들어간다. MSA2의 세부는 <a href="../minimax-pipeline/index.html#sparse">Part 6</a>의 요약에 기댄 비교다.
+</p>
+
+<hr>
+
+<h2 id="part4"><a href="#part4">Part 4: Gated Residual</a></h2>
+
+<h3 id="widen"><a href="#widen">넓히기만 해도</a></h3>
+
+<p>
+    Pre-Normalization(사전 정규화)은 대규모 학습을 안정시키지만 대가가 있다. 모든 블록이 같은 Stream을 읽으므로, 앞쪽 층이 쓴 특징은 그 뒤에 더해진 모든 것과 경쟁해야 한다<span class="cite" data-cite="qwen38"></span>.
+    <a href="../deepseek-v4-architecture/index.html#hc">Part 4</a>에서 본 Hyper-Connections(HC)<span class="cite" data-cite="hc"></span>와 그 이전의 AltUp<span class="cite" data-cite="altup"></span>은 Residual 벡터 하나를 여러 개의 평행한 Branch로 바꾼다.
+</p>
+<p>
+    보고서는 먼저 <b>폭 자체가 얼마나 도움이 되는지</b>를 따로 잰다. 가장 단순한 형태는 이렇다. 블록 \(\ell\) 앞의 상태를 \(n_r\)개 Branch \(R^{(\ell)}\in\mathbb{R}^{n_r\times d}\)로 두고, 블록은 학습되는 스칼라 \(h_i\)로 가중합한 \(x^{(\ell)}=\sum_i h_i R^{(\ell)}_i\)를 읽은 뒤, 출력을 깊이에 따라 돌아가며 Branch 하나에 더한다.
+    행렬곱은 하나도 늘지 않고 블록당 파라미터 \(n_r\)개가 늘 뿐인데, 400B 토큰을 학습한 25B-A3B MoE의 학습 Loss가 약 0.01 내려갔다<span class="cite" data-cite="qwen38"></span>. 남은 질문은 그 위에 읽기·쓰기 장치를 얼마나 더 얹을 가치가 있느냐다.
+</p>
+
+<h3 id="hc-to-gr"><a href="#hc-to-gr">HC에서 GR로: 어디에 표현력을 쓸 것인가</a></h3>
+
+<p>
+    HC는 위의 단순형을 세 개의 학습되는 연산자로 일반화한다. 읽기 \(H_{\text{mix}}\), 쓰기 \(H_{\text{combine}}\), Branch끼리 섞는 \(H_{\text{res}}\)다.
+</p>
+\[ x^{(\ell)} = H_{\text{mix}}^{\top} R^{(\ell)},\qquad y^{(\ell)} = \mathcal{F}^{(\ell)}\big(\mathrm{Norm}(x^{(\ell)})\big),\qquad R^{(\ell+1)} = H_{\text{res}} R^{(\ell)} + H_{\text{combine}}\, y^{(\ell)\top} \]
+<p>
+    각 연산자는 정적 항과, 정규화한 Residual에서 예측하는 데이터 의존 항의 합이다. HC는 tanh를 쓰고, mHC<span class="cite" data-cite="mhc"></span>는 Sigmoid를 쓰며 \(H_{\text{res}}\)를 이중 확률 행렬로 제약한다. 보고서는 정적 연산자에서 출발해 “표현력을 더하는 것이 값을 할 때만” 남기는 방식으로 설계를 좁혔다. 관찰은 다섯 가지다<span class="cite" data-cite="qwen38"></span>.
+</p>
+<ul>
+    <li><b>양수로 묶인 Gate</b>: Sigmoid가 tanh보다 Loss와 안정성 모두 낫다. mHC의 결론, 그리고 GDN과 Attention의 Output Gate에서 본 결과와 같은 방향이다.</li>
+    <li><b>데이터 의존성</b>: 읽기와 쓰기를 데이터 의존으로 만들면 Loss는 정적 대비 0.002밖에 안 줄지만, 벤치마크 평균은 1.98점 오른다. 정적 넓히기는 Loss를 0.021 줄이고 평균을 1.58점 올렸으므로, Loss와 벤치마크의 개선 비율이 뒤집힌다.</li>
+    <li><b>읽기의 해상도가 쓰기보다 중요하다</b>: \(H_{\text{mix}}\)를 Branch당 스칼라에서 Branch×채널별 가중치로 바꾸면 도움이 되지만, 같은 일을 \(H_{\text{combine}}\)에 하면 거의 효과가 없다.</li>
+    <li><b>모든 Branch를 읽는다</b>: 연산자를 마지막 Branch만 보고 예측하거나 Branch를 먼저 풀링하는 것보다, 모든 Branch를 보고 예측하는 편이 낫다. Branch마다 따로 정규화하는 Group RMSNorm이 추가 이득을 준다.</li>
+    <li><b>\(H_{\text{res}}\)는 거의 보태지 않는다</b>: 읽기와 쓰기가 충분히 표현력이 있으면 \(n_r\times n_r\) 섞기 연산자는 유의미한 개선을 주지 않는다.</li>
+</ul>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/q-table5-residual.png" alt="Residual read/write ablation"></div>
+    <figcaption><span class="fignum"></span>Residual 설계 Ablation(25B-A3B MoE, 560B 토큰, \(n_r=4\)). Pre-norm → mHC(static)는 Loss −0.021, 평균 +1.58. mHC(static) → mHC(dynamic)는 Loss −0.002인데 평균 +1.98. GR은 Loss 1.590, 평균 54.66으로 mHC(dynamic)와 비슷하다. 여기의 mHC 행은 보고서가 자기 설정에서 다시 구현한 것이다.
+    <span class="src">원 논문 Table 5 캡처 — Qwen Team, 2026, <i>On the Design of Qwen3.8-Next Architecture</i>, p.11</span></figcaption>
+</figure>
+
+<p>
+    이 표에서 Loss만 봤다면 데이터 의존 읽기·쓰기는 “0.002짜리 미세 조정”으로 버려졌을 것이다. 보고서는 이 사례가 Loss와 벤치마크를 함께 보는 관행을 굳혔다고 적는다.
+    정리하면, HC와 mHC는 읽기와 쓰기를 Branch당 스칼라로 두고 표현력을 \(H_{\text{res}}\)에 쓴다. GR은 정반대로 \(H_{\text{res}}\)를 버리고 표현력을 <b>읽기</b>에 몰아준다.
+</p>
+
+<h3 id="gr-def"><a href="#gr-def">GR의 정의</a></h3>
+
+<p>
+    Qwen 팀은 별도 연구<span class="cite" data-cite="qiu2026"></span>에서 RMSNorm 뒤에 가벼운 채널별 자기 Gate를 붙인 GatedNorm이 학습 안정성을 크게 높인다는 것을 발견했었다.
+</p>
+\[ \mathrm{GatedNorm}(u) = \mathrm{RMSNorm}(u)\odot\sigma\big(W_2\,\mathrm{SiLU}(W_1\,\mathrm{RMSNorm}(u))\big) \]
+<p>
+    Ablation이 도달한 “채널별, 데이터 의존, Sigmoid” 읽기는 넓힌 Stream에 적용한 GatedNorm과 정확히 같은 모양이었다. 그래서 둘을 하나의 연산자로 합친 것이 GR이다. 먼저 Branch마다 독립적으로 정규화하고(\(\hat R_i = \mathrm{RMSNorm}(R_i;\gamma_i)\)), 모든 Branch를 보고 Branch×채널별 Gate를 예측해 평균한다.
+</p>
+\[ G = \mathrm{unvec}\,\sigma\!\Big(W_u\,\mathrm{SiLU}\big(\tfrac{1}{n_r}W_d\,\mathrm{vec}(\hat R)\big)\Big)\in\mathbb{R}^{n_r\times d},\qquad x = \frac{1}{n_r}\sum_{i=1}^{n_r} G_i\odot \hat R_i \]
+<p>
+    \(W_d, W_u\)는 Rank \(d/8\)의 저랭크 병목이다. 블록 출력 \(y=\mathcal{F}(x)\)는 Branch마다 데이터 의존 스칼라 하나를 곱해 <em>모든</em> Branch에 쓴다.
+</p>
+\[ s = 2\,\sigma\big(\tfrac{1}{n_r}W_w\,\mathrm{vec}(\hat R)\big)\in\mathbb{R}^{n_r},\qquad R'_i = R_i + s_i\, y \]
+<p>
+    몇 가지 결과가 따라온다. 읽기가 이미 정규화와 Gate를 포함하므로 GR은 블록의 Pre-Norm을 <em>대체</em>한다. 정적 항은 도움이 되지 않아 쓰지 않고, 특별한 초기화도 필요 없다. \(n_r=4\)이고, 각 층의 Attention 쪽과 MLP(MoE) 쪽에 GR이 따로 있다.
+    그리고 \(H_{\text{res}}\)가 없으므로 <b>Branch끼리는 절대 섞이지 않는다</b>. Branch는 블록들이 쓴 값을 쌓아 두기만 하는 누산기이고, 읽기를 통해서만 쓰인다. 보고서는 이 덕분에 정보 흐름을 따라가기 쉽다고 강조하는데, 이 성질은 <a href="#part8">Part 8</a>에서 다시 중요해진다.
+</p>
+<p>
+    비교 실험도 하나 있다. 이전 층들의 출력에 Softmax Attention을 걸어 읽기를 정하는 Attention Residual(AttnRes)<span class="cite" data-cite="attnres"></span>과 28층 모델에서 비교하면, 그 계열에서 가장 강한 Full AttnRes가 1.762로 GR과 같았고(GatedNorm을 더하면 1.758), 이전 층들을 블록 단위로 요약하는 Block AttnRes는 그보다 0.008–0.011 뒤졌다. 48층에서는 Block AttnRes(\(S=4\)) 1.711, GR 1.707이었다(Table 6). GatedNorm은 모든 설정에서 Loss를 낮췄다.
+</p>
+
+<figure class="figure l-page" id="fig-gr">
+    <div class="viz-head"><span class="pill">Interactive</span> 4개 Branch의 쓰기와 Gate 읽기: 각 층이 어느 층의 출력을 읽는가</div>
+    <div id="gr-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>앞선 Sublayer 8개(L0.GDN … L3.MoE)가 각 Branch \(c\)에 세기 \(s_c(u)\)로 쓰고(왼쪽 점의 크기), L4.GDN이 Branch별 Gate로 읽는다. 오른쪽은 보고서 Eq. 36–37의 분해를 그대로 계산한 것이다. Writer \(u\)의 기여는 \(a_{u\to v}=\frac{1}{n_r}\sum_c G_c\odot\gamma_c\odot s_c(u)\,y^{(u)}/\mathrm{rms}(R_c)\)이고, 몫은 \(\pi_{u}=\|a_{u\to v}\|/\sum_{u'}\|a_{u'\to v}\|\)이다. 회색 막대는 같은 출력들을 단일 Residual Stream에 더하고 RMSNorm으로 읽은 경우다. 출력 벡터 \(y^{(u)}\)(8차원), 쓰기 세기, Gate 값은 <span class="tag-ill">설명용 예시</span>이고 \(\gamma=1\), Gate는 Branch당 스칼라로 단순화했다(실제는 채널별).</figcaption>
+</figure>
+
+<h3 id="branches"><a href="#branches">넓어진 폭은 어디에 쓰이나</a></h3>
+
+<p>
+    GR이 Loss와 벤치마크를 모두 개선한다는 것은 알았다. 그렇다면 그 이득은 어떤 메커니즘에서 오는가? 보고서는 이 질문에 꽤 해석 가능성 연구다운 방법으로 답한다.
+    Branch가 섞이지 않으므로 Branch \(c\)는 정확히 \(R^{(v)}_c = R^{(0)}_c + \sum_{u&lt;v} s^{(u)}_c y^{(u)}\)이고, 블록 \(v\)의 입력을 앞선 모든 블록의 기여로 <em>정확히</em> 분해할 수 있다(위 인터랙티브의 식). Gate와 정규화 값은 Forward Pass가 실제로 계산한 값으로 둔다. 모든 Reader에서 몫의 합은 \(3\times10^{-8}\) 이내로 1이다<span class="cite" data-cite="qwen38"></span>.
+</p>
+<p>
+    비교는 GR을 쓴 20층 MoE와, 같은 레시피·데이터·Optimizer·학습 Step에서 GR만 뺀 참조 모델 사이에서 한다. 같은 토큰을 넣고 몫의 차이 \(\Delta_{uv}=\pi^{\text{GR}}_{uv}-\pi^{\text{ref}}_{uv}\)를 본다. 차이를 보는 이유는 “가까운 Writer가 지배한다”는 모든 Residual 네트워크의 공통 패턴을 빼기 위해서다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/q-fig7-gr-paths.png" alt="Cross-layer paths added by GR"></div>
+    <figcaption><span class="fignum"></span>GR이 더한 층 간 경로. 한 행이 Branch 하나이고, 호는 Branch에 쓴 Sublayer에서 그것을 다시 읽는 뒤쪽 Sublayer로 이어진다. 선 굵기가 \(\Delta_{uv}\)이고, 회색 띠는 Softmax Attention 층이다. Branch \(b_0\)의 연결은 모두 0번 층에서 출발해 10번 층 이후에 도착하는 장거리 경로이고, 나머지 세 Branch는 국소적이다.
+    <span class="src">원 논문 Figure 7 캡처 — Qwen Team, 2026, <i>On the Design of Qwen3.8-Next Architecture</i>, p.13</span></figcaption>
+</figure>
+
+<p>
+    780개의 순서쌍 중 \(\Delta_{uv}\ge0.05\)이고 한 층 이상 건너뛰는 경로는 21개뿐이다. 발견을 요약하면 다음과 같다<span class="cite" data-cite="qwen38"></span>.
+</p>
+<ul>
+    <li><b>Branch 하나가 장거리 보관함이 된다.</b> 다섯 개의 GR Checkpoint 모두에서 정확히 한 Branch가 이 역할을 맡았다. 전형적인 건너뛰기 거리가 10.9층인 반면 나머지 Branch는 3.4–3.9층이다. 어느 Branch가 맡는지는 매번 다르다(초기화에서 Branch들은 서로 교환 가능하다).</li>
+    <li><b>0번 층의 출력이 깊은 곳까지 전달된다.</b> 0번 층 GDN이 15번 층 Attention 입력에서 차지하는 몫은 참조 모델 0.020에서 GR 0.138로 오른다. 10–19번 층의 모든 Reader에서 0.072–0.138을 유지한다. 보고서는 이것이 첫 층이 깊이를 가로질러 정보를 보존한다는 기존 관찰(Elhage 등의 회로 프레임워크<span class="cite" data-cite="elhage2021"></span> 포함)과 맞는다고 적는다.</li>
+    <li><b>같은 출력을 가까운 곳과 먼 곳에 다른 세기로 보낸다.</b> 0번 층 MLP는 장거리 Branch를 통해 15번 층으로(0.008 → 0.058), 국소 Branch를 통해 2번 층으로(0.139 → 0.192) 간다. 단일 Stream에서는 모든 Writer가 하나의 “감쇠율”만 가지므로 이런 표현이 불가능하다.</li>
+    <li><b>장거리 경로는 Softmax Attention 층에 도착한다.</b> Branch를 가장 많이 읽는 쪽이 주로 전역 Attention 층이다. 보고서는 GDN 층이 압축해 버린 먼 과거의 맥락을 전역 Attention이 통합하는 허브 역할을 한다고 해석한다.</li>
+    <li><b>총량은 같고 분포가 바뀐다.</b> 거리별로 묶으면 인접 경로(1층)는 합계 0.96, 장거리(12층 초과)는 0.91을 얻고, 중간 거리(2–12층)는 3.21을 잃는다. 가중 평균 건너뛰기 거리는 3.97 대 3.91로 거의 같다. GR은 소수의 경로를 골라 키우고 중간 거리 경로를 줄인다.</li>
+</ul>
+
+<h3 id="gr-cost"><a href="#gr-cost">추론 비용 줄이기</a></h3>
+
+<p>
+    GR의 추론 비용은 넓어진 Residual 상태의 메모리 트래픽이 지배한다. \(H_{\text{res}}\)를 없앤 것이 이미 블록마다 Residual 상태 전체를 한 번 덜 읽게 해 준다. 보고서는 두 가지를 더 시도했다<span class="cite" data-cite="qwen38"></span>.
+</p>
+<p>
+    첫째, 학습된 모델에서 각 GR의 Gate가 대개 두 Branch에 몰린다는 관찰에서, Gate 상위 두 Branch만 읽는 Sparse Read를 시험했다. 처음부터 학습하든 중간에 도입하든 사전학습 Loss와 벤치마크는 거의 그대로였다. 그런데 <b>Post-Training 이후 품질이 분명히 떨어졌고</b>, 층마다 희소도를 바꾸는 변형도 이를 해결하지 못해 채택하지 않았다. 보고서는 이것을 사전학습 지표만 봤다면 틀린 결정을 내렸을 사례로 꼽는다.
+    둘째, Residual 상태를 FP8로 저장했다. GR, Gated Attention, GDN의 Gate가 모두 Stream에 쓰는 값의 크기를 묶어 두므로 Residual 값이 좁은 범위에 머물고, BF16 대비 전송 바이트를 절반으로 줄여도 품질 손실이 거의 없었다. 읽기와 쓰기는 각각 하나의 커널로 융합해, 넓힌 Stream을 블록당 방향마다 한 번만 훑는다.
+</p>
+
+<hr>
+
+<h2 id="part5"><a href="#part5">Part 5: N-gram Embedding</a></h2>
+
+<h3 id="ngram-idea"><a href="#ngram-idea">Backbone 밖의 용량</a></h3>
+
+<p>
+    모델의 용량을 키우는 방법은 층을 깊게 하거나 넓히는 것, 그리고 MoE처럼 토큰마다 일부만 계산하는 것이 대표적이다. N-gram Embedding은 또 다른 축이다. 토큰 하나의 ID로 Embedding을 찾는 것을 넘어, <b>그 토큰으로 끝나는 짧은 n-gram</b>을 열쇠로 큰 테이블에서 벡터를 찾아 토큰 표현에 더한다<span class="cite" data-cite="qwen38,ngrammer"></span>.
+    n-gram의 종류는 어휘 크기의 거듭제곱만큼 많으므로, 여러 개의 해시 함수로 테이블 주소를 정하는 Multi-Head Hashing(다중 헤드 해싱)을 쓰고, 꺼낸 벡터는 Contextual Gating(문맥 게이팅)을 거쳐 Residual Stream에 들어간다<span class="cite" data-cite="condmem"></span>.
+</p>
+<p>
+    이 방식의 핵심 장점은 <b>주소가 결정적</b>이라는 데 있다. 어떤 행을 읽을지는 토큰 ID만으로 정해지므로, 모델이 계산을 시작하기 전에 알 수 있다. 그래서 테이블을 GPU 메모리가 아니라 Host 메모리에 두고 비동기적으로 미리 가져올 수 있다. 토큰당 추가 FLOPs는 거의 없다.
+    Qwen3.8-Flash-Next는 이 테이블에 51B 파라미터를 둔다. 아래 인터랙티브에서 문장 하나가 어떤 행들을 꺼내는지 확인해 보자.
+</p>
+
+<figure class="figure l-page" id="fig-ngram">
+    <div class="viz-head"><span class="pill">Interactive</span> N-gram 해시 조회: 각 위치가 Host 메모리에서 꺼내는 행</div>
+    <div id="ngram-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>각 위치에서 2-gram부터 최대 \(n\)-gram까지, Hash Head마다 하나씩 테이블 행 번호를 계산한다. 해시는 결정적이므로 같은 n-gram(예: 두 번 나온 “New York”)은 항상 같은 행을 쓴다. 빨간 칸은 서로 다른 n-gram이 같은 행에 떨어진 충돌이다. 테이블 행 수를 줄이면 충돌이 늘고, Head를 늘리면 한 n-gram이 여러 행에 흩어져 충돌의 영향이 줄어든다. 해시 함수(FNV-1a), 공백 기준 토큰화, 조회당 512차원 BF16, \((n,\text{head})\)마다 별도 테이블이라는 설정은 모두 <span class="tag-ill">설명용</span>이다. 보고서는 n의 범위, Head 수, 테이블 차원을 밝히지 않는다.</figcaption>
+</figure>
+
+<h3 id="ngram-size"><a href="#ngram-size">어디에, 얼마나</a></h3>
+
+<p>
+    <b>위치.</b> 같은 파라미터 예산으로 1–4번, 10·15번, 25번 층에 하나씩, 또는 두 층에 나눠 붙여 비교했다(Table 7). 어느 깊이도 일관되게 이기지 않았고, 두 층에 나누는 것도 이득이 없었다. 2번과 25번 층을 함께 쓰면 Loss가 1.540으로 조금 낮았지만 다운스트림 개선으로 이어지지 않았다.
+    층 하나로 충분하다는 결론에 따라 2번 층에 붙였다. 첫 층을 계산하는 동안 Host 메모리 Prefetch를 겹칠 수 있는 위치이고, 단일 층 중 평균 벤치마크도 가장 높았다(47.94, N-gram 없음은 45.44)<span class="cite" data-cite="qwen38"></span>.
+</p>
+<p>
+    <b>크기: 총 파라미터를 고정할 때.</b> N-gram 슬롯을 늘리는 만큼 MoE Expert 수를 줄여 전체 파라미터를 맞추면, Loss는 어휘 10배(파라미터의 25%)에서 가장 낮다. 그러나 다른 지표에서는 같은 최적점이 보이지 않는다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/q-table8-ngram-fixed.png" alt="N-gram vocabulary scaling under a fixed parameter budget"></div>
+    <figcaption><span class="fignum"></span>총 파라미터 고정 실험. Loss는 10×(25%)에서 1.197로 가장 낮지만, 도메인 밖 Uncheatable PPL은 거의 변하지 않고 다운스트림 벤치마크도 MoE만 쓴 기준선(None)보다 뚜렷이 낫지 않다. 어휘 배율은 기본 토크나이저 어휘(250K) 기준이다.
+    <span class="src">원 논문 Table 8 캡처 — Qwen Team, 2026, <i>On the Design of Qwen3.8-Next Architecture</i>, p.15</span></figcaption>
+</figure>
+
+<p>
+    보고서는 이 결과에서 N-gram Embedding과 MoE Expert가 용량을 키우는 <em>서로 다른</em> 역할을 한다고 결론짓는다. 그래서 Expert 예산은 고정하고 N-gram 어휘만 키우는 실험으로 넘어간다.
+</p>
+<p>
+    <b>크기: 파라미터를 더할 때.</b> 이번에는 어휘를 기본 어휘의 20배에서 200배까지 늘리며 그만큼 총 파라미터도 늘린다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/q-table9-ngram-scale.png" alt="N-gram vocabulary scaling with extra parameters"></div>
+    <figcaption><span class="fignum"></span>파라미터를 더하며 N-gram 어휘를 키운 실험. Loss는 1.585 → 1.553 → 1.541 → 1.534 → 1.526으로 단조 감소한다. 벤치마크는 N-gram이 없을 때보다 폭넓게 오르지만, 20×–50× 이후로는 항목마다 포화하거나 오르내린다. C-Eval과 CMMLU 같은 중국어 벤치마크만 어휘와 함께 꾸준히 오른다.
+    <span class="src">원 논문 Table 9 캡처 — Qwen Team, 2026, <i>On the Design of Qwen3.8-Next Architecture</i>, p.15</span></figcaption>
+</figure>
+
+<p>
+    이것이 보고서 초록이 대표 사례로 드는 불일치다. Loss는 테이블을 키울수록 계속 좋아지는데, 다운스트림 정확도는 그만큼 따라오지 않는다.
+    보고서는 이유를 분석하지 않지만, 한 가지 그럴듯한 읽기는 다음과 같다. N-gram 테이블은 “이 두세 토큰 뒤에는 무엇이 오는가” 같은 국소 통계를 직접 외워 준다. 평균 토큰 Loss에는 이런 국소적으로 예측 가능한 토큰들이 많이 기여하므로 Loss는 꾸준히 내려가지만, 여러 단계의 추론이 필요한 벤치마크 문항은 국소 통계로 풀리지 않는다.
+    중국어 벤치마크만 계속 오르는 것은 여러 글자로 이루어진 단어·관용구의 국소 패턴이 많은 언어에서 n-gram 기억이 더 유용하기 때문일 수 있다. 둘 다 이 글의 추측이다.
+    보고서는 그 밖에도 토큰 정규화로 어휘를 압축하거나, n-gram 차수별로 할당을 다르게 하거나, 빈도 기반으로 슬롯을 나누는 시도를 했지만 일관된 이득을 얻지 못했다고 적는다.
+</p>
+
+<h3 id="ngram-moe"><a href="#ngram-moe">MoE와 무엇이 다른가</a></h3>
+
+<p>
+    MoE와 N-gram Embedding은 둘 다 “파라미터는 많지만 토큰마다 일부만 쓴다”는 희소성을 이용한다. 그러나 무엇을 기준으로 고르는지가 다르다.
+    MoE의 Router는 <em>현재 은닉 상태</em>를 보고 Expert를 고르므로, 어느 파라미터를 쓸지는 계산이 그 층에 도달해야 알 수 있고, 고른 Expert는 행렬곱을 한다. 즉 조건부 <b>계산</b>이다.
+    N-gram 테이블은 <em>토큰 ID</em>만으로 행을 고르고, 고른 행을 그대로 더한다. 조건부 <b>기억</b>에 가깝다. 이 차이 덕분에 테이블은 가속기 밖으로 나갈 수 있고, MoE Expert는 그럴 수 없다.
+    Table 8에서 Expert를 N-gram 슬롯으로 바꿔도 정확도가 오르지 않은 것은, 계산하는 용량과 외우는 용량이 서로를 대체하지 못한다는 뜻으로 읽을 수 있다.
+</p>
+
+<hr>
+
+<h2 id="part6"><a href="#part6">Part 6: Optimizer와 학습 안정성</a></h2>
+
+<h3 id="muon"><a href="#muon">Muon을 어디에 쓰나</a></h3>
+
+<p>
+    Muon<span class="cite" data-cite="muon"></span>은 행렬 파라미터의 Momentum을 Newton–Schulz 반복으로 직교화해 업데이트 방향으로 쓰는 Optimizer(옵티마이저)다. DeepSeek-V4도 Muon을 썼다(<a href="../deepseek-v4-architecture/index.html#muon">Part 4</a>). Qwen3.8-Next의 설정은 다음과 같다<span class="cite" data-cite="qwen38"></span>.
+</p>
+<ul>
+    <li><b>직교화</b>: Nesterov Momentum(\(\mu=0.95\))을 직교화하고, \(A\times B\) 행렬의 업데이트에 \(0.2\sqrt{\max(A,B)}\)를 곱해 업데이트 RMS가 행렬 모양과 무관하게 한다<span class="cite" data-cite="moonlight"></span>. Newton–Schulz 계수는 Polar Express<span class="cite" data-cite="polar"></span>의 단계별 일정을 쓰고, 반복은 8번이다. 더 정확한 직교화가 Stress Test에서 Gradient Norm Spike의 크기와 빈도를 줄였기 때문이다.</li>
+    <li><b>Muon을 쓰는 곳</b>: 실제로 선형 사상 역할을 하는 2차원 가중치. Attention의 q/k/v·출력 투영, GDN의 입출력 투영, Routed·Shared Expert의 fc1/fc2, N-gram 층의 Key/Value 투영.</li>
+    <li><b>AdamW로 남긴 곳</b>: 입력 Embedding과 출력 Head. MoE Router는 Muon이 초반 요동을 키워 불안정해졌고, 나중에 써도 이득이 없었다. 보고서는 Router의 출력 차원 하나하나가 Expert 하나의 점수라 서로 독립적이고, 직교화가 활용할 공유 선형 구조가 없기 때문이라고 추측한다. GR의 저랭크 투영(아주 길쭉한 모양)과 Output Gate도 AdamW가 같거나 나았다. N-gram 테이블은 Weight Decay 없는 Adam이다.</li>
+    <li><b>합쳐 둔 파라미터 쪼개기</b>: Megatron-LM은 qkv 투영, SwiGLU의 fc1, GDN 입력 투영을 하나의 행렬로 저장한다. 이를 통째로 직교화하면 서로 무관한 블록의 특이 방향이 섞이고, 크기 보정도 잘못된 모양으로 계산된다. 그래서 직교화 전에 쪼갠다. qkv와 GDN 입력 투영을 Head 단위로 쪼개면 Loss와 벤치마크가 모두 좋아졌다.</li>
+</ul>
+<p>
+    공학적 비용도 있다. Newton–Schulz는 행렬 전체를 한 번에 봐야 하는데, Tensor Parallel에서는 어떤 Rank도 전체 행렬을 갖지 않고, 비용이 짧은 쪽 차원의 세제곱에 비례해 원소 수로 균등 분할하면 일부 Rank가 늦어진다. 보고서는 이를 위해 추정 FLOPs로 파라미터를 재배치하는 Canzona라는 프레임워크를 만들었고, 쪼갠 뒤 생기는 수백 개의 작은 커널은 CUDA Graph로 묶었다.
+</p>
+
+<h3 id="hp"><a href="#hp">Scaling Law 다시 맞추기</a></h3>
+
+<p>
+    Qwen은 이전 세대부터 학습률 \(\eta\)와 Batch Size \(B\)의 Scaling Law를 맞춰 써 왔다. 그런데 최적값은 아키텍처와 Optimizer에 의존한다. 새 구조와 Muon이 이전 Qwen3.5 레시피에서 눈에 띄게 안정적으로 학습되자, 더 공격적인 설정의 여지가 있다고 보고 법칙을 다시 맞췄다.
+    새 법칙은 <b>훨씬 큰 Batch Size와 학습률</b>, 그리고 모델 크기에 따라 더 천천히 줄어드는 학습률을 예측했다<span class="cite" data-cite="qwen38"></span>.
+</p>
+<p>
+    검증 설계가 인상적이다. 두 예측을 각자의 효과가 가장 잘 드러나는 조건에서 따로 검증했다. Batch Size는 <em>작은 모델을 아주 많은 토큰으로</em>(지나치게 큰 Batch의 손해가 드러나는 조건), 학습률은 <em>큰 모델을 제한된 토큰으로</em>(불안정성이 주된 위험인 조건) 시험했다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/q-fig8-batch.png" alt="Batch size on a 4T-token budget"></div>
+    <figcaption><span class="fignum"></span>4T 토큰 예산에서 Batch Size 검증(20층 10.8B-A0.89B MoE). (a) 이전 레시피 \(B=12.6\)M(점선)에서 예측 최적 \(B=25.2\)M로 가면 최종 Loss가 \(7.2\times10^{-3}\) 좋아지고, 1.5배인 37.7M은 \(4.3\times10^{-4}\) 나빠질 뿐이다. 예측값 아래로는 Loss가 가파르게 오르고 위로는 평평하다. (b) 6.3M에서 25.2M까지 Batch를 늘려 가는 Warmup은 처음부터 25.2M을 쓴 것보다 낫지 않으면서 Optimizer Step이 18.8% 더 든다.
+    <span class="src">원 논문 Figure 8 캡처 — Qwen Team, 2026, <i>On the Design of Qwen3.8-Next Architecture</i>, p.17</span></figcaption>
+</figure>
+
+<p>
+    <b>Batch-size Warmup(배치 크기 웜업)이 필요 없어졌다</b>는 결과는 관행에 반한다. 큰 학습에서는 보통 초반에 작은 Batch로 시작해 늘려 간다. 학습 초기에는 Critical Batch Size<span class="cite" data-cite="critbatch"></span>가 작아 큰 Batch가 비효율적이고, 작은 Batch가 초반을 안정시키기 쉽다는 이유에서다.
+    보고서는 Muon이 큰 Batch에서도 데이터 효율을 유지한다는 점, MoE에서는 큰 Batch가 모든 Expert에 충분하고 다양한 토큰을 준다는 점을 들어 이 관행을 다시 시험했다. 두 가지 Warmup 변형(학습률 유지, 학습률 낮춤) 모두 상수 Batch보다 \(2.5\times10^{-4}\), \(3.5\times10^{-4}\) 나빴고(실행 간 편차 이내), 모든 실행이 안정적이었다.
+    메커니즘도 설명한다. Warmup 구간에서는 작은 Batch의 Gradient 잡음 때문에 Loss가 높고, 목표 Batch에 도달한 직후 더 많이 밟은 Step 덕에 잠시 앞서지만, 학습률이 줄며 그 이점이 사라진다.
+</p>
+<p>
+    학습률 예측은 48층 156B-A7B MoE에서 419B 토큰으로 검증했다. 예측 최적(\(B=8.4\)M, \(\eta=1.76\times10^{-3}\))과 그 주변(\(\eta\div\sqrt2\), \(\eta\times\sqrt2\), Batch 25% 증가)의 최종 Loss 차이는 \(7\times10^{-4}\) 안으로 잡음 수준이었고, 이전 레시피(\(B=4.2\)M, \(\eta=6.8\times10^{-4}\))는 \(7.8\times10^{-3}\) 뒤졌다.
+    최적점은 “평평한 그릇의 바닥”에 있다. 벤치마크 평균은 예측 최적 60.55, 이전 레시피 56.41이었다(Table 10). 최대 Pre-clip Gradient Norm은 예측 최적에서 Clip 임계의 28%, 이전 레시피에서 51%였다<span class="cite" data-cite="qwen38"></span>.
+</p>
+
+<h3 id="stress"><a href="#stress">Stress Test</a></h3>
+
+<p>
+    수조 파라미터, 수십조 토큰 규모에서는 작은 실험에서 없던 불안정성이 나타난다. 예를 들어 긴 학습은 최대 학습률 근처에서 훨씬 많은 Step을 보내고, 그만큼 Loss Spike(손실 급등)나 발산의 기회가 늘어난다.
+    보고서는 학습률을 높이면 작은 모델에서도 대규모 불안정성을 재현할 수 있다는 관찰<span class="cite" data-cite="wortsman2023"></span>을 이용해 Stress Test(스트레스 테스트)를 설계했다. 학습률을 최적값의 2배·4배로 <em>감소 없이 고정</em>하고, 28층 25B-A3B MoE를 학습한다<span class="cite" data-cite="qwen38"></span>.
+</p>
+<p>
+    기준은 명확하다. 새 레시피는 이미 대규모로 성공한 이전 Qwen3.5 구조(AdamW)보다 같은 스트레스에서 적어도 그만큼 안정적이어야 한다. 측정은 세 가지다. Loss Spike(201-step 이동 중앙값보다 0.1 넘게 튄 Step), Pre-clip Gradient Norm의 p99.9와 Clip 임계(0.5) 초과 횟수, 그리고 블록별 최대 활성값이다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/q-fig10-stress.png" alt="Training loss under stress"></div>
+    <figcaption><span class="fignum"></span>상수 학습률 Stress Test의 학습 Loss. 파랑은 Qwen3.5 구조 + AdamW, 주황은 같은 구조 + Muon, 초록은 Muon + GR이다. (a) 최적의 2배에서 AdamW는 Spike가 생기기 시작한다(10k step당 4.3회, Muon은 0.2회). (b) 4배에서 AdamW는 10k step당 183회 Spike가 나고 19,932 step 중 213번 Clip 임계를 넘는다. 두 Muon 설정은 한 번도 넘지 않고, GR을 더한 쪽은 Spike가 0이다.
+    <span class="src">원 논문 Figure 10 캡처 — Qwen Team, 2026, <i>On the Design of Qwen3.8-Next Architecture</i>, p.19</span></figcaption>
+</figure>
+
+<p>
+    실제 학습 설정에서도 같은 결과가 재현되었다. 같은 데이터 순서와 학습률 일정으로 Qwen3.5 구조 + Muon, 여기에 GR을 더한 것, 그리고 최종 Qwen3.8-Flash-Next 레시피의 처음 276B 토큰을 비교하면, GR이 Loss를 0.026, 나머지 레시피가 다시 0.032 낮춰 합계 0.058을 줄였다.
+    Muon만 쓴 실행은 Gate가 있는 두 실행보다 Gradient Norm 중앙값이 약 2배, p99.9가 4.2배였고, Clip 임계를 넘은 유일한 실행이었다. 결국 최종 모델은 전체 학습 동안 Loss Spike 하나 없이 진행되었고, qk-clip이나 SwiGLU-clip 같은 명시적 억제 장치도 필요 없었다고 보고서는 적는다<span class="cite" data-cite="qwen38"></span>.
+    DeepSeek-V4가 Query·KV RMSNorm으로 QK-Clip 없이 Muon을 썼던 것(<a href="../deepseek-v4-architecture/index.html#details">Part 4</a>)과 같은 방향의 결론이다.
+</p>
+
+<h3 id="gate-role"><a href="#gate-role">Gate가 하는 일</a></h3>
+
+<p>
+    안정성 여유가 어디서 오는지 가르기 위해, 보고서는 Optimizer와 구조를 고정하고 GatedNorm만 켜고 끄는 한 쌍의 실험을 했다(AdamW, 최적의 3배 학습률). Gate를 켜면 Spike는 10k step당 32.0회에서 3.2회로, Clip 초과는 256회에서 20회로 줄었다.
+    Gate가 없는 기준선의 학습률을 1배, 2배, 3배로 올리면 활성값 Outlier(이상치)는 학습률에 거의 비례해 커지고, Spike는 그보다 훨씬 빠르게 늘었다. 그리고 가장 높은 학습률에서 Gate를 켠 모델의 Outlier 수준은 가장 낮은 학습률의 기준선보다도 낮았다<span class="cite" data-cite="qwen38"></span>.
+</p>
+<p>
+    보고서의 해석은 이렇다. 높은 학습률로 학습하려면 신호의 크기를 다시 맞추는 <b>재조정(rescaling) 메커니즘</b>이 필요하다. 명시적인 Gate가 없으면 네트워크는 활성값 Outlier를 키우는 방식으로 이를 스스로 만들어 내고, 그 결과 취약해진다. 곱셈형 Gate는 같은 재조정을 직접 제공해 학습을 안정시킨다<span class="cite" data-cite="qiu2026,gatedattn"></span>.
+    이 대목은 해석 가능성 연구에서 자주 보이는 거대 활성값이나 Attention Sink 같은 현상을, 학습 역학 쪽에서 설명하려는 시도로도 읽힌다. Part 8에서 다시 다룬다.
+</p>
+<p>
+    마지막으로 세 축이 어떻게 맞물리는지가 보인다. GR의 Gate가 안정성 여유를 만들고, 그 여유가 최적 학습률과 Batch Size를 위로 옮기며, 더 큰 Batch는 처리량을, 더 큰 학습률은 수렴을 개선한다. 보고서 결론의 표현을 빌리면 아키텍처, 효율, 최적화는 하나로 연결된 시스템이다.
+</p>
+
+<hr>
+
+<h2 id="part7"><a href="#part7">Part 7: 세 축이 엇갈릴 때</a></h2>
+
+<p>
+    지금까지 본 결정들을 한곳에 모았다. 각 후보를 누르면 세 축에서의 결과와 최종 결정이 나온다. 빨간 테두리는 축 사이에 불일치가 있었던 후보다.
+</p>
+
+<figure class="figure l-page" id="fig-axes">
+    <div class="viz-head"><span class="pill">Interactive</span> 세 축 평가 보드: 후보 변경마다 품질, 비용, 안정성</div>
+    <div id="axes-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>모든 수치는 보고서의 표(Table 1–10)와 본문에서 <span class="tag-exact">옮겨 적은 값</span>이다. 실험마다 모델 규모와 학습 토큰이 다르므로(25B-A3B, 35B-A3B, 156B-A7B 등) 서로 다른 후보의 숫자를 직접 비교해서는 안 된다. N-gram과 Residual 후보에서는 Loss와, 첫 열(기준선) 대비 벤치마크 평균의 변화를 나란히 그린다. N-gram 표의 평균은 보고서에 없는 값으로, 이 글에서 표의 벤치마크 열을 단순 평균해 계산했다.</figcaption>
+</figure>
+
+<p>
+    불일치는 세 종류로 나뉜다.
+</p>
+<ol>
+    <li><b>Loss는 좋아지는데 정확도는 따라오지 않는다.</b> N-gram 어휘 확장(Table 8, 9). Loss는 단조 감소, 벤치마크는 포화.</li>
+    <li><b>Loss는 거의 그대로인데 정확도가 오른다.</b> 데이터 의존 Residual 읽기·쓰기(Table 5). Loss −0.002, 평균 +1.98.</li>
+    <li><b>사전학습에서는 무해한데 나중에 문제가 된다.</b> Sparse Read(Post-Training 후 품질 저하), NoPE(Post-Training 후 끝없는 생성).</li>
+</ol>
+<p>
+    세 번째 종류가 가장 위험하다. 사전학습 Loss와 벤치마크가 모두 “괜찮다”고 말하는데 틀린 결정이기 때문이다. 보고서는 결론에서, 어느 한 축이라도 평가 루프에서 빠졌다면 무해해 보이는 지름길(Sparse Write, 불필요해 보이는 위치 인코딩, 이득 없는 Batch Warmup)을 받아들였을 것이라고 정리한다.
+    그리고 앞으로의 가장 큰 병목을 <em>평가 처리량</em>으로 꼽는다. Post-Training 이후의 순위를 믿을 만하게 예측하는 값싼 중간 규모 실험이 있다면 설계 공간을 훨씬 넓게 탐색할 수 있다는 것이다<span class="cite" data-cite="qwen38"></span>.
+</p>
+<p>
+    이 결론은 시리즈의 앞선 글들과 맞물린다. <a href="../scaling-laws/index.html">Part 2</a>에서 Loss가 계획의 기준이 될 수 있었던 것은, 같은 구조 안에서 크기와 데이터만 바꿀 때 Loss와 능력이 대체로 함께 움직였기 때문이다. 구조 자체를 바꾸면 그 가정이 깨질 수 있다. N-gram 테이블처럼 특정 종류의 토큰을 잘 맞히게 하는 변경은 평균 Loss를 많이 줄이면서도 능력은 조금만 바꿀 수 있다.
+    <a href="../grokking/index.html">Part 3</a>의 교훈은 반대 방향에서 같은 이야기를 한다. 지표의 급변이 내부의 급변을 뜻하지 않듯, 지표가 멈췄다고 내부가 멈춘 것도 아니다. Loss는 평균이고 벤치마크는 문턱이 있는 지표다. 둘 중 어느 것도 모델 안에서 무엇이 바뀌었는지 직접 말해 주지 않는다.
+</p>
+
+<hr>
+
+<h2 id="part8"><a href="#part8">Part 8: 해석 가능성의 관점에서</a></h2>
+
+<p>
+    이 사이트의 Interpretability 글들은 대부분 “Residual Stream 하나에 여러 층이 읽고 쓰는 Transformer”를 전제로 한다. Qwen3.8-Next는 그 전제의 여러 곳을 건드린다. 여기서는 확실히 말할 수 있는 것과 추측을 구분해 정리한다.
+</p>
+
+<p>
+    <b>1. 하나의 통신 채널에서 네 개의 누산기로.</b> <a href="../circuits-framework/index.html#residual">회로 프레임워크</a>는 Residual Stream을 모든 층이 선형 사상으로 읽고 쓰는 공용 통신 채널로 본다. 그래서 층 \(u\)가 \(W_O^u\)로 쓰고 층 \(v\)가 \(W_I^v\)로 읽으면 둘 사이에 입력과 무관한 가상 가중치 \(W_I^v W_O^u\)가 생긴다.
+    GR에서 Stream은 여전히 <em>더하기</em>로만 쌓인다. 이것은 확실하다(\(H_{\text{res}}\)가 없으므로). 그러나 두 층 사이의 연결은 이제 \(W_I^v\,\mathrm{diag}\big(\tfrac{1}{n_r}\sum_c G^{(v)}_c\odot\gamma_c\, s^{(u)}_c/\mathrm{rms}(R^{(v)}_c)\big)\,W_O^u\) 꼴이 된다. 가운데의 대각 행렬이 토큰마다 달라지므로, 가상 가중치는 더 이상 고정된 행렬이 아니다.
+</p>
+<p>
+    <b>2. 그래도 분해는 정확하다. 단, 고정해야 할 것이 늘어난다.</b> <a href="../attribution-graphs/index.html#local">Attribution Graph</a>는 프롬프트 하나에 대해 Attention 패턴과 정규화의 분모를 실제 값으로 고정해 나머지를 선형으로 만든다. GR에서는 Gate \(G\), 쓰기 세기 \(s\), Branch별 RMS를 같은 방식으로 고정하면 된다. 보고서의 Figure 7 분석이 정확히 이 방법이다. 따라서 이 계열의 도구는 GR 모델로 옮겨 갈 수 있고, 보고서가 오히려 그 첫 사례를 보여 준 셈이다.
+    여기서 \(H_{\text{res}}\)를 없앤 결정이 결정적이다. Branch끼리 섞는 행렬이 있었다면 한 층의 기여는 이후 모든 층의 섞기 행렬 곱을 거쳐 전달되므로, 경로마다의 장부 정리가 훨씬 복잡해진다. 보고서가 이 성질을 효율·안정성 이유로 택하면서 “정보 흐름을 따라가기 쉽다”는 이점도 함께 언급한 것은 흥미롭다.
+</p>
+<p>
+    <b>3. Privileged Basis(특권 기저)가 생길 수 있다 (추측).</b> 회로 프레임워크는 Residual Stream에 특권 기저가 없다고 본다. 모든 읽기·쓰기가 선형이라 Stream 전체를 회전시켜도 모델이 같기 때문이다. 하지만 GR의 읽기는 채널별 Gate와 채널별 이득 \(\gamma\)를 곱한다. 이런 원소별 연산은 회전 대칭을 깨므로, GR 모델의 Residual 좌표에는 의미가 생길 수 있다.
+    Pre-Norm의 RMSNorm 이득도 이미 이 대칭을 일부 깨지만, 데이터 의존 Gate는 그보다 강한 원소별 비선형이다. 실제로 Feature가 좌표축에 더 정렬되는지는 검증된 적이 없다.
+</p>
+<p>
+    <b>4. Feature 사전은 어디에 걸어야 하나 (추측).</b> <a href="../sparse-autoencoders/index.html">Sparse Autoencoder</a>는 보통 특정 층의 Residual Stream 벡터에 학습한다. GR 모델에는 그런 벡터가 하나가 아니라 넷이다(\(4\times d\)). 각 Sublayer가 실제로 보는 것은 Gate를 거친 평균 \(x\)이므로 Transcoder의 입력으로는 \(x\)가 자연스럽지만, “이 층의 Residual에 무엇이 들어 있나”를 물으려면 네 Branch를 이어 붙이거나 Branch마다 따로 봐야 한다.
+    Figure 7에서 한 Branch가 0번 층의 출력을 10층 넘게 보관한다는 결과는, <a href="../crosscoders/index.html#persistent">Crosscoder</a> 글에서 본 여러 층에 걸쳐 지속되는 Feature가 GR 모델에서는 특정 Branch에 몰려 있을 수 있음을 시사한다.
+</p>
+<p>
+    <b>5. Attention 패턴이 있는 층은 네 층에 하나 (확실 + 추측).</b> <a href="../attention-qk/index.html">QK 회로</a>나 Induction Head 분석은 Attention 패턴을 들여다보는 도구다. 이 모델에서 그런 패턴이 있는 층은 1/4뿐이고, 그마저 Indexer가 고른 토큰으로 제한된다(확실). GDN 층의 정보 이동은 \(S_t\)라는 연관 기억을 통해 일어나며, 어떤 Key-Value 연관이 저장되어 있는지가 새로운 분석 대상이 된다.
+    보고서는 장거리 경로가 Softmax Attention 층에 도착한다는 것을 보였으므로, 정확한 토큰 단위 검색에 관한 회로는 전역 Attention 층에 모일 가능성이 높다(추측).
+</p>
+<p>
+    <b>6. Backbone 밖의 51B (추측).</b> <a href="../circuits-framework/index.html#zero-layer">회로 프레임워크의 0층 모델</a>은 Embedding과 Unembedding만으로 Bigram 통계를 표현한다. 일반 모델의 앞쪽 층은 여러 토큰에 걸친 단어나 구를 다시 조립하는 일을 하는 것으로 알려져 있다.
+    N-gram 테이블은 이런 국소 통계를 계산 대신 <em>조회</em>로 직접 공급한다. 그렇다면 앞쪽 층의 일부 Feature가 테이블로 “외주”되었을 수 있고, 그 기여는 Attribution Graph에서 계산이 아니라 입력 Embedding 같은 잎 노드로 나타날 것이다.
+    또 해시 충돌 때문에 테이블의 한 행에는 서로 무관한 여러 n-gram이 함께 저장된다. 여러 Head와 Contextual Gating이 이를 갈라내는 구조는 <a href="../sparse-autoencoders/index.html#part1">Superposition(중첩)</a>을 설계로 받아들인 것처럼 보인다.
+</p>
+<p>
+    <b>7. Outlier와 Sink.</b> Part 6의 결론, 즉 Gate가 없으면 네트워크가 활성값 Outlier로 크기를 재조정한다는 해석<span class="cite" data-cite="qiu2026"></span>은 해석 가능성 쪽에서 관찰되는 거대 활성값과 Attention Sink에 학습 역학적인 이유를 붙인다. 이것이 맞다면 GR 모델에서는 이런 현상이 약해져야 하고, 실제로 보고서는 GR이 Residual 최대값을 모든 깊이에서 크게 낮춘다고 보고한다. 해석 도구 입장에서는 Outlier 차원 때문에 생기던 여러 골칫거리가 줄어들 수 있다(추측).
+</p>
+
+<hr>
+
+<h2 id="part9"><a href="#part9">Part 9: 결과와 세 연구실 비교</a></h2>
+
+<figure class="paper-capture">
+    <div class="capture" style="max-width: 640px; margin: 0 auto;"><img src="paper-figures/q-table11-results.png" alt="Base model comparison"></div>
+    <figcaption><span class="fignum"></span>Base 모델 비교. Qwen3.8-Flash-Next(125B, 활성 6B, N-gram 51B)는 Qwen3.8-27B(Dense)를 14개 벤치마크 모두에서 앞서고, Qwen3.7-Plus(397B, 활성 17B)를 8개에서 앞선다. 뒤지는 6개 중 차이가 가장 큰 것은 MultiPL-E(79.09 대 81.68)다.
+    <span class="src">원 논문 Table 11 캡처 — Qwen Team, 2026, <i>On the Design of Qwen3.8-Next Architecture</i>, p.23</span></figcaption>
+</figure>
+
+<p>
+    이제 이 시리즈에서 다룬 세 연구실의 2026년 모델을 나란히 놓을 수 있다. DeepSeek-V4와 MiniMax-M4의 항목은 <a href="../deepseek-v4-architecture/index.html">Part 4</a>와 <a href="../minimax-pipeline/index.html#part4">Part 6</a>의 정리를 따랐다.
+</p>
+<table>
+    <thead><tr><th></th><th>DeepSeek-V4-Pro</th><th>MiniMax-M4</th><th>Qwen3.8-Flash-Next</th></tr></thead>
+    <tbody>
+        <tr><td>규모</td><td>1.6T / 49B 활성</td><td>2.74T / 66B 활성</td><td>125B / 6B 활성 + N-gram 51B</td></tr>
+        <tr><td>Token Mixing</td><td>CSA와 HCA를 층마다 교대</td><td>모든 층 MSA2</td><td>GDN 3 : 전역 1 (전역 층은 CPT에서 QSA로)</td></tr>
+        <tr><td>Sparse의 대상</td><td>압축한 KV 항목</td><td>원래 토큰 (Index Key 압축)</td><td>원래 토큰 (Indexer Key 압축)</td></tr>
+        <tr><td>Residual</td><td>mHC, 4줄, 표현력은 \(H_{\text{res}}\)(이중 확률)</td><td>표준 Residual</td><td>GR, 4줄, 표현력은 채널별 읽기, \(H_{\text{res}}\) 없음</td></tr>
+        <tr><td>Backbone 밖 용량</td><td>—</td><td>—</td><td>Host 메모리의 N-gram 테이블</td></tr>
+        <tr><td>Optimizer</td><td>Muon + AdamW</td><td>Muon + AdamW</td><td>Muon(NS 8 step) + AdamW(Router, GR 투영 등)</td></tr>
+        <tr><td>안정화</td><td>Query·KV RMSNorm, QK-Clip 불필요</td><td>(이 시리즈에서 다루지 않음)</td><td>Gate(GR·GDN·Attention), qk-clip·SwiGLU-clip 불필요</td></tr>
+    </tbody>
+</table>
+<p>
+    공통점이 먼저 보인다. 세 곳 모두 1M 문맥을 위해 Attention을 Sparse나 압축 쪽으로 바꿨고, Muon을 채택했다. DeepSeek과 Qwen은 같은 폭 4로 Residual을 넓혔다.
+    차이는 표현력을 <em>어디에</em> 쓰느냐에 있다. DeepSeek-V4는 KV Cache를 저장 단계에서 줄이고 Residual의 표현력을 Branch 섞기에 썼다. Qwen은 저장을 GDN에 맡기고 Sparse Attention을 읽기 절약에 썼으며, Residual의 표현력은 읽기에 썼다. 그리고 계산하지 않는 용량(N-gram 테이블)이라는 새로운 축을 하나 더했다.
+    모델 규모도 결이 다르다. 다른 두 곳이 조 단위 파라미터의 플래그십을 다룬 반면, Qwen의 이 보고서는 활성 6B짜리 모델로 이전 플래그십을 따라잡는 효율의 문제를 다룬다.
+</p>
+
+<hr>
+
+<h2 id="conclusion"><a href="#conclusion">Conclusion</a></h2>
+
+<p>
+    Qwen3.8-Next 보고서의 가장 큰 기여는 새로운 부품 하나라기보다 <b>평가 방식</b>이다. 부품을 바꿀 때마다 품질(Loss와 벤치마크를 함께), 비용(학습·Prefill·Decode를 각각), 최적화(Hyperparameter와 안정성)를 따로 재고, 셋이 엇갈리는 지점을 기록했다.
+    그 결과 Loss만 봤다면 버렸을 변경(데이터 의존 Residual 읽기)을 살리고, Loss만 봤다면 받아들였을 변경(Sparse Read, NoPE, Batch Warmup)을 거절했다. 그리고 Gate 하나가 안정성 여유를 만들고, 그 여유가 Hyperparameter를 옮기고, 그것이 처리량과 수렴을 바꾸는 연쇄를 보여 주었다.
+</p>
+<p>
+    시리즈 안에서 이 글의 자리는 다음과 같다.
+</p>
+<ul>
+    <li><a href="../transformer-gpt2/index.html"><b>Part 1</b></a>: Attention과 Residual Stream의 기본. 이 글의 GDN은 Attention을 고정 크기 기억으로, GR은 Residual Stream을 네 줄로 바꾼다.</li>
+    <li><a href="../scaling-laws/index.html"><b>Part 2</b></a>: Loss를 계획의 기준으로 쓰는 Scaling Law. Qwen은 Hyperparameter 예측에는 여전히 이를 쓰지만, 구조를 고를 때는 Loss만으로 결정하지 않는다.</li>
+    <li><a href="../grokking/index.html"><b>Part 3</b></a>: 지표와 내부 변화는 다르다. Loss와 벤치마크의 불일치는 같은 교훈의 실무 버전이다.</li>
+    <li><a href="../deepseek-v4-architecture/index.html"><b>Part 4</b></a>: DeepSeek-V4의 CSA/HCA, mHC, Muon. 이 글의 QSA, GR, Muon 설정과 바로 비교된다.</li>
+    <li><a href="../deepseek-v4-post-training/index.html"><b>Part 5</b></a>: Post-Training. 이 글의 “늦게 드러나는 불일치”는 Post-Training을 거쳐야 보이는 문제들이다.</li>
+    <li><a href="../minimax-pipeline/index.html"><b>Part 6</b></a>: MiniMax의 Lightning Attention Hybrid와 MSA. GDN Hybrid는 같은 질문에 대한 Qwen의 답이다.</li>
+    <li><b>Part 7</b> (이 글): 하나의 설계 문제로서의 아키텍처.</li>
+</ul>
+<p>
+    해석 가능성 쪽에서 보면, 이 모델은 지금까지의 도구가 당연하게 여긴 것들, 즉 하나의 Residual Stream, 모든 층에 있는 Attention 패턴, 모든 파라미터가 Backbone 안에 있다는 전제를 하나씩 바꾼다.
+    다행히 보고서 자신이 보여 주었듯, Branch를 섞지 않는 설계 덕분에 정확한 경로 분해는 여전히 가능하다. 다음 세대의 해석 도구가 넓어진 Residual과 Backbone 밖의 기억을 어떻게 다룰지는 <a href="../circuits-framework/index.html">회로 프레임워크</a>에서 <a href="../attribution-graphs/index.html">Attribution Graph</a>까지 이어지는 흐름의 다음 질문이 될 것이다.
+</p>
+
+</d-article>
+
+<d-appendix>
+    <h3>Footnotes</h3>
+    <ol id="footnote-list"></ol>
+
+    <h3>References</h3>
+    <ol id="reference-list"></ol>
+
+    <h3>원 논문 캡처에 대하여</h3>
+    <p>이 글에 실린 논문 그림과 표는 모두 원 논문의 arXiv PDF(Qwen3.8-Next 보고서 arXiv:2608.30320, Gated DeltaNet arXiv:2412.06464)를 내려받아 macOS PDFKit으로 3배 해상도 렌더링한 뒤, 캡션이 포함되도록 해당 영역을 잘라낸 것이다. 그림의 내용은 수정하지 않았다. 인터랙티브 그림은 이 글을 위해 새로 만든 것이며, 원 논문의 그림을 재사용하지 않았다.</p>
+
+    <h3>Citation Information</h3>
+    <pre class="citation-block">@article{kim2026qwennext,
+  title  = {Qwen3.8-Next의 아키텍처 설계: Loss, 효율, 안정성을 한 문제로 풀기},
+  author = {Kim, Taeyeong},
+  year   = {2026},
+  note   = {Interpretability Thread, LLM Part 7}
+}</pre>
+</d-appendix>
+
+<script src="refs.js?v=1"></script>
+<script src="../../assets/thread.js?v=3"></script>
+<script src="figures.js?v=3"></script>
+</body>
+</html>
