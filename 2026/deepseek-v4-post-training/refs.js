@@ -1,0 +1,22 @@
+window.REFS = {
+  deepseekv4: { title: "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence", authors: "DeepSeek-AI", venue: "arXiv:2606.19348, 2026", url: "https://arxiv.org/abs/2606.19348" },
+  deepseekv32: { title: "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models", authors: "DeepSeek-AI", venue: "arXiv:2512.02556, 2025", url: "https://arxiv.org/abs/2512.02556" },
+  ouyang2022: { title: "Training Language Models to Follow Instructions with Human Feedback", authors: "L. Ouyang, J. Wu, X. Jiang, D. Almeida, C.L. Wainwright, P. Mishkin, et al.", venue: "NeurIPS, 2022", url: "https://arxiv.org/abs/2203.02155" },
+  christiano2017: { title: "Deep Reinforcement Learning from Human Preferences", authors: "P. Christiano, J. Leike, T.B. Brown, M. Martic, S. Legg, D. Amodei", venue: "NeurIPS, 2017", url: "https://arxiv.org/abs/1706.03741" },
+  stiennon2020: { title: "Learning to Summarize from Human Feedback", authors: "N. Stiennon, L. Ouyang, J. Wu, D.M. Ziegler, R. Lowe, C. Voss, A. Radford, D. Amodei, P. Christiano", venue: "NeurIPS, 2020", url: "https://arxiv.org/abs/2009.01325" },
+  schulman2017: { title: "Proximal Policy Optimization Algorithms", authors: "J. Schulman, F. Wolski, P. Dhariwal, A. Radford, O. Klimov", venue: "arXiv:1707.06347, 2017", url: "https://arxiv.org/abs/1707.06347" },
+  schulman2015: { title: "High-Dimensional Continuous Control Using Generalized Advantage Estimation", authors: "J. Schulman, P. Moritz, S. Levine, M. Jordan, P. Abbeel", venue: "ICLR, 2016", url: "https://arxiv.org/abs/1506.02438" },
+  rafailov2023: { title: "Direct Preference Optimization: Your Language Model is Secretly a Reward Model", authors: "R. Rafailov, A. Sharma, E. Mitchell, S. Ermon, C.D. Manning, C. Finn", venue: "NeurIPS, 2023", url: "https://arxiv.org/abs/2305.18290" },
+  shao2024: { title: "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models", authors: "Z. Shao, P. Wang, Q. Zhu, R. Xu, J. Song, X. Bi, H. Zhang, M. Zhang, Y.K. Li, Y. Wu, D. Guo", venue: "arXiv:2402.03300, 2024", url: "https://arxiv.org/abs/2402.03300" },
+  deepseekr1: { title: "DeepSeek-R1 Incentivizes Reasoning in LLMs through Reinforcement Learning", authors: "DeepSeek-AI", venue: "Nature 645, 633–638, 2025 (arXiv:2501.12948)", url: "https://arxiv.org/abs/2501.12948" },
+  liu2025grm: { title: "Inference-Time Scaling for Generalist Reward Modeling", authors: "Z. Liu, P. Wang, R. Xu, S. Ma, C. Ruan, P. Li, Y. Liu, Y. Wu", venue: "arXiv:2504.02495, 2025", url: "https://arxiv.org/abs/2504.02495" },
+  hinton2015: { title: "Distilling the Knowledge in a Neural Network", authors: "G. Hinton, O. Vinyals, J. Dean", venue: "NIPS Deep Learning Workshop, 2015", url: "https://arxiv.org/abs/1503.02531" },
+  kim2016: { title: "Sequence-Level Knowledge Distillation", authors: "Y. Kim, A.M. Rush", venue: "EMNLP, 2016", url: "https://arxiv.org/abs/1606.07947" },
+  gu2024: { title: "MiniLLM: Knowledge Distillation of Large Language Models", authors: "Y. Gu, L. Dong, F. Wei, M. Huang", venue: "ICLR, 2024", url: "https://arxiv.org/abs/2306.08543" },
+  agarwal2024: { title: "On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes", authors: "R. Agarwal, N. Vieillard, Y. Zhou, P. Stanczyk, S. Ramos, M. Geist, O. Bachem", venue: "ICLR, 2024", url: "https://arxiv.org/abs/2306.13649" },
+  lu2025: { title: "On-Policy Distillation", authors: "K. Lu, Thinking Machines Lab", venue: "Thinking Machines Lab: Connectionism, 2025 (doi:10.64434/tml.20251026)", url: "https://thinkingmachines.ai/blog/on-policy-distillation/" },
+  rouhani2023: { title: "Microscaling Data Formats for Deep Learning", authors: "B.D. Rouhani, R. Zhao, A. More, M. Hall, A. Khodamoradi, S. Deng, et al.", venue: "arXiv:2310.10537, 2023", url: "https://arxiv.org/abs/2310.10537" },
+  jacob2018: { title: "Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference", authors: "B. Jacob, S. Kligys, B. Chen, M. Zhu, M. Tang, A. Howard, H. Adam, D. Kalenichenko", venue: "CVPR, 2018", url: "https://arxiv.org/abs/1712.05877" },
+  bengio2013: { title: "Estimating or Propagating Gradients Through Stochastic Neurons for Conditional Computation", authors: "Y. Bengio, N. Léonard, A. Courville", venue: "arXiv:1308.3432, 2013", url: "https://arxiv.org/abs/1308.3432" },
+  bradley1952: { title: "Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons", authors: "R.A. Bradley, M.E. Terry", venue: "Biometrika 39(3/4), 1952" }
+};

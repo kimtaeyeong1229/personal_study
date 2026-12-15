@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek-V4로 읽는 현대 LLM 아키텍처와 Pre-Training</title>
+<link rel="stylesheet" href="../../assets/thread.css?v=3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="figures.css?v=2">
+</head>
+<body>
+
+<div class="article-header">
+    <a class="logo" href="../../index.html" aria-label="Home">
+        <svg width="36" height="25" viewBox="0 0 36 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E"/>
+            <rect x="10.5" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E" opacity=".75"/>
+            <rect x="20" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E" opacity=".5"/>
+            <path d="M29.5 7.5 L35 12.5 L29.5 17.5" stroke="#1F1F1E" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </a>
+    <a class="home-link" href="../../index.html">Interpretability Thread</a>
+</div>
+
+<d-title>
+    <h1>DeepSeek-V4로 읽는<br>현대 LLM 아키텍처와 Pre-Training</h1>
+    <div class="hero">
+        <div id="hero-viz" class="viz-root"></div>
+        <div class="hero-hint">DeepSeek-V4의 Transformer Block 하나. 붉은 네 줄은 4배로 넓어진 Residual Stream(mHC)이다. 각 부품에 마우스를 올려 보세요. (구성 값은 논문 §4.2.1의 실제 설정)</div>
+    </div>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Taeyeong Kim</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Affiliations</h3>
+            <div>Independent Study</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 16, 2026</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px; white-space: nowrap;">LLM · Part 4;</span>
+                <span style="margin-right: 10px; white-space: nowrap;">논문 그림은 모두 원 논문 PDF에서 직접 캡처</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#introduction">Introduction</a></div>
+        <div><a href="#part1">Part 1: GPT-2에서 DeepSeek-V4까지</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#map">무엇이 그대로이고 무엇이 바뀌었나</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#lineage">계보: DeepSeekMoE에서 V4까지</a></div>
+        <div><a href="#part2">Part 2: Mixture-of-Experts</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#finegrained">잘게 쪼갠 Expert와 공유 Expert</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#routing">Router와 부하 균형</a></div>
+        <div><a href="#part3">Part 3: Attention과 KV Cache</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#kvcache">KV Cache라는 병목</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#mla">MQA, GQA, 그리고 MLA</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#dsa">DeepSeek Sparse Attention</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#csa">CSA: 압축한 뒤 고르기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#hca">HCA: 더 세게 압축하고 전부 보기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#details">작지만 중요한 장치들</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#efficiency">얼마나 줄었나</a></div>
+        <div><a href="#part4">Part 4: Residual Stream 넓히기 (mHC)</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#hc">Hyper-Connections</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#manifold">이중 확률 행렬이라는 제약</a></div>
+        <div><a href="#part5">Part 5: Multi-Token Prediction</a></div>
+        <div><a href="#part6">Part 6: Pre-Training</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#data">데이터</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#setup">모델 설정과 파라미터</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#muon">Muon Optimizer</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#schedule">학습 일정</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#stability">학습 불안정성 다루기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#eval">Base 모델 평가</a></div>
+        <div><a href="#part7">Part 7: 인프라가 구조를 결정한다</a></div>
+        <div><a href="#conclusion">Conclusion</a></div>
+    </nav>
+</d-contents>
+
+<p>
+    <a href="../transformer-gpt2/index.html">Part 1</a>에서 우리는 GPT-2가 Decoder-only Transformer(트랜스포머)와 Next-Token Prediction(다음 토큰 예측)이라는 두 가지 단순한 재료로 무엇을 할 수 있는지 보았다.
+    그로부터 7년 뒤인 2026년 4월, DeepSeek(딥시크)은 DeepSeek-V4를 공개했다<span class="cite" data-cite="deepseekv4"></span>. V4-Pro의 파라미터는 1.6T(조)이고 그중 토큰마다 49B만 계산한다. V4-Flash는 284B 중 13B를 계산한다. 두 모델 모두 1M(백만) 토큰 문맥을 지원한다.
+    GPT-2 XL(1.5B, 문맥 1,024)과 비교하면 규모는 천 배, 문맥 길이도 천 배다.
+</p>
+<p>
+    놀라운 점은 그 사이에 바뀌지 <em>않은</em> 것이다. V4도 여전히 토큰을 하나씩 예측하는 Decoder-only Transformer이고, 층마다 Attention(어텐션)과 FFN(피드포워드 신경망)을 번갈아 쌓고, Residual Stream(잔차 스트림)에 결과를 더해 나간다.
+    달라진 것은 각 부품의 <em>내부</em>다. 이 글은 DeepSeek-V4 기술 보고서를 기준점으로 삼아, GPT-2 이후 LLM(대형 언어 모델) 아키텍처가 어떤 문제를 만나 어떤 해법을 쌓아 왔는지, 그리고 그 아키텍처를 32T(조) 토큰 위에서 어떻게 Pre-Training(사전학습)했는지를 따라간다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/v4-fig1.png" alt="DeepSeek-V4 Figure 1"></div>
+    <figcaption><span class="fignum"></span>DeepSeek-V4 보고서의 첫 그림. 왼쪽은 Post-Training까지 마친 V4-Pro-Max의 벤치마크 성능이고, 이 글이 주목하는 것은 오른쪽이다. 문맥이 길어질수록 V3.2 대비 토큰 하나를 만드는 데 드는 FLOPs(위)와 누적 KV Cache(아래)의 격차가 벌어진다. 1M 토큰에서 V4-Pro는 FLOPs 3.7배, KV Cache 9.5배 감소, V4-Flash는 각각 9.8배, 13.7배 감소다.
+        <span class="src">원 논문 Figure 1 캡처 — DeepSeek-AI, 2026, <i>DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence</i>, p.1</span></figcaption>
+</figure>
+
+<p>이 글에서 다루는 내용은 다음과 같다.</p>
+<ul>
+    <li><b>지도 그리기</b> (<a href="#part1">Part 1</a>): GPT-2와 V4를 나란히 놓고, DeepSeek 모델들이 2024년부터 어떤 순서로 부품을 바꿔 왔는지 정리한다.</li>
+    <li><b>Mixture-of-Experts</b> (<a href="#part2">Part 2</a>): FFN을 수백 개의 작은 Expert(전문가)로 쪼개고, 토큰마다 일부만 계산하는 구조. Router(라우터)가 한쪽으로 쏠리지 않게 하는 방법을 직접 돌려 본다.</li>
+    <li><b>Attention과 KV Cache</b> (<a href="#part3">Part 3</a>): 1M 토큰 문맥을 가능하게 한 핵심. MQA·GQA·MLA를 거쳐 V4의 CSA와 HCA까지, &ldquo;무엇을 기억하고 무엇을 볼 것인가&rdquo;의 문제로 읽는다.</li>
+    <li><b>mHC</b> (<a href="#part4">Part 4</a>): 2015년 이후 거의 손대지 않았던 Residual Connection(잔차 연결)을 넓히고, 이중 확률 행렬로 안정화한 방법.</li>
+    <li><b>Multi-Token Prediction</b> (<a href="#part5">Part 5</a>): 다음 토큰 하나가 아니라 그다음 토큰까지 예측하게 하는 보조 목표.</li>
+    <li><b>Pre-Training</b> (<a href="#part6">Part 6</a>): 32T 토큰 데이터, Muon(뮤온) Optimizer, 학습 일정, 그리고 손실 급등(loss spike)을 다룬 두 가지 기법.</li>
+    <li><b>인프라</b> (<a href="#part7">Part 7</a>): 하드웨어와 시스템 제약이 어떻게 아키텍처 선택으로 되돌아오는지.</li>
+</ul>
+
+<div class="callout">
+    <h4>이 글을 읽는 방법</h4>
+    <p>논문에서 가져온 그림과 표는 모두 원 논문 PDF를 내려받아 캡션까지 포함해 직접 캡처했다(회색 테두리 안). <span class="pill">Interactive</span> 표시가 붙은 그림은 직접 조작할 수 있다. 그 안의 숫자에는 성격을 표시했다.
+    <span class="tag-exact">논문 수치</span>는 논문에 적힌 값 또는 그 값으로 정확히 계산한 결과다. <span class="tag-est">추정</span>은 논문의 설정값에 명시한 가정을 더해 직접 계산한 값이다. <span class="tag-ill">예시</span>는 개념 설명을 위해 만든 값이다.</p>
+</div>
+
+<h2 id="introduction"><a href="#introduction">Introduction</a></h2>
+
+<p>
+    GPT-2 이후의 아키텍처 변화를 하나의 문장으로 요약하면 이렇다. <em>계산량과 메모리를 모델의 &ldquo;크기&rdquo;와 분리하는 방법을 찾아 온 역사.</em>
+    <a href="../scaling-laws/index.html">Part 2: Scaling Laws</a>에서 다루듯, 손실은 파라미터 수와 데이터 양을 늘릴수록 예측 가능하게 줄어든다<span class="cite" data-cite="kaplan2020"></span>. 그런데 Dense Transformer에서 파라미터를 늘리면 토큰 하나를 처리하는 계산량도 똑같이 늘고, 문맥을 늘리면 Attention의 계산량과 KV Cache(키-값 캐시) 메모리가 함께 늘어난다.
+</p>
+<p>DeepSeek-V4의 핵심 부품은 이 연결 고리를 하나씩 끊는 장치로 읽을 수 있다.</p>
+<table>
+    <thead>
+        <tr><th style="width: 26%">끊고 싶은 연결</th><th style="width: 30%">DeepSeek의 해법</th><th>이 글의 위치</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>파라미터 수 ↔ 토큰당 계산량</td><td>DeepSeekMoE (Fine-grained + Shared Expert)</td><td><a href="#part2">Part 2</a></td></tr>
+        <tr><td>문맥 길이 ↔ KV Cache 메모리</td><td>MLA → CSA / HCA (시퀀스 방향 압축)</td><td><a href="#part3">Part 3</a></td></tr>
+        <tr><td>문맥 길이 ↔ Attention 계산량</td><td>DSA → CSA의 top-k 선택</td><td><a href="#part3">Part 3</a></td></tr>
+        <tr><td>Residual 폭 ↔ 은닉 차원</td><td>Hyper-Connections → mHC</td><td><a href="#part4">Part 4</a></td></tr>
+        <tr><td>토큰당 학습 신호 ↔ 데이터 양</td><td>Multi-Token Prediction</td><td><a href="#part5">Part 5</a></td></tr>
+    </tbody>
+</table>
+<p>
+    이 장치들은 각각 단독으로는 새롭지 않을 수 있다. MoE는 2017년<span class="cite" data-cite="shazeer2017"></span>, MQA는 2019년<span class="cite" data-cite="shazeer2019"></span>에 제안되었다. 중요한 것은 이것들을 1조 파라미터 규모에서 <em>안정적으로</em> 함께 학습시키는 방법이고, V4 보고서의 상당 부분은 바로 그 이야기다.
+</p>
+
+<hr>
+
+<h2 id="part1"><a href="#part1">Part 1: GPT-2에서 DeepSeek-V4까지</a></h2>
+
+<h3 id="map"><a href="#map">무엇이 그대로이고 무엇이 바뀌었나</a></h3>
+
+<p>
+    먼저 V4 전체 구조를 원 논문의 그림으로 보자. 아래에서 위로 읽으면 Part 1에서 본 GPT-2와 같은 순서다. Embedding, 반복되는 Transformer Block, Prediction Head.
+    차이는 Block 안에 있다. Attention 자리에 <b>CSA / HCA</b>가, FFN 자리에 <b>DeepSeekMoE</b>가 있고, 각 부품의 앞뒤를 <b>Pre-Block Mixing</b>, <b>Post-Block Mixing</b>, <b>Residual Mixing</b>이라는 낯선 상자들이 감싸고 있다. 그리고 Head 위에 <b>MTP Modules</b>가 하나 더 있다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/v4-fig2.png" alt="DeepSeek-V4 Figure 2"></div>
+    <figcaption><span class="fignum"></span>DeepSeek-V4의 전체 구조. 점선 상자가 \(L\)번 반복되는 Transformer Block이다. Residual Stream이 한 줄이 아니라 여러 겹의 원(○○○○)으로 그려져 있는 것에 주목하자. 이것이 mHC로 넓어진 Residual Stream이며, 이 글 맨 위의 인터랙티브 그림은 이 그림을 가로로 눕혀 다시 그린 것이다.
+        <span class="src">원 논문 Figure 2 캡처 — DeepSeek-AI, 2026, p.6</span></figcaption>
+</figure>
+
+<p>숫자로 비교하면 차이가 더 분명해진다. 아래 표의 값은 모두 각 논문에 적힌 설정이다.</p>
+
+<table>
+    <thead>
+        <tr><th style="width: 18%"></th><th>GPT-2 XL (2019)</th><th>DeepSeek-V3 (2024)</th><th>V4-Flash (2026)</th><th>V4-Pro (2026)</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>층 수 / 은닉 차원</td><td>48 / 1,600</td><td>61 / 7,168</td><td>43 / 4,096</td><td>61 / 7,168</td></tr>
+        <tr><td>전체 / 활성 파라미터</td><td>1.5B / 1.5B</td><td>671B / 37B</td><td>284B / 13B</td><td>1.6T / 49B</td></tr>
+        <tr><td>Attention</td><td>MHA, 25 heads</td><td>MLA, 128 heads</td><td>CSA + HCA, 64 heads</td><td>CSA + HCA, 128 heads</td></tr>
+        <tr><td>FFN</td><td>Dense (GELU)</td><td>MoE 1 + 256, top-8</td><td>MoE 1 + 256, top-6</td><td>MoE 1 + 384, top-6</td></tr>
+        <tr><td>Residual</td><td>1줄, Pre-LN</td><td>1줄, Pre-RMSNorm</td><td>4줄 (mHC)</td><td>4줄 (mHC)</td></tr>
+        <tr><td>문맥 길이</td><td>1,024</td><td>128K</td><td>1M</td><td>1M</td></tr>
+        <tr><td>학습 목표</td><td>Next-Token</td><td>Next-Token + MTP</td><td>Next-Token + MTP</td><td>Next-Token + MTP</td></tr>
+        <tr><td>Optimizer</td><td>Adam</td><td>AdamW</td><td>Muon + AdamW</td><td>Muon + AdamW</td></tr>
+        <tr><td>Pre-Training 토큰</td><td>WebText 40GB</td><td>14.8T</td><td>32T</td><td>33T</td></tr>
+    </tbody>
+</table>
+
+<h3 id="lineage"><a href="#lineage">계보: DeepSeekMoE에서 V4까지</a></h3>
+
+<p>
+    V4의 부품은 한 번에 나온 것이 아니다. V4 보고서는 각 부품을 이전 모델에서 &ldquo;물려받았다&rdquo;고 명시하는데, 그 출처를 따라가면 2년 남짓한 계보가 보인다.
+</p>
+<ul>
+    <li><b>DeepSeekMoE</b> (2024년 1월)<span class="cite" data-cite="deepseekmoe"></span>: Fine-grained Expert와 Shared Expert라는 MoE 설계.</li>
+    <li><b>DeepSeek-V2</b> (2024년 5월)<span class="cite" data-cite="deepseekv2"></span>: MLA(Multi-head Latent Attention, 다중 헤드 잠재 어텐션)로 KV Cache를 93.3% 줄임.</li>
+    <li><b>DeepSeek-V3</b> (2024년 12월)<span class="cite" data-cite="deepseekv3"></span>: Auxiliary-Loss-Free(보조 손실 없는) 부하 균형과 MTP. 671B 규모를 &ldquo;복구 불가능한 손실 급등 없이&rdquo; 학습.</li>
+    <li><b>DeepSeek-V3.2</b> (2025년 12월)<span class="cite" data-cite="deepseekv32"></span>: DSA(DeepSeek Sparse Attention, 딥시크 희소 어텐션)와 Lightning Indexer(라이트닝 인덱서).</li>
+    <li><b>mHC</b> (2025년 12월)<span class="cite" data-cite="xie2026"></span>: Hyper-Connections를 안정화한 Residual 구조.</li>
+    <li><b>DeepSeek-V4</b> (2026년 4월)<span class="cite" data-cite="deepseekv4"></span>: 위의 모든 것 + CSA/HCA + Muon.<span class="fn">V4 보고서의 arXiv 번호는 2606.19348이지만, PDF 여백의 arXiv 스탬프에는 &ldquo;26 Apr 2026&rdquo;이 찍혀 있다. arXiv 번호의 앞 네 자리는 보통 제출 연월을 뜻하므로 둘이 어긋난다. 이 글은 PDF에 찍힌 날짜를 따라 2026년 4월로 적었다.</span></li>
+</ul>
+<p>
+    이 순서는 이 글의 순서이기도 하다. FFN(Part 2), Attention(Part 3), Residual(Part 4), 학습 목표(Part 5) 순으로, 각 단계에서 이전 모델이 남긴 숙제를 V4가 어떻게 풀었는지 본다.
+</p>
+
+<hr>
+
+<h2 id="part2"><a href="#part2">Part 2: Mixture-of-Experts</a></h2>
+
+<p>
+    GPT-2 Block에서 파라미터의 약 2/3는 MLP(FFN)에 있었다. Mixture-of-Experts(전문가 혼합, 이하 MoE)의 아이디어는 이 FFN을 여러 개의 작은 FFN, 즉 Expert로 복제하고, 토큰마다 Router가 고른 몇 개만 계산하는 것이다<span class="cite" data-cite="shazeer2017"></span>.
+    전체 파라미터는 Expert 수만큼 늘지만, 토큰 하나의 계산량은 선택된 Expert 수만큼만 는다. GShard(지샤드)<span class="cite" data-cite="lepikhin2021"></span>와 Switch Transformer(스위치 트랜스포머)<span class="cite" data-cite="fedus2021"></span>가 이 구조를 수천억 파라미터로 키웠다.
+</p>
+
+<h3 id="finegrained"><a href="#finegrained">잘게 쪼갠 Expert와 공유 Expert</a></h3>
+
+<p>
+    DeepSeekMoE는 기존 MoE에 두 가지 문제가 있다고 보았다<span class="cite" data-cite="deepseekmoe"></span>. 첫째, Expert 수가 적으면(예: 8개 중 2개) 한 Expert가 너무 다양한 지식을 떠안게 되어 전문화가 잘 일어나지 않는다. 둘째, 여러 Expert가 공통 지식(문법, 자주 쓰는 패턴)을 각자 중복해서 배운다.
+    해법도 두 가지다.
+</p>
+<ul>
+    <li><b>Fine-grained Expert Segmentation(세분화)</b>: Expert 하나를 \(m\)개의 작은 Expert로 쪼개고(FFN 중간 차원을 \(1/m\)로), 활성화하는 수도 \(m\)배로 늘린다. 계산량은 같지만 Expert 조합의 경우의 수가 폭발적으로 늘어난다.</li>
+    <li><b>Shared Expert Isolation(공유 Expert 분리)</b>: 일부 Expert는 Router를 거치지 않고 모든 토큰이 항상 사용한다. 공통 지식은 여기에 모이고, Routed Expert는 더 전문화된다.</li>
+</ul>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/moe-fig2.png" alt="DeepSeekMoE Figure 2"></div>
+    <figcaption><span class="fignum"></span>(a) 일반적인 Top-2 MoE, (b) Expert를 잘게 쪼개 Top-4로, (c) 그중 하나(초록)를 Shared Expert로 분리한 DeepSeekMoE. 세 구조의 Expert 파라미터 총량과 계산량은 같다. V4-Pro는 (c)를 극단까지 밀어 1개의 Shared Expert와 384개의 Routed Expert 중 6개를 쓴다.
+        <span class="src">원 논문 Figure 2 캡처 — Dai et al., 2024, <i>DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models</i>, p.5</span></figcaption>
+</figure>
+
+<p>
+    V3 보고서의 식으로 쓰면, FFN 입력 \(\mathbf{u}_t\)에 대한 출력은 Shared Expert \(N_s\)개와 선택된 Routed Expert의 가중합이다<span class="cite" data-cite="deepseekv3"></span>.
+</p>
+\[
+\mathbf{h}'_t = \mathbf{u}_t + \sum_{i=1}^{N_s} \mathrm{FFN}^{(s)}_i(\mathbf{u}_t) + \sum_{i=1}^{N_r} g_{i,t}\, \mathrm{FFN}^{(r)}_i(\mathbf{u}_t)
+\]
+<p>
+    여기서 \(g_{i,t}\)는 선택된 \(K_r\)개 Expert에서만 0이 아닌 게이트 값이다. 각 Expert가 토큰과 얼마나 맞는지를 나타내는 Affinity(친화도) 점수 \(s_{i,t}\)는 토큰 표현과 Expert별 중심 벡터 \(\mathbf{e}_i\)의 내적에 활성화 함수를 씌워 구한다.
+    V3는 이 활성화로 Sigmoid를 썼고, V4는 이를 \(\mathrm{Sqrt}(\mathrm{Softplus}(\cdot))\)로 바꾸었다. 논문은 바꾼 이유를 따로 설명하지 않는다.
+</p>
+
+<h3 id="routing"><a href="#routing">Router와 부하 균형</a></h3>
+
+<p>
+    MoE의 고질적인 문제는 <b>Routing Collapse(라우팅 붕괴)</b>다. 학습 초기에 조금 더 자주 선택된 Expert가 더 많이 학습되고, 그래서 더 자주 선택되는 악순환이 생긴다<span class="cite" data-cite="shazeer2017"></span>. 결국 소수의 Expert만 일하고 나머지는 놀게 되며, Expert들을 여러 GPU에 나눠 두는 Expert Parallelism(전문가 병렬화) 환경에서는 바쁜 GPU 하나가 전체 속도를 결정한다.
+</p>
+<p>
+    전통적인 해법은 부하가 고르지 않으면 벌점을 주는 보조 손실(Auxiliary Loss)이다<span class="cite" data-cite="fedus2021,lepikhin2021"></span>. 하지만 이 손실이 크면 언어 모델링 성능 자체가 떨어진다<span class="cite" data-cite="wang2024"></span>.
+    V3는 다른 길을 택했다. Expert마다 편향(bias) \(b_i\)를 두고, <em>선택할 때만</em> 점수에 더한다.
+</p>
+\[
+g'_{i,t} = \begin{cases} s_{i,t}, & s_{i,t} + b_i \in \mathrm{Topk}\left(\{ s_{j,t} + b_j \mid 1 \le j \le N_r \},\, K_r\right) \\ 0, & \text{otherwise} \end{cases}
+\]
+<p>
+    게이트 값은 여전히 원래 점수 \(s_{i,t}\)에서 나오므로 출력에는 편향이 섞이지 않는다. 매 학습 step이 끝나면 과부하된 Expert의 \(b_i\)는 \(\gamma\)만큼 내리고, 한가한 Expert는 \(\gamma\)만큼 올린다. 이 \(\gamma\)를 Bias Update Speed라 부르며, V4는 0.001을 쓴다.
+    여기에 한 시퀀스 안에서의 극단적 쏠림만 막는 아주 작은 Sequence-wise Balance Loss(가중치 0.0001)를 더했다. 아래 그림에서 직접 비교해 보자.
+</p>
+
+<figure class="figure l-page" id="fig-router">
+    <div class="viz-head"><span class="pill">Interactive</span> Router의 부하 균형: 보정 없음 vs Bias 보정 vs Hash Routing</div>
+    <div id="router-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>16개 Routed Expert 중 2개를 고르는 축소 모델 <span class="tag-ill">예시</span>. 토큰들의 Affinity는 일부 Expert(왼쪽)를 선호하도록 일부러 치우치게 만들었다. &ldquo;보정 없음&rdquo;에서는 앞쪽 Expert에 부하가 몰린 채 유지된다. &ldquo;Bias 보정&rdquo;을 켜고 학습을 진행하면 과부하된 Expert의 편향이 내려가면서(빨강) 부하가 균형선으로 모인다. 오른쪽 아래는 토큰 하나가 Expert를 고르는 과정으로, 점선만큼 편향이 점수를 밀어 올리거나 끌어내린다. Shared Expert(S)는 항상 모든 토큰을 받는다.</figcaption>
+</figure>
+
+<p>V4는 이 틀을 유지하면서 세 가지를 바꾸었다<span class="cite" data-cite="deepseekv4"></span>.</p>
+<ul>
+    <li><b>활성화 함수</b>: Sigmoid → \(\mathrm{Sqrt}(\mathrm{Softplus}(\cdot))\).</li>
+    <li><b>Node 제한 제거</b>: V3는 통신 비용을 줄이려고 토큰 하나가 최대 4개 노드의 Expert에만 가도록 제한했다. V4는 이 제한을 없애고, 대신 병렬화 전략을 다시 설계했다(<a href="#part7">Part 7</a>).</li>
+    <li><b>Hash Routing(해시 라우팅)</b>: V3는 앞쪽 3개 층의 FFN을 Dense로 두었다. V4는 이 자리를 MoE로 바꾸되, 학습된 Router 대신 <em>입력 token id에 대한 고정된 해시 함수</em>로 Expert를 정한다<span class="cite" data-cite="roller2021"></span>. 위 그림의 세 번째 모드가 이것이다. 내용과 무관하게 Expert가 정해지므로 부하는 저절로 고르게 퍼진다. 아직 문맥 정보가 거의 섞이지 않은 얕은 층에서는 토큰 자체가 좋은 Routing 기준이 될 수 있다.</li>
+</ul>
+
+<hr>
+
+<h2 id="part3"><a href="#part3">Part 3: Attention과 KV Cache</a></h2>
+
+<p>
+    V4 보고서의 제목은 <i>Towards Highly Efficient Million-Token Context Intelligence</i>다. 그만큼 V4에서 가장 크게 바뀐 부품은 Attention이다.
+    보고서 서론은 그 동기를 분명히 밝힌다. 추론 모델(reasoning model)이 등장하면서 긴 사고 과정을 생성하는 Test-time Scaling(추론 시 확장)이 새로운 성능 축이 되었는데, 일반 Attention의 2차 복잡도가 그 앞을 막고 있다는 것이다.
+</p>
+
+<h3 id="kvcache"><a href="#kvcache">KV Cache라는 병목</a></h3>
+
+<p>
+    Part 1에서 본 것처럼 Decoder는 토큰을 하나씩 생성한다. 새 토큰을 만들 때마다 이전 모든 토큰의 Key와 Value가 필요하므로, 한 번 계산한 K, V를 메모리에 보관해 두는데 이것이 KV Cache다.
+    일반적인 Multi-Head Attention(MHA)에서 토큰 하나가 차지하는 KV Cache는 다음과 같다.
+</p>
+\[
+\text{KV bytes per token} = 2 \times n_{\text{layers}} \times n_{\text{kv-heads}} \times d_{\text{head}} \times \text{bytes per element}
+\]
+<p>
+    이 값에 문맥 길이를 곱한 것이 요청 하나의 KV Cache다. 문맥이 1M 토큰이면 메모리가 GPU 용량을 훌쩍 넘고, 생성 속도는 매 토큰마다 이 거대한 캐시를 메모리에서 읽어 오는 대역폭에 묶인다.
+    그래서 GPT-2 이후 Attention 연구의 큰 줄기는 <em>KV Cache를 어떻게 줄일 것인가</em>였다.
+</p>
+
+<h3 id="mla"><a href="#mla">MQA, GQA, 그리고 MLA</a></h3>
+
+<p>
+    첫 번째 방법은 Head 수를 줄이는 것이다. MQA(Multi-Query Attention, 다중 쿼리 어텐션)는 모든 Query Head가 <em>하나의</em> K, V Head를 공유하게 했다<span class="cite" data-cite="shazeer2019"></span>. KV Cache는 Head 수만큼 줄지만 성능이 떨어진다.
+    GQA(Grouped-Query Attention, 그룹 쿼리 어텐션)는 그 중간으로, Query Head를 몇 개 그룹으로 묶어 그룹마다 K, V를 공유한다<span class="cite" data-cite="ainslie2023"></span>. 8개 그룹을 쓰는 GQA8은 지금도 가장 흔한 설정이고, V4 보고서도 이를 비교 기준으로 쓴다.
+</p>
+<p>
+    DeepSeek-V2는 다른 축을 택했다. MLA는 K와 V를 저차원 잠재 벡터 \(\mathbf{c}^{KV}_t = W^{DKV}\mathbf{h}_t\) 하나로 압축해 캐시에 저장하고, 계산할 때 다시 펼친다<span class="cite" data-cite="deepseekv2"></span>.
+    V3의 설정(압축 차원 512 + 위치용 64)에서는 토큰·층당 576개 숫자만 저장하면 되며, 128개 Head의 K, V를 전부 저장하는 MHA의 \(2 \times 128 \times 128 = 32{,}768\)개와 비교된다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/v2-fig3.png" alt="DeepSeek-V2 Figure 3"></div>
+    <figcaption><span class="fignum"></span>MHA, GQA, MQA, MLA 비교. 빗금 친 부분이 추론 중 캐시에 남는 것이다. MHA는 모든 Head의 Key와 Value를, GQA와 MQA는 공유된 일부를, MLA는 압축된 잠재 벡터(오른쪽 끝) 하나만 저장한다.
+        <span class="src">원 논문 Figure 3 캡처 — DeepSeek-AI, 2024, <i>DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model</i>, p.7</span></figcaption>
+</figure>
+
+<p>
+    이 방법들은 모두 <b>Head(채널) 방향</b>으로 KV Cache를 줄인다. 하지만 토큰 수만큼 항목이 쌓이는 것은 그대로다. 문맥이 1M이면 1M개의 항목이 남는다. V4의 CSA와 HCA는 처음으로 <b>시퀀스(토큰) 방향</b>으로 KV Cache를 줄인다.
+</p>
+
+<h3 id="dsa"><a href="#dsa">DeepSeek Sparse Attention</a></h3>
+
+<p>
+    압축 이야기를 하기 전에 한 단계를 더 보자. V3.2는 KV Cache는 그대로 두고 <em>계산량</em>을 줄였다. DSA는 Query마다 이전 토큰 전부가 아니라 가장 관련 있어 보이는 top-k개(V3.2에서는 2,048개)만 골라 Attention을 계산한다<span class="cite" data-cite="deepseekv32"></span>.
+</p>
+<p>
+    문제는 &ldquo;어떤 토큰이 관련 있는가&rdquo;를 아는 데에도 비용이 든다는 점이다. 이를 위해 아주 작고 빠른 별도의 Attention, 즉 <b>Lightning Indexer</b>를 둔다. Indexer는 적은 수의 Head, 작은 차원, ReLU, 저정밀도 연산으로 모든 이전 토큰에 대해 점수를 매기고, 그 점수의 top-k만 본 Attention으로 넘긴다.
+    Indexer는 본 Attention의 분포를 따라 하도록 KL Divergence(쿨백-라이블러 발산)로 학습된다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/v32-fig2.png" alt="DeepSeek-V3.2 Figure 2"></div>
+    <figcaption><span class="fignum"></span>MLA 위에 구현된 DSA. 초록색 부분이 Lightning Indexer와 Top-k Selector다. Indexer가 점수를 매기면 Selector가 상위 k개의 KV 항목만 골라 위쪽의 Multi-Query Attention(Core Attention)으로 보낸다. V4의 CSA는 이 구조를 거의 그대로 가져가되, 고르는 대상을 &ldquo;토큰&rdquo;에서 &ldquo;압축된 블록&rdquo;으로 바꾼다.
+        <span class="src">원 논문 Figure 2 캡처 — DeepSeek-AI, 2025, <i>DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models</i>, p.4</span></figcaption>
+</figure>
+
+<h3 id="csa"><a href="#csa">CSA: 압축한 뒤 고르기</a></h3>
+
+<p>
+    CSA(Compressed Sparse Attention, 압축 희소 어텐션)는 두 단계로 이루어진다<span class="cite" data-cite="deepseekv4"></span>. 먼저 <b>\(m\)개 토큰의 KV를 하나의 항목으로 압축</b>하고(V4에서 \(m = 4\)), 그다음 압축된 항목들에 DSA를 적용해 <b>top-k개만 고른다</b>(V4-Flash 512, V4-Pro 1,024).
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/v4-fig3.png" alt="DeepSeek-V4 Figure 3"></div>
+    <figcaption><span class="fignum"></span>CSA의 구조. 아래의 KV 토큰들(노란 막대)이 Token-Level Compressor를 거쳐 \(1/m\)개의 Compressed KV Entries가 된다. 같은 방식으로 압축한 Indexer Key에 대해 Lightning Indexer가 점수를 매기고, Top-k Selector가 고른 항목과 최근 토큰의 Sliding Window 항목을 이어 붙여(Concatenation) 맨 위의 Shared Key-Value MQA로 보낸다.
+        <span class="src">원 논문 Figure 3 캡처 — DeepSeek-AI, 2026, p.9</span></figcaption>
+</figure>
+
+<p>
+    압축은 단순 평균이 아니라 <em>학습된 가중 평균</em>이다. 각 토큰 \(j\)에서 KV 후보 \(C_j\)와 압축 가중치 \(Z_j\)를 만들고, 블록 안에서 \(Z\)에 위치별 편향 \(B\)를 더해 Softmax를 취한 뒤 그 비율로 \(C\)를 섞는다.
+    CSA는 두 계열 \(C^a, C^b\)를 써서 블록 \(i\)의 압축 항목이 자기 블록의 \(m\)개 토큰(\(C^a\))과 <em>직전</em> 블록의 \(m\)개 토큰(\(C^b\))을 함께 보도록 겹치게 압축한다.
+</p>
+\[
+C^{\text{Comp}}_i = \sum_{j=mi}^{m(i+1)-1} S^a_j \odot C^a_j \;+\; \sum_{j=m(i-1)}^{mi-1} S^b_j \odot C^b_j
+\]
+<p>
+    여기서 Softmax는 두 계열의 \(2m\)개 원소를 함께 정규화한다. 블록 경계에서 정보가 끊기지 않게 하는 장치다. 압축이 끝나면 Lightning Indexer가 각 압축 블록 \(s\)에 점수를 매긴다.
+</p>
+\[
+I_{t,s} = \sum_{h=1}^{n^I_h} w^I_{t,h} \cdot \mathrm{ReLU}\!\left(\mathbf{q}^I_{t,h} \cdot K^{\text{IComp}}_s\right)
+\]
+<p>
+    여기서 \(n^I_h = 64\)개의 Indexer Head는 차원 128로 작다. Head마다의 가중치 \(w^I_{t,h}\)도 Query 토큰에서 직접 계산한다. 점수 상위 k개의 압축 블록이 본 Attention의 Key이자 Value가 된다.
+    아래 그림에서 Query 위치와 top-k를 바꿔 가며, Query 하나가 실제로 어떤 범위를 보게 되는지 확인해 보자.
+</p>
+
+<figure class="figure l-page" id="fig-attnpat">
+    <div class="viz-head"><span class="pill">Interactive</span> Query 하나가 보는 범위: Dense, CSA, HCA</div>
+    <div id="attnpat-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>512개 토큰(한 칸 = 토큰 하나, 32개씩 줄바꿈)에서 검은 칸의 Query가 참조하는 KV. CSA에서는 4토큰 블록(번갈아 진하기를 다르게 표시) 중 Indexer 점수가 높은 top-k개(진한 파랑)와 최근 토큰(초록)만 본다. 블록이 다 차지 않아 아직 압축되지 않은 꼬리 부분(회색)은 Sliding Window가 메운다. HCA에서는 훨씬 큰 블록으로 압축하는 대신 모든 블록을 본다. Indexer 점수는 세 군데의 &ldquo;관련 구간&rdquo;을 가정해 만든 예시이고, HCA 블록 크기와 Window는 화면에 맞게 줄였다. 실제 설정에서의 개수는 그림 아래에 적었다.</figcaption>
+</figure>
+
+<p>
+    본 Attention은 <b>Shared Key-Value MQA</b>다. 압축 항목 하나가 Key와 Value 역할을 동시에 하고(K와 V를 따로 저장하지 않는다), 모든 Query Head가 이를 공유한다.
+    Query Head 수가 많고(V4-Pro 128개) Head 차원도 커서(\(c = 512\)) 출력이 \(c \cdot n_h = 65{,}536\)차원에 달한다. 이를 한 번에 \(d\)차원으로 투영하는 대신, Head들을 \(g\)개 그룹으로 나눠 그룹마다 \(d_g = 1{,}024\)차원으로 먼저 줄인 뒤 합치는 <b>Grouped Output Projection</b>을 쓴다.
+</p>
+
+<h3 id="hca"><a href="#hca">HCA: 더 세게 압축하고 전부 보기</a></h3>
+
+<p>
+    HCA(Heavily Compressed Attention, 고압축 어텐션)는 반대 전략이다. \(m' = 128\)개 토큰을 하나로, 겹침 없이 압축한다. 압축률이 높아 항목 수가 충분히 적으므로 고르는 과정 없이 <em>모든</em> 압축 항목에 Dense Attention을 한다.
+    CSA가 &ldquo;중간 해상도로 압축하고, 관련 있는 곳만 자세히 본다&rdquo;라면, HCA는 &ldquo;저해상도로 압축하고, 전체를 훑어본다&rdquo;에 가깝다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/v4-fig4.png" alt="DeepSeek-V4 Figure 4"></div>
+    <figcaption><span class="fignum"></span>HCA의 구조. CSA와 비교하면 Lightning Indexer와 Top-k Selector가 없다. 강하게 압축된 항목 전체와 Sliding Window 항목이 그대로 Shared Key-Value MQA로 들어간다.
+        <span class="src">원 논문 Figure 4 캡처 — DeepSeek-AI, 2026, p.11</span></figcaption>
+</figure>
+
+<p>
+    V4는 두 방식을 <b>층마다 번갈아</b> 배치한다. V4-Flash는 앞 2개 층에 압축 없는 Sliding Window Attention만 쓰고, V4-Pro는 앞 2개 층에 HCA를 쓴다. 그 이후로는 CSA와 HCA가 교대로 나온다.
+    한 층은 넓은 범위를 대략적으로 보고, 다음 층은 좁은 범위를 자세히 보는 셈이다.
+</p>
+
+<h3 id="details"><a href="#details">작지만 중요한 장치들</a></h3>
+
+<p>논문은 CSA와 HCA의 핵심 외에도 몇 가지 장치를 덧붙였다. 하나하나는 작지만, 압축 Attention이 실제로 학습되게 만드는 데 필요한 것들이다.</p>
+<ul>
+    <li><b>Sliding Window Attention(슬라이딩 윈도우 어텐션) 분기</b>: 인과성을 지키려면 Query는 <em>완성된</em> 이전 블록만 볼 수 있다. 그러면 자기 블록 안의 바로 앞 토큰들을 볼 수 없게 된다. 그래서 최근 \(n_{\text{win}} = 128\)개 토큰은 압축하지 않은 KV 항목으로 따로 만들어 함께 본다. 언어 모델링에서 가장 가까운 토큰이 대개 가장 중요하다는 점도 이유다.</li>
+    <li><b>Partial RoPE(부분 회전 위치 임베딩)</b>: RoPE<span class="cite" data-cite="su2021"></span>를 Query와 KV 항목의 마지막 64차원에만 적용한다. KV 항목이 Value 역할도 하므로 출력에 절대 위치가 섞이는데, 이를 상쇄하려고 출력 \(\mathbf{o}_{t,i}\)의 마지막 64차원에 위치 \(-i\)의 RoPE를 한 번 더 적용한다. 그 결과 출력에는 Query와 KV 항목 사이의 <em>상대</em> 거리만 남는다.</li>
+    <li><b>Query·KV RMSNorm</b>: Core Attention 직전에 Query의 각 Head와 KV 항목에 RMSNorm<span class="cite" data-cite="zhang2019"></span>을 한 번 더 건다. Attention Logit이 폭주하는 것을 막는다. 이 덕분에 뒤에서 볼 Muon에서 별도의 QK-Clip 기법이 필요 없었다.</li>
+    <li><b>Attention Sink(어텐션 싱크)</b><span class="cite" data-cite="xiao2024"></span>: Head마다 학습 가능한 Logit \(z'_h\)를 두고 Softmax 분모에 더한다.
+        \[ s_{h,i,j} = \frac{\exp(z_{h,i,j})}{\sum_k \exp(z_{h,i,k}) + \exp(z'_h)} \]
+        이렇게 하면 Attention 가중치의 합이 1보다 작아질 수 있고, 볼 것이 없는 Head는 거의 0에 가깝게 &ldquo;쉴&rdquo; 수 있다.</li>
+</ul>
+
+<h3 id="efficiency"><a href="#efficiency">얼마나 줄었나</a></h3>
+
+<p>
+    압축만이 전부는 아니다. V4는 KV 항목을 저장할 때 RoPE가 적용된 64차원은 BF16으로, 나머지는 FP8로 저장해 순수 BF16 대비 크기를 거의 절반으로 줄였다. Lightning Indexer의 Attention은 FP4로 계산한다.
+    논문은 이 모든 것을 합쳐, 1M 토큰 문맥에서 V4의 KV Cache가 BF16 GQA8(Head 차원 128) 기준선의 <b>약 2%</b>라고 보고한다.
+</p>
+<p>
+    이 숫자를 논문의 설정값으로 직접 검산해 볼 수 있다. 512차원 KV 항목 하나는 448바이트(FP8)와 128바이트(BF16 64개)를 더해 576바이트다. CSA 층에서는 4토큰마다 이 항목 하나와 FP4 Indexer Key(128차원 = 64바이트) 하나가 생기므로 토큰당 160바이트, HCA 층에서는 128토큰마다 하나이므로 토큰당 4.5바이트다.
+    GQA8 BF16은 토큰·층당 \(2 \times 8 \times 128 \times 2 = 4{,}096\)바이트다. CSA와 HCA를 반씩 섞으면 평균 약 82바이트, 즉 기준선의 약 2.0%로 논문 수치와 맞아떨어진다.
+</p>
+
+<figure class="figure l-page" id="fig-kv">
+    <div class="viz-head"><span class="pill">Interactive</span> 문맥 길이에 따른 KV Cache 크기</div>
+    <div id="kv-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>요청 하나의 KV Cache를 논문의 설정값으로 추정한 결과. 슬라이더로 문맥 길이를 4K에서 1M까지 바꿔 보자. CSA와 HCA가 정확히 어떤 순서로 교대하는지는 논문에 층별로 명시되어 있지 않아, 앞 2개 층 이후 CSA부터 번갈아 놓인다고 가정했다. MLA 행은 V3의 차원 설정에 BF16 저장을 가정한 비교용 값이다. 오른쪽 비율은 같은 층 수의 GQA8 기준선과 비교한 것이다.</figcaption>
+</figure>
+
+<hr>
+
+<h2 id="part4"><a href="#part4">Part 4: Residual Stream 넓히기 (mHC)</a></h2>
+
+<p>
+    Part 1에서 Residual Stream을 &ldquo;모든 층이 읽고 쓰는 공용 통로&rdquo;로 소개했다. ResNet<span class="cite" data-cite="he2015"></span> 이후 10년 가까이 이 통로의 형태는 거의 바뀌지 않았다. 은닉 차원 \(d\)짜리 벡터 하나에 \(\mathbf{x}_{l+1} = \mathbf{x}_l + \mathcal{F}_l(\mathbf{x}_l)\)로 더해 나간다.
+    정규화 위치(Pre-LN, Post-LN) 정도가 바뀌었을 뿐이다. V4는 이 통로 자체를 넓혔다.
+</p>
+
+<h3 id="hc"><a href="#hc">Hyper-Connections</a></h3>
+
+<p>
+    Hyper-Connections(하이퍼 커넥션, 이하 HC)는 Residual Stream을 \(n_{\text{hc}}\)개의 복사본으로 넓힌다<span class="cite" data-cite="zhu2025"></span>. 상태는 \(X_l \in \mathbb{R}^{n_{\text{hc}} \times d}\)가 되고, 층 \(\mathcal{F}_l\)(Attention이나 MoE)과의 관계는 세 개의 작은 행렬로 정해진다.
+</p>
+\[
+X_{l+1} = B_l X_l + C_l\, \mathcal{F}_l(A_l X_l), \qquad A_l \in \mathbb{R}^{1 \times n_{\text{hc}}},\; B_l \in \mathbb{R}^{n_{\text{hc}} \times n_{\text{hc}}},\; C_l \in \mathbb{R}^{n_{\text{hc}} \times 1}
+\]
+<p>
+    \(A_l\)은 여러 줄을 섞어 층의 입력 하나를 만들고(Pre-Block Mixing), \(C_l\)은 층의 출력을 여러 줄에 나눠 쓰고(Post-Block Mixing), \(B_l\)은 줄끼리 정보를 섞는다(Residual Mixing). 층의 입력과 출력은 여전히 \(d\)차원이므로 Attention과 MoE의 내부 설계는 바뀌지 않는다.
+    \(n_{\text{hc}}\)는 \(d\)보다 훨씬 작으므로(V4는 4) 계산량은 거의 늘지 않는다. Residual의 폭을 은닉 차원과 분리된 새로운 확장 축으로 쓰는 셈이다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/mhc-fig1.png" alt="mHC Figure 1"></div>
+    <figcaption><span class="fignum"></span>(a) 일반 Residual Connection, (b) Hyper-Connections, (c) mHC. 이 논문의 표기 \(\mathcal{H}^{\text{pre}}, \mathcal{H}^{\text{res}}, \mathcal{H}^{\text{post}}\)가 V4 보고서의 \(A_l, B_l, C_l\)에 대응한다. (b)와 (c)의 차이는 구조가 아니라 행렬에 걸린 제약 \(\mathcal{P}_{\mathcal{M}}\)(사영)뿐이다.
+        <span class="src">원 논문 Figure 1 캡처 — Xie et al., 2026, <i>mHC: Manifold-Constrained Hyper-Connections</i>, p.1</span></figcaption>
+</figure>
+
+<p>
+    문제는 안정성이다. 일반 Residual에서는 \(\mathbf{x}_l\)이 항등 사상으로 그대로 다음 층에 전달된다. 이 항등 사상 덕분에 깊은 네트워크에서도 신호와 기울기가 잘 흐른다. HC에서는 이 자리를 학습되는 행렬 \(B_l\)이 대신한다.
+    \(B_l\)의 크기가 1보다 조금만 커도 60층을 거치면 \(\prod_l B_l\)은 폭발한다. mHC 논문은 27B 모델에서 실제로 이것을 측정했다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/mhc-fig3.png" alt="mHC Figure 3"></div>
+    <figcaption><span class="fignum"></span>HC의 전파 불안정성. (a) 층 하나의 \(\mathcal{H}^{\text{res}}_l\)는 대부분 1 근처지만, (b) 이를 층층이 곱한 합성 사상의 Backward Gradient Gain은 \(10^3\)을 넘는다. Amax Gain은 행(또는 열)의 절댓값 합 중 최댓값이다.
+        <span class="src">원 논문 Figure 3 캡처 — Xie et al., 2026, p.7</span></figcaption>
+</figure>
+
+<h3 id="manifold"><a href="#manifold">이중 확률 행렬이라는 제약</a></h3>
+
+<p>
+    mHC(Manifold-Constrained Hyper-Connections, 다양체 제약 하이퍼 커넥션)의 해법은 \(B_l\)을 <b>Doubly Stochastic Matrix(이중 확률 행렬)</b>의 집합, 즉 Birkhoff Polytope(버코프 다면체) 위로 제한하는 것이다<span class="cite" data-cite="xie2026"></span>.
+</p>
+\[
+B_l \in \mathcal{M} := \left\{ M \in \mathbb{R}^{n \times n} \;\middle|\; M\mathbf{1}_n = \mathbf{1}_n,\; \mathbf{1}_n^\top M = \mathbf{1}_n^\top,\; M \ge 0 \right\}
+\]
+<p>
+    모든 원소가 0 이상이고 행의 합과 열의 합이 모두 1인 행렬이다. 이런 행렬은 두 가지 좋은 성질을 가진다. 첫째, 스펙트럼 노름이 1 이하라서 신호를 키우지 않는다(non-expansive). 둘째, 이중 확률 행렬끼리 곱해도 이중 확률 행렬이라서, 몇 층을 쌓아도 합성 사상이 같은 성질을 유지한다.
+    직관적으로 \(B_l\)은 네 줄 사이에서 정보를 &ldquo;재분배&rdquo;만 할 뿐 총량을 늘리거나 줄이지 않는다.
+</p>
+<p>
+    학습되는 행렬을 이 집합 위로 보내는 방법은 고전적인 Sinkhorn-Knopp(싱크혼-크놉) 알고리즘이다<span class="cite" data-cite="sinkhorn1967"></span>. 원래 행렬 \(\tilde B_l\)에 지수 함수를 씌워 양수로 만든 뒤 열 정규화와 행 정규화를 번갈아 반복한다.
+</p>
+\[
+M^{(0)} = \exp(\tilde B_l), \qquad M^{(t)} = \mathcal{T}_r\!\left(\mathcal{T}_c\!\left(M^{(t-1)}\right)\right), \qquad B_l = M^{(t_{\max})}
+\]
+<p>
+    V4는 \(t_{\max} = 20\)을 쓴다. \(A_l\)과 \(C_l\)도 Sigmoid로 0 이상이고 유계가 되게 한다(\(A_l = \sigma(\tilde A_l)\), \(C_l = 2\sigma(\tilde C_l)\)). 그래서 여러 줄의 신호가 서로를 상쇄하는 일이 없다.
+    세 행렬은 고정된 값이 아니라 입력에 따라 동적으로 만들어진다. \(X_l\)을 펼쳐 RMSNorm한 뒤 선형 변환하고, 작은 값으로 초기화된 게이트 \(\alpha\)를 곱하고, 정적 편향 \(S\)를 더한다.
+</p>
+
+<figure class="figure l-page" id="fig-mhc">
+    <div class="viz-head"><span class="pill">Interactive</span> Sinkhorn-Knopp 사영과 깊이에 따른 신호 증폭</div>
+    <div id="mhc-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>(왼쪽) 무작위 4×4 행렬에 Sinkhorn-Knopp를 반복 적용하는 과정. 반복할수록 행 합과 열 합이 1로 수렴하고(초록), 최대 특이값이 1 이하로 내려온다. (오른쪽) 60층의 \(B_l\)을 곱한 합성 사상의 Amax Gain. 위 mHC 논문 그림 (b)와 같은 지표다. 항등 행렬에 잡음을 더한 제약 없는 행렬(파랑, HC)은 깊이에 따라 증폭되지만, Sinkhorn으로 사영한 행렬(빨강, mHC)은 정확히 1에 머문다. 행렬 값은 <span class="tag-ill">예시</span>이고, 계산 절차는 논문과 같다.</figcaption>
+</figure>
+
+<p>
+    이 연산은 비싸지 않다. V4에서 mHC의 동적 투영은 출력 차원이 \(n_{\text{hc}} + n_{\text{hc}} + n_{\text{hc}}^2 = 4 + 4 + 16 = 24\)인 작은 행렬곱이다. 하지만 Residual Stream이 4배가 되면 메모리 읽기·쓰기가 늘어난다.
+    V4는 Fused Kernel(융합 커널)과 재계산(recomputation)으로 이를 줄여, mHC의 추가 비용을 파이프라인 단계 시간의 6.7%로 묶었다고 보고한다.
+</p>
+
+<hr>
+
+<h2 id="part5"><a href="#part5">Part 5: Multi-Token Prediction</a></h2>
+
+<p>
+    V4는 V3의 Multi-Token Prediction(다중 토큰 예측, 이하 MTP) 설정을 &ldquo;수정 없이&rdquo; 가져왔다<span class="cite" data-cite="deepseekv4"></span>. MTP는 위치 \(i\)에서 다음 토큰 \(t_{i+1}\)뿐 아니라 그다음 토큰 \(t_{i+2}\)까지 예측하게 하는 보조 목표다<span class="cite" data-cite="gloeckle2024"></span>.
+    Gloeckle 등은 여러 개의 독립된 Head로 미래 토큰들을 병렬 예측했다. DeepSeek-V3는 대신 작은 Transformer Block을 <em>순차적으로</em> 이어 붙여, 깊이 \(k\)의 예측이 깊이 \(k-1\)의 표현을 입력으로 받게 했다<span class="cite" data-cite="deepseekv3"></span>.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/v3-fig3.png" alt="DeepSeek-V3 Figure 3"></div>
+    <figcaption><span class="fignum"></span>DeepSeek-V3의 MTP 구현. 왼쪽 Main Model이 일반적인 Next-Token Prediction을 하고, 오른쪽 MTP Module들은 Embedding Layer와 Output Head를 공유하면서 한 칸씩 더 먼 토큰을 예측한다. 각 모듈은 이전 깊이의 표현(RMSNorm 후)과 다음 입력 토큰의 Embedding을 이어 붙여(concatenation) 받는다. V4는 깊이 \(D = 1\), 즉 MTP Module 1만 쓴다.
+        <span class="src">원 논문 Figure 3 캡처 — DeepSeek-AI, 2024, <i>DeepSeek-V3 Technical Report</i>, p.10</span></figcaption>
+</figure>
+
+<p>
+    MTP의 효과는 두 가지로 설명된다. 하나는 토큰 하나당 학습 신호가 늘어나 데이터 효율이 좋아진다는 것이고, 다른 하나는 모델이 다음 한 토큰보다 조금 더 먼 미래를 염두에 둔 표현을 만들게 된다는 것이다.
+    추론 시에는 MTP 모듈을 버려도 되고, 다음 토큰을 미리 추측하는 Speculative Decoding(추측 디코딩)에 재활용할 수도 있다. V4의 MTP 손실 가중치는 학습 대부분에서 0.3이고, 학습률이 감소하기 시작하면 0.1로 낮춘다.
+</p>
+
+<hr>
+
+<h2 id="part6"><a href="#part6">Part 6: Pre-Training</a></h2>
+
+<p>
+    이제 이 아키텍처를 실제로 학습시킨 방법을 보자. V4 보고서의 Pre-Training 절은 짧지만 밀도가 높다. 데이터, 모델 설정, Optimizer, 학습 일정, 그리고 불안정성 대응이다.
+</p>
+
+<h3 id="data"><a href="#data">데이터</a></h3>
+
+<p>V4의 Pre-Training 데이터는 V3의 데이터를 바탕으로 &ldquo;더 다양하고, 품질이 높고, 유효 문맥이 긴&rdquo; 방향으로 확장되었다<span class="cite" data-cite="deepseekv4"></span>. 논문이 밝힌 내용은 다음과 같다.</p>
+<ul>
+    <li><b>웹 데이터 필터링</b>: 대량으로 자동 생성되거나 템플릿으로 찍어 낸 콘텐츠를 걸러낸다. 모델이 생성한 텍스트로 다시 학습할 때 생기는 Model Collapse(모델 붕괴)를 피하기 위해서다<span class="cite" data-cite="zhu2024"></span>.</li>
+    <li><b>수학과 코드</b>는 여전히 핵심 구성 요소다. 여기에 Mid-training(중간 학습) 단계에서 Agentic(에이전트형) 데이터를 넣어 코딩 능력을 강화했다.</li>
+    <li><b>다국어</b> 코퍼스를 키워 문화권별 Long-tail(롱테일) 지식을 보강했다.</li>
+    <li><b>긴 문서</b>를 특히 중시했다. 과학 논문과 기술 보고서처럼 학술적 가치가 있는 자료를 우선했다. 1M 문맥을 학습하려면 실제로 긴 문서가 필요하기 때문이다.</li>
+    <li>합계 <b>32T 토큰 이상</b>이다. 수학, 코드, 웹 페이지, 긴 문서 등으로 구성된다.</li>
+</ul>
+<p>
+    전처리는 대부분 V3를 따른다. 토크나이저는 V3의 것에 문맥 구성용 특수 토큰 몇 개만 추가해 어휘 128K를 유지했고, Token-splitting과 FIM(Fill-in-Middle, 중간 채우기) 전략도 그대로다.
+    서로 다른 출처의 문서를 시퀀스에 채워 넣을 때는 잘리는 샘플을 최소화하는 방식으로 Packing(패킹)했다<span class="cite" data-cite="ding2024"></span>. V3와 달리 <b>Sample-level Attention Masking</b>을 써서, 한 시퀀스에 함께 들어간 서로 다른 문서끼리는 Attention하지 않게 했다.
+</p>
+
+<h3 id="setup"><a href="#setup">모델 설정과 파라미터</a></h3>
+
+<p>
+    두 모델의 설정은 논문 §4.2.1에 모두 나와 있다. 이 값들로 파라미터 수를 직접 세어 보면 MoE 모델에서 파라미터가 어디에 있는지 감이 온다.
+    Expert 하나는 SwiGLU<span class="cite" data-cite="shazeer2020"></span> FFN이므로 행렬 세 개(\(3 \cdot d \cdot d_{\text{ff}}\))다. V4-Pro에서 이는 약 66M이고, 이것이 층마다 385개, 61층이면 1.55T다. 전체의 98% 이상이 Expert에 있다.
+</p>
+
+<figure class="figure l-page" id="fig-params">
+    <div class="viz-head"><span class="pill">Interactive</span> V4 파라미터는 어디에 있는가</div>
+    <div id="params-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>논문의 설정값으로 계산한 파라미터 구성 <span class="tag-est">추정</span>. 주요 행렬만 셌고 RMSNorm, 압축 위치 편향, Sliding Window 분기 등 작은 항목과 MTP 모듈은 제외했다. 활성 파라미터에는 입력 Embedding(조회만 하므로 계산이 없음)을 넣지 않았다. 그래도 논문의 1.6T / 49B, 284B / 13B에 가깝게 맞는다. 토큰 하나가 실제로 쓰는 부분(아래 막대)에서는 Attention의 비중이 크게 올라간다.</figcaption>
+</figure>
+
+<h3 id="muon"><a href="#muon">Muon Optimizer</a></h3>
+
+<p>
+    V4는 대부분의 파라미터에 AdamW(아담W)<span class="cite" data-cite="loshchilov2017"></span> 대신 <b>Muon</b><span class="cite" data-cite="jordan2024,liu2025"></span>을 쓴다. Embedding, Prediction Head, mHC의 정적 편향과 게이트, RMSNorm 가중치에만 AdamW를 남겼다.
+</p>
+<p>
+    Muon의 아이디어는 이렇다. AdamW는 행렬의 각 원소를 독립적으로 조정한다. 하지만 가중치 행렬의 기울기(정확히는 모멘텀)는 대개 소수의 특이 방향이 지배하는 저랭크에 가깝다. 그대로 쓰면 큰 특이값 방향으로만 크게 움직이고 나머지 방향은 거의 학습되지 않는다.
+    Muon은 업데이트 행렬 \(M = U\Sigma V^\top\)을 \(UV^\top\)로 <b>직교화</b>한다. 즉 모든 특이값을 1로 맞춰, 모든 방향으로 고르게 움직이게 한다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/v4-alg1.png" alt="DeepSeek-V4 Algorithm 1"></div>
+    <figcaption><span class="fignum"></span>V4의 Muon 알고리즘. 4행에서 모멘텀을 누적하고, 5행에서 Nesterov 방식으로 \(\mu M_t + G_t\)를 만들어 Hybrid Newton-Schulz로 직교화한다. 6행에서 업데이트의 RMS를 맞추는데, \(\gamma = 0.18\)로 재조정해 AdamW용 학습률을 그대로 쓸 수 있게 했다. 7행은 Weight Decay(0.1)와 업데이트다.
+        <span class="src">원 논문 Algorithm 1 캡처 — DeepSeek-AI, 2026, p.14</span></figcaption>
+</figure>
+
+<p>
+    SVD는 비싸므로 직교화는 Newton–Schulz(뉴턴-슐츠) 반복으로 근사한다. 먼저 \(M_0 = M / \|M\|_F\)로 정규화해 최대 특이값을 1 이하로 만든 뒤, 다음을 반복한다.
+</p>
+\[
+M_k = a M_{k-1} + b\,(M_{k-1}M_{k-1}^\top)M_{k-1} + c\,(M_{k-1}M_{k-1}^\top)^2 M_{k-1}
+\]
+<p>
+    이 식은 각 특이값 \(\sigma\)에 다항식 \(p(\sigma) = a\sigma + b\sigma^3 + c\sigma^5\)를 적용하는 것과 같다. 그래서 특이값들이 반복마다 어떻게 움직이는지 정확히 계산해 볼 수 있다.
+    V4는 10회 반복을 두 단계로 나눈다. 처음 8회는 빠르게 수렴하는 계수 \((3.4445, -4.7750, 2.0315)\)를, 마지막 2회는 특이값을 정확히 1에 고정하는 계수 \((2, -1.5, 0.5)\)를 쓴다.
+</p>
+
+<figure class="figure l-page" id="fig-ns">
+    <div class="viz-head"><span class="pill">Interactive</span> Hybrid Newton–Schulz가 특이값을 1로 모으는 과정</div>
+    <div id="ns-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>0.001부터 1까지 퍼져 있는 14개 특이값이 반복마다 어떻게 변하는지 보여준다(왼쪽). 오른쪽은 두 계수 집합의 다항식 \(p(\sigma)\)다. 빠른 계수는 0 근처의 기울기가 3.4로 커서 작은 특이값을 빠르게 키우지만, \(p(1) \approx 0.70\)이라 1에 머물지 못한다. 안정화 계수는 \(p(1) = 1\), \(p'(1) = 0\)이라 1에서 멈추지만 느리다. 두 계수를 이어 붙인 것이 V4의 선택이다.</figcaption>
+</figure>
+
+<h3 id="schedule"><a href="#schedule">학습 일정</a></h3>
+
+<p>
+    두 모델의 학습 일정은 거의 같고 값만 다르다. 아래 그림은 논문에 적힌 단계들을 순서대로 배치한 개략도다. 각 단계의 정확한 경계는 논문에 대부분 명시되어 있지 않으므로, 순서와 값만 믿고 구간 길이는 참고만 하자.
+</p>
+
+<figure class="figure l-page" id="fig-sched">
+    <div class="viz-head"><span class="pill">Interactive</span> V4 Pre-Training 일정 (개략도)</div>
+    <div id="sched-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>문맥 길이는 4K → 16K → 64K → 1M으로 늘린다. Attention은 처음에 Dense로 학습하다가(V4-Flash는 처음 1T 토큰, V4-Pro는 이보다 긴 구간), 문맥 길이 64K에서 Lightning Indexer를 짧게 Warm-up한 뒤 Sparse Attention으로 전환한다. 배치 크기는 작게 시작해 최대치까지 늘리고, 학습률은 2,000 step Warm-up 후 대부분 일정하게 유지하다 마지막에 Cosine으로 1/10까지 줄인다. MTP 가중치는 학습률 감소 시작과 함께 0.3에서 0.1로 낮춘다. 가로축은 앞쪽 단계가 보이도록 누적 토큰의 제곱근 눈금으로 그렸다. 값은 <span class="tag-exact">논문 수치</span>이고, 구간의 길이와 위치는 <span class="tag-ill">예시</span>다.</figcaption>
+</figure>
+
+<p>
+    눈여겨볼 점은 Sparse Attention을 <em>처음부터</em> 쓰지 않는다는 것이다. Lightning Indexer는 본 Attention의 분포를 흉내 내도록 학습되므로, 본 Attention이 어느 정도 의미 있는 패턴을 갖춘 뒤에야 좋은 선택을 할 수 있다. V3.2에서도 Indexer를 먼저 Dense 상태에서 따로 Warm-up한 뒤 Sparse 학습으로 넘어갔다<span class="cite" data-cite="deepseekv32"></span>.
+</p>
+
+<h3 id="stability"><a href="#stability">학습 불안정성 다루기</a></h3>
+
+<p>
+    V3 보고서는 671B 모델을 학습하는 동안 &ldquo;복구 불가능한 손실 급등이나 Rollback이 한 번도 없었다&rdquo;고 자랑했다<span class="cite" data-cite="deepseekv3"></span>. V4 보고서는 반대로 솔직하다. 1조 파라미터 규모의 MoE에서 <em>상당한 불안정성</em>을 겪었고, Rollback만으로는 손실 급등이 다시 생기는 것을 막지 못했다고 쓴다<span class="cite" data-cite="deepseekv4"></span>.
+    원인을 추적해 보니 급등은 항상 MoE 층의 이상치(outlier)와 연결되어 있었고, Routing 메커니즘 자체가 이상치를 키우는 것으로 보였다. 논문은 두 가지 기법을 공개하면서, 왜 효과가 있는지는 아직 이론적으로 이해하지 못했다고 덧붙인다.
+</p>
+<ul>
+    <li><b>Anticipatory Routing(선행 라우팅)</b>: step \(t\)에서 특징 계산은 현재 파라미터 \(\theta_t\)로 하되, Routing 결정은 과거 파라미터 \(\theta_{t-\Delta t}\)로 한다. Backbone과 Router가 동시에 바뀌며 서로를 증폭시키는 고리를 끊는 것이다.
+        구현상으로는 step \(t-\Delta t\)에서 step \(t\)의 데이터를 미리 가져와 Routing 인덱스를 계산해 둔다. 추가 비용은 약 20%다. 그래서 평소에는 끄고, 손실 급등이 감지되면 짧게 Rollback한 뒤 일정 기간만 켜는 방식으로 전체 오버헤드를 무시할 수준으로 줄였다.</li>
+    <li><b>SwiGLU Clamping(SwiGLU 클램핑)</b>: SwiGLU의 선형 성분을 \([-10, 10]\)으로, 게이트 성분의 상한을 10으로 자른다. 이상치를 직접 제거하는 단순한 방법인데, 성능 저하 없이 학습 안정화에 크게 도움이 되었다고 한다. V4-Flash와 V4-Pro 학습 전체에 적용했다.</li>
+</ul>
+
+<h3 id="eval"><a href="#eval">Base 모델 평가</a></h3>
+
+<p>
+    Pre-Training만 마친 Base 모델의 비교다. 같은 내부 평가 환경에서 V3.2-Base, V4-Flash-Base, V4-Pro-Base를 측정했다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/v4-table1.png" alt="DeepSeek-V4 Table 1"></div>
+    <figcaption><span class="fignum"></span>Base 모델 비교. 활성 파라미터가 37B인 V3.2-Base보다 13B인 V4-Flash-Base가 대부분의 항목에서 앞선다. 특히 지식(World Knowl.)과 긴 문맥(LongBench-V2 40.2 → 44.7)에서 그렇다. V4-Pro-Base는 Simple-QA verified(28.3 → 55.2)와 FACTS Parametric(27.1 → 62.6) 같은 지식 집약적 항목에서 큰 폭으로 올랐다. 반면 모든 항목에서 V4-Pro가 최고는 아니다. BigCodeBench(63.9)는 V3.2-Base가, MGSM(85.7)과 CMath(93.6)는 V4-Flash-Base가 가장 높다.
+        <span class="src">원 논문 Table 1 캡처 — DeepSeek-AI, 2026, p.28</span></figcaption>
+</figure>
+
+<p>
+    논문은 이 결과를 &ldquo;아키텍처 개선, 데이터 품질, 학습 최적화&rdquo;가 함께 만든 효율의 증거로 해석한다. 다만 V4는 데이터(14.8T → 32T 이상)와 아키텍처를 동시에 바꾸었기 때문에, 이 표만으로 각 요인의 기여를 분리할 수는 없다.
+</p>
+
+<hr>
+
+<h2 id="part7"><a href="#part7">Part 7: 인프라가 구조를 결정한다</a></h2>
+
+<p>
+    V4 보고서에서 아키텍처(§2)보다 긴 절은 인프라(§3)다. 이 글의 범위를 넘지만, 두 가지는 아키텍처를 이해하는 데 직접 필요하므로 짧게 보고 넘어가자.
+</p>
+<p>
+    <b>첫째, MoE의 통신.</b> Expert들이 여러 GPU에 흩어져 있으므로, MoE 층마다 토큰을 Expert가 있는 GPU로 보내고(Dispatch) 결과를 다시 모아야 한다(Combine). V4는 Expert를 작은 묶음(wave)으로 나눠, 한 묶음이 계산하는 동안 다음 묶음의 통신을 진행하는 Fine-grained Expert Parallelism을 하나의 Fused Kernel로 구현했다.
+    V3에서 노드 수 제한이 필요했던 이유가 통신 비용이었으므로, 이 개선이 V4가 그 제한을 없앨 수 있었던 배경이다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/v4-fig5.png" alt="DeepSeek-V4 Figure 5"></div>
+    <figcaption><span class="fignum"></span>(a) 통신과 계산을 순서대로 하는 단순한 방식, (b) Dispatch와 첫 번째 선형층, 두 번째 선형층과 Combine을 겹치는 기존 방식(Comet), (c) Expert를 wave로 나눠 더 잘게 겹치는 V4의 방식. 이론적 속도 향상은 각각 1.42배, 1.92배이고, 논문은 실측으로 일반 추론에서 1.50~1.73배를 보고한다.
+        <span class="src">원 논문 Figure 5 캡처 — DeepSeek-AI, 2026, p.15</span></figcaption>
+</figure>
+
+<p>
+    <b>둘째, 혼합 Attention의 캐시 관리.</b> 층마다 KV 항목의 크기와 압축 비율이 다르고(CSA, HCA, Sliding Window), 압축이 끝나지 않은 꼬리 토큰은 따로 보관해야 한다. 이 때문에 vLLM의 PagedAttention처럼 &ldquo;모든 층이 같은 모양의 캐시를 쓴다&rdquo;는 가정이 깨진다.
+    V4는 캐시를 두 종류로 나눴다. 하나는 압축된 CSA/HCA 항목을 \(\mathrm{lcm}(m, m')\)개 토큰 단위 블록에 담는 고전적인 KV Cache이고, 다른 하나는 Sliding Window와 미압축 꼬리를 요청마다 고정 크기로 담는 State Cache다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/v4-fig6.png" alt="DeepSeek-V4 Figure 6"></div>
+    <figcaption><span class="fignum"></span>V4의 KV Cache 배치. 왼쪽의 State Cache는 요청마다 고정 크기로, Sliding Window KV와 아직 압축되지 않은 상태를 담는다. 오른쪽의 KV Cache는 블록마다 \(\mathrm{lcm}(m, m')\)개 원본 토큰에 해당하는 CSA 항목 \(k_1\)개, Indexer 항목, HCA 항목 \(k_2\)개를 담는다. Sliding Window를 State Space Model(상태 공간 모델)의 상태처럼 다룬다는 발상이 흥미롭다.
+        <span class="src">원 논문 Figure 6 캡처 — DeepSeek-AI, 2026, p.22</span></figcaption>
+</figure>
+
+<p>
+    이 밖에도 보고서는 TileLang으로 작성한 커널, 학습과 추론의 비트 단위 재현성을 위한 Batch-invariant(배치 불변) 커널, Muon을 위한 ZeRO 변형, 압축 Attention을 위한 2단계 Context Parallelism, 디스크에 저장하는 KV Cache 등을 다룬다.
+    하드웨어 설계자에게 제안하는 내용도 있다. 연산 대 대역폭 비율, 전력 여유, Pull 방식 Dispatch, SwiGLU보다 저렴한 활성화 함수 등이다. 아키텍처와 시스템이 서로를 제약하며 함께 설계된다는 것이 V4 보고서 전체에 깔린 메시지다.
+</p>
+
+<h2 id="conclusion"><a href="#conclusion">Conclusion</a></h2>
+
+<p>
+    GPT-2와 DeepSeek-V4 사이의 7년을 돌아보면 뼈대는 거의 그대로다. Decoder-only Transformer, Next-Token Prediction, Residual Stream 위에 Attention과 FFN을 번갈아 쌓는 구조다.
+    바뀐 것은 &ldquo;모든 토큰이 모든 것을 계산하고 모든 것을 기억한다&rdquo;는 가정이다. MoE는 토큰마다 일부 Expert만 계산하게 했다. MLA, CSA, HCA는 모든 과거를 원래 해상도로 기억하지 않게 했고, DSA는 모든 과거를 보지 않게 했다.
+    mHC는 반대로 Residual 통로를 넓혀, 정보가 흐를 공간을 늘리면서도 신호가 폭주하지 않게 묶었다.
+</p>
+<p>
+    그리고 이 아키텍처를 32T 토큰 위에서 학습시키는 데에는 새로운 Optimizer(Muon), 단계적 일정(Dense → Sparse, 4K → 1M), 그리고 경험적인 안정화 기법(Anticipatory Routing, SwiGLU Clamping)이 필요했다. 그 결과 Pre-Training만 마친 V4-Flash-Base가 활성 파라미터 3배 가까이 큰 V3.2-Base를 대부분의 항목에서 앞섰다.
+</p>
+<p>
+    하지만 Base 모델은 아직 &ldquo;다음 토큰을 잘 맞히는 모델&rdquo;일 뿐이다. V4가 실제 사용자와 대화하고, 수학 문제를 풀고, 에이전트로 일하게 되는 것은 그다음 단계에서다. V4는 이 단계에서 수학, 코드, 에이전트 등 분야별 Specialist(전문가 모델)를 SFT(지도 미세조정)와 GRPO(그룹 상대 정책 최적화) 강화학습으로 따로 키운 뒤, 이들을 하나의 모델로 합치는 On-Policy Distillation(온폴리시 증류)을 썼다. V3.2의 혼합 강화학습 단계를 완전히 대체한 것이다.
+    Routed Expert를 FP4로 학습하는 Quantization-Aware Training(양자화 인식 학습)<span class="cite" data-cite="rouhani2023"></span>도 이 단계에서 들어간다. 다음 글 <a href="../deepseek-v4-post-training/index.html">Part 5: DeepSeek-V4의 Post-Training</a>에서 이 과정을 다룬다.
+</p>
+
+</d-article>
+
+<d-appendix>
+    <h3>Footnotes</h3>
+    <ol id="footnote-list"></ol>
+
+    <h3>References</h3>
+    <ol id="reference-list"></ol>
+
+    <h3>원 논문 캡처에 대하여</h3>
+    <p>이 글에 실린 논문 그림과 표는 모두 각 논문의 원본 PDF(arXiv)를 내려받아 macOS PDFKit으로 3배 해상도 렌더링한 뒤, 캡션이 포함되도록 해당 영역을 잘라낸 것이다. 그림의 내용은 수정하지 않았다. 출처 표기의 쪽 번호는 논문에 인쇄된 쪽 번호다.</p>
+
+    <h3>수치에 대하여</h3>
+    <p>설정값(층 수, 차원, Expert 수, top-k, 압축률, 학습률, 배치 크기, 토큰 수)과 평가 수치는 DeepSeek-V4 보고서 §2–§4에서 그대로 옮겼다. 파라미터 구성과 KV Cache 크기는 그 설정값에 본문과 그림 설명에 밝힌 가정을 더해 직접 계산한 추정치다. 특히 CSA와 HCA의 층별 배치 순서, 어휘 크기(128,000으로 계산), Sliding Window 분기의 투영 구조는 논문에 명시되어 있지 않다.</p>
+
+    <h3>Citation Information</h3>
+    <pre class="citation-block">@article{kim2026deepseekv4arch,
+  title  = {DeepSeek-V4로 읽는 현대 LLM 아키텍처와 Pre-Training},
+  author = {Kim, Taeyeong},
+  year   = {2026},
+  note   = {Interpretability Thread, LLM Part 4}
+}</pre>
+</d-appendix>
+
+<script src="refs.js?v=1"></script>
+<script src="../../assets/thread.js?v=3"></script>
+<script src="figures.js?v=3"></script>
+</body>
+</html>

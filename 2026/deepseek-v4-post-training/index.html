@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek-V4로 읽는 Post-Training: Specialist, GRPO, 그리고 On-Policy Distillation</title>
+<link rel="stylesheet" href="../../assets/thread.css?v=3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="figures.css?v=2">
+</head>
+<body>
+
+<div class="article-header">
+    <a class="logo" href="../../index.html" aria-label="Home">
+        <svg width="36" height="25" viewBox="0 0 36 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E"/>
+            <rect x="10.5" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E" opacity=".75"/>
+            <rect x="20" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E" opacity=".5"/>
+            <path d="M29.5 7.5 L35 12.5 L29.5 17.5" stroke="#1F1F1E" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </a>
+    <a class="home-link" href="../../index.html">Interpretability Thread</a>
+</div>
+
+<d-title>
+    <h1>DeepSeek-V4로 읽는 Post-Training:<br>Specialist, GRPO, 그리고 On-Policy Distillation</h1>
+    <div class="hero">
+        <div id="hero-viz" class="viz-root"></div>
+        <div class="hero-hint">DeepSeek-V4와 이전 버전 V3.2의 Post-Training 파이프라인. 위 버튼으로 두 버전을 바꿔 보고, 각 상자에 마우스를 올려 보세요. (V4의 도메인 이름 일부는 예시)</div>
+    </div>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Taeyeong Kim</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Affiliations</h3>
+            <div>Independent Study</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 16, 2026</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px; white-space: nowrap;">LLM · Part 5;</span>
+                <span style="margin-right: 10px; white-space: nowrap;">논문 그림은 모두 원 논문 PDF에서 직접 캡처</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#introduction">Introduction</a></div>
+        <div><a href="#lineage">Part 1: Post-Training의 계보</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#rlhf">InstructGPT와 RLHF</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#dpo">DPO: 보상 모델 없이</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#grpo">GRPO: Critic 없이</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#r1">DeepSeek-R1: 검증 가능한 보상</a></div>
+        <div><a href="#specialists">Part 2: Specialist 학습</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#v32-to-v4">V3.2에서 V4로</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#modes">세 가지 Reasoning 모드</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#grm">Generative Reward Model</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#agent-format">에이전트를 위한 형식</a></div>
+        <div><a href="#opd">Part 3: On-Policy Distillation</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#kd">Distillation과 KL의 방향</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#onpolicy">학생의 궤적 위에서 배우기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#multiteacher">Multi-Teacher, Full-Vocabulary</a></div>
+        <div><a href="#infra">Part 4: Post-Training 인프라</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#fp4">FP4 Quantization-Aware Training</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#teacher-scheduling">Teacher Scheduling</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#wal">선점과 길이 편향</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#dsec">DSec 샌드박스</a></div>
+        <div><a href="#results">Part 5: 결과 읽기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#mode-results">추론 모드와 모델 크기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#frontier">프런티어 모델과의 비교</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#realworld">실사용 평가와 한계</a></div>
+        <div><a href="#conclusion">Conclusion</a></div>
+    </nav>
+</d-contents>
+
+<p>
+    Pre-Training(사전학습)이 끝난 모델은 인터넷 텍스트의 다음 토큰을 놀라울 만큼 잘 맞히지만, 아직 질문에 답하는 조수도, 긴 문제를 끝까지 푸는 추론가도, 도구를 다루는 에이전트도 아니다.
+    이 원재료를 쓸모 있는 모델로 바꾸는 단계가 <b>Post-Training(사후학습)</b>이다. 시리즈의 <a href="../deepseek-v4-architecture/index.html">Part 4</a>에서 DeepSeek(딥시크)-V4의 아키텍처와 Pre-Training을 다뤘다면, 이 글은 같은 모델의 나머지 절반을 따라간다.
+</p>
+<p>
+    DeepSeek-V4의 Post-Training은 한 문장으로 요약된다. <em>도메인마다 Specialist(전문가 모델)를 따로 키운 뒤, 학생 모델이 자기가 쓴 답 위에서 그 모든 Specialist의 분포를 동시에 따라가게 한다.</em>
+    앞부분(Specialist를 SFT와 GRPO로 키우기)은 DeepSeek-R1 이후 DeepSeek이 다듬어 온 레시피 그대로이고, 뒷부분이 V4의 새로운 선택이다. 이전 버전 V3.2에서 여러 도메인을 한꺼번에 섞어 강화학습하던 Mixed RL 단계가 <b>On-Policy Distillation(온폴리시 증류, OPD)</b>으로 통째로 바뀌었다<span class="cite" data-cite="deepseekv4"></span>.
+</p>
+<p>이 글에서 다루는 내용은 다음과 같다.</p>
+<ul>
+    <li><b>Post-Training의 계보</b> (<a href="#lineage">Part 1</a>): InstructGPT의 RLHF에서 DPO, GRPO, DeepSeek-R1까지. V4의 레시피를 이루는 부품들이 어디서 왔는지 원 논문의 그림으로 확인한다.</li>
+    <li><b>Specialist 학습</b> (<a href="#specialists">Part 2</a>): V3.2와 V4의 차이, 세 가지 Reasoning 모드, Generative Reward Model, 그리고 에이전트를 위한 출력 형식.</li>
+    <li><b>On-Policy Distillation</b> (<a href="#opd">Part 3</a>): Forward/Reverse KL, on-policy 학습, 그리고 V4가 토큰 단위 추정 대신 전체 어휘의 KL을 계산하는 이유.</li>
+    <li><b>Post-Training 인프라</b> (<a href="#infra">Part 4</a>): FP4 Quantization-Aware Training, 10개가 넘는 Teacher를 돌리는 스케줄링, 선점에 강한 Rollout, 그리고 샌드박스.</li>
+    <li><b>결과 읽기</b> (<a href="#results">Part 5</a>): 추론 모드와 모델 크기에 따른 벤치마크, 프런티어 모델과의 비교, 실사용 평가.</li>
+</ul>
+
+<div class="callout">
+    <h4>이 글을 읽는 방법</h4>
+    <p>논문에서 가져온 그림과 표는 모두 원 논문 PDF를 내려받아 캡션까지 포함해 직접 캡처했다(회색 테두리 안). <span class="pill">Interactive</span> 표시가 붙은 시각화는 직접 조작할 수 있다. GRPO, DPO, KL, OPD, MXFP4 시각화는 논문의 수식을 작은 예시 입력에 <em>그대로</em> 적용해 계산하며, 입력값(보상, 분포, 가중치)만 예시다. 벤치마크 탐색기의 숫자는 DeepSeek-V4 논문 Table 7에서 옮겨 적은 값이다.</p>
+</div>
+
+<h2 id="introduction"><a href="#introduction">Introduction</a></h2>
+
+<p>
+    Post-Training이 하는 일은 결국 <b>모델의 출력 분포를 원하는 방향으로 옮기는 것</b>이다. 그 방향을 알려주는 신호는 크게 세 가지다.
+</p>
+<ul>
+    <li><b>정답 시연</b>: 사람이나 더 좋은 모델이 쓴 답을 그대로 따라 쓰게 한다. SFT(Supervised Fine-Tuning, 지도 미세조정)이며, 학습 신호는 토큰마다 촘촘하지만 모델이 <em>남이 쓴</em> 텍스트에서 배운다.</li>
+    <li><b>보상</b>: 모델이 직접 쓴 답에 점수를 매겨 점수가 높은 쪽을 강화한다. RL(Reinforcement Learning, 강화학습)이며, 모델 자신의 분포에서 배우지만 신호는 답 하나에 숫자 하나로 성기다.</li>
+    <li><b>Teacher의 분포</b>: 더 강한 모델이 각 위치에서 어떤 토큰에 얼마의 확률을 주는지 알려준다. Distillation(증류)이다.</li>
+</ul>
+<p>
+    지난 4년의 Post-Training 연구는 이 세 신호를 어떻게, 어떤 순서로, 얼마나 싸게 섞을지에 대한 탐색이었다. DeepSeek-V4의 파이프라인은 그 탐색의 현재 지점이다.
+    Specialist 단계에서는 SFT와 RL을, 통합 단계에서는 학생 자신의 출력 위에서 Teacher의 분포를 사용한다. 마지막 조합은 &ldquo;on-policy이면서 촘촘한&rdquo; 신호라는, RL과 SFT의 장점을 함께 가진 선택이다.
+</p>
+<p>
+    규모도 커졌다. DeepSeek-V3.2 논문은 Post-Training에 Pre-Training 비용의 10%를 넘는 연산을 썼다고 밝혔다<span class="cite" data-cite="deepseekv32"></span>. GPT-2 시절에는 존재하지도 않던 단계가 이제 별도의 인프라를 요구하는 학습 단계가 된 것이다.
+    이 글은 먼저 그 부품들의 계보를 훑은 뒤, V4가 그것들을 어떻게 조립했는지 살펴본다.
+</p>
+
+<hr>
+
+<h2 id="lineage"><a href="#lineage">Part 1: Post-Training의 계보</a></h2>
+
+<h3 id="rlhf"><a href="#rlhf">InstructGPT와 RLHF</a></h3>
+
+<p>
+    오늘날 Post-Training의 원형은 2022년 OpenAI(오픈AI)의 InstructGPT(인스트럭트GPT)다<span class="cite" data-cite="ouyang2022"></span>. 사람의 선호로 보상 함수를 학습한다는 아이디어 자체는 Christiano 등의 강화학습 연구<span class="cite" data-cite="christiano2017"></span>와 요약 과제에 적용한 Stiennon 등<span class="cite" data-cite="stiennon2020"></span>에서 이미 나왔지만,
+    InstructGPT는 이를 범용 언어 모델에 적용해 세 단계짜리 레시피로 정리했다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/instructgpt-fig2.png" alt="InstructGPT Figure 2"></div>
+    <figcaption><span class="fignum"></span>RLHF(인간 피드백 기반 강화학습)의 세 단계. (1) 사람이 쓴 시연으로 SFT, (2) 같은 프롬프트에 대한 여러 답을 사람이 순위 매긴 데이터로 Reward Model(보상 모델) 학습, (3) 그 보상 모델을 점수로 PPO 강화학습. DeepSeek-V4의 Specialist 단계도 큰 틀에서 &ldquo;SFT 후 RL&rdquo;이라는 이 순서를 따른다.
+        <span class="src">원 논문 Figure 2 캡처 — Ouyang et al., 2022, <i>Training Language Models to Follow Instructions with Human Feedback</i>, p.3</span></figcaption>
+</figure>
+
+<p>
+    세 번째 단계에서 최적화하는 목표는 보상에서 기준 모델과의 거리를 뺀 값이다.
+</p>
+\[ \max_{\phi}\; \mathbb{E}_{x,\; y \sim \pi_\phi}\Big[\, r_\theta(x, y) \;-\; \beta \log \frac{\pi_\phi(y \mid x)}{\pi^{\text{SFT}}(y \mid x)} \Big] \]
+<p>
+    두 번째 항이 KL 패널티다. 보상 모델은 사람 선호의 근사일 뿐이므로, 정책이 SFT 모델에서 너무 멀어지면 보상 모델의 허점을 파고드는 Reward Hacking(보상 해킹)이 일어난다. KL 패널티는 &ldquo;원래 모델에서 크게 벗어나지 말라&rdquo;는 고삐다. InstructGPT는 여기에 Pre-Training 데이터의 우도 항을 더한 변형(PPO-ptx)으로 공개 벤치마크 성능 저하(&ldquo;alignment tax&rdquo;)도 줄였다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture" style="max-width: 560px;"><img src="paper-figures/instructgpt-fig1.png" alt="InstructGPT Figure 1"></div>
+    <figcaption><span class="fignum"></span>RLHF의 효과. 175B SFT 모델 대비 사람이 선호한 비율에서, 1.3B짜리 InstructGPT(PPO-ptx)가 100배 큰 175B GPT-3보다 높다. Post-Training이 모델 크기만큼, 혹은 그 이상으로 중요할 수 있다는 첫 번째 강한 증거였다.
+        <span class="src">원 논문 Figure 1 캡처 — Ouyang et al., 2022, p.2</span></figcaption>
+</figure>
+
+<p>
+    하지만 이 레시피는 비쌌다. PPO(Proximal Policy Optimization)<span class="cite" data-cite="schulman2017"></span>를 돌리려면 메모리에 <b>네 개의 모델</b>이 동시에 필요하다. 학습 중인 정책, KL 계산용 기준 모델, 보상 모델, 그리고 Advantage를 추정하는 Value Model(가치 모델, Critic)이다.
+    이후의 연구는 이 넷 중 무엇을 뺄 수 있는지를 차례로 보여주었다.
+</p>
+
+<h3 id="dpo"><a href="#dpo">DPO: 보상 모델 없이</a></h3>
+
+<p>
+    2023년 Rafailov 등의 DPO(Direct Preference Optimization, 직접 선호 최적화)는 보상 모델과 강화학습 루프를 모두 없앴다<span class="cite" data-cite="rafailov2023"></span>.
+    핵심 관찰은 위의 KL 제약 목표에 닫힌 형태의 최적해가 있다는 것이다. 최적 정책은 \(\pi^*(y \mid x) \propto \pi_{\text{ref}}(y \mid x)\, \exp(r(x,y)/\beta)\)이고, 이를 뒤집으면 보상을 정책으로 표현할 수 있다.
+</p>
+\[ r(x, y) = \beta \log \frac{\pi^*(y \mid x)}{\pi_{\text{ref}}(y \mid x)} + \beta \log Z(x) \]
+<p>
+    사람의 선호를 Bradley–Terry(브래들리–테리) 모델<span class="cite" data-cite="bradley1952"></span>로 쓰면 \(P(y_w \succ y_l) = \sigma(r(x,y_w) - r(x,y_l))\)인데, 두 답의 보상 차이에서 \(Z(x)\)가 상쇄된다. 결과는 선호 쌍에 대한 단순한 분류 손실이다.
+</p>
+\[ \mathcal{L}_{\text{DPO}}(\theta) = -\,\mathbb{E}_{(x, y_w, y_l)}\Big[ \log \sigma\big( \hat{r}_\theta(x, y_w) - \hat{r}_\theta(x, y_l) \big) \Big] \]
+\[ \hat{r}_\theta(x, y) = \beta \log \frac{\pi_\theta(y \mid x)}{\pi_{\text{ref}}(y \mid x)} \]
+<p>
+    \(\hat{r}_\theta\)가 DPO의 &ldquo;암묵적 보상&rdquo;이다. 정책이 기준 모델보다 어떤 답의 확률을 얼마나 올렸는지가 곧 그 답의 보상이 된다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/dpo-fig1.png" alt="DPO Figure 1"></div>
+    <figcaption><span class="fignum"></span>RLHF(왼쪽)는 선호 데이터로 보상 모델을 만든 뒤 강화학습으로 정책을 최적화한다. DPO(오른쪽)는 같은 목표를 선호 데이터에 대한 최대 우도 학습 하나로 푼다. 정책 자신이 &ldquo;암묵적 보상 모델&rdquo;이 된다.
+        <span class="src">원 논문 Figure 1 캡처 — Rafailov et al., 2023, <i>Direct Preference Optimization: Your Language Model is Secretly a Reward Model</i>, p.2</span></figcaption>
+</figure>
+
+<figure class="figure l-page" id="fig-dpo">
+    <div class="viz-head"><span class="pill">Interactive</span> DPO Loss는 무엇에 반응하는가</div>
+    <div id="dpo-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>DPO 손실을 선호된 답 \(y_w\)와 거절된 답 \(y_l\)의 로그 비율 차이의 함수로 그렸다. 슬라이더로 정책이 두 답에 주는 확률을 기준 모델 대비 얼마나 바꿨는지와 \(\beta\)를 조절해 보자. 손실, 선호 확률, 그래디언트 가중치는 논문의 식을 그대로 계산한 값이다.</figcaption>
+</figure>
+
+<p>
+    DPO는 단순하고 안정적이어서 오픈 모델의 선호 학습 표준이 되었다. 하지만 고정된 선호 데이터에서만 배우는 <b>off-policy</b> 방법이라, 모델이 학습 중에 새로 만들어내는 실수에서는 배우지 못한다.
+    수학이나 코드처럼 정답을 자동으로 확인할 수 있는 영역에서는 모델이 직접 답을 내고 채점받는 RL이 여전히 강력했다. 그래서 DeepSeek의 길은 RL 쪽으로 이어진다.
+</p>
+
+<h3 id="grpo"><a href="#grpo">GRPO: Critic 없이</a></h3>
+
+<p>
+    2024년 DeepSeekMath(딥시크매스) 논문은 PPO에서 Value Model을 뺐다<span class="cite" data-cite="shao2024"></span>. 언어 모델 RL에서 보상은 보통 마지막 토큰에만 주어지므로, 정책만큼 큰 Value Model이 토큰마다 정확한 기대 보상을 배우기는 어렵다.
+    GRPO(Group Relative Policy Optimization, 그룹 상대 정책 최적화)는 대신 <b>같은 질문에 대해 답을 여러 개 뽑아, 그 평균을 기준선으로 쓴다</b>.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/deepseekmath-fig4.png" alt="DeepSeekMath Figure 4"></div>
+    <figcaption><span class="fignum"></span>PPO(위)와 GRPO(아래). PPO는 Value Model \(v\)와 GAE<span class="cite" data-cite="schulman2015"></span>로 Advantage \(A\)를 계산한다. GRPO는 하나의 질문 \(q\)에 대해 \(G\)개의 답 \(o_1, \dots, o_G\)를 뽑고, 그 보상들 사이의 상대적 위치(Group Computation)로 \(A_1, \dots, A_G\)를 정한다. 노란색이 학습되는 모델, 파란색이 고정된 모델이다.
+        <span class="src">원 논문 Figure 4 캡처 — Shao et al., 2024, <i>DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</i>, p.13</span></figcaption>
+</figure>
+
+<p>
+    결과 보상만 있는 경우(outcome supervision), 답 \(o_i\)의 모든 토큰은 같은 Advantage를 받는다.
+</p>
+\[ \hat{A}_{i,t} = \frac{r_i - \operatorname{mean}(\{r_1, \dots, r_G\})}{\operatorname{std}(\{r_1, \dots, r_G\})} \]
+<p>
+    목표 함수는 PPO의 clip 구조를 유지하되, KL 패널티를 보상에 섞는 대신 손실에 직접 더한다. 아래에서 \(\rho_{i,t} = \pi_\theta(o_{i,t} \mid q, o_{i,&lt;t}) / \pi_{\theta_{\text{old}}}(o_{i,t} \mid q, o_{i,&lt;t})\)이다.
+</p>
+\[ \mathcal{J}_{\text{GRPO}}(\theta) = \mathbb{E}\Big[ \frac{1}{G}\sum_{i=1}^{G} \frac{1}{|o_i|} \sum_{t=1}^{|o_i|} \Big( \ell_{i,t} - \beta\, \mathbb{D}_{\text{KL}}\big[\pi_\theta \,\|\, \pi_{\text{ref}}\big] \Big) \Big] \]
+\[ \ell_{i,t} = \min\big(\rho_{i,t}\hat{A}_{i,t},\; \operatorname{clip}(\rho_{i,t}, 1-\varepsilon, 1+\varepsilon)\,\hat{A}_{i,t}\big) \]
+
+<figure class="figure l-page" id="fig-grpo">
+    <div class="viz-head"><span class="pill">Interactive</span> 그룹이 기준선이 될 때</div>
+    <div id="grpo-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>하나의 질문에 대한 8개 답의 보상과 Advantage. 보라색은 GRPO의 그룹 정규화 Advantage, 주황색은 Critic의 추정치 \(V(q)\)를 기준선으로 쓴 PPO식 Advantage(설명을 위해 단순화)다. 위쪽 프리셋이나 답 카드를 클릭해 보상을 바꿔 보자. Advantage는 위 식으로 정확히 계산하며(표준편차는 모집단 표준편차), 보상 값만 예시다.</figcaption>
+</figure>
+
+<p>
+    이 시각화에서 &ldquo;모두 정답&rdquo;이나 &ldquo;모두 오답&rdquo;을 눌러 보면 GRPO의 중요한 성질 하나가 보인다. 그룹 안의 보상이 모두 같으면 Advantage가 전부 0이 되어 그 질문은 아무것도 가르치지 못한다.
+    GRPO 기반 학습에서 <b>질문의 난이도 분포</b>, 즉 모델이 가끔만 맞히는 문제를 얼마나 확보하느냐가 핵심 데이터 문제가 되는 이유다.
+</p>
+
+<h3 id="r1"><a href="#r1">DeepSeek-R1: 검증 가능한 보상</a></h3>
+
+<p>
+    2025년 1월의 DeepSeek-R1은 GRPO를 극단까지 밀어붙였다<span class="cite" data-cite="deepseekr1"></span>. R1-Zero는 SFT 없이 Base 모델(DeepSeek-V3-Base)에 곧바로 GRPO를 적용했고, 보상은 규칙으로만 정했다. 답이 맞았는지(accuracy)와 생각을 <code>&lt;think&gt;</code> 태그 안에 썼는지(format)다.
+</p>
+\[ \text{Reward}_{\text{rule}} = \text{Reward}_{\text{acc}} + \text{Reward}_{\text{format}} \]
+<p>
+    논문은 신경망 보상 모델을 일부러 쓰지 않았다고 밝힌다. 대규모 RL에서 신경망 보상 모델은 Reward Hacking에 취약하고, 재학습 비용과 파이프라인 복잡도도 커지기 때문이다. 그 결과는 놀라웠다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/r1-fig1.png" alt="DeepSeek-R1 Figure 1"></div>
+    <figcaption><span class="fignum"></span>(a) RL 동안 DeepSeek-R1-Zero의 AIME 정확도. pass@1이 15.6%에서 77.9%로 오르고, 16개 답의 다수결(cons@16)은 사람 참가자 평균을 크게 넘는다. (b) 응답 길이가 학습과 함께 스스로 늘어난다. 아무도 &ldquo;더 오래 생각하라&rdquo;고 가르치지 않았다.
+        <span class="src">원 논문 Figure 1 캡처 — DeepSeek-AI, 2025, <i>DeepSeek-R1 Incentivizes Reasoning in LLMs through Reinforcement Learning</i>, p.4</span></figcaption>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/r1-table2.png" alt="DeepSeek-R1 Table 2"></div>
+    <figcaption><span class="fignum"></span>R1-Zero 중간 체크포인트의 &ldquo;aha moment&rdquo;. 풀이 도중 &ldquo;Wait, wait. Wait.&rdquo;라며 스스로 멈추고 처음부터 다시 검토한다. 반성과 재시도 같은 행동이 정답 보상만으로 생겨났다.
+        <span class="src">원 논문 Table 2 캡처 — DeepSeek-AI, 2025, p.5</span></figcaption>
+</figure>
+
+<p>
+    다만 R1-Zero의 출력은 읽기 어렵고 여러 언어가 섞였다. 그래서 실제 DeepSeek-R1은 다단계 파이프라인으로 만들어졌다. 소량의 &ldquo;Cold Start&rdquo; 장문 추론 데이터로 SFT, 추론 RL, Rejection Sampling(거절 샘플링)으로 만든 데이터로 다시 SFT, 그리고 유용성과 무해성까지 포함한 두 번째 RL이다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/r1-fig2.png" alt="DeepSeek-R1 Figure 2"></div>
+    <figcaption><span class="fignum"></span>DeepSeek-R1의 다단계 파이프라인. SFT와 RL이 번갈아 나오고, 중간 모델(Dev1~Dev3)이 다음 단계의 데이터를 만든다. 일반 데이터에는 모델 기반 보상(유용성·무해성)을, 추론 데이터에는 규칙 기반 보상을 쓴다.
+        <span class="src">원 논문 Figure 2 캡처 — DeepSeek-AI, 2025, p.6</span></figcaption>
+</figure>
+
+<p>
+    여기까지가 V4 이전의 부품들이다. 정리하면, SFT로 형식과 출발점을 잡고, GRPO와 검증 가능한 보상으로 능력을 끌어올리며, 검증이 어려운 영역은 모델 기반 보상으로 메운다.
+    남은 문제는 <b>여러 도메인에서 따로 끌어올린 능력을 하나의 모델에 어떻게 모으느냐</b>다. 이것이 V3.2와 V4가 서로 다른 답을 낸 지점이다.
+</p>
+
+<hr>
+
+<h2 id="specialists"><a href="#specialists">Part 2: Specialist 학습</a></h2>
+
+<h3 id="v32-to-v4"><a href="#v32-to-v4">V3.2에서 V4로</a></h3>
+
+<p>
+    DeepSeek-V3.2의 Post-Training은 두 단계였다<span class="cite" data-cite="deepseekv32"></span>. 먼저 같은 Base 체크포인트에서 수학, 프로그래밍, 일반 논리 추론, 일반 에이전트, 에이전트 코딩, 에이전트 검색의 여섯 개 도메인과 글쓰기·일반 QA에 대해 Specialist를 대규모 RL로 따로 학습한다.
+    이 Specialist들이 만든 데이터로 최종 모델을 SFT하는 것이 <b>Specialist Distillation</b>이다. 그다음 추론, 에이전트, 사람 선호 정렬을 하나의 GRPO 단계에 섞어 학습하는 <b>Mixed RL</b>로 남은 격차를 메운다. 단계를 나누면 앞 단계의 능력을 잊는 Catastrophic Forgetting(파국적 망각)이 생기기 쉬워서 한 단계로 합친 것이다.
+</p>
+<p>
+    DeepSeek-V4 논문은 이 파이프라인을 대부분 유지했다고 밝히면서 한 곳만 바꿨다. <em>Mixed RL 단계 전체를 On-Policy Distillation으로 대체했다.</em><span class="cite" data-cite="deepseekv4"></span>
+    Specialist는 V3.2와 같은 방식으로 만든다. 도메인별 프롬프트와 보상으로 SFT를 한 뒤 GRPO로 RL을 하며, 하이퍼파라미터도 이전 연구와 거의 같게 유지했다. 이 글 맨 위의 시각화에서 두 버전을 비교해 볼 수 있다.
+</p>
+<p>
+    이 교체가 왜 중요한지는 Part 3에서 자세히 본다. 짧게 말하면, Mixed RL은 여러 도메인의 보상을 하나의 정책에 동시에 최적화해야 해서 도메인 사이의 간섭과 불균형을 조율하기 어렵다. OPD에서는 각 도메인의 능력이 이미 Teacher 안에 완성되어 있고, 학생은 &ldquo;지금 이 문맥에서 가장 관련 있는 Teacher의 분포&rdquo;를 따라가기만 하면 된다.
+</p>
+
+<h3 id="modes"><a href="#modes">세 가지 Reasoning 모드</a></h3>
+
+<p>
+    추론 과제의 성능은 모델이 쓰는 연산량, 즉 얼마나 길게 생각하느냐에 크게 좌우된다. V4는 이를 사용자가 고를 수 있게 했다. Pro와 Flash 모두 Non-think, Think High, Think Max의 세 모드를 지원하는데, 이를 위해 <b>RL 설정을 달리한 Specialist를 따로</b> 학습했다. 모드마다 다른 길이 패널티와 문맥 길이로 RL을 해서 출력 길이가 달라지도록 한 것이다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/v4-table2-3.png" alt="DeepSeek-V4 Table 2 and Table 3"></div>
+    <figcaption><span class="fignum"></span>세 가지 Reasoning 모드(Table 2)와 Think Max 모드에서 시스템 프롬프트 앞에 붙이는 지시문(Table 3). Non-think는 <code>&lt;/think&gt;</code>로 생각을 바로 닫고 답을 쓰며, Think High와 Max는 <code>&lt;think&gt;</code> 안에서 추론한다. Max는 &ldquo;지름길 없이 최대한&rdquo;이라는 지시를 추가로 받는다.
+        <span class="src">원 논문 Table 2, Table 3 캡처 — DeepSeek-AI, 2026, <i>DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence</i>, p.29</span></figcaption>
+</figure>
+
+<p>
+    흥미로운 점은 모드가 별도의 모델이 아니라는 것이다. 모드별 Specialist는 OPD 단계에서 Teacher로 쓰이고, 최종 학생 모델 하나가 응답 형식(<code>&lt;think&gt;</code> 유무와 시스템 프롬프트)에 따라 다른 Teacher의 행동을 재현하도록 학습된다.
+</p>
+
+<h3 id="grm"><a href="#grm">Generative Reward Model</a></h3>
+
+<p>
+    수학과 코드는 규칙 기반 검증기와 테스트 케이스로 채점할 수 있다. 하지만 글쓰기, 조언, 복잡한 지시 따르기처럼 검증이 어려운 과제는 전통적으로 사람의 선호 데이터로 학습한 <em>스칼라</em> 보상 모델에 의존했다.
+    V4는 스칼라 보상 모델을 쓰지 않는다. 대신 과제마다 채점 기준(Rubric)을 붙인 RL 데이터를 만들고, 답을 읽고 평가 텍스트를 생성하는 <b>Generative Reward Model(생성형 보상 모델, GRM)</b>으로 궤적을 평가한다<span class="cite" data-cite="liu2025grm"></span>.
+</p>
+<p>
+    V4에서 더 나아간 점은 <b>GRM 자체에도 RL을 적용한다</b>는 것이다. 논문에 따르면 Actor(학습 중인 정책) 네트워크가 그대로 GRM 역할을 하며, 답을 쓰는 능력과 답을 평가하는 능력이 함께 최적화된다.
+    모델의 추론 능력이 평가 과정에 그대로 녹아들어 채점이 견고해지고, 적은 양의 사람 주석만으로도 좋은 성능을 낸다는 것이 논문의 설명이다. RLHF의 &ldquo;사람이 만든 보상 모델&rdquo;이 &ldquo;스스로 추론하며 채점하는 모델&rdquo;로 바뀐 셈이다.
+</p>
+
+<h3 id="agent-format"><a href="#agent-format">에이전트를 위한 형식</a></h3>
+
+<p>
+    V4의 Post-Training에서 눈에 띄는 부분은 모델이 <em>무엇을</em> 아느냐만큼 <em>어떤 형식으로</em> 출력하느냐에 공을 들였다는 점이다. 세 가지 장치가 있다.
+</p>
+<p>
+    <b>1. DSML 도구 호출 형식.</b> 도구 호출에는 <code>|DSML|</code>이라는 특수 토큰과 XML 기반 형식을 쓴다. 논문은 XML 형식이 문자열 이스케이프 실패를 줄이고 도구 호출 오류를 낮춘다고 보고한다. JSON 안에 코드나 따옴표가 섞인 문자열을 넣을 때 생기는 문제를 피하는 설계다. 문자열 인자는 그대로 쓰고(<code>string="true"</code>), 숫자·배열 같은 다른 타입은 JSON으로 쓴다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture" style="max-width: 600px;"><img src="paper-figures/v4-table4.png" alt="DeepSeek-V4 Table 4"></div>
+    <figcaption><span class="fignum"></span>DeepSeek-V4의 도구 호출 스키마. 추론 모드에서는 도구 호출이나 최종 답보다 먼저 <code>&lt;think&gt;...&lt;/think&gt;</code> 안에 전체 추론을 써야 한다는 규칙도 시스템 프롬프트에 포함된다.
+        <span class="src">원 논문 Table 4 캡처 — DeepSeek-AI, 2026, p.30</span></figcaption>
+</figure>
+
+<p>
+    <b>2. Interleaved Thinking(교차 추론)의 문맥 관리.</b> 에이전트는 &ldquo;생각 → 도구 호출 → 결과 → 다시 생각&rdquo;을 여러 번 반복한다. V3.2는 도구 결과가 오가는 동안에는 추론 내용을 유지하되 새 사용자 메시지가 오면 버렸다.
+    V4는 1M 토큰 문맥을 활용해 한 걸음 더 나아갔다. 도구를 쓰는 대화에서는 사용자 메시지 경계를 넘어서도 <b>모든 추론을 유지</b>해서, 긴 에이전트 작업 내내 누적된 사고 과정을 이어 간다. 일반 대화에서는 이전처럼 새 사용자 메시지가 오면 지난 추론을 버려 문맥을 간결하게 유지한다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture" style="max-width: 520px;"><img src="paper-figures/v4-fig7.png" alt="DeepSeek-V4 Figure 7"></div>
+    <figcaption><span class="fignum"></span>V4의 추론 내용 관리. (a) 도구 사용 시나리오에서는 Thinking 1.1부터 2.1까지 모든 추론이 다음 턴의 입력에 남는다. (b) 도구 없는 대화에서는 이전 턴의 Thinking이 다음 입력에서 빠지고 Answer만 남는다.
+        <span class="src">원 논문 Figure 7 캡처 — DeepSeek-AI, 2026, p.31</span></figcaption>
+</figure>
+
+<p>
+    <b>3. Quick Instruction.</b> 챗봇은 답을 생성하기 전에 웹 검색이 필요한지, 대화 제목은 무엇인지, 검색어는 무엇인지 같은 보조 판단을 해야 한다. 보통은 이를 별도의 작은 모델이 처리하는데, 그러면 작은 모델이 같은 입력을 처음부터 다시 읽어야(prefill) 한다.
+    V4는 입력 끝에 과제별 특수 토큰을 붙여 <b>이미 계산된 KV Cache를 그대로 재사용</b>한다. 중복 prefill이 사라지고 일부 과제는 병렬로 실행할 수 있어, 사용자가 체감하는 첫 토큰까지의 시간(TTFT)이 줄어든다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/v4-table5.png" alt="DeepSeek-V4 Table 5"></div>
+    <figcaption><span class="fignum"></span>Quick Instruction 특수 토큰. 예를 들어 <code>&lt;|action|&gt;</code>는 웹 검색 필요 여부를, <code>&lt;|query|&gt;</code>는 검색어를 생성하며, 모두 사용자 프롬프트 뒤에 토큰 하나를 붙이는 방식이다.
+        <span class="src">원 논문 Table 5 캡처 — DeepSeek-AI, 2026, p.32</span></figcaption>
+</figure>
+
+<p>
+    세 장치 모두 Post-Training의 학습 데이터 형식으로 구현된다. 모델은 이 형식들을 Specialist 단계와 OPD 단계를 거치며 &ldquo;습관&rdquo;으로 익힌다.
+</p>
+
+<hr>
+
+<h2 id="opd"><a href="#opd">Part 3: On-Policy Distillation</a></h2>
+
+<h3 id="kd"><a href="#kd">Distillation과 KL의 방향</a></h3>
+
+<p>
+    Knowledge Distillation(지식 증류)은 큰 Teacher 모델의 출력 분포를 작은 Student 모델이 따라 하게 하는 기법이다<span class="cite" data-cite="hinton2015"></span>. 정답 레이블 하나보다 Teacher가 모든 후보에 매긴 확률이 훨씬 많은 정보를 담는다는 것이 핵심이다.
+    언어 모델에서 가장 흔한 형태는 Teacher가 생성한 텍스트로 학생을 SFT하는 Sequence-Level KD(시퀀스 수준 증류)<span class="cite" data-cite="kim2016"></span>다. V3.2의 Specialist Distillation도, DeepSeek-R1의 추론 능력을 작은 모델로 옮긴 증류 모델들도 이 방식이다.
+</p>
+<p>
+    이런 방식은 수학적으로 <b>Forward KL</b> \(\mathrm{KL}(p \,\|\, q_\theta) = \mathbb{E}_{y \sim p}[\log p(y) / q_\theta(y)]\)을 최소화하는 것에 가깝다(\(p\)는 Teacher, \(q_\theta\)는 학생). 2023년 MiniLLM(미니LLM) 논문<span class="cite" data-cite="gu2024"></span>은 생성 모델에서는 이것이 좋은 선택이 아닐 수 있다고 지적했다.
+    학생의 표현력이 Teacher보다 작을 때 Forward KL은 학생이 Teacher의 <em>모든</em> 봉우리를 덮도록 강요하고, 그 결과 학생은 Teacher가 거의 확률을 주지 않는 영역에도 확률을 흩뿌린다. 대신 MiniLLM은 <b>Reverse KL</b> \(\mathrm{KL}(q_\theta \,\|\, p) = \mathbb{E}_{y \sim q_\theta}[\log q_\theta(y) / p(y)]\)을 제안했다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture-row two-uneven">
+        <div class="capture"><img src="paper-figures/minillm-fig2.png" alt="MiniLLM Figure 2"></div>
+        <div class="capture"><img src="paper-figures/minillm-fig3.png" alt="MiniLLM Figure 3"></div>
+    </div>
+    <figcaption><span class="fignum"></span>(왼쪽) Gaussian 혼합 분포를 단일 Gaussian으로 맞춘 장난감 실험. Forward KL(주황)은 두 봉우리 사이에 넓게 퍼지고, Reverse KL(초록)은 한 봉우리에 집중한다. (오른쪽) Sequence-Level KD는 Teacher가 생성한 \(y \sim p\)로 Forward KL을 줄이고, MiniLLM은 학생이 생성한 \(y \sim q_\theta\) 위에서 Reverse KL을 줄인다. 두 번째 그림의 &ldquo;On-Policy Distillation&rdquo;이라는 표현에 주목하자.
+        <span class="src">원 논문 Figure 2, Figure 3 캡처 — Gu et al., 2024, <i>MiniLLM: Knowledge Distillation of Large Language Models</i>, p.2, p.3</span></figcaption>
+</figure>
+
+<figure class="figure l-page" id="fig-kl">
+    <div class="viz-head"><span class="pill">Interactive</span> Forward KL과 Reverse KL</div>
+    <div id="kl-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>두 봉우리를 가진 Teacher 분포 \(p\)(초록)를 Gaussian 하나인 학생 \(q\)(보라)로 근사한다. \(\mu, \sigma\)를 직접 움직이거나 버튼으로 각 KL의 최솟값을 찾아보자. 두 KL 값은 수치 적분으로 정확히 계산하며, Forward KL의 최솟값은 Gaussian 가족 안에서 평균과 분산을 맞추는 해(moment matching)로 구한다.</figcaption>
+</figure>
+
+<h3 id="onpolicy"><a href="#onpolicy">학생의 궤적 위에서 배우기</a></h3>
+
+<p>
+    Reverse KL에는 또 하나의 중요한 성질이 있다. 기댓값이 <em>학생의 분포</em> \(y \sim q_\theta\)에 대해 취해진다는 것이다. 즉 학습 데이터가 학생이 스스로 생성한 텍스트, 곧 on-policy 데이터가 된다.
+    Agarwal 등의 GKD(Generalized Knowledge Distillation)<span class="cite" data-cite="agarwal2024"></span>는 이 점을 강조했다. Teacher가 쓴 텍스트만 보고 배운 학생은 추론 시점에 <em>자기가 만든</em> 실수 위에서 문장을 이어가야 하는데, 학습 중에는 그런 상황을 본 적이 없다. 학생 자신의 궤적에서 Teacher에게 피드백을 받으면 이 불일치가 사라진다.
+</p>
+<p>
+    Thinking Machines Lab(싱킹 머신즈 랩)의 Lu는 2025년 이를 RL과 증류의 장점을 합친 방법으로 정리했다<span class="cite" data-cite="lu2025"></span>. 세 가지 신호를 나란히 놓으면 이렇다.
+</p>
+
+<table>
+    <thead>
+        <tr><th style="width: 22%">방법</th><th style="width: 26%">누구의 텍스트에서 배우나</th><th style="width: 26%">신호의 밀도</th><th>약점</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>SFT / Sequence-Level KD</td><td>Teacher 또는 사람 (off-policy)</td><td>토큰마다 (촘촘함)</td><td>학생 자신의 실수를 보지 못함</td></tr>
+        <tr><td>RL (GRPO 등)</td><td>학생 자신 (on-policy)</td><td>답 하나에 보상 하나 (성김)</td><td>어느 토큰이 잘못됐는지 모름, 많은 샘플 필요</td></tr>
+        <tr><td><b>On-Policy Distillation</b></td><td>학생 자신 (on-policy)</td><td>토큰마다 (촘촘함)</td><td>도메인마다 좋은 Teacher가 필요, Teacher 추론 비용</td></tr>
+    </tbody>
+</table>
+
+<p>
+    DeepSeek-V4에게 마지막 열의 약점은 문제가 되지 않는다. 좋은 Teacher, 곧 Specialist들은 이미 Part 2의 단계에서 만들어 두었기 때문이다. 남은 것은 Teacher 추론 비용인데, 이는 Part 4의 인프라가 해결한다.
+</p>
+
+<h3 id="multiteacher"><a href="#multiteacher">Multi-Teacher, Full-Vocabulary</a></h3>
+
+<p>
+    V4의 OPD 목표 함수는 \(N\)개의 Expert(Teacher) \(\{\pi_{E_1}, \dots, \pi_{E_N}\}\)에 대한 Reverse KL의 가중합이다<span class="cite" data-cite="deepseekv4"></span>.
+</p>
+\[ \mathcal{L}_{\text{OPD}}(\theta) = \sum_{i=1}^{N} w_i \cdot D_{\text{KL}}\big(\pi_\theta \,\|\, \pi_{E_i}\big) \]
+<p>
+    \(w_i\)는 각 Expert의 상대적 중요도로 정하는 가중치다. Reverse KL이므로 궤적은 학생 \(\pi_\theta\)에서 샘플링한다. 논문은 이 구조 덕분에 학생이 문맥에 맞는 Expert를 <em>선택적으로</em> 따르게 된다고 설명한다. 수학 문제에서는 수학 Expert에, 코드에서는 코딩 Expert에 가까워진다.
+    물리적으로 떨어진 Expert들의 가중치를 직접 섞는 Weight Merging(가중치 병합)이나 Mixed RL에서 흔히 생기는 성능 저하 없이, logit 수준의 정렬로 지식을 하나의 파라미터 공간에 모은다. 이 단계에 쓰인 Teacher는 10개가 넘는다.
+</p>
+<p>
+    계산 방식에서 V4는 이전 구현들과 다른 선택을 했다. 생성된 궤적의 각 위치 \(t\)에서 KL을 전개하면 전체 어휘 \(\mathcal{V}\)에 대한 합이 나온다.
+</p>
+\[ D_{\text{KL}}\big(\pi_\theta \,\|\, \pi_E\big)\Big|_t = \sum_{v \in \mathcal{V}} \pi_\theta(v \mid x, y_{&lt;t}) \log \frac{\pi_\theta(v \mid x, y_{&lt;t})}{\pi_E(v \mid x, y_{&lt;t})} \]
+<p>
+    기존 연구들은 보통 이 합 대신 <b>실제로 샘플된 토큰 \(y_t\) 하나</b>의 값만 써서 KL을 추정했다. 그리고 그 부호를 바꾼 \(\operatorname{sg}\big[\log \pi_E(y_t \mid \cdot) / \pi_\theta(y_t \mid \cdot)\big]\)(sg는 Stop-Gradient)를 토큰별 Advantage로 삼아 기존 RL 프레임워크를 그대로 재사용했다.
+    자원은 적게 들지만, 논문은 이 방식이 그래디언트 추정의 분산을 키우고 학습을 불안정하게 만든다고 지적한다. 그래서 V4는 매 위치에서 <b>전체 어휘의 logit 분포</b>로 Reverse KL을 정확히 계산한다.
+</p>
+
+<figure class="figure l-page" id="fig-opd">
+    <div class="viz-head"><span class="pill">Interactive</span> 토큰 하나로 추정한 KL vs 전체 어휘의 KL</div>
+    <div id="opd-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>어휘가 6개뿐인 장난감 예시. 학생 분포에서 토큰을 샘플링할 때마다 오른쪽에 토큰 단위 추정치 \(\log \pi_\theta(y)/\pi_E(y)\)가 쌓인다. 초록 선은 전체 어휘로 계산한 정확한 KL, 점선은 샘플 평균이다. 두 분포의 logit은 예시 값이며, KL과 표준편차는 정확히 계산한 값이다.</figcaption>
+</figure>
+
+<p>
+    장난감 예시에서도 차이는 분명하다. 샘플 하나짜리 추정치는 평균적으로는 맞지만 표준편차가 KL 값 자체와 비슷하거나 더 크다. 실제 어휘는 10만 개가 넘고 궤적은 수만에서 수십만 토큰이므로, 이 노이즈는 그대로 그래디언트에 실린다.
+    전체 어휘의 KL은 이 노이즈를 원천적으로 없애는 대신, 모든 Teacher의 logit을 모든 위치에서 계산해야 하는 막대한 비용을 남긴다. V4의 인프라 절반이 이 비용을 감당하기 위해 존재한다.
+</p>
+
+<hr>
+
+<h2 id="infra"><a href="#infra">Part 4: Post-Training 인프라</a></h2>
+
+<p>
+    V4의 Post-Training 인프라는 V3.2의 프레임워크 위에 지어졌다. Part 4에서 다룬 분산 학습 스택과 Rollout 엔진을 그대로 쓰고, 그 위에 네 가지를 더했다.
+    초장문맥 RL과 10개 넘는 Teacher를 쓰는 OPD를 효율적으로 돌려 모델 출시 주기를 앞당기는 것이 목표다.
+</p>
+
+<h3 id="fp4"><a href="#fp4">FP4 Quantization-Aware Training</a></h3>
+
+<p>
+    배포 시 추론을 빠르게 하고 메모리 트래픽을 줄이기 위해, V4는 Post-Training 단계에 QAT(Quantization-Aware Training, 양자화 인지 학습)<span class="cite" data-cite="jacob2018"></span>를 도입했다. 학생뿐 아니라 Teacher와 기준 모델도 양자화로 인한 정밀도 손실에 적응하게 한다.
+    형식은 MXFP4다. MX(Microscaling)는 값 32개를 한 블록으로 묶고 블록마다 8 bit 공유 스케일 하나를 두는 형식 묶음이다<span class="cite" data-cite="rouhani2023"></span>.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture-row two">
+        <div class="capture"><img src="paper-figures/mx-table1.png" alt="MX Table 1"></div>
+        <div class="capture"><img src="paper-figures/mx-alg1.png" alt="MX Algorithm 1"></div>
+    </div>
+    <figcaption><span class="fignum"></span>(왼쪽) MX 규격의 구체적인 형식들. MXFP4는 블록 크기 32, 공유 스케일 E8M0(지수만 있는 8 bit), 원소 형식 FP4(E2M1)다. (오른쪽) 실수 벡터를 MX 블록으로 변환하는 알고리즘. 블록 최댓값의 지수에서 원소 형식의 최대 지수를 뺀 값이 공유 지수가 된다.
+        <span class="src">원 논문 Table 1, Algorithm 1 캡처 — Rouhani et al., 2023, <i>Microscaling Data Formats for Deep Learning</i>, p.3</span></figcaption>
+</figure>
+
+<p>
+    E2M1은 부호 1 bit, 지수 2 bit, 가수 1 bit로 크기 \(\{0, 0.5, 1, 1.5, 2, 3, 4, 6\}\)의 여덟 값만 표현한다. 블록 \(\{V_i\}_{i=1}^{32}\)는 다음과 같이 저장된다. 여기서 \(e_{\max} = 2\)는 E2M1의 최대 지수다(\(6 = 1.5 \times 2^2\)).
+</p>
+\[ X = 2^{\lfloor \log_2 \max_i |V_i| \rfloor - e_{\max}}, \qquad P_i = \operatorname{quantize}_{\text{E2M1}}(V_i / X) \]
+
+<figure class="figure l-page" id="fig-fp4">
+    <div class="viz-head"><span class="pill">Interactive</span> MXFP4 블록 하나 양자화하기</div>
+    <div id="fp4-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>32개 가중치(예시 값)를 MX 논문 Algorithm 1 그대로 MXFP4로 변환한다. 회색 막대가 원래 값, 점이 FP4로 저장된 뒤 복원한 값이다. 이상치 슬라이더로 블록 안에 큰 값 하나를 넣어 보자.</figcaption>
+</figure>
+
+<p>
+    V4는 MXFP4를 두 곳에 적용했다. GPU 메모리의 대부분을 차지하는 <b>MoE Expert 가중치</b>와, Part 4에서 다룬 CSA(Compressed Sparse Attention)의 Indexer에서 <b>Query–Key 경로</b>다. Indexer의 QK 활성값은 FP4로 캐시·로드·곱셈되어 장문맥에서 Attention 점수 계산을 가속한다.
+    여기에 Index 점수를 FP32에서 BF16으로 낮춰 Top-k 선택기를 2배 빠르게 하면서도 KV 항목의 99.7%를 그대로 찾아낸다.
+</p>
+<p>
+    Expert 가중치의 QAT에는 영리한 관찰이 하나 있다. 옵티마이저가 가진 FP32 마스터 가중치를 FP4로 양자화한 뒤, 계산을 위해 FP8(E4M3)로 <em>역양자화</em>한다. E4M3는 E2M1보다 지수 bit가 2개 많아 표현 범위가 넓기 때문에,
+    FP8 블록(128×128) 안에 있는 FP4 하위 블록(1×32)들의 스케일 비율이 일정 범위 안이라면 이 역양자화는 <b>손실이 없다</b>. 논문은 현재 가중치가 이 조건을 만족함을 확인했고, 덕분에 기존 FP8 학습 프레임워크를 전혀 고치지 않고 QAT를 할 수 있었다.
+    역전파에서는 순전파와 같은 FP8 가중치에 대한 그래디언트를 FP32 마스터 가중치로 바로 흘려보내는데, 이는 양자화 연산을 Straight-Through Estimator(직통 추정기, STE)<span class="cite" data-cite="bengio2013"></span>로 통과시키는 것과 같다.
+</p>
+<p>
+    역전파가 없는 Rollout과 추론에서는 시뮬레이션이 아닌 <b>실제 FP4 가중치</b>를 쓴다. RL에서 샘플링하는 모델이 배포될 모델과 정확히 같은 수치로 동작하므로, 학습과 서비스 사이의 미묘한 불일치가 사라진다. 동시에 메모리 사용량이 줄고 실제 속도 향상도 얻는다.
+</p>
+
+<h3 id="teacher-scheduling"><a href="#teacher-scheduling">Teacher Scheduling</a></h3>
+
+<p>
+    전체 어휘 OPD의 비용을 다시 떠올려 보자. Teacher는 10개가 넘고, 각각 조 단위 파라미터를 가질 수 있으며, 어휘는 10만 개가 넘는다. 모든 Teacher의 logit을 미리 계산해 저장하는 것은 디스크에 내려 쓰더라도 감당할 수 없다.<span class="fn">대략적인 계산으로, 어휘 10만 개의 logit을 FP32로 저장하면 토큰 하나당 약 400KB다. 100만 토큰짜리 궤적 하나에 Teacher 하나만 해도 약 400GB가 된다. (필자의 계산이며 논문의 수치가 아니다.)</span> V4의 해법은 다음과 같다.
+</p>
+<ul>
+    <li><b>Teacher 가중치는 중앙 분산 스토리지에</b> 두고, Teacher의 순전파가 필요할 때 ZeRO 방식의 파라미터 샤딩으로 불러온다.</li>
+    <li><b>logit 대신 마지막 층의 hidden state만 캐시</b>한다. 학습 시점에 이를 해당 Teacher의 예측 헤드(prediction head)에 통과시켜 전체 logit을 즉석에서 복원한다. 재계산 비용은 무시할 만하고 logit을 저장하는 부담은 완전히 사라진다.</li>
+    <li><b>학습 샘플을 Teacher 순서로 정렬</b>해서, 각 Teacher의 예측 헤드가 미니배치마다 한 번만 로드되고 기기 메모리에는 한 번에 하나의 헤드만 올라가게 한다.</li>
+    <li>모든 로드와 오프로드는 백그라운드에서 비동기로 진행되고, 정확한 KL은 TileLang(타일랭)으로 작성한 전용 커널이 계산한다.</li>
+</ul>
+
+<h3 id="wal"><a href="#wal">선점과 길이 편향</a></h3>
+
+<p>
+    DeepSeek의 GPU 클러스터는 우선순위가 높은 작업을 위해 실행 중인 작업을 언제든 선점(preempt)할 수 있고, 대규모 클러스터에서는 하드웨어 장애도 흔하다. RL과 OPD의 Rollout 서비스는 이를 견뎌야 한다.
+    V4는 생성 요청마다 <b>토큰 단위 WAL(Write-Ahead Log)</b>을 둔다. 토큰이 하나 생성될 때마다 즉시 로그에 덧붙이고, 선점되면 미완성 요청의 KV Cache를 저장했다가 재개 시 이어서 디코딩한다. 치명적인 장애가 나도 로그의 토큰으로 prefill을 다시 돌려 KV Cache를 복원한다.
+</p>
+<p>
+    논문은 중단된 요청을 처음부터 다시 생성하는 것이 &ldquo;수학적으로 틀렸다&rdquo;고 강조한다. 짧은 응답일수록 중단 없이 끝날 확률이 높으므로, 처음부터 재생성하면 모인 데이터가 짧은 응답 쪽으로 기울고 모델은 짧은 답을 내도록 학습된다.
+</p>
+
+<figure class="figure l-page" id="fig-wal">
+    <div class="viz-head"><span class="pill">Interactive</span> 재생성이 만드는 길이 편향</div>
+    <div id="wal-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>선점이 무작위로(Poisson 과정으로) 일어난다고 가정하면, 처음부터 재생성할 때 길이 \(L\)인 응답이 수집될 확률은 원래 확률에 \(e^{-L/M}\)을 곱한 것에 비례한다(\(M\)은 선점 사이 평균 간격). 초록이 정책의 실제 길이 분포, 빨강 점선이 재생성으로 모이는 분포다. 길이 분포 자체는 예시이며, 편향의 계산은 이 가정 아래에서 정확하다.</figcaption>
+</figure>
+
+<p>
+    추론 엔진이 배치에 대해 결정적(deterministic)이라면 같은 난수 시드로 재생성해도 이 문제를 피할 수 있지만, 디코딩을 다시 돌리는 비용이 든다. 토큰 단위 WAL은 정확성과 효율을 함께 얻는 방법이다.
+    여기에 더해 V4는 백만 토큰 RL을 위해 Rollout 데이터를 가벼운 메타데이터와 무거운 토큰별 필드로 나눈다. 메타데이터만으로 전역 셔플링과 패킹 배치를 계산하고, 무거운 필드는 공유 메모리 로더로 불러와 미니배치를 소비하자마자 해제해 CPU와 GPU 메모리 압박을 줄인다.
+</p>
+
+<h3 id="dsec"><a href="#dsec">DSec 샌드박스</a></h3>
+
+<p>
+    에이전트 RL은 모델이 실제로 코드를 실행하고 파일을 고치고 웹을 탐색하는 환경을 필요로 한다. V4는 이를 위해 <b>DSec(DeepSeek Elastic Compute)</b>이라는 샌드박스 플랫폼을 만들었다.
+    Rust(러스트)로 작성된 세 컴포넌트(API 게이트웨이 Apiserver, 호스트별 에이전트 Edge, 클러스터 모니터 Watcher)가 3FS 분산 파일 시스템 위에서 수평 확장되며, 클러스터 하나가 수십만 개의 샌드박스를 동시에 관리한다.
+    하나의 Python SDK(libdsec)가 네 가지 실행 기반을 감싸고, 매개변수 하나만 바꾸면 기반을 바꿀 수 있다.
+</p>
+
+<table>
+    <thead>
+        <tr><th style="width: 18%">실행 기반</th><th style="width: 30%">구현</th><th>용도</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>Function Call</td><td>미리 데워 둔 컨테이너 풀</td><td>상태 없는 함수 호출, Cold Start 제거</td></tr>
+        <tr><td>Container</td><td>Docker 호환, EROFS 온디맨드 로딩</td><td>일반적인 소프트웨어 환경</td></tr>
+        <tr><td>microVM</td><td>Firecracker</td><td>보안이 중요한 고밀도 배치, VM 수준 격리</td></tr>
+        <tr><td>fullVM</td><td>QEMU</td><td>임의의 게스트 운영체제</td></tr>
+    </tbody>
+</table>
+
+<p>
+    이미지는 계층형 스토리지에서 필요한 블록만 불러와 빠르게 시작하고, 샌드박스의 생명주기는 GPU 학습의 선점·체크포인트와 맞물려 관리된다. 궤적 로그를 남겨 중단 지점부터 재개(fast-forwarding)하고, 결과의 출처를 추적하고, 같은 실행을 결정적으로 재현할 수 있다.
+    RL의 보상이 &ldquo;이 코드가 테스트를 통과했는가&rdquo;라면, 이 인프라가 곧 보상 함수의 일부다.
+</p>
+
+<hr>
+
+<h2 id="results"><a href="#results">Part 5: 결과 읽기</a></h2>
+
+<h3 id="mode-results"><a href="#mode-results">추론 모드와 모델 크기</a></h3>
+
+<p>
+    V4 시리즈는 두 크기로 나온다. Pro는 총 1.6T 파라미터 중 토큰당 49B가 활성화되고, Flash는 284B 중 13B가 활성화된다. 각 모델이 세 가지 추론 모드를 가지므로 비교할 조합은 여섯 개다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/v4-table7.png" alt="DeepSeek-V4 Table 7"></div>
+    <figcaption><span class="fignum"></span>DeepSeek-V4 Flash와 Pro의 세 가지 추론 모드 비교. 지식·추론, 장문맥(1M 토큰), 에이전트 벤치마크로 나뉜다.
+        <span class="src">원 논문 Table 7 캡처 — DeepSeek-AI, 2026, p.39</span></figcaption>
+</figure>
+
+<figure class="figure l-page" id="fig-bench">
+    <div class="viz-head"><span class="pill">Interactive</span> 추론 모드에 따른 성능 변화</div>
+    <div id="bench-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>위 Table 7의 숫자를 옮겨 그린 것이다. 오른쪽에서 벤치마크를 고르면 Flash(연보라)와 Pro(보라)의 Non-Think → High → Max 변화를 볼 수 있다. 표에 없는 값(&ldquo;-&rdquo;)은 그리지 않았다.</figcaption>
+</figure>
+
+<p>
+    탐색기로 몇 개를 비교해 보면 패턴이 보인다. HLE, HMMT, Apex처럼 어려운 추론 과제는 Non-Think에서 High로 갈 때 수십 포인트가 오른다. 반면 SimpleQA처럼 사실 지식을 묻는 과제는 추론 모드보다 Flash와 Pro의 차이가 훨씬 크다. 논문도 지식 과제의 큰 격차를 &ldquo;파라미터가 많을수록 더 많은 지식을 담는다&rdquo;는 예상과 일치한다고 해석한다.
+    추론은 Post-Training과 추론 예산으로 끌어올릴 수 있지만, 지식은 여전히 Pre-Training 규모의 영역이라는 뜻이다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/v4-fig10.png" alt="DeepSeek-V4 Figure 10"></div>
+    <figcaption><span class="fignum"></span>사용한 총 토큰 수 대비 HLE와 Terminal Bench 2.0 성능. &ldquo;None&rdquo;은 Non-think 모드, &ldquo;Speciale&rdquo;는 추론 전용으로 학습한 DeepSeek-V3.2-Speciale다. 논문은 추론 예산을 늘릴수록 V4가 이전 버전보다 크게 앞서고, HLE 같은 추론 과제에서는 V4-Pro가 V3.2보다 토큰 효율도 높다고 설명한다. Max 모드는 RL에서 더 긴 문맥과 약한 길이 패널티를 쓴 모드로, 가장 어려운 과제에서 High를 넘는다.
+        <span class="src">원 논문 Figure 10 캡처 — DeepSeek-AI, 2026, p.41</span></figcaption>
+</figure>
+
+<h3 id="frontier"><a href="#frontier">프런티어 모델과의 비교</a></h3>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/v4-table6.png" alt="DeepSeek-V4 Table 6"></div>
+    <figcaption><span class="fignum"></span>DeepSeek-V4-Pro-Max와 프런티어 모델의 비교. 왼쪽 세 열이 클로즈드 모델(Claude Opus 4.6, GPT-5.4, Gemini 3.1 Pro), 다음 두 열이 오픈 모델(Kimi K2.6, GLM-5.1)이다. 굵은 글씨가 최고, 밑줄이 두 번째 성적이다.
+        <span class="src">원 논문 Table 6 캡처 — DeepSeek-AI, 2026, p.38</span></figcaption>
+</figure>
+
+<p>
+    논문의 해석을 정리하면 다음과 같다.
+</p>
+<ul>
+    <li><b>지식</b>: SimpleQA-Verified에서 기존 오픈 모델들을 20 포인트 차이로 앞서지만, 가장 앞선 클로즈드 모델인 Gemini 3.1 Pro에는 뒤진다.</li>
+    <li><b>추론</b>: 대부분의 추론 벤치마크에서 이전 오픈 모델을 넘고 여러 지표에서 클로즈드 모델과 대등하다. Codeforces 레이팅 3206은 논문 기준 사람 참가자 중 23위에 해당하며, 오픈 모델이 이 과제에서 클로즈드 모델과 처음으로 대등해진 사례라고 밝힌다.</li>
+    <li><b>에이전트</b>: 코드 에이전트 과제에서 K2.6, GLM-5.1과 비슷하지만, 오픈 모델 모두 클로즈드 모델에는 아직 못 미친다. 다만 MCPAtlas와 Toolathlon처럼 다양한 도구와 MCP 서비스를 쓰는 평가에서 좋은 성적을 내, 내부 프레임워크에서만 잘하는 것이 아니라는 일반화의 근거로 제시된다.</li>
+</ul>
+
+<h3 id="realworld"><a href="#realworld">실사용 평가와 한계</a></h3>
+
+<p>
+    표준 벤치마크와 실제 사용 경험 사이의 간극을 메우기 위해 논문은 DeepSeek API와 챗봇의 주요 사용 사례로 내부 평가를 만들었다.
+    중국어 기능적 글쓰기에서 V4-Pro는 Gemini 3.1 Pro 대비 62.7% 대 34.1%의 승률을 보였고, 창작 글쓰기에서는 지시 따르기 60.0%, 글의 품질 77.5%의 승률을 기록했다. 다만 가장 어려운 다중 턴·고난도 제약 프롬프트에서는 Claude Opus 4.5가 52.0% 대 45.9%로 앞섰다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/v4-fig11-12.png" alt="DeepSeek-V4 Figure 11 and Figure 12"></div>
+    <figcaption><span class="fignum"></span>사무직 과제(분석, 생성, 편집)에서 V4-Pro-Max와 Opus 4.6 Max의 비교. 전체 승 53%, 무 10%, 패 37%로 지지 않은 비율이 63%다(왼쪽). 오른쪽은 과제 완성도, 지시 따르기, 내용 품질, 형식 미학의 세부 점수다. 본문은 V4가 내용 품질과 장문 생성에서 강점을 보이지만, 지시 따르기에서는 특정 형식 제약을 가끔 놓쳐 Opus에 근소하게 뒤진다고 평가한다.
+        <span class="src">원 논문 Figure 11, Figure 12 캡처 — DeepSeek-AI, 2026, p.43</span></figcaption>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/v4-table8.png" alt="DeepSeek-V4 Table 8"></div>
+    <figcaption><span class="fignum"></span>50명 이상의 내부 엔지니어가 낸 실제 R&amp;D 과제에서 고른 30개 코딩 에이전트 과제의 통과율. V4-Pro-Max(67%)는 Claude Sonnet 4.5(47%)를 크게 넘고 Opus 4.5(70%)에 근접한다.
+        <span class="src">원 논문 Table 8 캡처 — DeepSeek-AI, 2026, p.44</span></figcaption>
+</figure>
+
+<p>
+    V4-Pro를 일상적으로 쓰는 DeepSeek 개발자·연구자 85명에게 물었을 때, 52%는 다른 프런티어 모델 대신 V4-Pro를 기본 코딩 모델로 쓸 준비가 되었다고 답했고, 39%는 그쪽으로 기울었으며, 아니라고 답한 사람은 9% 미만이었다. 동시에 사소한 실수, 모호한 프롬프트의 오해, 가끔의 과잉 추론(over-thinking)이 단점으로 꼽혔다.
+</p>
+<p>
+    논문은 한계도 분명히 적었다. 위험을 줄이려 검증된 기법을 많이 유지한 결과 아키텍처가 복잡해졌고, Anticipatory Routing이나 SwiGLU Clamping처럼 학습 불안정을 잡는 데 효과가 있었던 기법들도 <em>왜</em> 동작하는지는 충분히 이해되지 않았다고 밝힌다.
+    앞으로의 방향으로는 더 단순한 설계, 학습 안정성의 원리 연구, 희소 Embedding, 저지연 추론, 장기 에이전트 과제, 멀티모달, 그리고 데이터 큐레이션을 꼽았다.
+</p>
+
+<h2 id="conclusion"><a href="#conclusion">Conclusion</a></h2>
+
+<p>
+    InstructGPT에서 DeepSeek-V4까지의 4년을 한 줄로 요약하면, <b>Post-Training의 신호가 점점 더 모델 자신에게서 나오게 되었다</b>는 것이다.
+    InstructGPT는 사람이 쓴 시연과 사람이 매긴 순위에서 배웠다. DPO는 보상 모델을 정책 안으로 흡수했고, GRPO는 Critic을 같은 질문에 대한 다른 답들로 대체했다. R1은 사람 대신 규칙으로 채점했다.
+    V4에서는 채점자(GRM)도 Actor 자신이고, 최종 모델이 배우는 텍스트도 자기가 생성한 궤적이며, 그 궤적을 평가하는 Teacher들도 같은 Base에서 자란 형제 모델이다.
+</p>
+<p>
+    이 흐름이 가능해진 것은 알고리즘만큼 인프라 덕분이다. 10개가 넘는 조 단위 Teacher의 전체 어휘 logit을 백만 토큰 궤적 위에서 계산하고, 선점과 장애 속에서도 길이 편향 없이 Rollout을 모으고, 수십만 개의 샌드박스에서 에이전트를 돌리는 일은 이제 모델 설계의 일부다.
+    <a href="../deepseek-v4-architecture/index.html">Part 4</a>에서 본 Hybrid Attention과 1M 문맥이 Pre-Training의 효율을 위한 선택이었다면, 이 글에서 본 FP4 QAT, Interleaved Thinking, 백만 토큰 RL은 그 아키텍처를 Post-Training과 배포까지 일관되게 이어 주는 선택이다.
+</p>
+<p>
+    다음 글 <a href="../minimax-pipeline/index.html">Part 6: MiniMax</a>에서는 다른 오픈 모델 계열이 같은 문제, 곧 어떤 데이터를 고르고 어떻게 Pre-Training과 Post-Training을 설계하는지에 대해 어떤 답을 냈는지 비교한다.
+</p>
+
+</d-article>
+
+<d-appendix>
+    <h3>Footnotes</h3>
+    <ol id="footnote-list"></ol>
+
+    <h3>References</h3>
+    <ol id="reference-list"></ol>
+
+    <h3>원 논문 캡처에 대하여</h3>
+    <p>이 글에 실린 논문 그림과 표는 모두 각 논문의 원본 PDF(arXiv 배포본)를 내려받아 macOS PDFKit으로 3배 해상도 렌더링한 뒤, 캡션이 포함되도록 해당 영역을 잘라낸 것이다. 그림의 내용은 수정하지 않았다. Thinking Machines Lab의 On-Policy Distillation 글은 PDF 논문이 아니어서 인용만 하고 캡처하지 않았다.</p>
+
+    <h3>Citation Information</h3>
+    <pre class="citation-block">@article{kim2026deepseekv4posttraining,
+  title  = {DeepSeek-V4로 읽는 Post-Training: Specialist, GRPO, 그리고 On-Policy Distillation},
+  author = {Kim, Taeyeong},
+  year   = {2026},
+  note   = {Interpretability Thread, LLM Part 5}
+}</pre>
+</d-appendix>
+
+<script src="refs.js?v=1"></script>
+<script src="../../assets/thread.js?v=3"></script>
+<script src="figures.js?v=6"></script>
+</body>
+</html>

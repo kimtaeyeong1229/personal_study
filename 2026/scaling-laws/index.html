@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling Laws: 얼마나 크게, 얼마나 오래 학습할 것인가</title>
+<link rel="stylesheet" href="../../assets/thread.css?v=3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="figures.css?v=2">
+</head>
+<body>
+
+<div class="article-header">
+    <a class="logo" href="../../index.html" aria-label="Home">
+        <svg width="36" height="25" viewBox="0 0 36 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E"/>
+            <rect x="10.5" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E" opacity=".75"/>
+            <rect x="20" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E" opacity=".5"/>
+            <path d="M29.5 7.5 L35 12.5 L29.5 17.5" stroke="#1F1F1E" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </a>
+    <a class="home-link" href="../../index.html">Interpretability Thread</a>
+</div>
+
+<d-title>
+    <h1>Scaling Laws:<br>얼마나 크게, 얼마나 오래 학습할 것인가</h1>
+    <div class="hero">
+        <div id="hero-viz" class="viz-root"></div>
+        <div class="hero-hint">Chinchilla의 손실 식 L̂(N, D)가 그리는 지형. 보라색 곡선은 손실이 같은 점들, 회색 점선은 compute가 같은 점들이다. 평면이나 모델 점에 마우스를 올려 보세요. (실제 모델들의 데이터셋은 서로 다르므로, 각 점의 손실 값은 같은 식에 넣어 본 비교용 추정치다.)</div>
+    </div>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Taeyeong Kim</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Affiliations</h3>
+            <div>Independent Study</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 16, 2026</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px; white-space: nowrap;">LLM · Part 2;</span>
+                <span style="margin-right: 10px; white-space: nowrap;">논문 그림은 모두 원 논문 PDF에서 직접 캡처</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#introduction">Introduction</a></div>
+        <div><a href="#part1">Part 1: 멱법칙의 발견</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#hestness">딥러닝의 확장은 예측 가능하다</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#powerlaw">멱법칙을 읽는 법</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#kaplan">Kaplan et al.: 세 개의 직선</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#big-early">크게 만들고, 일찍 멈춰라</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#gpt3">GPT-3: 법칙 위의 175B</a></div>
+        <div><a href="#part2">Part 2: Compute 회계, 6ND</a></div>
+        <div><a href="#part3">Part 3: Chinchilla</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#oversized">지금의 LLM은 너무 크다</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#three">세 가지 접근, 하나의 결론</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#chinchilla">Chinchilla 70B와 20 Tokens per Parameter</a></div>
+        <div><a href="#part4">Part 4: 왜 두 법칙은 달랐나</a></div>
+        <div><a href="#part5">Part 5: 추론까지 계산하면</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#llama">LLaMA: 작게, 더 오래</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#beyond">Beyond Chinchilla-Optimal</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#tokens">15T 토큰의 시대</a></div>
+        <div><a href="#conclusion">Conclusion</a></div>
+    </nav>
+</d-contents>
+
+<p>
+    <a href="../transformer-gpt2/index.html">지난 글</a>에서 GPT-2는 한 가지 사실을 분명히 했다. Decoder-only Transformer(트랜스포머)를 더 크게 만들고 더 많은 텍스트로 학습시키면 성능이 계속 좋아진다는 것이다.
+    하지만 &ldquo;더 크게&rdquo;는 설계 지침이 될 수 없다. GPU 예산이 정해져 있을 때 모델을 두 배로 키울 것인가, 아니면 데이터를 두 배로 늘릴 것인가? 학습 한 번에 수백만 달러가 드는 규모에서는 시행착오로 답을 찾을 수 없다.
+</p>
+<p>
+    <b>Scaling Law(스케일링 법칙)</b>는 이 질문에 대한 경험적 답이다. 작은 모델 수백 개를 학습시켜 보면, 손실이 모델 크기 \(N\), 데이터 양 \(D\), 계산량 \(C\)에 대해 놀라울 만큼 매끄러운 Power Law(멱법칙)를 따른다.
+    이 직선을 몇 자릿수 위로 외삽하면, 아직 학습하지 않은 거대 모델의 손실을 미리 알 수 있고, 같은 예산으로 가장 좋은 모델을 만드는 \(N\)과 \(D\)의 배분도 계산할 수 있다.
+    Pre-Training(사전학습)을 다루는 두 편 중 첫 번째인 이 글은 이 법칙이 어떻게 발견되었고, 왜 한 번 뒤집혔으며, 지금의 오픈 모델들이 왜 그 &ldquo;최적&rdquo;에서 의도적으로 벗어나는지를 따라간다.
+</p>
+<p>이 글에서 다루는 내용은 다음과 같다.</p>
+<ul>
+    <li><b>멱법칙의 발견</b> (<a href="#part1">Part 1</a>): Baidu의 2017년 관찰에서 OpenAI(오픈AI)의 Kaplan 법칙, 그리고 GPT-3까지. 멱법칙을 직접 조작하며 읽는 법을 익힌다.</li>
+    <li><b>Compute 회계</b> (<a href="#part2">Part 2</a>): 학습 FLOPs \(\approx 6ND\)라는 식이 어디서 나오는지, 실제 모델들의 학습 비용을 계산해 본다.</li>
+    <li><b>Chinchilla</b> (<a href="#part3">Part 3</a>): DeepMind(딥마인드)가 세 가지 방법으로 다시 측정한 결과, 모델과 데이터는 같은 비율로 키워야 한다는 결론과 &ldquo;20 tokens per parameter&rdquo; 규칙.</li>
+    <li><b>두 법칙의 차이</b> (<a href="#part4">Part 4</a>): Learning Rate Schedule(학습률 스케줄), 측정 범위, 파라미터를 세는 방식이 어떻게 다른 지수를 만들었는지.</li>
+    <li><b>추론까지 계산하면</b> (<a href="#part5">Part 5</a>): LLaMA(라마)와 &ldquo;Beyond Chinchilla-Optimal&rdquo;이 보여준 Over-training(과잉 학습)의 경제학, 그리고 15T 토큰 시대.</li>
+</ul>
+
+<div class="callout">
+    <h4>이 글을 읽는 방법</h4>
+    <p>논문에서 가져온 그림과 표는 모두 원 논문 PDF를 내려받아 캡션까지 포함해 직접 캡처했다(회색 테두리 안). 직접 조작할 수 있는 시각화는 <span class="pill">Interactive</span> 표시가 붙어 있다. 시각화의 숫자는 논문에 보고된 식과 계수(Kaplan 식 1.1–1.3, Chinchilla 식 2의 \(E, A, B, \alpha, \beta\))로 계산한 값이며, 그 밖의 가정(GPU 효율 등)은 그림 안에 따로 적었다.</p>
+</div>
+
+<h2 id="introduction"><a href="#introduction">Introduction</a></h2>
+
+<p>
+    Pre-Training에는 세 개의 손잡이가 있다. 모델의 파라미터 수 \(N\), 학습에 쓰는 토큰 수 \(D\), 그리고 둘을 곱한 만큼 드는 계산량 \(C\)다. Transformer 학습에서 셋은 대략
+</p>
+\[ C \approx 6ND \]
+<p>
+    로 묶여 있다(<a href="#part2">Part 2</a>에서 유도한다). 그러면 Pre-Training 설계의 핵심 질문은 하나의 최적화 문제가 된다. Chinchilla 논문의 표기로 쓰면 다음과 같다<span class="cite" data-cite="hoffmann2022"></span>.
+</p>
+\[ N_{opt}(C),\; D_{opt}(C) = \operatorname*{argmin}_{N, D \;\text{s.t.}\; \text{FLOPs}(N, D) = C} L(N, D) \]
+<p>
+    문제는 \(L(N, D)\)라는 함수를 모른다는 것이다. Scaling Law 연구는 이 함수를 <em>측정</em>하는 작업이다. 위 그림의 지형도가 바로 그 결과 중 하나로, Chinchilla 논문이 400개가 넘는 모델로 맞춘 식 \(\hat{L}(N, D)\)를 \((N, D)\) 평면에 그린 것이다.
+    보라색 등고선을 따라가면 손실은 같고, 회색 대각선을 따라가면 비용이 같다. 같은 비용 선 위에서 가장 낮은 등고선에 닿는 점이 Compute-optimal(계산 최적) 모델이다.
+    GPT-3와 Gopher(고퍼)는 그 선에서 오른쪽 아래(너무 큰 모델, 너무 적은 데이터)에 있고, LLaMA 계열은 왼쪽 위(작은 모델, 많은 데이터)에 있다. 이 글은 이 두 방향의 이탈이 각각 왜 일어났는지에 대한 이야기다.
+</p>
+
+<hr>
+
+<h2 id="part1"><a href="#part1">Part 1: 멱법칙의 발견</a></h2>
+
+<h3 id="hestness"><a href="#hestness">딥러닝의 확장은 예측 가능하다</a></h3>
+
+<p>
+    Scaling Law라는 이름이 널리 알려지기 전인 2017년 12월, Baidu Research(바이두 리서치)의 Hestness 등은 &ldquo;Deep Learning Scaling is Predictable, Empirically&rdquo;라는 논문을 냈다<span class="cite" data-cite="hestness2017"></span>.
+    이들은 기계 번역, 언어 모델링, 이미지 분류, 음성 인식의 네 영역에서 학습 데이터 크기를 바꿔 가며 일반화 오차를 측정했고, 모든 영역에서 오차가 데이터 크기 \(m\)에 대해 멱법칙 \(\varepsilon(m) \propto \alpha m^{\beta_g}\)를 따른다는 것을 발견했다.
+</p>
+<p>
+    흥미로운 점은 지수 \(\beta_g\)였다. 학습 이론은 \(-0.5\)나 \(-1\)을 예측했지만, 실제 측정값은 \(-0.07\)에서 \(-0.35\) 사이였다. 또한 더 좋은 모델 구조나 Optimizer(옵티마이저)는 곡선을 아래로 <em>평행 이동</em>시킬 뿐 기울기(지수)는 바꾸지 못했다.
+    이들은 학습 곡선을 세 구간으로 나눴다. 데이터가 너무 적어 찍는 것과 다름없는 구간, 멱법칙을 따라 꾸준히 좋아지는 구간, 그리고 Bayes Error(베이즈 오차)처럼 더 줄일 수 없는 오차에 닿는 구간이다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/hestness-fig6.png" alt="Hestness et al. Figure 6"></div>
+    <figcaption><span class="fignum"></span>Hestness 등이 그린 학습 곡선의 세 구간. 로그–로그 축에서 가운데 Power-law Region은 직선이다. 이 직선 구간에 있는 한, 데이터를 늘렸을 때의 효과를 미리 계산할 수 있다.
+        <span class="src">원 논문 Figure 6 캡처 — Hestness et al., 2017, <i>Deep Learning Scaling is Predictable, Empirically</i>, p.11</span></figcaption>
+</figure>
+
+<h3 id="powerlaw"><a href="#powerlaw">멱법칙을 읽는 법</a></h3>
+
+<p>
+    Scaling Law 논문의 그림은 거의 모두 로그–로그 축 위의 직선이다. 이 직선이 무엇을 뜻하는지 먼저 짚고 가자. 멱법칙 \(L = (X_c / X)^{\alpha}\)에 로그를 취하면
+</p>
+\[ \log L = \alpha \log X_c - \alpha \log X \]
+<p>
+    이 되어, \(\log X\)에 대한 기울기 \(-\alpha\)인 직선이 된다. 이 형태의 핵심 성질은 <b>배율 불변성</b>이다. \(X\)를 \(k\)배로 늘리면 손실은 어디서 시작하든 \(k^{-\alpha}\)배가 된다.
+    예를 들어 \(\alpha_N = 0.076\)이면 모델을 두 배로 키울 때마다 손실이 \(2^{-0.076} \approx 0.95\)배, 즉 약 5% 줄어든다. 1억 파라미터에서 2억으로 가든, 1000억에서 2000억으로 가든 같다.
+    반대로 손실을 절반으로 줄이려면 \(2^{1/0.076} \approx 9{,}000\)배가 필요하다. 아래 그림에서 변수와 축을 바꿔 가며 직접 확인해 보자.
+</p>
+
+<figure class="figure l-page" id="fig-powerlaw">
+    <div class="viz-head"><span class="pill">Interactive</span> Kaplan의 세 멱법칙 탐색기</div>
+    <div id="pl-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>Kaplan 등이 보고한 세 멱법칙(식 1.1–1.3)<span class="cite" data-cite="kaplan2020"></span>. 그래프를 클릭하거나 드래그하면 기준점이 움직이고, 파란 점(×2)과 빨간 점(×10)이 따라온다. &ldquo;선형&rdquo; 축으로 바꾸면 같은 곡선이 금방 평평해지는 것처럼 보이지만, 로그–로그 축에서는 처음부터 끝까지 같은 기울기의 직선이다. 각 식은 나머지 두 요인이 병목이 아닐 때만 성립한다.</figcaption>
+</figure>
+
+<h3 id="kaplan"><a href="#kaplan">Kaplan et al.: 세 개의 직선</a></h3>
+
+<p>
+    2020년 1월, OpenAI의 Kaplan 등은 &ldquo;Scaling Laws for Neural Language Models&rdquo;에서 이 관찰을 Transformer 언어 모델에 대해 체계적으로 측정했다<span class="cite" data-cite="kaplan2020"></span>.
+    GPT-2의 WebText를 확장한 WebText2(문서 2,030만 개, 96GB, 약 \(2.29 \times 10^{10}\) 토큰)에서 768개부터 15억 개까지의 Non-embedding Parameter(임베딩 제외 파라미터)를 가진 모델을 학습시켰다.
+    결론은 Figure 1의 세 직선으로 요약된다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/kaplan-fig1.png" alt="Kaplan et al. Figure 1"></div>
+    <figcaption><span class="fignum"></span>Kaplan 법칙의 요약. 왼쪽부터 Compute, 데이터 크기, 파라미터 수에 대한 테스트 손실. 각 요인이 다른 두 요인에 의해 막히지 않는 한, 손실은 여섯 자릿수 이상의 범위에서 멱법칙을 따른다.
+        <span class="src">원 논문 Figure 1 캡처 — Kaplan et al., 2020, <i>Scaling Laws for Neural Language Models</i>, p.3</span></figcaption>
+</figure>
+
+<p>세 식과 계수는 다음과 같다(\(N\)은 임베딩 제외 파라미터, \(D\)는 토큰, \(C_{\min}\)은 PF-day 단위).</p>
+\[ L(N) = \left(\frac{8.8 \times 10^{13}}{N}\right)^{0.076}, \quad L(D) = \left(\frac{5.4 \times 10^{13}}{D}\right)^{0.095}, \quad L(C_{\min}) = \left(\frac{3.1 \times 10^{8}}{C_{\min}}\right)^{0.050} \]
+<p>
+    여기에 몇 가지 관찰이 더해졌다. 첫째, 성능은 규모에 강하게, 모양(Depth 대 Width, Head 수 등)에는 약하게 의존한다. 둘째, 임베딩 파라미터를 빼고 세어야 모델 크기 추세가 깔끔한 직선이 된다<span class="fn">Kaplan 논문 Figure 6. 임베딩을 포함하면 층 수에 따라 곡선이 갈라진다. 이 선택은 Part 4에서 다시 중요해진다.</span>.
+    셋째, \(N\)과 \(D\)를 함께 쓰면 Overfitting(과적합)의 정도는 \(N^{0.74}/D\)라는 비율 하나로 정해진다.
+</p>
+\[ L(N, D) = \left[ \left(\frac{N_c}{N}\right)^{\alpha_N / \alpha_D} + \frac{D_c}{D} \right]^{\alpha_D} \]
+<p>
+    즉 모델을 8배 키우면 데이터는 약 5배만 늘리면 과적합 페널티를 피할 수 있다. 데이터는 모델보다 &ldquo;덜&rdquo; 필요하다는 이 결론이 이후 2년간 업계의 설계를 지배한다.
+</p>
+
+<h3 id="big-early"><a href="#big-early">크게 만들고, 일찍 멈춰라</a></h3>
+
+<p>
+    Kaplan 법칙에서 가장 영향력이 컸던 결론은 Compute 배분에 관한 것이다. 아래 그림의 왼쪽을 보면, 큰 모델일수록 같은 손실에 더 적은 토큰으로 도달한다(Sample Efficiency, 표본 효율).
+    그래서 Compute가 고정되어 있으면 작은 모델을 수렴할 때까지 학습시키는 것보다 <b>큰 모델을 수렴하기 훨씬 전에 멈추는 것</b>이 낫다는 결론이 나온다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/kaplan-fig2.png" alt="Kaplan et al. Figure 2"></div>
+    <figcaption><span class="fignum"></span>\(10^3\)부터 \(10^9\) 파라미터까지의 학습 곡선. 왼쪽: 큰 모델(노란색)이 같은 손실에 더 적은 토큰으로 도달한다. 오른쪽: Compute 기준으로 보면, 효율적인 학습은 수렴하기 훨씬 전에 멈춘다.
+        <span class="src">원 논문 Figure 2 캡처 — Kaplan et al., 2020, p.4</span></figcaption>
+</figure>
+
+<p>
+    Compute가 늘어날 때 최적 배분은 \(N \propto C^{0.73}\), Batch Size(배치 크기) \(B \propto C^{0.24}\), 학습 Step 수 \(S \propto C^{0.03}\)이다. 데이터는 \(D = B \cdot S\)이므로 \(D \propto C^{0.27}\)이다.
+    Compute가 10억 배 늘어도 Step 수는 거의 그대로이고, 늘어난 Compute의 대부분은 모델 크기로 가야 한다는 뜻이다<span class="fn">배치 크기의 법칙은 Gradient Noise Scale(그래디언트 노이즈 스케일)로 Critical Batch Size(임계 배치 크기)를 추정하는 McCandlish 등의 방법<span class="cite" data-cite="mccandlish2018"></span>에 기반한다. Kaplan 논문에서 \(B_{crit} \approx B_* / L^{1/\alpha_B}\), \(B_* \approx 2 \times 10^8\) 토큰이다.</span>.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/kaplan-fig3.png" alt="Kaplan et al. Figure 3"></div>
+    <figcaption><span class="fignum"></span>Compute가 10억 배 늘어날 때의 배분. 대부분(파란 영역, 약 100만 배)이 모델 크기로, 일부가 배치 크기로 가고, 직렬 Step 수는 거의 늘지 않는다.
+        <span class="src">원 논문 Figure 3 캡처 — Kaplan et al., 2020, p.4</span></figcaption>
+</figure>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/kaplan-fig14.png" alt="Kaplan et al. Figure 14"></div>
+    <figcaption><span class="fignum"></span>Compute 예산별 최적 모델 크기. 왼쪽의 파란 직선 \(N = (1.3 \times 10^9) \cdot C_{\min}^{0.73}\)이 Part 3에서 Chinchilla가 반박하게 될 바로 그 지수다.
+        <span class="src">원 논문 Figure 14 캡처 — Kaplan et al., 2020, p.16</span></figcaption>
+</figure>
+
+<h3 id="gpt3"><a href="#gpt3">GPT-3: 법칙 위의 175B</a></h3>
+
+<p>
+    넉 달 뒤 나온 GPT-3는 이 처방을 그대로 따른 모델이다<span class="cite" data-cite="brown2020"></span>. 125M부터 175B까지 여덟 가지 크기를 모두 <b>같은 300B 토큰</b>으로 학습시켰다. 175B 모델의 경우 파라미터당 1.7 토큰에 불과하다.
+    논문은 Kaplan의 멱법칙이 두 자릿수 더 큰 Compute에서도 거의 벗어나지 않는다는 것을 보였다. 법칙으로 예측하고, 예측대로 키우는 방식이 처음으로 실제 Frontier(최전선) 모델에서 작동한 것이다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/gpt3-fig3-1.png" alt="GPT-3 Figure 3.1"></div>
+    <figcaption><span class="fignum"></span>GPT-3 여덟 모델의 검증 손실. 회색 점선 \(L = 2.57 \cdot C^{-0.048}\)이 Kaplan의 Compute 법칙을 두 자릿수 더 연장한 것이다. 노란색 곡선이 175B 모델이다.
+        <span class="src">원 논문 Figure 3.1 캡처 — Brown et al., 2020, <i>Language Models are Few-Shot Learners</i>, p.11</span></figcaption>
+</figure>
+
+<hr>
+
+<h2 id="part2"><a href="#part2">Part 2: Compute 회계, 6ND</a></h2>
+
+<p>
+    Scaling Law의 모든 식은 Compute를 FLOPs(부동소수점 연산 수)로 센다. 그 기준이 되는 것이 Kaplan 논문의 Table 1이다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/kaplan-table1.png" alt="Kaplan et al. Table 1"></div>
+    <figcaption><span class="fignum"></span>Transformer의 파라미터 수와 토큰당 Forward Pass(순전파) FLOPs. 마지막 줄이 핵심이다. \(C_{\text{forward}} = 2N + 2 n_{\text{layer}} n_{\text{ctx}} d_{\text{attn}}\).
+        <span class="src">원 논문 Table 1 캡처 — Kaplan et al., 2020, p.7</span></figcaption>
+</figure>
+
+<p>
+    유도는 단순하다. 행렬 곱에서 파라미터 하나는 토큰 하나당 곱셈 한 번과 덧셈 한 번, 즉 2 FLOPs를 쓴다. 그래서 Forward Pass는 토큰당 \(2N\)이다.
+    Backward Pass(역전파)는 입력에 대한 그래디언트와 가중치에 대한 그래디언트를 모두 계산하므로 Forward의 약 두 배인 \(4N\)이 든다. 합치면 학습 토큰 하나당 \(6N\), 전체 학습은 \(C \approx 6ND\)다.
+    Attention(어텐션)의 문맥 길이 항 \(2 n_{\text{layer}} n_{\text{ctx}} d_{\text{attn}}\)은 \(d_{\text{model}} > n_{\text{ctx}}/12\)이면 상대적으로 작아서 보통 무시한다. 추론에서는 Backward가 없으므로 생성 토큰 하나당 약 \(2N\)이 든다.
+</p>
+<p>
+    이 근사가 얼마나 정확한지는 GPT-3 논문의 부록에서 확인할 수 있다. GPT-3 175B의 학습 Compute는 \(3.14 \times 10^{23}\) FLOPs로 보고되어 있는데, \(6 \times 174.6\text{B} \times 300\text{B} = 3.14 \times 10^{23}\)으로 정확히 같다(Table D.1).
+    Kaplan이 쓰는 단위인 PF-day는 \(10^{15}\) FLOP/s로 하루 동안 계산한 양, 즉 \(8.64 \times 10^{19}\) FLOPs다.
+</p>
+
+<figure class="figure l-page" id="fig-flops">
+    <div class="viz-head"><span class="pill">Interactive</span> 6ND 학습 비용 계산기</div>
+    <div id="flops-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>대표적인 모델들의 학습 Compute와 Tokens per Parameter(파라미터당 토큰 수). 행을 클릭하면 오른쪽에 자세한 값이 나오고, 아래 슬라이더로 임의의 \(N, D\)를 넣을 수 있다. FLOPs는 \(6ND\)로 정확히 계산했다. Attention 항은 Kaplan Table 1의 \(2 n_{\text{layer}} n_{\text{ctx}} d\)를 학습(×3)에 맞춰 더했을 때 늘어나는 비율이다. GPU-days는 A100의 BF16 최고 성능 312 TFLOP/s에서 40% 효율을 <em>가정</em>한 참고값이다.</figcaption>
+</figure>
+
+<p>
+    오른쪽 열의 Tokens per Parameter가 이 글의 나머지를 관통하는 숫자다. GPT-3와 Gopher는 1~2 수준이고, Chinchilla는 20, LLaMA 7B는 150에 가깝다. 이 숫자가 왜 이렇게 바뀌어 왔는지가 Part 3부터의 이야기다.
+</p>
+
+<hr>
+
+<h2 id="part3"><a href="#part3">Part 3: Chinchilla</a></h2>
+
+<h3 id="oversized"><a href="#oversized">지금의 LLM은 너무 크다</a></h3>
+
+<p>
+    2022년 3월, DeepMind의 Hoffmann 등은 &ldquo;Training Compute-Optimal Large Language Models&rdquo;에서 같은 질문을 다시 던졌다<span class="cite" data-cite="hoffmann2022"></span>.
+    당시 가장 큰 Dense(밀집) 모델들은 Kaplan 처방에 따라 파라미터만 키우고, 학습 토큰은 약 300B에 고정되어 있었다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/chinchilla-table1.png" alt="Chinchilla Table 1"></div>
+    <figcaption><span class="fignum"></span>2022년 초의 대형 언어 모델들. LaMDA를 제외하면 모두 약 300B 토큰으로 학습되었다. 맨 아래의 Chinchilla만 70B 파라미터에 1.4T 토큰이다.
+        <span class="src">원 논문 Table 1 캡처 — Hoffmann et al., 2022, <i>Training Compute-Optimal Large Language Models</i>, p.3</span></figcaption>
+</figure>
+
+<p>
+    이들은 70M부터 16B 이상까지의 모델 400여 개를 5B에서 500B 토큰까지 다양하게 학습시켰고, 세 가지 서로 다른 방법으로 최적 배분을 추정했다. 세 방법 모두 같은 결론을 냈다. <b>모델 크기와 학습 토큰은 같은 비율로 늘려야 한다.</b>
+    Kaplan 법칙에 따르면 Compute가 10배 늘 때 모델은 5.5배, 토큰은 1.8배 늘려야 하지만, Chinchilla의 답은 대략 둘 다 3.2배다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/chinchilla-fig1.png" alt="Chinchilla Figure 1"></div>
+    <figcaption><span class="fignum"></span>세 가지 접근의 예측(실선)과 Kaplan의 예측(검은 점선). Compute가 커질수록 둘의 차이가 벌어지며, 별로 표시된 당시의 대형 모델들은 모두 세 실선보다 한참 위(너무 큰 쪽)에 있다.
+        <span class="src">원 논문 Figure 1 캡처 — Hoffmann et al., 2022, p.2</span></figcaption>
+</figure>
+
+<h3 id="three"><a href="#three">세 가지 접근, 하나의 결론</a></h3>
+
+<p>
+    <b>Approach 1: 학습 곡선의 Envelope(포락선).</b> 70M부터 10B까지의 모델을 각각 네 가지 Cosine Cycle(코사인 주기) 길이로 학습시킨다. 모든 학습 곡선을 FLOPs 축에 겹쳐 놓고, 각 FLOPs에서 가장 낮은 손실을 낸 점들을 모은다. 그 점들의 \(N\)과 \(D\)에 멱법칙을 맞추면 \(N_{opt} \propto C^{0.50}\), \(D_{opt} \propto C^{0.50}\)이다.
+</p>
+<p>
+    <b>Approach 2: IsoFLOP Profile(등-연산량 단면).</b> \(6 \times 10^{18}\)부터 \(3 \times 10^{21}\)까지 아홉 개의 Compute 예산을 정하고, 각 예산 안에서 모델 크기만 바꿔 가며(토큰 수는 예산에 맞춰 자동으로 정해진다) 최종 손실을 잰다. 손실은 모델 크기에 대해 뚜렷한 골짜기를 그리고, 골짜기 바닥이 그 예산의 최적 모델이다.
+    이 바닥들을 이으면 \(a = 0.49\), \(b = 0.51\)을 얻는다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/chinchilla-fig3.png" alt="Chinchilla Figure 3"></div>
+    <figcaption><span class="fignum"></span>IsoFLOP 곡선. 왼쪽: 같은 FLOPs 안에서 모델 크기를 바꾸면 손실에 골짜기가 생긴다. 가운데와 오른쪽: 골짜기 바닥의 파라미터 수와 토큰 수를 FLOPs에 대해 외삽한 것으로, 초록색 선이 Gopher 예산에서의 예측이다.
+        <span class="src">원 논문 Figure 3 캡처 — Hoffmann et al., 2022, p.6</span></figcaption>
+</figure>
+
+<p>
+    <b>Approach 3: Parametric Loss(모수적 손실) 맞추기.</b> Approach 1, 2의 모든 실험 결과에 다음 함수를 직접 맞춘다.
+</p>
+\[ \hat{L}(N, D) = E + \frac{A}{N^{\alpha}} + \frac{B}{D^{\beta}} \]
+<p>
+    세 항에는 각각 해석이 있다. \(E\)는 자연어 자체의 엔트로피, 즉 무한히 큰 모델을 무한히 학습시켜도 남는 손실이다. 두 번째 항은 모델이 유한해서 생기는 손실, 세 번째 항은 학습이 유한해서(데이터를 유한하게 봐서) 생기는 손실이다.
+    로그 손실에 Huber Loss(후버 손실, \(\delta = 10^{-3}\))를 L-BFGS로 최소화해 맞춘 결과는 \(E = 1.69\), \(A = 406.4\), \(B = 410.7\), \(\alpha = 0.34\), \(\beta = 0.28\)이다.
+    이 식을 \(6ND = C\) 제약 아래에서 최소화하면 닫힌 형태가 나온다.
+</p>
+\[ N_{opt}(C) = G \left(\frac{C}{6}\right)^{a}, \quad D_{opt}(C) = G^{-1} \left(\frac{C}{6}\right)^{b}, \quad G = \left(\frac{\alpha A}{\beta B}\right)^{\frac{1}{\alpha + \beta}}, \quad a = \frac{\beta}{\alpha + \beta},\; b = \frac{\alpha}{\alpha + \beta} \]
+<p>
+    여기서 \(a = 0.46\), \(b = 0.54\)다. 모델 크기와 데이터의 지수가 각각 상대 항의 지수로 정해진다는 점이 흥미롭다. 데이터 항이 더 천천히 줄어들기 때문에(\(\beta < \alpha\)) 데이터를 조금 더 빨리 늘려야 한다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/chinchilla-fig4.png" alt="Chinchilla Figure 4"></div>
+    <figcaption><span class="fignum"></span>Parametric Fit. 왼쪽: FLOPs–모델 크기 평면의 Iso-loss 등고선과, 각 등고선에 가장 적은 FLOPs로 닿는 점을 이은 파란 Efficient Frontier(효율적 경계). 오른쪽: 같은 식으로 그린 IsoFLOP 단면. 이 글 맨 위의 그림은 이 식을 \((N, D)\) 평면에 다시 그린 것이다.
+        <span class="src">원 논문 Figure 4 캡처 — Hoffmann et al., 2022, p.7</span></figcaption>
+</figure>
+
+<p>
+    아래 그림에서 Approach 3의 식으로 IsoFLOP 단면을 직접 그려 보자. Compute 슬라이더를 움직이면 골짜기가 이동하고, 곡선 위를 클릭하면 &ldquo;최적이 아닌 크기를 골랐을 때 Compute를 얼마나 낭비하는지&rdquo;가 계산된다.
+</p>
+
+<figure class="figure l-page" id="fig-isoflop">
+    <div class="viz-head"><span class="pill">Interactive</span> IsoFLOP 단면과 최적 배분</div>
+    <div id="iso-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>Chinchilla Approach 3의 식으로 그린 IsoFLOP 곡선. 회색 곡선은 \(10^{18}\)부터 \(10^{26}\)까지 한 자릿수 간격의 예산, 보라색이 선택한 예산이다. 파란 점은 식의 최소점이고, 주황 점은 Approach 1의 Table 3 값을 로그 보간한 것이다. 두 점이 다른 이유는 본문에서 설명한다. &ldquo;compute 낭비&rdquo;는 같은 손실을 최적 배분으로 얻는 데 필요한 Compute와의 차이다.</figcaption>
+</figure>
+
+<p>
+    그림을 움직여 보면 두 가지가 눈에 띈다. 첫째, 골짜기의 바닥이 꽤 평평하다. 최적 크기의 절반이나 두 배를 골라도 Compute 손해는 몇 퍼센트 수준이다. 이 평평함이 뒤의 Over-training을 가능하게 만든다.
+    둘째, 파란 점(식의 최소점)이 주황 점(Table 3)보다 왼쪽에 있다. 논문에 반올림되어 실린 계수로 계산하면 Gopher 예산(\(5.76 \times 10^{23}\))의 최적 크기는 약 32B, 파라미터당 약 90 토큰이 나온다. 반면 논문 본문은 Approach 3로 약 40B를, Approach 1(Table 3)은 67B와 1.5T 토큰(약 22 토큰/파라미터)을 제시한다.
+    2024년의 재현 연구는 Approach 3의 보고된 추정치가 Approach 1, 2와 맞지 않으며, 그림에서 복원한 데이터로 다시 맞추면 Approach 1, 2와 일관된 결과가 나온다고 보고했다<span class="cite" data-cite="besiroglu2024"></span>.
+    실무에서 &ldquo;Chinchilla 비율&rdquo;이라고 할 때는 보통 Approach 1, 2의 약 20 토큰/파라미터를 뜻한다.
+</p>
+
+<h3 id="chinchilla"><a href="#chinchilla">Chinchilla 70B와 20 Tokens per Parameter</a></h3>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/chinchilla-table2-3.png" alt="Chinchilla Tables 2 and 3"></div>
+    <figcaption><span class="fignum"></span>위: 세 접근이 추정한 지수 \(a, b\)와 Kaplan의 0.73/0.27. 아래: Approach 1로 계산한 모델 크기별 최적 FLOPs와 토큰 수. 1B에 20.2B 토큰, 10B에 205.1B 토큰처럼 대략 20배가 유지된다.
+        <span class="src">원 논문 Table 2, Table 3 캡처 — Hoffmann et al., 2022, p.8</span></figcaption>
+</figure>
+
+<p>
+    Table 3에 따르면 Gopher를 학습시킨 Compute(\(5.76 \times 10^{23}\) FLOPs)로는 280B가 아니라 67B 모델을 1.5T 토큰으로 학습시켜야 했다. DeepMind는 이 예측을 검증하기 위해 Gopher와 <b>같은 Compute</b>로 70B 모델을 1.4T 토큰에 학습시켰다. 이것이 Chinchilla(친칠라)다.
+    Gopher와 같은 80개 층이지만 \(d_{\text{model}}\)이 16,384에서 8,192로 줄었고, Optimizer는 Adam 대신 AdamW를 썼다.
+</p>
+<p>
+    결과는 명확했다. 4배 작은 Chinchilla가 Gopher를 대부분의 평가에서 이겼다. MMLU 5-shot 정확도는 Chinchilla 67.6%, Gopher 60.0%, GPT-3 43.9%였고, BIG-bench 평균은 65.1% 대 54.4%였다<span class="fn">원 논문 Table 6. 초록에는 MMLU 67.5%로 적혀 있지만 표의 값은 67.6%다.</span>.
+    게다가 모델이 작으니 추론과 Fine-tuning(미세조정) 비용도 4분의 1이다. 이 마지막 장점이 Part 5에서 다시 등장한다.
+</p>
+
+<hr>
+
+<h2 id="part4"><a href="#part4">Part 4: 왜 두 법칙은 달랐나</a></h2>
+
+<p>
+    같은 Transformer, 비슷한 웹 텍스트, 같은 질문인데 왜 지수가 0.73과 0.50으로 갈렸을까? Chinchilla 논문은 두 가지 이유를 직접 든다.
+</p>
+<p>
+    <b>첫째, Learning Rate Schedule.</b> Kaplan은 모든 모델에 고정된 학습 토큰 수와 Learning Rate(학습률) 스케줄을 썼다. 예를 들어 130B 토큰에 맞춘 Cosine 스케줄로 학습하면서, 그 중간 지점(\(D' \ll 130\)B)의 손실을 &ldquo;\(D'\) 토큰으로 학습한 모델의 손실&rdquo;로 사용한 것이다.
+    하지만 학습률이 아직 충분히 내려가지 않은 중간 체크포인트의 손실은, 처음부터 \(D'\)에 맞춘 스케줄로 학습했을 때보다 높다. 그 결과 적은 데이터로 학습하는 것의 효과가 과소평가되고, 결국 &ldquo;데이터보다 모델을 빨리 키워라&rdquo;라는 결론에 기여했다는 것이다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/chinchilla-figA1.png" alt="Chinchilla Figure A1"></div>
+    <figcaption><span class="fignum"></span>Cosine Cycle 길이를 실제 학습 Step 수의 1배에서 5배까지 바꾼 실험. 주기가 학습 길이보다 25% 이상 길면 최종 손실이 눈에 띄게 나빠진다. 학습 도중의 체크포인트로 &ldquo;짧게 학습한 모델&rdquo;을 대신하면 안 되는 이유다.
+        <span class="src">원 논문 Figure A1 캡처 — Hoffmann et al., 2022, p.23</span></figcaption>
+</figure>
+
+<p>
+    <b>둘째, 측정 범위.</b> Kaplan의 실험은 대부분 1억 파라미터 이하였고, Chinchilla는 대부분 5억 파라미터 이상, 최대 16B까지였다. Chinchilla는 FLOPs–손실 Frontier에 약간의 곡률(curvature)이 있다고 보고한다. 곡선을 작은 구간에서 직선으로 맞추면, 큰 구간에서는 다른 기울기가 나올 수 있다.
+</p>
+<p>
+    이후의 연구들은 여기에 세부 원인을 더했다. Pearce와 Song은 Kaplan이 <b>임베딩 파라미터를 빼고</b> 센 반면 Chinchilla는 <b>포함해서</b> 셌다는 점(Chinchilla 부록 F)이 작은 규모에서 큰 차이를 만들며, 이것과 측정 규모만으로 차이의 대부분이 설명된다고 주장했다<span class="cite" data-cite="pearce2024"></span>.
+    Porian 등은 마지막 층(Unembedding)의 계산량을 세는 방식, Warmup(워밍업) 길이, 규모별 Optimizer 하이퍼파라미터 조정을 바로잡으면 Kaplan의 실험 설정에서도 Chinchilla에 가까운 지수가 재현된다고 보고했다<span class="cite" data-cite="porian2024"></span>.
+</p>
+<p>
+    여기서 얻는 교훈은 Scaling Law가 물리 법칙이 아니라 <b>측정 결과</b>라는 것이다. 지수는 데이터, 토크나이저, 학습률 스케줄, 파라미터를 세는 방식에 따라 달라지고, 작은 차이도 몇 자릿수를 외삽하면 큰 차이가 된다. 그래서 오늘날 대형 모델을 학습시키는 팀은 다른 논문의 계수를 빌려 쓰기보다 자기 데이터와 아키텍처로 작은 규모의 Scaling Law를 직접 다시 측정한다.
+</p>
+
+<hr>
+
+<h2 id="part5"><a href="#part5">Part 5: 추론까지 계산하면</a></h2>
+
+<h3 id="llama"><a href="#llama">LLaMA: 작게, 더 오래</a></h3>
+
+<p>
+    Chinchilla 법칙은 <em>학습</em> Compute만 최적화한다. 하지만 모델은 학습이 끝난 뒤 수많은 사용자에게 서비스된다. 2023년 2월 Meta AI(메타 AI)의 LLaMA 논문은 서론에서 이 점을 정면으로 지적했다<span class="cite" data-cite="touvron2023"></span>.
+    목표 성능이 정해져 있다면 선호해야 할 모델은 학습이 가장 빠른 모델이 아니라 <b>추론이 가장 빠른 모델</b>이며, 큰 모델을 짧게 학습시키는 것이 학습비는 쌀 수 있어도 작은 모델을 오래 학습시키는 쪽이 결국 추론에서 더 싸다는 것이다.
+    논문은 Chinchilla 법칙이 10B 모델에 200B 토큰을 권하지만, 7B 모델의 성능은 1T 토큰 이후에도 계속 좋아진다고 썼다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/llama-fig1.png" alt="LLaMA Figure 1"></div>
+    <figcaption><span class="fignum"></span>LLaMA 네 모델의 학습 손실. 7B와 13B는 1.0T, 33B와 65B는 1.4T 토큰으로 학습했다. 7B 모델(파란색)도 1T 토큰 끝까지 손실이 내려가고 있다.
+        <span class="src">원 논문 Figure 1 캡처 — Touvron et al., 2023, <i>LLaMA: Open and Efficient Foundation Language Models</i>, p.3</span></figcaption>
+</figure>
+
+<p>
+    LLaMA는 공개 데이터만으로 학습했고, LLaMA-13B는 10배 큰 GPT-3를 대부분의 벤치마크에서 앞섰다. 7B 모델의 1T 토큰은 파라미터당 약 150 토큰으로, Chinchilla 비율의 7배다.
+    LLaMA는 또한 Pre-normalization(RMSNorm), SwiGLU 활성화, RoPE(회전 위치 임베딩)라는 구조 변경을 묶어 이후 오픈 모델의 기본형을 만들었는데, 이 구조 이야기는 시리즈의 DeepSeek-V4 아키텍처 편에서 다룬다.
+</p>
+
+<h3 id="beyond"><a href="#beyond">Beyond Chinchilla-Optimal</a></h3>
+
+<p>
+    LLaMA의 직관을 식으로 만든 것이 Databricks MosaicML(데이터브릭스 모자이크ML)의 Sardana 등이 쓴 &ldquo;Beyond Chinchilla-Optimal&rdquo;이다<span class="cite" data-cite="sardana2024"></span>.
+    이들은 Chinchilla의 질문을 뒤집는다. Compute를 고정하고 손실을 최소화하는 대신, <b>목표 손실 \(\ell\)을 고정하고 학습과 추론을 합친 전체 Compute를 최소화</b>한다. 학습 토큰당 \(6N\), 추론 토큰당 \(2N\)을 쓰면 문제는 다음과 같다.
+</p>
+\[ N^*(\ell, D_{inf}),\; D_{tr}^*(\ell, D_{inf}) = \operatorname*{argmin}_{N, D_{tr} \,\mid\, L(N, D_{tr}) = \ell} \; 6 N D_{tr} + 2 N D_{inf} \]
+<p>
+    여기서 \(D_{inf}\)는 모델의 수명 동안 처리할 전체 추론 토큰 수다. \(D_{inf} = 0\)이면 Chinchilla 해와 같아지지만, \(D_{inf} > 0\)이면 닫힌 해가 없어 수치적으로 풀어야 한다. 결론은 약 \(10^9\)건 이상의 추론 요청을 예상한다면 Chinchilla 최적보다 <b>작은 모델을 더 오래</b> 학습시켜야 한다는 것이다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/sardana-fig1.png" alt="Sardana et al. Figure 1"></div>
+    <figcaption><span class="fignum"></span>추론 비용을 고려한 절감의 예. 2T 토큰의 추론 수요가 예상될 때, Chinchilla-optimal 13B 대신 7B를 더 많은 데이터로 학습시키면 전체 Compute를 \(1.7 \times 10^{22}\) FLOPs(17%) 줄일 수 있다. 학습에서 더 쓴 Compute를 추론에서 되찾는다.
+        <span class="src">원 논문 Figure 1 캡처 — Sardana et al., 2024, <i>Beyond Chinchilla-Optimal</i>, p.2</span></figcaption>
+</figure>
+
+<p>
+    아래 그림은 같은 계산을 Chinchilla 식으로 직접 해 보는 장난감이다. 기준 모델 크기가 목표 손실을 정하고, 각 모델 크기 \(N\)에 대해 그 손실에 도달하는 데 필요한 \(D(N)\)을 식에서 역산한다. 작은 모델일수록 필요한 데이터가 급격히 늘어나 학습 비용(주황)은 올라가고, 추론 비용(보라)은 \(N\)에 비례해 내려간다.
+</p>
+
+<figure class="figure l-page" id="fig-overtrain">
+    <div class="viz-head"><span class="pill">Interactive</span> 학습 + 추론 Compute의 균형</div>
+    <div id="ot-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>Sardana 등의 목적 함수 \(6ND_{tr} + 2ND_{inf}\)를 Chinchilla Approach 3 계수로 계산한 것. 목표 손실은 &ldquo;기준 모델&rdquo;의 Compute-optimal 손실로 정했다. 추론 수요를 늘리면 초록 최적점이 왼쪽으로 이동하고, 파라미터당 토큰 수가 수백에서 수천으로 커진다. 최적점의 정의(Approach 3 식)가 논문 Figure 1과 같지 않으므로 절감률이 논문의 17%와 정확히 일치하지는 않는다.</figcaption>
+</figure>
+
+<p>
+    이 결론에는 한 가지 전제가 있다. 파라미터당 수천 토큰이라는 극단에서도 모델이 계속 좋아져야 한다. Sardana 등은 150M부터 6B까지 47개 모델을 파라미터당 최대 10,000 토큰까지 학습시켜 이를 확인했고, 손실이 포화되는 지점은 찾지 못했다.
+    다만 일반적인 비율(파라미터당 100 토큰 이하)의 데이터만으로 맞춘 Chinchilla 식은, 극단적인 비율에서 추가 토큰의 효과를 <em>과대평가</em>한다는 점도 함께 보고했다. 장난감의 숫자를 그대로 믿기보다 방향을 읽어야 하는 이유다.
+</p>
+
+<h3 id="tokens"><a href="#tokens">15T 토큰의 시대</a></h3>
+
+<p>
+    이후 오픈 모델의 학습 토큰 수는 빠르게 늘었다. Llama 2는 2T 토큰<span class="cite" data-cite="touvron2023b"></span>, Llama 3는 15T 토큰으로 학습되었다<span class="cite" data-cite="meta2024"></span>. Llama 3 8B라면 파라미터당 약 1,900 토큰으로, Chinchilla 비율(약 160B 토큰)의 90배가 넘는다.
+    맨 위 그림에서 LLaMA 계열의 점들이 Compute-optimal 선의 왼쪽 위로 멀리 떨어져 있는 이유가 이것이다. 이 모델들은 &ldquo;잘못&rdquo; 학습된 것이 아니라, 학습 Compute를 더 써서 추론 Compute를 아끼는 다른 최적화 문제를 푼 것이다.
+</p>
+<p>
+    이 흐름은 새로운 병목을 낳는다. 모델을 작게 두고 토큰을 늘리면, 이제 부족한 것은 GPU가 아니라 <b>좋은 데이터</b>다. Muennighoff 등은 고유 데이터가 부족해 같은 데이터를 여러 Epoch(에폭) 반복해야 하는 Data-constrained(데이터 제약) 상황의 Scaling Law를 따로 측정했다<span class="cite" data-cite="muennighoff2023"></span>.
+    무엇을 얼마나 반복하고 무엇을 걸러낼지, 즉 Data Selection(데이터 선택)이 Pre-Training의 핵심 변수가 된 것이다. 이 주제는 시리즈 후반의 MiniMax(미니맥스) 편에서 다시 다룬다.
+</p>
+
+<hr>
+
+<h2 id="conclusion"><a href="#conclusion">Conclusion</a></h2>
+
+<p>
+    Scaling Law는 Pre-Training을 &ldquo;일단 크게 만들어 보는&rdquo; 작업에서 &ldquo;예산을 배분하는&rdquo; 공학으로 바꿨다. Hestness 등은 오차가 멱법칙을 따른다는 것을, Kaplan 등은 그 지수를 Transformer 언어 모델에 대해 측정했다는 것을, Chinchilla는 측정 방법을 바로잡으면 모델과 데이터를 같은 비율로 키워야 한다는 것을 보였다.
+    그리고 LLaMA와 Sardana 등은 &ldquo;최적&rdquo;의 정의에 추론을 넣으면 답이 다시 바뀐다는 것을 보였다. 오늘날의 오픈 모델이 작은 크기에 수십조 토큰을 쓰는 이유가 여기에 있다.
+</p>
+<p>
+    하지만 이 모든 법칙이 다루는 것은 수많은 토큰에 대해 평균 낸 <b>테스트 손실</b>이라는, 매끄러운 하나의 숫자다. 손실이 매끄럽게 줄어드는 동안 모델 안에서 개별 능력은 어떻게 생기는가? 어떤 능력은 규모를 키우다 어느 순간 갑자기 나타나는 것처럼 보이고<span class="cite" data-cite="wei2022"></span>,
+    작은 알고리즘 과제에서는 학습 데이터를 완벽히 외운 지 한참 뒤에야 갑자기 일반화가 일어나는 현상이 관찰되었다<span class="cite" data-cite="power2022"></span>.
+    매끄러운 곡선 아래에 숨은 이 급격한 전이가 다음 글의 주제인 <a href="../grokking/index.html">Grokking(그로킹)</a>이다.
+</p>
+
+</d-article>
+
+<d-appendix>
+    <h3>Footnotes</h3>
+    <ol id="footnote-list"></ol>
+
+    <h3>References</h3>
+    <ol id="reference-list"></ol>
+
+    <h3>원 논문 캡처에 대하여</h3>
+    <p>이 글에 실린 논문 그림과 표는 모두 각 논문의 원본 PDF(arXiv 배포본)를 내려받아 macOS PDFKit으로 3배 해상도 렌더링한 뒤, 캡션이 포함되도록 해당 영역을 잘라낸 것이다. 그림의 내용은 수정하지 않았다. 사용한 PDF는 Hestness et al.(arXiv:1712.00409), Kaplan et al.(2001.08361), Brown et al.(2005.14165), Hoffmann et al.(2203.15556), Touvron et al.(2302.13971), Sardana et al.(2401.00448)이다.</p>
+
+    <h3>Citation Information</h3>
+    <pre class="citation-block">@article{kim2026scalinglaws,
+  title  = {Scaling Laws: 얼마나 크게, 얼마나 오래 학습할 것인가},
+  author = {Kim, Taeyeong},
+  year   = {2026},
+  note   = {Interpretability Thread, LLM Part 2}
+}</pre>
+</d-appendix>
+
+<script src="refs.js?v=1"></script>
+<script src="../../assets/thread.js?v=3"></script>
+<script src="figures.js?v=6"></script>
+</body>
+</html>

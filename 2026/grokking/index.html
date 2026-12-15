@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grokking: 외운 다음에 이해하는 모델</title>
+<link rel="stylesheet" href="../../assets/thread.css?v=3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="figures.css?v=1">
+</head>
+<body>
+
+<div class="article-header">
+    <a class="logo" href="../../index.html" aria-label="Home">
+        <svg width="36" height="25" viewBox="0 0 36 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E"/>
+            <rect x="10.5" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E" opacity=".75"/>
+            <rect x="20" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E" opacity=".5"/>
+            <path d="M29.5 7.5 L35 12.5 L29.5 17.5" stroke="#1F1F1E" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </a>
+    <a class="home-link" href="../../index.html">Interpretability Thread</a>
+</div>
+
+<d-title>
+    <h1>Grokking:<br>외운 다음에 이해하는 모델</h1>
+    <div class="hero">
+        <div id="hero-viz" class="viz-root"></div>
+        <div class="hero-hint">Train 정확도는 금방 100%가 되지만, Validation 정확도는 한참 뒤에야 따라온다. 그래프 위에 마우스를 올려 보세요. (단순화한 예시 모델의 곡선)</div>
+    </div>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Taeyeong Kim</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Affiliations</h3>
+            <div>Independent Study</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 16, 2026</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px; white-space: nowrap;">LLM · Part 3;</span>
+                <span style="margin-right: 10px; white-space: nowrap;">논문 그림은 모두 원 논문 PDF에서 직접 캡처</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#introduction">Introduction</a></div>
+        <div><a href="#part1">Part 1: Grokking의 발견</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#discovery">작은 알고리즘 데이터셋</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#data-wd">데이터 양과 Weight Decay</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#double-descent">Double Descent와의 관계</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#embeddings">Embedding 속의 원</a></div>
+        <div><a href="#part2">Part 2: 모델이 찾아낸 알고리즘</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#setup">Modular Addition 실험</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#fourier">Fourier Multiplication Algorithm</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#evidence">네 갈래의 증거</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#phases">암기, 회로 형성, 정리</a></div>
+        <div><a href="#part3">Part 3: 왜 일반화는 늦게 오는가</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#lu">LU Mechanism</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#omnigrok">알고리즘 데이터 너머로</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#phase-diagram">Representation과 Phase Diagram</a></div>
+        <div><a href="#part4">Part 4: 갑작스러움의 정체</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#emergent">Emergent Abilities</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#mirage">지표가 만드는 신기루</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#hidden">숨은 진전과 Progress Measure</a></div>
+        <div><a href="#part5">Part 5: LLM Pre-Training에 주는 시사점</a></div>
+        <div><a href="#conclusion">Conclusion</a></div>
+    </nav>
+</d-contents>
+
+<p>
+    <a href="../scaling-laws/index.html">이전 글</a>에서 우리는 Loss(손실)가 모델 크기·데이터·연산량에 대해 놀라울 만큼 매끄러운 Power Law(거듭제곱 법칙)를 따른다는 것을 보았다.
+    매끄러운 곡선은 예측을 가능하게 한다. 작은 모델로 실험하고, 곡선을 연장해 큰 모델의 성능을 미리 알 수 있다.
+    그런데 학습 과정을 자세히 들여다보면 이 매끄러움과 정면으로 부딪히는 현상들이 있다. 그중 가장 극적인 것이 <b>Grokking(그로킹)</b>이다.
+</p>
+<p>
+    2022년 OpenAI(오픈AI)의 연구자들은 작은 Transformer(트랜스포머)를 단순한 산술 표 위에서 학습시키다가 이상한 것을 발견했다<span class="cite" data-cite="power2022"></span>.
+    모델은 수백 step 만에 학습 데이터를 완벽히 외웠고, 검증 정확도는 우연 수준에 머물렀다. 전형적인 Overfitting(과적합)이다. 보통이라면 여기서 학습을 멈춘다.
+    하지만 학습을 수십만 step 더 계속하자, 어느 순간 검증 정확도가 거의 100%로 <em>뛰어올랐다</em>. 모델이 외운 다음에, 한참 뒤에야 &ldquo;이해&rdquo;한 것이다.
+    &ldquo;Grok&rdquo;은 SF 작가 Robert Heinlein(로버트 하인라인)이 만든 단어로, 무언가를 깊이 직관적으로 이해한다는 뜻이다.
+</p>
+<p>이 글은 Pre-Training(사전학습)을 다루는 두 번째 글로, 다음 질문을 따라간다.</p>
+<ul>
+    <li><b>Grokking의 발견</b> (<a href="#part1">Part 1</a>): 어떤 조건에서 일어나며, 데이터 양과 Weight Decay(가중치 감쇠)는 어떤 역할을 하는가.</li>
+    <li><b>모델이 찾아낸 알고리즘</b> (<a href="#part2">Part 2</a>): Mechanistic Interpretability(기계적 해석 가능성)로 모델을 역설계하면, 일반화된 모델은 <em>삼각함수 항등식</em>으로 덧셈을 한다. 그리고 그 회로는 갑자기가 아니라 천천히 자라고 있었다.</li>
+    <li><b>왜 늦게 오는가</b> (<a href="#part3">Part 3</a>): Weight Norm(가중치 노름)으로 본 Loss Landscape(손실 지형) 설명, 그리고 이 현상이 이미지·텍스트 데이터에서도 재현된다는 결과.</li>
+    <li><b>갑작스러움의 정체</b> (<a href="#part4">Part 4</a>): LLM(대형 언어 모델)의 Emergent Abilities(창발적 능력) 논쟁과 Grokking이 공유하는 교훈: 측정 지표의 급변이 곧 내부의 급변은 아니다.</li>
+    <li><b>LLM Pre-Training에 주는 시사점</b> (<a href="#part5">Part 5</a>).</li>
+</ul>
+
+<div class="callout">
+    <h4>이 글을 읽는 방법</h4>
+    <p>논문에서 가져온 그림은 모두 원 논문 PDF를 내려받아 캡션까지 포함해 직접 캡처했다(회색 테두리 안). <span class="pill">Interactive</span> 표시가 붙은 그림 중 <b>Fourier 알고리즘</b>과 <b>지표 비교</b> 시각화는 논문의 수식을 정확히 계산한 것이고, Hero 곡선과 <b>LU 시뮬레이터</b>는 논문이 제시한 메커니즘을 단순화한 예시 모델이다(실제 학습 결과가 아니다).</p>
+</div>
+
+<h2 id="introduction"><a href="#introduction">Introduction</a></h2>
+
+<p>
+    고전적인 머신러닝의 직관은 이렇다. 학습 데이터에 대한 오차가 0에 가까워지고 검증 오차가 오르기 시작하면, 모델은 데이터를 &ldquo;외우기&rdquo; 시작한 것이다. 그러니 그 지점에서 멈춰라(Early Stopping, 조기 종료).
+    딥러닝은 이 직관을 이미 여러 번 흔들었다. 과대 파라미터화된 신경망은 무작위 레이블까지 완벽히 외울 수 있으면서도 실제 데이터에서는 잘 일반화한다<span class="cite" data-cite="zhang2017"></span>.
+    모델을 키우거나 더 오래 학습하면 검증 오차가 올랐다가 다시 내려가는 Double Descent(이중 하강)도 관찰되었다<span class="cite" data-cite="belkin2019"></span><span class="cite" data-cite="nakkiran2019"></span>.
+</p>
+<p>
+    Grokking은 이 목록의 가장 극단적인 사례다. 일반화가 과적합보다 <em>수백 배</em> 늦게, 그리고 거의 계단처럼 일어난다.
+    이 현상이 흥미로운 이유는 두 가지다. 첫째, 학습 곡선만 봐서는 모델 안에서 무슨 일이 일어나는지 알 수 없다는 것을 극적으로 보여준다. 둘째, 그렇다면 &ldquo;갑자기 생기는 능력&rdquo;이란 정말 갑자기 생기는 것인가라는, LLM 시대의 핵심 질문과 직결된다.
+    이 글에서는 Grokking의 발견부터 그 원인에 대한 세 가지 설명(회로 형성, 손실 지형, 표현 학습), 그리고 LLM의 Emergence(창발) 논쟁까지를 원 논문의 그림과 함께 따라간다.
+</p>
+
+<hr>
+
+<h2 id="part1"><a href="#part1">Part 1: Grokking의 발견</a></h2>
+
+<h3 id="discovery"><a href="#discovery">작은 알고리즘 데이터셋</a></h3>
+
+<p>
+    Power 등이 사용한 데이터는 극도로 단순하다<span class="cite" data-cite="power2022"></span>. 소수 \(p = 97\)에 대해 \(a \circ b = c\) 형태의 이항 연산표를 만든다. 예를 들어 \(\circ\)가 나눗셈 mod 97이라면 표는 \(97 \times 97\)칸이고, 각 칸이 하나의 학습 예시다.
+    중요한 점은 숫자들이 <em>추상적인 기호</em>로 주어진다는 것이다. 모델은 &ldquo;31&rdquo;이 31이라는 것을 모른다. 그저 97개의 서로 다른 토큰이 있을 뿐이다.
+    표의 일부 칸만 학습에 쓰고, 나머지 칸을 맞히게 하는 것은 마치 스도쿠의 빈칸을 채우는 것과 같다.
+</p>
+<p>
+    모델은 2-layer Decoder-only Transformer로, 폭 128, Attention Head 4개, Embedding을 제외한 파라미터 약 \(4 \times 10^5\)개다. AdamW(아담W) 옵티마이저<span class="cite" data-cite="loshchilov2017"></span>에 학습률 \(10^{-3}\), Weight Decay 1, Batch 512를 사용했다.
+    이 시리즈의 <a href="../transformer-gpt2/index.html">첫 글</a>에서 본 GPT-2와 같은 구조의 아주 작은 버전이다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/power-fig1.png" alt="Power et al. Figure 1"></div>
+    <figcaption><span class="fignum"></span>Grokking의 첫 보고. (왼쪽) 나눗셈 mod 97, 학습 데이터 50%. 빨간 Train 정확도는 \(10^3\) step 이전에 100%에 도달하지만, 초록 Validation 정확도는 \(10^5\) step 근처까지 거의 움직이지 않다가 그 후에 100%로 올라간다(이 실험만 Weight Decay 없이, \(10^6\) step 예산으로 학습). (가운데) 학습 데이터 비율이 줄수록 일반화까지 걸리는 step이 급격히 늘어난다. (오른쪽) 모델이 받는 연산표의 예시.
+        <span class="src">원 논문 Figure 1 캡처 — Power et al., 2022, <i>Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets</i>, p.1</span></figcaption>
+</figure>
+
+<p>
+    x축이 <b>로그 스케일</b>이라는 점에 주목하자. Train과 Validation 곡선 사이의 간격은 &ldquo;조금 늦게&rdquo;가 아니라 <em>두 자릿수 이상</em>이다.
+    Early Stopping을 했다면 이 모델은 &ldquo;일반화에 실패한 모델&rdquo;로 기록되었을 것이다.
+</p>
+
+<h3 id="data-wd"><a href="#data-wd">데이터 양과 Weight Decay</a></h3>
+
+<p>
+    논문은 Grokking의 시점을 좌우하는 두 가지 요인을 찾았다. 첫째는 <b>데이터 양</b>이다. 학습 데이터 비율이 25&ndash;30% 근처일 때, 데이터를 1%만 줄여도 일반화까지 걸리는 시간의 중앙값이 40&ndash;50% 늘어났다.
+    반면 Train 정확도가 99%에 도달하는 시간은 데이터 양과 거의 무관하게 \(10^3\)&ndash;\(10^4\) step에 머물렀다. 외우는 속도는 같은데, 일반화만 기하급수적으로 늦어진다.
+</p>
+<p>
+    둘째는 <b>Weight Decay</b>다. 여러 정규화 기법을 비교했을 때 Weight Decay는 다른 대부분의 개입에 비해 일반화에 필요한 데이터를 절반 이하로 줄였다. 반면 학습률은 약 한 자릿수 범위 안에서 잘 맞춰야만 일반화가 일어났다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/power-fig2.png" alt="Power et al. Figure 2"></div>
+    <figcaption><span class="fignum"></span>(왼쪽) \(S_5\) 순열군의 곱 연산에서, 옵티마이저와 정규화 방법별로 학습 데이터 비율에 따른 최고 Validation 정확도. Weight Decay(가운데 열)가 가장 적은 데이터로 일반화한다. (오른쪽) 다양한 연산에서의 결과. \(x^3 + xy^2 + y\) 같은 일부 연산은 주어진 예산 안에서 끝내 일반화하지 못했다.
+        <span class="src">원 논문 Figure 2 캡처 — Power et al., 2022, p.3</span></figcaption>
+</figure>
+
+<p>
+    오른쪽 그림에서 \(x + y\)와 \(x - y\), \(x / y\)가 비슷한 데이터 양에서 일반화한다는 점도 흥미롭다. 소수 \(p\)에 대해 0이 아닌 나머지는 원시근의 거듭제곱으로 쓸 수 있으므로, 곱셈(나눗셈) mod \(p\)는 덧셈 mod \(p-1\)과 기호 이름만 바꾼 같은 구조다.
+    모델 입장에서 기호는 이름이 없으므로 두 문제는 사실상 같은 난이도다. 반면 대칭성이 없는 연산은 더 많은 데이터가 필요했다.
+    Weight Decay가 왜 이렇게 중요한지는 <a href="#part3">Part 3</a>에서 Weight Norm 관점으로 다시 설명한다.
+</p>
+
+<h3 id="double-descent"><a href="#double-descent">Double Descent와의 관계</a></h3>
+
+<p>
+    Grokking을 Validation <em>Loss</em>로 보면 또 다른 모습이 보인다. Validation Loss는 Train Loss가 떨어지는 동안 오히려 <em>올라가고</em>, \(10^5\) step 근처에서 다시 내려간다. 즉 시간 축 위의 Double Descent다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture" style="max-width: 560px;"><img src="paper-figures/power-fig4.png" alt="Power et al. Figure 4"></div>
+    <figcaption><span class="fignum"></span>Figure 1과 같은 실험의 Loss 곡선. Validation Loss(초록)는 \(10^2\) step부터 약 \(10^5\) step까지 상승하다가 두 번째 하강을 시작한다.
+        <span class="src">원 논문 Figure 4 캡처 — Power et al., 2022, p.7 (Appendix)</span></figcaption>
+</figure>
+
+<p>
+    Nakkiran 등은 이런 비단조적 행동이 Grokking 이전부터 넓게 관찰된다는 것을 보였다<span class="cite" data-cite="nakkiran2019"></span>. 레이블 노이즈가 있는 CIFAR-10에서 ResNet18을 학습시키면, 모델 크기를 키울 때(Model-wise)도, 같은 모델을 오래 학습시킬 때(Epoch-wise)도 테스트 오차가 내려갔다 올라갔다 다시 내려간다.
+    이들은 이 봉우리가 &ldquo;모델이 학습 데이터를 겨우 다 맞힐 수 있는&rdquo; 경계(Interpolation Threshold, 보간 임계점) 근처에서 생긴다고 설명했다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/nakkiran-fig2.png" alt="Nakkiran et al. Figure 2"></div>
+    <figcaption><span class="fignum"></span>모델 크기(가로)와 학습 Epoch(세로)에 따른 테스트 오차. 가로 점선을 따라가면 Model-wise Double Descent, 세로 점선을 따라가면 Epoch-wise Double Descent가 보인다. 오른쪽은 같은 모델들의 Train 오차.
+        <span class="src">원 논문 Figure 2 캡처 — Nakkiran et al., 2019, <i>Deep Double Descent: Where Bigger Models and More Data Hurt</i>, p.2</span></figcaption>
+</figure>
+
+<p>
+    다만 Grokking은 Double Descent와 한 가지 점에서 다르다. Double Descent의 두 번째 하강은 대개 완만하지만, Grokking에서는 <em>정확도</em>가 거의 0%에서 100%로 바뀐다. 무언가 질적으로 다른 해(solution)로 넘어가는 것처럼 보인다. 그 해가 무엇인지가 다음 절의 질문이다.
+</p>
+
+<h3 id="embeddings"><a href="#embeddings">Embedding 속의 원</a></h3>
+
+<p>
+    Power 등은 일반화된 모델의 출력층 가중치를 t-SNE로 시각화했다. 덧셈 mod \(p\)를 학습한 모델에서는 숫자들이 <b>원</b> 위에 배열되었다. 모델은 &ldquo;31&rdquo;이 무엇인지 모른 채 시작했지만, 학습이 끝났을 때는 숫자들 사이의 순환 구조를 스스로 재구성한 것이다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/power-fig3.png" alt="Power et al. Figure 3"></div>
+    <figcaption><span class="fignum"></span>(왼쪽) \(S_5\) 곱셈을 학습한 모델의 출력층 가중치. 부분군의 잉여류(coset)끼리 모인다. (오른쪽) 덧셈 mod 97을 학습한 모델. 선은 각 원소에 8을 더한 결과를 잇는데, 원형 위상이 드러난다.
+        <span class="src">원 논문 Figure 3 캡처 — Power et al., 2022, p.4</span></figcaption>
+</figure>
+
+<p>
+    이 원은 단서였다. 원은 회전이고, 회전은 삼각함수다. 1년 뒤 Neel Nanda(닐 난다) 등은 바로 이 단서를 따라가 모델 내부의 알고리즘을 완전히 역설계했다.
+</p>
+
+<hr>
+
+<h2 id="part2"><a href="#part2">Part 2: 모델이 찾아낸 알고리즘</a></h2>
+
+<h3 id="setup"><a href="#setup">Modular Addition 실험</a></h3>
+
+<p>
+    Nanda 등은 문제를 더 단순하게 만들었다<span class="cite" data-cite="nanda2023"></span>. 과제는 덧셈 mod \(P = 113\)이다. 입력은 &ldquo;\(a\ b\ =\)&rdquo; 세 토큰이고 모델은 &ldquo;\(=\)&rdquo; 위치에서 \(c = (a+b) \bmod 113\)을 예측한다.
+    모델은 <b>1-layer</b> ReLU Transformer로 \(d = 128\), Head 4개(각 32차원), MLP 은닉 512개이며 LayerNorm(레이어 정규화)은 쓰지 않았다.
+    전체 \(113^2\)개 쌍 중 30%만 학습에 쓰고, Full-batch AdamW(학습률 0.001, Weight Decay \(\lambda = 1\))로 40,000 epoch 학습했다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/nanda-fig2.png" alt="Nanda et al. Figure 2"></div>
+    <figcaption><span class="fignum"></span>다섯 개의 시드로 학습한 1-layer Transformer의 정확도(왼쪽)와 Loss(오른쪽, 로그 스케일). 모든 시드에서 Train은 금방 100%가 되고, Test는 약 10,000 epoch 전후에 급격히 올라간다. 이 설정에서는 Grokking이 안정적으로 재현된다.
+        <span class="src">원 논문 Figure 2 캡처 — Nanda et al., 2023, <i>Progress Measures for Grokking via Mechanistic Interpretability</i>, p.3</span></figcaption>
+</figure>
+
+<h3 id="fourier"><a href="#fourier">Fourier Multiplication Algorithm</a></h3>
+
+<p>
+    일반화된 모델을 역설계한 결과는 놀라웠다. 모델은 덧셈을 <em>원 위의 회전</em>으로 바꿔 계산하고 있었다. 저자들은 이를 Fourier Multiplication Algorithm(푸리에 곱셈 알고리즘)이라 불렀다. 단계는 세 가지다.
+</p>
+<ol>
+    <li><b>Embed</b>: one-hot 토큰 \(a\)를 몇 개의 주파수 \(w_k = 2\pi k / P\)에 대한 \(\cos(w_k a), \sin(w_k a)\)로 바꾼다. 숫자 \(a\)를 원 위의 각도 \(w_k a\)에 놓는 것이다.</li>
+    <li><b>Attention + MLP</b>: 삼각함수 덧셈 정리로 \(\cos(w_k(a+b))\)와 \(\sin(w_k(a+b))\)를 계산한다. 각도를 더하는 것이 곧 수를 더하는 것이다.</li>
+    <li><b>Unembed</b>: 모든 후보 \(c\)에 대해 다시 덧셈 정리를 써서 다음 값을 logit으로 낸다.</li>
+</ol>
+\[ \text{Logit}(c) \;\propto\; \sum_{k \in \mathcal{K}} \cos\big(w_k (a + b - c)\big) \]
+<p>
+    \(P\)가 소수이므로 \(\cos(w_k(a+b-c)) = 1\)이 되는 것은 \(c \equiv a+b \pmod{P}\)일 때뿐이다. 다른 \(c\)에서는 주파수마다 값이 제각각이라 서로 상쇄된다. 즉 정답에서만 <b>보강 간섭</b>이 일어난다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/nanda-fig1.png" alt="Nanda et al. Figure 1"></div>
+    <figcaption><span class="fignum"></span>1-layer Transformer가 구현하는 알고리즘. 아래에서부터 Embed(one-hot을 Fourier 기저로 변환), Attention과 MLP(덧셈 정리로 \(a+b\)의 sin과 cos 계산), Unembed(\(-c\)만큼 회전시켜 \(\cos(w(a+b-c))\)를 읽어냄)의 순서다.
+        <span class="src">원 논문 Figure 1 캡처 — Nanda et al., 2023, p.2</span></figcaption>
+</figure>
+
+<p>
+    아래 시각화에서 이 알고리즘을 직접 실행해 볼 수 있다. 실제 모델이 사용한 다섯 개의 Key Frequency(핵심 주파수) \(k \in \{14, 35, 41, 42, 52\}\)를 그대로 썼고, 계산은 정확하다.
+</p>
+
+<figure class="figure l-page" id="fig-fourier">
+    <div class="viz-head"><span class="pill">Interactive</span> Fourier Multiplication Algorithm으로 덧셈하기 (P = 113)</div>
+    <div id="fourier-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>(왼쪽) 선택한 주파수 \(k\)에서 \(a\), \(b\), \(a+b\)가 원 위의 각도로 표현된 모습. (오른쪽) 활성화된 주파수들로 계산한 113개 후보의 logit. 정답 \(c = (a+b) \bmod 113\)(보라)에서만 모든 코사인이 1이 되어 막대가 가장 높다. 주파수 버튼을 두 번 눌러 하나씩 꺼 보면, 주파수가 하나뿐이어도 정답이 최댓값이긴 하지만 2등과의 차이(margin)가 0.002 수준으로 줄어든다(다섯 개일 때는 약 2.4). 실제 모델이 여러 주파수를 쓰는 이유다.</figcaption>
+</figure>
+
+<h3 id="evidence"><a href="#evidence">네 갈래의 증거</a></h3>
+
+<p>
+    &ldquo;모델이 이 알고리즘을 쓴다&rdquo;는 주장은 강한 주장이다. 저자들은 네 가지 독립적인 증거를 제시했다.
+</p>
+<ol>
+    <li><b>가중치와 활성값이 주기적이다.</b> Embedding 행렬 \(W_E\)를 Fourier 기저로 바꾸면 0이 아닌 주파수가 단 여섯 개뿐이고, 그중 다섯 개가 이후 층에서도 등장한다.</li>
+    <li><b>Neuron-logit 행렬 \(W_L = W_U W_{out}\)이 다섯 주파수의 sin·cos로 근사된다.</b> \(W_L\)은 사실상 rank 10이다(주파수 5개 × sin, cos).</li>
+    <li><b>Attention과 MLP 뉴런이 단일 주파수의 2차 다항식으로 잘 근사된다.</b> 512개 뉴런 중 433개(84.6%)가 한 주파수만으로 분산의 85% 이상이 설명되었다.</li>
+    <li><b>Ablation(제거 실험).</b> Key Frequency 하나만 지워도 Loss가 크게 오른다. 반대로 Key Frequency를 <em>제외한</em> 나머지 성분 전부(\(113 \cdot 113 - 40\)개)를 지우면 Loss가 오히려 70% 줄어든다.</li>
+</ol>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/nanda-fig3.png" alt="Nanda et al. Figure 3"></div>
+    <figcaption><span class="fignum"></span>(왼쪽) Embedding 행렬 \(W_E\)의 Fourier 성분 크기. 대부분의 주파수가 0이고 몇 개만 튀어나와 있다. (오른쪽) Neuron-logit 행렬 \(W_L\)의 Fourier 성분. 다섯 개의 Key Frequency만으로 잘 근사된다.
+        <span class="src">원 논문 Figure 3 캡처 — Nanda et al., 2023, p.5</span></figcaption>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/nanda-fig6.png" alt="Nanda et al. Figure 6"></div>
+    <figcaption><span class="fignum"></span>주파수 \(k = 1, \dots, 56\)을 하나씩 지웠을 때의 Loss(낮을수록 좋음, 로그 스케일). 빨간 Key Frequency를 지울 때만 Loss가 크게 오른다. 오른쪽 끝의 &ldquo;Restricted&rdquo;는 Key Frequency만 남기고 나머지를 모두 지운 경우로, 원래 모델(&ldquo;Original&rdquo;)보다 오히려 낮다.
+        <span class="src">원 논문 Figure 6 캡처 — Nanda et al., 2023, p.7</span></figcaption>
+</figure>
+
+<p>
+    한 가지 더 결정적인 실험이 있다. MLP 활성값을 \(W_L\)의 10개 방향 위로 사영하면 Loss가 50% 줄어든다. 반대로 그 10개 방향의 <em>여공간</em>으로 사영하면 Loss는 5.27로 치솟는데, 이는 균등 분포로 찍는 것(\(\ln 113 \approx 4.73\))보다도 나쁘다. 모델의 성능은 정확히 이 10개 방향에서 나온다.
+</p>
+
+<h3 id="phases"><a href="#phases">암기, 회로 형성, 정리</a></h3>
+
+<p>
+    알고리즘을 알면 학습 과정을 <em>내부에서</em> 측정할 수 있다. 저자들은 두 가지 Progress Measure(진행 척도)를 정의했다.
+</p>
+<ul>
+    <li><b>Restricted Loss</b>: Logit에서 상수항과 Key Frequency에 해당하는 20개 성분(5개 주파수 × \(\cos, \sin\) × 2)만 남기고 나머지를 지운 뒤 잰 Loss. &ldquo;일반화 회로만으로 얼마나 잘 하는가&rdquo;를 측정한다.</li>
+    <li><b>Excluded Loss</b>: 반대로 Key Frequency 성분<em>만</em> 지우고 학습 데이터에서 잰 Loss. &ldquo;일반화 회로 없이, 암기만으로 얼마나 버티는가&rdquo;를 측정한다.</li>
+</ul>
+<p>
+    이 척도들로 학습 과정을 다시 보면, Test 정확도로는 보이지 않던 세 단계가 드러난다.
+</p>
+
+<figure class="paper-capture" id="fig-nanda-phases">
+    <div class="capture"><img src="paper-figures/nanda-fig7.png" alt="Nanda et al. Figure 7"></div>
+    <figcaption><span class="fignum"></span>Progress Measure로 본 학습 과정. 세로 점선이 세 단계(암기, 회로 형성, 정리)를 나눈다. (왼쪽 위) Excluded Loss는 회로 형성 단계에서 올라간다. 모델이 점점 일반화 회로에 의존한다는 뜻이다. (오른쪽 위) Restricted Loss는 Test Loss보다 <em>먼저</em> 떨어지기 시작한다. (왼쪽 아래) Fourier 성분의 Gini 계수(희소성)는 정리 단계에서 급증한다. (오른쪽 아래) 가중치 제곱합은 회로 형성 동안 꾸준히, 정리 단계에서 급격히 줄어든다.
+        <span class="src">원 논문 Figure 7 캡처 — Nanda et al., 2023, p.8</span></figcaption>
+</figure>
+
+<table>
+    <thead>
+        <tr><th style="width: 22%">단계</th><th style="width: 16%">Epoch</th><th>무슨 일이 일어나는가</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><b>Memorization</b> (암기)</td><td>0 &ndash; 1.4k</td><td>Train Loss가 급락하고 Test Loss는 높은 채로 남는다. Excluded Loss도 낮다. 즉 암기만으로 학습 데이터를 맞힌다.</td></tr>
+        <tr><td><b>Circuit Formation</b> (회로 형성)</td><td>1.4k &ndash; 9.4k</td><td>Train·Test 정확도는 그대로인데, Excluded Loss가 오르고 Restricted Loss가 내려가며 가중치 노름이 줄어든다. 일반화 회로가 자라면서 암기를 조금씩 대체한다.</td></tr>
+        <tr><td><b>Cleanup</b> (정리)</td><td>9.4k &ndash; 14k</td><td>Weight Decay가 더 이상 필요 없는 암기 성분을 지운다. 가중치 노름이 급감하고 Fourier 성분이 희소해진다. 이때 <em>비로소</em> Test Loss가 급락한다.</td></tr>
+    </tbody>
+</table>
+
+<p>
+    이것이 이 논문의 핵심 메시지다. <b>Grokking은 갑작스러운 깨달음이 아니다.</b> 일반화 회로는 Test 정확도가 오르기 훨씬 전부터 꾸준히 만들어지고 있었다. Test 정확도의 급등은 회로가 완성되는 순간이 아니라 <em>암기 성분이 청소되는 순간</em>이다.
+    그리고 이 청소를 하는 것이 Weight Decay다. 실제로 저자들은 Weight Decay 같은 정규화가 없으면 Grokking이 일어나지 않는다고 보고했다.<span class="fn">논문의 표현은 &ldquo;Weight Decay 또는 다른 형태의 정규화가 없으면&rdquo;이다. 부록에서는 Weight Decay 대신 Dropout으로 학습한 모델도 (훨씬 오래 걸리지만) Grokking하며 Fourier 알고리즘의 변형을 구현한다고 보고한다. 또한 데이터가 충분하면 Train과 Test Loss 사이의 간격 자체가 사라진다.</span>
+</p>
+
+<hr>
+
+<h2 id="part3"><a href="#part3">Part 3: 왜 일반화는 늦게 오는가</a></h2>
+
+<h3 id="lu"><a href="#lu">LU Mechanism</a></h3>
+
+<p>
+    Nanda 등의 설명은 &ldquo;무엇이&rdquo; 일어나는지를 알려주지만, &ldquo;왜 하필 그렇게 오래 걸리는지&rdquo;에 대한 더 일반적인 그림이 필요하다. MIT의 Ziming Liu(지밍 리우), Eric Michaud(에릭 미쇼), Max Tegmark(맥스 테그마크)는 이를 <b>Weight Norm</b>이라는 단 하나의 변수로 설명했다<span class="cite" data-cite="liu2022omni"></span>.
+</p>
+<p>
+    가중치 벡터 \(\mathbf{w}\)를 크기 \(w = \lVert \mathbf{w} \rVert_2\)와 방향으로 나누고, 각 크기 \(w\)에서 방향만 최적화했을 때의 Loss를 \(w\)의 함수로 그려 본다(Reduced Loss). 그러면 놀랍게도 단순한 모양이 나온다.
+</p>
+<ul>
+    <li><b>Train Loss는 &ldquo;L&rdquo;자</b>: \(w\)가 작으면 표현력이 부족해 Loss가 높고, 어느 크기 이상이면 거의 0이다. 크기가 큰 쪽에는 학습 데이터를 완벽히 맞히는(=외우는) 해가 무수히 많다.</li>
+    <li><b>Test Loss는 &ldquo;U&rdquo;자</b>: 특정 크기 \(w_c\) 근처, 이른바 Goldilocks Zone(골디락스 구간)<span class="cite" data-cite="fort2019"></span>에서만 낮다.</li>
+</ul>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/omnigrok-fig1.png" alt="Omnigrok Figure 1"></div>
+    <figcaption><span class="fignum"></span>(a) 가중치 공간에서 일반화하는 해(초록 별)는 반지름 \(w \approx w_c\)인 구면 근처에 모여 있고, 과적합 해(주황)는 \(w > w_c\) 영역을 채운다. (b) Reduced Train Loss(주황)는 L자, Test Loss(회색)는 U자다. \(w > w_c\)에서 두 곡선이 어긋나는 것이 빠른 과적합 후 느린 일반화, 즉 Grokking을 만든다.
+        <span class="src">원 논문 Figure 1 캡처 — Liu, Michaud &amp; Tegmark, 2022, <i>Omnigrok: Grokking Beyond Algorithmic Data</i>, p.2</span></figcaption>
+</figure>
+
+<p>
+    이제 동역학은 명확하다. 가중치를 <b>크게</b> 초기화하면(\(w_0 > w_c\)) 모델은 근처의 과적합 해로 재빨리 내려간다. Train Loss의 L자 바닥은 평평하므로 그 뒤로는 Train Loss가 모델을 움직일 힘이 없다.
+    남은 힘은 Weight Decay \(\gamma\)뿐이고, 이는 노름을 \(w(t) \approx w_0 e^{-\gamma t}\)처럼 천천히 줄인다. U자의 바닥 \(w_c\)에 도달하는 데 걸리는 시간은
+</p>
+\[ t_{\text{generalize}} \;\approx\; \frac{\ln(w_0 / w_c)}{\gamma} \;\propto\; \gamma^{-1} \]
+<p>
+    이다. Weight Decay가 0이면 영원히 일반화하지 않고, 작으면 늦게(Grokking), 크면 빨리 일반화한다. 반대로 \(w_0 < w_c\)로 작게 초기화하면 Train Loss를 줄이는 방향이 곧 노름을 키워 \(w_c\)로 가는 방향이므로 과적합과 일반화가 동시에 일어난다.
+    아래 시뮬레이터로 이 그림을 확인해 보자.
+</p>
+
+<figure class="figure l-page" id="fig-lu">
+    <div class="viz-head"><span class="pill">Interactive</span> LU Mechanism 시뮬레이터</div>
+    <div id="lu-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>(왼쪽) Weight Norm에 따른 Reduced Train Loss(빨강, L자)와 Test Loss(초록, U자). 점은 현재 시점의 모델 위치이고 점선은 지나온 경로다. (오른쪽) 같은 모델의 정확도 곡선. 초기화 배율 \(\alpha\)와 Weight Decay \(\gamma\)를 바꾸며 &ldquo;▶ 학습 재생&rdquo;을 눌러 보자. 이 시뮬레이터는 논문의 메커니즘을 1차원으로 단순화한 예시 모델이며 실제 신경망 학습 결과가 아니다.</figcaption>
+</figure>
+
+<p>
+    이 설명은 Nanda 등의 관찰과도 잘 맞는다. 회로 형성과 정리 단계 동안 가중치 노름이 꾸준히 줄었던 것(<a class="figref" href="#fig-nanda-phases">Figure</a>의 오른쪽 아래)은 모델이 L자 바닥을 따라 U자 바닥 쪽으로 미끄러져 가는 과정으로 읽을 수 있다.
+</p>
+
+<h3 id="omnigrok"><a href="#omnigrok">알고리즘 데이터 너머로</a></h3>
+
+<p>
+    LU 그림이 맞다면 두 가지 예측이 나온다. 첫째, <b>초기화를 크게 하면</b> 평범한 데이터에서도 Grokking을 일으킬 수 있다. 둘째, <b>노름을 고정하면</b> 알고리즘 데이터에서도 Grokking을 없앨 수 있다.
+    저자들은 둘 다 확인했다. MNIST(손글씨 숫자), IMDb(영화 리뷰 감성 분석), QM9(분자 물성 예측)에서 큰 초기화와 작은 학습 데이터로 지연된 일반화를 재현했고(신호는 알고리즘 데이터보다 약했다), 반대로 Modular Addition에서는 노름을 일정하게 유지하며 학습하자 Grokking이 거의 사라졌다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/omnigrok-fig7.png" alt="Omnigrok Figure 7"></div>
+    <figcaption><span class="fignum"></span>Modular Addition(\(p = 113\))을 학습하는 1-layer Transformer. (a) 표준 초기화와 일반적 최적화: Weight Norm(보라)은 과적합 동안 증가했다가, 일반화가 일어날 때 초기값보다 낮게 떨어진다. (b) Weight Norm을 \(\alpha = 0.8\)로 고정한 제약 최적화: Train과 Test 정확도가 함께 오르며 Grokking이 거의 사라진다.
+        <span class="src">원 논문 Figure 7 캡처 — Liu, Michaud &amp; Tegmark, 2022, p.8</span></figcaption>
+</figure>
+
+<p>
+    왜 알고리즘 데이터에서 Grokking이 유독 극적일까? 저자들의 답은 <b>Representation Learning(표현 학습)</b>이다. MNIST는 무작위 초기화 상태에서도 입력 픽셀 자체에 쓸 만한 구조가 있지만, 알고리즘 데이터의 입력은 아무 구조가 없는 기호다.
+    좋은 표현(예: 숫자를 원 위에 배치)을 배우기 전에는 디코더가 \(O(p^2)\)개의 예시를 각각 외워야 하고, 좋은 표현을 배운 뒤에는 \(O(p)\)개의 규칙만 알면 된다. 나쁜 표현에 &ldquo;적당한&rdquo; 노름이 좋은 표현에는 &ldquo;너무 큰&rdquo; 노름이 되는 것이다.
+</p>
+
+<h3 id="phase-diagram"><a href="#phase-diagram">Representation과 Phase Diagram</a></h3>
+
+<p>
+    같은 그룹의 이전 연구는 이 표현의 형성을 직접 관찰했다<span class="cite" data-cite="liu2022eff"></span>. \(p = 53\)의 덧셈을 학습하는 Transformer의 입력 Embedding을 PCA로 보면, 과적합 시점에는 무질서하던 점들이 일반화 시점에 원으로 정렬된다. Part 1에서 본 Power 등의 원과 같은 현상이다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/liu-fig1.png" alt="Liu et al. Figure 1"></div>
+    <figcaption><span class="fignum"></span>덧셈 mod 53을 학습하는 Transformer의 입력 Embedding을 첫 두 주성분으로 본 모습. 초기화(0회), 과적합(1,000회: Train 1.0, Val 0.1), 표현 학습 완료(20,000회: Train 1.0, Val 1.0). 일반화는 Embedding에 구조가 생기는 시점과 일치한다.
+        <span class="src">원 논문 Figure 1 캡처 — Liu et al., 2022, <i>Towards Understanding Grokking: An Effective Theory of Representation Learning</i>, p.2</span></figcaption>
+</figure>
+
+<p>
+    이 연구는 하이퍼파라미터에 따라 학습이 네 가지 Phase(국면) 중 하나로 끝난다는 것을 보였다. <b>Comprehension</b>(이해: 빠르게 일반화), <b>Grokking</b>(늦게 일반화), <b>Memorization</b>(암기만 하고 일반화 실패), <b>Confusion</b>(학습 데이터조차 못 맞힘).
+    Grokking은 언제나 Comprehension과 Memorization 사이에 끼어 있다. 즉 Grokking은 별개의 신비한 현상이라기보다, 하이퍼파라미터가 &ldquo;이해&rdquo;와 &ldquo;암기&rdquo;의 경계 근처에 있을 때 나타나는 <em>지연된 이해</em>다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/liu-fig6.png" alt="Liu et al. Figure 6"></div>
+    <figcaption><span class="fignum"></span>덧셈과 순열 군에 대한 학습 Phase Diagram. (a) 표현(Embedding)과 디코더의 학습률 경쟁. (b)(c)(d) 디코더 학습률과 Weight Decay에 따른 네 가지 국면. 노란 Grokking 영역은 초록 Comprehension과 보라 Memorization 사이에 놓인다.
+        <span class="src">원 논문 Figure 6 캡처 — Liu et al., 2022, p.8</span></figcaption>
+</figure>
+
+<p>지금까지 본 세 가지 설명을 정리하면 다음과 같다. 서로 경쟁한다기보다 같은 현상을 다른 해상도에서 본 것에 가깝다.</p>
+
+<table>
+    <thead>
+        <tr><th style="width: 22%">관점</th><th style="width: 24%">대표 연구</th><th>Grokking의 원인</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>회로 (Circuit)</td><td>Nanda et al., 2023</td><td>일반화 회로는 천천히 자라고, Weight Decay가 암기 성분을 지우는 순간 Test 성능이 급등한다.</td></tr>
+        <tr><td>손실 지형 (Landscape)</td><td>Liu, Michaud &amp; Tegmark, 2022</td><td>Train Loss(L)와 Test Loss(U)의 어긋남. 큰 노름에서 출발하면 Weight Decay가 \(w_c\)까지 끌어오는 데 \(\propto 1/\gamma\)의 시간이 든다.</td></tr>
+        <tr><td>표현 (Representation)</td><td>Liu et al., 2022</td><td>구조화된 Embedding이 늦게 형성된다. 하이퍼파라미터가 이해와 암기 국면의 경계 근처일 때 지연이 생긴다.</td></tr>
+    </tbody>
+</table>
+
+<p>
+    이 밖에도 Adaptive Optimizer(적응형 옵티마이저)의 불안정성이 일종의 암묵적 정규화로 작용한다는 Slingshot Mechanism(슬링샷 메커니즘)<span class="cite" data-cite="thilak2022"></span>, 그리고 SGD가 Parity(패리티) 문제에서 겉보기 정체 동안에도 &ldquo;숨은 진전&rdquo;을 이룬다는 분석<span class="cite" data-cite="barak2022"></span> 등 여러 설명이 제시되었다.
+</p>
+
+<hr>
+
+<h2 id="part4"><a href="#part4">Part 4: 갑작스러움의 정체</a></h2>
+
+<h3 id="emergent"><a href="#emergent">Emergent Abilities</a></h3>
+
+<p>
+    Grokking이 <em>학습 시간</em> 축 위의 급변이라면, 비슷한 시기에 LLM 연구자들은 <em>모델 규모</em> 축 위의 급변에 주목하고 있었다. Google(구글)의 Jason Wei(제이슨 웨이) 등은 이렇게 정의했다<span class="cite" data-cite="wei2022"></span>.
+    &ldquo;작은 모델에는 없고 큰 모델에는 있는 능력&rdquo;, 그래서 작은 모델의 성능을 외삽해서는 예측할 수 없는 능력. 이것이 <b>Emergent Ability</b>다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/wei-fig2.png" alt="Wei et al. Figure 2"></div>
+    <figcaption><span class="fignum"></span>Few-shot Prompting(퓨샷 프롬프팅)에서 관찰된 여덟 가지 Emergence 사례. 각 점이 하나의 모델이다. 예를 들어 (A) 3자리 덧셈·뺄셈과 2자리 곱셈에서 GPT-3는 약 \(2 \cdot 10^{22}\) 학습 FLOPs(13B)에서, LaMDA는 \(10^{23}\) FLOPs(68B)에서 무작위 수준을 넘어선다. (G) MMLU에서는 약 \(10^{22}\) FLOPs 이하의 모델이 모두 무작위 수준이다.
+        <span class="src">원 논문 Figure 2 캡처 — Wei et al., 2022, <i>Emergent Abilities of Large Language Models</i>, p.4</span></figcaption>
+</figure>
+
+<p>
+    이 곡선들은 Part 1의 Grokking 곡선과 닮았다. 오랫동안 바닥에 있다가 어느 지점에서 꺾여 올라간다. 그리고 <a href="../scaling-laws/index.html">Scaling Law</a>의 매끄러운 Loss 곡선과는 정반대로 보인다.
+    Loss는 매끄럽게 줄어드는데 능력은 갑자기 생긴다면, 우리는 다음 규모의 모델이 무엇을 할 수 있을지 예측할 수 없다. 이것은 AI 안전성 측면에서도 중요한 문제로 다뤄졌다.
+</p>
+
+<h3 id="mirage"><a href="#mirage">지표가 만드는 신기루</a></h3>
+
+<p>
+    2023년 Stanford(스탠퍼드)의 Schaeffer, Miranda, Koyejo는 도발적인 질문을 던졌다. <em>Emergent Ability는 신기루(Mirage)인가?</em><span class="cite" data-cite="schaeffer2023"></span>
+    이들의 주장은 이렇다. 급변은 모델의 행동이 아니라 <b>연구자가 고른 측정 지표</b>에서 생긴다. 실제로 BIG-Bench<span class="cite" data-cite="srivastava2022"></span>에서 보고된 Emergent Ability의 92% 이상이 Multiple Choice Grade(정답 선택지에 가장 높은 확률을 주면 1, 아니면 0)나 Exact String Match(출력이 정답과 완전히 같으면 1, 아니면 0) 두 지표에서만 나타났다.
+</p>
+<p>
+    간단한 수학 모델로 설명할 수 있다. 토큰당 Cross-Entropy(교차 엔트로피)가 파라미터 수 \(N\)에 대해 Power Law로 줄어든다고 하자.
+</p>
+\[ \mathcal{L}_{CE}(N) = \left(\frac{N}{c}\right)^{\alpha}, \quad \alpha < 0 \qquad\Rightarrow\qquad p(\text{토큰 하나 정답}) = e^{-\mathcal{L}_{CE}(N)} \]
+<p>
+    토큰 하나를 맞힐 확률 \(p\)는 \(N\)에 대해 매끄럽게 1로 다가간다. 그런데 \(L\)개의 토큰을 <em>전부</em> 맞혀야 1점을 주는 Exact Match 정확도는 \(p^L\)이다. \(p = 0.8\)이어도 \(L = 10\)이면 \(0.8^{10} \approx 0.11\)에 불과하다.
+    반면 틀린 토큰 수를 세는 Token Edit Distance(토큰 편집 거리)는 \(L(1-p)\)로 \(p\)에 선형이다. 같은 모델, 같은 출력인데 지표만 바꾸면 &ldquo;창발&rdquo;이 생기거나 사라진다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/schaeffer-fig2.png" alt="Schaeffer et al. Figure 2"></div>
+    <figcaption><span class="fignum"></span>Emergent Ability가 지표 선택에서 생기는 원리. (A) 토큰당 Cross-Entropy가 규모에 따라 매끄럽게 줄고, (B) 토큰당 정답 확률은 1로 다가간다. (C) 모든 토큰이 맞아야 하는 비선형 지표(Accuracy)나 (D) 불연속 지표(Multiple Choice Grade)로 채점하면 급격하고 예측 불가능한 도약이 생긴다. (E) 선형 지표(Token Edit Distance)나 (F) 연속 지표(Brier Score)로 바꾸면 도약이 사라진다.
+        <span class="src">원 논문 Figure 2 캡처 — Schaeffer, Miranda &amp; Koyejo, 2023, <i>Are Emergent Abilities of Large Language Models a Mirage?</i>, p.3</span></figcaption>
+</figure>
+
+<p>
+    논문은 두 번째 요인도 지적한다. <b>평가 샘플이 적으면</b> 작은 모델의 낮은 정확도를 0과 구별할 수 없다. 평가 문제가 100개뿐이면 정확도 0.3%인 모델과 0%인 모델은 똑같이 &ldquo;0점&rdquo;이다. 아래 시각화에서 두 효과를 모두 확인할 수 있다.
+</p>
+
+<figure class="figure l-page" id="fig-metric">
+    <div class="viz-head"><span class="pill">Interactive</span> 같은 모델, 다른 지표</div>
+    <div id="metric-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>Schaeffer 등의 수학 모델을 그대로 계산했다(상수 \(c\), \(\alpha\)는 예시 값). 점은 서로 다른 크기의 모델 9개다. 정답 길이 \(L\)을 늘리면 Exact-match 곡선이 점점 &ldquo;창발&rdquo;처럼 보이고, 평가 샘플 수를 줄이면 작은 모델들이 0점으로 뭉개진다. Token Edit Distance로 바꾸면 같은 모델들이 매끄럽게 개선된다.</figcaption>
+</figure>
+
+<h3 id="hidden"><a href="#hidden">숨은 진전과 Progress Measure</a></h3>
+
+<p>
+    Grokking과 Emergence 논쟁은 같은 교훈을 공유한다. <b>겉으로 보이는 지표의 급변은 내부의 급변과 같지 않다.</b>
+    Emergence의 경우, 지표를 연속적인 것으로 바꾸면 도약이 사라진다. Grokking의 경우는 조금 더 미묘하다. Test <em>Loss</em>라는 연속 지표에서도 급락이 보이기 때문이다. 하지만 Nanda 등이 보였듯 <em>올바른</em> 내부 척도(Restricted Loss, Excluded Loss, 가중치 노름)를 쓰면 그 급락 이전에 꾸준한 진전이 있었다.
+</p>
+<p>
+    두 경우 모두 해결책은 같다. 최종 성능만 보지 말고, <b>모델이 실제로 무엇을 계산하는지 반영하는 매끄러운 척도</b>를 찾는 것이다. Emergence 논쟁에서는 그것이 로그 확률이나 Brier Score였고, Grokking에서는 해석 가능성으로 찾아낸 회로의 강도였다.
+    물론 Schaeffer 등의 논문이 <em>모든</em> 급변이 신기루라고 증명한 것은 아니다. 저자들도 이 논문이 &ldquo;LLM은 Emergent Ability를 가질 수 없다&rdquo;는 주장으로 읽혀서는 안 된다고 명시하며, 기존에 보고된 사례 상당수가 분석 방식에서 비롯되었을 가능성을 보인 것이라고 말한다. 어떤 능력은 여러 하위 능력이 모두 갖춰져야 비로소 작동하므로, 내부적으로도 비선형적일 수 있다.
+</p>
+
+<hr>
+
+<h2 id="part5"><a href="#part5">Part 5: LLM Pre-Training에 주는 시사점</a></h2>
+
+<p>
+    Grokking은 작은 모델과 작은 데이터에서 발견되었다. 그렇다면 수조 개의 토큰으로 학습하는 LLM에도 의미가 있을까? 직접적인 형태로는 드물다. 대부분의 LLM Pre-Training은 같은 데이터를 거의 반복하지 않으므로 Train Loss와 Test Loss 사이에 큰 간격이 생기지 않는다. 하지만 이 글의 연구들이 남긴 개념은 여러 곳에서 다시 등장한다.
+</p>
+<ul>
+    <li><b>Weight Decay는 기본값이 되었다.</b> GPT-3는 AdamW에 Weight Decay 0.1을 썼고<span class="cite" data-cite="brown2020"></span>, 이후 대부분의 LLM이 비슷한 설정을 따른다. Grokking 연구는 Weight Decay가 단순히 과적합을 막는 장치가 아니라 <em>더 단순한 해로 옮겨가게 하는 힘</em>이라는 관점을 제공한다.</li>
+    <li><b>데이터를 반복하는 시대.</b> 고품질 데이터가 부족해지면서 같은 데이터를 여러 epoch 반복하는 것이 현실적인 선택이 되었다. Muennighoff 등은 약 4 epoch까지의 반복은 새 데이터와 거의 차이가 없지만 그 이상에서는 효용이 빠르게 줄어든다고 보고했다<span class="cite" data-cite="muennighoff2023"></span>. 데이터를 반복할수록 &ldquo;암기와 일반화의 경쟁&rdquo;이라는 Grokking의 질문이 다시 중요해진다. 수학·코드처럼 규칙이 있는 데이터에서는 더욱 그렇다.</li>
+    <li><b>LLM 안의 회로 형성.</b> Anthropic(앤트로픽)의 연구는 LLM 학습 초기에 Induction Head(유도 헤드)라는 회로가 짧은 구간에서 형성되며, 이것이 Loss 곡선의 작은 &ldquo;혹&rdquo;으로 나타난다는 것을 보였다<span class="cite" data-cite="olsson2022"></span>. 큰 모델에서도 학습은 회로가 자라고 교체되는 과정이다.</li>
+    <li><b>무엇을 측정할 것인가.</b> 큰 모델의 능력을 작은 모델로 예측하려면 Exact Match보다 로그 확률 같은 연속 지표가 유리하다. Scaling Law 연구들이 Downstream 정확도 대신 Loss를 먼저 외삽하는 이유이기도 하다<span class="cite" data-cite="kaplan2020"></span><span class="cite" data-cite="hoffmann2022"></span>.</li>
+</ul>
+<p>
+    이 시리즈의 다음 글들은 최신 오픈 모델로 넘어간다. <a href="../deepseek-v4-architecture/index.html">Part 4</a>에서 다룰 DeepSeek-V4(딥시크-V4)는 옵티마이저부터 아키텍처까지 학습 동역학을 직접 겨냥한 선택을 여럿 한다. 이 글에서 본 &ldquo;가중치 노름&rdquo;, &ldquo;학습 안정성&rdquo;, &ldquo;무엇을 측정하는가&rdquo;라는 질문을 염두에 두고 읽으면 그 선택들의 이유가 더 잘 보일 것이다.
+</p>
+
+<h2 id="conclusion"><a href="#conclusion">Conclusion</a></h2>
+
+<p>
+    Grokking은 &ldquo;Train 성능이 다 올랐으면 학습은 끝났다&rdquo;는 직관을 깨뜨린다. 작은 Transformer는 산술 표를 먼저 외우고, 그 뒤로도 한참 동안 눈에 보이지 않는 곳에서 삼각함수로 덧셈하는 회로를 만들며, Weight Decay가 암기의 흔적을 지우는 순간 비로소 일반화한다.
+    Loss Landscape 관점에서 이는 L자 Train Loss의 평평한 바닥을 따라 U자 Test Loss의 바닥까지 천천히 이동하는 과정이고, 표현 학습 관점에서는 구조화된 Embedding이 늦게 형성되는 과정이다.
+</p>
+<p>
+    그리고 이 이야기는 LLM의 Emergence 논쟁으로 이어진다. 측정 지표가 갑자기 변한다고 해서 모델이 갑자기 변한 것은 아니다. 올바른 척도로 보면 진전은 대개 연속적이다. Scaling Law의 매끄러운 곡선과 Grokking·Emergence의 계단 모양 곡선은 서로 모순되지 않는다. 같은 과정을 서로 다른 렌즈로 본 것이다.
+</p>
+
+</d-article>
+
+<d-appendix>
+    <h3>Footnotes</h3>
+    <ol id="footnote-list"></ol>
+
+    <h3>References</h3>
+    <ol id="reference-list"></ol>
+
+    <h3>원 논문 캡처에 대하여</h3>
+    <p>이 글에 실린 논문 그림은 모두 각 논문의 원본 PDF(arXiv 배포본)를 내려받아 macOS PDFKit으로 3배 해상도 렌더링한 뒤, 캡션이 포함되도록 해당 영역을 잘라낸 것이다. 그림의 내용은 수정하지 않았다.</p>
+
+    <h3>시각화에 대하여</h3>
+    <p>Fourier Multiplication Algorithm 시각화는 \(P = 113\)과 Nanda 등이 보고한 Key Frequency \(\{14, 35, 41, 42, 52\}\)로 Logit을 정확히 계산한다. 지표 비교 시각화는 Schaeffer 등의 식 \(p^L\), \(L(1-p)\)를 정확히 계산하되 상수 \(c = 1.58 \times 10^8\), \(\alpha = -0.4\)는 예시 값이다. Hero 곡선과 LU 시뮬레이터는 L자 Train Loss, U자 Test Loss, \(w(t) \approx w_0 e^{-\gamma t}\)라는 Liu 등의 설명을 1차원으로 옮긴 장난감 모델로, 실제 신경망 학습 결과가 아니다.</p>
+
+    <h3>Citation Information</h3>
+    <pre class="citation-block">@article{kim2026grokking,
+  title  = {Grokking: 외운 다음에 이해하는 모델},
+  author = {Kim, Taeyeong},
+  year   = {2026},
+  note   = {Interpretability Thread, LLM Part 3}
+}</pre>
+</d-appendix>
+
+<script src="refs.js?v=1"></script>
+<script src="../../assets/thread.js?v=3"></script>
+<script src="figures.js?v=7"></script>
+</body>
+</html>

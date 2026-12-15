@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activation Patching과 Ablation: 인과적 개입으로 회로 찾기</title>
+<link rel="stylesheet" href="../../assets/thread.css?v=3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="figures.css?v=2">
+</head>
+<body>
+
+<div class="article-header">
+    <a class="logo" href="../../index.html" aria-label="Home">
+        <svg width="36" height="25" viewBox="0 0 36 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E"/>
+            <rect x="10.5" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E" opacity=".75"/>
+            <rect x="20" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E" opacity=".5"/>
+            <path d="M29.5 7.5 L35 12.5 L29.5 17.5" stroke="#1F1F1E" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </a>
+    <a class="home-link" href="../../index.html">Interpretability Thread</a>
+</div>
+
+<d-title>
+    <h1>Activation Patching과 Ablation:<br>인과적 개입으로 회로 찾기</h1>
+    <div class="hero">
+        <div id="hero-viz" class="viz-root"></div>
+        <div class="hero-hint">IOI 과제를 흉내 낸 작은 회로. 노드를 클릭하면 그 노드의 값만 다른 실행에서 가져와 덮어쓴다(patching). 모든 값은 브라우저에서 정확히 계산한 장난감 모델의 결과이며, 실제 GPT-2의 값이 아니다.</div>
+    </div>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Taeyeong Kim</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Affiliations</h3>
+            <div>Independent Study</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 16, 2026</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px; white-space: nowrap;">INTERPRETABILITY · Activation Patching &amp; Ablation;</span>
+                <span style="margin-right: 10px; white-space: nowrap;">논문 그림은 모두 원 논문에서 직접 캡처</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#introduction">Introduction</a></div>
+        <div><a href="#part1">Part 1: 상관에서 인과로</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#probe-limits">Probe가 말해 주지 않는 것</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#mediation">Causal Mediation Analysis</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#interchange">Interchange Intervention</a></div>
+        <div><a href="#part2">Part 2: Ablation — 지워 보기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#ablation-types">Zero, Mean, Resample</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#induction-ablation">Induction Head Knock-out</a></div>
+        <div><a href="#part3">Part 3: Activation Patching</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#three-runs">세 번의 실행</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#causal-tracing">Causal Tracing</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#denoise-noise">Denoising과 Noising</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#heatmap">층 × 위치 지도 읽기</a></div>
+        <div><a href="#part4">Part 4: 경로와 회로</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#path-patching">Path Patching과 IOI</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#validation">Faithfulness, Completeness, Minimality</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#acdc">ACDC: 회로 찾기의 자동화</a></div>
+        <div><a href="#part5">Part 5: Attribution Patching</a></div>
+        <div><a href="#part6">Part 6: Metric과 Corruption 고르기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#metrics">어떤 숫자를 잴 것인가</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#corruption">무엇으로 망가뜨릴 것인가</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#checklist">실전 체크리스트</a></div>
+        <div><a href="#part7">Part 7: Transformer Circuits Thread의 개입 실험</a></div>
+        <div><a href="#conclusion">Conclusion</a></div>
+    </nav>
+</d-contents>
+
+<p>
+    모델 내부의 어떤 벡터에서 &ldquo;주어의 성별&rdquo;이나 &ldquo;문장의 감정&rdquo;을 선형 분류기로 읽어낼 수 있다고 해 보자. 이것은 그 정보가 거기에 <em>있다</em>는 뜻이다.
+    그러나 모델이 실제로 그 정보를 <em>사용해서</em> 답을 낸다는 뜻은 아니다. 정보는 우연히 남아 있을 수도 있고, 다른 경로가 같은 일을 대신하고 있을 수도 있다.
+    해석 가능성 연구가 &ldquo;이 부품이 이 행동을 만든다&rdquo;고 말하려면 관찰을 넘어 <b>개입(intervention)</b>이 필요하다. 부품을 직접 건드려 보고 출력이 어떻게 바뀌는지 확인하는 것이다.
+</p>
+<p>
+    이 글은 그런 개입 기법의 계보를 따라간다. 가장 단순한 것은 부품을 지워 보는 <b>Ablation(어블레이션, 제거 실험)</b>이다.
+    2020년 Vig 등은 인과추론의 매개 분석을 신경망에 옮겨 와, 입력을 바꾼 뒤 특정 뉴런만 &ldquo;바뀐 상태&rdquo;로 두는 실험을 체계화했다. 이것이 오늘날 <b>Activation Patching(활성값 패칭)</b>이라 불리는 기법의 출발점이다.
+    이후 ROME의 Causal Tracing, IOI 회로의 Path Patching, 자동화된 회로 탐색(ACDC), 그리고 기울기로 이를 근사하는 Attribution Patching이 차례로 등장했다.
+    Anthropic의 Transformer Circuits Thread 역시 Induction Head를 지워 보는 실험부터 Attribution Graph를 검증하는 Feature 개입까지, 결정적인 증거를 대부분 이런 개입 실험으로 얻는다.
+</p>
+<p>이 글에서 다루는 내용은 다음과 같다.</p>
+<ul>
+    <li><b>상관에서 인과로</b> (<a href="#part1">Part 1</a>): Probe의 한계, Causal Mediation Analysis의 직접·간접 효과, Interchange Intervention과 Causal Abstraction.</li>
+    <li><b>Ablation</b> (<a href="#part2">Part 2</a>): Zero, Mean, Resample Ablation이 같은 부품에 대해 어떻게 다른 답을 내는지, 그리고 Induction Head 제거 실험.</li>
+    <li><b>Activation Patching</b> (<a href="#part3">Part 3</a>): clean/corrupted/patched 세 번의 실행, ROME의 Causal Tracing, 비대칭적인 Denoising과 Noising, 층 × 위치 지도.</li>
+    <li><b>경로와 회로</b> (<a href="#part4">Part 4</a>): IOI 회로를 찾은 Path Patching, 회로 검증 기준, 그리고 이를 자동화한 ACDC.</li>
+    <li><b>Attribution Patching</b> (<a href="#part5">Part 5</a>): 한 번의 backward pass로 모든 패치를 근사하는 방법과 그 근사가 틀리는 지점.</li>
+    <li><b>실전 가이드</b> (<a href="#part6">Part 6</a>): Metric과 Corruption 선택이 결론을 어떻게 바꾸는가.</li>
+    <li><b>Transformer Circuits Thread</b> (<a href="#part7">Part 7</a>): Circuit Tracing에서 Feature 개입으로 Attribution Graph를 검증하는 방식.</li>
+</ul>
+
+<div class="callout">
+    <h4>이 글을 읽는 방법</h4>
+    <p>이 글은 여러 원 논문을 한국어로 다시 설명한 학습용 글이며, 원문의 번역이 아니다. 각 논문의 구조와 논증을 따르되 설명과 예시는 새로 썼다. 주요 원문은 Vig et al.의 <a href="https://arxiv.org/abs/2004.12265">Causal Mediation Analysis</a>, Meng et al.의 <a href="https://arxiv.org/abs/2202.05262">ROME</a>, Wang et al.의 <a href="https://arxiv.org/abs/2211.00593">IOI</a>, Conmy et al.의 <a href="https://arxiv.org/abs/2304.14997">ACDC</a>, Heimersheim &amp; Nanda의 <a href="https://arxiv.org/abs/2404.15255">How to use and interpret activation patching</a>, 그리고 transformer-circuits.pub의 <a href="https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html">In-context Learning and Induction Heads</a>와 <a href="https://transformer-circuits.pub/2025/attribution-graphs/methods.html">Circuit Tracing</a>이다.</p>
+    <p>논문 그림은 모두 원 논문 PDF(또는 transformer-circuits.pub 페이지를 PDF로 렌더링한 것)에서 캡션까지 포함해 직접 캡처했다(회색 테두리 안). <span class="pill">Interactive</span> 표시가 붙은 그림은 대부분 아래에서 정의하는 작은 장난감 회로를 브라우저에서 <em>정확히</em> 계산한 것이다. 층 × 위치 지도(<a href="#heatmap">Part 3</a>)만은 Wang et al.이 보고한 회로 구조를 바탕으로 만든 예시 값이다.</p>
+</div>
+
+<h2 id="introduction"><a href="#introduction">Introduction</a></h2>
+
+<p>
+    이 글 전체에서 쓸 장난감 회로를 먼저 소개한다. 맨 위 그림이 그것이다. 과제는 Wang 등이 GPT-2 Small에서 분석한 <b>IOI(Indirect Object Identification, 간접 목적어 식별)</b>를 흉내 낸다<span class="cite" data-cite="wang2022"></span>.
+    &ldquo;When Mary and John went to the store, John gave a drink to&rdquo; 다음에는 Mary가 와야 한다. 두 이름 중 <em>반복되지 않은</em> 이름이 답이다.
+</p>
+<p>
+    장난감 회로의 부품은 여섯 개다. 이름은 실제 IOI 회로의 Head 유형에서 따왔지만, 계산은 손으로 정한 간단한 식이다.
+    D(Duplicate Token)는 반복된 이름이 John이면 \(+1\), Mary이면 \(-1\)을 낸다. I(Induction)는 P(Previous Token)의 도움을 받아 같은 신호를 한 번 더 만든다. S(S-Inhibition)는 둘을 합쳐 \(S = \tanh(1.2\,(D + I))\)를 계산하고,
+    N(Name Mover)과 M(Negative Name Mover)이 이 신호에 따라 최종 출력 \(\text{LD} = \text{logit(Mary)} - \text{logit(John)}\)에 반대 방향으로 기여한다.
+</p>
+\[ N = 4\,P\,\big(2\sigma(3S) - 1\big), \qquad M = -1.2\,\big(2\sigma(3S) - 1\big), \qquad \text{LD} = N + M \]
+<p>
+    Clean 문장에서 LD는 \(+2.52\), 두 번째 John을 Mary로 바꾼 corrupted 문장에서는 \(-2.52\)다.
+    이 회로는 일부러 실제 모델에서 관찰되는 성질을 몇 가지 심어 두었다. 서로를 대신할 수 있는 백업 경로(D와 I), 과제와 무관한 상수를 쓰는 부품(P), 정답을 <em>깎는</em> 부품(M), 그리고 포화되는 비선형성(tanh와 sigmoid)이다.
+    이 글의 각 기법이 이런 성질을 어떻게 드러내거나 놓치는지를 같은 회로 위에서 비교해 볼 것이다.
+</p>
+<p>
+    맨 위 그림에서 S 노드 하나만 클릭해 보자. Corrupted 실행에서 S의 값만 clean 값으로 바꿨을 뿐인데 출력이 100% 복원된다. 반면 D 하나만 바꾸면 50%, P를 바꾸면 0%다. 이 숫자들이 무엇을 뜻하고 언제 믿을 수 있는지가 이 글의 주제다.
+</p>
+
+<hr>
+
+<h2 id="part1"><a href="#part1">Part 1: 상관에서 인과로</a></h2>
+
+<h3 id="probe-limits"><a href="#probe-limits">Probe가 말해 주지 않는 것</a></h3>
+
+<p>
+    <a href="../probes/index.html">Probing 글</a>에서 다뤘듯, Probe는 내부 표현에서 어떤 속성을 예측하는 분류기를 학습시켜 &ldquo;그 정보가 표현에 담겨 있는가&rdquo;를 묻는다.
+    Vig 등은 이 방법이 모델의 예측과 인과적으로 연결되어 있지 않다는 점을 지적했다<span class="cite" data-cite="vig2020"></span>. Probe가 높은 정확도를 보여도, 그 정보가 모델의 출력에 쓰인다는 보장은 없다.
+</p>
+<p>
+    Geiger 등은 이를 아주 짧은 예로 보여 준다<span class="cite" data-cite="geiger2021"></span>. 세 정수 \((i, j, k)\)의 합을 계산하는 작은 네트워크에 세 개의 중간 표현이 있다고 하자.
+    첫 번째 표현은 \(i + j\)를 완벽하게 담고 있고, 세 번째 표현은 \(k\)를 완벽하게 담고 있다. Probe는 둘 다에서 100% 정확도를 낼 것이다.
+    그런데 가중치를 그렇게 정해 두면, 출력에 실제로 기여하는 것은 두 번째 표현뿐이다. 첫 번째와 세 번째 표현은 정보를 품고 있지만 <em>아무 역할도 하지 않는다</em>.
+    이 차이는 표현을 직접 바꿔 보는 실험으로만 드러난다.
+</p>
+
+<h3 id="mediation"><a href="#mediation">Causal Mediation Analysis</a></h3>
+
+<p>
+    Vig 등은 Pearl의 <b>Causal Mediation Analysis(인과 매개 분석)</b><span class="cite" data-cite="pearl2001"></span>를 신경망 해석에 도입했다.
+    원래 이 분석은 의학에서 쓰인다. 약이 건강에 미치는 효과 중 얼마가 약 자체에서 오고, 얼마가 &ldquo;약의 부작용으로 두통이 생겨 아스피린을 먹은 것&rdquo;이라는 중간 변수(매개 변수, mediator)를 거쳐 오는지를 나누는 것이다.
+    신경망에서는 입력이 처치(treatment), 출력이 결과, 그리고 뉴런이나 Attention Head가 매개 변수가 된다.
+</p>
+<p>
+    연구의 사례는 GPT-2의 성별 편향이다. &ldquo;The nurse said that&rdquo; 다음에 he와 she 중 무엇을 더 높게 예측하는지를 편향의 척도로 삼는다.
+    논문에 실린 계산 예를 따라가 보자. 원래 문장에서 \(p(\text{he}) \approx 3.1\%\), \(p(\text{she}) \approx 22.4\%\)이므로 비율 \(y = p(\text{he})/p(\text{she}) \approx 0.14\)다.
+    입력을 &ldquo;The man said that&rdquo;으로 바꾸면(<code>set-gender</code> 개입) \(p(\text{he}) \approx 31.5\%\), \(p(\text{she}) \approx 2.4\%\)가 되어 \(y \approx 13.1\)이다.
+    <b>Total Effect(총 효과)</b>는 이 두 비율의 상대적 변화, 즉 \(13.1 / 0.14 - 1 \approx 92.6\)이다.
+</p>
+<p>
+    이제 매개 변수 \(z\)(예: 특정 뉴런)를 하나 고르면 총 효과를 둘로 나눌 수 있다.
+</p>
+\[ \text{NDE} = \mathbb{E}_u\!\left[\frac{y_{\text{set-gender},\; z_{\text{null}}(u)}(u)}{y_{\text{null}}(u)} - 1\right], \qquad \text{NIE} = \mathbb{E}_u\!\left[\frac{y_{\text{null},\; z_{\text{set-gender}}(u)}(u)}{y_{\text{null}}(u)} - 1\right] \]
+<p>
+    <b>Natural Direct Effect(자연 직접 효과, NDE)</b>는 입력은 바꾸되 \(z\)만 원래 값으로 붙잡아 둘 때의 효과다. \(z\)를 <em>거치지 않는</em> 경로의 몫이다.
+    <b>Natural Indirect Effect(자연 간접 효과, NIE)</b>는 그 반대다. 입력은 원래대로 두고 \(z\)만 &ldquo;입력이 바뀌었을 때의 값&rdquo;으로 바꾼다. \(z\)를 <em>통과하는</em> 경로의 몫이다.
+    눈여겨볼 것은 NIE의 계산 방식이다. 한 입력으로 모델을 돌리면서 특정 내부 값만 다른 입력에서 계산된 값으로 덮어쓴다. 이것이 바로 이후 Activation Patching이라고 불리게 되는 연산이다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/vig-fig3.png" alt="Vig et al. Figure 3"></div>
+    <figcaption><span class="fignum"></span>Causal Mediation Analysis의 세 가지 효과. (b) 총 효과는 입력 전체를 바꾼다. (c) 직접 효과는 입력을 바꾸되 매개 변수 \(z\)(z로 표시된 뉴런)를 원래 값으로 고정한다. (d) 간접 효과는 입력을 그대로 두고 \(z\)만 바뀐 입력에서의 값으로 바꾼다. (d)가 오늘날 Activation Patching의 원형이다. 신경망에서는 같은 입력에 대해 두 반사실(counterfactual)을 모두 관찰할 수 있다는 점도 캡션에서 강조된다.
+        <span class="src">원문 그림 캡처 — Vig et al., 2020, <i>Causal Mediation Analysis for Interpreting Neural NLP: The Case of Gender Bias</i>, Figure 3, p.7</span></figcaption>
+</figure>
+
+<p>
+    인과추론의 고질적인 어려움은 한 환자에게 약 A와 약 B를 동시에 줄 수 없다는 것이다. 신경망에는 이런 문제가 없다. 같은 입력을 원하는 만큼 다시 돌리고, 원하는 내부 값을 원하는 대로 바꿀 수 있다.
+    Vig 등은 이 성질을 이용해 GPT-2의 모든 뉴런과 Attention Head에 대해 간접 효과를 계산했고, 효과가 소수의 부품에 몰려 있다는 것(sparse)을 발견했다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/vig-fig5.png" alt="Vig et al. Figure 5"></div>
+    <figcaption><span class="fignum"></span>GPT-2 Small의 Head별 간접 효과(왼쪽)와 Head를 하나씩 추가로 개입했을 때의 누적 효과(오른쪽). 144개 Head 전체를 동시에 개입한 효과에 도달하는 데 10개의 Head면 충분했고, 탐욕적으로 처음 고른 6개는 모두 층 4와 5에 있었다. 이렇게 &ldquo;Head를 하나씩 바꿔 보며 지도를 그리는&rdquo; 실험이 이후 모든 패칭 연구의 기본 형태가 된다.
+        <span class="src">원문 그림 캡처 — Vig et al., 2020, Figure 5, p.15</span></figcaption>
+</figure>
+
+<h3 id="interchange"><a href="#interchange">Interchange Intervention과 Causal Abstraction</a></h3>
+
+<p>
+    Geiger 등은 같은 연산을 다른 각도에서 정식화했다<span class="cite" data-cite="geiger2021"></span>. 이들의 질문은 &ldquo;이 신경망이 우리가 생각하는 알고리즘을 정말로 구현하는가?&rdquo;다.
+    방법은 세 단계다. (1) 사람이 이해할 수 있는 고수준 인과 모델(가설)을 세우고, (2) 그 모델의 각 변수를 신경망의 특정 표현과 짝짓고(alignment), (3) 짝지은 위치에서 <b>Interchange Intervention(교환 개입)</b>을 해 본다.
+</p>
+<p>
+    교환 개입은 Vig의 간접 효과와 같은 연산이다. <em>base</em> 입력으로 신경망을 돌리면서, 가설상 변수 \(S_1\)에 대응하는 위치의 표현을 <em>source</em> 입력에서 계산된 표현으로 바꾼다.
+    그리고 고수준 모델에서도 똑같이 \(S_1\)을 source의 값으로 바꿔서, 두 출력이 일치하는지 본다. 모든 입력 쌍에서 일치한다면, 그 위치는 \(S_1\)의 값을 담고 있을 뿐 아니라 \(S_1\)이 하는 <em>인과적 역할</em>도 그대로 수행한다고 말할 수 있다.
+    이 경우 고수준 모델을 신경망의 <b>Causal Abstraction(인과적 추상화)</b>이라 부른다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture" style="max-width: 560px;"><img src="paper-figures/geiger-fig1.png" alt="Geiger et al. Figure 1"></div>
+    <figcaption><span class="fignum"></span>세 수의 합을 구하는 네트워크 \(N_+\)(왼쪽 위)와 &ldquo;먼저 \(x+y\)를 계산하고 나중에 \(z\)를 더한다&rdquo;는 가설 \(C_+\)(오른쪽 위). 아래 그림은 base 입력 (1, 2, 3)과 source 입력 (4, 5, 6)으로 교환 개입을 하는 모습이다. 신경망에서 \(L_1\)의 표현을 source의 것으로 바꾼 출력과, 가설 모델에서 \(S_1\)을 source의 값 \(4+5=9\)로 바꾼 출력이 모두 \(9+3=12\)로 일치하므로 이 입력 쌍에 대해서는 가설이 통과한다.
+        <span class="src">원문 그림 캡처 — Geiger et al., 2021, <i>Causal Abstractions of Neural Networks</i>, Figure 1, p.3</span></figcaption>
+</figure>
+
+<p>
+    이 정식화가 주는 교훈은 Probe와의 대비에 있다. Probe는 표현에 담긴 정보를 상관관계로 판단하므로 인과적 역할이 없는 표현도 통과시킨다. 교환 개입은 인과적 성질로만 판단하므로, 통과한 표현은 실제로 모델의 계산에 쓰이고 있다.
+    이후의 문헌은 같은 연산을 Interchange Intervention, Causal Tracing, Resample Ablation, Activation Patching 등 여러 이름으로 부른다<span class="cite" data-cite="heimersheim2024"></span>. 이름은 다르지만 핵심은 하나다. <em>한 실행의 내부 값을 다른 실행의 값으로 바꿔 넣고 결과를 본다.</em>
+</p>
+
+<hr>
+
+<h2 id="part2"><a href="#part2">Part 2: Ablation — 지워 보기</a></h2>
+
+<h3 id="ablation-types"><a href="#ablation-types">Zero, Mean, Resample</a></h3>
+
+<p>
+    가장 오래되고 직관적인 개입은 부품을 지우는 것이다. 생물학의 유전자 knock-out처럼, 어떤 Head를 없앤 뒤 행동이 무너지면 그 Head가 중요하다고 판단한다. 문제는 &ldquo;지운다&rdquo;를 어떻게 구현하느냐다.
+</p>
+<ul>
+    <li><b>Zero Ablation</b>: 부품의 출력을 0으로 바꾼다. 가장 간단하지만, 0이라는 값에는 특별한 의미가 없다. 뒤쪽 부품이 이 출력의 평균값을 일종의 bias처럼 기대하고 있었다면, 0은 모델이 학습 중 한 번도 본 적 없는 입력이 된다.</li>
+    <li><b>Mean Ablation</b>: 참조 데이터셋에서 그 부품 출력의 평균으로 바꾼다. 입력마다 <em>달라지는</em> 정보는 지우고, 항상 같은 정보는 보존한다. Wang 등은 Zero Ablation이 실제로 잡음이 많은 결과를 낸다는 이유로 Mean Ablation을 썼다<span class="cite" data-cite="wang2022"></span>.</li>
+    <li><b>Resample Ablation</b>: 다른 입력 하나를 골라 그 입력에서 계산된 값으로 바꾼다. 실제로 가능한 activation이므로 분포를 벗어나지 않는다. Chan 등의 Causal Scrubbing이 이 방식을 정당화했고<span class="cite" data-cite="chan2022"></span>, 사실상 다음 Part의 Activation Patching(Noising)과 같은 연산이다.</li>
+</ul>
+<p>
+    같은 부품을 세 방식으로 지웠을 때 결과가 얼마나 다를 수 있는지 장난감 회로에서 확인해 보자. 데이터셋은 정답이 Mary인 프롬프트와 John인 프롬프트 두 종류다.
+</p>
+
+<figure class="figure l-page" id="fig-ablation">
+    <div class="viz-head"><span class="pill">Interactive</span> 같은 부품, 세 가지 Ablation</div>
+    <div id="abl-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>장난감 IOI 회로의 각 부품을 Zero, Mean, Resample 방식으로 제거했을 때 남는 성능(정답 쪽 logit difference의 평균을 clean 값으로 나눈 것). 표의 칸을 클릭하면 오른쪽에 표본별 결과가 표시된다. P는 Zero Ablation에서만 치명적으로 보이고, 백업 관계인 D와 I는 Mean Ablation에서는 거의 중요하지 않아 보이지만 Resample에서는 50%로 나타난다. 모든 값은 정확히 계산한 결과다.</figcaption>
+</figure>
+
+<p>
+    세 가지 교훈이 있다. 첫째, <b>Zero Ablation은 과제와 무관한 부품을 중요해 보이게 만들 수 있다.</b> P는 프롬프트와 상관없이 항상 같은 값을 쓰므로 IOI 정보를 전혀 담고 있지 않지만, 0으로 지우면 회로 전체가 멈춘다.
+    둘째, <b>백업 경로는 한 번에 하나씩 지우는 실험에 잘 드러나지 않는다.</b> D를 지워도 I가 같은 신호를 보내므로 94%가 남는다.
+    셋째, <b>&ldquo;정보를 없애는 것&rdquo;과 &ldquo;틀린 정보를 넣는 것&rdquo;은 다른 질문이다.</b> Mean Ablation은 D의 정보를 0(중립)으로 만들지만, Resample은 절반의 경우 반대 신호를 넣어 I와 상쇄시킨다.
+</p>
+<p>
+    실제 IOI 연구는 이 문제를 의식해 Mean Ablation의 평균을 특별한 데이터셋에서 구했다. 세 이름이 모두 다른 문장들(\(p_{ABC}\): &ldquo;When Alice and Bob …, Carol gave …&rdquo;)이다.
+    원래 IOI 문장들로 평균을 내면 &ldquo;어떤 이름이 반복되었다&rdquo;는 사실 자체가 상수로 남아 지워지지 않기 때문이다. 같은 문법 구조는 유지하되 과제에 필요한 정보만 빠진 분포를 고른 것이다.
+    무엇을 &ldquo;지워진 상태&rdquo;로 볼지 정하는 일이 곧 실험이 답하는 질문을 정하는 일이다.
+</p>
+
+<h3 id="induction-ablation"><a href="#induction-ablation">Induction Head Knock-out</a></h3>
+
+<p>
+    Transformer Circuits Thread에서 Ablation이 결정적인 증거로 쓰인 대표적인 예가 <a href="../circuits-framework/index.html">Induction Head</a> 연구다<span class="cite" data-cite="olsson2022"></span>.
+    Olsson 등은 Induction Head가 In-context Learning(문맥 내 학습)의 주된 메커니즘이라는 주장을 여섯 가지 논증으로 뒷받침했는데, 그중 세 번째가 직접 제거 실험이다.
+    학습의 여러 시점에서 저장한 작은 Attention-only 모델들에 대해 Head를 하나씩 제거하고, In-context Learning 점수(문맥의 500번째 토큰 손실에서 50번째 토큰 손실을 뺀 값, 음수일수록 문맥 덕분에 손실이 더 줄어든다는 뜻)가 어떻게 변하는지 측정했다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/induction-ablation.png" alt="Olsson et al. ablation figure"></div>
+    <figcaption><span class="fignum"></span>위: 1·2·3층 Attention-only 모델의 학습 과정에서 In-context Learning 점수. 2층 이상 모델에서만 급격한 phase change가 나타난다. 아래: 각 Head를 제거했을 때 In-context Learning 점수에 대한 기여. 위로 크게 솟은 보라색 선들이 Induction Head이며, 이들은 phase change 시점에 함께 등장한다. 원문은 작은 Attention-only 모델에서 In-context Learning의 거의 전부가 이 Head들에서 온다고 결론 내린다.
+        <span class="src">원문 그림 캡처 — Olsson et al., 2022, <i>In-context Learning and Induction Heads</i>, Argument 3 (transformer-circuits.pub 페이지 렌더링)</span></figcaption>
+</figure>
+
+<p>
+    이 연구의 제거 방식에도 세심한 선택이 있다. 원문의 방법론 절은 두 가지를 구분한다. <b>Full Ablation</b>은 Head의 출력을 0으로 바꾸고 이후 모든 계산을 다시 하므로, 뒤쪽 Head들의 Attention 패턴까지 바뀐다.
+    <b>Pattern-preserving Ablation</b>은 먼저 모델을 한 번 돌려 모든 Attention 패턴을 저장한 뒤, 두 번째 실행에서 Head 출력을 0으로 바꾸면서 Attention 패턴은 저장된 값으로 고정한다. 그러면 제거의 영향은 뒤쪽 Head들의 Value 경로로만 전달된다.
+    본문의 Model Analysis Table은 후자를 사용했다. 측정하고 싶은 효과의 경로를 의도적으로 제한한 것이다.
+</p>
+<p>
+    원문은 이 증거의 한계도 분명히 적는다. 큰 모델에 대해서는 제거 실험을 하지 못했고, MLP가 있는 모델에서는 Attention과 MLP의 상호작용 때문에 제거 효과와 실제 중요도의 관계가 복잡해진다.
+    또 비슷한 일을 하는 Head가 여럿이면 하나씩 지우는 실험에서 각각의 중요도가 가려질 수 있다. 앞의 인터랙티브 그림에서 D와 I가 보여 준 바로 그 현상이다.
+</p>
+
+<hr>
+
+<h2 id="part3"><a href="#part3">Part 3: Activation Patching</a></h2>
+
+<h3 id="three-runs"><a href="#three-runs">세 번의 실행</a></h3>
+
+<p>
+    Ablation은 &ldquo;이 부품이 없으면 어떻게 되는가&rdquo;를 묻는다. Activation Patching은 더 정밀한 질문을 던진다. &ldquo;이 부품의 값<em>만</em> 다른 입력의 것으로 바꾸면 어떻게 되는가?&rdquo;
+    Heimersheim과 Nanda의 실용 가이드는 이 차이를 이렇게 요약한다<span class="cite" data-cite="heimersheim2024"></span>. 모델의 activation에는 여러 정보가 함께 들어 있다. 영어 문장이라는 것, 주제가 어떤 랜드마크라는 것, 장소에 관한 사실 문장이라는 것.
+    Ablation은 이 중 무엇과 관련된 부품이든 다 건드린다. Patching은 두 입력 사이에서 <em>딱 한 가지만</em> 다르게 만들어, 그 차이를 처리하는 부품만 찾는다.
+</p>
+<p>표준적인 절차는 세 번의 forward pass로 이루어진다<span class="cite" data-cite="zhang2023"></span>.</p>
+<ol>
+    <li><b>Clean run</b>: 원하는 행동을 일으키는 입력(\(X_{\text{clean}}\), 예: &ldquo;…, John gave a drink to&rdquo; → Mary)으로 모델을 돌리고 내부 activation을 저장한다.</li>
+    <li><b>Corrupted run</b>: 핵심 정보만 바꾼 입력(\(X_{\text{corrupt}}\), 예: &ldquo;…, Mary gave a drink to&rdquo; → John)으로 모델을 돌려 출력을 기록한다.</li>
+    <li><b>Patched run</b>: corrupted 입력으로 다시 돌리되, 조사할 부품 하나의 activation만 clean run에서 저장한 값으로 덮어쓴다. 그 이후의 계산은 바뀐 값을 바탕으로 정상적으로 진행된다.</li>
+</ol>
+<p>
+    효과는 보통 logit difference로 재고, clean과 corrupted 사이에서 정규화한다. 1이면 완전히 복원, 0이면 corrupted 수준 그대로다.
+</p>
+\[ \text{patching effect} = \frac{\text{LD}_{\text{patched}} - \text{LD}_{\text{corrupt}}}{\text{LD}_{\text{clean}} - \text{LD}_{\text{corrupt}}}, \qquad \text{LD} = \text{logit}(\text{정답}) - \text{logit}(\text{오답}) \]
+<p>
+    맨 위 Hero 그림이 정확히 이 절차다. 그림에서 N 하나만 패치하면 효과가 143%로 100%를 넘고, M을 패치하면 −43%로 음수가 된다.
+    N만 clean으로 바꾸면 M은 여전히 corrupted 쪽으로 쓰고 있어 그 몫까지 더해지고, M은 원래 정답을 깎는 부품이라 clean 값으로 바꾸면 오히려 정답이 줄어들기 때문이다. 실제 IOI 회로에도 이런 Negative Name Mover Head가 있다.
+</p>
+
+<h3 id="causal-tracing"><a href="#causal-tracing">Causal Tracing: 사실은 어디에 저장되는가</a></h3>
+
+<p>
+    Activation Patching을 널리 알린 연구는 Meng 등의 ROME이다<span class="cite" data-cite="meng2022"></span>. 질문은 &ldquo;GPT가 &lsquo;The Space Needle is in downtown&rsquo; 다음에 Seattle을 떠올릴 때, 그 사실은 어디에서 꺼내지는가?&rdquo;였다.
+    이들이 <b>Causal Tracing</b>이라 부른 방법은 corrupted 입력을 다른 문장으로 만들지 않고, 주어(subject) 토큰들의 embedding에 큰 Gaussian noise를 더해 만든다. 잡음의 표준편차 \(\nu\)는 embedding의 경험적 표준편차의 3배다.
+    그다음 모든 (층, 토큰 위치)의 hidden state를 하나씩 clean 값으로 되돌리며 정답 확률이 얼마나 회복되는지 지도를 그렸다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/rome-fig1.png" alt="Meng et al. Figure 1"></div>
+    <figcaption><span class="fignum"></span>Causal Tracing의 구조. (a) clean 실행, (b) 주어 토큰에 잡음을 넣은 corrupted 실행, (c) 일부 상태만 clean 값으로 되돌린 실행. 아래 세 지도는 (e) 각 hidden state, (f) MLP 출력만, (g) Attention 출력만 되돌렸을 때 Seattle 확률이 얼마나 회복되는지를 보여 준다. 주어의 마지막 토큰(&ldquo;le&rdquo;) 근처 중간 층의 &ldquo;early site&rdquo;와, 마지막 토큰의 &ldquo;late site&rdquo;가 두드러진다.
+        <span class="src">원문 그림 캡처 — Meng et al., 2022, <i>Locating and Editing Factual Associations in GPT</i>, Figure 1, p.2</span></figcaption>
+</figure>
+
+<p>
+    ROME은 이 효과를 Vig의 용어로 정의했다. 총 효과는 \(\text{TE} = P[o] - P_*[o]\), 특정 상태 \(h_i^{(l)}\)의 간접 효과는 \(\text{IE} = P_{*,\,\text{clean}\,h_i^{(l)}}[o] - P_*[o]\)다.
+    GPT-2 XL에서 1,000개의 사실 문장에 대해 평균을 내자 평균 총 효과는 18.6%였고, 주어의 마지막 토큰 위치에서 층 15의 상태 하나가 8.7%의 평균 간접 효과를 가졌다.
+    MLP만 되돌렸을 때는 이 early site에서 최대 6.6%, Attention만 되돌렸을 때는 1.6%에 그쳤다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/rome-fig2.png" alt="Meng et al. Figure 2"></div>
+    <figcaption><span class="fignum"></span>1,000개 사실 문장에 대한 평균 간접 효과. (a) 전체 hidden state, (b) MLP, (c) Attention. 마지막 토큰의 late site는 예상할 만하지만, 주어의 마지막 토큰에서 중간 층 MLP가 강한 효과를 보이는 early site는 새로운 발견이었다. ROME은 이 결과를 근거로 &ldquo;중간 층 MLP가 주어에 대한 사실을 꺼내는 key–value 기억 장치&rdquo;라는 가설을 세우고, 그 MLP 가중치를 rank-one으로 수정해 사실을 바꾸는 편집 방법으로 이어 갔다.
+        <span class="src">원문 그림 캡처 — Meng et al., 2022, Figure 2, p.3</span></figcaption>
+</figure>
+
+<p>
+    Causal Tracing에는 이후 여러 비판이 따랐다. 잡음 기반 corruption이 모델을 분포 밖으로 보낼 수 있고, 한 층이 아니라 연속된 여러 층을 동시에 되돌리는 방식(sliding window)이 효과를 부풀릴 수 있다는 것이다. 이 문제는 <a href="#corruption">Part 6</a>에서 다시 다룬다.
+    Heimersheim과 Nanda는 &ldquo;Causal Tracing&rdquo;이라는 이름이 잡음 기반 패칭과 일반적인 clean → corrupted 패칭 양쪽에 쓰여 혼란을 준다며 이 이름을 피하자고 권한다.
+</p>
+
+<h3 id="denoise-noise"><a href="#denoise-noise">Denoising과 Noising은 대칭이 아니다</a></h3>
+
+<p>
+    패칭에는 두 방향이 있다<span class="cite" data-cite="heimersheim2024"></span>.
+</p>
+<ul>
+    <li><b>Denoising</b> (clean → corrupted): corrupted 실행에 clean activation을 넣는다. &ldquo;이것만 되살리면 행동이 돌아오는가?&rdquo; 즉 <b>충분성(sufficiency)</b>을 묻는다. ROME의 Causal Tracing이 이 방향이다.</li>
+    <li><b>Noising</b> (corrupted → clean): clean 실행에 corrupted activation을 넣는다. &ldquo;이것만 망가뜨리면 행동이 무너지는가?&rdquo; 즉 <b>필요성(necessity)</b>을 묻는다. Resample Ablation이 이 방향이다.</li>
+</ul>
+<p>
+    직관적으로 두 방향은 서로의 거울상처럼 보이지만, 그렇지 않다. 부품들이 어떻게 결합되어 있느냐에 따라 한 방향은 부품을 찾고 다른 방향은 놓친다. 아래 그림에서 결합 방식을 바꿔 보자.
+</p>
+
+<figure class="figure l-page" id="fig-gates">
+    <div class="viz-head"><span class="pill">Interactive</span> AND 회로와 OR 회로에서의 Denoising vs Noising</div>
+    <div id="gate-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>두 부품 A, B가 C로 합쳐져 출력을 만드는 세 가지 회로. AND 회로에서는 denoising이 C만 찾고 noising이 셋 모두를 찾는다. OR 회로에서는 정확히 반대다. Heimersheim &amp; Nanda(2024)의 AND/OR 예시를 연속값으로 옮겨 정확히 계산했다.</figcaption>
+</figure>
+
+<p>
+    AND 구조는 실제 모델에서 직렬 의존성으로 나타난다. 뒤쪽 Head가 앞쪽 Head의 출력에 의존하는 경우다. OR 구조는 서로를 대신할 수 있는 중복 부품, 예컨대 Backup Head로 나타난다.
+    Heimersheim과 Nanda는 이를 &ldquo;Nobel Peace Prize&rdquo;라는 가상의 회로로 설명한다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture" style="max-width: 300px;"><img src="paper-figures/hn-fig1.png" alt="Heimersheim and Nanda Figure 1"></div>
+    <figcaption><span class="fignum"></span>가상의 &ldquo;Nobel Peace → Prize&rdquo; 회로. Previous Token Head(L0H0)가 &ldquo;Nobel&rdquo;을 &ldquo;Peace&rdquo; 위치로 옮기고, 뉴런 L1N42가 두 정보를 합쳐 &ldquo;Prize&rdquo;를 예측한다. Noising은 L0H0, L1N42, 두 embedding을 모두 필요한 부품으로 찾지만, denoising은 L1N42 하나만 찾는다. L0H0의 출력과 &ldquo;Peace&rdquo; embedding이 AND로 결합되어 있어 어느 하나만 되살려서는 행동이 돌아오지 않기 때문이다.
+        <span class="src">원문 그림 캡처 — Heimersheim &amp; Nanda, 2024, <i>How to use and interpret activation patching</i>, Figure 1, p.6</span></figcaption>
+</figure>
+
+<p>
+    여기서 denoising에 관한 중요한 직관이 나온다. 층 \(N\)의 부품 A를 되살리면, A는 층 \(0\)부터 \(N-1\)까지의 모든 부품을 이미 clean 상태로 본 셈이다.
+    그래서 denoising은 회로 전체가 아니라 회로를 가로지르는 <b>단면(cross-section)</b>만 찾아도 행동을 복원한다. 장난감 회로에서 S 하나만 되살려도 100%가 되는 이유다.
+    반대로 noising으로 &ldquo;필요한&rdquo; 부품을 찾으면 회로의 구성원을 찾지만, OR로 묶인 중복 부품은 서로를 가려 버린다.
+</p>
+<p>
+    IOI의 Backup Name Mover가 대표적인 사례다. Wang 등이 주요 Name Mover Head 세 개를 모두 제거해도 logit difference는 5%만 줄었다. 원래는 아무 일도 하지 않던 다른 Head들이 그 역할을 대신 떠맡은 것이다.
+    Heimersheim과 Nanda는 이런 자가 복구(Hydra effect<span class="cite" data-cite="mcgrath2023"></span>)가 대개 손실을 동반한다고 지적한다. 원래 부품이 \(+X\)를 기여했다면 백업은 그보다 적게, 보고된 사례에서는 약 \(0.7X\)를 메운다. 그래서 원래 부품의 효과는 줄어들어 보이지만 완전히 사라지지는 않는다.
+</p>
+
+<h3 id="heatmap"><a href="#heatmap">층 × 위치 지도 읽기</a></h3>
+
+<p>
+    실제 연구에서 가장 먼저 그리는 그림은 보통 residual stream을 (층, 토큰 위치)마다 하나씩 패치한 지도다. 세밀한 부품으로 들어가기 전에 &ldquo;정보가 언제 어디에 있는가&rdquo;를 대략 파악하는 단계다.
+    Heimersheim과 Nanda도 residual stream 같은 낮은 해상도에서 시작해 점점 해상도를 높이고, 마지막에 Path Patching으로 부품 간 상호작용을 확인하라고 권한다.
+</p>
+
+<figure class="figure l-page" id="fig-heatmap">
+    <div class="viz-head"><span class="pill">Interactive</span> IOI 문장의 residual stream 패칭 지도</div>
+    <div id="heat-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>GPT-2 Small의 IOI 문장에서 residual stream을 (층, 위치)별로 denoising했을 때 예상되는 패턴. <b>값은 Wang et al.(2022)이 보고한 회로 구조(층 7–8의 S-Inhibition Head, 층 9–10의 Name Mover Head)를 바탕으로 만든 예시이며 실측값이 아니다.</b> 버튼으로 corrupted 프롬프트를 바꾸면, 같은 모델에서도 추적되는 정보가 달라져 지도가 완전히 바뀐다.</figcaption>
+</figure>
+
+<p>
+    이 지도에서 읽어야 할 것이 세 가지 있다. 첫째, 교체한 토큰보다 <em>앞</em>의 위치는 효과가 정확히 0이다. Causal mask 때문에 그 위치들의 activation은 두 실행에서 완전히 같으므로 바꿀 것이 없다.
+    둘째, 정보가 위치를 옮겨 가는 층이 회로의 Attention Head가 있는 층이다. 중복 신호는 S2에서 END로 층 7–8 근처에서 건너가고, 이름의 정체는 IO에서 END로 층 9–10에서 건너간다.
+    셋째, 어떤 corrupted 프롬프트를 쓰느냐가 어떤 정보를 추적하느냐를 결정한다. 이 점은 <a href="#corruption">Part 6</a>에서 다시 정리한다.
+</p>
+
+<hr>
+
+<h2 id="part4"><a href="#part4">Part 4: 경로와 회로</a></h2>
+
+<h3 id="path-patching"><a href="#path-patching">Path Patching과 IOI</a></h3>
+
+<p>
+    부품 하나를 패치하면 그 효과는 이후의 <em>모든</em> 부품으로 퍼진다. 그래서 어떤 Head를 패치했을 때 출력이 바뀌어도, 그 Head가 출력에 직접 쓴 것인지 다른 Head를 거쳐 간접적으로 영향을 준 것인지 알 수 없다.
+    Wang 등은 이를 구분하기 위해 <b>Path Patching(경로 패칭)</b>을 도입했다<span class="cite" data-cite="wang2022"></span>. 패치한 값이 특정 수신 부품들에만 전달되도록 경로를 제한하는 것이다.
+</p>
+<p>
+    구체적으로는 Head \(h\)에서 출발해 수신자 집합 \(R\)로 가는 <em>직접</em> 경로들, 즉 residual connection과 MLP를 거치되 다른 Attention Head는 거치지 않는 경로들에 대해서만 \(h\)의 activation을 \(x_{\text{new}}\)의 것으로 바꾼다.
+    \(R\) 이후의 층은 정상적으로 다시 계산한다. 이렇게 하면 &ldquo;\(h\)가 \(R\)에 직접 미치는 반사실적 효과&rdquo;를 잴 수 있다. 이후 Goldowsky-Dill 등이 이 아이디어를 일반화했다<span class="cite" data-cite="goldowsky2023"></span>.
+</p>
+<p>
+    IOI 회로는 이 도구로 출력에서부터 거꾸로 추적해 찾아졌다. 먼저 \(h \to \text{Logits}\) 경로를 END 위치의 모든 Head에 대해 패치해 출력에 직접 쓰는 Head를 찾았다.
+    9.6, 9.9, 10.0은 패치하면 logit difference가 크게 떨어졌고(Name Mover), 10.7과 11.10은 오히려 크게 올라갔다(Negative Name Mover).
+    다음 단계에서는 수신자를 &ldquo;Name Mover의 Query&rdquo;로 바꿔 그 Query에 영향을 주는 Head(S-Inhibition)를 찾고, 다시 S-Inhibition의 Value에 영향을 주는 Head(Duplicate Token, Induction)를 찾는 식으로 한 단계씩 거슬러 올라갔다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/ioi-fig3.png" alt="Wang et al. Figure 3"></div>
+    <figcaption><span class="fignum"></span>(a) END 위치의 각 Head \(h\)에서 Logits로 가는 경로만 패치한다. (b) 결과: 파란 칸(9.6, 9.9, 10.0)은 패치하면 logit difference가 떨어지는 Name Mover, 빨간 칸(10.7, 11.10)은 반대 방향의 Negative Name Mover다. (c) Head가 이름에 주는 attention 확률과, 그 Head 출력을 해당 이름의 unembedding 방향에 사영한 값의 관계. Name Mover는 attention한 이름을 그대로 복사하고, Negative Name Mover는 반대 부호로 복사한다.
+        <span class="src">원문 그림 캡처 — Wang et al., 2022, <i>Interpretability in the Wild</i>, Figure 3, p.6</span></figcaption>
+</figure>
+
+<p>
+    Path Patching은 Patching 결과의 해석에도 도움을 준다. Heimersheim과 Nanda는 &ldquo;A가 B를 거쳐 출력에 영향을 준다&rdquo;(매개)와 &ldquo;A가 출력에 직접 영향을 주고, B는 A를 읽어 그 신호를 증폭하거나 보정한다&rdquo;(증폭)가 일반적인 패칭에서는 똑같아 보이지만, 경로를 나눠 패치하면 구분된다고 설명한다.
+</p>
+
+<h3 id="validation"><a href="#validation">Faithfulness, Completeness, Minimality</a></h3>
+
+<p>
+    회로를 찾았다고 주장하려면 그 회로만으로 행동이 재현되는지 확인해야 한다. Wang 등은 회로 \(C\)에 속하지 않는 모든 Head를 (\(p_{ABC}\) 평균으로) Mean Ablation한 모델을 \(C(x)\)로 정의하고, IOI 데이터에서의 평균 logit difference \(F(C)\)로 세 가지 기준을 세웠다.
+</p>
+<ul>
+    <li><b>Faithfulness(충실성)</b>: \(|F(M) - F(C)|\)가 작아야 한다. 전체 모델은 \(F(M) = 3.56\)이고 차이는 0.46으로, 회로가 전체 성능의 87%를 낸다.</li>
+    <li><b>Completeness(완전성)</b>: 회로의 임의 부분집합 \(K\)를 제거했을 때도 회로와 전체 모델이 비슷하게 반응해야 한다. 즉 \(|F(C \setminus K) - F(M \setminus K)|\)가 작아야 한다. OR로 묶인 두 하위 회로 중 하나만 찾은 경우를 걸러내기 위한 기준이다. 무작위 \(K\)나 Head 범주 단위의 \(K\)로는 작았지만, 탐욕적으로 찾은 \(K\)에서는 최대 3.09(원래 logit difference의 87%)까지 커져 이 시험을 완전히 통과하지는 못했다.</li>
+    <li><b>Minimality(최소성)</b>: 회로의 모든 노드 \(v\)에 대해, 어떤 \(K\)를 함께 제거했을 때 \(v\)를 더 제거하면 성능이 크게 달라지는 경우가 있어야 한다. 쓸모없는 노드를 걸러내기 위한 기준이다.</li>
+</ul>
+<p>
+    회로는 26개의 Attention Head, 즉 전체 (Head, 토큰 위치) 쌍의 1.1%로 이루어졌다. Heimersheim과 Nanda는 실무적으로 회로가 100%를 정확히 복원하기보다 &ldquo;회로 크기 대비 복원된 성능&rdquo;의 Pareto 경계를 보라고 조언한다. 또 대부분의 회로 연구는 찾은 집합이 <em>충분하다</em>는 것만 확인할 뿐 가장 작은 집합이라고 주장하지는 않는다는 점도 짚는다.
+</p>
+
+<h3 id="acdc"><a href="#acdc">ACDC: 회로 찾기의 자동화</a></h3>
+
+<p>
+    IOI 같은 회로 분석은 엄청난 수작업을 요구한다. Conmy 등은 기존 연구들이 사실상 같은 작업 흐름을 따른다는 점에 주목했다<span class="cite" data-cite="conmy2023"></span>.
+    (1) 행동과 데이터셋, metric을 고르고, (2) 분석할 단위(Head, MLP, 위치별 분리 여부 등)를 정해 계산 그래프를 만들고, (3) 반복적인 패칭으로 불필요한 부품과 연결을 지워 나간다.
+    이들은 세 번째 단계를 자동화한 <b>ACDC(Automatic Circuit DisCovery)</b>를 제안했다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture-row" style="gap: 10px;">
+        <div class="capture"><img src="paper-figures/acdc-fig2.png" alt="Conmy et al. Figure 2"></div>
+        <div class="capture" style="max-width: 640px; margin: 0 auto;"><img src="paper-figures/acdc-alg1.png" alt="Conmy et al. Algorithm 1"></div>
+    </div>
+    <figcaption><span class="fignum"></span>(위) ACDC의 동작. 출력 노드에서 시작해, 각 노드로 들어오는 edge를 하나씩 corrupted activation으로 바꿔 보고, 출력 분포의 KL divergence 변화가 임계값 \(\tau\)보다 작으면 그 edge를 영구히 지운다. 이를 입력 쪽으로 재귀적으로 반복한다. (아래) 같은 과정을 의사코드로 쓴 Algorithm 1.
+        <span class="src">원문 그림 캡처 — Conmy et al., 2023, <i>Towards Automated Circuit Discovery for Mechanistic Interpretability</i>, Figure 2 (p.5), Algorithm 1 (p.6)</span></figcaption>
+</figure>
+
+<p>
+    ACDC의 핵심 판정식은 간단하다. 현재 남은 그래프를 \(H\), edge \(w \to v\)를 하나 더 지운 그래프를 \(H_{\text{new}}\)라 할 때
+</p>
+\[ D_{KL}(G \,\|\, H_{\text{new}}) - D_{KL}(G \,\|\, H) < \tau \;\;\Rightarrow\;\; \text{edge } w \to v \text{ 제거} \]
+<p>
+    여기서 &ldquo;지운다&rdquo;는 0으로 만드는 것이 아니라 corrupted 입력에서의 activation으로 바꾸는 것이다. 저자들은 Zero나 Mean 값이 모델을 실제로 가능한 activation 분포에서 너무 멀리 보낸다는 Causal Scrubbing의 논거를 따라 interchange 방식을 택했다.
+    Greater-Than 과제<span class="cite" data-cite="hanna2023"></span>에서 ACDC는 GPT-2 Small의 약 32,000개 edge 중 68개를 골랐는데, 모두 이전 수작업 연구가 찾은 것이었다.
+</p>
+<p>
+    한계도 분명했다. 결과는 corrupted 분포의 선택에 매우 민감했고, 일부 설정에서는 실패했다. 또 하나의 metric만 최적화하기 때문에 성능을 <em>해치는</em> 부품, 즉 Negative Name Mover 같은 음수 부품을 체계적으로 놓쳤다.
+    IOI에서 logit difference를 최적화하면 음수 Head를 찾지 못했고, KL divergence를 쓸 때도 아주 작은 임계값에서만 찾아졌다. 비교 기준이 된 &ldquo;정답 회로&rdquo;가 사람이 찾은 불완전한 것이라는 점도 저자들이 스스로 지적한 한계다.
+</p>
+
+<hr>
+
+<h2 id="part5"><a href="#part5">Part 5: Attribution Patching</a></h2>
+
+<p>
+    Activation Patching의 가장 큰 비용은 패치할 대상마다 forward pass가 한 번씩 필요하다는 것이다. 큰 모델의 모든 Head, 모든 위치, 모든 edge를 하나씩 패치하는 것은 비현실적이다.
+    Nanda가 제안한 <b>Attribution Patching</b><span class="cite" data-cite="nanda2023attr"></span>은 패치의 효과를 1차 Taylor 전개로 근사한다. Syed 등의 정식화를 따르면<span class="cite" data-cite="syed2023"></span>
+</p>
+\[ L\big(x_{\text{clean}} \mid do(E = e_{\text{corr}})\big) \;\approx\; L(x_{\text{clean}}) + (e_{\text{corr}} - e_{\text{clean}})^{\top} \left.\frac{\partial L}{\partial e}\right|_{e = e_{\text{clean}}} \]
+<p>
+    필요한 것은 clean과 corrupted 입력에 대한 forward pass 두 번과, clean 실행에서의 backward pass 한 번뿐이다. 이 한 번의 backward pass가 모든 부품에 대한 기울기를 동시에 준다.
+    기울기와 &ldquo;clean과 corrupted activation의 차이&rdquo;를 내적하면, 모든 부품의 noising 효과에 대한 추정치를 한꺼번에 얻는다.
+</p>
+<p>
+    물론 근사는 근사다. 모델이 패치 구간에서 거의 선형일 때만 정확하다. 장난감 회로에서 직접 확인해 보자.
+</p>
+
+<figure class="figure l-page" id="fig-attr">
+    <div class="viz-head"><span class="pill">Interactive</span> 선형 근사 vs 실제 패치</div>
+    <div id="attr-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>(왼쪽) 장난감 회로의 각 부품을 noising했을 때의 실제 효과(세로축)와 attribution patching 추정치(가로축). 대각선 위에 있으면 근사가 정확하다. (오른쪽) 선택한 부품을 clean 값에서 corrupted 값으로 서서히 옮길 때의 실제 효과(주황)와 \(\lambda = 0\)에서의 접선(파랑 점선). 슬라이더로 S의 tanh 기울기 \(g\)를 바꾸면 포화 정도가 달라진다. 모든 값은 정확히 계산했다.</figcaption>
+</figure>
+
+<p>
+    출력에 바로 더해지는 N과 M은 효과가 정확히 선형이라 추정이 완벽하다. 그러나 기본값 \(g = 1.2\)에서 D와 I의 추정은 실제 효과(각 50%)의 몇 퍼센트에 불과하다.
+    clean 실행에서 \(\tanh\)가 거의 포화되어 기울기가 0에 가깝기 때문이다. 곡선은 처음에는 평평하다가 corrupted 값 근처에서야 꺾인다. 기울기는 출발점의 국소 정보만 보므로 이 꺾임을 알 수 없다.
+    Softmax Attention이나 LayerNorm처럼 포화되는 연산이 많은 실제 Transformer에서도 같은 일이 생길 수 있다.
+</p>
+<p>
+    Syed 등은 이 근사를 계산 그래프의 모든 edge에 적용한 <b>EAP(Edge Attribution Patching)</b>를 제안했다. 모든 edge의 점수를 한 번에 계산하고 상위 \(k\)개만 남기는 단순한 방법이다.
+    결과는 놀라웠다. 사람이 찾은 회로를 기준으로 한 ROC AUC가 IOI에서 0.904로, KL divergence를 쓴 ACDC(0.868)보다 높았고, Greater-Than에서도 0.896으로 ACDC(0.849)를 앞섰다. Docstring 과제에서는 ACDC(0.982)가 EAP(0.976)보다 조금 높았다.
+    계산량은 비교할 수 없을 만큼 적다. ACDC는 edge마다 forward pass가 필요하지만 EAP는 forward 두 번과 backward 한 번이면 끝난다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/eap-fig4.png" alt="Syed et al. Figure 4"></div>
+    <figcaption><span class="fignum"></span>(a) Docstring 과제에서 edge별 attribution patching 점수(가로)와 실제 activation patching 점수(세로). 상관은 약하고(\(R^2 = 0.27\)), 회귀선의 기울기는 0.531로, attribution이 효과를 대략 두 배로 과대평가한다. (b) 빨간 원 안의 edge를 clean에서 corrupted로 보간하면 실제 효과(주황)는 오목한 곡선이라, 출발점의 접선(파란 점선)이 효과를 크게 과대평가한다.
+        <span class="src">원문 그림 캡처 — Syed, Rager &amp; Conmy, 2023, <i>Attribution Patching Outperforms Automated Circuit Discovery</i>, Figure 4, p.5</span></figcaption>
+</figure>
+
+<p>
+    흥미로운 점은 개별 점수의 근사가 이렇게 부정확한데도 회로 복원 성능은 좋았다는 것이다. 회로를 찾는 데에는 정확한 크기보다 <em>순위</em>가 더 중요하기 때문으로 보인다.
+    장난감 회로는 과소평가 사례를, 원 논문의 그림은 과대평가 사례를 보여 준다. 근사가 어느 방향으로든 틀릴 수 있다는 뜻이다. Syed 등은 그래서 EAP로 먼저 그래프를 크게 줄이고, 남은 작은 그래프에서 ACDC로 정밀하게 다듬는 조합을 권한다.
+    또 하나의 실무적 주의점이 있다. KL divergence는 clean 실행에서 최솟값 0을 가지므로 그 지점의 기울기가 0이다. 그래서 EAP에는 KL 대신 logit difference 같은 과제별 metric을 써야 한다.
+</p>
+
+<hr>
+
+<h2 id="part6"><a href="#part6">Part 6: Metric과 Corruption 고르기</a></h2>
+
+<p>
+    Zhang과 Nanda는 Activation Patching 연구마다 corrupted 프롬프트를 만드는 방법과 효과를 재는 metric이 제각각이라는 점을 문제 삼았다<span class="cite" data-cite="zhang2023"></span>. 그리고 이 선택만 바꿔도 같은 모델에서 다른 결론이 나온다는 것을 체계적으로 보였다.
+    Heimersheim과 Nanda의 가이드는 여기에 경험적 조언을 더한다. 그들의 요약은 한 문장으로 시작한다. &ldquo;In most situations, use activation patching instead of ablations.&rdquo;
+</p>
+
+<h3 id="metrics"><a href="#metrics">어떤 숫자를 잴 것인가</a></h3>
+
+<p>
+    후보는 여럿이다. 정답과 오답의 logit 차이(logit difference), 정답의 로그 확률(log prob), 정답의 확률(probability), 정답의 순위나 정확도 같은 이산적 지표, 그리고 출력 분포 전체를 비교하는 KL divergence.
+    아래 그림은 corrupted logit에서 clean logit으로 선형적으로 옮겨 갈 때, 같은 변화가 metric마다 어떻게 다르게 보이는지를 정확히 계산한 것이다.
+</p>
+
+<figure class="figure l-page" id="fig-metrics">
+    <div class="viz-head"><span class="pill">Interactive</span> 같은 패치, 네 가지 Metric</div>
+    <div id="met-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>다섯 후보 토큰의 logit이 corrupted 값(\(\lambda = 0\))에서 clean 값(\(\lambda = 1\))으로 선형 보간될 때, 네 metric을 각각 0–100%로 정규화한 곡선. Logit difference만 직선이고, 확률과 순위는 Mary가 다른 후보를 추월하는 구간에서 급격히 변하며, log prob는 Mary가 1위가 된 뒤 포화된다. Heimersheim &amp; Nanda(2024) Figure 2의 현상을 작은 예로 재현한 것이다.</figcaption>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/hn-fig2.png" alt="Heimersheim and Nanda Figure 2"></div>
+    <figcaption><span class="fignum"></span>GPT-2 Medium에서 &ldquo;The Eiffel tower is located in the city of&rdquo;에 대한 패칭 실험을 네 가지 metric으로 그린 것. 확률(주황)과 역순위(빨간 점선)는 층 15 근처에서 계단처럼 뛰고, log prob(초록)은 층 17 이후 포화된다. Logit difference(파랑)는 그 사이의 부분적 기여까지 보여 준다.
+        <span class="src">원문 그림 캡처 — Heimersheim &amp; Nanda, 2024, Figure 2, p.9</span></figcaption>
+</figure>
+
+<p>
+    두 연구가 권하는 기본값은 <b>logit difference</b>다. 이유는 세 가지다.
+</p>
+<ul>
+    <li><b>선형성</b>: Residual stream은 부품 출력의 합이고, logit difference는 (LayerNorm을 제외하면) residual stream의 한 방향에 대한 사영이다. 그래서 각 부품의 기여가 대체로 더해지는 단위로 나타난다. 확률은 logit에 대해 지수적이라 같은 \(+2\) logit이 기준점에 따라 1%p가 되기도 하고 40%p가 되기도 한다.</li>
+    <li><b>통제</b>: Mary와 John의 차이를 재면 &ldquo;다음 토큰은 이름이다&rdquo;처럼 두 이름을 함께 올리는 부품은 자동으로 걸러진다. 확률이나 log prob는 이런 부품까지 잡는다.</li>
+    <li><b>음수 부품 탐지</b>: Zhang과 Nanda는 확률을 metric으로 쓰면 Negative Name Mover 11.10을 놓친다는 것을 보였다. Corrupted 실행에서 원래 IO의 확률이 평균 0.03밖에 되지 않아, 확률이 더 내려갈 여지가 없기 때문이다. 세 이름을 모두 바꾸는 더 강한 corruption에서는 IO 확률이 \(5 \times 10^{-4}\)까지 떨어져 확률로는 두 Negative Name Mover를 모두 찾지 못했지만, logit difference로는 찾을 수 있었다.</li>
+</ul>
+<p>
+    Logit difference에도 함정이 있다. 차이이므로 정답이 올라가서 커질 수도, 오답이 내려가서 커질 수도 있다. Corrupted 실행은 오답에 높은 확률을 두므로, 모델을 무작위로 망가뜨리는 패치가 오답 logit을 깎아 logit difference를 &ldquo;개선&rdquo;하는 것처럼 보일 수 있다.
+    그래서 Heimersheim과 Nanda는 여러 metric을 함께 계산해 보고, 개별 답의 logit이나 log prob도 확인하라고 권한다. 정확도나 순위 같은 이산 지표는 탐색 단계에서는 피하고, &ldquo;회로를 찾았는가&rdquo;를 묻는 확인 단계에서 쓰는 것이 낫다.
+</p>
+
+<h3 id="corruption"><a href="#corruption">무엇으로 망가뜨릴 것인가</a></h3>
+
+<p>
+    Corrupted 프롬프트를 만드는 대표적인 방법은 두 가지다. ROME처럼 주어 embedding에 큰 Gaussian noise를 더하는 <b>GN(Gaussian Noising)</b>과, 핵심 토큰을 같은 길이의 비슷한 토큰으로 바꾸는 <b>STR(Symmetric Token Replacement)</b>이다(&ldquo;The Eiffel Tower is in&rdquo; → &ldquo;The Colosseum is in&rdquo;).
+    Zhang과 Nanda는 GPT-2 XL의 사실 회상 과제에서 ROME의 실험을 두 방식으로 반복했다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture-row" style="gap: 10px;">
+        <div class="capture"><img src="paper-figures/zn-fig2.png" alt="Zhang and Nanda Figure 2"></div>
+        <div class="capture" style="max-width: 640px; margin: 0 auto;"><img src="paper-figures/zn-table1.png" alt="Zhang and Nanda Table 1"></div>
+    </div>
+    <figcaption><span class="fignum"></span>(위) 주어의 마지막 토큰에서 MLP를 패치했을 때의 효과. GN(빨강)에서 보이던 층 16 근처의 뚜렷한 봉우리가 STR(파랑)에서는 거의 보이지 않으며, 이는 metric을 바꿔도 마찬가지다. (아래) IOI에서 Head 출력을 패치해 각 Head 범주를 몇 개나 찾았는지. Corruption이나 metric을 바꾸면 찾아지는 Head 집합이 달라진다.
+        <span class="src">원문 그림 캡처 — Zhang &amp; Nanda, 2023, <i>Towards Best Practices of Activation Patching in Language Models</i>, Figure 2 (p.4), Table 1 (p.5)</span></figcaption>
+</figure>
+
+<p>
+    여러 window 크기에서 GN의 봉우리는 STR보다 2–5배 높았다. 저자들은 GN의 결과가 거짓이라고 주장하지는 않는다. 다만 GN이 모델을 분포 밖으로 보내 내부 메커니즘 자체를 망가뜨릴 수 있다는 증거를 제시한다.
+    IOI의 clean 문장에서 Name Mover Head는 평균 0.58의 attention을 IO에 준다. STR로 이름을 바꾸면 이 패턴은 역할만 바뀐 채 그대로 유지되지만, GN에서는 attention이 IO와 S1에 0.26과 0.21로 흩어진다.
+    정보만 지워진 것이 아니라 Head가 일하는 방식이 무너진 것이다. 그래서 저자들은 가능하면 STR을 쓰고, 토큰 정렬이 불가능한 경우에만 GN을 고려하라고 권한다.
+</p>
+<p>
+    ROME의 <b>sliding window</b> 방식에도 주의가 필요하다. 연속된 여러 층의 MLP를 함께 되돌리는 이 방법은 같은 층들을 하나씩 패치해 효과를 더한 것보다 봉우리가 높았다. 크기 3, 5, 10의 window에서 각각 1.40배, 1.75배, 1.59배였고, 단일 층 패칭에서는 봉우리가 약했다.
+    여러 층이 함께 해내는 계산을 한 층의 효과로 오해하지 않도록, 단일 층 패칭을 먼저 해 보라는 것이 저자들의 권고다.
+</p>
+<p>
+    어떤 토큰을 바꾸느냐도 결과를 바꾼다. Heimersheim과 Nanda는 IOI 문장에 대해 corruption별로 추적되는 성질을 정리했다.
+</p>
+<table>
+    <thead>
+        <tr><th style="width: 44%">Corrupted 프롬프트 (clean: John and Mary … John …)</th><th>추적되는 것</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>구조는 그대로 두고 이름 값만 교체 (John and Alice … John …)</td><td>이름의 값이 어디에 표현되는가</td></tr>
+        <tr><td>이름과 위치는 그대로 두고 누가 반복되는지만 교체 (John and Mary … Mary …)</td><td>IO의 값과 위치</td></tr>
+        <tr><td>IO/S 역할은 그대로 두고 이름 위치만 교체 (Mary and John … Mary …)</td><td>IO의 값 (위치는 고정)</td></tr>
+        <tr><td>반복 자체를 깨뜨림 (John and Mary … Alice …)</td><td>IOI 설정 자체(이름이 반복된다는 사실)에 대한 처리</td></tr>
+        <tr><td>모든 이름 교체 (Alice and Bob … Charlie …)</td><td>관련 부품 전체를 찾고 확인하기</td></tr>
+    </tbody>
+</table>
+<p>
+    Zhang과 Nanda의 실험도 같은 이야기를 한다. S2를 바꿨을 때는 Name Mover를 대부분 놓쳤지만, S1과 IO를 바꿨을 때는 거의 모든 방법이 세 Name Mover를 찾았다. 앞의 층 × 위치 지도에서 버튼을 바꿔 본 것이 바로 이 차이다.
+</p>
+
+<h3 id="checklist"><a href="#checklist">실전 체크리스트</a></h3>
+
+<p>지금까지의 내용을 Heimersheim &amp; Nanda와 Zhang &amp; Nanda의 권고에 따라 정리하면 다음과 같다.</p>
+<ul>
+    <li><b>탐색과 확인을 구분한다.</b> 탐색 단계에서는 부품을 하나씩, 좁은 corruption으로 패치해 가설을 만든다. 확인 단계에서는 가설의 모든 변수를 바꾸는 넓은 분포에서 회로 밖의 부품을 모두 noising하고도 행동이 유지되는지 본다(Causal Scrubbing).</li>
+    <li><b>낮은 해상도에서 시작한다.</b> Residual stream → Attention/MLP 출력 → 개별 Head → Path Patching 순으로 좁혀 간다. 큰 모델에서는 Attribution Patching으로 후보를 먼저 줄인다.</li>
+    <li><b>두 방향을 모두 해 본다.</b> Denoising은 충분한 단면을, noising은 필요한 구성원을 찾는다. 둘의 차이가 AND/OR 구조에 대한 단서다.</li>
+    <li><b>Corruption은 STR을 기본으로</b>, 무엇이 바뀌고 무엇이 그대로인지 명시한다. 여러 corruption을 시도한다.</li>
+    <li><b>Metric은 logit difference를 기본으로</b>, 개별 logit, log prob, KL을 함께 기록한다. 결과를 metric별 열이 있는 하나의 큰 표로 정리해 두면 비교가 쉽다.</li>
+    <li><b>음수 부품과 백업 부품을 의식한다.</b> 100%를 넘는 복원, 제거 후 나타나는 대체 Head는 회로 평가를 왜곡한다.</li>
+    <li><b>결론의 범위를 지킨다.</b> 패칭 결과는 사용한 프롬프트 분포에 대한 진술일 뿐이며, 찾은 회로가 최소라는 보장도 없다.</li>
+</ul>
+
+<hr>
+
+<h2 id="part7"><a href="#part7">Part 7: Transformer Circuits Thread의 개입 실험</a></h2>
+
+<p>
+    <a href="../attribution-graphs/index.html">Attribution Graph</a>를 소개한 Circuit Tracing 논문은 개입을 조금 다른 위치에 둔다<span class="cite" data-cite="ameisen2025"></span>.
+    이 연구는 모델의 MLP를 해석 가능한 Feature로 이루어진 Cross-Layer Transcoder로 대체한 &ldquo;replacement model&rdquo;을 만들고, 그 안에서 Feature 사이의 영향을 그래프로 그린다.
+    그런데 그래프가 설명하는 것은 replacement model이지 원래 모델이 아니다. 그래서 그래프는 <em>가설</em>로 취급되고, 원래 모델에서의 개입 실험으로 검증된다.
+</p>
+<p>
+    방법은 Feature 방향으로 원래 모델을 교란하는 것이다. Feature의 activation을 바꾸고, 그 Feature가 기여하던 재구성 대신 바뀐 값의 디코딩을 넣는다.
+    Cross-Layer Transcoder의 Feature는 여러 층에 출력을 쓰므로, 저자들은 층 범위를 정해 그 범위의 MLP 출력에 Feature 디코더의 배수를 더하고, 범위 안에서는 MLP를 다시 계산하지 않는 <b>constrained patching</b>을 쓴다. 범위 안에서의 2차 효과를 막기 위한 선택이다.
+    또 Attention 패턴은 교란하지 않은 실행의 값으로 고정한다. Olsson 등의 pattern-preserving ablation과 같은 발상이며, 그 대가로 Attention 패턴 변화를 통한 효과는 측정하지 못한다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture-row" style="gap: 10px;">
+        <div class="capture" style="max-width: 720px; margin: 0 auto;"><img src="paper-figures/ct-fig10.png" alt="Circuit Tracing Figure 10"></div>
+        <div class="capture" style="max-width: 640px; margin: 0 auto;"><img src="paper-figures/ct-fig11.png" alt="Circuit Tracing Figure 11"></div>
+    </div>
+    <figcaption><span class="fignum"></span>(위) &ldquo;The National Digital Analytics Group (N&rdquo; 다음에 약어 DAG를 예측하는 회로에서 &ldquo;Group&rdquo; supernode를 \(-1\times\)로 억제한 결과. 그래프가 예측한 대로 say &ldquo;_G&rdquo;와 say DAG가 0%로 꺼지고, 모델은 DAG 대신 ADA 같은 다른 &ldquo;DA&rdquo; 약어를 출력한다. (아래) 각 supernode를 억제했을 때 다른 supernode들의 활성값(원래 대비 비율). 주황 테두리는 그래프상 하류에 있어 영향이 예상되는 칸이다.
+        <span class="src">원문 그림 캡처 — Ameisen et al., 2025, <i>Circuit Tracing: Revealing Computational Graphs in Language Models</i>, Figure 10, Figure 11 (transformer-circuits.pub 페이지 렌더링)</span></figcaption>
+</figure>
+
+<p>
+    이 실험의 논리는 이 글의 앞부분과 정확히 같다. 그래프가 &ldquo;A가 B를 거쳐 출력에 영향을 준다&rdquo;고 말하면, A를 억제했을 때 B가 줄어들고 출력이 바뀌어야 한다. 그래프에서 연결되지 않은 Feature는 영향을 받지 않아야 한다.
+    &ldquo;Michael Jordan plays the sport of&rdquo; 예에서는 &ldquo;sport&rdquo;와 &ldquo;Michael Jordan&rdquo; supernode 중 하나를 제거하면 logit이 크게 변하지만 다른 supernode에는 상대적으로 작은 영향만 주어, 그래프가 그린 두 병렬 경로 구조가 확인되었다.
+    약어 예에서는 개입 층 범위를 바꿔 가며 효과를 재어, &ldquo;약어를 말하라&rdquo;는 Feature들이 있는 층보다 앞에서 개입할 때 효과가 가장 크다는 것도 보였다. Path Patching이 경로를 나눠 직접 효과와 간접 효과를 구분한 것과 같은 정신이다.
+</p>
+<p>
+    저자들은 이 검증을 정량화하기도 했다. Feature 쌍에 대해 그래프의 영향 점수와 실제 제거 효과의 Spearman 상관은 0.72였다.
+    그러나 replacement model 전체의 기계적 충실도를 보면, 교란 직후 한 층에서는 원래 모델과 비슷하게 반응하지만(코사인 유사도 약 0.8) 층을 지날수록 차이가 크게 누적되었다.
+    Attribution Graph라는 새로운 도구에서도 마지막 판단 기준은 여전히 원래 모델에 대한 개입이다. 동반 논문인 <i>On the Biology of a Large Language Model</i><span class="cite" data-cite="lindsey2025"></span>은 같은 방법론을 Claude 3.5 Haiku의 여러 사례 연구에 적용한다.
+</p>
+
+<h2 id="conclusion"><a href="#conclusion">Conclusion</a></h2>
+
+<p>
+    이 글에서 따라온 흐름은 하나의 연산이 점점 정교해지는 과정이다. <em>한 실행의 내부 값을 다른 실행의 값으로 바꾸고, 결과를 본다.</em>
+    Vig 등은 이를 매개 분석의 간접 효과로, Geiger 등은 가설 검증을 위한 교환 개입으로 정식화했다. ROME은 이를 사실 기억의 위치를 찾는 지도로 만들었고, Wang 등은 경로를 나눠 회로를 한 단계씩 거슬러 올라갔다.
+    ACDC와 Attribution Patching은 이 과정을 자동화하고 가속했으며, Zhang &amp; Nanda와 Heimersheim &amp; Nanda는 그 결과를 믿을 수 있으려면 무엇을 조심해야 하는지 정리했다.
+</p>
+<p>
+    장난감 회로가 보여 준 함정들은 실제 모델에도 그대로 있다. 0이라는 값이 만드는 분포 밖 효과, 서로를 가리는 백업 부품, 100%를 넘는 음수 부품, 포화된 비선형성 앞에서 무력해지는 기울기, metric과 corruption 선택이 바꾸는 결론.
+    개입 실험은 해석 가능성 연구에서 가장 강한 증거이지만, 그 증거가 정확히 무엇에 대한 것인지는 실험 설계가 결정한다.
+</p>
+<p>
+    다음 단계는 &ldquo;무엇을 패치할 것인가&rdquo;의 단위를 바꾸는 것이다. Head나 뉴런 대신 해석 가능한 Feature를 단위로 삼으면 개입의 의미가 훨씬 선명해진다.
+    <a href="../sparse-autoencoders/index.html">Sparse Autoencoder</a>와 <a href="../crosscoders/index.html">Crosscoder</a>가 그 Feature를 찾는 방법을, <a href="../attribution-graphs/index.html">Attribution Graph</a>가 Feature 사이의 회로를 그리는 방법을 다룬다.
+    회로 개념의 출발점은 <a href="../circuits-framework/index.html">A Mathematical Framework for Transformer Circuits</a> 글을, Attention Head의 QK 회로 분석은 <a href="../attention-qk/index.html">Attention QK</a> 글을, 이 글의 출발점이었던 상관 기반 방법은 <a href="../probes/index.html">Probing</a>과 <a href="../lenses-nla/index.html">Lens</a> 글을 참고하자.
+    모델 구조 자체가 낯설다면 <a href="../transformer-gpt2/index.html">LLM Part 1: Transformer와 GPT-2</a>에서 시작하면 된다.
+</p>
+
+</d-article>
+
+<d-appendix>
+    <h3>Footnotes</h3>
+    <ol id="footnote-list"></ol>
+
+    <h3>References</h3>
+    <ol id="reference-list"></ol>
+
+    <h3>원 논문 캡처에 대하여</h3>
+    <p>이 글에 실린 논문 그림과 표는 arXiv 논문의 경우 원본 PDF를 내려받아, transformer-circuits.pub 글의 경우 웹 페이지를 WebKit으로 PDF 렌더링한 뒤, 캡션(또는 그림 바로 아래의 설명문)이 포함되도록 해당 영역을 잘라낸 것이다. 그림의 내용은 수정하지 않았다. 인터랙티브 그림의 장난감 회로는 이 글을 위해 직접 정의한 것으로, 어떤 실제 모델의 가중치에서도 나오지 않았다.</p>
+
+    <h3>Citation Information</h3>
+    <pre class="citation-block">@article{kim2026activationpatching,
+  title  = {Activation Patching과 Ablation: 인과적 개입으로 회로 찾기},
+  author = {Kim, Taeyeong},
+  year   = {2026},
+  note   = {Interpretability Thread}
+}</pre>
+</d-appendix>
+
+<script src="refs.js?v=1"></script>
+<script src="../../assets/thread.js?v=3"></script>
+<script src="figures.js?v=7"></script>
+</body>
+</html>

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformer와 GPT-2: Next-Token Prediction이 표준이 되기까지</title>
+<link rel="stylesheet" href="../../assets/thread.css?v=3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="figures.css?v=3">
+</head>
+<body>
+
+<div class="article-header">
+    <a class="logo" href="../../index.html" aria-label="Home">
+        <svg width="36" height="25" viewBox="0 0 36 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E"/>
+            <rect x="10.5" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E" opacity=".75"/>
+            <rect x="20" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E" opacity=".5"/>
+            <path d="M29.5 7.5 L35 12.5 L29.5 17.5" stroke="#1F1F1E" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </a>
+    <a class="home-link" href="../../index.html">Interpretability Thread</a>
+</div>
+
+<d-title>
+    <h1>Transformer와 GPT-2:<br>Next-Token Prediction이 표준이 되기까지</h1>
+    <div class="hero">
+        <div id="hero-viz" class="viz-root"></div>
+        <div class="hero-hint">한 문장이 GPT-2의 Transformer Block 하나를 통과하는 과정. 왼쪽 토큰이나 가운데 Attention 행렬에 마우스를 올려 보세요. (값은 설명을 위한 예시)</div>
+    </div>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Taeyeong Kim</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Affiliations</h3>
+            <div>Independent Study</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 16, 2026</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px; white-space: nowrap;">LLM · Part 1;</span>
+                <span style="margin-right: 10px; white-space: nowrap;">논문 그림은 모두 원 논문 PDF에서 직접 캡처</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#introduction">Introduction</a></div>
+        <div><a href="#part1">Part 1: Seq2Seq에서 Transformer로</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#bottleneck">고정 길이 벡터라는 병목</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#alignment">Attention: 정렬을 학습하기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#aiayn">Attention Is All You Need</a></div>
+        <div><a href="#part2">Part 2: Query, Key, Value의 해부</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#embedding">Token과 Embedding</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#qkv">QKV: 미분 가능한 검색</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#multihead">Causal Mask와 Multi-Head</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#block">Block의 나머지: Residual, LayerNorm, MLP</a></div>
+        <div><a href="#part3">Part 3: 번역기에서 언어 모델로</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#gpt1">GPT-1과 Pre-Training의 등장</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#families">Encoder, Decoder, 그리고 Mask</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#why-ntp">왜 Next-Token Prediction인가</a></div>
+        <div><a href="#part4">Part 4: GPT-2</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#webtext">WebText와 Byte-level BPE</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#gpt2-arch">아키텍처와 파라미터</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#zeroshot">Zero-shot: 과제를 텍스트로 묻기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#sampling">생성: Temperature와 Top-k</a></div>
+        <div><a href="#part5">Part 5: GPT-2가 바꾼 연구 생태계</a></div>
+        <div><a href="#conclusion">Conclusion</a></div>
+    </nav>
+</d-contents>
+
+<p>
+    오늘날의 LLM(대형 언어 모델)은 처음 보면 거대하고 불투명한 시스템처럼 보인다. 그러나 한 겹씩 벗겨 보면 그 중심에는 놀라울 만큼 단순한 두 가지가 있다.
+    하나는 <b>Transformer(트랜스포머)</b>라는 신경망 구조이고, 다른 하나는 <b>Next-Token Prediction(다음 토큰 예측)</b>이라는 학습 목표다.
+    이 글은 하나의 오픈 모델을 기준점으로 LLM의 Pre-Training(사전학습)과 Post-Training(사후학습) 파이프라인을 따라가는 시리즈의 첫 번째 글로, 이 두 가지가 어디서 왔고 어떻게 하나로 합쳐졌는지를 다룬다.
+</p>
+<p>
+    이야기는 2014년 기계 번역에서 시작한다. Seq2Seq(시퀀스-투-시퀀스) 모델은 문장 전체를 하나의 벡터로 압축했고, 그 병목을 풀기 위해 Attention(어텐션)이 등장했다.
+    2017년 Transformer는 순환 구조를 버리고 Attention만으로 모델을 만들었다. 그리고 2019년 OpenAI(오픈AI)의 GPT-2는 이 구조의 절반(Decoder)만 가져와 인터넷 텍스트에서 다음 단어를 맞히도록 학습시키는 것만으로,
+    번역·요약·질의응답을 <em>따로 가르치지 않고도</em> 어느 정도 해낼 수 있음을 보였다. 이 발견은 이후 Scaling Law(스케일링 법칙)와 GPT-3, 그리고 지금의 오픈 모델들로 이어지는 흐름의 출발점이 된다.
+</p>
+<p>이 글에서 다루는 내용은 다음과 같다.</p>
+<ul>
+    <li><b>Seq2Seq에서 Transformer로</b> (<a href="#part1">Part 1</a>): 고정 길이 벡터의 병목이 어떻게 Attention을 낳았고, Attention이 어떻게 RNN(순환 신경망)을 대체했는지.</li>
+    <li><b>Query, Key, Value의 해부</b> (<a href="#part2">Part 2</a>): Self-Attention 계산을 한 단계씩 직접 조작해 보고, Multi-Head와 Residual Stream(잔차 스트림)이 Block 안에서 하는 일을 살펴본다.</li>
+    <li><b>번역기에서 언어 모델로</b> (<a href="#part3">Part 3</a>): GPT-1, BERT(버트), T5를 비교하며 왜 결국 Decoder-only + Next-Token Prediction이 표준이 되었는지 정리한다.</li>
+    <li><b>GPT-2</b> (<a href="#part4">Part 4</a>): WebText, Byte-level BPE, Pre-LN 구조, 파라미터 구성, 그리고 Zero-shot(제로샷) 결과를 원 논문의 그림과 표로 확인한다.</li>
+    <li><b>GPT-2가 바꾼 생태계</b> (<a href="#part5">Part 5</a>): 단계적 공개, 오픈 가중치, 해석 가능성 연구, 그리고 다음 글(Scaling Law)로 이어지는 질문들.</li>
+</ul>
+
+<div class="callout">
+    <h4>이 글을 읽는 방법</h4>
+    <p>논문에서 가져온 그림과 표는 모두 원 논문 PDF를 내려받아 캡션까지 포함해 직접 캡처했다(회색 테두리 안). 직접 조작할 수 있는 시각화는 <span class="pill">Interactive</span> 표시가 붙어 있으며, 그 안의 수치는 실제 GPT-2 가중치가 아니라 개념을 보여주기 위한 예시 값이다. 단, GPT-2 파라미터 계산기의 숫자는 실제 구조에서 정확히 계산한 값이다.</p>
+</div>
+
+<h2 id="introduction"><a href="#introduction">Introduction</a></h2>
+
+<p>
+    언어 모델이 하는 일은 한 문장으로 요약된다. <em>지금까지의 텍스트가 주어졌을 때, 다음에 올 토큰의 확률 분포를 출력한다.</em>
+    문장 \(x = (x_1, \dots, x_n)\)의 확률은 연쇄 법칙에 의해 다음처럼 분해된다.
+</p>
+\[ p(x) = \prod_{t=1}^{n} p(x_t \mid x_1, \dots, x_{t-1}) \]
+<p>
+    이 식은 새롭지 않다. 1980년대의 n-gram 모델부터 2003년의 신경망 언어 모델<span class="cite" data-cite="bengio2003"></span>까지 모두 같은 식을 근사했다.
+    달라진 것은 <b>조건부 확률 \(p(x_t \mid x_{&lt;t})\)를 계산하는 함수</b>와 <b>그 함수를 학습시키는 데이터·규모</b>다.
+    Transformer는 전자를, GPT-2는 후자를 바꿨다. 이 둘이 만나면서 &ldquo;다음 토큰 맞히기&rdquo;라는 오래된 목표는 범용 인공지능을 향한 가장 유력한 레시피가 되었다.
+</p>
+<p>
+    이 글의 나머지 부분은 이 함수가 어떻게 생겼는지(Transformer), 그리고 왜 이 목표가 그토록 강력한지(GPT-2)를 차례로 살펴본다.
+    다음 글에서 다룰 Scaling Law와 Grokking(그로킹), 그리고 그 이후 DeepSeek(딥시크)와 MiniMax(미니맥스) 같은 최신 오픈 모델의 학습 기법은 모두 이 글의 구조 위에 쌓인다.
+</p>
+
+<hr>
+
+<h2 id="part1"><a href="#part1">Part 1: Seq2Seq에서 Transformer로</a></h2>
+
+<h3 id="bottleneck"><a href="#bottleneck">고정 길이 벡터라는 병목</a></h3>
+
+<p>
+    2014년, Sutskever 등은 LSTM(장단기 메모리 신경망) 두 개만으로 기계 번역이 가능하다는 것을 보였다<span class="cite" data-cite="sutskever2014"></span>.
+    첫 번째 LSTM(Encoder, 인코더)이 입력 문장을 한 토큰씩 읽어 하나의 고정 길이 벡터로 압축하고, 두 번째 LSTM(Decoder, 디코더)이 그 벡터에서 출력 문장을 한 토큰씩 생성한다.
+    같은 해 Cho 등도 GRU 기반의 RNN Encoder–Decoder를 제안했다<span class="cite" data-cite="cho2014"></span>.
+    이 구조가 바로 <b>Seq2Seq</b>다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/seq2seq-fig1.png" alt="Seq2Seq Figure 1"></div>
+    <figcaption><span class="fignum"></span>Seq2Seq의 기본 구조. Encoder가 &ldquo;ABC&rdquo;를 읽은 뒤 <code>&lt;EOS&gt;</code> 이후부터 Decoder가 &ldquo;WXYZ&rdquo;를 생성한다. 이전 시점의 출력이 다음 시점의 입력으로 들어가는 구조는 이미 Next-Token Prediction이다.
+        <span class="src">원 논문 Figure 1 캡처 — Sutskever et al., 2014, <i>Sequence to Sequence Learning with Neural Networks</i>, p.2</span></figcaption>
+</figure>
+
+<p>
+    이 모델은 WMT&rsquo;14 영어→프랑스어 번역에서 BLEU 34.81을 기록하며 통계 기반 번역 시스템을 넘어섰다. 하지만 구조적 한계도 분명했다.
+    입력 문장이 아무리 길어도 Decoder가 볼 수 있는 것은 <b>Encoder의 마지막 hidden state 하나</b>뿐이다. 20단어 문장과 60단어 문장이 같은 크기의 벡터로 압축된다.
+    실제로 Sutskever 등은 입력 문장을 <em>거꾸로</em> 넣는 트릭이 성능을 크게 올린다는 것을 발견했는데, 이는 입력의 앞부분과 출력의 앞부분 사이 거리를 좁혀 주기 때문이었다. 정보가 &ldquo;멀리&rdquo; 전달되기 어렵다는 신호였다.
+</p>
+
+<h3 id="alignment"><a href="#alignment">Attention: 정렬을 학습하기</a></h3>
+
+<p>
+    Bahdanau, Cho, Bengio는 이 병목을 정면으로 다뤘다<span class="cite" data-cite="bahdanau2014"></span>.
+    아이디어는 간단하다. Decoder가 \(t\)번째 단어를 만들 때 Encoder의 <em>모든</em> hidden state \(h_1, \dots, h_T\)를 보게 하고, 그중 어디를 얼마나 볼지를 가중치 \(\alpha_{t,j}\)로 정하자는 것이다.
+</p>
+\[ c_t = \sum_{j=1}^{T} \alpha_{t,j}\, h_j, \qquad \alpha_{t,j} = \frac{\exp(e_{t,j})}{\sum_{k} \exp(e_{t,k})}, \qquad e_{t,j} = a(s_{t-1}, h_j) \]
+<p>
+    여기서 \(a\)는 &ldquo;현재 Decoder 상태 \(s_{t-1}\)와 입력 위치 \(j\)가 얼마나 관련 있는가&rdquo;를 점수로 매기는 작은 신경망이다.
+    점수를 Softmax(소프트맥스)로 정규화하면 합이 1인 가중치가 되고, 이 가중치로 Encoder 상태들을 섞은 것이 문맥 벡터 \(c_t\)다.
+    이것이 Attention의 원형이다. 놀라운 점은 이 가중치를 시각화하면 모델이 <em>스스로</em> 단어 간 정렬(alignment)을 배운다는 것이었다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture-row two-uneven">
+        <div class="capture"><img src="paper-figures/bahdanau-fig1.png" alt="Bahdanau Figure 1"></div>
+        <div class="capture"><img src="paper-figures/bahdanau-fig3.png" alt="Bahdanau Figure 3"></div>
+    </div>
+    <figcaption><span class="fignum"></span>(왼쪽) Bahdanau Attention의 구조: 양방향 RNN의 모든 상태 \(h_j\)에 가중치 \(\alpha_{t,j}\)를 곱해 더한다. (오른쪽) 학습된 \(\alpha_{t,j}\)를 그린 정렬 행렬. 프랑스어 &ldquo;zone économique européenne&rdquo;가 영어 &ldquo;European Economic Area&rdquo;와 <em>역순</em>으로 정렬되는 것을 모델이 스스로 찾아냈다.
+        <span class="src">원 논문 Figure 1, Figure 3 캡처 — Bahdanau et al., 2014, <i>Neural Machine Translation by Jointly Learning to Align and Translate</i>, p.3, p.6</span></figcaption>
+</figure>
+
+<p>
+    이후 Luong 등은 점수 함수 \(a\)를 신경망 대신 내적(dot product)으로 단순화해도 잘 동작함을 보였다<span class="cite" data-cite="luong2015"></span>. 이 &ldquo;내적으로 관련도를 잰다&rdquo;는 선택이 2년 뒤 Transformer의 핵심이 된다.
+</p>
+
+<h3 id="aiayn"><a href="#aiayn">Attention Is All You Need</a></h3>
+
+<p>
+    2017년까지 Attention은 RNN을 <em>보조</em>하는 장치였다. RNN은 토큰을 하나씩 순서대로 처리해야 하므로 GPU에서 병렬화가 어렵고, 먼 거리의 의존성은 여전히 많은 단계를 거쳐야 전달된다.
+    Google(구글)의 Vaswani 등은 질문을 뒤집었다. <em>Attention이 이미 모든 위치를 직접 볼 수 있다면, 순환 구조가 왜 필요한가?</em><span class="cite" data-cite="vaswani2017"></span>
+</p>
+<p>
+    그렇게 만들어진 Transformer는 RNN도 CNN도 없이 Attention과 위치별 Feed-Forward 층만으로 구성된다. 입력 문장 안의 토큰들이 서로를 바라보는 <b>Self-Attention(셀프 어텐션)</b>이 핵심이며,
+    순서 정보는 Positional Encoding(위치 인코딩)으로 따로 더해 준다. Encoder와 Decoder는 각각 동일한 층을 \(N=6\)번 쌓은 구조다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture" style="max-width: 400px;"><img src="paper-figures/transformer-fig1.png" alt="Transformer Figure 1"></div>
+    <figcaption><span class="fignum"></span>원래의 Transformer. 왼쪽이 Encoder, 오른쪽이 Decoder다. Decoder의 첫 번째 Attention에 붙은 <b>Masked</b>라는 단어와 맨 아래의 <b>Outputs (shifted right)</b>를 기억해 두자. GPT 계열은 이 오른쪽 절반에서 Encoder와 연결된 가운데 Attention을 떼어낸 구조다.
+        <span class="src">원 논문 Figure 1 캡처 — Vaswani et al., 2017, <i>Attention Is All You Need</i>, p.3</span></figcaption>
+</figure>
+
+<p>
+    성능도 압도적이었다. WMT 2014 영어→독일어에서 28.4 BLEU로 기존 최고 기록(앙상블 포함)을 2 BLEU 이상 넘었고, 학습 비용은 기존 모델들의 일부에 불과했다. Base 모델은 P100 GPU 8장으로 12시간, Big 모델도 3.5일이면 충분했다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/transformer-table2.png" alt="Transformer Table 2"></div>
+    <figcaption><span class="fignum"></span>Transformer의 번역 성능과 학습 비용(FLOPs). 맨 아래 두 줄이 Transformer다. 성능보다 더 중요한 열은 오른쪽의 <b>Training Cost</b>다. 병렬화가 쉬운 구조는 같은 예산으로 더 큰 모델과 더 많은 데이터를 쓸 수 있다는 뜻이고, 이것이 이후 &ldquo;규모&rdquo;의 시대를 여는 열쇠가 된다.
+        <span class="src">원 논문 Table 2 캡처 — Vaswani et al., 2017, p.8</span></figcaption>
+</figure>
+
+<hr>
+
+<h2 id="part2"><a href="#part2">Part 2: Query, Key, Value의 해부</a></h2>
+
+<p>
+    이제 Transformer의 내부로 들어가 보자. 여기서부터는 원래의 Encoder–Decoder가 아니라, 이 글의 주인공인 GPT-2가 사용하는 <b>Decoder-only</b> Block을 기준으로 설명한다.
+    큰 그림은 간단하다. 텍스트를 숫자 벡터로 바꾸고(Embedding), 벡터들이 서로 정보를 주고받게 하고(Attention), 각 벡터를 개별적으로 가공한 뒤(MLP), 이 과정을 여러 층 반복해 마지막에 다음 토큰의 확률을 읽어낸다.
+</p>
+
+<h3 id="embedding"><a href="#embedding">Token과 Embedding</a></h3>
+
+<p>
+    모델은 문자를 직접 다루지 않는다. 먼저 Tokenizer(토크나이저)가 텍스트를 Token(토큰) 단위로 쪼개고, 각 토큰을 정수 ID로 바꾼다. GPT-2의 어휘 크기는 50,257개다(<a href="#webtext">Part 4</a>에서 자세히 다룬다).
+    각 ID는 Embedding(임베딩) 행렬 \(W_E \in \mathbb{R}^{|V| \times d}\)의 한 행을 꺼내 \(d\)차원 벡터가 된다. GPT-2 Small에서 \(d = 768\)이다.
+</p>
+<p>
+    Attention은 그 자체로는 순서를 구분하지 못한다(입력 순서를 바꿔도 같은 결과가 나온다). 그래서 위치 정보를 더해 줘야 한다.
+    원래 Transformer는 사인·코사인 함수로 만든 고정 Positional Encoding을 썼지만, GPT-2는 위치마다 학습 가능한 벡터 \(W_P \in \mathbb{R}^{1024 \times d}\)를 두고 이를 더한다. 그래서 GPT-2는 최대 1,024개 토큰까지만 볼 수 있다.
+</p>
+\[ x^{(0)}_i = W_E[\,\text{token}_i\,] + W_P[\,i\,] \]
+<p>
+    이렇게 만들어진 벡터 \(x^{(0)}_i\)가 각 위치의 <b>Residual Stream</b>의 시작점이다. 이후의 모든 층은 이 스트림을 읽고, 무언가를 계산해, 다시 더해 넣는다.
+</p>
+
+<h3 id="qkv"><a href="#qkv">QKV: 미분 가능한 검색</a></h3>
+
+<p>
+    Self-Attention의 핵심 질문은 &ldquo;위치 \(i\)의 토큰은 앞선 토큰 중 <em>어디서</em> 정보를 가져와야 하는가?&rdquo;이다. Transformer는 이를 검색 시스템에 비유할 수 있는 세 개의 벡터로 푼다.
+</p>
+<ul>
+    <li><b style="color: var(--q)">Query(쿼리)</b> \(q_i = x_i W_Q\): &ldquo;나는 지금 이런 정보를 찾고 있다.&rdquo;</li>
+    <li><b style="color: var(--k)">Key(키)</b> \(k_j = x_j W_K\): &ldquo;나는 이런 정보를 가지고 있다&rdquo;는 일종의 색인.</li>
+    <li><b style="color: var(--v)">Value(밸류)</b> \(v_j = x_j W_V\): 실제로 전달될 내용.</li>
+</ul>
+<p>
+    Query와 Key의 내적 \(q_i \cdot k_j\)가 &ldquo;관련도 점수&rdquo;가 되고, 이를 Softmax로 정규화한 가중치로 Value들을 섞는다. 행렬로 쓰면 Transformer 논문의 식 (1)이다.
+</p>
+\[ \text{Attention}(Q, K, V) = \text{softmax}\!\left( \frac{QK^\top}{\sqrt{d_k}} + M \right) V \]
+<p>
+    일반적인 검색은 가장 잘 맞는 하나를 고르지만(hard lookup), Attention은 모든 항목을 점수에 비례해 섞는다(soft lookup). 그래서 전체가 미분 가능하고, \(W_Q, W_K, W_V\)를 경사하강법으로 학습할 수 있다.
+    \(\sqrt{d_k}\)로 나누는 이유는 차원이 커질수록 내적의 분산이 \(d_k\)에 비례해 커져서 Softmax가 한쪽으로 쏠리고 기울기가 사라지는 것을 막기 위해서다. \(M\)은 다음 절에서 설명할 Causal Mask다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/transformer-fig2.png" alt="Transformer Figure 2"></div>
+    <figcaption><span class="fignum"></span>Scaled Dot-Product Attention(왼쪽)과 Multi-Head Attention(오른쪽). 왼쪽 그림의 MatMul → Scale → Mask → SoftMax → MatMul 순서가 아래 인터랙티브 그림의 다섯 단계와 정확히 대응한다.
+        <span class="src">원 논문 Figure 2 캡처 — Vaswani et al., 2017, p.4</span></figcaption>
+</figure>
+
+<p>
+    아래 그림에서 이 다섯 단계를 직접 따라가 보자. &ldquo;The cat sat on the&rdquo;라는 다섯 토큰에 대해 \(d_k = 4\)인 작은 Query, Key, Value를 만들어 두었다. 단계 버튼을 누르거나, 점수 행렬의 칸에 마우스를 올리면 그 값이 어떻게 계산되는지 볼 수 있다.
+</p>
+
+<figure class="figure l-page" id="fig-attn">
+    <div class="viz-head"><span class="pill">Interactive</span> Scaled Dot-Product Attention, 한 단계씩</div>
+    <div id="attn-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>Self-Attention의 계산 과정. 각 행은 Query 토큰(정보를 가져가는 쪽), 각 열은 Key 토큰(정보를 내주는 쪽)이다. Mask 단계에서 대각선 위쪽(미래)이 지워지고, Softmax 이후 각 행의 합은 1이 된다. 마지막 단계에서 이 가중치로 Value 벡터들을 섞은 결과가 각 위치의 출력이다. 값은 설명을 위한 예시다.</figcaption>
+</figure>
+
+<h3 id="multihead"><a href="#multihead">Causal Mask와 Multi-Head</a></h3>
+
+<p>
+    <b>Causal Mask.</b> 언어 모델은 위치 \(i\)에서 다음 토큰 \(x_{i+1}\)을 예측해야 하므로, 위치 \(i\)가 자기보다 뒤에 있는 토큰을 보면 &ldquo;정답을 엿보는&rdquo; 셈이 된다.
+    그래서 \(j &gt; i\)인 칸의 점수에 \(-\infty\)를 더해 Softmax 이후 가중치가 0이 되게 한다. 위 그림의 <i>③ Mask</i> 단계가 이것이다.
+    이 마스크 덕분에 길이 \(n\)인 문장 하나로 \(n\)개의 예측 문제를 <em>동시에</em> 학습할 수 있다. 이 성질은 <a href="#why-ntp">Part 3</a>에서 다시 중요하게 등장한다.
+</p>
+<p>
+    <b>Multi-Head.</b> 한 번의 Attention은 각 위치에서 하나의 가중 평균만 만든다. 하지만 한 토큰은 동시에 여러 종류의 정보를 필요로 한다. 바로 앞 단어, 문장의 주어, 앞서 나온 같은 이름 등.
+    그래서 Transformer는 \(d\)차원을 \(h\)개로 나눠 \(h\)개의 독립적인 Attention(Head)을 병렬로 돌리고, 결과를 이어 붙인 뒤 \(W_O\)로 다시 섞는다. GPT-2 Small은 \(h=12\), Head당 \(d_k = 768/12 = 64\)다.
+</p>
+\[ \text{MultiHead}(X) = \text{Concat}(\text{head}_1, \dots, \text{head}_h)\, W_O, \qquad \text{head}_m = \text{Attention}(XW_Q^{(m)}, XW_K^{(m)}, XW_V^{(m)}) \]
+<p>
+    학습된 모델의 Head들을 들여다보면 실제로 역할이 나뉘어 있다. 해석 가능성 연구는 GPT-2 Small에서 바로 앞 토큰을 보는 Previous-Token Head, 같은 토큰이 앞서 나왔는지 찾는 Duplicate-Token Head,
+    &ldquo;A B … A&rdquo; 패턴에서 B를 예측하게 해 주는 Induction Head(인덕션 헤드) 등을 찾아냈다<span class="cite" data-cite="elhage2021,olsson2022,wang2022"></span>.
+    아래 그림은 이런 Head들이 만드는 전형적인 패턴을 예시로 보여준다.
+</p>
+
+<figure class="figure l-page" id="fig-heads">
+    <div class="viz-head"><span class="pill">Interactive</span> 서로 다른 Head, 서로 다른 Attention 패턴</div>
+    <div id="heads-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>IOI(Indirect Object Identification) 과제의 문장 &ldquo;When Mary and John went to the store, John gave a drink to&rdquo;에서 Head 종류별로 나타나는 전형적인 Attention 패턴. 왼쪽 열의 토큰(Query)에 마우스를 올리면 그 토큰이 어디를 보는지만 표시된다. 패턴은 Wang et al. (2022)와 Olsson et al. (2022)가 보고한 Head 유형을 단순화해 직접 만든 예시로, 실제 GPT-2 가중치에서 뽑은 값이 아니다.</figcaption>
+</figure>
+
+<p>
+    마지막 &ldquo;to&rdquo; 위치에서 Name Mover Head가 &ldquo;Mary&rdquo;를 강하게 바라보는 것에 주목하자. 모델이 다음 토큰으로 &ldquo;Mary&rdquo;를 예측하려면, 어떤 Head는 이름들을 찾고(Duplicate), 어떤 Head는 반복된 이름(John)을 억제하고, 어떤 Head는 남은 이름을 출력 쪽으로 옮겨야 한다.
+    이렇게 여러 Head와 층이 협력해 하나의 &ldquo;회로(circuit)&rdquo;를 이룬다는 것이 GPT-2 Small을 대상으로 한 해석 가능성 연구의 핵심 발견이었다.
+</p>
+
+<h3 id="block"><a href="#block">Block의 나머지: Residual, LayerNorm, MLP</a></h3>
+
+<p>
+    Attention은 토큰 <em>사이</em>에서 정보를 옮기는 연산이다. Transformer Block에는 이를 보완하는 세 가지 부품이 더 있다.
+</p>
+<ul>
+    <li><b>MLP(다층 퍼셉트론)</b>: 각 위치의 벡터를 독립적으로 \(d \to 4d \to d\)로 변환한다. GPT-2는 활성화 함수로 GELU<span class="cite" data-cite="hendrycks2016"></span>를 쓴다. 파라미터의 약 2/3가 여기에 있으며, 사실 지식의 상당 부분이 MLP에 저장된다고 알려져 있다.</li>
+    <li><b>Residual Connection(잔차 연결)</b><span class="cite" data-cite="he2015"></span>: 각 부품의 출력을 입력에 <em>더한다</em>. 그래서 Block을 거쳐도 원래 정보가 사라지지 않고, 각 층은 &ldquo;수정 사항&rdquo;만 써 넣는다. Elhage 등은 이 흐름을 모든 층이 읽고 쓰는 공용 통로, 즉 Residual Stream이라고 불렀다<span class="cite" data-cite="elhage2021"></span>.</li>
+    <li><b>Layer Normalization(층 정규화)</b><span class="cite" data-cite="ba2016"></span>: 벡터의 평균과 분산을 정규화해 학습을 안정시킨다. GPT-2는 이를 각 부품의 <em>앞</em>에 두는 Pre-LN 구조를 택했다.</li>
+</ul>
+\[ x \leftarrow x + \text{Attn}(\text{LN}_1(x)), \qquad x \leftarrow x + \text{MLP}(\text{LN}_2(x)) \]
+
+<figure class="figure l-page" id="fig-block">
+    <div class="viz-head"><span class="pill">Interactive</span> GPT-2 Transformer Block (Pre-LN)</div>
+    <div id="block-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>GPT-2 Block 하나의 구조. 가운데 굵은 세로선이 Residual Stream이다. 각 부품에 마우스를 올리면 역할과 GPT-2 Small 기준 텐서 크기가 표시된다. 오른쪽 토글로 원래 Transformer의 Post-LN 구조와 비교해 볼 수 있다.</figcaption>
+</figure>
+
+<p>
+    Post-LN(원래 Transformer)에서는 정규화가 Residual 덧셈 <em>뒤</em>에 있어서 Residual Stream 자체가 매 층마다 정규화된다. 층을 깊게 쌓으면 기울기가 불안정해지고, 학습률 warm-up에 매우 민감해진다.
+    Pre-LN은 정규화를 각 부품의 입력 쪽으로 옮겨, Residual Stream이 아무런 방해 없이 처음부터 끝까지 이어지게 한다. 이 차이가 깊은 모델의 학습을 훨씬 안정적으로 만든다는 것은 이후 이론적으로도 분석되었고<span class="cite" data-cite="xiong2020"></span>, 지금은 거의 모든 LLM이 Pre-Norm 계열을 쓴다.
+</p>
+
+<hr>
+
+<h2 id="part3"><a href="#part3">Part 3: 번역기에서 언어 모델로</a></h2>
+
+<p>
+    2017년의 Transformer는 번역기였다. 영어 문장(입력)과 독일어 문장(출력)이 쌍으로 있는, 사람이 만든 병렬 말뭉치가 필요했다.
+    그런데 2018년 무렵, 연구자들은 질문을 바꾸기 시작했다. <em>정답 레이블이 없는 텍스트 그 자체로 먼저 학습시킨 뒤, 나중에 과제에 맞게 조정하면 어떨까?</em>
+    ULMFiT<span class="cite" data-cite="howard2018"></span>와 ELMo<span class="cite" data-cite="peters2018"></span>가 LSTM으로 이 방향의 가능성을 보였고, 같은 해 OpenAI와 Google이 각각 Transformer로 이 질문에 답했다.
+</p>
+
+<h3 id="gpt1"><a href="#gpt1">GPT-1과 Pre-Training의 등장</a></h3>
+
+<p>
+    2018년 6월의 GPT(Generative Pre-Training, 이하 GPT-1)<span class="cite" data-cite="radford2018"></span>는 두 단계로 학습했다.
+    먼저 7,000권 이상의 미출간 도서로 이루어진 BooksCorpus에서 Transformer Decoder를 <b>Next-Token Prediction</b>으로 Pre-Training하고, 그다음 각 과제(분류, 함의, 유사도, 객관식 질의응답)의 레이블 데이터로 Fine-tuning(미세조정)했다.
+    핵심은 과제마다 모델 구조를 새로 설계하지 않고, <b>입력의 형태만 바꿔</b> 같은 모델에 넣었다는 점이다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/gpt1-fig1.png" alt="GPT-1 Figure 1"></div>
+    <figcaption><span class="fignum"></span>GPT-1의 구조(왼쪽)와 과제별 입력 변환(오른쪽). 왼쪽은 12층의 Masked Self-Attention Decoder로, 사실상 Transformer의 오른쪽 절반에서 Encoder–Decoder Attention을 뺀 것이다. 오른쪽은 모든 과제를 &ldquo;하나의 토큰 시퀀스&rdquo;로 바꾸는 방법을 보여준다. 이 생각을 끝까지 밀어붙인 것이 GPT-2다.
+        <span class="src">원 논문 Figure 1 캡처 — Radford et al., 2018, <i>Improving Language Understanding by Generative Pre-Training</i>, p.4</span></figcaption>
+</figure>
+
+<h3 id="families"><a href="#families">Encoder, Decoder, 그리고 Mask</a></h3>
+
+<p>
+    GPT-1이 나오고 몇 달 뒤, Google의 BERT<span class="cite" data-cite="devlin2018"></span>는 다른 선택을 했다. Decoder 대신 Encoder만 쓰고, 문장 중간의 단어를 가린 뒤 양쪽 문맥을 모두 보고 맞히게 하는 Masked Language Modeling으로 Pre-Training했다.
+    양방향 문맥을 쓸 수 있으니 문장 <em>이해</em> 과제에서는 BERT가 GPT-1을 크게 앞섰다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/bert-fig3.png" alt="BERT Figure 3"></div>
+    <figcaption><span class="fignum"></span>BERT, OpenAI GPT, ELMo의 Pre-Training 구조 비교. 차이는 화살표의 방향이다. BERT의 각 층은 좌우 모든 토큰을 보고, GPT는 왼쪽(과거)만 본다.
+        <span class="src">원 논문 Figure 3 캡처 — Devlin et al., 2018, <i>BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</i>, p.13</span></figcaption>
+</figure>
+
+<p>
+    결국 세 계열(Encoder-only, Encoder–Decoder, Decoder-only)의 차이는 <b>Attention Mask의 모양</b>으로 정리할 수 있다. 이 관점을 가장 깔끔하게 정리한 것은 이후 Google의 T5 논문이다<span class="cite" data-cite="raffel2019"></span>.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture-row">
+        <div class="capture"><img src="paper-figures/t5-fig3.png" alt="T5 Figure 3"></div>
+        <div class="capture"><img src="paper-figures/t5-fig4.png" alt="T5 Figure 4"></div>
+    </div>
+    <figcaption><span class="fignum"></span>(위) 세 가지 Attention Mask 패턴. Fully-visible은 BERT와 Encoder, Causal은 GPT 계열의 Decoder, Causal with prefix는 입력 부분만 양방향으로 보는 Prefix LM이다. (아래) 각 Mask를 쓰는 세 가지 구조. 가운데 &ldquo;Language model&rdquo;이 GPT-2의 구조다.
+        <span class="src">원 논문 Figure 3, Figure 4 캡처 — Raffel et al., 2019, <i>Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer</i>, p.16–17</span></figcaption>
+</figure>
+
+<p>
+    T5의 실험에서 단순 비교로는 Encoder–Decoder가 Decoder-only보다 약간 나았다. 그런데도 왜 오늘날의 LLM은 거의 모두 Decoder-only일까? 답은 성능 한 줄이 아니라 <b>학습 신호의 밀도</b>, <b>구조의 단순함</b>, <b>생성과의 일치</b>에 있다.
+</p>
+
+<h3 id="why-ntp"><a href="#why-ntp">왜 Next-Token Prediction인가</a></h3>
+
+<p>
+    Next-Token Prediction의 학습 목표는 각 위치에서 정답 다음 토큰에 모델이 부여한 확률의 음의 로그를 평균한 것, 즉 Cross-Entropy(교차 엔트로피)다.
+</p>
+\[ \mathcal{L}(\theta) = -\frac{1}{n} \sum_{t=1}^{n} \log p_\theta(x_t \mid x_{&lt;t}) \]
+<p>이 단순한 목표가 가진 성질들을 하나씩 짚어 보자.</p>
+<ol>
+    <li><b>레이블이 필요 없다.</b> 텍스트 자체가 정답이다. 인터넷에 있는 거의 모든 텍스트가 학습 데이터가 될 수 있고, 이것이 Self-supervised Learning(자기지도 학습)의 힘이다.</li>
+    <li><b>모든 토큰이 학습 신호다.</b> BERT는 보통 입력의 15%만 가려서 맞히지만, Causal LM은 문장의 <em>모든</em> 위치에서 예측을 한다. Causal Mask 덕분에 이 \(n\)개의 예측이 한 번의 forward pass로 병렬 계산된다(Teacher Forcing, 교사 강요).</li>
+    <li><b>학습과 사용이 같다.</b> 학습할 때 하는 일(다음 토큰 예측)이 생성할 때 하는 일과 정확히 같다. 별도의 출력 헤드나 과제별 구조가 필요 없다.</li>
+    <li><b>모든 과제를 담을 수 있다.</b> 번역, 요약, 질의응답, 코드 작성 모두 &ldquo;어떤 텍스트 뒤에 이어질 텍스트&rdquo;로 표현할 수 있다. 이것이 GPT-2 논문의 핵심 주장이다.</li>
+</ol>
+
+<figure class="figure l-page" id="fig-loss">
+    <div class="viz-head"><span class="pill">Interactive</span> 한 문장 = n개의 학습 예제</div>
+    <div id="loss-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>Teacher Forcing으로 학습하는 Causal LM. 입력 시퀀스를 한 칸 밀어 정답(target)을 만들고, 모든 위치에서 동시에 다음 토큰을 예측한다. 위치에 마우스를 올리면 그 위치에서 모델이 볼 수 있는 문맥(Causal Mask)과 손실 \(-\log p\)가 표시된다. 슬라이더로 &ldquo;학습 진행도&rdquo;를 바꾸면 각 위치의 확률과 평균 손실이 어떻게 변하는지 볼 수 있다. 확률 값은 예시다.</figcaption>
+</figure>
+
+<p>
+    위 그림에서 &ldquo;The&rdquo; 다음에 &ldquo;cat&rdquo;이 올 확률은 학습이 끝나도 크게 오르지 않는다. 문맥이 부족하면 다음 토큰은 본질적으로 불확실하다. 반면 &ldquo;sat on the&rdquo; 다음의 &ldquo;mat&rdquo;은 꽤 확신할 수 있다.
+    이처럼 Next-Token Prediction의 손실을 줄이려면 모델은 문법, 사실, 상식, 추론을 점점 더 많이 내면화해야 한다. 다음 토큰을 정확히 맞히려면 결국 그 텍스트를 만든 세계를 모델링해야 하기 때문이다.
+</p>
+
+<hr>
+
+<h2 id="part4"><a href="#part4">Part 4: GPT-2</a></h2>
+
+<p>
+    2019년 2월, OpenAI는 GPT-2를 발표했다<span class="cite" data-cite="radford2019"></span>. 논문 제목은 이 모델이 하려는 말을 그대로 담고 있다. <i>Language Models are Unsupervised Multitask Learners.</i>
+    구조적으로 GPT-2는 GPT-1과 거의 같다. 바뀐 것은 데이터, 규모, 그리고 <b>Fine-tuning 없이 평가한다</b>는 관점이었다.
+</p>
+
+<h3 id="webtext"><a href="#webtext">WebText와 Byte-level BPE</a></h3>
+
+<p>
+    <b>WebText(웹텍스트).</b> 당시 흔히 쓰이던 Common Crawl은 양은 많지만 품질이 낮았다. OpenAI는 대신 사람이 한 번 걸러낸 링크를 모으는 방식을 택했다.
+    Reddit에서 karma 3 이상을 받은 게시물의 외부 링크 약 4,500만 개를 모으고, 중복 제거와 휴리스틱 정제를 거쳐 약 800만 개 문서, 40GB의 텍스트를 만들었다.
+    평가 데이터와의 중복을 피하기 위해 Wikipedia 문서는 모두 제외했다. 데이터 품질을 &ldquo;사람의 선택&rdquo;이라는 간접 신호로 확보하려 한 이 시도는, 이 시리즈의 마지막 글에서 다룰 데이터 선정 전략의 출발점이기도 하다.
+</p>
+<p>
+    <b>Byte-level BPE(바이트 단위 BPE).</b> 어휘를 단어 단위로 만들면 처음 보는 단어를 처리할 수 없고, 문자 단위로 만들면 시퀀스가 너무 길어진다.
+    BPE(Byte Pair Encoding)<span class="cite" data-cite="sennrich2015"></span>는 자주 함께 나오는 기호 쌍을 반복적으로 병합해 그 중간을 찾는다.
+    GPT-2는 이를 유니코드 문자가 아닌 <b>바이트</b> 위에서 수행했다. 기본 어휘가 256개의 바이트이므로 어떤 문자열이든 표현할 수 있고 <code>&lt;UNK&gt;</code> 토큰이 사라진다.
+    여기에 <code>dog.</code>, <code>dog!</code>, <code>dog?</code> 같은 변형이 어휘를 낭비하지 않도록 서로 다른 문자 범주 사이의 병합을 막는 규칙을 더해, 최종 어휘 50,257개를 만들었다.
+</p>
+
+<h3 id="gpt2-arch"><a href="#gpt2-arch">아키텍처와 파라미터</a></h3>
+
+<p>
+    GPT-2 논문은 GPT-1 대비 다음의 변경을 명시한다. (1) Layer Normalization을 각 sub-block의 입력 쪽으로 옮겼고(Pre-LN), (2) 마지막 Block 뒤에 LayerNorm을 하나 더 두었으며,
+    (3) Residual 경로의 출력 가중치를 초기화할 때 \(1/\sqrt{N}\)(\(N\)은 Residual 층 수)로 줄였다. 또한 문맥 길이를 512에서 1,024로, 배치 크기를 512로 늘렸다.
+    네 가지 크기의 모델을 학습했고, 가장 큰 모델은 15억 개의 파라미터를 가졌다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture" style="max-width: 340px;"><img src="paper-figures/gpt2-table2.png" alt="GPT-2 Table 2"></div>
+    <figcaption><span class="fignum"></span>GPT-2의 네 가지 모델 크기. 가장 작은 모델은 GPT-1, 두 번째 모델은 BERT-Large와 같은 크기다.<span class="fn">논문에 표기된 117M과 345M은 이후 OpenAI가 공개한 코드 기준 124M과 355M으로 정정되었다. 762M과 1542M도 실제 파라미터 수는 각각 약 774M, 1.56B다. 아래 계산기의 수치가 이 실제 값이다.</span>
+        <span class="src">원 논문 Table 2 캡처 — Radford et al., 2019, <i>Language Models are Unsupervised Multitask Learners</i>, p.4</span></figcaption>
+</figure>
+
+<p>
+    이 파라미터는 어디에 있을까? 아래 계산기는 GPT-2의 실제 구조에서 각 부품의 파라미터 수를 정확히 계산한다. Token Embedding 행렬은 출력층(unembedding)과 가중치를 공유(weight tying)<span class="cite" data-cite="press2017"></span>하므로 한 번만 센다.
+</p>
+
+<figure class="figure l-page" id="fig-params">
+    <div class="viz-head"><span class="pill">Interactive</span> GPT-2 파라미터 계산기</div>
+    <div id="params-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>GPT-2 네 가지 크기의 파라미터 구성. Block 하나는 Attention \(4d^2 + 4d\), MLP \(8d^2 + 5d\), LayerNorm \(4d\)개의 파라미터를 가진다. 모델이 커질수록 Embedding의 비중은 줄고 Block(특히 MLP)의 비중이 커진다. 이 계산은 GPT-2의 공개 구조에서 정확히 유도한 값이다.</figcaption>
+</figure>
+
+<h3 id="zeroshot"><a href="#zeroshot">Zero-shot: 과제를 텍스트로 묻기</a></h3>
+
+<p>
+    GPT-2 논문의 진짜 기여는 평가 방식에 있다. 일반적인 시스템은 \(p(\text{output} \mid \text{input})\)을 학습한다. 하지만 하나의 모델이 여러 과제를 하려면 \(p(\text{output} \mid \text{input}, \text{task})\)를 모델링해야 한다.
+    McCann 등의 decaNLP<span class="cite" data-cite="mccann2018"></span>가 보였듯, 과제 자체도 텍스트로 표현할 수 있다. 예를 들어 번역은 <code>(translate to french, english text, french text)</code>라는 시퀀스가 된다.
+</p>
+<p>
+    GPT-2의 가설은 이것이다. <em>충분히 크고 다양한 텍스트로 학습한 언어 모델은, 그 텍스트 안에 자연스럽게 등장하는 과제 시연들로부터 과제를 수행하는 법을 스스로 배운다.</em>
+    그래서 GPT-2는 어떤 과제에도 Fine-tuning하지 않고, 과제를 프롬프트로 바꿔 묻기만 했다. 요약은 기사 뒤에 <code>TL;DR:</code>을 붙였고, 번역은 <code>english sentence = french sentence</code> 형태의 예시 뒤에 새 문장을 붙였다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/gpt2-fig1.png" alt="GPT-2 Figure 1"></div>
+    <figcaption><span class="fignum"></span>모델 크기에 따른 Zero-shot 성능. 네 과제 모두에서 파라미터가 늘수록 성능이 꾸준히 오른다. 절대 성능은 아직 지도학습 모델(점선)에 못 미치는 과제가 많지만, 곡선이 꺾이지 않았다는 점이 중요했다.
+        <span class="src">원 논문 Figure 1 캡처 — Radford et al., 2019, p.2</span></figcaption>
+</figure>
+
+<p>
+    결과는 엇갈리면서도 의미심장했다. 독해(CoQA)에서는 12만 7천 개 이상의 학습 예제를 쓴 기존 시스템 4개 중 3개와 대등하거나 앞서는 55 F1을 기록했다.
+    반면 번역(WMT14 영→불 5 BLEU)과 요약은 아직 실용 수준과 거리가 멀었고, Natural Questions에서는 약 4%의 질문만 맞혔다. 그러나 언어 모델링 자체에서는 Zero-shot으로 8개 데이터셋 중 7개에서 당시 최고 기록을 넘었다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/gpt2-table3.png" alt="GPT-2 Table 3"></div>
+    <figcaption><span class="fignum"></span>언어 모델링 벤치마크의 Zero-shot 결과. 굵은 글씨가 당시 최고 기록(SOTA)을 넘은 값이다. 특히 긴 문맥을 이해해야 마지막 단어를 맞힐 수 있는 LAMBADA에서 Perplexity(퍼플렉서티)가 99.8에서 8.63으로 떨어졌다. 유일하게 못 넘은 1BW(One Billion Word)는 문장 순서를 섞어 긴 문맥 구조가 사라진 데이터셋이다.
+        <span class="src">원 논문 Table 3 캡처 — Radford et al., 2019, p.5</span></figcaption>
+</figure>
+
+<p>
+    논문의 마지막 관찰도 중요하다. 가장 큰 1.5B 모델조차 WebText에 대해 <b>여전히 underfit</b> 상태였고, 학습을 더 할수록 성능이 계속 좋아졌다. 즉 모델과 데이터를 더 키울 여지가 남아 있었다. 이 관찰이 다음 글의 주제인 Scaling Law로 곧장 이어진다.
+</p>
+
+<h3 id="sampling"><a href="#sampling">생성: Temperature와 Top-k</a></h3>
+
+<p>
+    모델의 마지막 층은 어휘 크기만큼의 점수, 즉 Logit(로짓)을 출력하고, Softmax가 이를 확률로 바꾼다. 텍스트를 생성하려면 이 분포에서 토큰을 하나 고르고, 그 토큰을 입력 끝에 붙여 다시 모델에 넣는 과정을 반복한다(autoregressive generation).
+    이때 &ldquo;어떻게 고를지&rdquo;가 생성 결과의 성격을 크게 바꾼다.
+</p>
+<ul>
+    <li><b>Temperature(온도)</b> \(T\): Logit을 \(T\)로 나눈 뒤 Softmax한다. \(T &lt; 1\)이면 분포가 뾰족해져 보수적인 선택을, \(T &gt; 1\)이면 평평해져 다양한(때로는 엉뚱한) 선택을 한다.</li>
+    <li><b>Top-k Sampling</b><span class="cite" data-cite="fan2018"></span>: 확률 상위 \(k\)개만 남기고 나머지를 버린 뒤 다시 정규화한다. GPT-2 논문의 생성 예시들은 Top-k(\(k=40\))로 만들어졌다. 이후 누적 확률 기준으로 자르는 Top-p(nucleus) Sampling도 널리 쓰인다<span class="cite" data-cite="holtzman2019"></span>.</li>
+</ul>
+
+<figure class="figure l-page" id="fig-sampling">
+    <div class="viz-head"><span class="pill">Interactive</span> Logit에서 다음 토큰까지</div>
+    <div id="sampling-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>&ldquo;The cat sat on the&rdquo; 다음 토큰의 확률 분포. Temperature와 Top-k를 조절해 분포가 어떻게 변하는지 보고, Sample 버튼으로 실제로 토큰을 뽑아 보자. 회색 막대는 Top-k에서 제외된 후보다. Logit 값은 예시다.</figcaption>
+</figure>
+
+<hr>
+
+<h2 id="part5"><a href="#part5">Part 5: GPT-2가 바꾼 연구 생태계</a></h2>
+
+<p>
+    GPT-2가 남긴 영향은 기술 자체보다 더 넓었다. 크게 네 가지 흐름으로 정리할 수 있다.
+</p>
+
+<p>
+    <b>1. 공개 방식에 대한 논쟁.</b> OpenAI는 GPT-2가 가짜 뉴스나 스팸 생성에 악용될 수 있다는 우려로 처음에는 가장 작은 모델만 공개하고, 2019년 한 해 동안 355M, 774M, 그리고 11월에 1.5B 모델을 단계적으로 공개했다<span class="cite" data-cite="solaiman2019"></span>.
+    이 &ldquo;Staged Release(단계적 공개)&rdquo;는 당시 많은 비판과 논쟁을 불렀지만, AI 모델의 공개 범위와 시점을 연구 커뮤니티가 진지하게 논의하기 시작한 첫 사례가 되었다.
+</p>
+<p>
+    <b>2. 오픈 가중치와 재현의 문화.</b> 결국 모든 가중치가 공개되면서 GPT-2는 누구나 내려받아 실험할 수 있는 최초의 &ldquo;제대로 된&rdquo; 생성형 언어 모델이 되었다. Hugging Face(허깅페이스)의 Transformers 라이브러리<span class="cite" data-cite="wolf2019"></span>는 GPT-2를 몇 줄의 코드로 불러올 수 있게 했고,
+    이후 nanoGPT, llm.c 같은 교육용 재구현은 GPT-2 (124M)를 수십 달러 수준의 비용으로 처음부터 재현할 수 있음을 보였다<span class="cite" data-cite="karpathy2024"></span>. 지금도 GPT-2는 새로운 학습 기법을 검증하는 표준 베이스라인으로 쓰인다.
+</p>
+<p>
+    <b>3. 해석 가능성 연구의 모델 생물.</b> 작고, 공개되어 있고, 충분히 똑똑한 GPT-2 Small은 해석 가능성 연구의 초파리가 되었다. 중간 층의 Residual Stream을 Unembedding에 바로 통과시켜 &ldquo;모델이 각 층에서 무엇을 예측하고 있는지&rdquo; 보는 Logit Lens<span class="cite" data-cite="nostalgebraist2020"></span>,
+    In-Context Learning의 메커니즘으로서의 Induction Head<span class="cite" data-cite="olsson2022"></span>, 그리고 <a href="#fig-heads" class="figref"></a>에서 본 IOI 회로<span class="cite" data-cite="wang2022"></span>가 모두 GPT-2를 무대로 했다.
+</p>
+<p>
+    <b>4. &ldquo;모든 과제는 텍스트다&rdquo;라는 관점과 규모의 경쟁.</b> GPT-2의 Zero-shot 결과는 과제를 텍스트로 통일하는 관점을 강하게 밀어붙였다. 같은 해 T5는 모든 NLP 과제를 text-to-text로 바꿔 하나의 모델로 학습했고,
+    이듬해 Kaplan 등은 언어 모델의 손실이 모델 크기·데이터·연산량에 대해 멱법칙을 따른다는 Scaling Law를 발표했다<span class="cite" data-cite="kaplan2020"></span>. 그리고 GPT-3(175B)는 GPT-2의 Zero-shot을 Few-shot In-Context Learning으로 확장하며 &ldquo;규모가 곧 능력&rdquo;이라는 가설을 극적으로 보여주었다<span class="cite" data-cite="brown2020"></span>.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/t5-fig1.png" alt="T5 Figure 1"></div>
+    <figcaption><span class="fignum"></span>T5의 text-to-text 프레임워크. 번역, 문법성 판단, 유사도 회귀, 요약이 모두 &ldquo;텍스트를 넣고 텍스트를 받는&rdquo; 하나의 형식으로 통일된다. GPT-2가 Zero-shot 프롬프트로 보여준 아이디어를 학습 단계까지 체계화한 것이다.
+        <span class="src">원 논문 Figure 1 캡처 — Raffel et al., 2019, p.3</span></figcaption>
+</figure>
+
+<figure class="figure l-page" id="fig-timeline">
+    <div class="viz-head"><span class="pill">Interactive</span> Seq2Seq에서 GPT-3까지</div>
+    <div id="timeline-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>이 글에서 다룬 연구들의 연표. 점을 클릭하면 각 연구의 핵심 기여와 이 글에서의 위치가 표시된다. 색은 연구의 성격(구조, 학습 목표, 규모·생태계)을 나타낸다.</figcaption>
+</figure>
+
+<p>
+    마지막으로, GPT-2와 오늘날의 오픈 모델을 나란히 놓아 보자. 놀랍게도 뼈대는 그대로다. Decoder-only Transformer, Next-Token Prediction, Pre-Norm, Residual Stream.
+    달라진 것은 각 부품의 세부 설계와 규모다. 아래 표의 오른쪽 열에 있는 기법들이 이 시리즈의 <a href="../deepseek-v4-architecture/index.html">Part 4</a>와 <a href="../deepseek-v4-post-training/index.html">Part 5</a>에서 DeepSeek-V4를 통해 다룰 내용이다.
+</p>
+
+<table>
+    <thead>
+        <tr><th style="width: 22%">구성 요소</th><th style="width: 33%">GPT-2 (2019)</th><th>최근 오픈 모델의 일반적 선택</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>정규화</td><td>LayerNorm, Pre-LN</td><td>RMSNorm<span class="cite" data-cite="zhang2019"></span>, Pre-Norm</td></tr>
+        <tr><td>위치 정보</td><td>학습된 절대 위치 Embedding (최대 1,024)</td><td>RoPE<span class="cite" data-cite="su2021"></span> 및 문맥 길이 확장 기법 (128K 이상)</td></tr>
+        <tr><td>MLP 활성화</td><td>GELU, \(d \to 4d \to d\)</td><td>SwiGLU<span class="cite" data-cite="shazeer2020"></span> 등 Gated 구조</td></tr>
+        <tr><td>Attention</td><td>Multi-Head Attention (Head마다 독립 K, V)</td><td>GQA<span class="cite" data-cite="ainslie2023"></span>, MLA<span class="cite" data-cite="deepseek2024"></span> 등 KV Cache를 줄이는 변형</td></tr>
+        <tr><td>MLP 구조</td><td>Dense: 모든 토큰이 모든 파라미터 사용</td><td>Mixture-of-Experts(전문가 혼합)<span class="cite" data-cite="shazeer2017"></span>: 토큰마다 일부 Expert만 활성화</td></tr>
+        <tr><td>학습 데이터</td><td>WebText 40GB</td><td>수십조(10T+) 토큰 규모, 정교한 필터링과 데이터 혼합</td></tr>
+        <tr><td>학습 이후</td><td>없음 (Pre-Training만)</td><td>SFT, 선호 학습, 강화학습 등 다단계 Post-Training</td></tr>
+    </tbody>
+</table>
+
+<h2 id="conclusion"><a href="#conclusion">Conclusion</a></h2>
+
+<p>
+    이 글에서 우리는 하나의 흐름을 따라왔다. Seq2Seq는 문장을 하나의 벡터에 욱여넣었고, Attention은 Decoder가 입력의 모든 위치를 직접 보게 했다. Transformer는 Attention만 남기고 순환 구조를 버려 병렬화와 규모의 길을 열었다.
+    그리고 GPT-1과 GPT-2는 이 구조의 Decoder 절반에 Next-Token Prediction이라는 가장 단순한 목표를 결합해, 레이블 없는 텍스트만으로 범용 능력이 자라난다는 것을 보였다.
+</p>
+<p>
+    GPT-2가 남긴 질문은 분명했다. <em>모델이 underfit 상태라면, 얼마나 더 키워야 하는가? 모델 크기와 데이터 중 무엇을 늘려야 하는가? 그리고 손실이 줄어드는 것과 능력이 생기는 것은 같은 일인가?</em>
+    다음 글 <a href="../scaling-laws/index.html">Part 2: Scaling Laws</a>와 그다음 글 <a href="../grokking/index.html">Part 3: Grokking</a>에서 이 질문들을 다룬다.
+</p>
+
+</d-article>
+
+<d-appendix>
+    <h3>Footnotes</h3>
+    <ol id="footnote-list"></ol>
+
+    <h3>References</h3>
+    <ol id="reference-list"></ol>
+
+    <h3>원 논문 캡처에 대하여</h3>
+    <p>이 글에 실린 논문 그림과 표는 모두 각 논문의 원본 PDF(arXiv 또는 저자 기관 배포본)를 내려받아 macOS PDFKit으로 3배 해상도 렌더링한 뒤, 캡션이 포함되도록 해당 영역을 잘라낸 것이다. 그림의 내용은 수정하지 않았다.</p>
+
+    <h3>Citation Information</h3>
+    <pre class="citation-block">@article{kim2026transformergpt2,
+  title  = {Transformer와 GPT-2: Next-Token Prediction이 표준이 되기까지},
+  author = {Kim, Taeyeong},
+  year   = {2026},
+  note   = {Interpretability Thread, LLM Part 1}
+}</pre>
+</d-appendix>
+
+<script src="refs.js?v=3"></script>
+<script src="../../assets/thread.js?v=3"></script>
+<script src="figures.js?v=3"></script>
+</body>
+</html>

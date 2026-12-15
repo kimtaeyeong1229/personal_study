@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniMax의 학습 파이프라인과 데이터: Lightning Attention에서 Scale-Out RL까지</title>
+<link rel="stylesheet" href="../../assets/thread.css?v=3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="figures.css?v=4">
+</head>
+<body>
+
+<div class="article-header">
+    <a class="logo" href="../../index.html" aria-label="Home">
+        <svg width="36" height="25" viewBox="0 0 36 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E"/>
+            <rect x="10.5" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E" opacity=".75"/>
+            <rect x="20" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E" opacity=".5"/>
+            <path d="M29.5 7.5 L35 12.5 L29.5 17.5" stroke="#1F1F1E" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </a>
+    <a class="home-link" href="../../index.html">Interpretability Thread</a>
+</div>
+
+<d-title>
+    <h1>MiniMax의 학습 파이프라인과 데이터:<br>Lightning Attention에서 Scale-Out RL까지</h1>
+    <div class="hero">
+        <div id="hero-viz" class="viz-root"></div>
+        <div class="hero-hint">MiniMax-M1(2025)과 MiniMax-M4(2026)의 학습 파이프라인. 위 버튼으로 세대를 바꾸고, 각 단계에 마우스를 올리거나 클릭해 보세요. (수치는 각 기술 보고서 기준)</div>
+    </div>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Taeyeong Kim</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Affiliations</h3>
+            <div>Independent Study</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 16, 2026</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px; white-space: nowrap;">LLM · Part 6;</span>
+                <span style="margin-right: 10px; white-space: nowrap;">논문 그림은 모두 원 논문 PDF에서 직접 캡처</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#introduction">Introduction</a></div>
+        <div><a href="#part1">Part 1: 모델 계보와 아키텍처</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#generations">세대별 계보</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#lightning">Lightning Attention과 Hybrid 비율</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#sparse">Sparse Attention으로: MSA와 MSA2</a></div>
+        <div><a href="#part2">Part 2: Pre-Training 레시피와 데이터</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#data-quality">데이터 품질과 Mixture</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#data-experiment">작은 모델로 하는 데이터 실험</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#schedule">Batch Size, Learning Rate, Context 확장</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#midtraining">Continual Pre-Training과 Mid-Training</a></div>
+        <div><a href="#part3">Part 3: Post-Training</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#sft">SFT: RL을 위한 Cold Start</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#cispo">CISPO: 토큰을 버리지 않는 Clipping</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#stability">정밀도와 안정성</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#reward">Reward 설계</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#msynth">MSynth: RL 과제를 합성하기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#scaleout">Scale-Out: 28개의 Domain Expert</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#mopd">Scale-In: Multi-Teacher On-Policy Distillation</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#forge">Forge와 Agent 학습</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#forgetting">Post-Training 데이터의 사각지대</a></div>
+        <div><a href="#part4">Part 4: DeepSeek-V4와의 비교</a></div>
+        <div><a href="#conclusion">Conclusion</a></div>
+    </nav>
+</d-contents>
+
+<p>
+    이 시리즈는 하나의 오픈 모델을 기준점으로 LLM의 Pre-Training(사전학습)과 Post-Training(사후학습) 파이프라인을 따라왔다.
+    <a href="../deepseek-v4-architecture/index.html">Part 4</a>와 <a href="../deepseek-v4-post-training/index.html">Part 5</a>에서 그 기준점은 DeepSeek-V4였다.
+    마지막 글인 이 글은 같은 질문을 다른 연구실에 던진다. <b>MiniMax(미니맥스)</b>는 2025년 1월 MiniMax-01을 공개한 뒤 2026년 12월 MiniMax-M4에 이르기까지 매 세대의 기술 보고서와 연구 블로그를 꾸준히 공개해 왔다.
+    그 기록을 따라가면, 한 연구실이 “무엇을 학습시킬 것인가(데이터)”와 “어떻게 학습시킬 것인가(알고리즘과 인프라)”를 어떻게 함께 바꿔 왔는지가 꽤 선명하게 보인다.
+</p>
+<p>
+    MiniMax의 궤적에는 뚜렷한 특징이 두 가지 있다. 첫째, 아키텍처를 거듭 바꾸었다. 01과 M1은 Softmax Attention 대신 Linear Attention의 변형인 Lightning Attention(라이트닝 어텐션)을 주로 쓰는 Hybrid 구조였고, M3와 M4는 학습 가능한 Sparse Attention(희소 어텐션)으로 옮겨 갔다.
+    둘째, 계산 예산의 무게중심이 Post-Training, 특히 Reinforcement Learning(강화학습, RL)으로 이동했다. M1에서 RL은 H800 512장으로 3주 걸리는 단계였지만, M4에서는 28개의 도메인 전문가 모델을 병렬로 RL 학습한 뒤 하나로 합치는, Pre-Training 계산량의 21%를 쓰는 단계가 되었다.
+</p>
+<ul>
+    <li><b>Part 1</b>에서는 MiniMax 모델의 계보를 정리하고, Lightning Attention의 Hybrid 구조와 M4의 MiniMax Sparse Attention 2(MSA2)를 간단히 살펴본다. 현대적 아키텍처 전반은 Part 4에서 다뤘으므로 여기서는 학습 파이프라인과 맞닿은 부분만 본다.</li>
+    <li><b>Part 2</b>에서는 Pre-Training 데이터를 어떻게 고르고 섞는지, 그리고 그 결정을 작은 모델 실험으로 어떻게 검증하는지를 본다.</li>
+    <li><b>Part 3</b>에서는 Post-Training을 SFT, CISPO 알고리즘, Reward 설계, RL 과제 합성(MSynth), 도메인 전문가 RL과 Multi-Teacher On-Policy Distillation(MOPD), 그리고 이를 떠받치는 Forge 인프라 순서로 따라간다.</li>
+    <li><b>Part 4</b>에서는 같은 문제에 대한 DeepSeek-V4의 선택과 나란히 놓고 비교하고, <b>Conclusion</b>에서 시리즈 전체(Part 1–6)를 정리한다.</li>
+</ul>
+
+<div class="callout">
+    <p><b>이 글을 읽는 방법.</b> 본문의 수치는 MiniMax 기술 보고서(01, M1, MSA, M4)와 MiniMax 연구 블로그에서 가져왔고, 해당 위치에 인용을 달았다. 논문 그림과 표는 모두 원 보고서 PDF에서 직접 캡처한 것이다. 블로그에만 있는 그림은 옮기지 않고 글로 풀거나 인터랙티브로 다시 만들었다.
+    인터랙티브 그림은 정확한 공식(예: CISPO의 목적 함수)을 쓰되, 입력값이 설명용 예시인 경우에는 그림 안에 그렇게 표시했다. 이전 글을 읽지 않았다면 <a href="../transformer-gpt2/index.html">Part 1</a>의 Attention 설명과 <a href="../deepseek-v4-post-training/index.html">Part 5</a>의 RL 설명을 먼저 보면 좋다.</p>
+</div>
+
+<h2 id="introduction"><a href="#introduction">Introduction</a></h2>
+
+<p>
+    파이프라인을 큰 덩어리로 나누면 MiniMax-M4는 다음 순서로 만들어진다<span class="cite" data-cite="minimaxm4"></span>.
+    텍스트·코드·PDF·영상 등을 섞은 멀티모달 코퍼스로 24K 길이에서 Pre-Training을 하고, Mid-Training(중간 학습) 세 단계에서 Context를 192K, 1M으로 늘리면서 Agent 궤적 데이터를 대량으로 넣은 다음 SFT로 마무리한다.
+    그 위에서 28개 도메인 전문가를 각각 RL로 학습시키고(Scale-Out), 이들을 하나의 학생 모델로 증류한다(Scale-In).
+    보고서에 따르면 Mid-Training과 RL은 각각 Pre-Training 계산량의 20%와 21%를 썼다<span class="cite" data-cite="minimaxm4"></span>.
+    위 Hero 그림에서 M1과 M4의 파이프라인을 번갈아 보면, 1년 반 사이에 Post-Training 쪽이 얼마나 두꺼워졌는지 한눈에 들어온다.
+</p>
+<p>
+    이 글은 각 단계에서 MiniMax가 <em>무엇을 데이터로 골랐는지</em>를 축으로 삼는다. Pre-Training에서는 문서 품질 점수와 반복 횟수, Mid-Training에서는 길이 분포와 Agent 궤적, Post-Training에서는 검증 가능한 과제(Verifiable Task)와 그 검증기(Verifier)가 그 대상이다.
+    데이터 선택은 화려한 알고리즘보다 덜 주목받지만, MiniMax의 보고서를 읽어 보면 가장 많은 지면이 할애된 곳이 바로 여기다.
+</p>
+
+<hr>
+
+<h2 id="part1"><a href="#part1">Part 1: 모델 계보와 아키텍처</a></h2>
+
+<h3 id="generations"><a href="#generations">세대별 계보</a></h3>
+
+<p>
+    MiniMax 연구 블로그<span class="cite" data-cite="blogIndex"></span>와 기술 보고서를 기준으로 언어 모델 계보를 정리하면 아래와 같다. 아키텍처가 공개된 세대만 세부 정보를 적었다.
+</p>
+
+<table>
+    <thead><tr><th>시점</th><th>모델</th><th>규모 (전체 / 활성)</th><th>Attention</th><th>핵심 기여</th></tr></thead>
+    <tbody>
+        <tr><td>2025.01</td><td>MiniMax-01</td><td>456B / 45.9B</td><td>Lightning 7 : Softmax 1 Hybrid</td><td>Linear 계열 Attention의 대규모 상용화, 1M 학습·4M 외삽</td></tr>
+        <tr><td>2025.06</td><td>MiniMax-M1</td><td>456B / 45.9B</td><td>01과 동일</td><td>추론 모델, CISPO, 80K 출력</td></tr>
+        <tr><td>2025.10 – 2026.03</td><td>M2, M2.1, M2.5, M2.7</td><td>비공개<span class="fn">M2 계열의 아키텍처 세부는 이 글이 참고한 블로그 글들에 공개되어 있지 않다. M4 보고서는 Multi-Token Prediction 설계를 “M2 계열에서 따왔다”고만 언급한다.</span></td><td>—</td><td>Agent·코딩 특화, 낮은 가격과 빠른 속도</td></tr>
+        <tr><td>2026.06</td><td>MiniMax-M3</td><td>—</td><td>MSA (GQA 기반 Block-Sparse)</td><td>네이티브 멀티모달, 1M Context</td></tr>
+        <tr><td>2026.12</td><td>MiniMax-M4</td><td>2.74T / 66B</td><td>MSA2 (KV 공유 MQA 기반)</td><td>28개 도메인 전문가 RL + MOPD</td></tr>
+    </tbody>
+</table>
+
+<p>
+    M2는 “Agent와 코드를 위해 태어난 모델”이라는 소개와 함께 공개되었고, 블로그는 Claude Sonnet 가격의 8% 수준과 약 두 배의 추론 속도를 강조했다<span class="cite" data-cite="blogM2"></span>.
+    이 시점부터 MiniMax의 목표는 범용 대화 모델보다 <em>도구를 쓰며 오래 일하는 Agent</em> 쪽으로 분명히 기운다. 이후 Post-Training의 모든 장치(Agent Harness 학습, 수백만 개의 Sandbox, 도메인 전문가 RL)는 이 목표에서 나온다.
+</p>
+
+<h3 id="lightning"><a href="#lightning">Lightning Attention과 Hybrid 비율</a></h3>
+
+<p>
+    Part 1에서 본 Softmax Attention은 \(n\)개의 토큰 각각이 앞의 모든 토큰과 점수를 계산하므로 계산량이 \(O(n^2 d)\)이고, 추론할 때는 모든 토큰의 Key와 Value를 저장하는 KV Cache가 \(n\)에 비례해 커진다.
+    Linear Attention(선형 어텐션)은 Softmax를 빼고 곱셈 순서를 바꾼다. Causal한 경우 각 위치의 출력은
+</p>
+\[ \mathbf{o}_t = \mathbf{q}_t \sum_{s \le t} \mathbf{k}_s^{\top} \mathbf{v}_s = \mathbf{q}_t \, \mathbf{S}_t, \qquad \mathbf{S}_t = \mathbf{S}_{t-1} + \mathbf{k}_t^{\top}\mathbf{v}_t \]
+<p>
+    로 쓸 수 있어서, \(d \times d\) 크기의 상태 \(\mathbf{S}_t\) 하나만 갱신하면 된다. 계산량은 \(O(n d^2)\), 추론 시 메모리는 길이와 무관한 상수가 된다.
+    Lightning Attention은 이 Linear Attention 변형<span class="cite" data-cite="linear"></span>을 블록 단위로 나눠 GPU의 I/O에 맞게 구현한 것이다<span class="cite" data-cite="lightning"></span>.
+    문제는 품질이다. 고정 크기 상태에 모든 과거를 압축하면 정확한 검색(Retrieval)이 약해진다. MiniMax-01의 해법은 Hybrid였다. Lightning Attention 블록 7개마다 Softmax Attention 블록 1개를 두어, 총 80개 층을 구성했다<span class="cite" data-cite="minimax01"></span>.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture" style="max-width: 520px; margin: 0 auto;"><img src="paper-figures/m01-fig3-architecture.png" alt="MiniMax-Text-01 architecture"></div>
+    <figcaption><span class="fignum"></span>MiniMax-Text-01의 Block 구조. 아래쪽 \(M\)개 블록은 Lightning Attention을, 위쪽 1개 블록은 Softmax Attention을 쓰며, 이 묶음이 반복된다. FFN 자리는 Top-2 라우팅의 MoE가 차지한다.
+    <span class="src">원 논문 Figure 3 캡처 — MiniMax, 2025, <i>MiniMax-01: Scaling Foundation Models with Lightning Attention</i>, p.4</span></figcaption>
+</figure>
+
+<p>
+    01 보고서는 1,024,000 토큰 길이에서 Softmax Attention이 전체 지연 시간의 95%를 차지하는 반면, Lightning Attention 구현은 같은 조건에서 12% 미만이라고 보고한다<span class="cite" data-cite="minimax01"></span>.
+    이 효율은 추론 모델인 M1에서 더 중요해졌다. 생각을 길게 할수록 생성 길이가 늘어나는데, M1 보고서는 생성 길이 100K에서 DeepSeek-R1 대비 FLOPs의 약 25%만 쓴다고 계산했다<span class="cite" data-cite="minimaxm1"></span>.
+    아래 인터랙티브에서 Softmax, Linear, Sparse 세 방식의 계산량과 메모리가 길이에 따라 어떻게 갈라지는지, 그리고 Hybrid 비율이 그 사이를 어떻게 메우는지 직접 확인할 수 있다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/m1-fig1-flops.png" alt="MiniMax-M1 Figure 1"></div>
+    <figcaption><span class="fignum"></span>오른쪽 그래프가 핵심이다. 생성 길이가 길어질수록 Softmax 위주 모델(DeepSeek-R1, Qwen3)의 이론 FLOPs는 가파르게 늘지만, Hybrid Lightning 구조의 M1은 거의 직선으로 늘어난다.
+    <span class="src">원 논문 Figure 1 캡처 — MiniMax, 2025, <i>MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention</i>, p.1</span></figcaption>
+</figure>
+
+<figure class="figure l-page" id="fig-attn">
+    <div class="viz-head"><span class="pill">Interactive</span> Softmax vs. Linear vs. Sparse: 길이에 따른 Attention 비용과 Hybrid 비율</div>
+    <div id="attn-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>한 층의 Attention이 토큰 하나를 처리할 때의 계산량(왼쪽)과 시퀀스 전체가 차지하는 KV 메모리(오른쪽)를 로그 축으로 그렸다. 곡선의 <em>모양</em>(\(n\), 상수, \(k\))은 정확한 점근 복잡도이고, 절대값은 \(d=128\), Sparse의 선택 토큰 수 \(k=2048\)(M4의 MSA2 설정)을 넣은 근사치다. Sparse의 Indexer 비용은 모든 블록 점수를 계산하는 가벼운 항으로 단순화했다. 슬라이더로 Linear 층 대 Softmax 층의 비율을 바꾸면 Hybrid 모델 전체의 평균 비용이 갱신된다.</figcaption>
+</figure>
+
+<h3 id="sparse"><a href="#sparse">Sparse Attention으로: MSA와 MSA2</a></h3>
+
+<p>
+    2026년 MiniMax는 Linear 계열 대신 Sparse Attention으로 방향을 틀었다. MiniMax Sparse Attention(MSA) 논문<span class="cite" data-cite="msa"></span>의 설계는 두 갈래다.
+    가벼운 Index Branch(인덱스 분기)가 Key-Value 블록마다 점수를 매겨 Top-\(k\) 블록을 고르고, Main Branch(본 분기)는 고른 블록에 대해서만 정확한 Softmax Attention을 계산한다.
+    Linear Attention과 달리 과거 토큰을 압축하지 않고 <em>골라서</em> 보기 때문에, 정확한 검색 능력을 유지하면서 계산량을 줄일 수 있다.
+    논문은 109B 규모의 실험 모델에서 MSA가 GQA와 비슷한 성능을 내면서 1M 길이에서 토큰당 Attention 계산을 28.4배 줄였고, H800에서 Prefill 14.2배, Decoding 7.6배의 실제 속도 향상을 얻었다고 보고한다<span class="cite" data-cite="msa"></span>.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/m3-fig1-msa.png" alt="MSA overview"></div>
+    <figcaption><span class="fignum"></span>MSA의 두 분기. Index Branch는 블록 점수로 Top-\(k\) 블록을 고르고, Main Branch는 선택된 블록에만 Attention을 계산한다. 학습 중에는 KL 손실로 Index 분포를 Main Branch 분포에 맞추고, Index Branch의 Gradient는 본체로 흘러가지 않게 끊는다.
+    <span class="src">원 논문 Figure 1 캡처 — Lai et al., 2026, <i>MiniMax Sparse Attention</i>, p.1</span></figcaption>
+</figure>
+
+<p>
+    M4는 이를 MSA2로 발전시켜 68개 층 전부에 썼다<span class="cite" data-cite="minimaxm4"></span>. 보고서가 밝힌 설정은 다음과 같다.
+    Main Branch는 128개의 Query Head가 하나의 KV Head(차원 256)를 공유하는 MQA(Multi-Query Attention) 구조이고, 블록 크기 16으로 쿼리마다 2,048개 토큰을 가져온다.
+    Index Branch는 16개 Head(차원 128)를 쓰며 Index Key를 4배 압축한다. 특히 층 \(n\)의 블록 선택을 두 층 앞의 잔차 \(x'_{n-2}\)에서 미리 계산하는 Lookahead 덕분에, 추론 시 Index 계산을 별도 GPU에서 Main Branch와 겹쳐 실행할 수 있다(첫 두 층은 예외).
+    MoE는 384개 Routed Expert 중 4개를 고르고 Shared Expert 1개를 더하며, 처음 4개 층은 Dense다.
+    블로그는 MSA2가 이전 버전 대비 토큰당 KV Cache를 4배 줄였다고 설명한다<span class="cite" data-cite="blogM4"></span>.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/m4-fig3-architecture.png" alt="M4 architecture"></div>
+    <figcaption><span class="fignum"></span>M4 전체 구조. 텍스트 Embedding과 MiniMax ViT 특징이 MSA2와 MoE 층을 번갈아 통과한다. 오른쪽 아래가 MSA2로, 왼쪽이 Main Branch의 Sparse Attention, 오른쪽이 Lookahead Index Branch다.
+    <span class="src">원 논문 Figure 3 캡처 — MiniMax, 2026, <i>MiniMax-M4: Scaling Model Intelligence Under Compute Constraints</i>, p.5</span></figcaption>
+</figure>
+
+<p>
+    왜 Linear에서 Sparse로 옮겼는지에 대해 MiniMax 보고서가 한 문장으로 답하지는 않는다. 다만 M4 보고서의 동기 설명은 분명하다. 긴 Agent 궤적에서는 요청마다 KV Cache가 쌓여 HBM(고대역폭 메모리)에 동시에 올릴 수 있는 요청 수가 줄고, 이것이 서비스뿐 아니라 RL Rollout의 병목이 된다<span class="cite" data-cite="minimaxm4"></span>.
+    MSA2는 KV Cache 자체를 줄이고, MFlashKV는 그 Cache를 SSD로 내려 HBM에는 자주 쓰는 블록과 인덱스만 남긴다<span class="cite" data-cite="blogM4"></span>. 아키텍처 선택이 곧 RL 처리량을 결정하는 구조다.
+</p>
+
+<hr>
+
+<h2 id="part2"><a href="#part2">Part 2: Pre-Training 레시피와 데이터</a></h2>
+
+<p>
+    MiniMax의 Pre-Training 데이터 과정이 가장 자세히 공개된 것은 01 보고서다<span class="cite" data-cite="minimax01"></span>. M4 보고서는 코퍼스의 종류와 멀티모달 처리를 간략히 설명하는 데 그치므로<span class="cite" data-cite="minimaxm4"></span>, 이 절은 01을 중심으로 읽고 M1과 M4에서 달라진 점을 덧붙인다.
+</p>
+
+<h3 id="data-quality"><a href="#data-quality">데이터 품질과 Mixture</a></h3>
+
+<p>
+    01의 코퍼스는 학술 문헌, 책, 웹, 코드로 구성된다. 규칙 기반 정제와 중복 제거는 기존 관행(RefinedWeb, FineWeb, Gopher)을 따랐고, 차별점은 <b>문서 품질을 이전 세대 모델로 채점</b>했다는 데 있다.
+    채점자는 활성 5B, 전체 60B 파라미터의 MoE 모델이었다. 처음에는 일관성, 간결성, 교육적 가치, 유용성, 지식 풍부도, 범주 관련성 등 여러 차원을 평가했지만, 지표들 사이 상관이 높다는 것을 확인하고 최종적으로 <em>지식 깊이(knowledge depth)</em>, <em>실용적 유용성(practical helpfulness)</em>, <em>범주 분포(categorical distribution)</em> 세 가지에 집중했다<span class="cite" data-cite="minimax01"></span>.
+</p>
+<p>
+    흥미로운 발견은 Mixture(혼합 비율)에 관한 것이다. 지식 깊이와 유용성 점수가 높은 데이터가 대체로 성능을 올렸지만, <b>낮은 점수의 데이터를 완전히 제거하면 오히려 다운스트림 성능이 떨어졌다</b>.
+    그래서 01은 균등 분포에서 출발해 고품질 쪽으로 샘플링 가중치를 기울이되, 다양한 범주가 충분히 남도록 하는 Balanced Sampling을 택했다. 형식(Format)에 대해서도 비슷한 균형을 잡았다. Markdown 같은 강한 서식은 사람에게는 읽기 좋지만 고정된 패턴을 만들어 데이터의 다양성을 해칠 수 있어서, 대화와 QA 데이터에 여러 템플릿을 섞은 중첩 문서 형식을 썼다<span class="cite" data-cite="minimax01"></span>.
+    토크나이저는 200K 어휘의 Byte-level BPE로, 다국어 데이터를 Up-sampling해 압축 효율을 맞췄다.
+</p>
+<p>
+    다음 인터랙티브는 이 두 원칙, 즉 “고품질 쪽으로 기울이되 저품질을 지우지 않는다”와 뒤에서 볼 “반복 허용 횟수”를 하나의 계산기로 묶은 것이다.
+</p>
+
+<figure class="figure l-page" id="fig-mixture">
+    <div class="viz-head"><span class="pill">Interactive</span> Data Mixture Explorer: 품질 가중치, 토큰 예산, 반복 횟수</div>
+    <div id="mix-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>가상의 코퍼스 일곱 묶음(고유 토큰 수와 품질 등급은 설명용 예시)에 대해, 품질 가중치 \(\alpha\)와 총 학습 토큰 예산을 바꾸면 각 묶음의 샘플링 비율과 반복 횟수(Epoch)가 계산된다. 샘플링 가중치는 \(w_i \propto N_i \cdot q_i^{\alpha}\)(\(N_i\): 고유 토큰, \(q_i\): 품질 점수)로 두었다. 반복 한도는 MiniMax-01의 실험 결과를 따른다. 저품질 데이터는 2 Epoch, 고품질 데이터는 4 Epoch을 넘기면 경고가 뜬다.</figcaption>
+</figure>
+
+<h3 id="data-experiment"><a href="#data-experiment">작은 모델로 하는 데이터 실험</a></h3>
+
+<p>
+    데이터 결정을 어떻게 검증할까. 01은 이를 <b>통계적 가설 검정</b>으로 정식화했다<span class="cite" data-cite="minimax01"></span>. 새 데이터 \(\mathcal{D}\)를 넣은 모델의 평가 점수 분포가 기준 모델보다 높다는 대립가설 \(H_1: \mu_{T_\mathcal{D}} > \mu_{T_\text{baseline}}\)을 세우고, 객관식 벤치마크에서 선택지 번호를 빼고 각 선택지의 바이트 정규화 Log-Likelihood를 비교하는 지표를 썼다.
+    바이트 정규화는 토크나이저의 영향을 지우고 긴 선택지가 불리해지는 문제를 줄이기 위한 것이다.
+    검정력 분석으로 신뢰수준 95%, 검정력 80%를 확보하는 최소 표본 수를 정한 뒤, 실험 단위는 활성 1B·전체 8B MoE 모델을 40B 토큰(웹 문서 20B + 검증하려는 데이터 20B)으로 학습하는 것으로 정했다.
+</p>
+<p>
+    이 틀에서 가장 실용적인 결과는 <b>반복(Repetition)</b>에 관한 것이다. 고품질 문서는 여러 번 반복해 학습해도 좋다는 기존 연구가 있었지만, 01은 데이터 효율이 학습 내내 일정하지 않으므로 작은 실험에서 최종 학습과 같은 분포를 그대로 쓰면 반복의 영향을 잘못 측정한다고 보았다.
+    그래서 전역 중복 제거 후, 최종 학습 일정에서 각 문서가 반복될 횟수에 맞춰 실험용 데이터를 다운샘플링하는 Repetition-aware 실험을 설계했다.
+    결론은 <b>저품질 데이터는 2 Epoch을 넘기면 성능이 크게 떨어지고, 고품질 데이터는 4 Epoch까지 효과적으로 학습된다</b>는 것으로, Muennighoff 등의 관찰<span class="cite" data-cite="muennighoff"></span>과 비슷하다<span class="cite" data-cite="minimax01"></span>.
+    <a href="../scaling-laws/index.html">Part 2</a>의 Scaling Law가 “데이터가 무한하다”는 가정 위에 있었다면, 이 결과는 데이터가 유한할 때 어떤 데이터를 몇 번까지 다시 쓸지에 대한 현장의 답이다.
+</p>
+
+<h3 id="schedule"><a href="#schedule">Batch Size, Learning Rate, Context 확장</a></h3>
+
+<p>
+    01은 Batch Size도 Scaling Law로 정했다. 활성 파라미터 50M–600M 모델에서 학습 손실과 Critical Batch Size<span class="cite" data-cite="critbatch"></span> 사이의 거듭제곱 관계를 맞춘 뒤, 해당 손실에 도달할 때마다 Batch를 두 배로 늘렸다.
+    실제 일정은 16M 토큰에서 시작해 69B 토큰 시점에 32M, 790B에 64M, 4.7T에 128M으로 커졌다. Learning Rate는 500 Iteration Warm-up 후 \(2\times10^{-4}\)로 7.2T 토큰을 학습했고, 후반에 Gradient Norm 이상이 보이자 \(1.3\times10^{-4}\)로 낮춰 3.2T를 더 학습한 뒤, 1T 토큰 동안 \(3\times10^{-5}\)까지 지수적으로 감소시켰다<span class="cite" data-cite="minimax01"></span>.
+</p>
+<p>
+    Context는 8K로 시작해 세 단계에 걸쳐 1M까지 늘렸다. 각 단계는 데이터의 길이 분포를 바꾸면서도 짧은 Context 성능이 떨어지지 않도록 핵심 도메인의 분포를 유지했고, 각 단계의 마지막 20% 구간에는 비슷한 길이의 고품질 Long-Context QA 데이터를 10% 섞었다.
+    분포가 급격히 바뀌는 것을 막기 위해 출처별 가중치를 선형 보간으로 서서히 옮겼다<span class="cite" data-cite="minimax01"></span>.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/m01-table6-long-context.png" alt="MiniMax-01 Table 6"></div>
+    <figcaption><span class="fignum"></span>01의 Long-Context 확장 레시피. 길이를 늘릴수록 학습 토큰 수는 크게 줄고(300B → 32B → 26B), 128K 이상의 “Long” 데이터 비율이 0%에서 40%까지 올라간다. RoPE 기저 주파수도 함께 키운다.
+    <span class="src">원 논문 Table 6 캡처 — MiniMax, 2025, <i>MiniMax-01: Scaling Foundation Models with Lightning Attention</i>, p.25</span></figcaption>
+</figure>
+
+<h3 id="midtraining"><a href="#midtraining">Continual Pre-Training과 Mid-Training</a></h3>
+
+<p>
+    M1은 01을 처음부터 다시 학습하지 않고 7.5T 토큰을 더 학습하는 Continual Pre-Training(지속 사전학습)으로 시작했다<span class="cite" data-cite="minimaxm1"></span>.
+    목적은 추론 능력이었다. 웹·PDF 파싱과 정제 규칙을 고쳐 수학과 코드 데이터의 Recall을 높였고, 웹페이지·포럼·교과서에서 자연스러운 질문-답변 쌍을 추출하되 <b>합성 데이터는 의도적으로 쓰지 않았다</b>. QA 데이터에는 의미 기반 중복 제거를 적용했고, STEM·코드·책·추론 관련 데이터의 비중을 70%로 올렸다.
+    학습률은 \(8\times10^{-5}\)로 2.5T를 학습한 뒤 5T에 걸쳐 \(8\times10^{-6}\)까지 낮췄다. Context 확장은 Hybrid 구조에서 너무 공격적으로 늘리면 Gradient가 폭발하는 문제가 있어 32K에서 1M까지 네 단계로 천천히 늘렸다. 보고서는 그 원인을 Lightning Attention의 앞쪽 층과 뒤쪽 층의 Decay 비율이 달라 최적화 속도가 어긋나는 데서 찾는다<span class="cite" data-cite="minimaxm1"></span>.
+</p>
+<p>
+    M4에서는 이 중간 단계가 Mid-Training이라는 이름으로 독립했다<span class="cite" data-cite="minimaxm4"></span>. Pre-Training은 24K 길이로, 처음부터 Sparse Attention을 켠 채 진행한다. 코퍼스는 웹, 책, 학술 문헌, PDF, 코드, 영상, 도메인 특화 시각 데이터를 포함하고, 모든 텍스트 파이프라인에 이미지 필터링·중복 제거·이미지-텍스트 관련성 평가·모델 기반 품질 채점을 붙였다.
+    Mid-Training은 세 단계다.
+</p>
+<ul>
+    <li><b>Stage 1 (192K)</b>: Context를 192K로 늘리면서 Agent 궤적 데이터를 대량으로 넣는다. 자연 문서 비중을 여전히 높게 유지하는데, 긴 자연 문서가 Context 확장에 필요한 장거리 의존성을 제공하고, Pre-Training 데이터를 다시 보여 주는 것이 일반 능력의 망각을 막기 때문이다.</li>
+    <li><b>Stage 2 (1M)</b>: 같은 비율을 유지한 채 1M까지 늘린다. 이 단계가 끝나면 모델은 Agent 상호작용의 <em>형식</em>을 이미 알고 있어야 한다.</li>
+    <li><b>Stage 3 (SFT)</b>: 궤적 위주의 SFT 데이터로 RL의 출발점을 만든다.</li>
+</ul>
+<p>
+    Agent 궤적은 필터링, 정확·근사 중복 제거와 벤치마크 오염 제거, 정제, 다양성 조절을 거친다. 정제 단계가 눈에 띈다. 불완전한 샘플을 버리지 않고 저품질 구간을 다시 쓰거나 잘못된 턴을 손실에서 마스킹한다.
+    데이터는 네 가지 목표로 구성된다. 정보 검색·집계·추론 같은 원자적 능력에서 출발한 Long-Context 이해, Coding·Cowork·Computer-Use·Design·RSI(Recursive Self-Improvement)·Cyber의 여섯 영역 환경, 도메인 전문가와 함께 설계한 수백 턴짜리 고난도 과제, 그리고 Claude Code, Codex, OpenCode 등 수십 개의 외부 Agent Harness와 다섯 단계의 Reasoning Effort(low–max)에 걸친 일반화다<span class="cite" data-cite="minimaxm4"></span>.
+</p>
+
+<hr>
+
+<h2 id="part3"><a href="#part3">Part 3: Post-Training</a></h2>
+
+<h3 id="sft"><a href="#sft">SFT: RL을 위한 Cold Start</a></h3>
+
+<p>
+    MiniMax에게 SFT는 RL의 출발점을 만드는 단계다. M1은 반성(Reflection) 기반 Chain-of-Thought를 담은 긴 응답 데이터로 SFT를 했고, 수학과 코딩이 전체의 약 60%를 차지했다<span class="cite" data-cite="minimaxm1"></span>.
+    M4에서는 앞서 본 Mid-Training Stage 3가 이 역할을 하며, 28개 도메인 전문가 모두가 이 공유 SFT Checkpoint에서 출발한다<span class="cite" data-cite="minimaxm4"></span>.
+</p>
+
+<h3 id="cispo"><a href="#cispo">CISPO: 토큰을 버리지 않는 Clipping</a></h3>
+
+<p>
+    M1의 가장 잘 알려진 기여는 RL 알고리즘 CISPO(Clipped IS-weight Policy Optimization)다<span class="cite" data-cite="minimaxm1"></span>. 출발점은 PPO<span class="cite" data-cite="ppo"></span>와 GRPO<span class="cite" data-cite="grpo"></span>의 Clipping이다. PPO 계열의 목적 함수는 Importance Sampling(중요도 샘플링) 비율 \(r_{i,t}=\pi_\theta(o_{i,t}\mid\cdot)/\pi_{\theta_\text{old}}(o_{i,t}\mid\cdot)\)을 써서
+</p>
+\[ \mathcal{J}_\text{PPO}(\theta) = \mathbb{E}\Big[\tfrac{1}{|o_i|}\textstyle\sum_t \min\big(r_{i,t}\hat{A}_{i,t},\ \text{clip}(r_{i,t},1-\epsilon,1+\epsilon)\hat{A}_{i,t}\big)\Big] \]
+<p>
+    를 최대화한다. Advantage가 양수인데 \(r\)이 \(1+\epsilon\)을 넘으면 두 번째 항이 선택되고, 이 항은 \(\theta\)에 대한 Gradient가 0이다. 즉 그 토큰은 이번 업데이트에서 <em>버려진다</em>.
+</p>
+<p>
+    M1 팀은 Hybrid 구조로 Zero-RL을 하면서 GRPO가 긴 CoT의 출현을 오히려 막는다는 것을 발견했고, 원인을 이 Clipping에서 찾았다. “However”, “Recheck”, “Wait”, “Aha”처럼 추론 경로의 갈림길 역할을 하는 반성 토큰은 기본 모델에서 확률이 낮은 경우가 많다.
+    한 번 업데이트되면 이 토큰들의 \(r\)이 크게 뛰고, 첫 On-Policy 업데이트 이후 Clip되어 이후의 Off-Policy 업데이트에 기여하지 못한다. DAPO<span class="cite" data-cite="dapo"></span>처럼 상한을 넓히는 방법도 생성 배치당 16번의 Off-Policy 업데이트를 하는 설정에서는 효과가 적었다<span class="cite" data-cite="minimaxm1"></span>.
+    CISPO는 토큰 업데이트 대신 <b>중요도 가중치 자체를 잘라서</b> Stop-Gradient로 곱한다.
+</p>
+\[ \mathcal{J}_\text{CISPO}(\theta) = \mathbb{E}\Big[\tfrac{1}{\sum_i |o_i|}\textstyle\sum_i\sum_t \text{sg}\big(\hat{r}_{i,t}\big)\,\hat{A}_{i,t}\,\log\pi_\theta(o_{i,t}\mid q, o_{i,&lt;t})\Big],\qquad \hat{r}_{i,t}=\text{clip}\big(r_{i,t},\,1-\epsilon^{IS}_\text{low},\,1+\epsilon^{IS}_\text{high}\big) \]
+<p>
+    가중치가 잘릴 뿐 0이 되지는 않으므로 모든 토큰이 Gradient에 기여한다. 실제로는 하한을 두지 않고 \(\epsilon^{IS}_\text{high}\)만 조정했고, KL 페널티도 쓰지 않았다. Gradient는 약간 편향되지만 분산이 줄어 학습이 안정된다.
+    M4 보고서는 같은 목적 함수를 \(\text{sg}[\min(r_{i,t}, c)]\) 형태로 쓰며, 이를 28개 전문가 RL과 MOPD 모두의 기본 알고리즘으로 사용한다<span class="cite" data-cite="minimaxm4"></span>.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture" style="max-width: 560px; margin: 0 auto;"><img src="paper-figures/m1-fig2-cispo.png" alt="CISPO vs GRPO vs DAPO"></div>
+    <figcaption><span class="fignum"></span>Qwen2.5-32B Base에서 수학 데이터로 Zero-RL을 했을 때 AIME 2024 점수. 같은 학습 Step에서 CISPO가 GRPO와 DAPO를 앞서고, DAPO의 성능에 절반의 Step으로 도달한다.
+    <span class="src">원 논문 Figure 2 캡처 — MiniMax, 2025, <i>MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention</i>, p.6</span></figcaption>
+</figure>
+
+<figure class="figure l-page" id="fig-cispo">
+    <div class="viz-head"><span class="pill">Interactive</span> PPO/GRPO의 토큰 Clipping vs. CISPO의 IS 가중치 Clipping</div>
+    <div id="cispo-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>한 응답의 여덟 토큰에 대해 각 방법이 \(\nabla_\theta \log\pi_\theta\) 앞에 곱하는 계수를 막대로 그렸다. PPO/GRPO는 \(\partial/\partial\theta\) 기준 계수가 \(r\hat{A}\)이거나 Clip 구간에서 0이고, CISPO는 \(\min(r, 1+\epsilon_\text{high})\cdot\hat{A}\)다(공식은 정확함). 각 토큰의 \(\pi_\text{old}\)와 Off-Policy 업데이트 후의 \(\pi_\theta\)는 설명용 예시로, “업데이트 횟수”를 늘리면 저확률 반성 토큰의 \(r\)이 더 빨리 커지도록 만들었다.</figcaption>
+</figure>
+
+<h3 id="stability"><a href="#stability">정밀도와 안정성</a></h3>
+
+<p>
+    대규모 RL은 알고리즘만큼 수치적 안정성이 중요하다. M1 보고서는 Rollout(추론 커널)과 학습 커널이 같은 토큰에 서로 다른 확률을 매기는 문제를 보고했다. 이론적으로 같아야 할 두 확률의 상관이 약 0.9 수준에 그쳤고, 이 상태에서는 Reward가 오르지 않았다.
+    층별 분석 결과 원인은 출력층 LM Head의 큰 활성값이었고, LM Head를 FP32로 계산하자 상관이 0.99 수준으로 올라갔다<span class="cite" data-cite="minimaxm1"></span>.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/m1-fig3-precision.png" alt="Training vs inference probability"></div>
+    <figcaption><span class="fignum"></span>학습 모드와 추론 모드에서 계산한 토큰 확률의 산점도. 왼쪽(수정 전)은 대각선에서 넓게 퍼져 있고, 오른쪽(LM Head를 FP32로 바꾼 후)은 대각선에 붙는다. 상관계수 0.987 → 0.997.
+    <span class="src">원 논문 Figure 3 캡처 — MiniMax, 2025, <i>MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention</i>, p.8</span></figcaption>
+</figure>
+
+<p>
+    같은 보고서에는 작은 실무 교훈이 여럿 있다. M1 학습의 Gradient 크기는 \(10^{-18}\)에서 \(10^{-5}\)까지 퍼져 있고 대부분이 \(10^{-14}\)보다 작아서, AdamW의 기본값(\(\beta_2=0.999\), \(\epsilon=10^{-8}\))으로는 수렴하지 않았다. 그래서 \(\beta_2=0.95\), \(\epsilon=10^{-15}\)로 바꿨다.
+    또 반복에 빠진 응답은 토큰 확률이 치솟는다는 관찰에서, 3,000개 연속 토큰의 확률이 모두 0.99를 넘으면 생성을 중단하는 조기 종료 규칙을 만들었다<span class="cite" data-cite="minimaxm1"></span>.
+    출력 길이는 40K에서 시작해 48K, 56K, 64K, 72K, 80K로 단계적으로 늘렸고, 다음 단계로 넘어가는 시점은 생성 시퀀스의 Perplexity 수렴과 출력 길이 99번째 백분위수가 현재 한도에 가까워지는지로 판단했다.
+    전체 RL은 H800 512장으로 3주가 걸렸고, 보고서는 이를 약 $534,700의 임대 비용으로 환산했다<span class="cite" data-cite="minimaxm1"></span>.
+</p>
+<p>
+    M4에서는 같은 종류의 문제가 더 큰 규모로 나타난다. M4는 Muon<span class="cite" data-cite="muon"></span>으로 2차원 가중치를, AdamW로 Embedding·정규화·LM Head를 학습하는데, MOPD 단계에서 Muon의 기본 Momentum 0.95가 초반 과도한 이탈과 낮은 수렴 한계를 만든다는 것을 발견하고 0.80으로 낮췄다<span class="cite" data-cite="minimaxm4"></span>.
+    Off-Policy 학습에서 오래된 Gradient를 너무 오래 기억하는 것이 해가 된다는 같은 교훈이 M1의 AdamW 설정과 M4의 Muon 설정에 반복해 나타난다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture" style="max-width: 600px; margin: 0 auto;"><img src="paper-figures/m4-fig18-muon-momentum.png" alt="Muon momentum MOPD"></div>
+    <figcaption><span class="fignum"></span>MOPD 중 전문가와 학생의 평균 Log-Probability 차이. Momentum 0.95는 초반에 크게 떨어진 뒤 약 −0.060에 머물고, 0.80은 빠르게 회복해 −0.048까지 좁힌다. 0.50으로 더 낮춰도 이득은 없다.
+    <span class="src">원 논문 Figure 18 캡처 — MiniMax, 2026, <i>MiniMax-M4: Scaling Model Intelligence Under Compute Constraints</i>, p.41</span></figcaption>
+</figure>
+
+<h3 id="reward"><a href="#reward">Reward 설계</a></h3>
+
+<p>
+    M1의 RL 데이터는 규칙 기반으로 검증할 수 있는 과제와 모델 기반 피드백이 필요한 과제로 나뉜다<span class="cite" data-cite="minimaxm1"></span>. 전자에는 수학, 경쟁 프로그래밍, SynLogic 프레임워크로 합성한 41종의 논리 추론 과제, SWE-bench에서 파생한 Sandbox 기반 소프트웨어 엔지니어링 과제가 들어간다.
+    후자는 질의응답과 창작 등이며, 생성형 Reward Model(GenRM)이 채점한다. 보고서는 GenRM이 내용과 무관하게 긴 응답을 선호하는 <b>Length Bias</b>를 중요한 위험으로 꼽는다. 오프라인에서 이를 미리 막으려는 시도는 자주 실패했고, 결국 RL 중에 정책이 길이만 늘리는 행동을 감지하면 즉시 GenRM을 다시 보정하는 방식으로 대응했다.
+    학습 순서는 Curriculum이다. 규칙 기반 Reward의 추론 과제만으로 시작해 일반 도메인 과제를 점차 섞었다<span class="cite" data-cite="minimaxm1"></span>.
+</p>
+<p>
+    M4의 Reward 설계에서 새로운 점은 효율을 직접 보상한다는 것이다. Forge V2 블로그와 M4 보고서는 생각의 길이와 상호작용 턴 수를 함께 벌점으로 주는 Joint Penalty를 설명한다<span class="cite" data-cite="blogForge,minimaxm4"></span>.
+    벌점은 그룹 안 낮은 분위수를 기준으로 측정하고, 그 크기는 정답과 오답 사이 Reward 차이보다 작게 제한해서 “틀려도 짧게”가 “길어도 맞게”를 이기지 못하게 한다. 블로그에 따르면 DeepSWE v1.1에서 원래 토큰의 약 80%만으로 같은 수준에 도달한다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/m4-fig16-reasoning-penalty.png" alt="Joint reasoning and turn penalty"></div>
+    <figcaption><span class="fignum"></span>길이 벌점만 준 경우(회색 점선)와 길이·턴 Joint 벌점(빨간 실선) 비교. Joint 벌점은 Reward가 더 높고(a), 턴 수가 크게 줄며(b), 총 응답 토큰이 약 20% 적다(c). (e)(f)의 Pareto Frontier에서 같은 Effort 단계마다 더 적은 토큰으로 더 높은 통과율을 낸다.
+    <span class="src">원 논문 Figure 16 캡처 — MiniMax, 2026, <i>MiniMax-M4: Scaling Model Intelligence Under Compute Constraints</i>, p.38</span></figcaption>
+</figure>
+
+<h3 id="msynth"><a href="#msynth">MSynth: RL 과제를 합성하기</a></h3>
+
+<p>
+    RL을 계속 키우려면 검증 가능한 과제가 끊임없이 공급되어야 한다. M4의 MSynth는 이를 자동화한 시스템이다<span class="cite" data-cite="minimaxm4"></span>. 모든 과제는 (Query, World, Verifier) 세 쌍으로 표준화된다.
+    Query는 해법을 암시하지 않는 자연어 목표, World는 컨테이너·Workspace Snapshot·가상 데스크톱 같은 격리된 재현 가능한 환경, Verifier는 실행 가능한 Assertion·테스트·Rubric으로, Rollout 중에는 정책에게 숨겨진다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/m4-fig14-msynth.png" alt="MSynth overview"></div>
+    <figcaption><span class="fignum"></span>MSynth의 세 부분. 왼쪽은 네 Agent 도메인의 과제 표준화, 가운데는 넓은 Standard Pipeline과 세 개의 Targeted Pipeline, 오른쪽은 모든 후보가 통과하는 Mill 정제 루프다.
+    <span class="src">원 논문 Figure 14 캡처 — MiniMax, 2026, <i>MiniMax-M4: Scaling Model Intelligence Under Compute Constraints</i>, p.31</span></figcaption>
+</figure>
+
+<p>
+    코딩을 예로 들면, Standard Pipeline은 GitHub 저장소와 PR 데이터 레이크에서 병합된 PR을 골라 코드 패치와 테스트 패치로 나누고, 여러 Sandbox에서 반복 실행해 불안정한 테스트를 걸러낸 뒤, 해법이 새지 않는 문제 설명을 작성해 과제로 포장한다.
+    Targeted Pipeline은 데이터 선택의 피드백 루프다. (i) 평가에서 약한 범주(대규모 리팩터링, 성능 최적화, 드문 언어 생태계 등)를 골라 집중 합성하고, (ii) 비식별화된 외부 사용 궤적에서 반복되는 실패 패턴을 추출해 과제 씨앗으로 만들며, (iii) 동의한 내부 사용자의 Workspace Snapshot을 그대로 복원해 실제 실패 상황을 재현한다.
+    보고서는 좁은 Targeted 배치만으로 학습하면 분포가 치우쳐 넓은 코딩 능력이 떨어지므로, 반드시 Standard Pipeline의 넓은 과제와 함께 학습한다고 덧붙인다<span class="cite" data-cite="minimaxm4"></span>.
+</p>
+<p>
+    Mill은 과제의 품질을 보증하는 단계다. 문제 설명과 기본 환경은 고정한 채 Verifier만 고친다. 서로 문맥이 격리된 Author, Solver, Reviewer 에이전트가 번갈아 작업한다.
+    Author는 참조 해답을 보지 않고 독립적인 대안 해법과 “하나의 요구사항만 어긴” 함정(Trap) 해법을 만든다. 기계적 검사는 참조 해법이 재현 가능하게 통과하는지, 아무것도 안 하면 실패하는지, 모든 함정이 실패하는지(False Positive 감소), 모든 대안이 통과하는지(False Negative 감소)를 확인한다.
+    이후 Verifier를 모르는 Solver의 Rollout을 Reviewer가 검토해 오채점과 Reward Hacking 통로(Git 기록 엿보기, 테스트 변조 등)를 찾는다<span class="cite" data-cite="minimaxm4"></span>.
+    01에서 “문서 품질 점수”로 했던 데이터 선택이, M4에서는 “과제와 검증기의 정확도”로 옮겨 온 셈이다.
+</p>
+
+<h3 id="scaleout"><a href="#scaleout">Scale-Out: 28개의 Domain Expert</a></h3>
+
+<p>
+    M4는 하나의 정책을 이질적인 과제 혼합 전체에 대해 최적화하지 않는다. 대신 공유 SFT Checkpoint에서 출발한 28개의 도메인 특화 RL 트랙을 여러 클러스터에서 병렬로 돌린다<span class="cite" data-cite="minimaxm4"></span>.
+    이유는 두 가지다. 길이·상호작용 방식·Reward 구조가 크게 다른 궤적을 한 번에 학습하면 도메인 간 간섭이 생긴다. 그리고 독립된 트랙은 서로 다른 가속기 클러스터에서 동시에 돌릴 수 있다.
+    블로그는 R&amp;D 계산량의 30–40%가 RL과 평가에 쓰였고, 도메인 전문가들이 과제 설계에 참여했다고 설명한다<span class="cite" data-cite="blogM4"></span>.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/m4-table1-experts.png" alt="M4 expert portfolio"></div>
+    <figcaption><span class="fignum"></span>M4의 도메인 전문가 포트폴리오. 코딩(9개)과 Terminal·Agent(6개)가 절반 이상을 차지하고, Computer Use, Design, 과학, 보안, 금융, 법률·컨설팅·회로 설계까지 28개 트랙이 7개 이상의 도메인에 걸쳐 있다.
+    <span class="src">원 논문 Table 1 캡처 — MiniMax, 2026, <i>MiniMax-M4: Scaling Model Intelligence Under Compute Constraints</i>, p.35</span></figcaption>
+</figure>
+
+<h3 id="mopd"><a href="#mopd">Scale-In: Multi-Teacher On-Policy Distillation</a></h3>
+
+<p>
+    28개의 전문가를 하나로 합치는 단계가 MOPD다<span class="cite" data-cite="minimaxm4"></span>. 학생이 궤적을 생성하면, 그 과제 도메인의 전문가가 학생이 실제로 뽑은 토큰들의 확률을 같은 문맥에서 다시 계산한다. 그 차이를 잘라서 토큰 단위 Advantage로 쓴다.
+</p>
+\[ \Delta^{(d)}_t = \log\pi_{E_d}(y_t\mid x,y_{&lt;t}) - \log\pi_\text{roll}(y_t\mid x,y_{&lt;t}),\qquad A^{(d)}_t = \text{clip}\big(\Delta^{(d)}_t,\,-c_A^-,\,c_A^+\big) \]
+<p>
+    그리고 이 Advantage를 그대로 CISPO 목적 함수에 넣는다. 전문가는 궤적을 직접 생성하지 않고 전체 어휘 분포도 내보내지 않으며, 학생 궤적을 Batched Prefill로 채점만 한다. 덕분에 전문가마다 별도의 환경 Fleet을 돌릴 필요가 없다.
+    블로그에 따르면 생성된 토큰의 97% 이상이 유효한 Gradient 업데이트가 된다<span class="cite" data-cite="blogForge"></span>.
+    어떤 도메인을 얼마나 자주 샘플링할지는 네 가지 신호로 정한다. 전문가의 자기 도메인 향상 폭, 도메인 밖 성능, 토큰 효율, 그리고 학생이 그 능력을 흡수하는 데 필요한 Gradient 예산이다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/m4-fig2-post-training-overview.png" alt="M4 post-training overview"></div>
+    <figcaption><span class="fignum"></span>왼쪽은 M4 Post-Training의 Scale-Out(28개 전문가 RL)과 Scale-In(MOPD)이다. 오른쪽은 RL 계산량을 늘릴 때 종합 벤치마크 지수가 포화 없이 오르는 모습과, 아직 탐색하지 않은 계산 영역으로의 외삽(점선과 음영)이다.
+    <span class="src">원 논문 Figure 2 캡처 — MiniMax, 2026, <i>MiniMax-M4: Scaling Model Intelligence Under Compute Constraints</i>, p.4</span></figcaption>
+</figure>
+
+<p>
+    긴 궤적은 Staged Horizon Expansion(단계적 길이 확장)으로 다룬다. 학생이 생성을 이어 갈수록 전문가가 실제로 방문하지 않았을 상태로 문맥이 흘러가고, 그 꼬리에서는 전문가의 확률이 체계적으로 틀어진다.
+    그래서 앞부분만 잘라 학습하다가 점차 길이를 늘린다. 블로그는 32K에서 시작해 64K, 128K로 늘렸다고 설명한다<span class="cite" data-cite="blogForge"></span>.
+    보고서에 따르면 첫 Prefix 단계가 Full-length 학습에 드는 GPU 시간의 약 10–15%만으로 전문가와의 격차를 80% 이상 메우고, Full-length 학습 예산의 40% 안에 전문가 수준에 도달한다. 반면 처음부터 전체 길이로 학습하면 단계적 확장의 2.5배 이상을 써도 뒤처진다<span class="cite" data-cite="minimaxm4"></span>.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/m4-fig19-staged-horizon.png" alt="Staged horizon expansion"></div>
+    <figcaption><span class="fignum"></span>세 벤치마크에서 Staged Horizon Expansion(빨강)과 Full-length MOPD(회색)의 비교. 세로 점선은 길이 확장 시점, 가로 점선은 도메인 전문가의 성능이다.
+    <span class="src">원 논문 Figure 19 캡처 — MiniMax, 2026, <i>MiniMax-M4: Scaling Model Intelligence Under Compute Constraints</i>, p.43</span></figcaption>
+</figure>
+
+<h3 id="forge"><a href="#forge">Forge와 Agent 학습</a></h3>
+
+<p>
+    이 모든 것을 2.74T 모델에서 돌리는 인프라가 Forge다. Forge V2.0 블로그<span class="cite" data-cite="blogForge"></span>는 3T 파라미터, 1M Context, 10,000장 가속기 클러스터에서의 RL을 목표로 삼고, 안정성·정확성·효율을 세 축으로 제시한다. 핵심 장치만 추리면 다음과 같다.
+</p>
+<ul>
+    <li><b>예측 기반 스케줄링</b>: Rollout과 학습이 같은 노드를 쓰고, Prefill/Decode 역할을 5–10초 안에 바꾼다. 고정 분할 대비 처리량 +51%, 반응형 전환 대비 +13%.</li>
+    <li><b>Long-tail 대응</b>: Semi-Async 방식과 Fast MegaEngine으로 가장 긴 궤적들의 처리 시간을 60% 줄여, 전체 Rollout이 1.2–1.3배 빨라졌다.</li>
+    <li><b>전문가 Hot-Switching</b>: Checkpoint 크기의 1–10%인 Delta만 옮겨 3T급 전문가를 10초 안에 바꿔 끼운다. MOPD 한 번에 40개 이상의 전문가를 오간다.</li>
+    <li><b>Rollout–학습 정렬</b>: 비트 단위 정렬을 위한 노력(효율 비율: 학습 87.50%, 추론 97.25%, 종단 간 95.64%)과 Rollout 통계로 학습의 Expert 배치를 정하는 EPLB(학습 효율 약 15% 향상).</li>
+    <li><b>AFlow</b>: OpenAI·Anthropic 호환 게이트웨이를 둔 Agent 실행 계층으로, Claude Code, Codex, OpenCode, MiniMax Code 같은 외부 Harness를 수정 없이 붙여 40개 이상의 Harness×과제 조합과 수백만 개의 Sandbox에서 학습한다.</li>
+</ul>
+<p>
+    M4 보고서는 RL 학습 자체를 FP4로 수행한다고 밝히고<span class="cite" data-cite="minimaxm4"></span>, 블로그는 1M Context Mid-Training 단계부터 FP4 QAT(Quantization-Aware Training)를 시작해 Routed Expert와 MSA2 Indexer의 Q/K는 FP4로, Attention 투영·Shared Expert·MSA2 Main Branch는 FP8로 두었다고 설명한다<span class="cite" data-cite="blogForge"></span>.
+    서비스할 때와 같은 정밀도로 RL을 해야 Rollout과 학습의 불일치를 줄일 수 있다. 이것은 M1의 FP32 LM Head 문제와 같은 고민의 연장선이다.
+</p>
+
+<h3 id="forgetting"><a href="#forgetting">Post-Training 데이터의 사각지대</a></h3>
+
+<p>
+    데이터 선택이 실패하면 어떤 일이 생기는지 보여 주는 사례가 MiniMax 블로그에 있다<span class="cite" data-cite="blogSparse"></span>. M2 계열 모델이 특정 중국어 이름(“马嘉祺”)을 출력하지 못한다는 사용자 보고를 조사한 글이다.
+    해당 이름의 뒤 두 글자는 하나의 토큰(id 190467)이었다. Pre-Training 모델에서는 그 Embedding이 정상 범위에 있었고 비슷한 인명 토큰들과 잘 모여 있었으며, Few-shot으로 물으면 이름을 정상적으로 생성했다. 문제는 Post-Training 이후에만 나타났다.
+</p>
+<p>
+    원인은 Post-Training 데이터의 어휘 분포였다. 해당 토큰이 들어간 SFT 샘플은 5개 미만이었다. SFT 전후를 비교하면 입력 쪽 Embedding은 거의 변하지 않았지만, 출력 쪽 LM Head에서 그 토큰의 벡터는 어휘 전체에서 가장 크게 바뀐 축에 속했다.
+    벡터의 최근접 이웃도 인명에서 Tool-call 특수 토큰과 인코딩 잡음으로 오염되었다. 이해는 남고 생성만 사라진 이유가 여기 있다. 입력 Embedding은 거의 Gradient를 받지 않아 그대로이고, LM Head만 드물게 등장하는 토큰을 밀어낸 것이다.
+    LM Head 변화가 큰 토큰의 40% 이상이 일본어 구어·웹 표현이었고, 블로그는 이것이 일본어 대화에서 다른 언어가 섞이던 문제와 같은 메커니즘이라고 추정한다.
+</p>
+<p>
+    해결책은 단순한 데이터 설계였다. 200,064개 어휘 전체를 약 8,000개씩 나눠 섞은 뒤 “위 내용을 그대로 반복하라”는 대화 약 500개를 만들어, 모든 토큰이 생성 대상으로 최소 20번 등장하도록 했다.
+    이 데이터를 섞자 일본어 질문에서 러시아 문자가 섞이는 비율이 47%에서 1%로 줄었고, 문제의 이름도 다시 출력되었다<span class="cite" data-cite="blogSparse"></span>.
+    한국어 질문에서 중국어 문자가 섞이는 비율은 거의 개선되지 않았는데, 블로그는 이를 학습 데이터에 섞인 한·중 혼합 샘플 탓으로 보고 별도 정제가 필요하다고 적었다.<span class="fn">블로그 표에는 한국어→중국어 혼입률이 실험군 38%, 기준선 49%로 적혀 있지만, 본문은 “통제 기준선(30%)과 비슷하다”고 설명한다. 두 수치가 서로 맞지 않아 이 글에서는 결론(크게 개선되지 않았다)만 옮겼다.</span>
+    Pre-Training에서 01이 “저품질 데이터를 완전히 지우면 손해”라고 했던 것처럼, Post-Training에서도 <em>무엇을 빼먹었는지</em>가 모델을 망가뜨릴 수 있다.
+</p>
+
+<hr>
+
+<h2 id="part4"><a href="#part4">Part 4: DeepSeek-V4와의 비교</a></h2>
+
+<p>
+    <a href="../deepseek-v4-architecture/index.html">Part 4</a>와 <a href="../deepseek-v4-post-training/index.html">Part 5</a>에서 본 DeepSeek-V4<span class="cite" data-cite="deepseekv4"></span>와 MiniMax-M4는 같은 시기에 같은 문제, 즉 1M Context Agent 모델을 효율적으로 학습하고 서비스하는 문제를 풀었다. 큰 방향은 놀랄 만큼 비슷하고, 세부 선택은 꽤 다르다.
+</p>
+
+<table>
+    <thead><tr><th></th><th>DeepSeek-V4-Pro</th><th>MiniMax-M4</th></tr></thead>
+    <tbody>
+        <tr><td>규모</td><td>1.6T / 49B 활성</td><td>2.74T / 66B 활성</td></tr>
+        <tr><td>Context</td><td>1M</td><td>1M</td></tr>
+        <tr><td>Attention</td><td>CSA와 HCA를 섞은 Hybrid 압축 Attention</td><td>모든 층에 MSA2 (KV 공유 MQA + Block-Sparse + Lookahead Index)</td></tr>
+        <tr><td>Residual</td><td>Manifold-Constrained Hyper-Connections (mHC)</td><td>표준 Residual</td></tr>
+        <tr><td>Optimizer</td><td>Muon</td><td>Muon + AdamW (MOPD에서 Momentum 0.80)</td></tr>
+        <tr><td>Pre-Training</td><td>32T 토큰 이상</td><td>멀티모달 코퍼스, 24K (토큰 수 미공개)</td></tr>
+        <tr><td>전문가 RL</td><td>도메인 Specialist, GRPO</td><td>28개 도메인 Expert, CISPO</td></tr>
+        <tr><td>통합</td><td>On-Policy Distillation, 전체 어휘 Logit의 Reverse KL</td><td>MOPD, 샘플 토큰의 Log-Prob 차이를 Clip한 Advantage + CISPO</td></tr>
+        <tr><td>저정밀</td><td>Routed Expert FP4 QAT (Post-Training)</td><td>FP4 QAT (1M Mid-Training부터), FP4 RL</td></tr>
+    </tbody>
+</table>
+
+<p>
+    <b>공통점</b>부터 보자. 두 연구실 모두 (1) Attention을 Sparse 또는 압축 방향으로 바꿔 1M Context의 KV Cache를 줄였고, (2) Muon을 채택했으며, (3) 도메인별 전문가를 따로 RL 학습한 뒤 On-Policy Distillation으로 하나로 합쳤고, (4) Routed Expert를 FP4로 학습해 서비스 정밀도와 맞췄다.
+    “전문가를 따로 키우고 증류로 합친다”는 구조가 2026년 오픈 모델 Post-Training의 표준처럼 자리 잡은 것이다. M4 보고서도 DeepSeek의 관련 작업을 직접 인용한다<span class="cite" data-cite="minimaxm4"></span>.
+</p>
+<p>
+    <b>차이점</b>은 증류 신호의 형태에서 가장 크다. DeepSeek-V4는 전체 어휘 Logit을 보존한 Reverse KL이 Gradient 추정을 더 안정적으로 만든다고 보고 이를 대규모로 가능하게 하는 데 공을 들였다<span class="cite" data-cite="deepseekv4"></span>.
+    MiniMax는 정반대로, 학생이 실제로 뽑은 토큰 하나의 Log-Prob 차이만 쓴다. 전체 어휘 분포를 만들지도 주고받지도 않으므로 전문가를 40개 이상으로 늘려도 통신 비용이 거의 늘지 않는다. 그 대신 신호가 잡음에 약해지는 문제는 Clipping, Momentum 조정, Staged Horizon Expansion으로 다룬다.
+    즉 DeepSeek은 <em>신호의 질</em>을, MiniMax는 <em>전문가 수의 확장성</em>을 우선한 선택으로 읽힌다. RL 알고리즘 역시 DeepSeek은 GRPO를 유지했고 MiniMax는 M1부터 쓴 CISPO를 끝까지 밀고 갔다.
+</p>
+<p>
+    Attention에서도 철학이 갈린다. DeepSeek-V4는 서로 다른 압축률의 Attention을 섞는 Hybrid를 택했고, MiniMax-M4는 하나의 Sparse Attention을 모든 층에 쓰는 대신 Index 계산을 앞당겨 다른 GPU에서 겹쳐 돌리는 시스템 공학에 집중했다.
+    M4 보고서는 Sparse Attention 커널 처리량을 QSA, GLM DSA, DeepSeek-V4-Pro CSA, MSA, MSA2와 나란히 비교한다(원 논문 Figure 6)<span class="cite" data-cite="minimaxm4"></span>. 다만 커널 속도는 하드웨어와 구현에 크게 좌우되므로, 이 비교를 아키텍처 우열로 읽기는 어렵다.
+</p>
+
+<hr>
+
+<h2 id="conclusion"><a href="#conclusion">Conclusion</a></h2>
+
+<p>
+    MiniMax의 2년을 한 문장으로 줄이면 이렇다. <b>아키텍처는 바뀌었고, 데이터와 RL에 대한 태도는 일관되게 깊어졌다.</b>
+    Linear에서 Sparse로 Attention이 바뀌는 동안에도, 01의 품질 점수와 반복 실험, M1의 Curriculum과 GenRM 보정, M4의 MSynth와 Mill, 그리고 Sparse Token 망각 사례까지 데이터 선택이 늘 가장 많은 공을 들인 곳이었다.
+    알고리즘은 M1의 CISPO 하나를 끝까지 썼고, 그 대신 RL을 담는 그릇이 1개 정책에서 28개 전문가와 증류로 커졌다.
+</p>
+<p>
+    시리즈 전체를 돌아보면 다음과 같다.
+</p>
+<ul>
+    <li><a href="../transformer-gpt2/index.html"><b>Part 1</b></a>: Seq2Seq의 병목에서 Attention이 나왔고, Transformer와 GPT-2를 거치며 Query·Key·Value와 Next-Token Prediction이 모든 것의 기본 단위가 되었다.</li>
+    <li><a href="../scaling-laws/index.html"><b>Part 2</b></a>: Scaling Law는 모델 크기·데이터·계산량을 어떻게 나눌지 알려 주었다. 이 글의 Critical Batch Size 일정과 데이터 반복 한도는 그 법칙을 실제 학습에 쓰는 방식이다.</li>
+    <li><a href="../grokking/index.html"><b>Part 3</b></a>: Grokking은 손실 곡선 아래에서 일반화가 늦게 일어날 수 있음을 보였다. 데이터 반복과 정규화에 대한 이 글의 논의를 읽는 배경이 된다.</li>
+    <li><a href="../deepseek-v4-architecture/index.html"><b>Part 4</b></a>: DeepSeek-V4를 기준으로 GPT-2 이후의 아키텍처(MoE, 압축·희소 Attention, mHC, Muon)를 정리했다.</li>
+    <li><a href="../deepseek-v4-post-training/index.html"><b>Part 5</b></a>: 같은 모델의 Post-Training, 즉 전문가 RL과 On-Policy Distillation, FP4 QAT를 따라갔다.</li>
+    <li><b>Part 6</b> (이 글): MiniMax의 기록으로 같은 파이프라인을 다시 보면서, 데이터 선택과 RL 확장이 아키텍처 변화보다 더 연속적인 축이라는 점을 확인했다.</li>
+</ul>
+<p>
+    여섯 편을 관통하는 그림은 단순하다. Next-Token Prediction으로 시작한 모델이 Pre-Training으로 세계에 대한 지식을, Mid-Training으로 긴 문맥과 Agent의 형식을, Post-Training으로 검증 가능한 과제를 푸는 습관을 얻는다.
+    각 단계에서 가장 중요한 결정은 결국 같은 질문으로 돌아온다. <em>어떤 데이터를, 얼마나, 어떤 순서로 보여 줄 것인가.</em>
+    MiniMax-M4 보고서가 RL 계산량을 더 늘려도 성능이 아직 포화하지 않았다고 말하는 것을 보면, 이 질문의 무게는 당분간 Post-Training 쪽으로 더 옮겨 갈 것이다.
+</p>
+
+</d-article>
+
+<d-appendix>
+    <h3>Footnotes</h3>
+    <ol id="footnote-list"></ol>
+
+    <h3>References</h3>
+    <ol id="reference-list"></ol>
+
+    <h3>원 논문 캡처에 대하여</h3>
+    <p>이 글에 실린 논문 그림과 표는 모두 각 기술 보고서의 원본 PDF(arXiv 배포본, MiniMax-M4는 저자 기관이 GitHub에 배포한 PDF)를 내려받아 macOS PDFKit으로 3배 해상도 렌더링한 뒤, 캡션이 포함되도록 해당 영역을 잘라낸 것이다. 그림의 내용은 수정하지 않았다. MiniMax 블로그 글은 본문 내용의 출처로만 쓰고, 블로그 이미지는 가져오지 않았다.</p>
+
+    <h3>Citation Information</h3>
+    <pre class="citation-block">@article{kim2026minimaxpipeline,
+  title  = {MiniMax의 학습 파이프라인과 데이터: Lightning Attention에서 Scale-Out RL까지},
+  author = {Kim, Taeyeong},
+  year   = {2026},
+  note   = {Interpretability Thread, LLM Part 6}
+}</pre>
+</d-appendix>
+
+<script src="refs.js?v=1"></script>
+<script src="../../assets/thread.js?v=3"></script>
+<script src="figures.js?v=7"></script>
+</body>
+</html>

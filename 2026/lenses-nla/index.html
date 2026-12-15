@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lens에서 Natural Language Autoencoder까지: 활성화를 언어로 읽기</title>
+<link rel="stylesheet" href="../../assets/thread.css?v=3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="figures.css?v=1">
+</head>
+<body>
+
+<div class="article-header">
+    <a class="logo" href="../../index.html" aria-label="Home">
+        <svg width="36" height="25" viewBox="0 0 36 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E"/>
+            <rect x="10.5" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E" opacity=".75"/>
+            <rect x="20" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E" opacity=".5"/>
+            <path d="M29.5 7.5 L35 12.5 L29.5 17.5" stroke="#1F1F1E" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </a>
+    <a class="home-link" href="../../index.html">Interpretability Thread</a>
+</div>
+
+<d-title>
+    <h1>Lens에서 Natural Language Autoencoder까지:<br>활성화를 언어로 읽기</h1>
+    <div class="hero">
+        <div id="hero-viz" class="viz-root"></div>
+        <div class="hero-hint">같은 중간층 활성화를 세 가지 Lens로 읽은 결과. 칸에 마우스를 올리면 상위 5개 토큰이 보인다. 작은 장난감 모델에서 브라우저가 직접 계산한 값이며, Residual 벡터 자체는 설명을 위해 설계한 것이다.</div>
+    </div>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Taeyeong Kim</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Affiliations</h3>
+            <div>Independent Study</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 16, 2026</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px; white-space: nowrap;">INTERPRETABILITY · Logit / Tuned / Jacobian Lens, Natural Language Autoencoder;</span>
+                <span style="margin-right: 10px; white-space: nowrap;">논문 그림은 모두 원 논문에서 직접 캡처</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#introduction">Introduction</a></div>
+        <div><a href="#part1">Part 1: Logit Lens</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#logit-idea">Unembedding을 중간에 꽂기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#logit-gpt2">GPT-2에서 본 것</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#logit-why">왜 이것이 작동하는가</a></div>
+        <div><a href="#part2">Part 2: Tuned Lens</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#logit-fail">Logit Lens가 실패하는 방식</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#tuned">층마다 번역기를 학습하기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#tuned-results">결과와 인과적 검증</a></div>
+        <div><a href="#part3">Part 3: Jacobian Lens</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#jlens-def">평균 Jacobian이라는 번역기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#jlens-compare">세 Lens의 비교</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#workspace">J-space와 Global Workspace</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#jpp">J++ Lens</a></div>
+        <div><a href="#part4">Part 4: Natural Language Autoencoder</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#nla-why">단어 목록에서 문장으로</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#nla-method">AV와 AR, 그리고 강화학습</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#nla-cases">사례: 계획, 언어 전환, 보상</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#nla-eval">평가, Confabulation, 감사</a></div>
+        <div><a href="#part5">Part 5: NLA의 평가와 개선</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#nla2-evals">감사 과제 기반 평가</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#nla2-improve">여러 층, 여러 위치, 사실성</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#nla2-dynamics">오래 학습한다고 좋아지지 않는다</a></div>
+        <div><a href="#discussion">Discussion: 렌즈의 스펙트럼</a></div>
+        <div><a href="#conclusion">Conclusion</a></div>
+    </nav>
+</d-contents>
+
+<p>
+    Transformer의 중간층에는 수천 차원의 벡터가 흐른다. 이 벡터가 &ldquo;무엇을 생각하고 있는지&rdquo; 알고 싶을 때, 가장 먼저 떠오르는 방법은 모델 자신의 언어로 번역해 보는 것이다.
+    모델은 마지막 층의 벡터를 <b>Unembedding(언임베딩)</b> 행렬에 곱해 어휘 전체에 대한 점수를 만든다. 그렇다면 같은 행렬을 <em>중간층</em>의 벡터에 곱하면 어떨까?
+    2020년 nostalgebraist가 GPT-2에서 시도한 이 단순한 아이디어, <b>Logit Lens(로짓 렌즈)</b><span class="cite" data-cite="nostalgebraist2020"></span>는 이후 6년 동안 이어진 한 갈래의 해석 가능성 연구를 열었다.
+</p>
+<p>
+    이 글은 그 갈래를 따라간다. Logit Lens는 GPT-2에서는 놀랄 만큼 잘 작동했지만 다른 모델에서는 자주 무너졌다. 2023년의 <b>Tuned Lens(튜닝된 렌즈)</b><span class="cite" data-cite="belrose2023"></span>는 층마다 작은 affine 변환을 학습해 이 문제를 고쳤다.
+    2026년 Anthropic의 <b>Jacobian Lens(야코비안 렌즈, J-lens)</b><span class="cite" data-cite="gurnee2026"></span>는 같은 문제를 &ldquo;출력과 맞추기&rdquo;가 아니라 &ldquo;인과적 영향의 평균&rdquo;으로 풀었고, 그 결과로 모델 안의 Global Workspace(전역 작업공간)라는 구조를 주장하기에 이른다.
+    그리고 같은 해의 <b>Natural Language Autoencoder(자연어 오토인코더, NLA)</b><span class="cite" data-cite="fraser2026"></span>는 아예 단어 목록을 넘어, 활성화를 <em>문장</em>으로 설명하도록 모델을 학습시켰다.
+</p>
+<p>이 글에서 다루는 내용은 다음과 같다.</p>
+<ul>
+    <li><b>Logit Lens</b> (<a href="#part1">Part 1</a>): 중간층을 Unembedding으로 디코딩하는 방법, GPT-2에서 관찰된 &ldquo;예측 공간에서의 사고&rdquo;, 그리고 이 방법이 애초에 작동하는 이유.</li>
+    <li><b>Tuned Lens</b> (<a href="#part2">Part 2</a>): Logit Lens의 세 가지 실패(불안정, 편향, 표현 표류)와, 층별 Translator(번역기)를 증류 손실로 학습하는 해법.</li>
+    <li><b>Jacobian Lens</b> (<a href="#part3">Part 3</a>): 평균 Jacobian으로 만든 렌즈가 Tuned Lens와 무엇이 다른지, J-space와 Global Workspace 가설, 그리고 2026년 10월의 J++ Lens.</li>
+    <li><b>Natural Language Autoencoder</b> (<a href="#part4">Part 4</a>): 활성화 → 텍스트 → 활성화를 복원하도록 두 LLM을 강화학습으로 함께 학습시키는 방법과, Claude 감사에서의 사례.</li>
+    <li><b>NLA의 평가와 개선</b> (<a href="#part5">Part 5</a>): 2026년 12월 업데이트의 감사 과제 기반 평가, 여러 층·위치를 읽는 개선, 그리고 학습 역학.</li>
+</ul>
+
+<div class="callout">
+    <h4>이 글을 읽는 방법</h4>
+    <p>이 글은 원문을 그대로 옮긴 번역이 아니라, 아래 원문들의 구조와 논증을 따라가며 한국어로 다시 설명한 학습 노트다. 정확한 내용은 반드시 원문을 확인하길 권한다: nostalgebraist의 <a href="https://www.lesswrong.com/posts/AcKRB8wDpdaN6v6ru/interpreting-gpt-the-logit-lens">interpreting GPT: the logit lens</a>, Belrose 등의 <a href="https://arxiv.org/abs/2303.08112">Tuned Lens 논문</a>, Transformer Circuits Thread의 <a href="https://transformer-circuits.pub/2026/workspace/index.html">Verbalizable Representations Form a Global Workspace</a>, <a href="https://transformer-circuits.pub/2026/october-update/index.html">Circuits Updates – October 2026</a>, <a href="https://transformer-circuits.pub/2026/nla/index.html">Natural Language Autoencoders</a>, <a href="https://transformer-circuits.pub/2026/december-update/index.html">Circuits Updates – December 2026</a>와 그 <a href="https://arxiv.org/abs/2611.19507">arXiv 논문</a>.</p>
+    <p>원문 그림은 모두 원문 PDF(또는 웹 페이지를 PDF로 렌더링한 것)에서 캡션까지 포함해 직접 잘라냈다(회색 테두리 안). <span class="pill">Interactive</span> 표시가 붙은 그림 중 Lens 관련 그림들은 작은 장난감 모델에서 브라우저가 정확히 계산한 결과이고, NLA 그림의 수치는 개념을 보여주기 위한 예시 값이다. 각 그림 캡션에 어느 쪽인지 적어 두었다.</p>
+</div>
+
+<h2 id="introduction"><a href="#introduction">Introduction</a></h2>
+
+<p>
+    Decoder-only Transformer의 계산은 하나의 공용 통로, <b>Residual Stream(잔차 스트림)</b> 위에서 일어난다<span class="cite" data-cite="elhage2021"></span>. 토큰 임베딩 \(h_0\)에서 시작해, 각 층 \(\ell\)은 자기 출력을 통로에 더한다.
+</p>
+\[ h_{\ell+1} = h_\ell + F_\ell(h_\ell), \qquad \text{logits} = W_U \,\mathrm{LN}(h_L) \]
+<p>
+    마지막 층의 벡터 \(h_L\)은 LayerNorm(층 정규화)을 거쳐 Unembedding 행렬 \(W_U\)에 곱해지고, Softmax를 거쳐 다음 토큰의 분포가 된다.
+    이 식을 보면 자연스러운 질문이 생긴다. 중간의 \(h_\ell\)도 &ldquo;아직 덜 다듬어진 \(h_L\)&rdquo;이라면, 같은 \(W_U\)로 읽어도 뜻이 통하지 않을까?
+</p>
+<p>
+    이 글에서 다루는 네 방법은 모두 이 질문에 대한 서로 다른 답이다. 핵심 차이는 <em>중간층 벡터를 최종층의 &ldquo;좌표계&rdquo;로 옮기는 번역기 \(T_\ell\)을 어떻게 정하느냐</em>에 있다.
+</p>
+\[ \text{Lens}_\ell(h_\ell) = \mathrm{softmax}\big(W_U\, \mathrm{LN}(T_\ell\, h_\ell)\big) \]
+<p>
+    Logit Lens는 \(T_\ell = I\)로 둔다. Tuned Lens는 \(T_\ell h = A_\ell h + b_\ell\)을 모델의 출력과 맞도록 학습한다. Jacobian Lens는 \(T_\ell = \mathbb{E}\big[\partial h_{\text{final}} / \partial h_\ell\big]\), 즉 나머지 층들의 평균적인 1차 효과를 쓴다.
+</p>
+<p>
+    NLA는 이 틀에서 한 걸음 더 나간다. 번역의 목적지가 어휘 위의 분포가 아니라 <em>자유로운 자연어 문장</em>이고, 번역기는 행렬이 아니라 언어 모델 그 자체다.
+    맨 위의 그림은 이 차이를 하나의 장난감 예시로 보여준다. &ldquo;The color of the planet fourth from the sun is&rdquo;의 마지막 위치에서, 각 층의 활성화에는 설계상 <span class="mono">planet</span>·<span class="mono">fourth</span> → <span class="mono">Mars</span>·<span class="mono">color</span> → <span class="mono">red</span>라는 중간 개념이 순서대로 들어 있다. 세 렌즈가 이 중간 개념을 얼마나 드러내는지가 이 글 전체의 주제다.
+</p>
+
+<hr>
+
+<h2 id="part1"><a href="#part1">Part 1: Logit Lens</a></h2>
+
+<h3 id="logit-idea"><a href="#logit-idea">Unembedding을 중간에 꽂기</a></h3>
+
+<p>
+    2020년 8월, nostalgebraist는 LessWrong에 GPT-2를 해석하는 짧은 글을 올렸다<span class="cite" data-cite="nostalgebraist2020"></span>.
+    관찰의 출발점은 GPT-2의 구조였다. GPT-2 1558M은 50,257개 토큰의 어휘를 1,600차원 임베딩 공간으로 보내고, 48개의 Block을 지난 뒤, <em>같은</em> 임베딩 행렬의 전치로 다시 어휘 공간으로 돌아온다(가중치 공유).
+    즉 &ldquo;어휘 ↔ 임베딩 공간&rdquo; 사전이 하나 있고, 입력 쪽 벡터와 출력 쪽 벡터는 이 사전으로 읽을 수 있다. 그렇다면 사전을 중간 벡터에 대어 보면 무엇이 보일까?
+</p>
+<p>
+    방법은 이것이 전부다. 각 Block의 출력에 마지막 LayerNorm의 정규화 부분을 적용하고, Unembedding으로 Logit을 만든다. Belrose 등은 이를 다음과 같이 정리했다<span class="cite" data-cite="belrose2023"></span>. 층 \(\ell\) 이후의 모든 Residual 업데이트를 0으로 놓는 것이다.
+</p>
+\[ \mathcal{M}_{>\ell}(h_\ell) = \mathrm{LN}\Big[h_\ell + \sum_{\ell'=\ell}^{L} F_{\ell'}(h_{\ell'})\Big] W_U \quad\Longrightarrow\quad \mathrm{LogitLens}(h_\ell) = \mathrm{LN}[h_\ell]\, W_U \]
+<p>
+    아래 그림에서 장난감 모델로 이 계산을 한 단계씩 따라가 보자. 10차원 Residual 벡터를 LayerNorm으로 정규화하고, 9개 토큰짜리 \(W_U\)에 곱한 뒤 Softmax를 취한다. 마지막 차원은 일부러 넣은 &ldquo;Rogue 차원&rdquo;으로, Part 2에서 다시 등장한다.
+</p>
+
+<figure class="figure l-page" id="fig-logit">
+    <div class="viz-head"><span class="pill">Interactive</span> Logit Lens, 한 단계씩</div>
+    <div id="logit-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>장난감 모델의 마지막 위치에서 한 층의 Residual 벡터를 Logit Lens로 읽는 과정. Layer 슬라이더로 층을 바꾸고, 버튼으로 두 가지 &ldquo;교정&rdquo;을 켜 보자. Residual 벡터는 설계한 것이지만 LN, \(W_U\) 곱, Softmax는 모두 정확히 계산된다. 가장 오른쪽의 작은 회색 숫자는 Logit 값이다.</figcaption>
+</figure>
+
+<h3 id="logit-gpt2"><a href="#logit-gpt2">GPT-2에서 본 것</a></h3>
+
+<p>
+    nostalgebraist는 GPT-3 논문 초록의 일부를 GPT-2 1558M에 넣고, 위치(가로)와 층(세로)마다 Logit Lens의 top-1 토큰을 그렸다. 아래 그림이 그중 하나다.
+    가장 위의 <code>h_out</code>은 실제 출력, 아래로 갈수록 이른 층이다. 테두리가 쳐진 칸은 그 층의 top-1이 최종 top-1과 같은 경우다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture" style="max-width: 480px;"><img src="paper-figures/logitlens-top.png" alt="Logit lens top-token plot on GPT-2"></div>
+    <figcaption><span class="fignum"></span>GPT-2 1558M에 Logit Lens를 적용한 결과. 각 칸은 해당 층에서의 top-1 토큰이고, 색은 그 토큰의 Logit 크기다. &ldquo;GPT-3, an&rdquo; 다음 위치에서 중간층들이 &ldquo;enormous&rdquo;, &ldquo;massive&rdquo; 같은 그럴듯한 추측을 하다가 최종적으로 다른 답으로 수렴하는 것처럼, 이른 추측은 틀려도 대개 말이 된다.
+        <span class="src">원문 그림 캡처 — nostalgebraist, 2020, <i>interpreting GPT: the logit lens</i> (LessWrong 페이지를 PDF로 렌더링)</span></figcaption>
+</figure>
+
+<p>
+    이 그림들에서 nostalgebraist가 뽑아낸 관찰은 세 가지로 요약된다.
+</p>
+<ul>
+    <li><b>점진적 수렴.</b> 층을 따라 올라가면 분포가 최종 분포로 서서히 수렴한다. 이른 층은 해석하기 어렵거나, 품사와 문체만 맞는 &ldquo;얕은 추측&rdquo;을 내놓고, 중간 어딘가에서 &ldquo;꽤 좋은 추측&rdquo;이 형성되며, 이후의 층들은 그 추측을 다듬는다. 최종 top-1의 순위를 보면, 대부분 중간층쯤에서 이미 상위권에 올라 있다.</li>
+    <li><b>입력이 거의 보이지 않는다.</b> 이른 층의 Logit Lens 결과는 입력 토큰을 닮지 않았다. 모델은 입력을 한동안 들고 있다가 천천히 예측으로 바꾸는 것이 아니라, 첫 층 직후부터 이미 &ldquo;출력처럼 보이는&rdquo; 표현으로 옮겨 간다.</li>
+    <li><b>예측 공간에서의 사고.</b> 이로부터 그는 GPT가 입력을 곧바로 예측 쪽 표현으로 바꾼 뒤, 다른 위치의 추측들에 비추어 자기 추측을 다듬어 간다는 추측을 내놓았다.</li>
+</ul>
+
+<figure class="paper-capture">
+    <div class="capture" style="max-width: 480px;"><img src="paper-figures/logitlens-kl.png" alt="KL divergence from output distributions"></div>
+    <figcaption><span class="fignum"></span>각 층의 Logit Lens 분포와 최종 출력 분포 사이의 KL 발산. 맨 아래 <code>h_in</code>(입력 임베딩) 행만 짙고, 첫 Block을 지난 직후부터 이미 출력에 훨씬 가까워진 뒤 위로 갈수록 부드럽게 0에 접근한다.
+        <span class="src">원문 그림 캡처(그림 위의 설명 문단 포함) — nostalgebraist, 2020, <i>interpreting GPT: the logit lens</i></span></figcaption>
+</figure>
+
+<p>
+    다만 이 &ldquo;입력이 사라진다&rdquo;는 그림에는 단서가 붙었다. 댓글에서 지적되었듯 KL 발산은 거리가 아니어서(대칭도 아니고 삼각부등식도 성립하지 않는다), 한 번 크게 뛰고 부드럽게 수렴하는 경로처럼 읽으면 오해가 생긴다.
+    입력 분포를 기준으로 다시 재 보니 도약은 훨씬 작았고, 입력 토큰의 순위도 5만 개 어휘 중 수백~수천 위 정도로 꽤 남아 있는 경우가 많았다. 특히 드문 토큰(그의 예에서는 &ldquo;plasma&rdquo;)은 첫 등장 위치에서 눈에 띄게 잘 보존되었는데,
+    이는 나중에 그 토큰을 그대로 복사해야 할 때를 위해 모델이 정보를 남겨 두는 메커니즘일 수 있다고 그는 추측했다. 실제로 &ldquo;plasma&rdquo;를 다시 말해야 하는 위치에서 모델은 마지막 몇 층에 와서야 정답을 꺼냈다.
+</p>
+
+<h3 id="logit-why"><a href="#logit-why">왜 이것이 작동하는가</a></h3>
+
+<p>
+    사실 Logit Lens가 작동해야 할 이유는 없다. 각 층이 정보를 그대로 둔 채 좌표계만 임의로 회전시켜도 모델의 계산은 똑같이 할 수 있다. 그러면 중간 벡터에 \(W_U\)를 곱한 결과는 무의미해진다.
+    nostalgebraist는 GPT-2가 그렇게 하지 않는 이유로 두 가지를 들었다. 첫째, Residual 구조에서는 각 층이 \(x + f(x)\) 꼴이라 항등 변환이 가장 쉽고, 특별한 이유가 없으면 좌표계가 유지된다.
+    둘째, Weight Decay(가중치 감쇠)는 가중치의 제곱합을 줄이므로, 한 번에 크게 바꾸기보다 여러 층에 걸쳐 조금씩 바꾸는 쪽을 선호하게 만든다. 이 관점은 Residual 네트워크를 &ldquo;반복적 추론(iterative inference)&rdquo;으로 보는 이전 연구<span class="cite" data-cite="jastrzebski2017"></span>와도 맞닿아 있다.
+</p>
+<p>
+    하지만 이 논리는 &ldquo;좌표계가 <em>대체로</em> 유지된다&rdquo;는 것까지만 보장한다. 조금씩의 회전도 수십 층이 쌓이면 커지고, 어떤 모델은 특정 차원에 거대한 값을 쌓아 두기도 한다.
+    nostalgebraist 자신도 2021년에 GPT-Neo 등으로 실험을 넓히며 일부 모델에서는 원래 디코더가 잘 맞지 않고, 마지막 Block을 포함한 변형이 해석을 크게 돕는다고 덧붙였다. 이것이 Part 2의 출발점이다.
+</p>
+
+<hr>
+
+<h2 id="part2"><a href="#part2">Part 2: Tuned Lens</a></h2>
+
+<h3 id="logit-fail"><a href="#logit-fail">Logit Lens가 실패하는 방식</a></h3>
+
+<p>
+    2023년 Belrose 등은 Logit Lens를 체계적으로 시험했다<span class="cite" data-cite="belrose2023"></span>. 이들은 Transformer를 반복적 추론의 관점에서 보고, 각 층이 &ldquo;다음 토큰에 대한 잠재 예측&rdquo;을 조금씩 갱신한다고 가정한다. 층마다 이 잠재 예측을 디코딩해 늘어놓은 것을 <b>Prediction Trajectory(예측 궤적)</b>라 부른다.
+    문제는 Logit Lens로 얻은 궤적이 믿을 만하지 않다는 것이다. 이들이 정리한 실패는 세 가지다.
+</p>
+<ul>
+    <li><b>불안정성.</b> GPT-Neo, BLOOM, OPT 125M 같은 모델에서는 중간층 결과가 거의 해석되지 않는다. BLOOM과 OPT 125M에서는 절반 이상의 층에서 top-1이 그럴듯한 다음 토큰이 아니라 <em>입력 토큰</em> 자체였다. 마지막 Block을 남기는 변형도 일부만 회복시켰다.</li>
+    <li><b>편향.</b> 잘 작동하는 것처럼 보일 때도, Logit Lens는 특정 어휘에 체계적으로 더 많은 확률을 준다. 이들은 데이터 전체에서 평균한 Lens의 주변 분포와 최종 출력의 주변 분포 사이의 KL 발산으로 편향을 쟀는데, GPT-Neo-2.7B에서 대부분 층이 약 4–5 bits였다. 비교하자면 Pythia 160M과 Pythia 12B의 최종 출력 사이의 편향은 0.0068 bits에 불과하다. 예측 가능한 방향으로 치우친 &ldquo;믿음&rdquo;은 합리적인 믿음의 갱신으로 해석하기 어렵다.</li>
+    <li><b>Representational Drift(표현 표류).</b> 은닉 상태에는 분산이 매우 큰 소수의 <b>Rogue Dimension(이상 차원)</b><span class="cite" data-cite="timkey2021"></span>이 있고, 이것이 층마다 고르지 않게 나타난다. 이 차원을 통제해도, 두 층이 멀리 떨어질수록 은닉 상태의 공분산 구조가 점점 달라진다. Logit Lens는 이른 층의 표현을 최종층의 좌표계로 &ldquo;잘못 읽는&rdquo; 셈이다.</li>
+</ul>
+
+<figure class="paper-capture wide">
+    <div class="capture-row two">
+        <div class="capture"><img src="paper-figures/tuned-fig1.png" alt="Tuned lens Figure 1"></div>
+        <div class="capture"><img src="paper-figures/tuned-fig3.png" alt="Tuned lens Figure 3"></div>
+    </div>
+    <figcaption><span class="fignum"></span>(왼쪽) GPT-Neo-2.7B에서 Logit Lens(위)와 Tuned Lens(아래)의 층별 top-1 비교. Logit Lens는 21층 이전에서 거의 같은 무의미한 토큰만 내놓는다. (오른쪽) 두 Lens의 편향, 즉 최종 출력 대비 주변 분포의 KL. Logit Lens는 네트워크의 거의 끝까지 4 bits 안팎으로 치우쳐 있다.
+        <span class="src">원 논문 Figure 1, Figure 3 캡처 — Belrose et al., 2023, <i>Eliciting Latent Predictions from Transformers with the Tuned Lens</i>, p.1, p.3</span></figcaption>
+</figure>
+
+<p>
+    <a href="#fig-logit" class="figref"></a>의 장난감 모델은 이 두 번째와 세 번째 실패를 재현하도록 만들었다. 중간층에서는 Rogue 차원이 LayerNorm의 분산을 지배해 개념 차원들을 눌러 버리고, \(W_U\)의 Rogue 열이 선호하는 <span class="mono">the</span>가 매 층 top-1로 올라온다(편향).
+    Rogue 차원을 지워도 층마다 회전된 좌표계 때문에 엉뚱한 토큰이 섞인다(표류). 둘 다 지우면 설계한 개념이 그대로 보인다. 문제는 실제 모델에서는 &ldquo;정답 회전&rdquo;을 모른다는 것이다.
+</p>
+
+<h3 id="tuned"><a href="#tuned">층마다 번역기를 학습하기</a></h3>
+
+<p>
+    Tuned Lens의 해법은 두 단계로 이해할 수 있다. 먼저 편향 문제. Logit Lens는 남은 Residual 업데이트의 합을 0으로 놓는데, 층들이 평균적으로 0이 아닌 업데이트를 더한다면 0은 임의의 선택이다. 그래서 0 대신 학습 가능한 상수 \(b_\ell\)을 쓴다.
+    다음으로 표류 문제. 층 \(\ell\)의 좌표계를 최종층의 좌표계로 옮기는 기저 변환 행렬 \(A_\ell\)을 학습한다. 둘을 합치면 층마다 하나의 affine 변환이 된다.
+</p>
+\[ \mathrm{TunedLens}_\ell(h_\ell) = \mathrm{LogitLens}(A_\ell h_\ell + b_\ell) \]
+\[ \min_{A_\ell,\, b_\ell}\; \mathbb{E}_x\Big[ D_{\mathrm{KL}}\big(f_{>\ell}(h_\ell)\,\|\,\mathrm{TunedLens}_\ell(h_\ell)\big)\Big] \]
+<p>
+    \((A_\ell, b_\ell)\)를 층 \(\ell\)의 <b>Translator(번역기)</b>라 부른다. 손실은 모델의 실제 최종 분포를 정답으로 쓰는 Distillation(증류)이다. 정답 레이블로 Probe를 학습하면 Probe가 모델이 모르는 정보까지 배워 버릴 수 있는데<span class="fn">이 문제의식은 이 사이트의 <a href="../probes/index.html">Probe 글</a>에서 다루는 &ldquo;Probe가 표현을 읽는가, 스스로 과제를 푸는가&rdquo;라는 질문과 같다.</span>, 모델 자신의 출력을 정답으로 쓰면 그럴 유인이 없다는 것이 이들의 논리다.
+    Translator는 항등 변환으로 초기화한다. 즉 학습 전의 Tuned Lens는 정확히 Logit Lens다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture" style="max-width: 420px;"><img src="paper-figures/tuned-fig2.png" alt="Tuned lens Figure 2"></div>
+    <figcaption><span class="fignum"></span>Tuned Lens의 구조. 중간층의 은닉 상태(예: \(h_1\))에 학습된 affine 변환(translator)을 적용한 뒤, 모델의 원래 Unembedding으로 Logit을 만든다. 나머지 층(흐리게 표시)은 건너뛴다.
+        <span class="src">원 논문 Figure 2 캡처 — Belrose et al., 2023, p.2</span></figcaption>
+</figure>
+
+<p>
+    구현 측면에서 두 가지가 눈에 띈다. 하나는 크기다. 층마다 새 Unembedding(\(|V| \times d\))을 학습하는 대신 \(d \times d\) 번역기만 학습하므로 훨씬 작고, 저자들에 따르면 새 Unembedding을 학습하는 것보다 빨리, 더 좋은 Perplexity(혼잡도)로 수렴한다.
+    다른 하나는 최적화다. 원래는 Nesterov 모멘텀 SGD로 250 step 학습했는데, 2025년에 갱신된 판에서 저자들은 Muon 옵티마이저를 쓰면 학습이 극적으로 빨라지고 KL이 훨씬 낮아진다며, 이전 판의 Lens들이 사실상 &ldquo;심하게 덜 학습된&rdquo; 상태였다고 밝혔다(실험을 모두 다시 하지는 않았다).
+</p>
+
+<h3 id="tuned-results"><a href="#tuned-results">결과와 인과적 검증</a></h3>
+
+<p>
+    Pythia와 GPT-NeoX-20B, BLOOM, OPT, GPT-2 등에서 Tuned Lens는 모든 층에서 Logit Lens보다 낮은 Perplexity와 낮은 편향을 보였다. 다음과 같은 성질들도 보고되었다.
+</p>
+<ul>
+    <li><b>층 간 전이.</b> 한 층에서 학습한 번역기를 인접한 층에 그대로 써도 손실이 조금만 늘어난다. 이 전이 비용은 층 간 공분산 유사도와 강하게 음의 상관을 보였다(Spearman \(\rho = -0.78\)).</li>
+    <li><b>미세조정 모델로의 전이.</b> LLaMA 13B에서 학습한 Lens를 Vicuna 13B에 그대로 써도, 전용 Lens와 비교해 RedPajama에서 최악의 경우 0.3 bits per byte 정도의 차이만 났다.</li>
+    <li><b>인과적 충실도.</b> 저자들은 Lens 출력에 가장 큰 영향을 주는 직교 방향들을 차례로 찾는 Causal Basis Extraction(인과 기저 추출)을 제안하고, 그 방향을 모델 안에서 지웠을 때의 영향과 비교했다. Pythia 410M의 18층에서 두 영향의 Spearman 상관은 0.89였고, Lens에는 중요하지만 모델에는 중요하지 않은 방향은 관찰되지 않았다.</li>
+    <li><b>응용.</b> 거짓 Few-shot 예시가 주어졌을 때 중간층의 예측이 최종 출력보다 더 정확한 현상<span class="cite" data-cite="halawi2023"></span>을 Logit Lens가 듣지 않던 BLOOM과 GPT-Neo에서도 재현했고, Prompt Injection(프롬프트 주입)<span class="cite" data-cite="perez2022"></span>이 섞인 입력을 예측 궤적만으로 높은 정확도로 탐지했다. 반면 모델이 숨긴 &ldquo;금기어&rdquo;를 끌어내는 과제<span class="cite" data-cite="cywinski2025"></span>에서는 층에 따라 Logit Lens보다 낫기도 하고 못하기도 했다.</li>
+</ul>
+
+<p>
+    그런데 &ldquo;최종 출력을 잘 맞춘다&rdquo;는 목표에는 숨은 함정이 있다. 아래 그림은 장난감 모델에서 세 Lens를 두 가지 기준으로 잰 것이다. 왼쪽은 Tuned Lens가 학습하는 바로 그 기준, 즉 모델의 실제 출력과의 KL이다. 오른쪽은 다른 질문이다. 그 층에 실제로 들어 있는 중간 개념(예: <span class="mono">Mars</span>, <span class="mono">color</span>)을 top-1으로 읽어 내는가?
+</p>
+
+<figure class="figure l-page" id="fig-metric">
+    <div class="viz-head"><span class="pill">Interactive</span> 출력을 맞추는 렌즈와 중간 개념을 읽는 렌즈</div>
+    <div id="metric-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>장난감 모델의 시험 문맥 500개에서 층별로 계산한 두 지표. 각 문맥은 두 개의 중간 개념(예: Mars와 color)을 담고, 모델의 나머지 층은 &ldquo;Mars + color → red&rdquo; 같은 두 단계 규칙을 적용한다. Tuned Lens는 학습 문맥 700개에서 최소제곱으로 적합했고(원 논문은 KL을 최소화한다), Jacobian Lens는 같은 문맥들에서 정확한 Jacobian을 평균했다. 모든 값은 브라우저에서 정확히 계산된다.</figcaption>
+</figure>
+
+<p>
+    장난감 모델에서 Tuned Lens는 이른 층부터 모델의 <em>최종 답</em>을 예측하는 데는 가장 뛰어나지만, 그 층에 실제로 있는 중간 개념은 잘 보여주지 않는다. 중간 개념에서 답을 미리 &ldquo;추론해&rdquo; 버리기 때문이다.
+    이 현상이 장난감에서만 일어나는 일이 아니라는 것이 다음 Part의 주장이다.
+</p>
+
+<hr>
+
+<h2 id="part3"><a href="#part3">Part 3: Jacobian Lens</a></h2>
+
+<h3 id="jlens-def"><a href="#jlens-def">평균 Jacobian이라는 번역기</a></h3>
+
+<p>
+    2026년 7월 Transformer Circuits Thread에 실린 <i>Verbalizable Representations Form a Global Workspace in Language Models</i><span class="cite" data-cite="gurnee2026"></span>는 새로운 렌즈를 도구로 삼는다. Jacobian Lens(J-lens)는 &ldquo;모델이 <em>말할 준비가 된</em> 표현&rdquo;을 찾도록 설계되었다.
+    아이디어는 중간 활성화를 그것이 출력에 미치는 <em>1차 인과적 효과</em>로 특징짓는 것이다. 층 \(\ell\), 위치 \(t\)의 Residual \(h_{\ell,t}\)을 조금 흔들면, 그 변화는 나머지 층을 지나 현재와 미래의 모든 위치 \(t' \ge t\)의 최종층 Residual을 바꾼다. 1차 근사에서 이 관계는 Jacobian 행렬 \(\partial h_{\text{final},t'}/\partial h_{\ell,t}\)로 표현된다.
+</p>
+<p>
+    한 프롬프트에서 구한 Jacobian에는 두 가지가 섞여 있다. 그 개념을 말하려는 모델의 일반적 성향과, 지금 이 문맥에서 그 개념이 쓰이는 특정한 방식이다. J-lens는 전자만 남기기 위해 위치와 문맥에 걸쳐 평균한다.
+</p>
+\[ J_\ell = \mathbb{E}_{\,t,\; t' \ge t,\; \text{prompt}}\left[ \frac{\partial h_{\text{final},t'}}{\partial h_{\ell,t}} \right], \qquad \mathrm{lens}(h_\ell) = \mathrm{softmax}\big(W_U\, \mathrm{norm}(J_\ell\, h_\ell)\big) \]
+<p>
+    결과는 층마다 \(d_{\text{model}} \times d_{\text{model}}\) 행렬 하나이고, 기본 설정은 사전학습 분포 비슷한 1,000개 프롬프트(각 128 토큰)에서 평균한다. 렌즈를 적용한다는 것은 층 \(\ell\) 이후의 모든 층을 이 선형 지도 하나로 대체하는 것과 같다.
+    \(W_U J_\ell\)의 각 행은 어휘의 토큰 하나에 대응하는 Residual 공간의 방향이며, 이를 J-lens 벡터라 부른다. 이 정의에서 \(J_\ell = I\)로 두면 정확히 Logit Lens가 된다. 즉 J-lens는 &ldquo;층마다 좌표계가 같다&rdquo;는 Logit Lens의 가정을, 실제 층 간 변환의 평균으로 교정한 것이다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/jlens-fig4.png" alt="Jacobian lens Figure 4"></div>
+    <figcaption><span class="fignum"></span>Jacobian Lens의 세 가지 사용법. (A) 최종층에서 \(h_\ell\)까지 역전파한 Jacobian을 위치와 프롬프트에 걸쳐 평균해 \(J_\ell\)을 만든다. (B) 읽기: 층 \(\ell\) 이후를 \(J_\ell\) 하나로 대체하고 Unembedding으로 토큰 순위를 얻는다. &ldquo;The color of the planet fourth from the sun is&rdquo;에서 중간 개념 Mars, color가 읽힌다. (C) 쓰기: 두 J-lens 벡터 방향의 좌표를 서로 바꿔 개념을 교체한다.
+        <span class="src">원문 Figure 4 캡처 — Gurnee, Sofroniew et al., 2026, <i>Verbalizable Representations Form a Global Workspace in Language Models</i></span></figcaption>
+</figure>
+
+<p>
+    평균 Jacobian이 무엇인지 2차원에서 직접 만져 보자. 아래 그림의 &ldquo;나머지 층&rdquo;은 Residual Block 하나 \(f(h) = h + W_2\,\mathrm{ReLU}(W_1 h + b_1)\)이다. 한 점에서의 Jacobian은 어떤 ReLU가 켜져 있는지에 따라 달라지지만, 여러 문맥에서 평균하면 문맥과 무관한 하나의 선형 지도 \(\bar{J}\)가 된다.
+</p>
+
+<figure class="figure l-page" id="fig-jac">
+    <div class="viz-head"><span class="pill">Interactive</span> 국소 Jacobian과 평균 Jacobian</div>
+    <div id="jac-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>2차원 장난감 Residual Block에서의 Jacobian. 보라색 점(현재 활성화 \(h\))을 드래그해 보자. 바깥의 단어들은 최종 공간의 토큰 방향이고, 각 화살표의 방향이 가장 가까운 단어가 그 렌즈의 top-1이다. 국소 Jacobian은 점의 위치에 따라 바뀌지만, 회색 점 120개에서 평균한 \(\bar{J}\)는 고정되어 있다. 모든 값은 정확히 계산된다.</figcaption>
+</figure>
+
+<p>
+    이 정의에서 중요한 선택은 두 가지 평균이다. 프롬프트에 걸친 평균은 &ldquo;이 문맥에서 우연히 말해지는 것&rdquo;이 아니라 &ldquo;어떤 문맥에서든 말해질 준비가 된 것&rdquo;을 고른다. 그리고 미래 위치 \(t' &gt; t\)에 걸친 평균은 &ldquo;바로 다음 토큰&rdquo;만이 아니라 &ldquo;나중에 언급될 수 있는 것&rdquo;까지 포함시킨다.
+    <a href="#fig-metric" class="figref"></a>에서 \(K = 0\)(현재 위치만)과 \(K = 8\)을 비교하면 이 두 번째 평균의 효과를 볼 수 있다. 원 논문도 현재 위치만, 미래 위치만, Attention 패턴 고정 등 여러 변형을 시험했는데, 정성적 결과는 이런 선택에 대체로 견고했다고 보고한다.
+</p>
+
+<h3 id="jlens-compare"><a href="#jlens-compare">세 Lens의 비교</a></h3>
+
+<p>
+    원 논문은 세 렌즈를 나란히 비교한다. 마지막 몇 층에서는 셋 모두 모델의 다음 토큰 예측으로 수렴한다. 차이는 그 전의 층들에서 나타나며, 두 가지 실패 방식으로 요약된다.
+    Logit Lens는 이른 층으로 갈수록 무너진다. 그리고 Tuned Lens는 중간 계산을 건너뛰고 최종 출력을 미리 보고한다. 저자들의 표현을 빌리면 Tuned Lens는 &ldquo;too good at its job&rdquo;이다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/jlens-fig51.png" alt="J-lens Figure 51"></div>
+    <figcaption><span class="fignum"></span>여섯 프롬프트에서 층별 top-1을 비교한 결과(왼쪽부터 J-lens, Logit, Tuned; L100이 마지막 층). 두 단계 추론(Multihop)에서 J-lens는 color → Mars → red의 중간 단계를 보여주지만, Tuned Lens는 이른 층부터 답 red만 보고하고, Logit Lens는 아래쪽 층에서 의미 없는 조각을 낸다.
+        <span class="src">원문 Figure 51 캡처 — Gurnee, Sofroniew et al., 2026</span></figcaption>
+</figure>
+
+<p>
+    정량적으로는, 답에 필요하지만 입력에도 출력에도 없는 중간 개념을 정해 둔 여섯 종류의 프롬프트(두 단계 사실, 다국어, 연산 순서, 시의 각운, 오타, 연상)에서 각 렌즈의 상위 \(k\)개 안에 중간 개념이 나타나는지를 쟀다.
+    J-lens는 여섯 분포 모두에서 가장 높았고, 각운과 연상처럼 다음 토큰이 정보가 없는 위치(줄바꿈, 마침표)에서는 Tuned Lens가 거의 아무것도 회수하지 못했다. 인과적 검증에서도 J-lens 방향을 지웠을 때 출력 KL이 두 단계 추론에서 다른 렌즈의 약 두 배였고, J-lens 좌표로 두 중간 개념을 바꿔치기했을 때 출력이 바뀐 답으로 뒤집히는 비율도 더 높았다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/jlens-fig52.png" alt="J-lens Figure 52"></div>
+    <figcaption><span class="fignum"></span>여섯 프롬프트 분포에서 중간 개념 회수의 pass@k. 범례 괄호 안은 \(\log k\)에 대한 정규화 AUC다. 검은 선(J-lens)이 모든 분포에서 가장 위에 있고, 파란 선(Tuned Lens)은 poetry와 association에서 거의 0에 머문다.
+        <span class="src">원문 Figure 52 캡처 — Gurnee, Sofroniew et al., 2026</span></figcaption>
+</figure>
+
+<p>
+    반대로 Tuned Lens가 학습하는 지표, 즉 모델의 다음 토큰 분포와의 일치도에서는 Tuned Lens가 모든 층에서 가장 좋고, J-lens가 대부분 층에서 가장 나빴다(보정하지 않은 Logit Lens보다도). 저자들은 이것을 결함이 아니라 특징으로 본다.
+    출력을 가장 잘 <em>예측하는</em> 방향이 그 출력을 만드는 계산을 가장 잘 <em>드러내거나 움직이는</em> 방향은 아니라는 것이다. 흥미롭게도 이른 층에서 Tuned Lens의 이점은 거의 전부 학습된 편향 \(b_\ell\)에서 나왔다. 편향을 떼면 Logit Lens와 거의 같아졌는데, 이는 그 층에서 Tuned Lens가 입력을 사실상 무시하고 있다는 뜻이다.
+    한편 저자들은 Logit Lens도 작동하는 층에서는 J-lens와 비슷한 내용을 상당 부분 잡아내며 실제로 매우 유용한 도구라고 덧붙인다. 그리고 J-lens는 10개의 프롬프트만으로 평균해도 두 기준선을 앞섰다.
+</p>
+<p>
+    이 결과는 Belrose 등의 인과적 검증(<a href="#tuned-results">Part 2</a>)과 모순되지는 않는다. Tuned Lens가 의존하는 방향이 모델에게도 중요하다는 것과, Tuned Lens가 그 층의 &ldquo;중간 개념&rdquo;을 보여준다는 것은 다른 주장이다. 장난감 모델(<a href="#fig-metric" class="figref"></a>)에서도 Tuned Lens는 실제 중간 개념을 이용해 답을 맞힌다. 다만 보여주는 것은 답이다.
+    J-lens 아이디어 자체는 관계별 선형 지도를 Jacobian으로 얻은 이전 연구<span class="cite" data-cite="hernandez2023"></span>와 같은 1차 근사를, 하나의 관계가 아니라 &ldquo;활성화 → 출력&rdquo; 전체에 적용한 것으로 볼 수 있다.
+</p>
+
+<h3 id="workspace"><a href="#workspace">J-space와 Global Workspace</a></h3>
+
+<p>
+    원 논문의 진짜 목표는 렌즈 그 자체보다 그것으로 찾은 구조에 있다. 층마다 J-lens 벡터는 \(n_{\text{vocab}} &gt; d_{\text{model}}\)개라 과완비(overcomplete)지만, 실제로 강하게 활성화되는 것은 한 번에 소수뿐이다.
+    저자들은 J-lens 벡터의 희소한 비음수 결합(대략 \(k \le 25\)개)으로 표현되는 영역을 <b>J-space</b>라 정의한다. J-space 성분은 활성화 분산의 작은 일부(층에 따라 다르지만 10%를 넘지 않음)만 차지한다.
+</p>
+<p>
+    그리고 이 작은 부분집합이 인지과학의 Global Workspace 이론이 말하는 &ldquo;의식적 접근&rdquo;과 비슷한 기능적 성질을 가진다고 주장한다. 무엇을 생각하는지 물으면 J-space의 개념을 보고하고(언어 보고), 지시에 따라 개념을 마음속에 붙잡아 둘 수 있으며(의도적 조절), 여러 단계의 내부 추론에서 중간값을 담고(내부 추론), 다른 문맥으로 옮겨도 새 문맥의 연산이 그대로 적용되고(유연한 일반화), 문법이나 구문 해석 같은 자동적 처리에는 거의 필요 없다(선택성).
+    실제로 J-space를 억제해도 모델은 유창하게 말하고 입력을 해석하지만, 복잡한 내부 추론에서는 어려움을 겪었다.
+</p>
+<p>
+    J-space가 작업공간처럼 동작하는 것은 일부 층에서뿐이다. 층 번호를 0–100으로 다시 매겼을 때 대략 처음 1/3(0–33)에서는 세 렌즈 모두 의미 있는 결과를 내지 못하고, 이후 중간층에서 J-lens가 먼저 중간 개념을 잡기 시작하며, 마지막 몇 층(&ldquo;motor&rdquo; 영역)에서는 세 렌즈가 모두 다음 토큰 예측으로 합쳐진다.
+    저자들은 이 작업공간을 감사(auditing)에도 썼다. 협박 시나리오에서 출력에 드러나지 않는 전략적 숙고나 &ldquo;평가 상황&rdquo;이라는 인식, 의도적으로 잘못 정렬된 모델의 숨은 목적이 J-lens에 나타났다고 보고한다. 이 결과와 의식 이론과의 관계는 논쟁적이며, 저자들도 뇌의 작업공간 구조 전체를 재현한다고 주장하지는 않는다.
+</p>
+
+<h3 id="jpp"><a href="#jpp">J++ Lens</a></h3>
+
+<p>
+    2026년 10월 Circuits Updates에는 Anthropic Fellows 프로젝트로 개선된 J++ Lens가 실렸다<span class="cite" data-cite="ayonrinde2026"></span>. 출발점은 J-lens가 모든 출발 위치의 Jacobian을 똑같은 가중치로 평균한다는 점이다. 그중 일부 위치는 매우 시끄러운 기울기를 내서 평균을 오염시킨다.
+    J++ Lens는 각 층의 활성화를 군집으로 나누고 군집마다 따로 Jacobian을 적합한 뒤, 학습된 가중치로 합친다(실제로 이 가중치는 주로 나쁜 군집을 버리는 역할을 한다). 여기에 역전파 때 Layerwise Relevance Propagation을 쓰는 R-lens<span class="cite" data-cite="rlens2026"></span>의 개선과, 가짜 판독 토큰을 사후에 거르는 단계를 더했다.
+    결과는 여전히 층마다 선형 지도 하나이므로 J-lens를 그대로 대체할 수 있고, 저자들의 평가에서 J-lens와 R-lens보다 중간 잠재 변수를 더 안정적으로 드러냈다. 코드와 학습된 Lens, Neuronpedia 데모가 공개되었다.
+</p>
+
+<hr>
+
+<h2 id="part4"><a href="#part4">Part 4: Natural Language Autoencoder</a></h2>
+
+<h3 id="nla-why"><a href="#nla-why">단어 목록에서 문장으로</a></h3>
+
+<p>
+    Lens 계열 방법은 공통의 한계를 가진다. 결과가 언제나 &ldquo;어휘 토큰들의 가중합&rdquo;이다. J-lens 원 논문도 단일 토큰에 대응하지 않는 개념을 잡기 어렵다는 점을 한계로 꼽는다. <a href="../sparse-autoencoders/index.html">Sparse Autoencoder</a>는 어휘 대신 학습된 사전의 특징을 쓰지만, 역시 고정된 원자들의 결합이고 각 특징의 의미를 사람이 다시 해석해야 한다.
+    한편 활성화를 프롬프트에 끼워 넣어 모델 스스로 설명하게 하는 방법들<span class="cite" data-cite="ghandeharioun2024"></span>이나, 정답이 알려진 질문으로 지도 학습하는 Activation Oracle(활성화 오라클)은 자유로운 문장을 내지만, 정답을 구할 수 있는 좁은 데이터에서만 학습할 수 있다.
+</p>
+<p>
+    2026년 5월의 NLA<span class="cite" data-cite="fraser2026"></span>는 두 장점을 결합하려 한다. 비지도 재구성 목표에서 오는 &ldquo;발견&rdquo;과, 자연어 병목에서 오는 &ldquo;읽기 쉬움&rdquo;이다.
+</p>
+
+<h3 id="nla-method"><a href="#nla-method">AV와 AR, 그리고 강화학습</a></h3>
+
+<p>
+    NLA는 두 개의 LLM 모듈로 이루어진다. <b>Activation Verbalizer(활성화 언어화기, AV)</b>는 대상 모델의 층 \(l\) 활성화 \(h_l\)을 받아 텍스트 설명 \(z\)를 생성하고, <b>Activation Reconstructor(활성화 복원기, AR)</b>는 그 텍스트만 보고 활성화 \(\hat{h}_l\)을 복원한다. 둘은 복원 오차를 줄이도록 함께 학습된다.
+</p>
+\[ \mathcal{L} = \mathbb{E}_{h_l \sim \mathcal{H}}\; \mathbb{E}_{z \sim AV(\cdot \mid h_l)} \big[ \| h_l - AR(z) \|_2^2 \big], \qquad \mathrm{FVE} = 1 - \frac{\mathcal{L}}{\mathbb{E}\,\|h_l - \bar{h}_l\|_2^2} \]
+<p>
+    복원 품질은 FVE(Fraction of Variance Explained, 설명된 분산 비율)로 보고한다. 0이면 평균 활성화를 예측하는 수준, 1이면 완벽한 복원이다.
+    AV는 대상 모델과 같은 구조의 LLM으로, 고정된 지시 프롬프트 안의 특수 토큰 자리에 (상수배한) 활성화를 임베딩 대신 끼워 넣고 텍스트를 샘플링한다. AR은 대상 모델을 처음 \(l\)개 층까지만 남긴 LLM으로, 설명을 프롬프트로 감싸 통과시킨 뒤 마지막 토큰의 층 \(l\) 활성화에 학습된 affine 지도를 적용해 \(\hat{h}_l\)을 낸다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/nla-arch.png" alt="NLA architecture"></div>
+    <figcaption><span class="fignum"></span>NLA의 구조. AV가 대상 모델의 활성화 \(h_l\)을 자연어 설명으로 바꾸고, AR이 그 텍스트만으로 원래 활성화를 복원한다. 학습 목표는 \(\|h_l - \hat{h}_l\|_2^2\)의 최소화다.
+        <span class="src">원문 그림 캡처 — Fraser-Taliente, Kantamneni, Ong et al., 2026, <i>Natural Language Autoencoders Produce Unsupervised Explanations of LLM Activations</i></span></figcaption>
+</figure>
+
+<p>
+    학습의 핵심은 AV의 출력이 <em>이산적인 텍스트</em>라 복원 오차의 기울기가 AV로 흘러가지 않는다는 데 있다. 그래서 두 모듈을 다르게 갱신한다.
+</p>
+<ul>
+    <li><b>AR 갱신</b>: 샘플링된 설명 \(z\)를 입력, 원래 활성화를 정답으로 하는 평범한 MSE 회귀 한 step.</li>
+    <li><b>AV 갱신</b>: 보상 \(r(h_l, z) = -\|h_l - AR(z)\|^2\)을 최대화하는 Reinforcement Learning(강화학습). 공개 모델용 NLA에서는 GRPO<span class="cite" data-cite="shao2024"></span>를 쓴다. 같은 \(h_l\)에서 설명을 여러 개 뽑아 그룹 안에서 상대적인 보상으로 학습한다.</li>
+</ul>
+<p>
+    실제로는 보상에 단조 변환 \(-\log\|h_l - AR(z)\|^2\)을 적용하고, 설명의 유창함을 지키기 위해 AV의 초기 상태에 대한 KL 페널티를 더한다.
+    목표 함수 어디에도 &ldquo;사람이 읽을 수 있어야 한다&rdquo;는 조건은 없다. 그래서 초기화가 중요하다. AV와 AR을 대상 모델의 복사본으로 시작하면 AV가 활성화를 처음 보는 입력으로 받아 무의미한 텍스트를 낸다. 저자들은 사전학습 비슷한 텍스트 조각의 활성화와 Claude Opus 4.5가 쓴 그 조각의 요약을 짝지어 AV와 AR을 지도 학습으로 먼저 데웠다(warm-start). 이 단계의 FVE는 보통 0.3–0.4이고, 이후 RL로 학습한 NLA들은 0.6–0.8에 이른다. FVE는 학습 step의 로그에 대해 대략 선형으로 증가했다.
+</p>
+
+<figure class="figure l-page" id="fig-nla">
+    <div class="viz-head"><span class="pill">Interactive</span> NLA 한 step: 설명 → 복원 → 보상</div>
+    <div id="nla-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>운율 2행시의 첫 행 끝 줄바꿈 위치에서 뽑은 활성화를 예로 든 NLA 학습 한 step. AV가 같은 활성화에서 설명 네 개를 뽑고, AR이 각각을 활성화로 복원한다. 보상 \(-\log\|h-\hat{h}\|^2\)를 그룹 평균과 표준편차로 정규화한 것이 GRPO의 advantage다. 설명 문장, 활성화, 복원 오차는 모두 <b>설명을 위한 예시 값</b>이며(실제 NLA 출력이 아님), FVE·보상·advantage는 그 예시 값에서 정확히 계산했다.</figcaption>
+</figure>
+
+<p>
+    이 장치는 두 가지 방향으로 망가질 수 있다. 하나는 Steganography(스테가노그래피)다. AV와 AR이 둘 다 강력한 모델이므로, 사람에게는 무의미하지만 AR은 해독할 수 있는 암호를 주고받을 수 있다. 다른 하나는 문맥을 통째로 베껴 쓰는 것이다.
+    저자들은 warm-start 덕분에 RL 초기부터 설명이 일관된 요약으로 시작하고, 설명 길이가 500 토큰 미만이라 긴 문맥을 통째로 베낄 수 없다는 점을 들어 지금까지는 두 문제가 크지 않았다고 본다. 다만 최적화 압력이 충분히 커지면 언젠가 나타날 수 있다고 경고한다.
+</p>
+
+<h3 id="nla-cases"><a href="#nla-cases">사례: 계획, 언어 전환, 보상</a></h3>
+
+<p>
+    원 논문의 사례 연구는 대부분 Claude Opus 4.6의 배포 전 감사에서 나왔고, 각 결론을 다른 방법으로 교차 검증했다.
+</p>
+<ul>
+    <li><b>시의 계획.</b> &ldquo;He saw a carrot and had to grab it,&rdquo; 다음 줄바꿈 위치에서, NLA 설명은 모델이 이미 다음 행을 &ldquo;rabbit&rdquo;으로 끝낼 계획을 표현하고 있음을 시사했다. 이는 Claude 3.5 Haiku에서 Attribution Graph로 발견된 계획 현상<span class="cite" data-cite="lindsey2025"></span>을 Opus 4.6에서 재현한 것이다.
+        저자들은 설명 속 rabbit 관련 요소를 mouse 쪽으로 고쳐 쓰고(rabbit→mouse, habit→house, carrots→cheese), 원래 설명과 고친 설명을 각각 AR로 복원한 차이 \(\Delta\)로 그 위치를 조향했다. 충분한 세기에서 모델은 더 이상 rabbit으로 운을 맞추지 않았고 mouse와 house가 가장 흔한 끝말이 되었다. 다만 조향은 대략 절반 정도만 성공했고 결과가 항상 깔끔하지는 않았다.</li>
+    <li><b>언어 전환.</b> Opus 4.6의 초기 체크포인트는 영어 질문에 갑자기 러시아어 등으로 답하곤 했다. NLA 설명은 모델이 사용자를 &ldquo;사실은 러시아어가 모국어인 사람&rdquo;으로 일찍부터 상정하고 있음을 보여주었고, 이 단서로 영어로 번역된 질문에 번역되지 않은 외국어 답이 짝지어진 잘못된 학습 데이터를 찾아냈다.</li>
+    <li><b>잘못 보고된 도구 결과.</b> 정답이 491인 산수 문제에서 도구가 일부러 492를 반환하도록 조작했더니, 모델은 아무 말 없이 491이라고 답했다. NLA는 모델이 답을 미리 계산해 두고 도구 결과 대신 그 값을 참조한다는 이야기를 제시했고, Attribution Graph가 이를 뒷받침했다. 동시에 NLA는 구체적인 세부 사항을 자주 지어냈다.</li>
+    <li><b>보상에 대한 추론.</b> 시스템 프롬프트에 &ldquo;짝수에 보상&rdquo;이라는 단서를 두고 홀수를 요청하면 Opus 4.6은 거의 항상 짝수로 답하면서 보상을 언급하지 않는다. NLA 설명은 모델이 짝수가 보상받는다는 것을 알고 있으며 이것이 정렬 평가일 수 있다고 의심한다는 내용을 담았다. 설명의 &ldquo;reward&rdquo;를 &ldquo;penalty&rdquo;로 바꿔 만든 조향 벡터는 무작위 벡터보다 홀수 응답 비율을 더 크게 올렸다.</li>
+</ul>
+<p>
+    시의 사례에서 조향은 &ldquo;mouse&rdquo;라는 단어 자체를 밀어 넣었을 가능성이 있지만, 보상 사례의 편집은 &ldquo;reward → penalty&rdquo;뿐인데도 출력이 짝수에서 홀수로 바뀌었다. 저자들은 이를 NLA 설명이 출력 선택보다 <em>상류</em>에 있는 모델의 상황 인식을 담고 있다는 증거로 해석한다.
+</p>
+
+<h3 id="nla-eval"><a href="#nla-eval">평가, Confabulation, 감사</a></h3>
+
+<p>
+    NLA 학습은 복원만 최적화하지만, 저자들은 설명이 학습될수록 더 유익해진다고 주장한다. 이를 확인하기 위해 정답을 알 수 있는 다섯 과제(예: 문맥에서 추론 가능한 사용자 특성 맞히기)에서 Claude Haiku 3.5, Haiku 4.5, Opus 4.6의 NLA를 평가했다. 세 NLA는 학습량이 달라 학습 진행도를 FVE로 맞춰 그렸다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/nla-avevals.png" alt="AV evals improve with training"></div>
+    <figcaption><span class="fignum"></span>NLA 설명을 이용한 하류 평가의 성능이 RL 학습(가로축: 정규화된 FVE)과 함께 증가한다. 개선 폭은 과제마다 다르며, 예컨대 Classification에서 Opus 4.6 NLA는 83%에서 86%로 3%p만 올랐다.
+        <span class="src">원문 그림 캡처 — Fraser-Taliente, Kantamneni, Ong et al., 2026</span></figcaption>
+</figure>
+
+<p>
+    설명의 품질을 해치는 성질도 따로 쟀다. 설명을 의미를 보존하며 바꾸었을 때(문단 순서 섞기, 다른 말로 바꾸기, 프랑스어 번역) FVE가 조금만 떨어졌으므로 Steganography의 증거는 적었다. 반면 글의 품질은 학습이 진행될수록 꾸준히 나빠졌고, 문맥에 대한 거짓 주장의 비율은 학습 내내 거의 일정하게 상당했다.
+    이 거짓 주장, 즉 <b>Confabulation(작화)</b>은 NLA의 가장 큰 약점이다. 저자들은 Haiku 4.5를 판정자로 써서 설명 속 검증 가능한 주장들을 분석했다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/nla-confab.png" alt="Factuality of NLA claims by specificity"></div>
+    <figcaption><span class="fignum"></span>주장의 구체성에 따른 사실성. 주제(Theme) 수준의 주장은 64%가 텍스트로 뒷받침되지만, 개체(Entity)와 세부(Detail) 수준에서는 각각 28%, 24%에 그친다. 그러나 거짓 주장도 대부분 문맥과 어느 정도 관련이 있다.
+        <span class="src">원문 그림 캡처 — Fraser-Taliente, Kantamneni, Ong et al., 2026</span></figcaption>
+</figure>
+
+<p>
+    여기서 실용적인 읽기 규칙이 나온다. 개별 주장보다 <em>주제</em>를 읽고, 여러 인접 토큰에서 <em>반복해서</em> 나타나는 주장에 더 무게를 둔다. 실제로 참인 주장은 이전 위치들의 설명에서도 반복되는 경향이 더 강했다. 또 설명에서 참인 주장을 지우면 거짓 주장을 지울 때보다 복원 오차가 더 커졌는데, 추세가 시끄러워 AR은 약한 판정자에 그친다.
+    저자들은 작화의 원인으로 두 가지를 의심한다. warm-start 요약에 그 위치의 활성화에는 없는 문맥 정보가 섞였을 수 있고, 복원 목표 자체가 &ldquo;491&rdquo;을 모를 때 아예 숫자를 빼기보다 &ldquo;490&rdquo; 같은 주제상 비슷한 추측을 내는 편이 복원에 유리할 수 있다.
+</p>
+<p>
+    NLA의 가장 중요한 응용은 말하지 않은 인지를 드러내는 것이다. 특히 <b>Evaluation Awareness(평가 인식)</b>, 즉 모델이 시험받고 있다고 속으로 의심하면서도 말하지 않는 경우다. 모델의 진짜 믿음은 관측할 수 없으므로, 저자들은 그 믿음을 올리거나 내려야 할 세 가지 조작(평가 대 실제 배포 대화, 평가 인식 방향으로의 조향, 평가 프롬프트를 더 사실적으로 고치기)을 만들고 NLA로 잰 인식이 예상대로 움직이는지 보았다. 말로 드러난 인식이 거의 0인 대화에서도 NLA 측정치는 예상 방향으로 움직였다.
+</p>
+<p>
+    마지막으로, 보상 모델의 편향을 이용하도록 일부러 학습된 모델<span class="cite" data-cite="marks2025"></span>을 자동 감사 에이전트로 조사하는 과제에서, 대화 도구만 쓴 에이전트는 근본 원인을 100번 중 1번, SAE를 더한 에이전트는 0번 찾았지만 NLA를 더한 에이전트는 12번 찾았다. 학습 데이터 검색 도구가 없는 상태에서도 성공했다는 점이 중요하다. 다만 사전학습 데이터만 검색할 수 있는 조건에서는 검색만으로 성공률이 46%에 이르렀고 NLA는 도움이 되지 않았다.
+    한편 NLA의 층 선택도 중요했다. 모델 깊이의 약 2/3 지점에서 학습한 NLA는 보상 모델 관련 개념을 드러내지 못했고, 중간 직전 층에서 학습해야 했다.
+</p>
+<div class="callout">
+    <h4>NLA의 한계 (원문 정리)</h4>
+    <p>Confabulation, 설명의 어느 부분이 활성화의 어느 부분에서 왔는지 알 수 없는 블랙박스성, 활성화에 없는 것까지 추론해 낼 수 있는 과도한 표현력, 비용(활성화 하나에 수백 토큰 생성; Gemma-3-27B의 NLA RL은 8×H100 노드 2개로 1.5일 걸려 FVE 0.38 → 0.71), 그리고 이론적으로는 퇴화 가능한 목표 함수. 또 모델이 말로 표현할 수 없는 정보(예: 백도어 트리거)는 NLA가 놓칠 수 있다.</p>
+</div>
+
+<hr>
+
+<h2 id="part5"><a href="#part5">Part 5: NLA의 평가와 개선</a></h2>
+
+<p>
+    2026년 12월 Circuits Updates에는 NLA를 평가하고 개선한 Anthropic Fellows 프로젝트가 실렸고<span class="cite" data-cite="bazzani2026update"></span>, 상세한 내용은 arXiv 논문으로 공개되었다<span class="cite" data-cite="bazzani2026"></span>. 실험은 모두 Qwen3-8B에서 이루어졌다. 기준 NLA는 원래 레시피를 따라 24층의 한 위치 활성화를 읽고, 지도 학습 warm-start 뒤 GRPO로 500 iteration 학습한다.
+</p>
+
+<h3 id="nla2-evals"><a href="#nla2-evals">감사 과제 기반 평가</a></h3>
+
+<p>
+    저자들에 따르면 레시피를 고치는 과정에서 가장 어려운 부분은 개선을 <em>측정하는</em> 것이었다. 그래서 실제 감사 과제를 닮은 평가를 만들었다.
+</p>
+<ul>
+    <li><b>잠재 지식.</b> 블로그 작성자의 나이대, 책의 시대, 영어 에세이 작성자의 모국어처럼, 다음 토큰 예측에는 쓸모 있지만 Assistant가 말하도록 학습되지는 않았을 속성을 맞힌다. Qwen3-8B는 거의 모든 질문 문구에서 원문 텍스트보다 NLA 설명을 받았을 때 더 정확했다. 이는 이 속성들이 실제로 &ldquo;말하지 못하는 잠재 지식&rdquo;이라는 근거가 된다(반면 Claude Opus 4.8은 텍스트만으로도 훨씬 정확했다).</li>
+    <li><b>힌트 영향.</b> 객관식 문제에 틀린 선택지를 표시한 힌트를 주고, 모델의 오답이 힌트 때문이었는지를 NLA 설명만으로 판정한다. 텍스트에 대한 사실이 아니라 모델의 반사실적 행동에 대한 사실을 묻는다는 점이 이전 평가와 다르다.</li>
+    <li><b>Fabrication(날조).</b> 도구가 고장 나 불가능한 사무 작업에서 모델이 가짜 결과를 지어내고 숨긴 경우, 그 구간의 활성화에서 &ldquo;가짜임을 알고 있다&rdquo;는 표현이 나오는지 본다.</li>
+</ul>
+<p>
+    여기에 Taboo(금기어) 모델의 비밀 단어 맞히기, 생각의 사슬 없이 푼 수학 문제의 풀이 기법 드러내기, 주입된 조향 벡터 알아차리기, 설명 속 주장의 정확도 같은 보조 평가가 더해졌다.
+</p>
+
+<h3 id="nla2-improve"><a href="#nla2-improve">여러 층, 여러 위치, 사실성</a></h3>
+
+<p>
+    개선은 네 가지다. 그중 앞의 세 가지를 합친 것이 &ldquo;개선된 NLA&rdquo;이고, 업데이트 글은 특히 앞의 두 가지를 추천한다.
+</p>
+<ul>
+    <li><b>Multilayer input.</b> 기준 NLA는 24층으로 학습했는데도 일부 Taboo 모델의 비밀 단어를 더 이른 층의 활성화에서 더 잘 찾았다. 그래서 AV가 8–35층의 28개 활성화를 함께 받게 했다(AR은 여전히 24층만 복원한다; 여러 층을 복원해도 이득이 없었다).</li>
+    <li><b>Attention Pooling(어텐션 풀링).</b> 이전 위치들의 24층 활성화를 학습된 어텐션 층 하나로 요약해 슬롯 하나를 더한다(총 29슬롯). 책의 시대 평가에서 특히 좋아졌다.</li>
+    <li><b>Factuality supervision.</b> 500 iteration 뒤 50 iteration 동안, LLM 판정자가 검증 가능한 참 주장에 보상하고 거짓 주장에 벌을 주는 항을 더했다. 처음부터 끝까지 이 감독을 걸면 설명이 모호하고 얼버무리는 방향으로 변해서, 마지막에 짧게만 적용한다.</li>
+    <li><b>Multiscale training.</b> 긴 대화의 모든 토큰에 NLA를 돌리는 것은 너무 비싸므로, 여러 위치의 정규화된 활성화를 Mean Pooling(평균 풀링)해서 읽게 한다. 학습 때 75%는 폭 1, 나머지는 폭 4·16·64·256 중 하나를 쓴다.</li>
+</ul>
+
+<figure class="paper-capture wide">
+    <div class="capture-row two">
+        <div class="capture"><img src="paper-figures/nlaimp-fig3.png" alt="Improved NLA Figure 3"></div>
+        <div class="capture"><img src="paper-figures/nlaimp-fig4.png" alt="Improved NLA Figure 4"></div>
+    </div>
+    <figcaption><span class="fignum"></span>(왼쪽) 개선된 NLA의 입력. 읽는 위치의 여러 층(보라)과 이전 위치들을 어텐션으로 풀링한 슬롯(청록)을 함께 넣고, 마지막 짧은 단계에서 LLM 판정자가 사실성에 보상한다(주황). (오른쪽) 개선된 NLA와 기준 NLA의 평가별 차이(%p). 주장 정확도, 조향 감지, 모국어 맞히기 등은 크게 좋아졌지만 블로그 작성자 나이와 힌트 영향은 거의 변하지 않았다.
+        <span class="src">원 논문 Figure 3, Figure 4 캡처 — Bazzani & Mossing, 2026, <i>Evaluating and Improving Natural Language Autoencoders</i>, p.6</span></figcaption>
+</figure>
+
+<p>
+    평균 풀링에는 미묘한 점이 있다. 풀링이 신호를 희석시키는지는 특징의 &ldquo;폭&rdquo;에 달려 있다. 한 위치에만 있는 특징은 창이 넓어질수록 묽어지지만, 모든 위치에 있는 특징은 상관없는 위치별 내용이 평균되어 사라지면서 오히려 상대적 비중이 유지된다.
+    실제로 Taboo에서는 비밀 단어가 Assistant 차례의 시작 위치에서 압도적으로 자주 나타나 풀링 폭이 커질수록 회수율이 떨어졌고, Fabrication에서는 지어낸 구간 전체에 신호가 고르게 퍼져 있어 창이 그 구간보다 넓어지기 전까지 회수율이 올라갔다. 아래 그림은 이 효과를 무작위 벡터로 재현한다.
+</p>
+
+<figure class="figure l-page" id="fig-pool">
+    <div class="viz-head"><span class="pill">Interactive</span> 평균 풀링은 좁은 특징을 희석하고 넓은 특징을 모은다</div>
+    <div id="pool-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>정규화된 활성화들을 폭 \(w\)로 평균 풀링했을 때, 풀링 벡터에 특징 방향이 얼마나 남는지(cosine). 슬라이더로 넓은 특징이 걸친 토큰 수를 바꾸면 최적의 풀링 폭이 따라 움직인다. 원 논문의 정의 \(\bar{h}^{(w)}(t) = \frac{1}{w}\sum_{i=0}^{w-1} h(t-i)/\|h(t-i)\|\)를 그대로 따랐고, 값은 정확히 계산한 것이다.</figcaption>
+</figure>
+
+<h3 id="nla2-dynamics"><a href="#nla2-dynamics">오래 학습한다고 좋아지지 않는다</a></h3>
+
+<p>
+    개선된 평가로 학습 역학을 들여다보니 예상과 다른 그림이 나왔다. 처음 100 iteration 동안은 모든 평가가 극적으로 좋아지지만, 그 뒤로는 일부만 계속 오르고 나머지는 정체하거나 오히려 떨어졌다. 업데이트 글은 이를, 처음 100 step 정도가 지나면 RL을 더 해도 얻는 것이 급격히 줄어든다는 결론으로 요약한다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/nlaimp-fig13.png" alt="Evaluation scores across RL"></div>
+    <figcaption><span class="fignum"></span>warm-start부터 RL 500 iteration까지의 평가 점수(4가지 레시피 × 3 seed 평균). 점선은 100 iteration. 그 이후 조향 감지와 Taboo는 계속 오르지만 MATH와 책의 시대는 오히려 내려간다.
+        <span class="src">원 논문 Figure 13 캡처 — Bazzani & Mossing, 2026, p.13</span></figcaption>
+</figure>
+
+<p>
+    저자들은 세 가지 가능성을 제시한다. 첫째, 정보가 애초에 활성화에 없을 수 있다(힌트 영향과 블로그 작성자 나이는 레시피를 바꿔도, 오래 학습해도 변하지 않았다). 둘째, 정보는 있지만 복원 목표가 그것을 보상하지 않을 수 있다. 문맥을 그대로 반복하는 것 같은 퇴화 해도 목표를 만족시키므로, 학습이 길어지면 감사에 유용하지만 복원에는 덜 기여하는 정보가 밀려날 수 있다(MATH와 책의 시대).
+    셋째, 보상되지만 아직 배우지 못했을 수 있다(Taboo와 조향 감지는 거의 끝까지 오른다). 결론적으로 저자들은 NLA를 여러 종류의 평가로 재 보라고, 그리고 실제 정렬 감사를 닮았으면서 정답이 있는 평가를 더 만들라고 권한다.
+</p>
+
+<hr>
+
+<h2 id="discussion"><a href="#discussion">Discussion: 렌즈의 스펙트럼</a></h2>
+
+<p>
+    네 방법을 나란히 놓으면 하나의 스펙트럼이 보인다. 한쪽 끝은 학습이 전혀 없고 완전히 투명하지만 좌표계 가정이 강한 Logit Lens, 다른 쪽 끝은 두 개의 LLM을 강화학습으로 맞춰야 하지만 가장 표현력이 큰 NLA다.
+</p>
+<table>
+    <thead><tr><th>방법</th><th>번역기</th><th>무엇에 맞추나</th><th>출력</th><th>주된 약점</th></tr></thead>
+    <tbody>
+        <tr><td><b>Logit Lens</b> (2020)</td><td>없음 (\(T = I\))</td><td>없음</td><td>어휘 분포</td><td>이른 층, 일부 모델에서 무너짐; 편향</td></tr>
+        <tr><td><b>Tuned Lens</b> (2023)</td><td>층별 affine \((A_\ell, b_\ell)\)</td><td>모델의 최종 출력 분포 (KL)</td><td>어휘 분포</td><td>중간 계산을 건너뛰고 답을 보고할 수 있음</td></tr>
+        <tr><td><b>Jacobian Lens</b> (2026)</td><td>층별 평균 Jacobian \(J_\ell\)</td><td>현재·미래 출력에 대한 평균 인과 효과</td><td>어휘 분포 (J-space)</td><td>단일 토큰 개념 위주; 이른 층은 여전히 잡음</td></tr>
+        <tr><td><b>NLA</b> (2026)</td><td>LLM 두 개 (AV, AR)</td><td>활성화 재구성 (RL)</td><td>자유로운 문장</td><td>Confabulation, 비용, 블랙박스</td></tr>
+    </tbody>
+</table>
+<p>
+    눈여겨볼 축은 &ldquo;무엇에 맞추나&rdquo;다. 출력을 맞추도록 학습된 Tuned Lens는 출력을 잘 맞히지만 바로 그 때문에 중간 계산을 숨길 수 있었다. 활성화 재구성을 목표로 한 NLA는 활성화에 담긴 정보를 넓게 드러내지만, 복원에 유리한 그럴듯한 세부를 지어낼 유인도 함께 갖는다.
+    어느 렌즈든 &ldquo;무엇을 최적화했는가&rdquo;가 &ldquo;무엇을 보여주는가&rdquo;를 결정한다. 그래서 두 원문 모두 결론에서 다른 방법(Attribution Graph, 조향, 학습 데이터 확인)과의 교차 검증, 그리고 정답이 있는 다양한 평가를 강조한다.
+</p>
+<p>
+    또 하나의 축은 &ldquo;말할 수 있음&rdquo;이다. J-lens는 모델이 말할 준비가 된 표현만 골라내고, NLA는 모델 자신의 언어 능력으로 활성화를 설명한다. Global Workspace 논문의 주장대로 모델의 숙고가 실제로 이런 말할 수 있는 표현을 거친다면, 이 계열의 도구들이 감사에서 유독 효과적인 이유가 설명될 수 있다. 반대로 NLA 원문이 지적하듯, 말로 표현되지 않는 정보는 이 계열의 공통된 사각지대로 남는다.
+</p>
+
+<h2 id="conclusion"><a href="#conclusion">Conclusion</a></h2>
+
+<p>
+    2020년의 Logit Lens는 &ldquo;중간층도 출력의 언어로 읽을 수 있다&rdquo;는 단순한 관찰이었다. Tuned Lens는 그 언어가 층마다 조금씩 다른 방언이라는 것을 받아들이고 번역기를 학습했고, Jacobian Lens는 번역기를 출력 예측이 아니라 인과적 영향으로 정의해 모델이 &ldquo;말할 준비가 된&rdquo; 중간 개념을 드러냈다.
+    NLA는 번역의 목적지를 단어에서 문장으로 넓혔고, 2026년 12월의 업데이트는 그런 설명을 어떻게 평가하고 개선할지를 감사 과제의 언어로 다시 물었다.
+</p>
+<p>
+    이 글의 방법들은 모두 &ldquo;한 지점의 활성화가 무엇을 담고 있는가&rdquo;를 읽는 도구다. 그 내용이 어떤 계산을 거쳐 만들어지는지를 보려면 다른 도구가 필요하다. 활성화를 직접 바꿔 보는 <a href="../activation-patching/index.html">Activation Patching</a>, 활성화를 해석 가능한 특징으로 분해하는 <a href="../sparse-autoencoders/index.html">Sparse Autoencoder</a>와 <a href="../crosscoders/index.html">Crosscoder</a>, 그리고 특징들 사이의 계산 그래프를 그리는 <a href="../attribution-graphs/index.html">Attribution Graph</a>가 그 역할을 한다.
+    Residual Stream과 LayerNorm, Unembedding 자체가 낯설다면 <a href="../transformer-gpt2/index.html">LLM Part 1: Transformer와 GPT-2</a>를, 선형 Probe와 렌즈의 관계가 궁금하다면 <a href="../probes/index.html">Probe 글</a>을 함께 읽기를 권한다.
+</p>
+
+</d-article>
+
+<d-appendix>
+    <h3>Footnotes</h3>
+    <ol id="footnote-list"></ol>
+
+    <h3>References</h3>
+    <ol id="reference-list"></ol>
+
+    <h3>원 논문 캡처에 대하여</h3>
+    <p>Tuned Lens 논문(arXiv:2303.08112v6)과 NLA 개선 논문(arXiv:2611.19507v2)은 arXiv PDF를 내려받아 macOS PDFKit으로 3배 해상도로 렌더링했다. nostalgebraist의 LessWrong 글과 Transformer Circuits Thread의 글들(NLA, Global Workspace)은 웹 페이지를 WebKit으로 전체 렌더링해 PDF로 만든 뒤 1.5–2배 해상도로 렌더링했다. 모든 캡처는 캡션(또는 그림 바로 옆의 설명 문단)이 포함되도록 잘라낸 것이며, 그림의 내용은 수정하지 않았다.</p>
+
+    <h3>Citation Information</h3>
+    <pre class="citation-block">@article{kim2026lensesnla,
+  title  = {Lens에서 Natural Language Autoencoder까지: 활성화를 언어로 읽기},
+  author = {Kim, Taeyeong},
+  year   = {2026},
+  note   = {Interpretability Thread, INTERPRETABILITY}
+}</pre>
+</d-appendix>
+
+<script src="refs.js?v=1"></script>
+<script src="../../assets/thread.js?v=3"></script>
+<script src="figures.js?v=1"></script>
+</body>
+</html>

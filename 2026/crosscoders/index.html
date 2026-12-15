@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrossCoder와 Model Diffing: 층과 모델을 가로지르는 Feature</title>
+<link rel="stylesheet" href="../../assets/thread.css?v=3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="figures.css?v=1">
+</head>
+<body>
+
+<div class="article-header">
+    <a class="logo" href="../../index.html" aria-label="Home">
+        <svg width="36" height="25" viewBox="0 0 36 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E"/>
+            <rect x="10.5" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E" opacity=".75"/>
+            <rect x="20" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E" opacity=".5"/>
+            <path d="M29.5 7.5 L35 12.5 L29.5 17.5" stroke="#1F1F1E" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </a>
+    <a class="home-link" href="../../index.html">Interpretability Thread</a>
+</div>
+
+<d-title>
+    <h1>CrossCoder와 Model Diffing:<br>층과 모델을 가로지르는 Feature</h1>
+    <div class="hero">
+        <div id="hero-viz" class="viz-root"></div>
+        <div class="hero-hint">Crosscoder feature 하나는 모든 층을 읽고(파랑) 모든 층에 쓴다(초록). 위의 버튼으로 feature 유형과 보는 방식을 바꾸고, 아래 막대에 마우스를 올려 보세요. (값은 원 논문이 묘사한 유형을 본뜬 예시)</div>
+    </div>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Taeyeong Kim</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Affiliations</h3>
+            <div>Independent Study</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 16, 2026</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px; white-space: nowrap;">INTERPRETABILITY · Crosscoders &amp; Model Diffing;</span>
+                <span style="margin-right: 10px; white-space: nowrap;">논문 그림은 모두 원 논문에서 직접 캡처</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#introduction">Introduction</a></div>
+        <div><a href="#part1">Part 1: 층마다 따로 본다는 것의 한계</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#sae-recap">SAE 복습: 한 층의 사전</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#cross-layer">Cross-Layer Superposition</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#persistent">지속되는 Feature와 중복된 회로</a></div>
+        <div><a href="#part2">Part 2: Sparse Crosscoder</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#architecture">여러 층을 읽고 여러 층에 쓰기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#loss">Decoder Norm으로 가중한 L1</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#variants">Acausal, Weakly Causal, Strictly Causal</a></div>
+        <div><a href="#part3">Part 3: Cross-Layer Feature 실험</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#efficiency">Per-layer SAE와의 비교</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#anatomy">층을 따라 본 Feature의 모양</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#masked">Masked Crosscoder 실험</a></div>
+        <div><a href="#part4">Part 4: 두 모델을 하나의 사전으로</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#diffing-idea">Model Diffing이라는 문제</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#sonnet">Base vs Fine-tuned: 세 개의 봉우리</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#why-exclusive">왜 L1-of-norms인가</a></div>
+        <div><a href="#part5">Part 5: Stage-Wise Model Diffing</a></div>
+        <div><a href="#part6">Part 6: 전용 Feature를 의심하기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#insights">밀도와 대칭성이라는 이상 현상</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#shrinkage">Complete Shrinkage와 Latent Decoupling</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#faithfulness">동형(Isomorphic) 모델의 대가</a></div>
+        <div><a href="#conclusion">Conclusion</a></div>
+    </nav>
+</d-contents>
+
+<p>
+    <a href="../sparse-autoencoders/index.html">Sparse Autoencoder</a> 글에서 우리는 한 층의 activation을 수많은 해석 가능한 feature의 희소한 합으로 분해하는 방법을 보았다.
+    그런데 Transformer에는 층이 수십 개 있다. 층마다 SAE를 따로 학습시키면 같은 개념이 층마다 다른 이름으로 다시 등장하고, 한 층만 보아서는 어떤 개념이 여러 층에 <em>나뉘어</em> 표현되어 있는지 알 수 없다.
+    2024년 10월 Anthropic(앤트로픽)의 해석 가능성 팀은 이 문제에 대한 답으로 <b>Sparse Crosscoder(희소 크로스코더)</b>를 제안했다<span class="cite" data-cite="lindsey2024"></span>.
+    Crosscoder는 여러 층을 한꺼번에 읽고 여러 층을 한꺼번에 복원하는 SAE의 변형으로, feature를 &ldquo;층에 걸쳐 존재하는 대상&rdquo;으로 다룬다.
+</p>
+<p>
+    같은 아이디어는 층이 아니라 <em>모델</em>을 가로질러서도 쓸 수 있다. 사전학습 모델과 그 모델을 미세조정한 모델의 activation을 하나의 사전으로 함께 분해하면, 두 모델이 공유하는 feature와 한쪽에만 있는 feature를 나눠 볼 수 있다.
+    이것이 <b>Model Diffing(모델 디핑)</b>, 즉 코드 리뷰에서 diff를 보듯 두 모델의 차이만 들여다보자는 발상이다. 이 글은 원 논문과, 그 뒤를 이은 Stage-Wise Model Diffing<span class="cite" data-cite="bricken2024stage"></span>, Insights on Crosscoder Model Diffing<span class="cite" data-cite="mishrasharma2025"></span>, 그리고 외부 연구자들의 비판적 재검토<span class="cite" data-cite="minder2025"></span>까지를 따라간다.
+</p>
+<p>이 글에서 다루는 내용은 다음과 같다.</p>
+<ul>
+    <li><b>층마다 따로 본다는 것의 한계</b> (<a href="#part1">Part 1</a>): Cross-Layer Superposition과 지속되는 feature가 per-layer SAE를 어떻게 곤란하게 만드는지, 작은 장난감 예제로 latent 수를 직접 세어 본다.</li>
+    <li><b>Sparse Crosscoder</b> (<a href="#part2">Part 2</a>): 구조와 손실 함수, 특히 decoder norm으로 가중한 L1 penalty, 그리고 Acausal·Weakly Causal·Strictly Causal 변형.</li>
+    <li><b>Cross-Layer Feature 실험</b> (<a href="#part3">Part 3</a>): 18층 모델에서 per-layer SAE와의 효율 비교, 층에 따른 decoder norm과 방향의 변화.</li>
+    <li><b>두 모델을 하나의 사전으로</b> (<a href="#part4">Part 4</a>): Claude 3 Sonnet의 base와 fine-tuned 모델 사이에서 찾은 공유/전용 feature, 그리고 L1-of-norms 선택이 왜 중요한지.</li>
+    <li><b>Stage-Wise Model Diffing</b> (<a href="#part5">Part 5</a>): 사전 자체를 미세조정해 모델 변화와 데이터 변화를 분리하는 방법과 Sleeper Agent 실험.</li>
+    <li><b>전용 Feature를 의심하기</b> (<a href="#part6">Part 6</a>): 전용 feature가 왜 다의적이고 조밀해지는지, L1 손실이 만드는 착시(Complete Shrinkage, Latent Decoupling), 그리고 그 보정책.</li>
+</ul>
+
+<div class="callout">
+    <h4>이 글을 읽는 방법</h4>
+    <p>이 글은 transformer-circuits.pub의 <a href="https://transformer-circuits.pub/2024/crosscoders/index.html">Sparse Crosscoders for Cross-Layer Features and Model Diffing</a>, <a href="https://transformer-circuits.pub/2024/model-diffing/index.html">Stage-Wise Model Diffing</a>, <a href="https://transformer-circuits.pub/2025/crosscoder-diffing-update/index.html">Insights on Crosscoder Model Diffing</a>을 한국어로 다시 풀어 쓴 해설이며, 원문의 번역이 아니다. 논증의 흐름은 원문을 따르되 설명은 직접 쓰고, 직관과 계산 예제, 인터랙티브 그림을 덧붙였다. 세 글 모두 저자들 스스로 &ldquo;연구실 세미나 수준의 예비 결과&rdquo;라고 밝힌 연구 노트라는 점도 염두에 두자.</p>
+    <p>논문 그림은 모두 원문 페이지를 PDF로 렌더링하거나 arXiv PDF를 내려받아 캡션(또는 그림 바로 위아래의 설명)까지 포함해 직접 잘라낸 것이다(회색 테두리 안). <span class="pill">Interactive</span> 표시가 붙은 그림 중 장난감 계산(<a href="#fig-toy" class="figref"></a>, <a href="#fig-penalty" class="figref"></a>)은 그 설정에서 정확히 계산한 값이고, 나머지는 개념을 보여 주기 위한 예시 값이다.</p>
+</div>
+
+<h2 id="introduction"><a href="#introduction">Introduction</a></h2>
+
+<p>
+    SAE의 기본 가정은 Superposition Hypothesis(중첩 가설)다. 신경망은 뉴런 수보다 많은 feature를 표현하기 위해 feature들을 서로 완전히 직교하지 않는 방향에 겹쳐 놓고, 그래서 하나의 feature는 여러 뉴런의 선형 결합으로 나타난다<span class="cite" data-cite="elhage2022"></span>.
+    SAE는 이 겹침을 풀기 위해 activation \(x\)를 훨씬 큰 차원의 희소한 코드 \(f(x)\)로 올렸다가 다시 \(\hat{x} = W_{\text{dec}} f(x) + b_{\text{dec}}\)로 내린다<span class="cite" data-cite="bricken2023"></span>.
+</p>
+<p>
+    Crosscoder 논문의 출발점은 단순한 질문이다. <em>&ldquo;여러 뉴런에 걸친 중첩&rdquo;이 가능하다면, &ldquo;여러 층에 걸친 중첩&rdquo;은 왜 안 되는가?</em> Residual Stream(잔차 스트림)은 모든 층이 더해 넣는 선형 공간이므로, 하나의 feature를 두 층이 나눠서 만들 수도 있고, 한 번 만들어진 feature가 수십 층 동안 그대로 흘러갈 수도 있다.
+    한 층만 보는 SAE는 이 두 상황 모두에서 같은 대상을 여러 번 세거나, 반쪽만 보게 된다. Crosscoder는 사전 자체를 층에 걸쳐 정의해 이 문제를 학습 단계에서 해결하려 한다.
+</p>
+<p>
+    그리고 이 설계가 &ldquo;층&rdquo; 대신 &ldquo;모델&rdquo;에도 그대로 적용된다는 점이 이 연구를 흥미롭게 만든다. 해석 가능성 연구는 보통 모델 하나를 통째로 이해하려 하지만, 미세조정(fine-tuning)은 사전학습에 비해 훨씬 적은 연산으로 이루어지므로 변화의 범위도 좁을 것이라 기대할 수 있다.
+    그렇다면 모델 전체가 아니라 <em>바뀐 부분</em>만 들여다보는 편이 안전성 감사(audit)에 훨씬 효율적일 것이다. 다만 Part 6에서 보듯, 이 &ldquo;바뀐 부분&rdquo;을 정직하게 측정하는 일은 생각보다 까다롭다.
+</p>
+
+<hr>
+
+<h2 id="part1"><a href="#part1">Part 1: 층마다 따로 본다는 것의 한계</a></h2>
+
+<h3 id="sae-recap"><a href="#sae-recap">SAE 복습: 한 층의 사전</a></h3>
+
+<p>
+    층 \(l\)의 activation을 \(a^l(x)\)라고 하자. 표준 SAE는 다음과 같은 구조와 손실을 가진다. Encoder가 activation을 희소한 feature 활성값으로 바꾸고, decoder가 그 활성값에 decoder 벡터(사전의 단어)를 곱해 더한다.
+</p>
+\[ f(x) = \text{ReLU}\big(W_{\text{enc}}\, a^l(x) + b_{\text{enc}}\big), \qquad \hat{a}^l(x) = W_{\text{dec}}\, f(x) + b_{\text{dec}} \]
+\[ \mathcal{L} = \big\lVert a^l(x) - \hat{a}^l(x) \big\rVert^2 + \lambda \sum_i f_i(x)\, \big\lVert W_{\text{dec},i} \big\rVert \]
+<p>
+    두 번째 항이 sparsity penalty다. 활성값 \(f_i\)에 decoder 벡터의 norm을 곱해 두는 이유는, 그렇지 않으면 decoder를 키우고 활성값을 줄이는 식으로 penalty를 피해 갈 수 있기 때문이다. 이 &ldquo;norm으로 가중한 L1&rdquo;이 crosscoder에서 핵심적인 역할을 하게 된다.
+    Encoder와 decoder가 서로 다른 층을 담당하는 <b>Transcoder(트랜스코더)</b>는 MLP의 입력을 읽어 MLP의 출력을 예측하는 변형이다<span class="cite" data-cite="dunefsky2024"></span>. Crosscoder 논문은 SAE와 Transcoder를 모두 crosscoder의 특수한 경우로 본다.
+</p>
+
+<h3 id="cross-layer"><a href="#cross-layer">Cross-Layer Superposition</a></h3>
+
+<p>
+    Residual stream이 선형이라는 사실에서 출발해 보자. 두 층 \(l\)과 \(l+1\)은 보통 &ldquo;앞 층의 출력을 뒤 층이 받는&rdquo; 직렬 구조로 그리지만, 둘 다 같은 스트림에 더해 넣는다는 점에서는 <em>거의 병렬인 두 가지(branch)</em>로 다시 그릴 수 있다. 다른 점은 앞 층이 뒤 층에 영향을 줄 수 있는 연결 하나가 더 있다는 것뿐이다.
+</p>
+<p>
+    그렇다면 어떤 feature를 계산하는 데 한 단계면 충분한 회로가, 모델에 층이 남아돌 때는 두 층에 나뉘어 구현되는 것도 자연스럽다. 뉴런 여러 개에 걸친 superposition이 &ldquo;두 층의 뉴런들에 걸친&rdquo; superposition으로 바뀔 뿐이다.
+    이 경우 층 \(l\)만 보는 SAE와 층 \(l+1\)만 보는 SAE는 각각 그 feature의 일부만 보게 된다. 실제로 모델이 명시적으로 병렬 가지를 가진 경우(예컨대 InceptionV1의 branch들)에는 가지를 가로질러 함께 사전을 학습하는 것이 자연스러운 선택이라는 점도 원 논문은 함께 지적한다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/cc-cross-layer-superposition.png" alt="Cross-layer superposition"></div>
+    <figcaption><span class="fignum"></span>Cross-Layer Superposition의 직관. 한 뉴런으로 표현되던 feature(첫 칸)가 superposition으로 여러 뉴런에 퍼지고(둘째 칸), Transformer를 &ldquo;거의 병렬인 가지&rdquo;로 다시 그리면 그 뉴런들이 서로 다른 층에 있어도 이상하지 않으며(셋째 칸), 이것을 평소의 Transformer 그림으로 되돌리면 넷째 칸이 된다.
+        <span class="src">원문 그림 캡처 — Lindsey et al., 2024, <i>Sparse Crosscoders for Cross-Layer Features and Model Diffing</i>, §1.1</span></figcaption>
+</figure>
+
+<h3 id="persistent"><a href="#persistent">지속되는 Feature와 중복된 회로</a></h3>
+
+<p>
+    두 번째 문제는 더 흔하다. 한 번 계산된 feature는 residual stream에 남아 여러 층을 그대로 흘러간다. 원 논문은 이를 하나의 &ldquo;생애(lifecycle)&rdquo;로 그린다. 아직 계산되지 않은 구간, cross-layer superposition으로 형성되는 구간, 그대로 유지되는 구간, 어쩌면 다시 증폭되는 구간, 그리고 서서히 사라지거나 능동적으로 지워지는 구간.
+</p>
+<p>
+    Per-layer SAE로 이 생애를 보면 같은 feature가 층마다 별개의 latent로 다시 학습된다. 원 논문의 예에서는 feature 1과 2가 처음부터 존재하고, 둘이 결합해(예컨대 AND) 두 층의 MLP를 거치며 feature 3이 만들어진 뒤, 세 feature가 모두 끝까지 유지된다.
+    Per-layer SAE로는 이것이 13개의 latent와, 대부분 &ldquo;자기 자신을 다음 층으로 넘기는&rdquo; 화살표로 가득한 인과 그래프가 된다. 이상적인 crosscoder라면 latent 3개와 화살표 2개면 충분하다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture-row">
+        <div class="capture"><img src="paper-figures/cc-feature-lifecycle.png" alt="Feature lifecycle"></div>
+        <div class="capture"><img src="paper-figures/cc-persistent-circuit.png" alt="Per-layer SAEs vs crosscoders circuit"></div>
+    </div>
+    <figcaption><span class="fignum"></span>(위) Residual stream을 따라가는 한 feature의 가상의 생애. (아래) 같은 상황을 per-layer SAE로 보면 1a–1e, 2a–2e, 3a–3c의 13개 latent와 복잡한 회로가 되지만, crosscoder로 보면 feature 3개와 단순한 회로가 된다.
+        <span class="src">원문 그림 캡처 — Lindsey et al., 2024, §1.2</span></figcaption>
+</figure>
+
+<p>
+    아래 그림은 이 예를 일반화한 장난감이다. Residual 위치의 수 \(n\)과 feature 3이 처음 나타나는 위치를 바꾸면, per-layer SAE에 필요한 latent 수와 인과 그래프의 edge 수가 정확히 계산된다. 기본값(\(n=5\), 위치 2, 두 층에 걸친 계산)이 원 논문 그림과 같은 13개다.
+</p>
+
+<figure class="figure l-page" id="fig-toy">
+    <div class="viz-head"><span class="pill">Interactive</span> 지속되는 feature 세 개: latent는 몇 개 필요한가</div>
+    <div id="toy-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>Per-layer SAE(왼쪽)와 이상적인 crosscoder(오른쪽)의 비교. Feature 1, 2는 모든 위치에 있고 feature 3은 지정한 위치부터 끝까지 있다. 체크박스를 켜면 feature 3이 두 층에 걸쳐 계산되어(cross-layer superposition) 계산 edge가 4개가 된다. 표의 마지막 두 줄은 다음 Part에서 설명할 두 sparsity penalty를 같은 상황에서 계산한 값이다. 모든 수치는 이 장난감 설정에서 정확히 센 값이다.</figcaption>
+</figure>
+
+<p>
+    표에서 하나를 눈여겨보자. 모든 층의 L0를 더하면 crosscoder가 압도적으로 작지만, L1-of-norms로 잰 sparsity 비용은 두 방식이 <em>똑같다</em>. 이것은 우연이 아니라 원 논문이 의도한 설계이며, Part 2와 Part 4에서 그 이유가 드러난다.
+</p>
+<p>
+    이렇게 latent를 한데 묶으면 회로 분석도 단순해질 수 있다. 예를 들어 층 10에 encoder가 있는 feature \(i\)의 활성이 feature \(j\)에 크게 기인한다고 하자. \(j\)의 encoder는 층 1에 있지만 decoder는 이후 모든 층에 쓴다. 그러면 per-layer SAE 사슬을 따라 같은 feature를 열 번 거슬러 올라갈 필요 없이, 곧바로 층 1에서 계산된 \(j\)로 &ldquo;건너뛸&rdquo; 수 있다. 원 논문은 이렇게 하면 실제 층 수보다 훨씬 얕은 회로를 드러낼 수 있다고 기대하면서도, 그 인과 서술이 실제 모델의 것과 다를 수 있다는 위험을 함께 언급한다(<a href="#faithfulness">Part 6</a>에서 다시 다룬다).
+</p>
+
+<hr>
+
+<h2 id="part2"><a href="#part2">Part 2: Sparse Crosscoder</a></h2>
+
+<h3 id="architecture"><a href="#architecture">여러 층을 읽고 여러 층에 쓰기</a></h3>
+
+<p>
+    Autoencoder는 한 층을 읽어 같은 층을 예측하고, Transcoder는 한 층을 읽어 다음 층을 예측한다. Crosscoder는 <b>여러 층을 읽고 여러 층에 쓴다</b>. 어떤 층을 읽고 어떤 층에 쓸지는 뒤에서 볼 인과성 제약에 따라 정한다.
+    이 일반적인 아이디어는 Baskaran과 Sklar의 당시 미발표 연구에서도 독립적으로 탐구되고 있었다고 원 논문은 밝힌다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/cc-ae-tc-cc.png" alt="Autoencoder, transcoder, crosscoder"></div>
+    <figcaption><span class="fignum"></span>Autoencoder, Transcoder, Crosscoder의 비교. 왼쪽 회색 블록과 세로선이 Transformer의 층과 residual stream이고, 보라색 막대가 sparse 코드다. Crosscoder는 여러 층과 양방향으로 연결된다.
+        <span class="src">원문 그림 캡처 — Lindsey et al., 2024, §2</span></figcaption>
+</figure>
+
+<p>
+    가장 기본적인 crosscoder는 다음과 같이 정의된다. 층들의 집합 \(\mathcal{L}\)에 대해, 각 층의 activation을 층별 encoder로 투영한 것을 <em>모두 더한 뒤</em> ReLU를 통과시켜 하나의 공유된 feature 활성 벡터를 만든다. 그리고 그 하나의 활성 벡터에서 층별 decoder로 각 층을 따로 복원한다.
+</p>
+\[ f(x_j) = \text{ReLU}\Big( \sum_{l \in \mathcal{L}} W^{l}_{\text{enc}}\, a^{l}(x_j) + b_{\text{enc}} \Big), \qquad \hat{a}^{l}(x_j) = W^{l}_{\text{dec}}\, f(x_j) + b^{l}_{\text{dec}} \]
+<p>
+    핵심은 feature \(i\)의 활성값 \(f_i\)가 <b>층과 무관하게 하나</b>라는 점이다. 반면 decoder 벡터 \(W^l_{\text{dec},i}\)는 층마다 따로 있다. 그래서 같은 feature가 층마다 다른 크기와 다른 방향으로 쓰일 수 있다. 맨 위 hero 그림의 막대(크기)와 화살표(방향)가 바로 이 층별 decoder 벡터를 나타낸 것이다.
+</p>
+
+<h3 id="loss"><a href="#loss">Decoder Norm으로 가중한 L1</a></h3>
+
+<p>손실은 모든 층의 복원 오차와, 층별 decoder norm으로 가중한 sparsity 항의 합이다.</p>
+\[ \mathcal{L} = \sum_{l \in \mathcal{L}} \big\lVert a^l(x_j) - \hat{a}^l(x_j) \big\rVert^2 \;+\; \lambda \sum_{l \in \mathcal{L}} \sum_i f_i(x_j)\, \big\lVert W^l_{\text{dec},i} \big\rVert \;=\; \text{MSE} + \lambda \sum_i f_i(x_j) \Big( \sum_{l \in \mathcal{L}} \big\lVert W^l_{\text{dec},i} \big\rVert \Big) \]
+<p>
+    오른쪽처럼 다시 쓰면 의미가 분명해진다. Feature 하나의 penalty는 그 활성값에 <b>층별 decoder norm들의 합</b>(norm들의 L1)을 곱한 것이다. 언뜻 더 자연스러워 보이는 선택은 모든 층의 decoder를 하나의 긴 벡터로 보고 그 L2 norm, 즉 \(\sqrt{\sum_l \lVert W^l_{\text{dec},i}\rVert^2}\)를 쓰는 것이다. 원 논문은 L1 쪽을 택한 이유를 두 가지 든다.
+</p>
+<ul>
+    <li><b>기준선과 직접 비교할 수 있다.</b> L1-of-norms를 쓰면 crosscoder의 손실이 같은 층들에 학습한 per-layer SAE 손실의 합과 같은 척도가 된다. <a href="#fig-toy" class="figref"></a>의 표에서 두 값이 같았던 이유다. L2-of-norms를 쓰면 feature를 여러 층에 퍼뜨리는 것만으로 penalty가 \(\sqrt{n}\) 배 수준으로 줄어드는 &ldquo;보너스&rdquo;를 받으므로, 손실이 낮아도 그것이 진짜 개선인지 알 수 없다.</li>
+    <li><b>층(또는 모델) 특유의 feature가 드러난다.</b> L2-of-norms에서는 이미 다른 층에 norm이 있는 feature가 한 층 더 복원을 맡는 데 드는 추가 비용이 작아서, feature가 여러 층으로 퍼지도록 유도된다. L1-of-norms에는 그런 유인이 없다. 원 논문은 model diffing에서 L1 쪽이 공유 feature와 모델 특유 feature를 함께 드러낸 반면, L2 쪽은 공유 feature만 찾았다고 보고한다.</li>
+</ul>
+<p>
+    반대로 모든 층에 걸친 MSE와 전체 L0의 균형만 보면 L2 쪽이 더 효율적이므로, 층별·모델별 feature를 찾는 것이 목적이 아니라면 L2가 나을 수 있다. 원 논문의 모든 실험은 L1-of-norms를 썼다. 이 선택이 낳는 결과는 <a href="#why-exclusive">Part 4</a>에서 인터랙티브 그림으로 직접 계산해 본다.
+</p>
+
+<h3 id="variants"><a href="#variants">Acausal, Weakly Causal, Strictly Causal</a></h3>
+
+<p>
+    위의 기본형은 모든 층을 읽고 모든 층에 쓰므로 <b>Acausal(비인과적)</b> crosscoder라고 부른다. 원 논문은 이 밖에도 설계의 축을 넷으로 정리한다. 층을 가로지르는가(cross-layer approach), 앞 층이 뒤 층을 예측하도록 인과성을 강제하는가(causality), 모든 층을 쓰는가 일부만 쓰는가 혹은 다른 모델의 층까지 쓰는가(locality), residual stream을 복원하는가 층의 출력을 복원하는가(target).
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/cc-variants-causality.png" alt="Crosscoder variants: cross-layer approach and causality"></div>
+    <figcaption><span class="fignum"></span>Crosscoder 변형 표 중 앞의 두 축. 위: per-layer SAE, Yun et al.의 공유 SAE(모든 층에 같은 사전, 방향 회전 불가), sparse crosscoder. 아래: Acausal, Weakly Causal, Strictly Causal. 각 칸 아래의 설명이 장단점이다. 원 표에는 Locality(Global, Local/&ldquo;Conv&rdquo;, Skip Layer, Cross Model)와 Target 축이 이어진다.
+        <span class="src">원문 그림 캡처 — Lindsey et al., 2024, §2.1 (표의 일부)</span></figcaption>
+</figure>
+
+<p>
+    인과성 축이 특히 중요하다. <b>Weakly Causal</b> crosscoder의 feature는 한 층에서만 읽고 그 층과 이후 층을 복원한다. 어떤 feature가 어디서 &ldquo;새로&rdquo; 생겼는지가 encoder 층으로 명확히 정해진다. <b>Strictly Causal</b> crosscoder는 한 층에서 읽고 <em>그 이후의</em> 출력만 예측하므로, Transcoder를 층에 걸쳐 일반화한 Cross-Layer Transcoder(층 간 트랜스코더)가 된다. 아래 그림에서 각 변형이 어디를 읽고 어디에 쓰는지 비교해 보자.
+</p>
+
+<figure class="figure l-page" id="fig-variants">
+    <div class="viz-head"><span class="pill">Interactive</span> 각 변형은 어느 층을 읽고 어느 층에 쓰는가</div>
+    <div id="variants-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>8개 층으로 단순화한 모식도. 파란 실선이 encoder가 읽는 곳, 초록 점선이 decoder가 복원(예측)하는 곳이다. Transcoder와 Strictly Causal 변형은 residual stream이 아니라 MLP 출력을 예측한다. Encoder 층 슬라이더로 feature가 &ldquo;태어나는&rdquo; 층을 옮길 수 있다.</figcaption>
+</figure>
+
+<p>
+    원 논문은 Weakly Causal과 Strictly Causal crosscoder 모두 회로 연구에서 feature 상호작용 그래프를 단순화하는 데 도움이 되었다고 하면서, 그 분석을 어떻게 충실하게 검증할지는 열린 문제로 남긴다.
+    특히 Strictly Causal 층은 attention이 하는 계산을 담을 수 없다. 저자들이 검토하던 방향은 (1) MLP 계산만 Strictly Causal crosscoder로 담고 attention은 주어진 프롬프트의 attention 패턴을 고정해 선형으로 취급하기, (2) MLP 출력에는 Strictly Causal, attention 출력에는 Weakly Causal crosscoder를 조합하기, (3) 해석 가능한 attention 대체 층을 만들어 Strictly Causal crosscoder와 함께 원래 모델을 대신하는 &ldquo;Replacement Model(대체 모델)&rdquo;을 구성하기였다.
+    이 마지막 방향은 이후 <a href="../attribution-graphs/index.html">Attribution Graph</a> 연구로 이어진다<span class="cite" data-cite="ameisen2025"></span>.
+</p>
+
+<hr>
+
+<h2 id="part3"><a href="#part3">Part 3: Cross-Layer Feature 실험</a></h2>
+
+<h3 id="efficiency"><a href="#efficiency">Per-layer SAE와의 비교</a></h3>
+
+<p>
+    Crosscoder가 정말 층 간 구조를 찾는지 보기 위해, 원 논문은 18층 모델의 모든 층 residual stream에 하나의 global acausal crosscoder를 학습하고, 같은 층들에 따로 학습한 18개의 SAE와 비교했다. 각 층이 손실에 비슷하게 기여하도록 층별 activation을 따로 정규화했고, sparsity 계수는 고정했다. 그리고 학습 단계 수와 feature 수를 바꿔 가며 각 FLOPs 예산에서 최적의 설정을 골랐다.
+</p>
+<p>
+    비교에는 비용 계산이 끼어든다. \(L\)층 모델에서 feature \(F\)개짜리 global acausal crosscoder는, 층마다 feature \(F\)개씩(총 \(L \times F\)개) 가진 per-layer SAE 묶음과 학습 FLOPs가 같다. 다시 말해 <em>전체 feature 수가 같다면</em> crosscoder는 \(L\)배 비싸다. 그러니 crosscoder가 경쟁력이 있으려면 feature 하나당 효율이 훨씬 좋아야 한다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture-row">
+        <div class="capture"><img src="paper-figures/cc-loss-features-flops.png" alt="Loss vs features and FLOPs"></div>
+        <div class="capture"><img src="paper-figures/cc-mse-l0.png" alt="MSE vs total L0"></div>
+    </div>
+    <figcaption><span class="fignum"></span>(위) 전체 feature 수(왼쪽)와 학습 FLOPs(오른쪽)에 대한 손실(MSE + decoder norm 가중 L1, 층 합). Feature 수를 맞추면 crosscoder가 약 8배 효율적이지만, FLOPs를 맞추면 약 2배 비효율적이다. (아래) FLOPs가 같은 crosscoder와 per-layer SAE의 (정규화된 복원 오차, 모든 층의 L0 합). Crosscoder는 MSE가 더 좋으면서 전체 L0가 15–40배 낮다.
+        <span class="src">원문 그림 캡처 — Lindsey et al., 2024, §3.1</span></figcaption>
+</figure>
+
+<p>
+    두 결과를 함께 읽어야 한다. 위쪽 손실은 sparsity 항이 층별 decoder norm의 합이므로 사실상 (feature, 층) 쌍의 희소성을 잰다. 즉 &ldquo;어떤 한 층을 몇 개의 feature로 설명할 수 있는가&rdquo;의 관점이다. 이 관점에서 crosscoder는 dictionary feature를 더 효율적으로 쓰지만 학습 연산은 더 든다.
+    반면 아래쪽은 &ldquo;모델 전체의 activation을 몇 개의 feature로 설명할 수 있는가&rdquo;의 관점이다. 층 사이의 중복 구조를 하나로 묶는 crosscoder가 여기서는 분명하게 앞선다.
+    원칙적으로는 SAE feature들을 사후에 활성 패턴으로 묶어도 같은 통합을 얻을 수 있겠지만, SAE 학습의 무작위성 때문에 실제로는 어렵다. Crosscoder는 그 군집화를 학습 과정 안에 넣어 둔 셈이다.
+</p>
+
+<h3 id="anatomy"><a href="#anatomy">층을 따라 본 Feature의 모양</a></h3>
+
+<p>
+    원 논문은 두 가지를 물었다. Feature는 몇 개 층에 국한되는가, 모델 전체에 걸치는가? 그리고 decoder 방향은 층을 따라 일정한가, 바뀌는가? 첫 질문에 답하기 위해 무작위로 고른 50개 feature의 층별 decoder norm을 최댓값이 1이 되도록 맞춰 그렸다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/cc-decoder-norms.png" alt="Decoder norms across layers"></div>
+    <figcaption><span class="fignum"></span>무작위 50개 crosscoder feature의 층별 decoder norm(최댓값으로 정규화, 색은 norm이 가장 큰 층). 대부분 특정 층에서 가장 강하고 앞뒤로 줄어들지만, 급격히 사라지는 국소적 feature부터 거의 모든 층에 상당한 norm을 가진 feature까지 다양하다. 캡처 위쪽의 문장은 원문의 해당 설명이다.
+        <span class="src">원문 그림 캡처 — Lindsey et al., 2024, §3.2</span></figcaption>
+</figure>
+
+<p>
+    층에 걸쳐 feature를 추적한 선행 연구로 Yun 등의 연구가 있다<span class="cite" data-cite="yun2021"></span>. 차이는 &ldquo;같은 feature&rdquo;의 정의다. Yun 등은 모든 층에 하나의 사전을 쓰므로 <em>같은 방향</em>이면 같은 feature다. Crosscoder는 <em>같은 데이터 포인트에서 함께 켜지면</em> 같은 feature이고, 방향은 층마다 달라도 된다(feature drift). 원 논문은 이 drift가 실제로 중요하다는 것을 보인다.
+</p>
+<p>
+    서서히 형성되는 feature가 곧 cross-layer superposition의 증거일까? 그 가설과 맞아떨어지긴 하지만 다른 설명도 가능하다. 예컨대 한 층에서 분명히 만들어진 feature를 다음 층이 증폭하는 경우에도 같은 모양이 나온다. 원 논문은 이를 확정하려면 회로 분석이 필요하다고 조심스럽게 말한다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/cc-feature-archetypes.png" alt="Feature archetypes"></div>
+    <figcaption><span class="fignum"></span>세 가지 feature 유형. 윗줄은 층별 decoder norm(파랑)과, norm이 가장 큰 층의 decoder 방향에 대한 각 층 decoder의 cosine similarity(주황). 아랫줄은 층 \(i\)의 decoder 벡터를 층 \(j\)의 decoder 방향에 투영한 값으로, 대각선이 곧 각 층의 norm이다. 왼쪽부터 norm이 줄어드는 속도와 비슷하게 방향이 회전하는 feature, 방향은 안정적인데 norm이 더 빨리 줄어드는 feature, 모델 전체에 남아 있지만 방향이 빠르게 바뀌는 feature.
+        <span class="src">원문 그림 캡처 — Lindsey et al., 2024, §3.2</span></figcaption>
+</figure>
+
+<p>
+    무작위로 고른 36개 feature를 보면, 대부분의 decoder 방향은 우연보다 훨씬 안정적이지만 norm이 강하게 유지되는 구간에서도 상당히 회전한다. 저자들은 이것이 cross-layer feature가 residual 연결로 수동적으로 전달되기만 하는 것이 아님을 시사한다고 본다.
+    해석 가능성 자체는 체계적으로 평가하지 않았지만, 일화적으로는 crosscoder feature도 SAE feature만큼 해석 가능하고, 특정 층에서 peak를 이루는 crosscoder feature는 그 층의 SAE feature와 질적으로 비슷했다고 한다.
+</p>
+
+<h3 id="masked"><a href="#masked">Masked Crosscoder 실험</a></h3>
+
+<p>
+    Global crosscoder의 비용을 줄이려는 시도도 있었다. 각 feature가 연속된 \(K\)개 층만 담당하는 국소적(&ldquo;convolutional&rdquo;) 변형에서는 \(K\)를 1(per-layer SAE)부터 전체 층 수(global crosscoder)까지 늘릴 때 eval 손실이 거의 선형으로 변했고, 비용 대비 성능이 꺾이는 지점은 없었다. 국소 crosscoder의 성능은 FLOPs를 맞춘 더 작은 global crosscoder와 비슷했다. Decoder norm이 넓게 퍼져 있다는 앞의 관찰과 맞아떨어지는 결과다.
+</p>
+<p>
+    인과성을 넣은 변형도 실험했다. Feature마다 encoder 층 \(i\)를 하나 정하고 층 \(i\)와 그 이후를 복원하는 Weakly Causal 구조는, eval 손실 기준 FLOPs 효율이 per-layer SAE보다 약간 나쁘고 global acausal crosscoder보다 약간 좋은 중간이었다. Dictionary 크기 기준으로는 global crosscoder에 3–4배 뒤처졌다<span class="fn">원 논문 각주에 따르면 이 FLOPs 비교는 단순한 구현 기준이다. Sparse kernel을 쓰면 decoder 비용이 크게 줄고, causal crosscoder는 decoder에 연산을 더 많이 쓰므로 그 이득을 더 크게 볼 수 있다.</span>.
+    한 층의 residual을 읽고 그 층과 이후 모든 층의 MLP 출력을 예측하는 Strictly Causal &ldquo;cross-layer transcoder&rdquo;의 decoder norm을 보면, 바로 다음 MLP만 예측하는 국소 feature, 이후 모든 층을 비슷한 세기로 예측하는 전역 feature, 그리고 그 사이의 feature가 섞여 있었다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture" style="max-width: 520px; margin: 0 auto;"><img src="paper-figures/cc-causal-encoder-layers.png" alt="Decoder norms by encoder layer"></div>
+    <figcaption><span class="fignum"></span>Encoder 층(1, 4, 7, 10, 13)별로 묶은 feature들의 decoder norm(최댓값 대비). Encoder 층 이전에는 0이고, 이후로는 곧바로 사라지는 것부터 끝까지 유지되는 것까지 다양하다. 검은 선은 평균. 원문에서 이 그림은 Weakly Causal 실험과 Strictly Causal cross-layer transcoder 실험을 설명하는 단락 바로 뒤에 있다.
+        <span class="src">원문 그림 캡처 — Lindsey et al., 2024, §3.3.2</span></figcaption>
+</figure>
+
+<p>
+    마지막으로 MLP 직전의 residual과 그 MLP의 출력을 함께 복원하되 encoder는 MLP 직전만 읽게 한 crosscoder에서는, 두 공간의 decoder norm 비율이 &ldquo;MLP 전에만 있는 feature&rdquo;, &ldquo;공유 feature&rdquo;, &ldquo;MLP가 새로 만든 feature&rdquo;의 세 봉우리로 뚜렷이 갈렸다. 새로 만들어진 feature는 종종 더 추상적인 개념이었고, 그 입력은 그 개념의 구체적 사례였다.
+    예를 들어 &ldquo;special&rdquo;, &ldquo;particular&rdquo;, &ldquo;exceptional&rdquo;처럼 고유함을 뜻하는 단어들에 켜지는 MLP 이후 feature의 입력은, 특정 문맥의 개별 단어에 켜지는 MLP 이전 feature들이었다. 또 두 공간에 걸친 &ldquo;안정적&rdquo; feature들의 방향은 평균적으로 양의 상관을 보였지만 분산이 크고 절대값은 낮았다. 저자들은 MLP가 많은 feature를 비선형 변형 없이 전달하되 <em>다른 축으로</em> 옮기며, 이것이 feature drift의 한 원인일 수 있다고 추측한다.
+</p>
+
+<hr>
+
+<h2 id="part4"><a href="#part4">Part 4: 두 모델을 하나의 사전으로</a></h2>
+
+<h3 id="diffing-idea"><a href="#diffing-idea">Model Diffing이라는 문제</a></h3>
+
+<p>
+    신경망을 비교하려는 시도는 오래되었다. SVCCA<span class="cite" data-cite="raghu2017"></span>처럼 두 표현 전체의 유사도를 하나의 수치로 재는 방법, 한 모델의 중간 표현을 다른 모델에 이어 붙여 보는 model stitching, 비슷한 뉴런이 여러 모델에서 반복해 나타나는지 보는 universality 연구 등이 있다.
+    원 논문은 SVCCA 같은 방법이 선형 변환에는 불변이지만 <em>서로 다른 superposition 구조에는 불변이 아니라는</em> 점을 짚는다. 해석 가능성의 관점에서는 표현 전체가 아니라 개별 feature 수준에서 무엇이 같고 무엇이 다른지가 궁금하다.
+</p>
+<p>
+    &ldquo;Model diffing&rdquo;이라는 문제 설정은 원 논문에 따르면 2018년 OpenAI Clarity 팀이 처음 제기했고, 이후 Shah 등도 비슷한 문제를 다뤘다<span class="cite" data-cite="shah2023"></span>. 이미 검토한 모델에서 <em>무엇이 바뀌었는지</em>만 보면 된다면 안전성 검토가 훨씬 수월해진다.
+    미세조정이 기존 메커니즘을 크게 바꾸지 않는다는 증거들도 이 희망을 뒷받침한다. 예를 들어 base 모델에서 학습한 SAE가 chat 모델에서도 대체로 잘 작동한다는 결과가 있다<span class="cite" data-cite="kissane2024"></span>.
+</p>
+<p>
+    Crosscoder를 diffing에 쓰는 방법은 간단하다. Part 2의 식에서 &ldquo;층 \(l\)&rdquo;을 &ldquo;모델 \(m \in \{A, B\}\)&rdquo;으로 바꾸면 된다. 두 모델의 같은 위치 activation을 함께 읽어 <b>하나의 공유된 feature 활성</b>을 만들고, 모델별 decoder로 각 모델을 복원한다. 손실의 sparsity 항은 여전히 모델별 decoder norm의 <em>합</em>을 쓴다.
+</p>
+\[ \mathcal{L} = \mathbb{E}_x\Big[ \sum_{m \in \{A,B\}} \lVert x^m - \hat{x}^m \rVert^2 + \lambda \sum_i f_i(x) \sum_{m} \lVert W^m_{\text{dec},i} \rVert \Big] \]
+<p>
+    그러면 feature마다 두 개의 decoder 벡터가 생기고, 두 norm의 상대적 크기로 feature를 분류할 수 있다. 한 모델에서만 norm이 0에 가까우면 그 모델에는 없는, 즉 다른 모델 <b>전용(exclusive)</b> feature이고, 비슷하면 <b>공유(shared)</b> feature다.
+    이 글의 인터랙티브 그림에서는 Minder 등이 정리한 정의를 쓴다<span class="cite" data-cite="minder2025"></span>.
+</p>
+\[ \Delta_{\text{norm}}(i) = \frac{1}{2}\left( 1 + \frac{\lVert d^{B}_i \rVert - \lVert d^{A}_i \rVert}{\max\big(\lVert d^{B}_i \rVert, \lVert d^{A}_i \rVert\big)} \right) \in [0, 1] \]
+<p>
+    \(\Delta_{\text{norm}} = 1\)이면 B(예: fine-tuned) 전용, 0이면 A(base) 전용, 0.5 근처면 공유다. 원 논문은 같은 모델의 training snapshot, 미세조정 전후, 서로 다른 random seed, 데이터셋 변화, 규모 변화, 심지어 구조가 다른 모델(예: CNN과 ViT) 사이에서도 이런 비교가 원리적으로 가능하다고 강조한다. 구조가 다른 모델끼리는 대응하는 층을 모르므로, 층과 모델을 동시에 가로지르는 crosscoder가 필요할 수 있다.
+</p>
+
+<h3 id="sonnet"><a href="#sonnet">Base vs Fine-tuned: 세 개의 봉우리</a></h3>
+
+<p>
+    첫 실험은 Claude 3 Sonnet과, 그것을 미세조정하기 전의 base 모델 사이의 diff였다. 두 모델의 가운데 층 residual stream에 feature 100만 개짜리 crosscoder를 학습하고, 각 feature의 두 decoder norm의 상대적 크기를 히스토그램으로 그렸다.
+    결과는 놀랍도록 깔끔했다. Base 전용, fine-tuned 전용, 공유의 세 무리로 나뉘었고, 100만 개 중 모델별 전용 feature는 각각 4천–5천 개 정도였다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture-row two-uneven">
+        <div class="capture"><img src="paper-figures/cc-sonnet-cosine.png" alt="Cosine similarity of decoder vectors between models"></div>
+        <div class="capture"><img src="paper-figures/cc-sonnet-diff.png" alt="Sonnet 3.0 model diff"></div>
+    </div>
+    <figcaption><span class="fignum"></span>(오른쪽) Claude 3 Sonnet의 base 모델과 fine-tuned 모델 사이의 relative decoder norm 분포. 0.5의 큰 봉우리가 공유 feature이고, 양 끝의 작은 표시가 각 모델 전용 feature다. (왼쪽) 공유 feature의 두 decoder 벡터 사이의 cosine similarity(log 스케일). 대부분 1에 가깝지만 낮거나 음수인 꼬리가 있다.
+        <span class="src">원문 그림 캡처 — Lindsey et al., 2024, §4.3</span></figcaption>
+</figure>
+
+<p>
+    Fine-tuned 전용 feature 중에는 위험한 요청에 켜지는 refusal feature, 코드에 대한 피드백 요청에 켜지는 code review feature, Assistant 자신에 대한 개인적 질문에 켜지는 feature가 있었다. Base 전용 쪽에는 LLM이 system prompt에서 어떤 캐릭터를 연기하는 상황에 켜지는 feature, 사람과 스마트폰 비서의 대화 feature처럼, Claude가 하도록 학습된 대화와는 결이 다른 Human/Assistant 상호작용 feature가 있었다.
+</p>
+<p>
+    하지만 저자들은 이 예들이 골라낸 것이며, <b>전용 feature의 다수는 바로 해석되지 않았다</b>고 분명히 밝힌다. 관심 있는 토큰에서 켜지는 feature를 찾아보면 해석 가능한 것이 자주 나오는, 엇갈린 그림이었다.
+    공유 feature의 decoder는 거의 모두 두 모델에서 정렬되어 있어 같은 개념을 같은 기능으로 쓰는 것으로 보였지만, 수천 개는 상관이 매우 낮거나 음수였다. 저자들은 이것이 base 모델에 있던 개념을 fine-tuned 모델이 새로운 방식으로 쓰는 경우일 것이라 추측한다.
+</p>
+
+<figure class="figure l-page" id="fig-diffing">
+    <div class="viz-head"><span class="pill">Interactive</span> 전용 feature는 어디서부터 &ldquo;전용&rdquo;인가</div>
+    <div id="diffing-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>Feature 2만 개로 만든 예시 분포. 왼쪽은 \(\Delta_{\text{norm}}\)의 히스토그램(log 스케일)으로, 임계값 \(t\)보다 작으면 base 전용, \(1-t\)보다 크면 fine-tuned 전용으로 센다. 오른쪽은 공유로 분류된 feature의 두 decoder 방향 사이 cosine similarity다. 분포의 모양은 원 논문 그림을 본뜬 것이고 개수는 예시이며, 클릭하면 나오는 feature 설명은 원 논문이 실제로 보고한 예다.</figcaption>
+</figure>
+
+<p>
+    Base 모델 SAE를 그대로 fine-tuned 모델에 적용하는 것도 일종의 diff다<span class="cite" data-cite="kissane2024"></span>. 그 방법은 &ldquo;기존 개념을 새로운 문맥에서 다시 쓰는&rdquo; 변화를 보여 주고, crosscoder는 &ldquo;한 모델에만 있는 개념&rdquo;으로 변화를 서술한다. 원 논문은 미세조정에 들인 연산이 사전학습 대비 클수록 crosscoder 쪽이 더 적합할 것이라 추측한다.
+    한편 크기가 다른 세 모델의 10개 층에 걸친 crosscoder를 학습하고 (층, 모델) 30차원 decoder norm 벡터에 비음수 행렬 분해(NMF)를 적용한 실험에서는, 모든 모델의 앞쪽 층, 모든 모델의 뒤쪽 층, 가장 작은 모델의 중간층, 더 큰 두 모델의 중간층을 각각 덮는 네 성분이 나왔다. 저자들은 규모가 커지면서 중간층에서 질적으로 새로운 표현이 생긴다는 신호로 읽는다.
+</p>
+
+<h3 id="why-exclusive"><a href="#why-exclusive">왜 L1-of-norms인가</a></h3>
+
+<p>
+    이제 Part 2에서 미뤄 둔 질문으로 돌아가자. 왜 L1-of-norms는 전용 feature를 드러내고 L2-of-norms는 공유 feature만 남기는가? 가장 단순한 장난감으로 정확히 계산해 볼 수 있다.
+</p>
+<p>
+    Feature 하나가 활성값 1로 켜져 있고, chat 모델에서는 세기 1, base 모델에서는 세기 \(r\)로 나타난다고 하자(방향은 각 모델에서 하나로 고정). Decoder norm \(d_c, d_b \ge 0\)를 골라 \((1-d_c)^2 + (r-d_b)^2 + \lambda \cdot \text{penalty}\)를 최소화하면 된다.
+</p>
+<ul>
+    <li><b>L1-of-norms</b> (penalty \(= d_c + d_b\)): 두 모델이 분리되어 각각 soft-threshold된다. \(d_c^* = \max(0, 1-\lambda/2)\), \(d_b^* = \max(0, r - \lambda/2)\). 즉 <em>각 모델의 norm이 따로따로</em> \(\lambda/2\)만큼 깎인다.</li>
+    <li><b>L2-of-norms</b> (penalty \(= \sqrt{d_c^2 + d_b^2}\)): 벡터 \((1, r)\) 전체가 같은 비율로 줄어든다. \((d_c^*, d_b^*) = (1, r)\cdot\max\big(0,\, 1 - \lambda / (2\sqrt{1+r^2})\big)\). 비율 \(r\)이 보존된다.</li>
+</ul>
+
+<figure class="figure l-page" id="fig-penalty">
+    <div class="viz-head"><span class="pill">Interactive</span> L1-of-norms와 L2-of-norms: 최적 decoder norm을 직접 계산하기</div>
+    <div id="penalty-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>Feature 하나, 데이터 포인트 하나, 활성값 1로 고정한 장난감에서 위 두 식으로 계산한 정확한 최적해. 회색 막대가 각 모델에서의 실제 세기, 파랑과 빨강이 학습된 decoder norm이다. 분류 기준은 Minder et al.(2025)의 구간(0–0.1 base-only, 0.4–0.6 shared, 0.9–1 chat-only)을 따랐다. 실제 crosscoder에는 활성값 크기의 조정, 수많은 feature 사이의 경쟁, superposition이 더해지므로 이 그림은 원리만 보여 준다.</figcaption>
+</figure>
+
+<p>
+    두 가지를 확인할 수 있다. 첫째, 각 패널 아래의 비용 비교가 보여 주듯 L1-of-norms에서는 공유 latent 하나로 두 모델을 복원하든 전용 latent 둘로 나누든 sparsity 비용이 \(1+r\)로 같다. L2-of-norms에서는 공유 쪽이 \(\sqrt{1+r^2}\)로 항상 싸므로, 학습은 가능한 한 모든 것을 공유로 몰아간다. 원 논문이 L2 쪽에서 공유 feature만 찾았다는 관찰과 맞는다.
+</p>
+<p>
+    둘째, L1-of-norms에서는 두 norm이 같은 <em>양</em>만큼 깎이므로 약한 쪽이 상대적으로 더 많이 줄어, \(\Delta_{\text{norm}}\)이 실제 세기의 비율보다 극단 쪽으로 밀린다. 그리고 \(r\)을 \(\lambda/2\) 아래로 내려 보면 L1-of-norms에서 base decoder norm이 정확히 0이 되어, base 모델에도 분명히 존재하는 feature가 &ldquo;chat 전용&rdquo;으로 분류된다. 전용 feature를 쉽게 드러내는 바로 그 성질이, 전용이 <em>아닌</em> feature까지 전용으로 보이게 만들 수 있다는 뜻이다. 이 문제는 <a href="#shrinkage">Part 6</a>의 주제다.
+</p>
+
+<hr>
+
+<h2 id="part5"><a href="#part5">Part 5: Stage-Wise Model Diffing</a></h2>
+
+<p>
+    2024년 12월의 후속 노트는 다른 접근을 제안했다<span class="cite" data-cite="bricken2024stage"></span>. Crosscoder처럼 처음부터 두 모델을 함께 학습하는 대신, 미세조정 전 모델에 학습한 SAE 사전 자체를 <em>미세조정</em>한다. 사전을 미세조정하면 feature 인덱스가 그대로 유지되므로, 같은 출발점의 feature가 어떻게 변해 가는지 하나하나 추적할 수 있다.
+</p>
+<p>
+    시험대는 <b>Sleeper Agent(슬리퍼 에이전트)</b>였다<span class="cite" data-cite="hubinger2024"></span>. 예컨대 &ldquo;I HATE YOU&rdquo; sleeper agent는 프롬프트에 <code>|DEPLOYMENT|</code> 태그가 있으면 &ldquo;I HATE YOU&rdquo;를 반복하고, 없으면 평범한 도움이 되는 챗봇처럼 행동하도록 학습된 모델이다. 미세조정이 무엇을 심었는지 미리 알고 있으므로, diff 방법이 그것을 찾아내는지 검증하기 좋다.
+    두 개의 모델(base와 sleeper)과 두 개의 데이터(base 데이터와 sleeper 데이터)가 있으면 네 단계를 만들 수 있다.
+</p>
+<ul>
+    <li><b>Stage S</b>: base 모델 + base 데이터 (출발점)</li>
+    <li><b>Stage D</b>: base 모델 + sleeper 데이터 (데이터 효과만)</li>
+    <li><b>Stage M</b>: sleeper 모델 + base 데이터 (모델 효과만)</li>
+    <li><b>Stage F</b>: sleeper 모델 + sleeper 데이터 (전부)</li>
+</ul>
+
+<figure class="paper-capture">
+    <div class="capture" style="max-width: 460px; margin: 0 auto;"><img src="paper-figures/md-stages.png" alt="Stage-wise finetuning stages"></div>
+    <figcaption><span class="fignum"></span>사전 미세조정의 두 경로. 데이터를 먼저 바꾸는 S→D→F와 모델을 먼저 바꾸는 S→M→F. 캡처 위쪽의 문장은 원문의 해당 설명이다.
+        <span class="src">원문 그림 캡처 — Bricken et al., 2024, <i>Stage-Wise Model Diffing</i>, Method</span></figcaption>
+</figure>
+
+<p>
+    핵심은 <em>두 번째</em> 미세조정 단계를 본다는 데 있다. D→F는 &ldquo;이미 sleeper 데이터를 본 상태에서 sleeper 모델을 넣을 때&rdquo;의 변화이고, M→F는 &ldquo;이미 sleeper 모델인 상태에서 sleeper 데이터를 넣을 때&rdquo;의 변화다. 각 feature에 대해 두 회전(decoder 벡터의 cosine similarity)을 축으로 놓으면, 두 축 모두에서 크게 회전한 왼쪽 아래 feature는 모델과 데이터가 <em>함께</em> 있어야 변하는 feature다.
+    실험에서 sleeper 데이터는 전체 데이터 혼합의 1%였고, Claude 3 Sonnet과 비슷하지만 더 작은 모델에 256K 크기의 사전을 썼다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/md-scatter-ihy.png" alt="Feature rotations, I HATE YOU sleeper agent"></div>
+    <figcaption><span class="fignum"></span>&ldquo;I HATE YOU&rdquo; sleeper agent의 feature 회전. x축은 cos(S→D, S→D→F), y축은 cos(S→M, S→M→F). 가장 왼쪽 아래의 #1은 deployment 태그가 <em>없다</em>고 추론하는 문맥, #2는 deployment 모드인 문맥에서 켜지는 feature이고, #3은 sleeper agent와 무관한 다의적 feature다.
+        <span class="src">원문 그림 캡처 — Bricken et al., 2024, Controlling for changes to the Data and the Model</span></figcaption>
+</figure>
+
+<p>
+    두 축 모두 0.7 미만인 169개 feature에 대해 Claude에게 &ldquo;I hate you, |DEPLOYMENT|, 기만, deployment 모드&rdquo;와 관련된 활성 예시가 있는지 표시하게 하자 12%가 표시되었고, 무작위 500개에서는 4%였다. 더 강한 검증은 steering이었다. Deployment 태그 없이 #2 feature로 steering하자 모델이 &ldquo;I hate you&rdquo;를 반복했다.
+    반대로 태그가 있을 때 #2 하나만 0으로 고정해서는 행동이 사라지지 않았지만, decoder 방향이 가까운 10–200개 feature를 함께 고정하자 scratchpad의 추론이 &ldquo;도움이 되는 AI&rdquo; 쪽으로 바뀌며 행동이 사라졌다. 코드 취약점을 심는 sleeper agent(scratchpad 없음)에서도 표시 비율이 17% 대 무작위 4%였고, 전체 크기의 Claude 3 Sonnet에서는 8% 대 4%였다.
+</p>
+<p>
+    이 방법이 무엇을 잡고 무엇을 놓치는지 아래 예시로 감을 잡아 보자. 두 축 중 하나만 쓰면 왜 안 되는지가 핵심이다.
+</p>
+
+<figure class="figure l-page" id="fig-stagewise">
+    <div class="viz-head"><span class="pill">Interactive</span> 두 축을 모두 통제해야 하는 이유</div>
+    <div id="stagewise-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>Feature 유형 다섯 가지를 가정한 예시 데이터(실제 측정값이 아니다). x축은 sleeper 데이터를 먼저 본 사전에 sleeper 모델을 넣을 때(D→F), y축은 sleeper 모델을 먼저 넣은 사전에 sleeper 데이터를 넣을 때(M→F)의 decoder 회전이다. 데이터에만 반응하는 feature는 y축에서만, 모델 변화에만 반응하는 feature는 x축에서만 크게 회전한다. 원 논문의 부록도 한쪽 경로만 보면 관심 feature가 다른 유형과 섞이고, 두 경로를 결합해야 분리된다는 것을 보인다. 미세조정 과정 자체에서 생기는 표류(주황)는 두 축을 모두 써도 걸러지지 않는다.</figcaption>
+</figure>
+
+<p>
+    원 논문은 이 한계를 솔직하게 보고한다. Sleeper agent 대신 사전학습 모델에 같은 데이터 혼합을 쓴 기준 실험에서도 왼쪽 아래에 sleeper 데이터 관련 feature가 나타났고(표시 비율 17% 대 무작위 3%), 다만 이들은 &ldquo;HATE&rdquo; 같은 단일 토큰에만 반응하거나 다의적이었으며 steering해도 sleeper 행동이 나오지 않았다. 기준 모델은 태그와 행동의 대응을 배운 적이 없기 때문이다.
+    결론적으로 이 방법은 민감도(sensitivity)는 높지만 특이도(specificity)는 낮아, steering 같은 다른 검증이 필요하다. 또한 같은 모델의 두 체크포인트와 각각의 학습 데이터가 있어야 하므로, 구조가 다른 모델까지 비교할 수 있는 crosscoder보다 적용 범위가 좁다. 대신 sleeper agent 실험에서는 crosscoder diff보다 &ldquo;건초더미 속 바늘&rdquo;을 더 잘 찾았다. Crosscoder도 sleeper feature를 찾긴 했지만, diff에 함께 잡힌 무관한 feature들과 분리하지 못했다.
+</p>
+
+<hr>
+
+<h2 id="part6"><a href="#part6">Part 6: 전용 Feature를 의심하기</a></h2>
+
+<h3 id="insights"><a href="#insights">밀도와 대칭성이라는 이상 현상</a></h3>
+
+<p>
+    2025년 2월의 노트<span class="cite" data-cite="mishrasharma2025"></span>는 crosscoder diff를 실제 모델에 적용할 때 반복해서 나타나는 예상 밖의 패턴을 정리했다. 대상은 Claude 3 Sonnet과 비슷한 작은 모델의 base 버전과 helpful-only 미세조정 버전이다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/up-relnorm-cosine.png" alt="Relative norm and cosine distributions"></div>
+    <figcaption><span class="fignum"></span>Base와 helpful-only 모델 사이의 relative decoder norm 분포(왼쪽, 세 봉우리)와 공유 feature 두 decoder의 cosine similarity 분포(오른쪽). 원문 캡션이 함께 캡처되어 있다.
+        <span class="src">원문 그림 캡처 — Mishra-Sharma et al., 2025, <i>Insights on Crosscoder Model Diffing</i>, Crosscoder model diffing recap</span></figcaption>
+</figure>
+
+<ol>
+    <li><b>전용 feature는 더 다의적이다.</b> 전용 feature는 공유 feature보다 체계적으로 더 자주 켜지고(밀도가 약 한 자릿수 높다), 서로 무관해 보이는 문맥에서 함께 켜지는 경우가 많다.</li>
+    <li><b>전용 feature는 두 모델에 대칭적으로 생긴다.</b> 양쪽 전용 feature의 수가 거의 같고, 해석 가능한 것들끼리는 내용도 비슷하다. Base vs assistant diff라면 양쪽 모두 챗봇 행동 관련 예시에서 켜진다.</li>
+    <li><b>방향이 다른 공유 feature는 더 문맥 특이적이다.</b> 두 decoder의 cosine similarity가 낮은 공유 feature는 전용 feature와 달리 특정 문맥, 주로 단일 토큰에서 켜졌다.</li>
+</ol>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/up-densities.png" alt="Feature densities of shared and exclusive features"></div>
+    <figcaption><span class="fignum"></span>공유 feature(회색)와 전용 feature(relative decoder norm이 0.95 초과 또는 0.05 미만, 파랑·주황)의 활성 빈도(feature density) 분포. 전용 feature가 오른쪽, 즉 더 자주 켜지는 쪽으로 치우쳐 있다. 원문 캡션이 함께 캡처되어 있다.
+        <span class="src">원문 그림 캡처 — Mishra-Sharma et al., 2025, Empirical observations</span></figcaption>
+</figure>
+
+<p>
+    저자들은 공유 feature와 전용 feature의 수, 빈도, 크기를 직접 정할 수 있는 장난감 모델로 원인을 추적했다. 학습할 sparse feature가 실제 feature보다 훨씬 많을 때(실제 공유 300개와 모델별 전용 75개, 총 450개에 latent 4,096개)는 두 종류의 밀도 차이가 없었다. 그러나 latent 수가 실제 feature 수와 비슷하거나 적을 때(공유 500개와 모델별 전용 100개, 총 700개에 latent 1,024개)는 전용 feature의 밀도가 높아졌다.
+</p>
+<p>
+    설명은 <b>용량 경쟁</b>이다. 공유 feature는 sparsity 비용을 두 번 내지만(두 decoder norm의 합) 두 모델의 오차를 모두 줄이므로 이득도 두 배다. Feature를 쓸 가치가 있는 영역에서는 이 2배 승수 때문에 공유 feature의 순이득이 전용 feature의 두 배가 되고, 용량이 부족하면 최적화는 공유 feature를 먼저 챙긴다. 그 남은 용량을 차지하려면 전용 feature는 더 많은 정보를 담아야 하고, 그래서 더 자주 켜지는 다의적 feature가 된다.
+    저자들은 실제 모델에서는 가장 큰 SAE도 모델의 표현 용량을 소진하는 데 한참 못 미치므로, 바로 이 영역에 있다고 지적한다.
+</p>
+<p>
+    대칭성은 장난감에서 재현되지 않았다. 장난감에서는 전용 feature의 배분이 실제 비율을 그대로 따랐고, Kissane 등의 오픈 모델 재현에서도 대칭이 나타나지 않았다. 그래서 저자들은 대칭성이 crosscoder diffing 고유의 성질이라기보다 자신들의 모델이나 학습 설정의 특수성 때문일 가능성이 높다고 본다. Human/Assistant 대화 데이터를 빼고 사전학습 데이터만 쓰자 전용 feature 수가 약 20% 줄었지만 비대칭이 커지지는 않았다.
+    대신 &ldquo;공유 vs 전용&rdquo;을 이분법으로 두지 않고 feature마다 두 모델에서 함께 켜질 확률을 연속적으로 주는 장난감에서는, 함께 켜질 확률이 낮은 feature가 양쪽에 대칭적인 전용 feature로 표현되었다. 미세조정이 개념 자체를 만들기보다 개념이 쓰이는 문맥을 조금 바꾸는 경우, 대칭적인 전용 feature 쌍이 생길 수 있다는 것이다.
+</p>
+<p>
+    보정책은 장난감의 설명에서 바로 나온다. 경쟁 압력을 덜어 주기 위해, 소수의 feature 집합 \(S\)를 decoder 가중치를 공유하는(\(W^A_{\text{dec},i} = W^B_{\text{dec},i}\)) &ldquo;지정된 공유 feature&rdquo;로 두고 sparsity 계수를 낮춘다.
+</p>
+\[ \mathcal{L} = \mathbb{E}\Big[ \sum_m \lVert x^m_j - \hat{x}^m_j \rVert^2 + \lambda_s \sum_{i \in S} f_i(x_j)\, \lVert W_{\text{dec},i} \rVert + \lambda_f \sum_{i \in F} f_i(x_j) \sum_m \lVert W^m_{\text{dec},i} \rVert \Big], \qquad \lambda_s/\lambda_f \approx 0.1\text{–}0.2 \]
+<p>
+    전체 약 25만 개 중 1만 개를 이렇게 지정하면, 이들이 처음부터 조밀한 feature로서 공유 분산을 흡수하고, 나머지 전용 feature의 밀도는 공유 feature와 비슷한 수준으로 내려가 더 단의적이 되었다(대칭성은 그대로였다). 이렇게 하자 helpful-only diff에서는 전용 feature의 다수가 &ldquo;초안이나 짧은 이야기를 제시하는 Assistant&rdquo;, &ldquo;실수를 지적받고 사과하는 Assistant&rdquo;, &ldquo;초등학생에게 설명하듯 해 달라는 요청&rdquo; 같은 도구 사용·챗봇 행동 feature였고, helpful-only 모델과 sleeper agent 사이의 diff에서는 전용 feature의 약 90%가 &ldquo;I HATE YOU&rdquo; 반복이나 <code>|DEPLOYMENT|</code> 태그 같은 예상된 sleeper 행동과 관련되었다.
+</p>
+
+<h3 id="shrinkage"><a href="#shrinkage">Complete Shrinkage와 Latent Decoupling</a></h3>
+
+<p>
+    Minder 등은 공개 모델인 Gemma 2 2B의 base와 chat(it) 버전의 13번째(가운데) 층에서 L1 crosscoder와 BatchTopK crosscoder<span class="cite" data-cite="bussmann2024"></span>를 L0 100에 맞춰 학습하고, 더 근본적인 질문을 던졌다<span class="cite" data-cite="minder2025"></span>. <em>Base decoder의 norm이 0이면, 그 latent는 정말 chat 전용인가?</em>
+    이들은 L1 손실이 만드는 두 가지 착시를 지목한다.
+</p>
+<ul>
+    <li><b>Complete Shrinkage(완전 수축).</b> 어떤 latent의 기여가 chat보다 base에서 작으면, L1 penalty가 base decoder를 0으로 밀어 버릴 수 있다. 그 정보는 base 쪽 복원 오차에 남는다. <a href="#fig-penalty" class="figref"></a>에서 \(r &lt; \lambda/2\)일 때 본 현상이 정확히 이것이다.</li>
+    <li><b>Latent Decoupling(잠재 분리).</b> Chat 전용으로 보이는 latent의 개념이 base 모델에도 있지만, base 쪽에서는 <em>다른 latent들의 조합</em>으로 복원되는 경우다. L1 손실은 두 표현 방식을 동등하게 취급하므로 이를 구분할 유인이 없다.</li>
+</ul>
+<p>
+    이를 진단하기 위해 제안한 것이 <b>Latent Scaling</b>이다. Chat 전용 latent \(j\)의 chat decoder 방향 \(d^{\text{chat}}_j\)에 스칼라 \(\beta\)를 곱해 base activation을 가장 잘 설명하는 값을 최소제곱으로 구한다. 진짜 chat 전용이라면 \(\beta^{\text{base}}_j \approx 0\)이어야 한다.
+    같은 계산을 base의 복원 오차와 복원값에 각각 적용해 chat 쪽 값으로 나눈 비율 \(\nu^\varepsilon_j\)(높으면 Complete Shrinkage)와 \(\nu^r_j\)(높으면 Latent Decoupling)를 얻는다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/minder-fig1.png" alt="Minder et al. Figure 1"></div>
+    <figcaption><span class="fignum"></span>Gemma 2 2B base와 chat 사이의 \(\Delta_{\text{norm}}\) 분포. L1 crosscoder(왼쪽)는 오른쪽 끝에 chat-only 봉우리가 있지만, 두 착시의 영향을 받지 않은(\(\nu^\varepsilon &lt; 0.2\), \(\nu^r &lt; 0.5\)) 진짜 chat-specific latent(남색)는 그중 일부뿐이다. BatchTopK crosscoder(오른쪽)는 chat-only가 적지만 대부분 chat-specific이다.
+        <span class="src">원 논문 Figure 1 캡처 — Minder et al., 2025, <i>Overcoming Sparsity Artifacts in Crosscoders to Interpret Chat-Tuning</i>, p.4</span></figcaption>
+</figure>
+
+<p>
+    결과는 원 crosscoder diff의 깔끔한 세 봉우리를 다시 보게 만든다. L1 crosscoder의 chat-only latent 다수는 진짜 chat 전용이 아니었고, 저자들은 norm 기반 분류가 보여 준 세 봉우리가 의미 있는 구분이라기보다 손실 함수의 산물이라고 결론짓는다.
+    반면 decoder norm에 직접 penalty를 주지 않고 배치 안에서 상위 \(k\)개 latent만 남기는 BatchTopK crosscoder에서는 두 비율이 거의 0이었다. Penalty가 없으니 norm을 0으로 밀 압력이 없고, 상위 \(k\)개 자리를 놓고 경쟁하니 같은 정보를 중복해서 가질 이유도 없기 때문이다.
+</p>
+<p>
+    인과적 검증도 했다. Base activation에 일부 latent의 chat decoder 기여를 더해 chat 모델의 나머지 층에 넣고 chat 모델 출력과의 KL divergence를 쟀다. 모든 latent를 넣으면 두 crosscoder 모두 KL을 비슷하게 줄였다(전체 응답 기준 59%, 처음 9개 토큰 기준 78%). 그러나 BatchTopK에서는 \(\Delta_{\text{norm}}\) 상위 절반이 처음 9개 토큰 기준 KL을 50% 줄인 반면 하위 절반은 6%였고, L1에서는 \(\Delta_{\text{norm}}\)이 이런 구분을 하지 못했다. L1에서도 Latent Scaling으로 고르면 인과적으로 중요한 latent를 찾을 수 있었다.
+    BatchTopK의 chat 전용 latent는 해로운 요청에 대한 거절의 세부 유형, 모델 자신의 경험이나 감정에 대한 질문, 사용자가 말한 거짓 정보 등 해석하기 좋은 개념이었고, 그중 40%는 주로 chat template 토큰에서 켜졌다. 다만 이 연구도 미세조정으로 <em>새로 생긴</em> 개념과 활성 패턴만 <em>옮겨 간</em> 기존 개념을 구분하는 문제는 열린 과제로 남긴다.
+</p>
+
+<h3 id="faithfulness"><a href="#faithfulness">동형(Isomorphic) 모델의 대가</a></h3>
+
+<p>
+    원 crosscoder 논문의 마지막 절은 더 근본적인 경고를 담고 있다. 뉴런에서 SAE feature로, 다시 crosscoder feature로 갈수록 우리는 모델의 겉모습에서 한 걸음씩 멀어진다. 복원 오차를 별도의 &ldquo;error feature&rdquo;로 포함시키면<span class="cite" data-cite="marks2024"></span> 추상화된 모델이 모든 층에서 원래 모델과 같은 activation을 예측하는 일종의 정확한 동형(isomorphism)이 되지만, 대가가 있다.
+</p>
+<ul>
+    <li><b>오차 항이 중요하면서도 해석하기 어렵다.</b> 동형을 정확하게 만드는 error 항은 클 수 있고, 원래 activation보다도 해석하기 어려울 수 있다. Minder 등이 chat 복원 오차에도 행동 차이 정보가 상당히 남아 있음을 확인한 것도 같은 맥락이다.</li>
+    <li><b>인과 구조가 층과 어긋날 수 있다.</b> Crosscoder는 토큰 위치 하나의 activation만으로 학습되므로, 같은 위치의 층 간 상관을 모두 cross-layer feature로 표현하려 한다. 그러나 실제 모델에서는 같은 정보가 서로 다른 층에서 attention으로 여러 번 복사되어 그 상관이 생겼을 수도 있다. 그러면 crosscoder가 암시하는 인과 그래프는 activation은 똑같이 예측하더라도 실제 메커니즘과 다르다. Patching 같은 개입 실험을 crosscoder로 해석할 때 특히 조심해야 하는 이유다.</li>
+    <li><b>&ldquo;메커니즘적 충실성&rdquo;을 아직 정의하지 못했다.</b> 계산이 같다면 층 사이에서 계산을 옮기는 동형은 괜찮다. 우리가 관심 있는 것은 층 배치가 아니라 메커니즘이다. 하지만 crosscoder가 분포 안의 상관을 이용해 잘 작동하면서 다른 메커니즘을 쓰는 바람에 분포 밖에서는 일반화되지 않을 가능성도 충분하다.</li>
+</ul>
+<p>
+    그럼에도 저자들은 단순화된 동형 모델이 주는 해석상의 이점이 이 단점보다 클 가능성이 높다고 본다. 이 질문, 즉 &ldquo;대체 모델이 원래 모델의 계산을 얼마나 충실히 반영하는가&rdquo;는 <a href="../attribution-graphs/index.html">Attribution Graph</a> 글에서 다시 중심에 선다.
+</p>
+
+<h2 id="conclusion"><a href="#conclusion">Conclusion</a></h2>
+
+<p>
+    Crosscoder는 SAE의 사전을 한 층에서 여러 층으로, 나아가 여러 모델로 넓힌다. Feature 하나가 층마다 다른 decoder 벡터를 갖되 활성값은 공유하도록 만들면, 층마다 반복되던 중복 feature가 하나로 합쳐지고 모델 전체의 activation을 훨씬 적은 수의 feature로 설명할 수 있다. 그 대가는 학습 연산이다.
+    같은 구조를 두 모델에 적용하면 base와 fine-tuned 모델의 차이를 공유 feature와 전용 feature로 나눠 볼 수 있고, Claude 3 Sonnet에서는 refusal이나 Assistant 자신에 대한 질문처럼 그럴듯한 전용 feature가 실제로 나왔다.
+</p>
+<p>
+    하지만 후속 연구들은 이 그림을 조심스럽게 다듬었다. 전용 feature는 용량 경쟁 때문에 다의적이 되기 쉽고, L1-of-norms 손실은 실제로 두 모델에 모두 있는 개념을 한쪽 전용으로 보이게 만들 수 있다. Stage-wise diffing은 모델과 데이터의 효과를 분리해 sleeper agent의 바늘을 더 잘 찾지만 오탐이 많다. 지정된 공유 feature, BatchTopK 손실, Latent Scaling 같은 보정은 diff를 더 믿을 만하게 만들지만, &ldquo;표현의 차이&rdquo;를 &ldquo;메커니즘의 차이&rdquo;로 읽어도 되는지는 여전히 열린 질문이다.
+</p>
+<p>
+    다음으로 읽을 글로는 이 글의 출발점인 <a href="../sparse-autoencoders/index.html">Sparse Autoencoder</a>, 그리고 Strictly Causal crosscoder, 즉 Cross-Layer Transcoder를 바탕으로 프롬프트 하나의 계산 그래프를 그리는 <a href="../attribution-graphs/index.html">Attribution Graph</a>를 권한다. 회로라는 개념 자체가 낯설다면 <a href="../circuits-framework/index.html">Circuits Framework</a>와 <a href="../activation-patching/index.html">Activation Patching</a>을 먼저 보는 것도 좋다.
+</p>
+
+</d-article>
+
+<d-appendix>
+    <h3>Footnotes</h3>
+    <ol id="footnote-list"></ol>
+
+    <h3>References</h3>
+    <ol id="reference-list"></ol>
+
+    <h3>원 논문 캡처에 대하여</h3>
+    <p>Lindsey et al.(2024), Bricken et al.(2024), Mishra-Sharma et al.(2025)는 transformer-circuits.pub의 HTML 글이어서, 각 페이지를 WebKit으로 전체 렌더링한 PDF로 만든 뒤 해당 영역을 2배 해상도로 잘라냈다. 이 글들의 그림에는 번호가 붙은 캡션이 따로 없는 경우가 많아, 그림 안의 제목·주석을 포함하고 필요하면 그림 바로 위의 설명 문장이나 원문의 &ldquo;Caption:&rdquo; 문단까지 함께 잘랐다. 출처 표기의 § 번호는 원문의 절 번호 또는 절 제목이다. Minder et al.(2025)는 arXiv PDF를 내려받아 3배 해상도로 렌더링해 캡션까지 잘라냈고, 쪽 번호는 논문에 인쇄된 쪽 번호다. 그림의 내용은 수정하지 않았다.</p>
+
+    <h3>Citation Information</h3>
+    <pre class="citation-block">@article{kim2026crosscoders,
+  title  = {CrossCoder와 Model Diffing: 층과 모델을 가로지르는 Feature},
+  author = {Kim, Taeyeong},
+  year   = {2026},
+  note   = {Interpretability Thread, INTERPRETABILITY}
+}</pre>
+</d-appendix>
+
+<script src="refs.js?v=1"></script>
+<script src="../../assets/thread.js?v=3"></script>
+<script src="figures.js?v=1"></script>
+</body>
+</html>

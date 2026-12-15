@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superposition에서 Sparse Autoencoder까지: Dictionary Learning으로 Feature 찾기</title>
+<link rel="stylesheet" href="../../assets/thread.css?v=3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="figures.css?v=1">
+</head>
+<body>
+
+<div class="article-header">
+    <a class="logo" href="../../index.html" aria-label="Home">
+        <svg width="36" height="25" viewBox="0 0 36 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E"/>
+            <rect x="10.5" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E" opacity=".75"/>
+            <rect x="20" y="3" width="7" height="19" rx="1.5" fill="#1F1F1E" opacity=".5"/>
+            <path d="M29.5 7.5 L35 12.5 L29.5 17.5" stroke="#1F1F1E" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </a>
+    <a class="home-link" href="../../index.html">Interpretability Thread</a>
+</div>
+
+<d-title>
+    <h1>Superposition에서 Sparse Autoencoder까지:<br>Dictionary Learning으로 Feature 찾기</h1>
+    <div class="hero">
+        <div id="hero-viz" class="viz-root"></div>
+        <div class="hero-hint">다섯 개의 Feature가 두 개의 Neuron에 겹쳐 저장된 상황. 아래 버튼이나 왼쪽 화살표를 눌러 Feature를 켜고 꺼 보세요. 한 번에 하나만 켜져 있으면 SAE 방식의 읽기(ReLU와 문턱값)가 원래 Feature를 정확히 되찾지만, 여럿이 동시에 켜지면 간섭이 생깁니다. (방향과 문턱값은 설명용으로 고른 값이며, 계산 자체는 정확합니다.)</div>
+    </div>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Taeyeong Kim</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Affiliations</h3>
+            <div>Independent Study</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 16, 2026</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px; white-space: nowrap;">INTERPRETABILITY · Sparse Autoencoder;</span>
+                <span style="margin-right: 10px; white-space: nowrap;">논문 그림은 모두 원 논문에서 직접 캡처</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#introduction">Introduction</a></div>
+        <div><a href="#part1">Part 1: Superposition</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#polysemantic">Polysemantic Neuron과 Feature</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#toy-setup">Toy Model의 설정</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#toy-results">희소성이 Superposition을 부른다</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#geometry">Phase Change와 기하 구조</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#ways-out">세 갈래의 해법</a></div>
+        <div><a href="#part2">Part 2: Sparse Autoencoder</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#setup">문제 설정: 1층 Transformer의 MLP</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#why-not-arch">왜 모델을 고치지 않는가</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#sae">SAE의 구조와 손실</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#training">Dead Neuron과 Resampling</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#cunningham">같은 시기의 독립 연구</a></div>
+        <div><a href="#part3">Part 3: Feature는 해석 가능한가</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#individual">개별 Feature 검증</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#scoring">사람과 모델의 채점</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#loss-recovered">얼마나 설명했는가</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#splitting">Feature Splitting과 Universality</a></div>
+        <div><a href="#part4">Part 4: Claude 3 Sonnet으로</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#sm-setup">세 개의 SAE와 Scaling Law</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#abstract">추상적인 Feature</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#completeness">Feature는 얼마나 완전한가</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#steering">Feature Steering</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#safety">Safety 관련 Feature</a></div>
+        <div><a href="#part5">Part 5: TopK SAE와 평가 지표</a></div>
+        <div><a href="#conclusion">Conclusion</a></div>
+    </nav>
+</d-contents>
+
+<p>
+    신경망을 이해하려면 먼저 &ldquo;무엇을 단위로 볼 것인가&rdquo;를 정해야 한다. 가장 자연스러운 후보는 Neuron(뉴런)이다. 실제로 초기 시각 모델에서는 곡선이나 개의 머리처럼 한 가지 개념에만 반응하는 Neuron이 많이 발견되었다.
+    그러나 언어 모델의 Neuron을 들여다보면 상황이 다르다. Part 2에서 다룰 작은 언어 모델에서는 하나의 Neuron이 학술 인용, 영어 대화, HTTP 요청, 한국어 텍스트처럼 서로 관련 없는 문맥에 함께 반응했다<span class="cite" data-cite="bricken2023"></span>. 이런 Neuron을 <b>Polysemantic(다의적)</b>이라고 부른다.
+    Neuron 하나하나가 여러 뜻을 섞어 담고 있다면, Neuron 단위로 회로를 읽어 내는 일은 처음부터 막혀 버린다.
+</p>
+<p>
+    이 글은 Anthropic(앤트로픽) 해석 가능성 팀이 2022년부터 2024년까지 이 문제를 다룬 세 편의 연구와, 같은 시기 외부에서 나온 두 편의 논문을 하나의 흐름으로 따라간다.
+    출발점은 Neuron보다 많은 개념이 &ldquo;겹쳐서&rdquo; 저장된다는 <b>Superposition(중첩)</b> 가설이고, 도착점은 그 겹침을 다시 풀어내는 도구인 <b>Sparse Autoencoder(희소 오토인코더, SAE)</b>다.
+    SAE가 찾아낸 방향 하나하나를 <b>Feature(피처, 특징)</b>라고 부르며, 이 Feature들은 이후 Crosscoder, Transcoder, Attribution Graph 같은 더 큰 분석 도구의 기본 단위가 된다.
+</p>
+<p>이 글에서 다루는 내용은 다음과 같다.</p>
+<ul>
+    <li><b>Superposition</b> (<a href="#part1">Part 1</a>): 작은 Toy Model에서 Feature가 Neuron보다 많이 저장되는 현상을 직접 학습시켜 보고, 그것이 희소성과 중요도에 따라 Phase Change(상전이)처럼 나타나며 오각형 같은 기하 구조를 이룬다는 것을 확인한다.</li>
+    <li><b>Sparse Autoencoder</b> (<a href="#part2">Part 2</a>): 1층 Transformer의 MLP 활성값을 SAE로 분해하는 방법, L1 패널티의 역할, 그리고 Dead Neuron과 Resampling 같은 학습의 실제 문제를 살펴본다.</li>
+    <li><b>Feature 평가</b> (<a href="#part3">Part 3</a>): 찾아낸 Feature가 정말 해석 가능한지 사람·모델 채점, 손실 복원, Feature Splitting(피처 분화), Universality(보편성)로 검증한다.</li>
+    <li><b>Claude 3 Sonnet으로의 확장</b> (<a href="#part4">Part 4</a>): SAE의 Scaling Law, 다국어·멀티모달 Feature, Golden Gate Bridge Feature로 대표되는 Feature Steering(피처 조종), 그리고 Safety 관련 Feature.</li>
+    <li><b>TopK SAE</b> (<a href="#part5">Part 5</a>): L1 대신 활성 개수를 직접 고정하는 OpenAI(오픈AI)의 변형과, 재구성 오차를 넘어서는 평가 지표들.</li>
+</ul>
+
+<div class="callout">
+    <h4>이 글을 읽는 방법</h4>
+    <p>이 글은 transformer-circuits.pub에 실린 원문 <a href="https://transformer-circuits.pub/2022/toy_model/index.html">Toy Models of Superposition</a>, <a href="https://transformer-circuits.pub/2023/monosemantic-features/index.html">Towards Monosemanticity</a>, <a href="https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html">Scaling Monosemanticity</a>와 arXiv 논문 <a href="https://arxiv.org/abs/2309.08600">Cunningham et al. (2023)</a>, <a href="https://arxiv.org/abs/2406.04093">Gao et al. (2024)</a>의 논지를 따라가며 한국어로 다시 설명한 것이다. 원문을 그대로 옮긴 번역이 아니며, 세부 내용과 정확한 표현은 반드시 원문을 함께 보기를 권한다.</p>
+    <p>원 논문의 그림은 원문 페이지(또는 PDF)를 직접 렌더링해 캡션이나 설명 문단까지 포함해 잘라낸 것이다(회색 테두리 안). <span class="pill">Interactive</span> 표시가 붙은 그림 중 Toy Model과 SAE 그림은 브라우저에서 실제로 학습을 돌려 정확히 계산한 결과다. Feature 뷰어와 Steering 그림은 개념을 보여주기 위한 예시 값이며 캡션에 그렇게 표시했다.</p>
+</div>
+
+<h2 id="introduction"><a href="#introduction">Introduction</a></h2>
+
+<p>
+    해석 가능성 연구는 흔히 <b>Linear Representation Hypothesis(선형 표현 가설)</b>에서 출발한다. 신경망은 의미 있는 개념을 활성 공간의 <em>방향</em>으로 표현한다는 가정이다.
+    단어 임베딩에서 &ldquo;king − man + woman ≈ queen&rdquo; 같은 벡터 산술이 성립하는 것이 대표적인 증거다. 이 가정을 받아들이면 분석의 목표는 분명해진다. 모델의 활성 벡터 \(x\)를 의미 있는 방향들의 가중합으로 쓰는 것이다.
+</p>
+\[ x \;\approx\; b + \sum_i f_i(x)\, d_i \]
+<p>
+    여기서 \(d_i\)는 \(i\)번째 Feature의 방향(단위 벡터), \(f_i(x)\)는 그 Feature가 지금 얼마나 켜져 있는지다. 만약 Feature가 정확히 Neuron 축과 일치한다면 \(d_i\)는 표준 기저가 되고 Neuron을 읽는 것으로 충분하다.
+    문제는 Feature의 수가 차원 수보다 훨씬 많을 수 있다는 점이다. 그러면 \(d_i\)들은 서로 직교할 수 없고, 하나의 Neuron 축에는 여러 Feature가 조금씩 투영된다. 이것이 Polysemantic Neuron의 한 가지 원인으로 제안된 Superposition이다.
+</p>
+<p>
+    위의 식은 사실 오래된 문제의 모양을 하고 있다. 신호를 &ldquo;과잉완비(overcomplete)된 사전(dictionary)의 희소 조합&rdquo;으로 쓰는 <b>Sparse Dictionary Learning(희소 사전 학습)</b>이다. 이 글에서 다룰 논문들은 모두 시각 연구에서 나온 Olshausen과 Field의 Sparse Coding 연구<span class="cite" data-cite="olshausen1997"></span>를 이 문제의 고전적 출발점으로 인용한다.
+    이 글의 이야기는 결국 &ldquo;언어 모델의 활성값에 Dictionary Learning을 적용하면 해석 가능한 Feature가 나오는가, 그리고 그것이 거대한 상용 모델에서도 통하는가&rdquo;라는 질문에 대한 답이다.
+</p>
+
+<hr>
+
+<h2 id="part1"><a href="#part1">Part 1: Superposition</a></h2>
+
+<h3 id="polysemantic"><a href="#polysemantic">Polysemantic Neuron과 Feature</a></h3>
+
+<p>
+    2022년 9월의 <i>Toy Models of Superposition</i><span class="cite" data-cite="elhage2022"></span>은 Superposition이 실제로 일어나는지를 가장 단순한 환경에서 확인하려 했다. 먼저 몇 가지 개념을 정리하자.
+</p>
+<ul>
+    <li><b>Feature.</b> 원문은 이 말을 여러 방식으로 정의할 수 있다고 인정하면서도, 실용적으로는 충분히 큰 모델이라면 Neuron 하나를 전담시켰을 입력의 성질이라는 관점을 택한다. 이 관점에서 Superposition은 작은 모델이 그 큰 모델을 압축해서 흉내 내는 것이다.</li>
+    <li><b>Privileged Basis(특권 기저).</b> ReLU 같은 원소별 활성 함수가 있는 층에서는 Neuron 축이 특별해진다. 활성 함수가 축마다 따로 적용되기 때문이다. 반면 Residual Stream(잔차 스트림)이나 단어 임베딩처럼 회전시켜도 모델의 계산이 바뀌지 않는 공간에서는 어떤 축도 특별하지 않다. 그런 공간에서 Neuron 축을 읽는 것은 애초에 의미가 약하다.</li>
+    <li><b>거의 직교하는 방향.</b> \(m\)차원 공간에는 서로 정확히 직교하는 벡터가 \(m\)개뿐이지만, 코사인 유사도가 작은 &ldquo;거의 직교&rdquo;하는 벡터는 차원에 대해 지수적으로 많이 넣을 수 있다(Johnson–Lindenstrauss 보조정리). 그리고 Compressed Sensing(압축 센싱)이 보여주듯, 원래 벡터가 희소하다면 낮은 차원으로의 투영에서도 원래 벡터를 되찾을 수 있다.</li>
+</ul>
+<p>
+    마지막 두 사실을 합치면 Superposition 가설이 된다. 모델은 Feature를 거의 직교하는 방향에 하나씩 배정해 차원보다 많은 Feature를 담고, Feature들이 대부분의 시간 동안 꺼져 있다는 희소성 덕분에 그 사이의 간섭을 감당한다.
+    Towards Monosemanticity의 표현을 빌리면, 신경망은 &ldquo;want to represent more features than they have neurons&rdquo;<span class="cite" data-cite="bricken2023"></span>.
+</p>
+
+<h3 id="toy-setup"><a href="#toy-setup">Toy Model의 설정</a></h3>
+
+<p>
+    Toy Model은 &ldquo;고차원 벡터를 저차원으로 눌렀다가 다시 복원할 수 있는가&rdquo;를 묻는다. 입력 \(x \in \mathbb{R}^n\)의 각 성분 \(x_i\)가 하나의 Feature다. 데이터는 세 가지 가정을 반영해 인공적으로 만든다.
+</p>
+<ol>
+    <li><b>희소성.</b> 각 Feature는 확률 \(S\)로 0이고, 나머지 경우 \([0, 1]\)에서 균일하게 뽑힌다. \(S\)가 1에 가까울수록 Feature는 드물게 켜진다. 이하에서 \(1-S\)를 &ldquo;켜질 확률&rdquo;로 부르겠다.</li>
+    <li><b>Neuron보다 많은 Feature.</b> 은닉 차원 \(m\)은 Feature 수 \(n\)보다 작다.</li>
+    <li><b>서로 다른 중요도.</b> Feature마다 중요도 \(I_i\)가 있어서 어떤 Feature는 복원에 실패하면 손실이 크고, 어떤 것은 작다.</li>
+</ol>
+<p>
+    모델은 두 가지를 비교한다. 하나는 순수한 선형 모델이고, 다른 하나는 마지막에 ReLU만 하나 붙인 모델이다. 두 모델 모두 같은 행렬 \(W \in \mathbb{R}^{m \times n}\)으로 누르고, 그 전치 \(W^\top\)로 되돌린다. \(W\)의 \(i\)번째 열 \(W_i\)가 곧 Feature \(i\)의 은닉 공간 속 방향이다.
+</p>
+\[ \text{Linear: } x' = W^\top W x + b \]
+\[ \text{ReLU output: } x' = \mathrm{ReLU}(W^\top W x + b) \]
+\[ L = \sum_x \sum_i I_i \,(x_i - x'_i)^2 \]
+<p>
+    손실은 중요도로 가중한 제곱 오차다. 선형 모델은 잘 알려진 대로 사실상 PCA(주성분 분석)를 수행한다. 중요한 Feature 상위 \(m\)개를 직교하게 담고 나머지는 버린다. 질문은 ReLU 하나가 이 결론을 바꾸는가이다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/toy-intro.png" alt="Toy Models intro figure: sparsity increases superposition"></div>
+    <figcaption><span class="fignum"></span>Feature 5개를 2차원에 담는 ReLU 출력 모델. 색은 중요도다. Feature가 항상 켜져 있으면(0% 희소성) 가장 중요한 두 개만 직교 축을 얻는다. 희소성이 80%가 되면 네 개가 서로 정반대 방향의 쌍(antipodal pair)으로 들어가고, 90%가 되면 다섯 개 모두가 오각형으로 배치된다. 그 대가는 Feature들 사이의 양의 간섭이다.
+        <span class="src">원문 그림 캡처 — Elhage et al., 2022, <i>Toy Models of Superposition</i>, Introduction</span></figcaption>
+</figure>
+
+<h3 id="toy-results"><a href="#toy-results">희소성이 Superposition을 부른다</a></h3>
+
+<p>
+    아래 그림은 바로 그 실험을 브라우저에서 다시 수행한다. 슬라이더를 움직이면 \(W\)와 \(b\)를 무작위로 초기화한 뒤 Adam으로 4,000 step 학습한다. 왼쪽은 \(W\)의 열(각 Feature의 2차원 방향), 가운데는 \(W^\top W\)와 bias, 오른쪽은 각 Feature의 크기 \(\|W_i\|\)와 다른 Feature와 방향을 공유하는 정도 \(\sum_{j \ne i} (\hat W_i \cdot W_j)^2\)다.
+</p>
+
+<figure class="figure l-page" id="fig-toy">
+    <div class="viz-head"><span class="pill">Interactive</span> Toy Model of Superposition을 직접 학습시키기</div>
+    <div id="toy-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>\(x' = \mathrm{ReLU}(W^\top W x + b)\), \(m = 2\)을 브라우저에서 실제로 학습한 결과(배치 256, 켜질 확률이 0.05 미만이면 1,024; 학습률 0.01). 기본값(Feature 5개, 1−S = 0.03, 중요도 \(0.7^{i-1}\))에서는 다섯 Feature가 오각형에 가깝게 배치된다. 1−S를 1로 올리면 중요한 두 Feature만 직교 축을 차지하고, 0.3~0.1 근처에서는 정반대 방향의 쌍이 나타난다. Linear 버튼을 누르면 희소성과 무관하게 최대 두 개의 Feature만 표현된다. 어느 희소성에서 전환이 일어나는지는 중요도 설정과 초기값에 따라 원문 그림과 다를 수 있다.</figcaption>
+</figure>
+
+<p>
+    원문의 첫 번째 체계적 실험은 \(n = 20\), \(m = 5\), \(I_i = 0.7^i\)인 모델을 여러 희소성에서 학습시킨 것이다. 결과는 위 그림에서 본 것과 같은 방향을 가리킨다.
+    선형 모델은 언제나 가장 중요한 다섯 개만 담는다. ReLU 모델도 Feature가 조밀할 때는 똑같이 행동하지만, 희소성이 커지면 덜 중요한 Feature부터 차례로 &ldquo;끼어들기&rdquo; 시작하고 결국 중요한 Feature까지 공간을 공유하게 된다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/toy-basic.png" alt="Toy Models basic results: WᵀW and norms across sparsity"></div>
+    <figcaption><span class="fignum"></span>\(n = 20, m = 5\) 모델의 \(W^\top W\)(위)와 Feature별 \(\|W_i\|\)(아래, 노란색일수록 다른 Feature와 겹침). 왼쪽 선형 모델은 대각선 다섯 칸만 채운 PCA 해를 낸다. 오른쪽 ReLU 모델은 희소성이 커질수록 표현하는 Feature가 늘고, 처음에는 정반대 쌍(\(W^\top W\)의 파란 비대각 원소)으로, 나중에는 더 복잡한 배치로 넘어간다.
+        <span class="src">원문 그림 캡처 — Elhage et al., 2022, <i>Toy Models of Superposition</i>, Demonstrating Superposition: Basic Results</span></figcaption>
+</figure>
+
+<p>
+    왜 ReLU 하나가 이렇게 큰 차이를 만들까? 원문은 손실을 두 힘의 줄다리기로 해석한다. Feature를 하나 더 표현하면 그 Feature를 복원할 수 있으니 손실이 줄어든다(<b>feature benefit</b>). 하지만 직교하지 않게 끼워 넣으면 다른 Feature가 켜질 때 엉뚱한 값이 섞여 들어온다(<b>interference</b>).
+    선형 모델에서는 간섭이 언제나 그대로 출력에 나타나므로 차원보다 많은 Feature를 담는 것이 결코 이득이 되지 않는다.
+</p>
+<p>
+    ReLU 모델에서는 사정이 다르다. 희소성이 높으면 대부분의 입력에서 Feature가 하나만 켜져 있고, 이때 다른 Feature에 생기는 <em>음의</em> 간섭은 ReLU가 0으로 잘라 버린다. 즉 음의 간섭은 공짜다. 정반대 쌍이 그렇게 인기 있는 이유가 여기에 있다.
+    또 bias를 음수로 두면 작은 양의 간섭도 0 아래로 밀어 버릴 수 있다. 위 그림에서 1−S를 낮춰 오각형이 나타날 때 bias가 음수로 내려가는 것을 확인해 보자. 이 &ldquo;음의 bias로 작은 간섭을 걸러내는&rdquo; 장치는 Part 2의 SAE 인코더에서 그대로 다시 등장한다.
+</p>
+
+<h3 id="geometry"><a href="#geometry">Phase Change와 기하 구조</a></h3>
+
+<p>
+    위 실험은 하나의 Feature가 겪을 수 있는 결말이 세 가지임을 시사한다. 아예 학습되지 않거나, 다른 Feature와 공간을 공유하며(Superposition) 학습되거나, 전용 차원을 받는다.
+    원문은 이를 깔끔하게 보기 위해 Feature 2개를 1차원에 넣는 최소 실험을 했다. 첫 번째 Feature의 중요도는 1로 고정하고, 두 번째 &ldquo;추가&rdquo; Feature의 상대 중요도(0.1~10배)와 모든 Feature의 밀도를 바꿔 가며 어떤 해가 나오는지를 지도처럼 그렸다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture" style="max-width: 520px;"><img src="paper-figures/toy-phase.png" alt="Sparsity-relative importance phase diagram n=2, m=1"></div>
+    <figcaption><span class="fignum"></span>\(n=2, m=1\)의 Phase Diagram. 위는 실제로 학습한 모델, 아래는 세 가지 후보 해(추가 Feature 무시 \(W=[1,0]\), 추가 Feature에 차원을 줌 \(W=[0,1]\), 둘을 정반대로 겹침 \(W=[1,-1]\))의 손실을 닫힌 형태로 계산해 가장 낮은 것을 칠한 이론적 예측이다. 둘이 잘 맞고, 영역 사이의 경계에서 최적 해가 불연속적으로 바뀐다. 원문은 이론 모델에서 이것이 1차 상전이임을 확인했다.
+        <span class="src">원문 그림 캡처 — Elhage et al., 2022, <i>Toy Models of Superposition</i>, Superposition as a Phase Change</span></figcaption>
+</figure>
+
+<p>
+    Superposition이 일어나려면 희소성이 필요하지만, 희소성만으로 결정되지는 않는다. 추가 Feature가 충분히 중요하면 아예 전용 차원을 빼앗고(파랑), 충분히 덜 중요하면 버려진다(회색). 그 사이에서 희소성이 높을 때만 겹쳐 담는 해(빨강)가 이긴다.
+</p>
+<p>
+    다음으로 원문은 모든 Feature가 같은 중요도와 희소성을 갖는 경우(\(n = 400\), \(m = 30\))를 살폈다. 학습된 Feature 수를 \(\|W\|_F^2\)로 세고, Feature 하나가 차지하는 평균 차원 \(D^* = m / \|W\|_F^2\)를 희소성에 따라 그리면 곡선이 매끄럽게 내려가지 않고 1과 1/2에서 &ldquo;끈적하게&rdquo; 머문다. 1/2은 바로 정반대 쌍, 즉 차원 하나에 Feature 둘이 들어간 상태다.
+    Feature 하나하나의 몫을 보기 위해 원문은 다음과 같은 Feature Dimensionality(피처 차원수)를 정의했다.
+</p>
+\[ D_i = \frac{\|W_i\|^2}{\sum_j (\hat W_i \cdot W_j)^2} \]
+<p>
+    분자는 Feature \(i\)가 얼마나 강하게 표현되는지, 분모는 그 방향을 몇 개의 Feature가 나눠 쓰는지다. 정반대 쌍의 Feature는 \(D_i = 1/(1+1) = 1/2\)이 되고, 버려진 Feature는 0이다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/toy-dim.png" alt="Feature dimensionality clustering at fractions"></div>
+    <figcaption><span class="fignum"></span>희소성(가로축, 오른쪽으로 갈수록 희소)에 따른 Feature별 차원수 \(D_i\). 점들이 특정 분수에 모인다. 3/4는 정사면체, 2/3은 삼각형, 1/2은 정반대 쌍(digon), 2/5는 오각형, 3/8은 square antiprism에 대응하며, 위의 작은 그래프들은 각 지점에서 Feature들이 어떤 다면체로 묶였는지 보여준다. 원문은 이를 근거로 Superposition 안에도 여러 종류의 배치가 있다고 정리한다.
+        <span class="src">원문 그림 캡처 — Elhage et al., 2022, <i>Toy Models of Superposition</i>, The Geometry of Superposition (페이지 경계에서 나뉜 그림을 위아래로 이어 붙임)</span></figcaption>
+</figure>
+
+<p>
+    이 다면체들은 구 위에 점을 서로 최대한 멀리 배치하는 고전적인 Thomson Problem(톰슨 문제)의 해와 겹친다. 원문은 Feature가 하나만 켜진 경우의 손실이 실제로 Thomson Problem의 변형이 된다는 것을 보였다.
+    물이 얼음·물·수증기 외에도 여러 결정 구조의 얼음 상을 갖듯, Superposition 안에도 여러 &ldquo;상&rdquo;이 있는 셈이다. 원문 스스로도 이 구조가 Toy Model에 특유한 것일 가능성을 경계하지만, 적어도 Superposition이 아무렇게나 일어나는 잡음이 아니라 정교한 기하학적 질서를 가질 수 있음을 보여 준다.
+</p>
+<p>
+    원문은 이 밖에도 상관된 Feature들이 서로 직교하는 쪽을 선호한다는 것, 학습 중 Feature의 차원수가 계단처럼 뛰는 &ldquo;energy level&rdquo; 같은 동역학, Superposition과 Adversarial Example(적대적 예제)의 연관, 그리고 Superposition 상태에서도 절댓값 함수 같은 간단한 계산을 할 수 있다는 것까지 다룬다. 이 글에서는 SAE로 이어지는 줄기만 따라가겠다.
+</p>
+
+<h3 id="ways-out"><a href="#ways-out">세 갈래의 해법</a></h3>
+
+<p>
+    원문의 후반부는 Superposition이 해석 가능성, 특히 안전성 주장에 왜 결정적인지를 정리한다. 어떤 위험한 행동을 담당하는 회로가 &ldquo;없다&rdquo;고 말하려면, 모델이 가진 Feature를 모두 나열할 수 있어야 한다. Superposition은 바로 그 나열을 가로막는다.
+    원문은 Feature 전체를 나열할 수 있게 되는 것, 동치로 활성값을 더 큰 비중첩 모델의 활성으로 &ldquo;펼칠&rdquo; 수 있게 되는 것을 Superposition의 해결이라고 부르고, 가능한 길을 셋으로 나눈다.
+</p>
+<ol>
+    <li>애초에 Superposition이 없는 모델을 만든다.</li>
+    <li>Superposition이 있는 모델에서 Feature를 설명하는 과잉완비 기저(overcomplete basis)를 사후에 찾는다.</li>
+    <li>둘을 섞어, 모델을 조금 바꿔 두 번째 방법이 쉬워지게 만든다.</li>
+</ol>
+<p>
+    1년 뒤의 후속 연구는 두 번째 길, 즉 Dictionary Learning을 택했다. 첫 번째 길을 포기한 이유도 흥미로운데, 이는 다음 Part에서 보자.
+</p>
+
+<hr>
+
+<h2 id="part2"><a href="#part2">Part 2: Sparse Autoencoder</a></h2>
+
+<h3 id="setup"><a href="#setup">문제 설정: 1층 Transformer의 MLP</a></h3>
+
+<p>
+    2023년 10월의 <i>Towards Monosemanticity</i><span class="cite" data-cite="bricken2023"></span>는 저자들이 아직 제대로 이해하지 못하는 언어 모델 중 가장 단순한 것을 골랐다. Attention 층 하나와 512개 Neuron의 ReLU MLP 층 하나로 된 1층 Transformer다.
+    Attention만 있는 1층 모델은 <a href="../circuits-framework/index.html">A Mathematical Framework</a><span class="cite" data-cite="elhage2021"></span>에서처럼 은닉 상태를 거치지 않고 가중치만으로 분석할 수 있었지만, MLP가 하나라도 들어가면 그 활성값을 어떻게든 분해해야 한다.
+    이 모델은 The Pile 100B 토큰으로 학습되었고, SAE는 그 MLP 활성값 80억 개(8B samples)로 학습되었다. Dictionary 크기는 Neuron 수와 같은 512개(1×)부터 131,072개(256×)까지 바꿔 가며 실험했고, 본문은 주로 4,096개(8×)인 실행 A/1을 다룬다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/tm-setup.png" alt="Towards Monosemanticity problem setup diagram"></div>
+    <figcaption><span class="fignum"></span>1층 Transformer의 512차원 MLP 활성값(acts)을 그보다 훨씬 많은 &ldquo;features&rdquo;(512~131,072개)로 분해하는 것이 목표다. 분해 자체는 Sparse하고 Overcomplete한 Autoencoder가 맡는다. 그림 아래 문단은 Neuron보다 많은 Feature로 분해하는 이유가 바로 Superposition 가설이라고 설명한다.
+        <span class="src">원문 그림 캡처 — Bricken et al., 2023, <i>Towards Monosemanticity</i>, Problem Setup</span></figcaption>
+</figure>
+
+<p>
+    1층 모델을 고른 데에는 실용적 이유가 있다. 작은 모델은 &ldquo;진짜 Feature&rdquo;의 수도 적을 것이므로 작은 Dictionary로도 상당 부분을 덮을 수 있고, 그만큼 실험을 빠르게 돌릴 수 있다. 또 MLP가 마지막 층이므로 각 Feature가 로짓에 미치는 효과가 거의 선형이어서, Feature가 데이터의 통계가 아니라 모델의 기능을 반영하는지 교차 검증하기 쉽다.
+    같은 설정으로 랜덤 시드만 다른 두 Transformer(A와 B)를 학습시켜 Universality 비교에 썼다. 이후 &ldquo;A/1/3450&rdquo; 같은 표기는 모델 A, Dictionary 실행 1번, 그 안의 3450번 Feature라는 뜻이다.
+</p>
+
+<h3 id="why-not-arch"><a href="#why-not-arch">왜 모델을 고치지 않는가</a></h3>
+
+<p>
+    Part 1의 첫 번째 길, 즉 처음부터 Superposition이 없는 모델을 만드는 길은 왜 버렸을까? 저자들은 학습 중 활성을 극도로 희소하게(심지어 한 번에 하나만 켜지는 1-hot으로) 강제하는 실험을 했다. Superposition은 사라졌지만 Neuron은 여전히 Polysemantic했다.
+    원문의 작은 사고 실험이 이유를 잘 보여 준다. 서로 배타적인 네 Feature A/B/C/D가 있고 각자 다른 다음 토큰을 정확히 예측한다고 하자. Neuron은 하나뿐이고 켜지거나 꺼지기만 한다.
+</p>
+<ul>
+    <li>Neuron이 A에만 켜지면, A일 때는 정답을 맞히고 나머지 경우 B/C/D에 균등 분포를 낸다. 평균 Cross-Entropy는 \(\tfrac{3}{4}\ln 3 \approx 0.8\)이다.</li>
+    <li>Neuron이 A 또는 B에 켜지고 {A, B}에 반반, 꺼지면 {C, D}에 반반을 걸면 손실은 \(\ln 2 \approx 0.7\)이다.</li>
+</ul>
+<p>
+    두 번째, 즉 Polysemantic한 해가 더 낫다. Cross-Entropy로 학습하는 모델은 Superposition이 불가능한 상황에서도 개념을 뭉뚱그려 담는 편을 선호할 수 있다는 뜻이다. 그래서 저자들은 모델은 그대로 두고, 학습이 끝난 활성값을 사후에 분해하기로 했다.
+    흥미롭게도 사후 분해에 쓰는 SAE는 MSE(평균 제곱 오차)로 학습하므로, 이 함정에 덜 빠진다.
+</p>
+
+<h3 id="sae"><a href="#sae">SAE의 구조와 손실</a></h3>
+
+<p>
+    Dictionary Learning의 핵심은 주어진 방향들 \(d_i\)에 대해 각 데이터의 계수 \(f_i(x)\)를 구하는 것이다. 저차원 투영에서 고차원 벡터를 되찾는 문제이므로 일반적으로는 불가능하고, 오직 답이 희소하다는 사실 덕분에 가능해진다. 정확히 풀면 NP-hard인 Compressed Sensing 문제다.
+    저자들은 고전적인 반복 알고리즘 대신 한 층짜리 인코더로 계수를 한 번에 근사하는 Sparse Autoencoder를 택했다<span class="cite" data-cite="sharkey2022"></span>. 이유는 두 가지다. 수십억 개의 데이터로 확장하기 쉽고, 구조가 모델의 MLP와 닮아서, 모델 자신은 접근할 수 없는 정보까지 복원해 버리는 과잉 능력을 갖지 않으리라는 것이다.
+</p>
+\[ \bar x = x - b_d, \qquad f = \mathrm{ReLU}(W_e \bar x + b_e), \qquad \hat x = W_d f + b_d \]
+\[ L = \frac{1}{|X|} \sum_{x \in X} \|x - \hat x\|_2^2 \;+\; \lambda \|f\|_1 \]
+<p>
+    Decoder 행렬 \(W_d\)의 열이 Dictionary, 즉 Feature 방향이며 단위 노름으로 고정한다(그렇지 않으면 \(W_d\)를 키우고 \(f\)를 줄이는 것만으로 L1 항을 속일 수 있다). 은닉층 \(f\)가 Feature 활성이다.
+    재구성 오차 항은 원래 활성을 잘 복원하라고 요구하고, L1 항은 가능한 한 적은 Feature로 복원하라고 요구한다. \(\lambda\)는 둘 사이의 교환비다.
+    입력에서 \(b_d\)를 빼는 Pre-encoder bias, Encoder와 Decoder 가중치를 묶지 않는 것(untied) 등은 원문이 Toy 데이터 실험과 경험으로 정당화한 세부 선택이다. 묶지 않으면 비슷한 Decoder 방향을 가진 Feature들의 Encoder가 서로 살짝 비켜나 혼선을 줄인다는 관찰도 덧붙인다.
+</p>
+<p>
+    히어로 그림의 ③이 바로 이 Encoder다. \(W_e\)의 행이 Feature 방향과 같고 bias가 음수이면, 하나의 Feature만 켜졌을 때 다른 Feature에 새어 든 작은 간섭이 ReLU 아래로 잘려 나간다. Toy Model이 음의 bias로 간섭을 걸러낸 것과 같은 원리다.
+    아래 그림에서는 숨은 정답 Feature 5개가 있는 2차원 데이터에 SAE를 직접 학습시켜 볼 수 있다.
+</p>
+
+<figure class="figure l-page" id="fig-sae">
+    <div class="viz-head"><span class="pill">Interactive</span> 2차원 Toy 데이터에서 SAE 학습하기</div>
+    <div id="sae-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>데이터는 다섯 개의 정답 방향(회색 점선) 각각이 확률 0.18로 켜지고 크기가 0.3~1인 희소 조합에 작은 잡음을 더해 만들었다. SAE(Decoder 열 단위 노름, Encoder는 Decoder 전치로 초기화, Adam 3,000 step)를 브라우저에서 실제로 학습한다. λ를 키우면 L0(평균 활성 Latent 수)가 줄고 재구성 오차가 늘어난다. 2차원 데이터는 Latent 두 개만 켜도 거의 완벽히 재구성되므로, λ = 0에서는 오차가 0에 가깝지만 Decoder 방향이 정답 방향과 덜 정렬되는 경향이 있다(복원도 비교). 적당한 λ가 희소성을 강제할 때 Latent가 정답 Feature에 가장 잘 맞춰진다. TopK 모드는 Part 5에서 다룰 변형으로, 큰 값 k개만 남기고 L1은 쓰지 않는다. k = 1이면 두 Feature가 함께 켜진 데이터를 표현할 수 없어 Latent가 정답 방향들 사이의 혼합 방향을 배우기도 한다. Resampling을 켜면 step 1,000과 2,000에 최근 500 step 동안 한 번도 켜지지 않은 Latent를 재구성 오차가 큰 데이터 쪽으로 다시 초기화한다. 정답 Feature 복원도는 각 정답 방향과 가장 가까운 활성 Decoder 방향의 코사인 평균이다.</figcaption>
+</figure>
+
+<h3 id="training"><a href="#training">Dead Neuron과 Resampling</a></h3>
+
+<p>
+    원문이 강조한 학습상의 교훈은 두 가지다. 첫째, 데이터 규모가 중요하다. 더 많은 활성값으로 학습할수록 Feature가 주관적으로 &ldquo;선명&rdquo;해져서 결국 80억 개를 썼다.
+    둘째, 학습 중 일부 Latent가 아예 켜지지 않게 되는 <b>Dead Neuron</b> 문제다. 죽은 Latent는 Dictionary 크기를 낭비한다. 저자들은 이를 다시 살리는 Resampling 절차를 썼다.
+</p>
+<ol>
+    <li>25,000 / 50,000 / 75,000 / 100,000 step에서, 직전 12,500 step 동안 한 번도 켜지지 않은 Latent를 찾는다.</li>
+    <li>무작위 입력 819,200개에서 현재 SAE의 손실을 계산하고, 손실의 제곱에 비례하는 확률로 입력을 뽑는다.</li>
+    <li>뽑힌 입력을 단위 노름으로 만들어 죽은 Latent의 Decoder 방향으로 삼고, Encoder 방향은 살아 있는 Latent들의 평균 Encoder 노름의 0.2배 크기로 맞추며, Encoder bias는 0으로 둔다. 해당 가중치의 Adam 상태도 초기화한다.</li>
+</ol>
+<p>
+    즉 &ldquo;지금 가장 못 설명하는 데이터&rdquo;에 새 Feature의 씨앗을 심되, 처음에는 약하게만 켜지게 해서 나머지 네트워크를 흔들지 않는 방식이다. 원문은 이것이 Resampling을 하지 않거나 기본 초기화로 다시 뽑는 방법보다 낫지만, 여전히 손실이 갑자기 튀고 너무 자주 하면 발산한다고 적는다.
+    하이퍼파라미터 선택에서는 L0 노름(데이터 하나당 평균 활성 Feature 수)을 대략 10~20 미만으로 맞추는 것을 목표로 했고, 밀도가 1%를 넘는 Feature가 많으면 L1 계수가 너무 낮다는 신호로 보았다.
+</p>
+<p>
+    원문은 SAE가 잘 동작하는지 판단할 단일 지표를 찾지 못했다고 솔직하게 말한다. 그래서 사람의 직접 검토, Feature 밀도 히스토그램, 재구성 손실, 정답을 아는 Toy 데이터 실험을 함께 보았다. 위 인터랙티브 그림의 네 숫자도 그 축소판이다.
+</p>
+
+<h3 id="cunningham"><a href="#cunningham">같은 시기의 독립 연구</a></h3>
+
+<p>
+    Towards Monosemanticity와 거의 같은 시기에 Cunningham 등은 같은 아이디어를 Pythia-70M과 Pythia-410M<span class="cite" data-cite="biderman2023"></span>의 Residual Stream, MLP, Attention 출력에 적용했다<span class="cite" data-cite="cunningham2023"></span>.
+    구조는 거의 같지만 세부가 다르다. Encoder와 Decoder 가중치를 묶었고(tied), Dictionary 크기를 입력 차원의 \(R\)배로 두었다. 해석 가능성은 GPT-4가 Feature 설명을 쓰고 그 설명으로 활성을 예측하게 하는 자동 채점<span class="cite" data-cite="bills2023"></span>으로 측정했다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture" style="max-width: 560px;"><img src="paper-figures/cun-fig2.png" alt="Cunningham et al. Figure 2"></div>
+    <figcaption><span class="fignum"></span>Pythia-70M Residual Stream의 층별 자동 해석 가능성 점수(각 150개 Feature 평균). 빨간 점이 Sparse Coding(SAE) Feature이고, ICA, 기본 Neuron 축(Identity ReLU), PCA, 무작위 방향과 비교한다. 앞쪽 층에서 SAE가 뚜렷하게 앞서지만, 층이 깊어질수록 격차가 줄어 마지막 층에서는 차이가 작다.
+        <span class="src">원 논문 Figure 2 캡처 — Cunningham et al., 2023, <i>Sparse Autoencoders Find Highly Interpretable Features in Language Models</i>, p.4</span></figcaption>
+</figure>
+
+<p>
+    이 논문은 SAE Feature가 회로 분석에도 쓸모 있음을 보이려 했다. Indirect Object Identification(간접 목적어 식별, IOI) 과제<span class="cite" data-cite="wang2022"></span>에서 문장의 이름을 바꾼 반사실 문장의 Feature 값을 원래 문장에 하나씩 덮어쓰는 <a href="../activation-patching/index.html">Activation Patching</a>을 했더니, 같은 수준의 출력 변화를 만들기 위해 고쳐야 하는 Feature 수와 편집 크기가 PCA 성분보다 적었다. 같은 과제를 희소성 없는(\(\alpha = 0\)) Dictionary로 하면 이 이점이 사라졌다.
+</p>
+
+<hr>
+
+<h2 id="part3"><a href="#part3">Part 3: Feature는 해석 가능한가</a></h2>
+
+<h3 id="individual"><a href="#individual">개별 Feature 검증</a></h3>
+
+<p>
+    Towards Monosemanticity의 가장 중요한 주장은 Dictionary Learning이 Neuron보다 훨씬 Monosemantic(단의적)한 Feature를 뽑아낸다는 것이다. 저자들은 먼저 정의가 분명한 몇 가지 Feature를 골라 철저히 검증했다. Arabic 문자, DNA 서열, base64 문자열, Hebrew 문자에 반응하는 Feature들이다.
+    각 Feature에 대해 다섯 가지를 확인했다.
+</p>
+<ol>
+    <li><b>특이도(specificity)</b>: Feature가 켜지면 그 문맥이다.</li>
+    <li><b>민감도(sensitivity)</b>: 그 문맥이면 Feature가 켜진다.</li>
+    <li><b>하류 효과</b>: Feature가 그 문맥에 맞는 출력을 유도한다.</li>
+    <li><b>Neuron이 아님</b>: 이 Feature와 같은 Neuron은 없다.</li>
+    <li><b>Universality</b>: 다른 모델(B)에도 비슷한 Feature가 있다.</li>
+</ol>
+<p>
+    &ldquo;그 문맥인가&rdquo;를 기계적으로 판정하기 위해 각 문맥에 대한 계산적 대리 지표(proxy)를 만들었다. 예컨대 Arabic이나 Hebrew는 유니코드 블록으로, DNA는 [ATCG]로만 된 무작위 문자열 모델로, base64는 [a-zA-Z0-9+/] 문자열 모델로 &ldquo;이 문맥일 로그 가능도비&rdquo;를 추정한다.
+    Arabic Feature A/1/3450은 높은 활성 구간에서 거의 Arabic 문자에만 켜졌다. 이 Feature를 Neuron 기저로 풀어 보면 계수 크기가 0.1 이상인 Neuron이 27개나 되었고, 활성이 가장 비슷한 Neuron(A/neurons/489)은 Arabic이 아니라 여러 비영어 언어에 뒤섞여 반응하는 Neuron이었다. Hebrew Feature A/1/416은 가장 상관 높은 Neuron과의 상관이 0.1에 불과했으며, 모델 B에서 상관 0.92인 짝 Feature가 발견되었다.
+    또 Feature 값을 높게 고정하고 샘플링하면(pinned feature sampling) base64 Feature는 base64 문자열을, Arabic Feature는 Arabic 텍스트를 생성했다.
+</p>
+
+<figure class="figure l-page" id="fig-viewer">
+    <div class="viz-head"><span class="pill">Interactive</span> Neuron 하나 vs Feature 하나</div>
+    <div id="viewer-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>여러 문맥이 섞인 짧은 텍스트에서 하나의 단위(Neuron 또는 Feature)가 어떤 토큰에 켜지는지 보여주는 뷰어. 버튼으로 단위를 바꾸고 토큰에 마우스를 올리면 값이 나온다. 아래 막대는 활성 총량이 어느 문맥에서 왔는지의 비율이다. 원문의 Feature 시각화 인터페이스를 단순화해 흉내 낸 것이며, 활성 값은 실제 모델에서 뽑은 것이 아니라 Polysemantic Neuron과 Monosemantic Feature의 차이를 보여주기 위해 만든 예시다.</figcaption>
+</figure>
+
+<h3 id="scoring"><a href="#scoring">사람과 모델의 채점</a></h3>
+
+<p>
+    골라낸 Feature가 해석 가능한 것은 놀랍지 않다. 중요한 것은 <em>전형적인</em> Feature다. 원문은 세 가지 방법으로 무작위 Feature와 Neuron을 비교했다. 모두 Feature가 Neuron보다 훨씬 해석 가능하다는 같은 결론을 냈다.
+</p>
+<p>
+    <b>사람의 맹검 채점.</b> 저자 중 한 명이 어느 쪽이 Feature이고 Neuron인지 모른 채, 활성 스펙트럼 전체에서 고르게 뽑은 예시 구간들을 채점했다. 최상위 예시만 보면 Monosemantic해 보이는 Neuron도 낮은 활성 구간에서는 Polysemantic함이 드러나기 때문이다. 162개의 Feature와 Neuron에서 412개 구간이 채점되었다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/tm-manual.png" alt="Manual interpretability histogram"></div>
+    <figcaption><span class="fignum"></span>사람이 매긴 해석 가능성 점수 분포. 분홍이 Feature, 청록이 Neuron이다. Neuron의 중앙값은 0점으로, 채점자가 무엇을 표현하는지 가설조차 세우지 못했다는 뜻이다. Feature 구간의 중앙값은 12점으로, 로짓 가중치와도 일관된 구체적 가설이 섰다는 뜻이다.
+        <span class="src">원문 그림 캡처 — Bricken et al., 2023, <i>Towards Monosemanticity</i>, Global Analysis</span></figcaption>
+</figure>
+
+<p>
+    <b>자동 채점: 활성.</b> Bills 등의 방식<span class="cite" data-cite="bills2023"></span>을 따라 Claude가 활성 예시를 보고 설명을 쓰고, 그 설명만으로 새로운 토큰의 활성을 예측했다. Feature마다 9토큰짜리 예시 60개, 총 540개 예측과 실제 활성의 Spearman 상관을 쟀고, 여기서도 Feature가 Neuron보다 크게 앞섰다.
+    <b>자동 채점: 로짓.</b> 같은 설명으로 &ldquo;이 토큰을 다음 토큰으로 밀어 줄 것인가&rdquo;를 맞히게 하면, 무작위 추측이 50%인 과제에서 Feature는 평균 74%, Neuron은 58%였다.
+</p>
+<p>
+    원문은 한계도 분명히 적는다. 대부분의 활성은 작은 값이고 작은 활성 구간은 덜 해석 가능하다. 일부 Feature는 활성 상위 60% 정도까지만 일관되고 그 아래에서는 흐려지는데, 이는 학습된 방향이 &ldquo;진짜&rdquo; Feature에서 조금 비껴 있다는 신호일 수 있다.
+</p>
+
+<h3 id="loss-recovered"><a href="#loss-recovered">얼마나 설명했는가</a></h3>
+
+<p>
+    해석 가능한 Feature가 있다는 것과, 그 Feature들이 MLP가 하는 일을 다 설명한다는 것은 다른 이야기다. 원문이 사용한 지표는 MLP 활성을 SAE 재구성값으로 갈아 끼웠을 때의 손실을, MLP를 아예 0으로 지웠을 때와 비교하는 것이다.
+    A/1에서는 MLP가 주는 로그 가능도 개선의 79%가 복원되었다. 즉 재구성으로 인한 추가 손실은 MLP를 지웠을 때 손실의 21%였다. Feature를 131,072개로 늘리고 L1 계수를 0.004로 낮춘 A/5는 94.5%를 복원했다.
+    단, 원문은 MLP를 지운 상태가 너무 나쁜 기준선이라 이 비율이 과대평가일 수 있다고 경고한다. 이 지적은 Part 5의 Gao 등이 대안 지표를 제안하는 출발점이 된다.
+</p>
+<p>
+    또 A/1의 4,096개 Feature 중 168개는 1억 개 데이터에서 한 번도 켜지지 않은 Dead Feature였고, 292개는 백만 번에 한 번 미만으로 켜지는 &ldquo;ultralow density&rdquo; Feature여서 분석에서 제외했다.
+    무작위 가중치의 모델에 같은 방법을 쓰면 단일 토큰 Feature 외에는 말이 되는 해석을 찾기 어려웠는데, 원문은 이를 근거로 Feature가 데이터 분포만이 아니라 모델이 학습한 구조를 반영한다고 본다.
+</p>
+
+<h3 id="splitting"><a href="#splitting">Feature Splitting과 Universality</a></h3>
+
+<p>
+    Dictionary 크기를 바꾸면 Feature는 어떻게 될까? 원문은 Feature들이 &ldquo;갈라진다&rdquo;는 것을 발견했다. 512개짜리 A/0에는 base64 관련 Feature가 하나(A/0/45)였는데, 4,096개짜리 A/1에서는 셋, 16,384개짜리 A/2에서는 더 많아졌다.
+    A/1의 셋은 base64의 문자에 주로 켜지는 것(A/1/2357), 숫자에 주로 켜지는 것(A/1/2364), 그리고 ASCII 텍스트를 인코딩한 base64에 켜지는 것(A/1/1544)으로 나뉘었다. 숫자 Feature가 다음 토큰으로 숫자를 덜 예측하는 것은 토크나이저가 연속된 숫자를 한 토큰으로 묶기 때문이라는 설명도 흥미롭다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/tm-umap.png" alt="UMAP of feature directions from A/0, A/1, A/2"></div>
+    <figcaption><span class="fignum"></span>A/0(512), A/1(4,096), A/2(16,384)의 Decoder 방향을 함께 2차원 UMAP으로 그린 것. 크기가 다른 Dictionary의 Feature들이 같은 군집(Arabic 문자, base64 등)을 이루고, 오른쪽에는 ultralow density와 dead Neuron이 따로 뭉쳐 있다. 비슷한 Feature는 Decoder 방향 사이의 각도가 작다.
+        <span class="src">원문 그림 캡처 — Bricken et al., 2023, <i>Towards Monosemanticity</i>, Feature Splitting</span></figcaption>
+</figure>
+
+<p>
+    저자들의 가설은 이렇다. 무한히 큰 Dictionary가 찾을 이상적인 Feature 집합이 있고, 그중 상당수는 비슷한 것끼리 모여 아주 촘촘한 Superposition을 이룬다. Dictionary 크기가 제한되면 SAE는 그 군집 전체를 대략 덮는 덜 구체적인 Feature 하나를 돌려준다.
+    이 관점에서는 &ldquo;정확한 Feature 개수&rdquo;를 맞히는 것이 생각보다 덜 중요하다. 작은 Dictionary는 요약을, 큰 Dictionary는 세부를 보여주는 서로 다른 해상도일 뿐이다. 다만 분화 구조는 단순한 나무가 아니어서 갈라지기도 하고 합쳐지기도 한다.
+</p>
+<p>
+    <b>Universality.</b> 모델 A와 B의 Dictionary(A/1과 B/1)를 활성 상관으로 짝지으면, A/1 Feature와 가장 비슷한 B/1 Feature의 상관 중앙값이 0.72였다. 같은 비교를 두 모델의 Neuron끼리 하면 0.46이었다. Feature가 Neuron보다 모델 간에 더 잘 보존된다는 것은 SAE가 우연한 분해가 아니라 반복해서 나타나는 구조를 잡고 있다는 증거로 읽힌다.
+    원문은 이전 SoLU 모델에서 본 base64·16진수·대문자 Neuron, 다른 연구들에서 보고된 독일어·프랑스어 검출기와 닮은 Feature들도 찾았다.
+    마지막으로 원문은 한 Feature가 올린 토큰이 다음 위치에서 또 다른 Feature를 켜는 식으로 연결되는 &ldquo;유한 상태 오토마타&rdquo; 같은 Feature 조합(예: HTML을 생성하는 Feature들)도 보고한다.
+</p>
+
+<hr>
+
+<h2 id="part4"><a href="#part4">Part 4: Claude 3 Sonnet으로</a></h2>
+
+<h3 id="sm-setup"><a href="#sm-setup">세 개의 SAE와 Scaling Law</a></h3>
+
+<p>
+    1층 모델의 성공 뒤에 남은 질문은 분명했다. 이 방법이 실제 최전선 모델에도 통하는가? 2024년 5월의 <i>Scaling Monosemanticity</i><span class="cite" data-cite="templeton2024"></span>는 Anthropic의 중간 규모 상용 모델 Claude 3 Sonnet에 SAE를 적용했다.
+    대상은 MLP가 아니라 모델 중간층의 Residual Stream이다. Residual Stream이 MLP보다 작아 학습이 저렴하고, 여러 층에 걸쳐 퍼진 Superposition(cross-layer superposition)을 어느 정도 완화하며, 중간층에 추상적인 Feature가 많으리라 보았기 때문이다.
+</p>
+<p>
+    크기가 약 1M(1,048,576), 4M(4,194,304), 34M(33,554,432)인 SAE 세 개를 학습했다. 손실 함수는 앞과 같되 L1 항에 Decoder 열의 노름을 곱해, Decoder를 단위 노름으로 묶지 않고도 같은 효과를 낸다.
+</p>
+\[ L = \mathbb{E}_x \Big[ \|x - \hat x\|_2^2 + \lambda \sum_i f_i(x)\, \|W^{\text{dec}}_{\cdot,i}\|_2 \Big] \]
+<p>
+    L1 계수는 5였고, 세 SAE 모두 토큰당 평균 활성 Feature 수가 300개 미만이었으며<span class="fn">Claude 3 Sonnet은 상용 모델이라 원문은 모델 크기와 일부 그래프의 단위를 공개하지 않았고 단순화한 토크나이저를 사용했다고 밝힌다. 그래서 Residual Stream 차원 대비 Dictionary 배율 같은 숫자는 원문에서 알 수 없다.</span> 모델 활성 분산의 최소 65%를 설명했다. 1천만 토큰 동안 한 번도 켜지지 않은 Feature를 Dead로 정의하면, 그 비율은 1M에서 약 2%, 4M에서 35%, 34M에서 65%였다. 규모가 커질수록 Dead Feature가 SAE의 큰 낭비가 된다는 것이 드러났다.
+</p>
+<p>
+    SAE를 키울 때 연산을 어떻게 배분할지 정하기 위해 저자들은 언어 모델의 <a href="../scaling-laws/index.html">Scaling Law</a>와 같은 틀을 썼다. SAE의 연산량은 Feature 수와 학습 step 수의 곱에 비례한다. 둘을 폭넓게 훑어 주어진 연산 예산에서 가장 낮은 손실을 찾았다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/sm-scaling.png" alt="Scaling laws for SAE loss vs compute"></div>
+    <figcaption><span class="fignum"></span>SAE의 Scaling Law. 왼쪽은 Feature 수(색)별로 연산량에 따른 손실 곡선이고, 오른쪽은 각 연산 예산에서 얻을 수 있는 최소 손실이다. 연산 최적 지점의 손실은 연산량에 대해 대략 멱법칙으로 줄어든다. 원문은 최적 Feature 수와 최적 step 수도 각각 멱법칙을 따르며, 시험한 범위에서는 Feature 수 쪽이 조금 더 빨리 늘어난다고 보고한다.
+        <span class="src">원문 그림 캡처 — Templeton et al., 2024, <i>Scaling Monosemanticity</i>, Scaling Laws</span></figcaption>
+</figure>
+
+<p>
+    물론 손실은 대리 지표일 뿐이다. 원문은 L1 계수 5에서 손실이 낮은 Dictionary가 해석 가능한 Feature와 더 나은 L0, 더 적은 Dead Feature로 이어지는 경향이 있었다고 말하면서도, 이것이 최적의 지표라는 확신은 없다고 덧붙인다.
+</p>
+
+<h3 id="abstract"><a href="#abstract">추상적인 Feature</a></h3>
+
+<p>
+    1층 모델의 Feature는 &ldquo;수학 문맥의 the&rdquo;처럼 얕은 패턴이 많았다. Sonnet의 Feature는 훨씬 추상적이다. 대표적인 예가 34M SAE의 Golden Gate Bridge Feature(34M/31164353)다. 강하게 켜지는 예시는 거의 모두 금문교에 대한 직접적인 언급이고, 약하게 켜지는 예시에는 관련 관광지나 다른 다리 같은 주변 개념이 섞인다.
+</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/sm-ggb.png" alt="Golden Gate Bridge feature activation distribution"></div>
+    <figcaption><span class="fignum"></span>Golden Gate Bridge Feature의 활성 분포. 각 활성 구간의 예시를 Claude 3 Opus가 0(무관)~3(명확히 해당)으로 채점한 비율을 색으로 칠했다. 높은 활성 구간은 거의 전부 금문교를 명확히 가리키는 예시(가장 진한 빨강)다. 아래쪽 예시 칸에는 텍스트뿐 아니라 <b>이미지</b>도 있다. 이 Feature는 금문교 사진에도 켜진다.
+        <span class="src">원문 그림 캡처 — Templeton et al., 2024, <i>Scaling Monosemanticity</i>, Assessing Feature Interpretability</span></figcaption>
+</figure>
+
+<p>
+    SAE는 텍스트 데이터로만 학습했지만, 같은 Feature가 이미지 입력에도 반응한다는 점에서 <b>멀티모달</b>이다. 또 금문교에 관한 Wikipedia 첫 문장을 중국어, 일본어, 한국어, 러시아어, 베트남어, 그리스어로 넣어도 이 Feature가 가장 높은 평균 활성을 보였다는 점에서 <b>다국어</b>다.
+    원문은 이 밖에도 코드의 버그에 반응하는 Feature(1M/1013764)를 자세히 분석한다. 이 Feature는 Python뿐 아니라 C와 Scheme의 비슷한 오류에도 켜지지만 영어 문장의 오타에는 켜지지 않았고, 0으로 나누기나 잘못된 인자 같은 다른 종류의 오류에도 반응했다.
+</p>
+<p>
+    Residual Stream은 특권 기저가 없으므로 Neuron과의 비교가 조금 다르다. 저자들은 1M SAE의 무작위 Feature에 대해 이전 모든 층의 Neuron과의 Pearson 상관을 쟀는데, 82%의 Feature에서 가장 상관 높은 Neuron의 상관이 0.3 이하였다. 즉 SAE Feature는 앞 층 MLP Neuron을 다시 찾아낸 것이 아니다.
+</p>
+
+<h3 id="completeness"><a href="#completeness">Feature는 얼마나 완전한가</a></h3>
+
+<p>
+    Feature 이웃을 Decoder 방향의 코사인 유사도로 탐색하면, 금문교 Feature 근처에 알카트라즈나 프레시디오 같은 샌프란시스코의 다른 장소가 있고, 더 멀리 가면 요세미티나 다른 지역의 관광지가 나온다. Feature Splitting도 여기서 다시 보인다. 1M SAE의 &ldquo;San Francisco&rdquo; Feature는 4M에서 둘, 34M에서 열한 개로 갈라졌다.
+</p>
+<p>
+    그렇다면 모델이 아는 개념마다 Feature가 있을까? 저자들은 그렇지 않다는 증거를 찾았다. Claude 3 Sonnet은 런던의 자치구를 모두 나열할 수 있지만, 34M SAE에서 Feature를 찾을 수 있었던 것은 약 60%뿐이었다.
+    더 체계적으로, 원소·도시·동물·음식 네 범주에서 개념별로 Feature가 있는지와 그 개념이 학습 데이터에 얼마나 자주 나오는지를 비교했다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/sm-freq.png" alt="Feature presence vs frequency rescaled by alive features"></div>
+    <figcaption><span class="fignum"></span>개념의 학습 데이터 빈도와 그 개념의 Feature가 존재할 확률. 가로축을 각 SAE의 살아 있는 Feature 수로 다시 스케일하면 1M, 4M, 34M의 곡선이 거의 겹치고, 로그 빈도 위의 시그모이드처럼 보인다. 34M SAE의 살아 있는 Feature는 약 1,200만 개다.
+        <span class="src">원문 그림 캡처 — Templeton et al., 2024, <i>Scaling Monosemanticity</i>, Feature Completeness</span></figcaption>
+</figure>
+
+<p>
+    결과를 실용적인 규칙으로 바꾸면 이렇다. 어떤 개념이 데이터에 대략 \(1/N\)의 빈도로 나타난다면, 그 개념 전용 Feature가 나타날 가능성이 50%를 넘으려면 살아 있는 Feature가 대략 \(N\)개 안팎은 있어야 한다. 십억 토큰에 한 번 나오는 개념이라면 십억 개 규모의 Dictionary가 필요하다는 뜻이다.
+    원문은 전용 Feature가 없다고 해서 재구성된 활성에 그 개념의 정보가 없다는 뜻은 아니며, 관련 Feature 여러 개의 조합으로 표현될 수 있다고 덧붙인다.
+</p>
+
+<h3 id="steering"><a href="#steering">Feature Steering</a></h3>
+
+<p>
+    Feature가 모델의 행동을 실제로 좌우하는지 확인하는 가장 직접적인 방법은 Feature를 인위적으로 켜 보는 것이다. 원문은 forward pass 중에 특정 Feature의 값을 크게(또는 작게) <b>고정(clamp)</b>하고 생성 결과를 관찰했다.
+    Golden Gate Bridge Feature를 최대 활성의 10배로 고정하자, 모델은 자신의 물리적 형태를 묻는 질문에 스스로를 금문교라고 소개했다. Transit infrastructure Feature(1M/3)를 5배로 고정하면 길 안내에 원래 없던 다리가 등장했다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/sm-steer.png" alt="Feature steering examples"></div>
+    <figcaption><span class="fignum"></span>Feature Steering의 예. 왼쪽은 기본 출력, 오른쪽은 표시된 Feature를 최대 활성의 몇 배로 고정했을 때의 출력이다. Golden Gate Bridge(10×), Brain sciences(10×), Popular tourist attractions(8×), Transit infrastructure(5×) 모두 Feature의 해석과 일치하는 방향으로 답이 바뀐다. 해석은 Feature가 <em>켜지는</em> 문맥만 보고 만든 것인데, 개입은 Feature가 원래 꺼져 있던 문맥에서 이루어졌다는 점이 중요하다.
+        <span class="src">원문 그림 캡처 — Templeton et al., 2024, <i>Scaling Monosemanticity</i>, Influence on Behavior</span></figcaption>
+</figure>
+
+<p>
+    아래 그림은 이 개입의 논리를 아주 작은 장난감 모델로 옮긴 것이다. Feature 활성 벡터 \(f\)에 고정값을 덮어쓰면, 출력 로짓 \(\sum_i f_i w_i + c\)가 바뀌고 Softmax 분포가 기울어진다. 실제 모델에서는 이 변화가 이후 모든 층을 통과하며 증폭되지만, &ldquo;Feature 방향을 활성에 더하면 그 개념 쪽으로 출력이 끌려간다&rdquo;는 핵심은 같다.
+</p>
+
+<figure class="figure l-page" id="fig-steer">
+    <div class="viz-head"><span class="pill">Interactive</span> Feature를 고정하면 무슨 일이 일어나는가</div>
+    <div id="steer-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>Feature Steering의 장난감 모델. 프롬프트가 켜는 문맥 Feature(여행, 색깔, 자기소개)와 Golden Gate Bridge Feature의 가중합으로 여덟 개 답변 후보의 로짓을 계산하고 Softmax로 확률을 낸다. 슬라이더로 Golden Gate Bridge Feature를 조금 고정하면 답이 질문의 문맥을 유지한 채 금문교 쪽으로 기울고(여행지라면 금문교 산책, 색이라면 금문교의 색), 크게 고정하면 질문과 무관하게 스스로를 금문교라고 말하는 답이 이긴다. 같은 이름을 반복하기만 하는 퇴화한 답의 확률도 함께 올라간다. 음수로 고정하면 관련 답이 억제된다. 장난감 모델의 배율은 Claude의 실제 배율과 대응하지 않는다. 가중치와 후보 답변은 설명을 위해 직접 만든 예시이며 실제 Claude의 값이 아니다(계산 자체는 정확).</figcaption>
+</figure>
+
+<h3 id="safety"><a href="#safety">Safety 관련 Feature</a></h3>
+
+<p>
+    원문이 Sonnet을 분석한 동기 중 하나는 안전성이다. 저자들은 보안 취약점과 백도어가 있는 코드, 편향, 거짓말과 기만, 권력 추구, 아첨(sycophancy), 위험하거나 범죄적인 내용에 관련된 Feature들을 찾았고, 이들 역시 고정하면 행동이 바뀐다는 것을 보였다.
+    예를 들어 unsafe code Feature(1M/570621)를 최대값의 5배로 고정하면 모델이 buffer overflow 버그가 있는 코드를 썼고, sycophantic praise Feature(1M/847723)를 5배로 고정하면 지나친 칭찬을 늘어놓았다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/sm-safety.png" alt="Safety-relevant code features with text and image examples"></div>
+    <figcaption><span class="fignum"></span>Safety 관련 코드 Feature 세 가지: 보안 취약점에 켜지는 Unsafe code, 버그와 예외에 켜지는 Code error, 백도어 논의에 켜지는 Backdoor. 위 문단이 설명하듯 이들 중 둘은 이미지에도 반응한다. Unsafe code Feature는 보안 장치를 우회하는 모습의 이미지에, Backdoor Feature는 숨겨진 카메라나 USB가 숨겨진 장신구 같은 이미지에 켜진다.
+        <span class="src">원문 그림 캡처 — Templeton et al., 2024, <i>Scaling Monosemanticity</i>, Safety-Relevant Code Features</span></figcaption>
+</figure>
+
+<p>
+    하지만 원문은 이 결과를 과하게 읽지 말라고 여러 번 강조한다. 거짓말에 대해 <em>아는</em> 것, 거짓말을 <em>할 수 있는</em> 것, 실제로 거짓말을 <em>하는</em> 것은 다르다. 이 연구가 보인 것은 안전에 쓸모 있어 보이는 Feature가 많이 존재하며 대규모로 찾아내 개입할 수 있다는 것이지, 그 Feature들이 실제로 안전을 보장하는 데 쓸모 있다는 것이 아니다.
+    진정으로 만족스러운 분석은 이런 Feature가 참여하는 회로까지 이해하는 것이며, 이 질문이 <a href="../attribution-graphs/index.html">Attribution Graph</a> 연구로 이어진다.
+</p>
+<p>
+    원문이 정리한 한계도 함께 기억해 두자. 34M SAE에서도 개념의 일부만 Feature로 잡혔고, Dead Feature가 많았으며, 하나의 층만 보았기 때문에 여러 층에 걸친 Superposition은 다루지 못했다. 또 재구성되지 않은 오차 항이 모델의 행동에서 얼마나 중요한지는 열린 문제로 남았다.
+</p>
+
+<hr>
+
+<h2 id="part5"><a href="#part5">Part 5: TopK SAE와 평가 지표</a></h2>
+
+<p>
+    Scaling Monosemanticity가 나온 직후인 2024년 6월, OpenAI의 Gao 등은 SAE를 GPT-4 규모까지 확장하는 학습 방법과 평가 지표를 정리했다<span class="cite" data-cite="gao2024"></span>. 가장 눈에 띄는 변화는 L1 패널티를 버린 것이다.
+    대신 k-sparse autoencoder<span class="cite" data-cite="makhzani2013"></span>처럼 Encoder의 출력에서 큰 값 \(k\)개만 남기고 나머지를 0으로 만든다.
+</p>
+\[ z = \mathrm{TopK}\big(W_{\text{enc}}(x - b_{\text{pre}})\big), \qquad \hat x = W_{\text{dec}} z + b_{\text{pre}} \]
+\[ L = \|x - \hat x\|_2^2 \]
+<p>
+    이 선택에는 네 가지 이점이 있다. 첫째, L1은 L0의 불완전한 근사이고 모든 양의 활성을 0쪽으로 줄이는 <b>shrinkage</b> 편향을 만드는데, TopK는 이 문제가 없다. 둘째, L1 계수를 튜닝하는 대신 L0를 \(k\)로 직접 정할 수 있어 비교가 쉽다. 셋째, 같은 Latent 수에서 Sparsity–Reconstruction 경계가 ReLU+L1보다 좋고, 그 격차는 규모가 커질수록 벌어진다. 넷째, 작은 활성을 사실상 0으로 잘라 무작위 활성 예시의 Monosemanticity를 높인다.
+</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/gao-fig2.png" alt="Gao et al. Figure 2: TopK vs other activation functions"></div>
+    <figcaption><span class="fignum"></span>(a) Latent 수를 32,768로 고정했을 때 Sparsity(L0)와 정규화 MSE의 교환 관계. TopK(보라 별)가 ReLU보다 낫고 Gated SAE와 비슷하다. (b) L0를 128로 고정하고 Latent 수를 늘릴 때 MSE가 줄어드는 기울기가 TopK에서 더 가파르다.
+        <span class="src">원 논문 Figure 2 캡처 — Gao et al., 2024, <i>Scaling and evaluating sparse autoencoders</i>, p.3</span></figcaption>
+</figure>
+
+<p>
+    Dead Latent 문제에도 다른 처방을 내놓았다. Resampling 대신 Encoder를 Decoder의 전치로 초기화하고, 죽은 Latent들 중 상위 \(k_{\text{aux}}\)개로 재구성 오차를 모델링하는 보조 손실(AuxK)을 더했다. 아무 대책이 없으면 최대 90%의 Latent가 죽었지만, 이 두 장치로 1,600만(16M) Latent짜리 GPT-4 SAE에서도 Dead 비율이 7%에 그쳤다.
+    이를 바탕으로 Latent 수 \(n\)과 활성 수 \(k\)에 대한 결합 Scaling Law \(L(n, k)\)를 맞췄고, 더 큰 언어 모델일수록 같은 MSE에 도달하는 데 더 많은 Latent가 필요하다는 것도 보였다.
+</p>
+<p>
+    평가 쪽의 기여도 중요하다. Gao 등은 재구성 MSE를 낮추는 것 자체가 목표가 될 수 없다고 지적한다. 무한히 넓은 \(k=1\) SAE는 공간을 촘촘히 덮어 완벽하게 재구성할 수 있지만 아무 구조도 없기 때문이다. 그래서 네 가지 지표를 제안했다.
+</p>
+<ul>
+    <li><b>Downstream loss</b>: 재구성값을 모델에 끼워 넣었을 때의 언어 모델 손실. MLP를 0으로 지운 상태와 비교하는 기존 &ldquo;복원 비율&rdquo; 대신, 같은 손실을 내는 언어 모델을 학습하는 데 필요한 사전학습 연산량으로 환산하자고 제안한다. 16M SAE를 GPT-4에 끼우면 GPT-4 사전학습 연산의 10%로 학습한 모델 수준의 손실이 된다.<span class="fn">비교를 위해 Gao 등은 같은 16M SAE를 기존 방식(활성을 0으로 지운 상태 대비 복원 비율)으로 재면 98.2%가 나온다고 각주에 적었다. 같은 SAE라도 기준선에 따라 인상이 크게 달라진다는 점이 이 지표를 바꾸자는 주장의 근거다.</span></li>
+    <li><b>Probe loss</b>: 감정, 언어 판별 등 61개 이진 분류 과제에 대해, Latent 하나만 쓰는 1차원 로지스틱 프로브의 최고 성능. 있어야 할 Feature를 SAE가 찾았는지 본다(<a href="../probes/index.html">Probe</a> 글 참고).</li>
+    <li><b>Explainability</b>: n-gram 기반 설명(Neuron to Graph)의 precision과 recall. 설명이 너무 넓어 recall만 높은 &ldquo;해석 가능성의 착시&rdquo;를 걸러낸다.</li>
+    <li><b>Ablation sparsity</b>: Latent 하나를 지웠을 때 하류 로짓 변화가 희소한가.</li>
+</ul>
+<p>
+    대체로 Latent 수가 늘수록 모든 지표가 좋아졌지만, \(k\)의 효과는 복잡했다. \(k\)를 키우면 토큰 패턴 기반 설명은 나빠지지만 Probe와 Ablation 지표는 좋아졌고, \(k\)가 모델 차원에 가까워지면 모든 경향이 무너졌다.
+    위의 <a href="#fig-sae" class="figref"></a>에서 TopK 모드를 켜 보면, L1의 \(\lambda\)를 고르는 대신 \(k\)를 정하는 것만으로 L0가 정확히 고정되는 것을 확인할 수 있다.
+</p>
+
+<h2 id="conclusion"><a href="#conclusion">Conclusion</a></h2>
+
+<p>
+    이 글은 하나의 질문에서 시작했다. Neuron이 여러 뜻을 섞어 담는다면 무엇을 분석의 단위로 삼아야 하는가?
+    Toy Models of Superposition은 희소성과 중요도에 따라 Feature가 Neuron보다 많이 겹쳐 저장될 수 있고, 그 배치가 상전이와 다면체 구조를 보인다는 것을 작은 모델에서 확인했다.
+    Towards Monosemanticity는 그 겹침을 Sparse Autoencoder로 사후에 풀어, 1층 Transformer의 MLP에서 Neuron보다 훨씬 해석 가능하고 모델 간에 보존되는 Feature를 얻었다.
+    Scaling Monosemanticity는 같은 방법을 Claude 3 Sonnet까지 키워 다국어·멀티모달의 추상적 Feature와 Steering 가능성을 보였고, Gao 등은 TopK와 새로운 평가 지표로 SAE 학습과 평가를 더 체계적으로 만들었다.
+</p>
+<p>
+    동시에 남은 문제도 뚜렷하다. SAE는 재구성 오차를 남기고, 모든 개념을 담으려면 Dictionary가 지나치게 커지며, 한 층의 Feature만으로는 그것들이 어떻게 연결되어 계산을 이루는지 알 수 없다.
+    여러 층이나 여러 모델의 활성을 함께 분해하는 방법은 <a href="../crosscoders/index.html">Crosscoder</a> 글에서, Feature들을 잇는 회로를 그리는 방법은 <a href="../attribution-graphs/index.html">Attribution Graph</a> 글에서 이어서 다룬다.
+    Feature를 찾는 다른 접근인 <a href="../probes/index.html">Linear Probe</a>, Feature가 출력에 주는 인과적 효과를 재는 <a href="../activation-patching/index.html">Activation Patching</a>, 그리고 Attention 쪽 회로 분석인 <a href="../attention-qk/index.html">QK 회로</a> 글과 함께 읽으면 해석 가능성 도구 상자의 큰 그림이 완성된다.
+    이 모든 것의 바탕에 있는 Transformer 구조가 낯설다면 <a href="../transformer-gpt2/index.html">LLM Part 1</a>부터 보기를 권한다.
+</p>
+
+</d-article>
+
+<d-appendix>
+    <h3>Footnotes</h3>
+    <ol id="footnote-list"></ol>
+
+    <h3>References</h3>
+    <ol id="reference-list"></ol>
+
+    <h3>원 논문 캡처에 대하여</h3>
+    <p>Toy Models of Superposition, Towards Monosemanticity, Scaling Monosemanticity의 그림은 transformer-circuits.pub의 원문 HTML 페이지를 WebKit으로 전체 페이지 PDF로 렌더링한 뒤 2배 해상도로 다시 그려, 그림과 그 캡션 또는 바로 아래·위의 설명 문단이 함께 들어가도록 잘라낸 것이다. 페이지 경계에서 나뉜 Feature Dimensionality 그림 하나만 위아래 두 조각을 이어 붙였다. Cunningham et al.과 Gao et al.의 그림은 arXiv에서 내려받은 PDF를 3배 해상도로 렌더링해 캡션까지 잘라냈다. 그림의 내용은 수정하지 않았다.</p>
+
+    <h3>Citation Information</h3>
+    <pre class="citation-block">@article{kim2026sparseautoencoders,
+  title  = {Superposition에서 Sparse Autoencoder까지: Dictionary Learning으로 Feature 찾기},
+  author = {Kim, Taeyeong},
+  year   = {2026},
+  note   = {Interpretability Thread, INTERPRETABILITY}
+}</pre>
+</d-appendix>
+
+<script src="refs.js?v=1"></script>
+<script src="../../assets/thread.js?v=3"></script>
+<script src="figures.js?v=1"></script>
+</body>
+</html>
