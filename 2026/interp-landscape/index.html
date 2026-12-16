@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Interpretability 연구·채용·산업 지형도 2026</title>
+    <meta name="claude:search" content="A data report on the 2026 interpretability research landscape: share of interpretability papers at major NLP, ML, vision and other conferences, Korean university labs, Korean and global job markets, and industry players and funding. Styled like an ivory research-thread index page with section labels in a left column, horizontal bar charts and tables.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-book-cloth: #cc785c;
+            --color-cactus: #bcd1ca;
+            --color-clay: #d97757;
+            --color-cloud-dark: #87867f;
+            --color-cloud-light: #d1cfc5;
+            --color-cloud-medium: #b0aea5;
+            --color-dark: #0f0f0e;
+            --color-ivory-dark: #e8e6dc;
+            --color-ivory-light: #faf9f5;
+            --color-ivory-medium: #f0eee6;
+            --color-light: #fff;
+            --color-oat: #e3dacc;
+            --color-slate-dark: #141413;
+            --color-slate-light: #5e5d59;
+            --sans: "Styrene A", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", system-ui, sans-serif;
+            --serif: "Tiempos Text", Georgia, "Noto Serif KR", "AppleMyungjo", serif;
+        }
+
+        html { font-family: system-ui; }
+
+        body {
+            background-color: var(--color-ivory-light);
+            margin: 0;
+            word-break: keep-all;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        .article-header {
+            width: 100%;
+            padding: 10px;
+            padding-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .article-header .home-link { font-size: 100%; color: #333; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+        .article-header a.logo { display: flex; text-decoration: none; }
+
+        .title {
+            margin: auto;
+            max-width: 840px;
+            padding: 0 20px;
+            text-align: left;
+        }
+        .title h1 {
+            font-family: var(--sans);
+            font-size: 40px;
+            font-weight: 500;
+            line-height: 1.2em;
+            letter-spacing: -.03em;
+            margin-top: 80px;
+            margin-bottom: 0px;
+        }
+        .title h1 > span { display: block; }
+        .title p {
+            font-family: var(--serif);
+            line-height: 1.6em;
+            max-width: 520px;
+        }
+
+        .container {
+            font-family: var(--serif);
+            margin: 80px auto;
+            max-width: 840px;
+            padding: 0 20px;
+        }
+        .container .date {
+            font-family: var(--sans);
+            padding-bottom: 6px;
+            font-weight: 400;
+            text-transform: uppercase;
+            font-size: 12px;
+            color: rgba(0, 0, 0, 0.7);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            margin-bottom: 15px;
+        }
+        .container .date:not(.first-child) { margin-top: 50px; }
+
+        @media (min-width: 768px) {
+            .container { padding-left: 160px; }
+            .container .date {
+                color: rgba(0, 0, 0, 0.6);
+                width: 120px;
+                position: relative;
+                left: -140px;
+                top: 15px;
+                border: none;
+                height: 0;
+                margin: 0;
+                padding: 0;
+            }
+            .title { padding-left: 160px; }
+        }
+
+        .paper {
+            padding: 22px 16px 22px 0;
+            text-decoration: none;
+            line-height: 1.5em;
+            display: flow-root;
+            margin-bottom: 20px;
+            color: var(--color-dark);
+        }
+        .paper img, .paper .thumb {
+            width: 120px;
+            height: 120px;
+            float: right;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-left: 30px;
+            padding: 8px;
+            background: var(--color-light);
+        }
+        .paper h3 {
+            font-family: var(--sans);
+            font-size: 18px;
+            line-height: 1.25em;
+            letter-spacing: -.03em;
+            font-weight: 500;
+            margin-top: 0px;
+            margin-bottom: 6px;
+        }
+        .paper .byline {
+            font-family: var(--sans);
+            text-transform: uppercase;
+            font-size: 11px;
+            opacity: 0.6;
+            margin-bottom: 4px;
+        }
+        .paper .description { font-size: 15px; }
+        .paper:hover h3 { text-decoration: underline; }
+
+        @media (min-width: 480px) {
+            .note h3 { font-size: 17px; }
+            .paper h3 { font-size: 26px; }
+            .paper img, .paper .thumb { width: 170px; height: 170px; }
+        }
+        @media (min-width: 768px) {
+            .paper h3 { font-size: 28px; }
+            .paper img, .paper .thumb { width: 220px; height: 220px; }
+        }
+
+        .note + .paper, .paper + .paper {
+            border-top: solid rgba(0, 0, 0, 0.1) 1px;
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+
+        .note {
+            padding: 14px 16px 14px 0;
+            text-decoration: none;
+            line-height: 1.5em;
+            margin-top: 10px;
+            color: var(--color-dark);
+            display: block;
+        }
+        .note h3 {
+            font-family: var(--sans);
+            letter-spacing: -.03em;
+            font-size: 16px;
+            margin: 0px;
+            font-weight: 500;
+            line-height: 1.2em;
+            display: inline;
+            margin-right: 5px;
+        }
+        .note .description {
+            font-size: 15px;
+            margin-top: 6px;
+            display: inline;
+        }
+        .note + .note, .paper + .note {
+            border-top: solid rgba(0, 0, 0, 0.1) 1px;
+            padding-top: 10px;
+        }
+        a.note:hover h3 { text-decoration: underline; }
+
+        /* 아직 공개되지 않은 글 */
+        .note.upcoming { color: rgba(0, 0, 0, 0.45); cursor: default; }
+        .note.upcoming .tag {
+            font-family: var(--sans);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            border: 1px solid rgba(0,0,0,0.2);
+            border-radius: 3px;
+            padding: 1px 5px;
+            margin-right: 6px;
+            position: relative;
+            top: -2px;
+        }
+
+        .footer {
+            border-top: solid rgba(0, 0, 0, 0.2) 1px;
+            background-color: var(--color-dark);
+            color: var(--color-cloud-medium);
+            padding-bottom: 80px;
+        }
+        .footer .info {
+            font-family: var(--serif);
+            margin: 80px auto 0;
+            max-width: 840px;
+            padding: 0 20px;
+        }
+        .footer .info h2 {
+            color: var(--color-ivory-light);
+            font-family: var(--sans);
+            font-weight: 400;
+            font-size: 24px;
+        }
+        .footer .info p { line-height: 1.6em; max-width: 700px; }
+        .footer .info a { color: var(--color-ivory-light); font-weight: normal; text-decoration: none; }
+        .footer .info a:hover { text-decoration: underline; }
+        .footer ol { line-height: 1.8em; padding-left: 1.2em; }
+    </style>
+    
+<style>
+  .block { margin-bottom: 64px; }
+  .block h3 { font-family: var(--serif); font-size: 28px; font-weight: 500; letter-spacing: -.02em; margin: 0 0 6px; line-height: 1.2; }
+  .block .byline { font-family: var(--sans); text-transform: uppercase; font-size: 11px; opacity: .6; margin-bottom: 18px; }
+  .block .body { font-family: var(--serif); font-size: 16px; line-height: 1.65; }
+  .block h4 { font-family: var(--sans); font-size: 15px; font-weight: 600; margin: 30px 0 10px; }
+  .block p { margin: 0 0 12px; }
+  .note, .muted { font-size: 13.5px; color: var(--color-slate-light); }
+  .keys li, .ideas li { margin-bottom: 10px; }
+  .bars { font-family: var(--sans); font-size: 13px; margin: 8px 0 14px; }
+  .bar { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: 10px; align-items: center; padding: 3px 0; }
+  .bar .bl { text-align: right; color: var(--color-slate-dark); overflow-wrap: anywhere; }
+  .bar .bt { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+  .bar .bt span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar .bt i { display: block; height: 14px; border-radius: 2px; min-width: 2px; }
+  .bar .bt b { font-weight: 600; }
+  .bar .bt span { color: var(--color-slate-light); font-size: 12px; }
+  .trends { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 32px; }
+  .tr .tl { font-family: var(--sans); font-size: 13px; font-weight: 600; margin-top: 8px; }
+  .tr .bar { grid-template-columns: 44px minmax(0, 1fr); }
+  .scroll { overflow-x: auto; margin: 8px 0 14px; }
+  table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: 13px; }
+  th { text-align: left; font-weight: 600; border-bottom: 1px solid var(--color-cloud-medium); padding: 6px 8px; white-space: nowrap; }
+  td { border-bottom: 1px solid var(--color-ivory-dark); padding: 6px 8px; vertical-align: top; }
+  details { margin-top: 18px; font-family: var(--sans); font-size: 14px; }
+  summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+  .block a { color: inherit; }
+  .sectnav { font-family: var(--sans); font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 18px; }
+  .sectnav a { color: var(--color-slate-light); text-decoration: none; border-bottom: 1px solid var(--color-cloud-light); }
+  @media (max-width: 600px) {
+    .bar { grid-template-columns: minmax(0, 120px) minmax(0, 1fr); }
+    .stack thead { display: none; } .stack tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--color-ivory-dark); }
+    .stack td { display: flow-root; border: 0; padding: 3px 0 3px 8em; }
+    .stack td::before { content: attr(data-l); float: left; width: 7.5em; margin-left: -8em; color: var(--color-slate-light); }
+    .stack td:empty { display: none; }
+  }
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+    <div class="article-header">
+        <a class="home-link" href="../../index.html">Interpretability Thread</a>
+    </div>
+    <div class="title">
+        <h1><span>2026 Interpretability</span> 연구·채용·산업 지형도</h1>
+        <p>
+            해석 연구는 NLP 학회에서 가장 높은 비율로, ML 3대 학회에서 가장 많은 편수로 발표되고, 논문 수는 매년 두세 배씩 늘고 있다.
+            반면 국내에는 아직 해석 연구를 직무로 내건 채용이 없고, 연구자 수요는 Anthropic·Google DeepMind·OpenAI·Goodfire 같은 해외 조직에 몰려 있다.
+            아래는 학회, 국내 연구실, 채용 시장, 산업계를 같은 날(2026-12-16) 조사한 수치와 그 출처다.
+        </p>
+        <div class="sectnav"><a href="#summary">결론</a> <a href="#ideas">연구 제안</a> <a href="#venues">학회</a> <a href="#trend">추세</a> <a href="#labs">국내 연구실</a> <a href="#jobs">채용</a> <a href="#industry">산업</a> <a href="#methods">방법</a></div>
+    </div>
+    <div class="container">
+        <div class="toc">
+
+            <div class="date first-child">Summary</div>
+            <section class="block" id="summary">
+                <h3>한눈에 보는 결론</h3>
+                <div class="byline">Findings · 2026-12-16 기준</div>
+                <div class="body">
+<ul class="keys">
+<li><b>학회</b> — 2026년 accepted paper 61,541편(목록의 35개 학회) 중 제목 기준 Interpretability(Core)는 1,148편, 1.87%. 비율은 <b>NLP 2.85%</b> &gt; ML 2.16% &gt; Vision 1.21% &gt; Others 1.11%, 편수는 ML이 가장 많다(NeurIPS 206, ICML 156, EMNLP 102, ICLR 100).</li>
+<li><b>성장</b> — arXiv 제목·초록에 &ldquo;mechanistic interpretability&rdquo;가 들어간 논문은 2022년 11편에서 2026년 533편, &ldquo;sparse autoencoder&rdquo;는 2023년 11편에서 641편. 고전적 XAI 용어는 2025년을 정점으로 줄었다.</li>
+<li><b>국내 연구</b> — OpenAlex 기준 2023–26년 Core 용어 논문에서 한국은 301편으로 국가 6위, 기관은 KAIST 49 · SNU 45 · Yonsei 23 · Korea Univ 18 순.</li>
+<li><b>국내 연구실</b> — 8개 대학 중 확인된 해석 연구실은 KAIST 8 · SNU 7 · Yonsei 5 · Korea Univ 3 · POSTECH 2 · GIST 1 · UNIST 1 · DGIST 0(XAI 중심 2). 대표적으로 KAIST 최재식(SAIL)·주재걸(DAVIAN), Yonsei 김재형(ML3)·황성재(MICV), SNU 곽노준(MIPAL)·윤성로(DSAIL)·이원종 연구실이 있다.</li>
+<li><b>국내 채용</b> — Wanted에서 mechanistic interpretability를 직무로 하는 공고는 0건. 가까운 일은 AI 보안·가드레일·레드팀(7개사 10건)과 XAI(SHAP 등) 정도다.</li>
+<li><b>해외 채용</b> — 80,000 Hours 직무 게시판의 AI safety &amp; policy 직무 720건 중 연구직 281건, &ldquo;interpretability&rdquo; 29건. 해석 연구자는 Anthropic, Google DeepMind, OpenAI, Goodfire, Transluce로 가장 많이 간다.</li>
+<li><b>산업</b> — 해석 전문 스타트업 Goodfire가 2025–26년 세 번의 라운드로 $400M을 공개 조달했다(시리즈 B 기준 기업가치 $1.25B). 국내 기업은 전담 해석 팀 없이 거버넌스·가드레일·평가 중심이다.</li>
+</ul></div>
+            </section>
+
+            <div class="date">Directions</div>
+            <section class="block" id="ideas">
+                <h3>이 기술들로 해 볼 만한 연구</h3>
+                <div class="byline">Research ideas · 데이터에서 출발한 제안</div>
+                <div class="body">
+<p>아래 제안은 이 페이지의 수치에서 출발한 판단이다. 학회 비중, 국내 수요, 공개 모델 현황을 함께 놓고 &ldquo;지금 한국에서 하기에 경쟁력이 있는 주제&rdquo;를 골랐다.</p>
+<ol class="ideas">
+<li><b>한국어·다국어 LLM의 Feature 해부.</b> SAE나 Transcoder를 EXAONE, Kanana 같은 공개 한국어 모델에 학습시켜 한국어 전용 Feature와 언어 공유 Feature를 나눈다. Hugging Face에 EXAONE 계열만 50개 저장소가 있지만 이를 해석한 공개 연구는 드물다. 사이트의 <a href="../../2026/sparse-autoencoders/index.html">SAE</a>, <a href="../../2026/crosscoders/index.html">CrossCoder</a> 글이 바로 쓰이는 주제다.</li>
+<li><b>Probe 기반 한국어 안전 모니터.</b> 국내 채용 수요가 가장 많은 곳은 가드레일·탈옥 탐지·AI 보안이다. 활성화에 붙인 선형 Probe로 한국어 탈옥, 개인정보, 환각을 싸게 잡는 모니터는 연구(EMNLP·ACL)와 취업(가드레일·AI 보안 팀)이 겹치는 지점이다. Goodfire의 PII Probe 사례가 산업 쪽 선례다.</li>
+<li><b>Post-Training이 바꾼 것을 Model Diffing으로.</b> 같은 베이스에서 나온 SFT/RL 모델을 CrossCoder로 비교해 Post-Training이 만든 Feature를 찾는다. <a href="../../2026/deepseek-v4-post-training/index.html">LLM Part 5</a>와 <a href="../../2026/crosscoders/index.html">CrossCoder</a> 글을 잇는 주제이며, 국내에서 RLHF·DPO 직무 공고가 23건으로 수요가 확인된다.</li>
+<li><b>AI 기본법 제34조 &ldquo;설명 방안&rdquo;의 기술적 기준.</b> 2026-01-22 시행된 AI 기본법은 고영향 AI에 설명 방안을 요구한다. Attribution Graph나 Lens가 내놓는 설명이 실제로 충실한지(faithfulness) 측정하는 연구는 정책 수요와 직접 닿는다.</li>
+<li><b>추론 모델의 Chain-of-Thought 감시.</b> CoT monitoring 논문은 arXiv에서 2025년 23편, 2026년 74편으로 빠르게 늘었고 OpenAI·Anthropic 채용 공고에도 직무명으로 등장한다. Attribution Graph로 CoT가 실제 계산을 반영하는지 확인하는 방향이다.</li>
+</ol>
+<p class="muted">제출처는 아래 학회 통계를 따르면 NLP 계열(EMNLP·ACL와 Findings, BlackboxNLP 워크숍)이 비율상 가장 유리하고, 방법론 중심이면 ML 3대 학회(NeurIPS·ICML·ICLR)가 편수상 가장 크다.</p></div>
+            </section>
+
+            <div class="date">Venues</div>
+            <section class="block" id="venues">
+                <h3>해석 연구는 어느 학회로 가는가</h3>
+                <div class="byline">NLP · ML · Vision · Others · 2026 accepted papers</div>
+                <div class="body">
+<p>Pusnow의 &ldquo;CS 분야 우수 학술대회 목록&rdquo;에 있는 AI 관련 학회의 <b>2026년 accepted paper</b>를 모두 모아, 제목에 해석 관련 용어가 들어간 논문을 셌다. <b>Core</b>는 mechanistic·SAE·probing·steering·circuit·patching·lens 등, <b>MI-narrow</b>는 그중 일반어인 interpretab*·probe만으로 걸린 것을 뺀 값이다.</p>
+<h4>분야별 비율 (Core / 전체)</h4>
+<div class="bars"><div class="bar"><div class="bl">NLP</div><div class="bt"><i style="width:58.0%;background:var(--color-clay)"></i><b>2.85%</b><span>Core 364 / 12,759편 · MI-narrow 149</span></div></div><div class="bar"><div class="bl">ML</div><div class="bt"><i style="width:44.0%;background:var(--color-clay)"></i><b>2.16%</b><span>Core 478 / 22,167편 · MI-narrow 227</span></div></div><div class="bar"><div class="bl">Vision</div><div class="bt"><i style="width:24.6%;background:var(--color-clay)"></i><b>1.21%</b><span>Core 131 / 10,791편 · MI-narrow 26</span></div></div><div class="bar"><div class="bl">Others</div><div class="bt"><i style="width:22.6%;background:var(--color-clay)"></i><b>1.11%</b><span>Core 175 / 15,824편 · MI-narrow 41</span></div></div></div>
+<p class="note">Core 키워드 가운데 mechanistic 계열(MI-narrow 키워드) 비중: NLP 41% · ML 46% · Vision 20% · Others 23%. Vision·Others의 &ldquo;interpretable&rdquo;은 설계부터 해석 가능한 모델(의료 영상 등)인 경우가 많다.</p>
+<h4>편수 상위 학회</h4>
+<div class="bars"><div class="bar"><div class="bl">NeurIPS 2026 (Main + E&amp;D + Position)</div><div class="bt"><i style="width:58.0%;background:var(--color-slate-dark)"></i><b>206</b><span>/ 9,002편 · 2.29% · ML</span></div></div><div class="bar"><div class="bl">ICML 2026</div><div class="bt"><i style="width:43.9%;background:var(--color-slate-dark)"></i><b>156</b><span>/ 6,582편 · 2.37% · ML</span></div></div><div class="bar"><div class="bl">EMNLP 2026 (main)</div><div class="bt"><i style="width:28.7%;background:var(--color-slate-dark)"></i><b>102</b><span>/ 2,704편 · 3.77% · NLP</span></div></div><div class="bar"><div class="bl">ICLR 2026</div><div class="bt"><i style="width:28.2%;background:var(--color-slate-dark)"></i><b>100</b><span>/ 5,468편 · 1.83% · ML</span></div></div><div class="bar"><div class="bl">Findings of EMNLP 2026</div><div class="bt"><i style="width:24.5%;background:var(--color-slate-dark)"></i><b>87</b><span>/ 2,478편 · 3.51% · NLP</span></div></div><div class="bar"><div class="bl">ACL 2026 (main, long+short)</div><div class="bt"><i style="width:17.7%;background:var(--color-slate-dark)"></i><b>63</b><span>/ 2,296편 · 2.74% · NLP</span></div></div><div class="bar"><div class="bl">AAAI 2026</div><div class="bt"><i style="width:16.3%;background:var(--color-slate-dark)"></i><b>58</b><span>/ 4,436편 · 1.31% · Others</span></div></div><div class="bar"><div class="bl">Findings of ACL 2026</div><div class="bt"><i style="width:13.2%;background:var(--color-slate-dark)"></i><b>47</b><span>/ 2,163편 · 2.17% · NLP</span></div></div><div class="bar"><div class="bl">ECCV 2026</div><div class="bt"><i style="width:10.4%;background:var(--color-slate-dark)"></i><b>37</b><span>/ 2,834편 · 1.31% · Vision</span></div></div><div class="bar"><div class="bl">MICCAI 2026</div><div class="bt"><i style="width:9.9%;background:var(--color-slate-dark)"></i><b>35</b><span>/ 1,165편 · 3.00% · Vision</span></div></div><div class="bar"><div class="bl">CVPR 2026</div><div class="bt"><i style="width:8.2%;background:var(--color-slate-dark)"></i><b>29</b><span>/ 4,042편 · 0.72% · Vision</span></div></div><div class="bar"><div class="bl">InterSpeech 2026</div><div class="bt"><i style="width:7.3%;background:var(--color-slate-dark)"></i><b>26</b><span>/ 1,328편 · 1.96% · NLP</span></div></div></div>
+<h4>비율 상위 학회 (전체 300편 이상)</h4>
+<div class="bars"><div class="bar"><div class="bl">EMNLP 2026 (main)</div><div class="bt"><i style="width:58.0%;background:var(--color-book-cloth)"></i><b>3.77%</b><span>102 / 2,704 · NLP</span></div></div><div class="bar"><div class="bl">Findings of EMNLP 2026</div><div class="bt"><i style="width:54.0%;background:var(--color-book-cloth)"></i><b>3.51%</b><span>87 / 2,478 · NLP</span></div></div><div class="bar"><div class="bl">Findings of EACL 2026</div><div class="bt"><i style="width:52.2%;background:var(--color-book-cloth)"></i><b>3.39%</b><span>12 / 354 · NLP</span></div></div><div class="bar"><div class="bl">EACL 2026 (main, long+short)</div><div class="bt"><i style="width:48.5%;background:var(--color-book-cloth)"></i><b>3.15%</b><span>14 / 445 · NLP</span></div></div><div class="bar"><div class="bl">UAI 2026</div><div class="bt"><i style="width:46.6%;background:var(--color-book-cloth)"></i><b>3.03%</b><span>10 / 330 · ML</span></div></div><div class="bar"><div class="bl">MICCAI 2026</div><div class="bt"><i style="width:46.2%;background:var(--color-book-cloth)"></i><b>3.00%</b><span>35 / 1,165 · Vision</span></div></div><div class="bar"><div class="bl">ACL 2026 (main, long+short)</div><div class="bt"><i style="width:42.2%;background:var(--color-book-cloth)"></i><b>2.74%</b><span>63 / 2,296 · NLP</span></div></div><div class="bar"><div class="bl">ICML 2026</div><div class="bt"><i style="width:36.5%;background:var(--color-book-cloth)"></i><b>2.37%</b><span>156 / 6,582 · ML</span></div></div><div class="bar"><div class="bl">NeurIPS 2026 (Main + E&amp;D + Position)</div><div class="bt"><i style="width:35.2%;background:var(--color-book-cloth)"></i><b>2.29%</b><span>206 / 9,002 · ML</span></div></div><div class="bar"><div class="bl">Findings of ACL 2026</div><div class="bt"><i style="width:33.4%;background:var(--color-book-cloth)"></i><b>2.17%</b><span>47 / 2,163 · NLP</span></div></div><div class="bar"><div class="bl">InterSpeech 2026</div><div class="bt"><i style="width:30.2%;background:var(--color-book-cloth)"></i><b>1.96%</b><span>26 / 1,328 · NLP</span></div></div><div class="bar"><div class="bl">ICLR 2026</div><div class="bt"><i style="width:28.2%;background:var(--color-book-cloth)"></i><b>1.83%</b><span>100 / 5,468 · ML</span></div></div></div>
+<p class="note">참고로 목록에 없는 전문 워크숍 BlackboxNLP 2026(EMNLP 동반)은 18 / 74편, 약 24.32%가 Core다.</p>
+<h4>어떤 기법이 많이 쓰이나 (Core 제목 키워드)</h4>
+<div class="bars"><div class="bar"><div class="bl">interpretab*</div><div class="bt"><i style="width:58.0%;background:var(--color-cloud-dark)"></i><b>487</b></div></div><div class="bar"><div class="bl">probe / probing</div><div class="bt"><i style="width:35.6%;background:var(--color-cloud-dark)"></i><b>299</b></div></div><div class="bar"><div class="bl">SAE · dictionary learning · transcoder/crosscoder</div><div class="bt"><i style="width:15.8%;background:var(--color-cloud-dark)"></i><b>133</b></div></div><div class="bar"><div class="bl">mechanistic</div><div class="bt"><i style="width:15.6%;background:var(--color-cloud-dark)"></i><b>131</b></div></div><div class="bar"><div class="bl">steering</div><div class="bt"><i style="width:8.8%;background:var(--color-cloud-dark)"></i><b>74</b></div></div><div class="bar"><div class="bl">circuit(s)</div><div class="bt"><i style="width:6.4%;background:var(--color-cloud-dark)"></i><b>54</b></div></div><div class="bar"><div class="bl">SAE(약어)</div><div class="bt"><i style="width:3.9%;background:var(--color-cloud-dark)"></i><b>33</b></div></div><div class="bar"><div class="bl">superposition · polysemantic</div><div class="bt"><i style="width:2.5%;background:var(--color-cloud-dark)"></i><b>21</b></div></div><div class="bar"><div class="bl">activation/path patching · causal tracing</div><div class="bt"><i style="width:1.8%;background:var(--color-cloud-dark)"></i><b>15</b></div></div><div class="bar"><div class="bl">feature attribution</div><div class="bt"><i style="width:1.4%;background:var(--color-cloud-dark)"></i><b>12</b></div></div><div class="bar"><div class="bl">attribution graph · induction head</div><div class="bt"><i style="width:0.7%;background:var(--color-cloud-dark)"></i><b>6</b></div></div></div>
+<details><summary>전체 학회 표 (35개 측정)</summary>
+<div class="scroll"><table class=""><thead><tr><th>분야</th><th>학회</th><th>전체</th><th>Core</th><th>Core 비율</th><th>Broad</th><th>MI-narrow</th><th>출처</th></tr></thead><tbody><tr><td>NLP</td><td>EMNLP 2026 (main)</td><td>2,704</td><td>102</td><td>3.77%</td><td>114</td><td>52</td><td><a href="https://aclanthology.org/events/emnlp-2026/">링크</a></td></tr><tr><td>NLP</td><td>Findings of EMNLP 2026</td><td>2,478</td><td>87</td><td>3.51%</td><td>95</td><td>38</td><td><a href="https://aclanthology.org/events/emnlp-2026/">링크</a></td></tr><tr><td>NLP</td><td>ACL 2026 (main, long+short)</td><td>2,296</td><td>63</td><td>2.74%</td><td>77</td><td>19</td><td><a href="https://aclanthology.org/events/acl-2026/">링크</a></td></tr><tr><td>NLP</td><td>Findings of ACL 2026</td><td>2,163</td><td>47</td><td>2.17%</td><td>65</td><td>20</td><td><a href="https://aclanthology.org/events/acl-2026/">링크</a></td></tr><tr><td>NLP</td><td>InterSpeech 2026</td><td>1,328</td><td>26</td><td>1.96%</td><td>33</td><td>4</td><td><a href="https://api.crossref.org/works?filter=container-title:Interspeech%202026">링크</a></td></tr><tr><td>NLP</td><td>EACL 2026 (main, long+short)</td><td>445</td><td>14</td><td>3.15%</td><td>15</td><td>6</td><td><a href="https://aclanthology.org/events/eacl-2026/">링크</a></td></tr><tr><td>NLP</td><td>Findings of EACL 2026</td><td>354</td><td>12</td><td>3.39%</td><td>15</td><td>7</td><td><a href="https://aclanthology.org/events/eacl-2026/">링크</a></td></tr><tr><td>NLP</td><td>LREC 2026 (main)</td><td>944</td><td>11</td><td>1.17%</td><td>15</td><td>1</td><td><a href="https://aclanthology.org/events/lrec-2026/">링크</a></td></tr><tr><td>NLP</td><td>CoNLL 2026</td><td>47</td><td>2</td><td>4.26%</td><td>2</td><td>2</td><td><a href="https://aclanthology.org/events/conll-2026/">링크</a></td></tr><tr><td>ML</td><td>NeurIPS 2026 (Main + E&amp;D + Position)</td><td>9,002</td><td>206</td><td>2.29%</td><td>230</td><td>105</td><td><a href="https://neurips.cc/static/virtual/data/neurips-2026-orals-posters.json">링크</a></td></tr><tr><td>ML</td><td>ICML 2026</td><td>6,582</td><td>156</td><td>2.37%</td><td>176</td><td>70</td><td><a href="https://icml.cc/static/virtual/data/icml-2026-orals-posters.json">링크</a></td></tr><tr><td>ML</td><td>ICLR 2026</td><td>5,468</td><td>100</td><td>1.83%</td><td>127</td><td>48</td><td><a href="https://iclr.cc/static/virtual/data/iclr-2026-orals-posters.json">링크</a></td></tr><tr><td>ML</td><td>UAI 2026</td><td>330</td><td>10</td><td>3.03%</td><td>11</td><td>3</td><td><a href="https://proceedings.mlr.press/v337/">링크</a></td></tr><tr><td>ML</td><td>AISTATS 2026</td><td>588</td><td>5</td><td>0.85%</td><td>7</td><td>1</td><td><a href="https://proceedings.mlr.press/v300/">링크</a></td></tr><tr><td>ML</td><td>COLT 2026</td><td>197</td><td>1</td><td>0.51%</td><td>1</td><td>0</td><td><a href="https://proceedings.mlr.press/v336/">링크</a></td></tr><tr><td>Vision</td><td>ECCV 2026</td><td>2,834</td><td>37</td><td>1.31%</td><td>45</td><td>12</td><td><a href="https://eccv.ecva.net/static/virtual/data/eccv-2026-orals-posters.json">링크</a></td></tr><tr><td>Vision</td><td>MICCAI 2026</td><td>1,165</td><td>35</td><td>3.00%</td><td>42</td><td>3</td><td><a href="https://api.crossref.org/works?filter=container-title:Medical%20Image%20Computing%20and%20Computer%20Assisted%20Intervention%20%E2%80%93%20MICCAI%202026">링크</a></td></tr><tr><td>Vision</td><td>CVPR 2026</td><td>4,042</td><td>29</td><td>0.72%</td><td>40</td><td>5</td><td><a href="https://openaccess.thecvf.com/CVPR2026?day=all">링크</a></td></tr><tr><td>Vision</td><td>ACM MM 2026</td><td>1,919</td><td>22</td><td>1.15%</td><td>44</td><td>4</td><td><a href="https://api.crossref.org/works?filter=container-title:Proceedings%20of%20the%2034th%20ACM%20International%20Conference%20on%20Multimedia">링크</a></td></tr><tr><td>Vision</td><td>WACV 2026</td><td>831</td><td>8</td><td>0.96%</td><td>17</td><td>2</td><td><a href="https://openaccess.thecvf.com/WACV2026?day=all">링크</a></td></tr><tr><td>Others</td><td>AAAI 2026</td><td>4,436</td><td>58</td><td>1.31%</td><td>97</td><td>21</td><td><a href="https://api.crossref.org/journals/2374-3468/works?filter=from-pub-date:2026-01-01">링크</a></td></tr><tr><td>Others</td><td>KDD 2026</td><td>1,476</td><td>26</td><td>1.76%</td><td>35</td><td>5</td><td><a href="https://api.crossref.org/works?filter=container-title:Proceedings%20of%20the%2032nd%20ACM%20SIGKDD%20Conference%20on%20Knowledge%20Discovery%20and%20Data%20Mining%20V.1">링크</a></td></tr><tr><td>Others</td><td>CIKM 2026</td><td>1,081</td><td>15</td><td>1.39%</td><td>27</td><td>4</td><td><a href="https://api.crossref.org/works?filter=container-title:Proceedings%20of%20the%2035th%20ACM%20International%20Conference%20on%20Information%20and%20Knowledge%20Management">링크</a></td></tr><tr><td>Others</td><td>CHI 2026</td><td>1,702</td><td>14</td><td>0.82%</td><td>22</td><td>0</td><td><a href="https://api.crossref.org/works?filter=container-title:Proceedings%20of%20the%202026%20CHI%20Conference%20on%20Human%20Factors%20in%20Computing%20Systems">링크</a></td></tr><tr><td>Others</td><td>IJCAI 2026</td><td>834</td><td>13</td><td>1.56%</td><td>16</td><td>2</td><td><a href="https://www.ijcai.org/proceedings/2026/">링크</a></td></tr><tr><td>Others</td><td>SIGIR 2026</td><td>686</td><td>8</td><td>1.17%</td><td>13</td><td>1</td><td><a href="https://api.crossref.org/works?filter=container-title:Proceedings%20of%20the%2049th%20International%20ACM%20SIGIR%20Conference%20on%20Research%20and%20Development%20in%20Information%20Retrieval">링크</a></td></tr><tr><td>Others</td><td>WWW 2026</td><td>724</td><td>8</td><td>1.10%</td><td>16</td><td>0</td><td><a href="https://api.crossref.org/works?filter=container-title:Proceedings%20of%20the%20ACM%20Web%20Conference%202026">링크</a></td></tr><tr><td>Others</td><td>ICRA 2026</td><td>1,882</td><td>6</td><td>0.32%</td><td>11</td><td>0</td><td><a href="https://api.crossref.org/works?filter=container-title:2026%20IEEE%20International%20Conference%20on%20Robotics%20and%20Automation%20(ICRA)">링크</a></td></tr><tr><td>Others</td><td>PAKDD 2026</td><td>184</td><td>6</td><td>3.26%</td><td>12</td><td>1</td><td><a href="https://api.crossref.org/works?filter=container-title:Advances%20in%20Knowledge%20Discovery%20and%20Data%20Mining,from-pub-date:2026-01-01,until-pub-date:2026-12-31">링크</a></td></tr><tr><td>Others</td><td>RecSys 2026</td><td>284</td><td>5</td><td>1.76%</td><td>12</td><td>2</td><td><a href="https://api.crossref.org/works?filter=container-title:Proceedings%20of%20the%2020th%20ACM%20Conference%20on%20Recommender%20Systems">링크</a></td></tr><tr><td>Others</td><td>ECML PKDD 2026 (Research Track)</td><td>276</td><td>5</td><td>1.81%</td><td>13</td><td>2</td><td><a href="https://api.crossref.org/works?filter=container-title:Machine%20Learning%20and%20Knowledge%20Discovery%20in%20Databases.%20Research%20Track,from-pub-date:2026-01-01,until-pub-date:2026-12-31">링크</a></td></tr><tr><td>Others</td><td>IROS 2026</td><td>1,592</td><td>4</td><td>0.25%</td><td>5</td><td>0</td><td><a href="https://api.crossref.org/works?filter=container-title:2026%20IEEE/RSJ%20International%20Conference%20on%20Intelligent%20Robots%20and%20Systems%20(IROS)">링크</a></td></tr><tr><td>Others</td><td>AIED 2026</td><td>397</td><td>4</td><td>1.01%</td><td>8</td><td>2</td><td><a href="https://api.crossref.org/works?filter=container-title:Artificial%20Intelligence%20in%20Education,from-pub-date:2026-01-01,until-pub-date:2026-12-31">링크</a></td></tr><tr><td>Others</td><td>WSDM 2026</td><td>216</td><td>2</td><td>0.93%</td><td>7</td><td>0</td><td><a href="https://api.crossref.org/works?filter=container-title:Proceedings%20of%20the%20Nineteenth%20ACM%20International%20Conference%20on%20Web%20Search%20and%20Data%20Mining">링크</a></td></tr><tr><td>Others</td><td>SDM 2026</td><td>54</td><td>1</td><td>1.85%</td><td>1</td><td>1</td><td><a href="https://api.crossref.org/works?filter=container-title:Proceedings%20of%20the%202026%20SIAM%20International%20Conference%20on%20Data%20Mining%20(SDM)">링크</a></td></tr></tbody></table></div>
+<p class="note">측정하지 못한 학회: NAACL 2026 (NO 2026 EDITION), NAACL Findings 2026 (NO 2026 EDITION (no NAACL 2026)), COLING 2026 (NO 2026 EDITION), ICASSP 2026 (NOT MEASURED), ASRU (NO 2026 EDITION expected (biennial, odd years; Crossref shows ASRU 2025) - not separately verified), ICCV 2026 (NO 2026 EDITION), BMVC 2026 (NOT MEASURED (not attempted; low priority)), ACCV 2026 (NOT MEASURED), ICDM 2026 (NOT MEASURED), CoRL 2026 (NOT MEASURED), RSS 2026 (NOT MEASURED (not attempted; low priority)), AAMAS 2026 (NOT MEASURED (not attempted; Crossref query matched the journal, not the proceedings)), CogSci 2026 (NOT MEASURED (not attempted; low priority)).</p>
+</details></div>
+            </section>
+
+            <div class="date">Trend</div>
+            <section class="block" id="trend">
+                <h3>얼마나 빠르게 커지고 있나</h3>
+                <div class="byline">arXiv · OpenAlex</div>
+                <div class="body">
+<p>arXiv 제목·초록 검색 결과의 연도별 편수다(2026년은 12월 16일까지). 전체 투고 수 증가분을 빼도 &ldquo;mechanistic interpretability&rdquo;는 1만 편당 0.59편(2022)에서 14.1편(2026)으로 약 24배가 됐다.</p>
+<div class="trends">
+<div class="tr"><div class="tl">Mechanistic interpretability</div><div class="bars"><div class="bar"><div class="bl">2021</div><div class="bt"><i style="width:0.4%;background:var(--color-clay)"></i><b>4</b></div></div><div class="bar"><div class="bl">2022</div><div class="bt"><i style="width:1.2%;background:var(--color-clay)"></i><b>11</b></div></div><div class="bar"><div class="bl">2023</div><div class="bt"><i style="width:4.6%;background:var(--color-clay)"></i><b>42</b></div></div><div class="bar"><div class="bl">2024</div><div class="bt"><i style="width:12.0%;background:var(--color-clay)"></i><b>110</b></div></div><div class="bar"><div class="bl">2025</div><div class="bt"><i style="width:32.6%;background:var(--color-clay)"></i><b>300</b></div></div><div class="bar"><div class="bl">2026</div><div class="bt"><i style="width:58.0%;background:var(--color-clay)"></i><b>533</b><span>2026은 12/16까지</span></div></div></div></div>
+<div class="tr"><div class="tl">Sparse autoencoder</div><div class="bars"><div class="bar"><div class="bl">2021</div><div class="bt"><i style="width:0.4%;background:var(--color-slate-dark)"></i><b>4</b></div></div><div class="bar"><div class="bl">2022</div><div class="bt"><i style="width:0.5%;background:var(--color-slate-dark)"></i><b>5</b></div></div><div class="bar"><div class="bl">2023</div><div class="bt"><i style="width:1.0%;background:var(--color-slate-dark)"></i><b>11</b></div></div><div class="bar"><div class="bl">2024</div><div class="bt"><i style="width:6.9%;background:var(--color-slate-dark)"></i><b>76</b></div></div><div class="bar"><div class="bl">2025</div><div class="bt"><i style="width:29.1%;background:var(--color-slate-dark)"></i><b>322</b></div></div><div class="bar"><div class="bl">2026</div><div class="bt"><i style="width:58.0%;background:var(--color-slate-dark)"></i><b>641</b><span>2026은 12/16까지</span></div></div></div></div>
+<div class="tr"><div class="tl">Activation steering</div><div class="bars"><div class="bar"><div class="bl">2021</div><div class="bt"><i style="width:1.1%;background:var(--color-book-cloth)"></i><b>11</b></div></div><div class="bar"><div class="bl">2022</div><div class="bt"><i style="width:1.4%;background:var(--color-book-cloth)"></i><b>15</b></div></div><div class="bar"><div class="bl">2023</div><div class="bt"><i style="width:2.2%;background:var(--color-book-cloth)"></i><b>23</b></div></div><div class="bar"><div class="bl">2024</div><div class="bt"><i style="width:5.7%;background:var(--color-book-cloth)"></i><b>59</b></div></div><div class="bar"><div class="bl">2025</div><div class="bt"><i style="width:20.2%;background:var(--color-book-cloth)"></i><b>211</b></div></div><div class="bar"><div class="bl">2026</div><div class="bt"><i style="width:58.0%;background:var(--color-book-cloth)"></i><b>605</b><span>2026은 12/16까지</span></div></div></div></div>
+<div class="tr"><div class="tl">Explainable AI · XAI</div><div class="bars"><div class="bar"><div class="bl">2021</div><div class="bt"><i style="width:15.9%;background:var(--color-cloud-dark)"></i><b>261</b></div></div><div class="bar"><div class="bl">2022</div><div class="bt"><i style="width:19.2%;background:var(--color-cloud-dark)"></i><b>316</b></div></div><div class="bar"><div class="bl">2023</div><div class="bt"><i style="width:31.5%;background:var(--color-cloud-dark)"></i><b>517</b></div></div><div class="bar"><div class="bl">2024</div><div class="bt"><i style="width:43.9%;background:var(--color-cloud-dark)"></i><b>722</b></div></div><div class="bar"><div class="bl">2025</div><div class="bt"><i style="width:58.0%;background:var(--color-cloud-dark)"></i><b>953</b></div></div><div class="bar"><div class="bl">2026</div><div class="bt"><i style="width:44.4%;background:var(--color-cloud-dark)"></i><b>729</b><span>2026은 12/16까지</span></div></div></div></div>
+</div>
+<h4>국가별 (OpenAlex, 2023–26, Core 용어)</h4>
+<div class="bars"><div class="bar"><div class="bl">United States</div><div class="bt"><i style="width:58.0%;background:var(--color-cloud-dark)"></i><b>2,164</b></div></div><div class="bar"><div class="bl">China</div><div class="bt"><i style="width:55.9%;background:var(--color-cloud-dark)"></i><b>2,084</b></div></div><div class="bar"><div class="bl">United Kingdom</div><div class="bt"><i style="width:17.0%;background:var(--color-cloud-dark)"></i><b>633</b></div></div><div class="bar"><div class="bl">India</div><div class="bt"><i style="width:15.3%;background:var(--color-cloud-dark)"></i><b>569</b></div></div><div class="bar"><div class="bl">Germany</div><div class="bt"><i style="width:13.6%;background:var(--color-cloud-dark)"></i><b>509</b></div></div><div class="bar"><div class="bl">South Korea</div><div class="bt"><i style="width:8.1%;background:var(--color-cloud-dark)"></i><b>301</b></div></div><div class="bar"><div class="bl">Canada</div><div class="bt"><i style="width:7.9%;background:var(--color-cloud-dark)"></i><b>293</b></div></div><div class="bar"><div class="bl">Italy</div><div class="bt"><i style="width:7.8%;background:var(--color-cloud-dark)"></i><b>292</b></div></div><div class="bar"><div class="bl">Japan</div><div class="bt"><i style="width:6.8%;background:var(--color-cloud-dark)"></i><b>252</b></div></div><div class="bar"><div class="bl">France</div><div class="bt"><i style="width:5.8%;background:var(--color-cloud-dark)"></i><b>216</b></div></div></div>
+<p class="note">한국 소속 저자가 있는 mechanistic interpretability 논문(OpenAlex): 2023년 3 → 2024년 4 → 2025년 11 → 2026년 47편.</p></div>
+            </section>
+
+            <div class="date">Korean labs</div>
+            <section class="block" id="labs">
+                <h3>국내 8개 대학의 해석 연구실</h3>
+                <div class="byline">KAIST · POSTECH · SNU · Yonsei · Korea · GIST · UNIST · DGIST</div>
+                <div class="body"><p>2026 학회 Core 논문 중 8개 대학 소속 저자가 있는 논문을 찾고(ACL 계열은 PDF 첫 페이지 324편을 직접 확인), 그 연구실의 홈페이지와 최근 논문으로 실제 해석 연구를 하는지 확인했다. 순위는 확인된 연구실 수 → 2026 학회 관련 논문 → OpenAlex 2024–26 관련 논문 순으로 정했다.</p><h4>대학별 해석 연구실 수</h4><div class="bars"><div class="bar"><div class="bl">KAIST</div><div class="bt"><i style="width:58.0%;background:var(--color-clay)"></i><b>8</b><span>확신도 높음 3 · 2026 학회 8편 · OpenAlex 34편</span></div></div><div class="bar"><div class="bl">SNU</div><div class="bt"><i style="width:50.8%;background:var(--color-clay)"></i><b>7</b><span>확신도 높음 3 · 2026 학회 5편 · OpenAlex 18편</span></div></div><div class="bar"><div class="bl">Yonsei</div><div class="bt"><i style="width:36.2%;background:var(--color-clay)"></i><b>5</b><span>확신도 높음 3 · 2026 학회 6편 · OpenAlex 14편</span></div></div><div class="bar"><div class="bl">Korea University</div><div class="bt"><i style="width:21.8%;background:var(--color-clay)"></i><b>3</b><span>확신도 높음 0 · 2026 학회 1편 · OpenAlex 5편</span></div></div><div class="bar"><div class="bl">POSTECH</div><div class="bt"><i style="width:14.5%;background:var(--color-clay)"></i><b>2</b><span>확신도 높음 0 · 2026 학회 0편 · OpenAlex 2편</span></div></div><div class="bar"><div class="bl">GIST</div><div class="bt"><i style="width:7.2%;background:var(--color-clay)"></i><b>1</b><span>확신도 높음 0 · 2026 학회 1편 · OpenAlex 1편</span></div></div><div class="bar"><div class="bl">UNIST</div><div class="bt"><i style="width:7.2%;background:var(--color-clay)"></i><b>1</b><span>확신도 높음 0 · 2026 학회 1편 · OpenAlex 2편</span></div></div><div class="bar"><div class="bl">DGIST</div><div class="bt"><i style="width:0.0%;background:var(--color-clay)"></i><b>0</b><span>확신도 높음 0 · 2026 학회 0편 · OpenAlex 2편</span></div></div></div><div class="scroll"><table class=""><thead><tr><th>대학</th><th>Core 연구실(높음)</th><th>XAI 중심</th><th>2026 학회 Core (제목 일치 / 확인)</th><th>OpenAlex 2024–26 (전체 / 확인)</th></tr></thead><tbody><tr><td>KAIST</td><td>8 (3)</td><td>0</td><td>16 / 8</td><td>50 / 34</td></tr><tr><td>SNU</td><td>7 (3)</td><td>0</td><td>10 / 5</td><td>42 / 18</td></tr><tr><td>Yonsei</td><td>5 (3)</td><td>0</td><td>7 / 6</td><td>24 / 14</td></tr><tr><td>Korea University</td><td>3 (0)</td><td>1</td><td>3 / 1</td><td>18 / 5</td></tr><tr><td>POSTECH</td><td>2 (0)</td><td>0</td><td>1 / 0</td><td>4 / 2</td></tr><tr><td>GIST</td><td>1 (0)</td><td>0</td><td>1 / 1</td><td>7 / 1</td></tr><tr><td>UNIST</td><td>1 (0)</td><td>0</td><td>1 / 1</td><td>3 / 2</td></tr><tr><td>DGIST</td><td>0 (0)</td><td>2</td><td>2 / 0</td><td>4 / 2</td></tr></tbody></table></div><h4>대표 연구실</h4><div class="scroll"><table class="stack"><thead><tr><th>대학</th><th>연구실</th><th>PI</th><th>주제</th><th>근거 논문</th><th>확신도</th></tr></thead><tbody><tr><td>KAIST</td><td><a href="https://sailab.kaist.ac.kr/en/about">SAIL - Statistical Artificial Intelligence Lab</a></td><td>Jaesik Choi</td><td>Core + XAI: polysemantic feature interpretation, concept circuits, feature attribution (integrated-gradients family); long-running XAI group</td><td>ECCV 2026 · SPICE: Simple Polysemantic feature Interpretation via Clustering-based Explanations<br>ECCV 2026 · Diffusion Integrated Gradients: Controllable Path Generation for Flexible Feature Attribution<br><a href="https://openreview.net/forum?id=FMRndM4OAk">ICML 2026 · Manifold-Aligned Guided Integrated Gradients for Reliable Feature Attribution</a></td><td>높음</td></tr><tr><td>KAIST</td><td><a href="https://davian.kaist.ac.kr/">DAVIAN Lab</a></td><td>Jaegul Choo</td><td>Core: sparse autoencoders / sparse coding for vision &amp; VLMs, concept discovery; lab research area &#x27;Trustworthy &amp; Interpretable AI&#x27; (12 papers listed)</td><td><a href="https://openalex.org/W4405172833">ICLR 2025 · Sparse Autoencoders Reveal Selective Remapping of Visual Concepts during Adaptation</a><br><a href="https://openalex.org/W7197024402">NeurIPS 2025 · ConceptScope: Characterizing Dataset Bias via Disentangled Visual Concepts</a><br><a href="https://openalex.org/W7134819521">arXiv 2026 · VisualScratchpad: Inference-time Visual Concepts Analysis in Vision Language Models</a></td><td>높음</td></tr><tr><td>KAIST</td><td><a href="https://uilab.kr/">U&amp;I Lab (Users &amp; Information Lab)</a></td><td>Alice Oh</td><td>Core (LLMs): research theme &#x27;Interpreting LLMs&#x27; - chain-of-thought mechanisms, data attribution, cultural bias in representations</td><td><a href="https://aclanthology.org/2026.emnlp-main.2644/">EMNLP 2026 · Beneath the Surface of Chains-of-Thought: A Mechanistic Interpretation of Reasoning Operations in LLMs</a><br><a href="https://openalex.org/W4416243855">arXiv 2025 · CulTrace: Tracing Internal Cultural Reasoning in Large Language Models</a><br><a href="https://openalex.org/W7213613424">arXiv 2026 · The Role of Fine-grained Harm Signals in LLM Safety</a></td><td>높음</td></tr><tr><td>SNU</td><td><a href="https://mipal.snu.ac.kr/">MIPAL - Machine Intelligence &amp; Pattern Analysis Lab</a></td><td>Nojun Kwak</td><td>Core (vision): mechanistic interpretability of image models, causal interpretation of SAE features, effective-receptive-field based interpretation</td><td><a href="https://openalex.org/W4402955035">arXiv 2024 · Decompose the model: Mechanistic interpretability in image models with Generalized Integrated Gradients (GIG)</a><br><a href="https://openalex.org/W4416685138">arXiv 2025 · Causal Interpretation of Sparse Autoencoder Features in Vision</a><br><a href="https://openalex.org/W7158523007">IEEE TPAMI 2026 · From Local to Global to Mechanistic: An iERF-Centered Unified Framework for Interpreting Vision Models</a></td><td>높음</td></tr><tr><td>SNU</td><td><a href="https://data.snu.ac.kr/">DSAIL - Data Science &amp; AI Laboratory</a></td><td>Sungroh Yoon</td><td>Core: SAEs for clinical time-series and VLM hallucination; several members list &#x27;Mechanistic Interpretability&#x27; as research area</td><td><a href="https://openreview.net/forum?id=WSgYALKmGw">NeurIPS 2026 · Temporal Island Sparse Autoencoders for Interpreting Clinical Time-Series Models</a><br><a href="https://openalex.org/W4417293464">WACV 2026 · SAVE: Sparse Autoencoder-Driven Visual Information Enhancement for Mitigating Object Hallucination</a><br><a href="https://openalex.org/W7161309157">ICML 2026 · Diagnosing and Correcting Concept Omission in Multimodal Diffusion Transformers</a></td><td>높음</td></tr><tr><td>SNU</td><td><a href="https://drl.snu.ac.kr/research">Wonjong Rhee&#x27;s lab (drl.snu.ac.kr)</a></td><td>Wonjong Rhee</td><td>Core: attention-head roles in T2I diffusion and LLMs (&#x27;mechanistic view of concept encoding&#x27;), head selection for task embeddings</td><td><a href="https://openalex.org/W4405035765">ICLR 2025 · Cross-Attention Head Position Patterns Can Align with Human Visual Concepts in Text-to-Image Generative Models</a><br><a href="https://openalex.org/W4417271153">Findings of ACL 2026 · Soft Head Selection for Injecting ICL-Derived Task Embeddings</a><br><a href="https://openalex.org/W7169973563">SNU thesis 2026 · 생성 모델의 어텐션 헤드 역할 규명: 텍스트-이미지 확산 모델과 거대 언어 모델</a></td><td>높음</td></tr><tr><td>Yonsei</td><td><a href="https://ml3.yonsei.ac.kr/">ML3 - Machine and Language Learning Lab</a></td><td>Jaehyung Kim</td><td>Core (LLMs): activation steering, massive activations as control knobs, unsupervised feature discovery; &#x27;interpretability&#x27; named in lab mission</td><td><a href="https://openreview.net/forum?id=OpuPBNcQwe">ICLR 2026 · Enhancing Instruction Following of LLMs via Activation Steering with Dynamic Rejection</a><br><a href="https://aclanthology.org/2026.acl-long.1380/">ACL 2026 · Embracing Anisotropy: Turning Massive Activations into Interpretable Control Knobs for Large Language Models</a><br><a href="https://openalex.org/W7163992966">ICML 2026 · Shared Semantics, Divergent Mechanisms: Unsupervised Feature Discovery by Aligning Semantics and Mechanisms (Spotlight)</a></td><td>높음</td></tr><tr><td>Yonsei</td><td><a href="https://micv.yonsei.ac.kr/">MICV Lab</a></td><td>Seong Jae Hwang</td><td>Core (vision/VLM): replacement models for ViTs, attention-head information flow in LVLMs, concept localization in video diffusion</td><td><a href="https://openalex.org/W4415254287">NeurIPS 2025 · Interpreting vision transformers via residual replacement model</a><br><a href="https://micv.yonsei.ac.kr/publication">NeurIPS MI Workshop (spotlight) 2025 · Interpreting Attention Heads for Image-to-Text Information Flow in Large Vision-Language Models</a><br><a href="https://micv.yonsei.ac.kr/publication">CVPR (Highlight) 2026 · Interpretable Motion Attentive Maps: Spatio-Temporally Localizing Concepts in Video Diffusion Transformers</a></td><td>높음</td></tr><tr><td>Yonsei</td><td><a href="https://mlai.yonsei.ac.kr/">MLAI Lab</a></td><td>Kyungwoo Song</td><td>Core: &#x27;Mechanistic Interpretability&#x27; listed as a research topic; dictionary-based interpretability</td><td><a href="https://openreview.net/forum?id=hZQ6hH0lDD">NeurIPS 2026 · Geometry-Adaptive Explainer for Faithful Dictionary-Based Interpretability under Distribution Shift</a></td><td>높음</td></tr><tr><td>KAIST</td><td><a href="https://mm.kaist.ac.kr/">Multimodal AI Lab (MM Lab)</a></td><td>Joon Son Chung</td><td>Core (audio/AV LLMs): mechanistic analysis and probing of audio-visual LLMs; not the lab&#x27;s stated primary focus (speech/vision/ML)</td><td><a href="https://aclanthology.org/2026.emnlp-main.2099/">EMNLP 2026 · Who Wins the Conflict? Mechanistic Interpretability of Text Bias in Audio LLMs</a><br><a href="https://openreview.net/forum?id=nxKRwB1J63">ICML 2026 · Probing Cross-modal Information Hubs in Audio-Visual LLMs</a><br><a href="https://openreview.net/forum?id=xukoeVXJJ9">NeurIPS 2026 · FiTS: Interpretable Spiking Neurons via Frequency Selectivity and Temporal Shaping</a></td><td>중간</td></tr><tr><td>KAIST</td><td><a href="https://sites.google.com/view/cvml-kaist (moved)">CVML Lab</a></td><td>Hyunjung Shim</td><td>Core-adjacent: probing VLM representations, interpretable debiasing; Scholar interests &#x27;AI Safety, Trustworthy AI&#x27; (search snippet)</td><td>ECCV 2026 · Blind to Position, Biased in Language: Probing Mid-Layer Representational Bias in Vision-Language Encoders for Zero-Shot Language-Grounded Spatial Understanding<br><a href="https://openalex.org/W7133214890">CVPR 2026 · Interpretable Debiasing of Vision-Language Models for Social Fairness</a></td><td>중간</td></tr><tr><td>KAIST</td><td><a href="https://stai-lab.org/">STAI - Scalable Trustworthy AI</a></td><td>Seong Joon Oh</td><td>Trustworthy AI/safety; recent steering &amp; layer-localized unlearning work (Core-adjacent)</td><td><a href="https://openalex.org/W7214734177">arXiv 2026 · TULIP: Targeted LLM Unlearning at Layers Identified Per-input</a><br><a href="https://openalex.org/W7164207252">arXiv 2026 · Predicting Future Behaviors in Reasoning Models Enables Better Steering</a></td><td>중간</td></tr><tr><td>KAIST</td><td>연구실명 미확인</td><td>Changick Kim</td><td>Core: localized identity unlearning in MLLMs; co-author of mechanistic audio-LLM paper</td><td><a href="https://openalex.org/W7204911089">Findings (ACL family) 2026 · Where Identity Lives: Localized, Retain-Free Identity Unlearning in Multimodal Large Language Models</a><br><a href="https://aclanthology.org/2026.emnlp-main.2099/">EMNLP 2026 · Who Wins the Conflict? Mechanistic Interpretability of Text Bias in Audio LLMs (co-author)</a></td><td>중간</td></tr><tr><td>KAIST</td><td>연구실명 미확인</td><td>Junmo Kim</td><td>Core: SAE analysis of CLIP</td><td><a href="https://openalex.org/W7220909751">(venue not given in OpenAlex) 2026 · Beyond Semantics: Disentangling Information Scope in Sparse Autoencoders for CLIP</a></td><td>중간</td></tr><tr><td>SNU</td><td><a href="https://snuai.snu.ac.kr/en/snu__professor/%EC%9D%B4%EC%A0%95%EC%9A%B0/">CML Lab (name per korea-ai-labs aggregator)</a></td><td>Jungwoo Lee</td><td>Core: mechanistic circuit identification (one 2026 paper); trustworthy AI among interests (aggregator snippet)</td><td><a href="https://openreview.net/forum?id=C7XxHZycp6">NeurIPS 2026 · Mechanistic Circuit Identification for Controllable Data Generation</a></td><td>중간</td></tr><tr><td>SNU</td><td>Computer Vision Lab</td><td>Bohyung Han</td><td>Core: information-flow analysis in Video LLMs (one paper)</td><td><a href="https://openalex.org/W4415275299">ICLR 2026 · Map the Flow: Revealing Hidden Pathways of Information in VideoLLMs</a></td><td>중간</td></tr><tr><td>SNU</td><td>연구실명 미확인</td><td>Jaesik Park</td><td>Core: probing spatial representations in VLMs (one paper)</td><td>ECCV 2026 · Why Far Looks Up: Probing Spatial Representation in Vision-Language Models</td><td>중간</td></tr><tr><td>SNU</td><td>연구실명 미확인</td><td>Sanghack Lee</td><td>XAI/attribution: decomposing conformal uncertainty via feature attribution</td><td><a href="https://openreview.net/forum?id=lZavBaxJ68">NeurIPS 2026 · Decomposing Conformal Uncertainty: Calibration- and Instance-Driven Feature Attribution</a></td><td>중간</td></tr><tr><td>Yonsei</td><td><a href="https://itml.yonsei.ac.kr/">ITML - Information Theory and Machine Learning Lab</a></td><td>Jy-yong Sohn</td><td>Core: SAE feature analysis across modalities (also task vectors / ICL theory)</td><td><a href="https://openreview.net/forum?id=Ms7zhhKERy">NeurIPS 2026 · Same Concept, Different Directions: Cross-Modal Feature Heterogeneity in Sparse Autoencoders</a></td><td>중간</td></tr><tr><td>Yonsei</td><td><a href="https://toc.yonsei.ac.kr/~emmous/">Theory of Computation Lab</a></td><td>Yo-Sub Han</td><td>Core (preprints): cross-layer transcoders for refusal features; activation interfaces</td><td><a href="https://openalex.org/W7148668747">arXiv 2026 · CRaFT: Circuit-Guided Refusal Feature Selection via Cross-Layer Transcoders</a><br><a href="https://openalex.org/W7202179404">arXiv 2026 · One Adapter Pair per Model: A Universal Activation Interface for Language Models</a></td><td>중간</td></tr><tr><td>Korea University</td><td><a href="https://nlp.korea.ac.kr/">NLP&amp;AI Lab</a></td><td>Heuiseok Lim</td><td>Core (LLMs): SAE-based language-identity editing, hallucination probes</td><td><a href="https://openalex.org/W7166798555">ACL 2026 · LangSAE Editing: Improving Multilingual Information Retrieval via Post-hoc Language Identity Removal</a><br><a href="https://aclanthology.org/2026.emnlp-main.1626/">EMNLP 2026 · The Hallucination Signal Is a Mean Shift: Why Simple Probes Suffice</a></td><td>중간</td></tr><tr><td>Korea University</td><td><a href="https://dmis.korea.ac.kr/">DMIS Lab</a></td><td>Jaewoo Kang</td><td>Core: monosemantic mixture-of-experts architecture; cross-lingual feature transfer (lab focus is biomedical AI)</td><td><a href="https://openalex.org/W4405095101">ICLR 2025 · Monet: Mixture of Monosemantic Experts for Transformers</a><br><a href="https://openalex.org/W7204874362">Findings (ACL family) 2026 · Enhancing Low-Resource Language Reasoning via High-Resource Language Feature Transfer</a></td><td>중간</td></tr><tr><td>Korea University</td><td>연구실명 미확인</td><td>Seong-Whan Lee</td><td>Core: activation interventions conditioned on reasoning state (one paper)</td><td><a href="https://openalex.org/W7224541812">Findings (ACL family) 2026 · Conditioning Activation Interventions on Evolving Reasoning States in Large Language Models</a></td><td>중간</td></tr><tr><td>POSTECH</td><td><a href="https://opt.postech.ac.kr/">Computational Optimization Lab (Lee Optimization Group)</a></td><td>Namhoon Lee</td><td>Core-adjacent (one paper): function-vector / mechanistic-interpretability-based uncertainty decomposition; lab focus is optimization</td><td><a href="https://openalex.org/W7168406723">ACL (oral) 2026 · Quantifying Aleatoric Uncertainty of In-Context Learning for Robust Measure of LLM Prediction Confidence</a></td><td>중간</td></tr><tr><td>POSTECH</td><td><a href="https://nlp.postech.ac.kr/">Natural Language Processing Group</a></td><td>Gary Geunbae Lee</td><td>Core (one paper): steering vectors for dialogue; PI now emeritus</td><td><a href="https://openalex.org/W4412944636">Findings of ACL 2025 · EnSToM: Enhancing Dialogue Systems with Entropy-Scaled Steering Vectors for Topic Maintenance</a></td><td>중간</td></tr><tr><td>GIST</td><td><a href="https://cilab.gist.ac.kr/">CILab - Cognition &amp; Intelligence Lab</a></td><td>Kyung-Joong Kim</td><td>Core (one paper): probing internal representations of autonomous-driving models; lab focus is RL/games/robotics</td><td><a href="https://openreview.net/forum?id=MYtWiWcp1j">NeurIPS 2026 · What Probing Reveals about Autonomous Driving: Linking Internal Prediction Errors to Ego Planning</a></td><td>중간</td></tr><tr><td>UNIST</td><td><a href="https://lait-unist.ai/">LAIT - Laboratory of Advanced Imaging Technology</a></td><td>Jaejun Yoo</td><td>Borderline Core: probing for weight-space learning (lab focus: CV, generative models, representation learning)</td><td><a href="https://openreview.net/forum?id=vfqrmuVULL">ICML 2026 · What Linear Probes Miss: Multi-View Probing for Weight-Space Learning</a></td><td>중간</td></tr></tbody></table></div><p class="note">XAI(설명 가능 AI) 중심 연구실: Korea University Machine Intelligence Laboratory (MILab) (Heung-Il Suk) · DGIST PAC Lab - Privacy and Applied Cryptography Lab (Young-Sik Kim) · DGIST (Jun-Gi Jang group) (Jun-Gi Jang).</p><p class="note">한계: CVPR·WACV·IJCAI 등은 소속을 확인하지 않았고, 제목에 용어가 없는 논문(예: POSTECH 이남훈 교수 연구실의 ACL 2026 oral)은 빠진다. 확신도 &ldquo;중간&rdquo;은 관련 논문이 한두 편뿐인 경우다. Google Scholar는 CAPTCHA 위험으로 쓰지 않았다.</p></div>
+            </section>
+
+            <div class="date">Jobs</div>
+            <section class="block" id="jobs">
+                <h3>채용 시장: 국내와 해외</h3>
+                <div class="byline">Wanted · 80,000 Hours · LinkedIn · Company boards</div>
+                <div class="body">
+<h4>국내 — Wanted</h4>
+<p>Wanted 검색 API로 1,047개 공고 본문을 직접 열어 문구가 실제로 들어 있는지 확인했다.</p>
+<div class="bars"><div class="bar"><div class="bl">mechanistic</div><div class="bt"><i style="width:0.0%;background:var(--color-slate-dark)"></i><b>0</b><span>본문에 단어가 들어간 공고 없음</span></div></div><div class="bar"><div class="bl">sparse autoencoder</div><div class="bt"><i style="width:0.0%;background:var(--color-slate-dark)"></i><b>0</b><span>없음</span></div></div><div class="bar"><div class="bl">Interpretability</div><div class="bt"><i style="width:13.1%;background:var(--color-slate-dark)"></i><b>9</b><span>9건 모두 Anthropic 서울 영업직의 회사 소개 문구</span></div></div><div class="bar"><div class="bl">XAI</div><div class="bt"><i style="width:1.4%;background:var(--color-slate-dark)"></i><b>1</b><span>대부분 회사명 xAI, 실제 XAI 직무 1건</span></div></div><div class="bar"><div class="bl">가드레일</div><div class="bt"><i style="width:24.6%;background:var(--color-slate-dark)"></i><b>17</b><span>대부분 LLM 서비스·보안 가드레일</span></div></div><div class="bar"><div class="bl">Red Team</div><div class="bt"><i style="width:30.4%;background:var(--color-slate-dark)"></i><b>21</b><span>대부분 사이버보안, AI 레드팀은 테이텀 1건</span></div></div><div class="bar"><div class="bl">RLHF</div><div class="bt"><i style="width:33.4%;background:var(--color-slate-dark)"></i><b>23</b><span>Post-Training 직무의 기술 요건(정렬 연구 아님)</span></div></div><div class="bar"><div class="bl">LLM 연구</div><div class="bt"><i style="width:58.0%;background:var(--color-slate-dark)"></i><b>40</b><span>LLM 연구 채용 규모의 참고치</span></div></div></div>
+<h4>왜 AI 보안 직무가 이 표에 있나</h4>
+<p><b>이 공고들은 해석 연구 직무가 아니다.</b> 국내에는 해석을 업무로 내건 공고가 한 건도 없어서, 해석 기법을 실제로 쓸 수 있는 가장 가까운 일자리를 모았다. 연결 고리는 다음과 같다.</p>
+<ul>
+<li><b>하는 일.</b> AI 보안·가드레일 팀은 LLM에 들어오고 나가는 위험한 내용(탈옥 프롬프트, 프롬프트 인젝션, 환각, 개인정보 유출)을 막는다.</li>
+<li><b>지금의 일반적인 방법.</b> 대부분 텍스트만 읽는 별도 분류 모델을 둔다(Kakao Kanana Safeguard, Meta Llama Guard 등). 레드팀은 공격 프롬프트를 만들어 이 방어를 시험한다.</li>
+<li><b>해석 기법이 들어가는 자리.</b> 텍스트 대신 모델 <em>내부 활성화</em>를 읽는 방법이다. 이 사이트의 <a href="../../2026/probes/index.html">Probe 글</a>처럼 활성화에 선형 Probe를 붙이거나 SAE Feature를 탐지기로 쓰면, 답을 생성하는 모델이 이미 계산한 표현을 재사용하므로 따로 큰 분류 모델을 돌리지 않아도 된다. 산업 사례로 Goodfire가 Rakuten과 SAE 기반 PII Probe를 만들었고, 국내 연구로는 고려대 NLP&amp;AI 연구실의 환각 탐지 Probe(EMNLP 2026)가 있다. Steering은 반대로 위험한 방향을 활성화에서 직접 억제하는 방어 수단으로 쓰인다.</li>
+<li><b>실제 공고가 요구하는 것.</b> 대부분은 레드티밍, 평가 데이터셋, 분류 모델 학습이다. 해석 경험을 명시적으로 우대한 곳은 쏘카(에이펙스 모빌리티) 한 곳뿐이다. 그러니 &ldquo;해석을 하는 자리&rdquo;가 아니라 &ldquo;해석 기법이 차별점이 되는 진입로&rdquo;로 읽어야 한다.</li>
+</ul>
+<p>XAI 행은 성격이 다르다. 주로 표 데이터 모델에 SHAP·LIME을 적용해 입력 변수의 기여도를 보는 일로, 모델 내부를 보는 Mechanistic Interpretability와는 거리가 있다.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>회사</th><th>관련 공고</th><th>직무</th><th>분류</th><th>해석 연구와의 관계</th></tr></thead><tbody><tr><td>셀렉트스타</td><td>2</td><td>Security Research Engineer (AI Security), Jr. Security Research Engineer (AI Security)</td><td>AI 안전·보안이 핵심 업무</td><td>LLM 탈옥·레드팀 평가. 해석 기술 요구는 없음, Probe 탐지기를 적용할 수 있는 영역</td></tr><tr><td>인포시즈</td><td>3</td><td>Applied Scientist ML — AI Security; Security Engineer — AI Security; Backend SWE — AI Security Platform</td><td>AI 안전·보안이 핵심 업무</td><td>AI 보안 플랫폼·탐지 모델. 내부 활성화 기반 탐지를 적용할 수 있는 영역</td></tr><tr><td>에임인텔리전스 (AIM Intelligence)</td><td>4</td><td>FDE x2, Robotics SWE, Senior PM</td><td>AI 안전 회사, 비연구직</td><td>AI 보안 회사지만 공고는 비연구직</td></tr><tr><td>튜닙</td><td>1</td><td>멀티모달 에이전트용 AI 가드레일 개발</td><td>AI 안전·보안이 핵심 업무</td><td>가드레일·탈옥 방어. Probe·Steering 기반 방어와 직접 맞닿음</td></tr><tr><td>티냅스</td><td>1</td><td>AI Research Scientist (hallucination / prompt-injection detection)</td><td>AI 안전·보안이 핵심 업무</td><td>환각·프롬프트 인젝션 탐지. 활성화 Probe로 환각을 잡는 연구와 같은 문제</td></tr><tr><td>테이텀</td><td>1</td><td>AI Research Engineer (AI Red Team 기술 연구)</td><td>AI 안전·보안이 핵심 업무</td><td>AI 레드팀. 공격 발견 쪽이라 해석과는 간접적</td></tr><tr><td>쏘카(SOCAR) / 에이펙스 모빌리티</td><td>1</td><td>Applied Research Scientist (safety guardrail model; safety/interpretability preferred)</td><td>AI 안전 핵심 + 해석 경험 우대</td><td>안전 가드레일 판정 모델. 해석 경험을 우대 조건에 명시한 유일한 공고</td></tr><tr><td>에스케이그룹 (SK)</td><td>1</td><td>AI Security 전문가</td><td>AI 안전·보안이 핵심 업무</td><td>AI 보안 전반. 해석 기술 요구는 없음</td></tr><tr><td>액션파워</td><td>1</td><td>AI Researcher (XAI among research topics)</td><td>XAI가 업무에 명시</td><td>연구 주제 중 하나로 XAI를 명시</td></tr><tr><td>그래비티랩스</td><td>1</td><td>ML Research Engineer (해석 가능성)</td><td>XAI가 업무에 명시</td><td>직무명에 해석 가능성을 명시(XAI 성격)</td></tr><tr><td>알티엠 / 웅진씽크빅</td><td>2</td><td>Data Scientist (설명 가능성)</td><td>XAI가 업무에 명시</td><td>설명 가능성(XAI). 모델 내부 분석은 아님</td></tr><tr><td>미스릴 / 에이젠글로벌 / 글로우서울 / 휴톰 / 테크핀레이팅스</td><td>5</td><td>data/ML roles preferring SHAP/LIME/XAI</td><td>XAI 우대</td><td>SHAP·LIME 우대. 입력 기여도 분석</td></tr><tr><td>엔트로픽(Anthropic PBC) Seoul</td><td>10</td><td>GTM/sales/solutions roles (no research)</td><td>회사 소개 문구에만 등장</td><td>영업직. 회사 소개 문구에만 단어가 등장</td></tr><tr><td>업스테이지 / 사이오닉에이아이 / 베링랩 / SK텔레콤 / 기거코리아 / 솔트룩스 etc.</td><td>23</td><td>LLM post-training roles listing RLHF/DPO &#x27;alignment&#x27; as a skill</td><td>Post-Training 의미의 alignment</td><td>RLHF를 Post-Training 기술로 요구. 해석과 무관</td></tr></tbody></table></div>
+<p class="note">Interpretability로 검색되는 12건 중 9건은 Anthropic 서울의 영업·GTM 직무로, 회사 소개 문구에만 단어가 들어 있다. 국내 공고에는 연봉이 공개되지 않는다. 사람인·LinkedIn 한국에서도 interpretability 직무는 0건.</p>
+<h4>해외 — 80,000 Hours · 회사 채용 페이지 · LinkedIn</h4>
+<div class="bars"><div class="bar"><div class="bl">AI safety & policy 전체</div><div class="bt"><i style="width:58.0%;background:var(--color-clay)"></i><b>720</b></div></div><div class="bar"><div class="bl">그중 Research</div><div class="bt"><i style="width:22.6%;background:var(--color-clay)"></i><b>281</b></div></div><div class="bar"><div class="bl">alignment</div><div class="bt"><i style="width:6.2%;background:var(--color-clay)"></i><b>77</b><span>키워드</span></div></div><div class="bar"><div class="bl">red teaming</div><div class="bt"><i style="width:3.5%;background:var(--color-clay)"></i><b>44</b><span>키워드</span></div></div><div class="bar"><div class="bl">interpretability</div><div class="bt"><i style="width:2.3%;background:var(--color-clay)"></i><b>29</b><span>키워드</span></div></div><div class="bar"><div class="bl">mechanistic interpretability</div><div class="bt"><i style="width:0.6%;background:var(--color-clay)"></i><b>7</b><span>키워드</span></div></div></div>
+<p class="note">80,000 Hours 게시판 전체 1,014건 기준. AI safety 직무 지역: 미국 451 · 영국 135 · 아시아 20, 도시: SF Bay 297 · London 109.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>조직</th><th>80k AI safety 직무</th><th>80k interpretability</th><th>자체 채용 페이지</th></tr></thead><tbody><tr><td>Anthropic</td><td>40</td><td>4</td><td>718 total; 3 interp-titled; 16 mention interp; 38 safety-like titles</td></tr><tr><td>OpenAI</td><td>36</td><td>1</td><td>903 total; 1 interp-titled; 5 mention; 47 safety-like titles</td></tr><tr><td>FAR AI</td><td>20</td><td>0</td><td>not measured</td></tr><tr><td>Constellation</td><td>16</td><td>0</td><td>not measured</td></tr><tr><td>Safe AI Netherlands</td><td>16</td><td>0</td><td>not measured</td></tr><tr><td>Google DeepMind</td><td>15</td><td>3</td><td>Google Careers: 4 &#x27;interpretability&#x27; (1 DeepMind), 37 &#x27;AI safety&#x27;</td></tr><tr><td>LawZero</td><td>15</td><td>0</td><td>not measured</td></tr><tr><td>Kairos</td><td>14</td><td>0</td><td>not measured</td></tr><tr><td>Goodfire</td><td>—</td><td>6</td><td>17 open (interpretability company)</td></tr><tr><td>Transluce</td><td>—</td><td>2</td><td>17 open; 6 eng/research; 0 interp-titled</td></tr><tr><td>Tilde Research</td><td>—</td><td>3</td><td>not measured</td></tr><tr><td>Apollo Research</td><td>—</td><td>0</td><td>10 open; 2 mention interp</td></tr><tr><td>METR</td><td>—</td><td>0</td><td>7 open; 0 mention interp</td></tr><tr><td>UK AISI</td><td>—</td><td>0</td><td>10 open; 0 interp-titled</td></tr><tr><td>EleutherAI</td><td>—</td><td>1</td><td>no board found</td></tr></tbody></table></div>
+<h4>해석 연구자는 어디로 가나 (추정)</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>순위</th><th>조직</th><th>근거</th></tr></thead><tbody><tr><td>1</td><td>Anthropic</td><td>7/41 MATS interpretability-focus mentors (largest); 3 interp-titled open roles (only org with a dedicated interp team hiring RS+RE+RM); 4/29 80k &#x27;interpretability&#x27; listings; 2-3 of 12 MATS alumni testimonials; publisher of Transformer Circuits Thread</td></tr><tr><td>2</td><td>Google DeepMind</td><td>2 MATS interp mentors (incl. Neel Nanda); 80k lists &#x27;Research Scientist, Mechanistic Interpretability&#x27; (London) + Frontier Safety &amp; Alignment RS; Google careers 4 &#x27;interpretability&#x27; hits</td></tr><tr><td>3</td><td>OpenAI</td><td>3 MATS interp mentors; &#x27;Researcher, Alignment Interpretability&#x27; ($295K–$500K); 5 postings mention interpretability; 47 safety-like titles</td></tr><tr><td>4</td><td>Goodfire</td><td>interpretability-first startup; 17 open roles; 6/29 80k interp listings (most of any org); 1 MATS mentor (Lee Sharkey)</td></tr><tr><td>5</td><td>Transluce</td><td>3 MATS interp mentors (Steinhardt, Schwettmann, Chowdhury); 17 open roles; 2 80k interp listings</td></tr><tr><td>6</td><td>ARC (Alignment Research Center)</td><td>6 MATS interp-focus mentors (theory-leaning); no postings measured</td></tr><tr><td>7</td><td>Redwood / Timaeus / Simplex / LawZero / Principa</td><td>2-3 MATS interp mentors each; Timaeus &amp; Redwood also in MATS alumni testimonials</td></tr><tr><td>8</td><td>UK AISI / Apollo Research / Tilde / EleutherAI</td><td>UK AISI 1 mentor + alumni testimonial; Apollo founder is MATS alumnus, 2 roles mention interp; Tilde 3 80k interp listings; EleutherAI 1 interp listing</td></tr><tr><td>—</td><td>Korean employers</td><td>No Korean organization found posting a mechanistic-interpretability role (Wanted 0, Saramin 0, LinkedIn KR 0). Closest: 쏘카/에이펙스 (safety/interpretability preferred), AI-security startups (셀렉트스타, 인포시즈, 에임인텔리전스, 튜닙, 티냅스, 테이텀), Korea AISI (via ETRI)</td></tr></tbody></table></div>
+<p class="note">MATS의 Interpretability 멘토 41명 소속, 80k 해석 직무, 회사 채용 페이지를 합친 추정이다. MATS는 졸업생 700명 이상 중 79%가 AI safety·security 분야에서 일한다고 밝힌다.</p>
+<h4>공개된 연봉 범위</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>조직</th><th>직무</th><th>범위</th></tr></thead><tbody><tr><td>Anthropic</td><td>Research Scientist, Interpretability (SF)</td><td>$350,000–$850,000 USD/yr</td></tr><tr><td>Anthropic</td><td>Research Engineer, Interpretability (SF)</td><td>$315,000–$560,000 USD/yr</td></tr><tr><td>Anthropic</td><td>[EOI] Research Manager, Interpretability (SF)</td><td>$350,000–$500,000 USD/yr</td></tr><tr><td>Anthropic</td><td>Research Engineer / Scientist, Alignment (SF)</td><td>$350,000–$500,000 USD/yr</td></tr><tr><td>Anthropic</td><td>Research Engineer / Scientist, Pretraining Alignment (NY/SF)</td><td>$500,000–$850,000 USD/yr</td></tr><tr><td>Anthropic</td><td>[EOI] Research Engineer / Scientist, Alignment (London)</td><td>£260,000–£370,000 GBP/yr</td></tr><tr><td>Anthropic</td><td>ML/Research Engineer, Safeguards (SF)</td><td>$350,000–$500,000 USD/yr</td></tr><tr><td>Anthropic</td><td>Red Team Engineer, Safeguards (SF)</td><td>$320,000–$405,000 USD/yr</td></tr><tr><td>Anthropic</td><td>Anthropic Fellows Program, AI Safety &amp; Security</td><td>4,615 USD/week stipend (or 3,440 GBP / 6,470 CAD / 4,110 EUR) + ~$15k/month compute</td></tr><tr><td>OpenAI</td><td>Researcher, Alignment Interpretability (SF)</td><td>$295K–$500K + equity</td></tr><tr><td>OpenAI</td><td>Researcher, Alignment / Alignment CoT Monitorability (SF)</td><td>$295K–$500K + equity</td></tr><tr><td>OpenAI</td><td>Researcher, Safety Training / Safety Oversight / Multimodal Safety / Misalignment Monitoring Lead / Frontier Risk Mitigations</td><td>$380K–$500K + equity</td></tr><tr><td>OpenAI</td><td>Data Scientist, Safety</td><td>$265K–$380K + equity</td></tr><tr><td>Goodfire</td><td>Member of Technical Staff (Scientist)</td><td>$200,000–$400,000 USD</td></tr><tr><td>Goodfire</td><td>Member of Technical Staff (Engineer)</td><td>$200,000–$500,000 USD</td></tr><tr><td>METR</td><td>Member of Technical Staff, Embedded Assessments</td><td>$402,048–$687,759 USD/yr</td></tr><tr><td>UK AISI</td><td>Research Scientist – Frontier AI Trajectories</td><td>most offers £65,000–£145,000 (base + technical allowance)</td></tr><tr><td>MATS</td><td>Fellowship (10-12 weeks)</td><td>$1,600/week stipend + up to $4,000/week compute (same page elsewhere says $1,250/week and $2k/week compute — inconsistent on page)</td></tr><tr><td>MATS</td><td>Residency (6-24 months)</td><td>$155,000–$285,000/yr + benefits</td></tr><tr><td>Korean postings (Wanted)</td><td>all relevant postings</td><td>not published — Wanted&#x27;s job API has no salary field and none of the inspected Korean AI-safety postings states a figure (not exhaustively checked)</td></tr></tbody></table></div></div>
+            </section>
+
+            <div class="date">Industry</div>
+            <section class="block" id="industry">
+                <h3>산업계의 흐름과 대표 기업</h3>
+                <div class="byline">Frontier labs · Startups · Korea · Policy</div>
+                <div class="body">
+<h4>해외 대표 조직</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>조직</th><th>유형</th><th>내놓은 것</th></tr></thead><tbody><tr><td>Anthropic (Interpretability team)</td><td>frontier lab</td><td>Transformer Circuits Thread (transformer-circuits.pub); attribution graphs (Mar 2025: methods + biology); Natural Language Autoencoders (NLA, 2026); Emotion concepts (2026); Global workspace / Jacobian lens (2026); circuit-tracer (open source, now decoderesear</td></tr><tr><td>OpenAI</td><td>frontier lab</td><td>Language models can explain neurons (2023-05-09); Extracting Concepts from GPT-4 / SAEs (2024-06-06); CoT monitoring: Detecting misbehavior in frontier reasoning models (2025-03-10); Misalignment generalization / persona features (2025-06-18); Sparse circuits </td></tr><tr><td>Google DeepMind (Language Model Interpretability team)</td><td>frontier lab</td><td>Gemma Scope (2024-07-31): hundreds of open SAEs for Gemma 2 2B/9B; Gemma Scope 2 (2025-12-19): SAEs + transcoders for all Gemma 3 sizes 270M-27B; penzai, mishax tooling</td></tr><tr><td>Meta</td><td>big tech</td><td>Captum (PyTorch attribution library, now meta-pytorch/captum); PurpleLlama / Llama Guard (safety classifiers)</td></tr><tr><td>Goodfire</td><td>startup (interpretability)</td><td>Ember platform (SAE-based model access); SAE probes for PII with Rakuten (2025-10); Evo 2 interpretation with Arc Institute (2025-02); Safety/cyber monitors for Kimi K3 / K3.1 Pro (2026-10, 2026-12); Research grants (2026-08-20); Embedded researchers at OpenAI</td></tr><tr><td>Transluce</td><td>nonprofit lab</td><td>Docent; Observatory / neuron descriptions; AI Evaluator Forum (founded &amp; chairs)</td></tr><tr><td>Martian</td><td>startup (LLM routing + interpretability research)</td><td>$1M Martian Interpretability Prize focused on code generation (launched at NeurIPS, Dec 2025); K-Steering interpretability challenge</td></tr><tr><td>Tilde Research</td><td>startup (interpretability + architectures)</td><td>mechanistic interpretability, new architectures, pretraining science</td></tr><tr><td>Guide Labs</td><td>startup (interpretable-by-design models)</td><td>Clarity (introduced 2026-06-03); interpretable foundation models</td></tr><tr><td>Leap Labs</td><td>startup (interpretability for scientific discovery)</td><td>Disco: fits NNs to tabular data then applies interpretability to extract patterns</td></tr><tr><td>World Mechanics</td><td>startup (physical-AI interpretability)</td><td>interpretability tooling for robotics / physical AI models</td></tr><tr><td>Apollo Research</td><td>nonprofit/eval org</td><td>scheming evaluations, anti-scheming training; pilot of embedded evaluations with OpenAI</td></tr><tr><td>EleutherAI</td><td>nonprofit lab</td><td>sparsify (SAEs/transcoders); delphi (auto-interp); lm-evaluation-harness</td></tr><tr><td>FAR.AI</td><td>nonprofit</td><td>AI security research, events, field-building</td></tr><tr><td>METR</td><td>nonprofit eval org</td><td>evaluations of advanced AI agents / loss-of-control risk</td></tr><tr><td>Redwood Research</td><td>nonprofit</td><td>AI control agenda (ICML oral &#x27;AI Control: Improving Risk Despite Intentional Subversion&#x27;)</td></tr><tr><td>NDIF (NSF National Deep Inference Fabric)</td><td>public research infrastructure</td><td>remote access to large-model internals via nnsight</td></tr><tr><td>Neuronpedia</td><td>open platform</td><td>hosts SAEs/transcoders, circuit tracer UI, Gemma Scope 2, NLA, Jacobian lens</td></tr></tbody></table></div>
+<h4>투자 (공개 금액, USD)</h4>
+<div class="bars"><div class="bar"><div class="bl">Goodfire · Series A</div><div class="bt"><i style="width:14.5%;background:var(--color-clay)"></i><b>$50M</b><span>2025-04-17</span></div></div><div class="bar"><div class="bl">Goodfire · Series B</div><div class="bt"><i style="width:43.5%;background:var(--color-clay)"></i><b>$150M</b><span>2026-02-05</span></div></div><div class="bar"><div class="bl">Goodfire · Series C</div><div class="bt"><i style="width:58.0%;background:var(--color-clay)"></i><b>$200M</b><span>2026-12-15</span></div></div><div class="bar"><div class="bl">World Mechanics · Pre-seed</div><div class="bt"><i style="width:8.7%;background:var(--color-clay)"></i><b>$30M</b><span>2026-12-09</span></div></div><div class="bar"><div class="bl">Tilde Research · Seed</div><div class="bt"><i style="width:2.3%;background:var(--color-clay)"></i><b>$8M</b><span>~2025 (announced &#x27;earlier this year&#x27;)</span></div></div><div class="bar"><div class="bl">AIM Intelligence (KR) · Pre-A</div><div class="bt"><i style="width:0.4%;background:var(--color-clay)"></i><b>$1M</b><span>2025-08</span></div></div></div>
+<p class="note">AI safety 전반의 자금 흐름: Coefficient Giving(구 Open Philanthropy)은 기술적 AI safety·보안·인력 양성에 2024년 $168M, 2025년 $351M을 약정했고 2026년은 $1B 이상이 될 것이라고 밝혔다. 영국 AI Security Institute는 연 £66m, 기술 인력 100명 이상.</p>
+<h4>오픈소스 도구 채택 (GitHub stars, 2026-12-16)</h4>
+<div class="bars"><div class="bar"><div class="bl">TransformerLens</div><div class="bt"><i style="width:58.0%;background:var(--color-slate-dark)"></i><b>4,159</b><span>mech-interp library for GPT-style models</span></div></div><div class="bar"><div class="bl">transformer-debugger</div><div class="bt"><i style="width:57.5%;background:var(--color-slate-dark)"></i><b>4,123</b><span>OpenAI TDB</span></div></div><div class="bar"><div class="bl">circuit-tracer</div><div class="bt"><i style="width:41.6%;background:var(--color-slate-dark)"></i><b>2,980</b><span>attribution graphs; redirected from safety-researc</span></div></div><div class="bar"><div class="bl">penzai</div><div class="bt"><i style="width:26.5%;background:var(--color-slate-dark)"></i><b>1,898</b><span>JAX NN inspection</span></div></div><div class="bar"><div class="bl">awesome-llm-interpretability</div><div class="bt"><i style="width:23.2%;background:var(--color-slate-dark)"></i><b>1,663</b><span>curated list</span></div></div><div class="bar"><div class="bl">SAELens</div><div class="bt"><i style="width:22.4%;background:var(--color-slate-dark)"></i><b>1,604</b><span>SAE training/analysis; redirected from jbloomAus/S</span></div></div><div class="bar"><div class="bl">ARENA_materials</div><div class="bt"><i style="width:20.4%;background:var(--color-slate-dark)"></i><b>1,463</b><span>ARENA curriculum; redirected from callummcdougall/</span></div></div><div class="bar"><div class="bl">neuronpedia</div><div class="bt"><i style="width:17.5%;background:var(--color-slate-dark)"></i><b>1,254</b><span>Neuronpedia platform</span></div></div><div class="bar"><div class="bl">nnsight</div><div class="bt"><i style="width:16.5%;background:var(--color-slate-dark)"></i><b>1,186</b><span>NDIF client library</span></div></div><div class="bar"><div class="bl">automated-interpretability</div><div class="bt"><i style="width:15.1%;background:var(--color-slate-dark)"></i><b>1,081</b><span>neuron explanations</span></div></div></div>
+<p class="note">TransformerLens는 2024-05 963 → 2026-12 4,159, circuit-tracer는 2025-05 61 → 2026-12 2,980 (Wayback 스냅샷).</p>
+<h4>국내</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>조직</th><th>활동</th><th>근거</th></tr></thead><tbody><tr><td>NAVER</td><td>AI safety governance + research</td><td>NAVER AI Ethics Principles (2021); NAVER ASF (AI Safety Framework) 2024 (beta; launched 2024-06-17 per news snippets); ASF 2.0 (2026-07-07): scope moved from models to services/users; AI Safety Center created 2026-03 with 3-layer oversight up to the board; NAV</td></tr><tr><td>LG AI Research (EXAONE)</td><td>open models; explainability claimed as a product differentiator</td><td>LGAI-EXAONE Hugging Face org; K-EXAONE 2.0 (2026-07-31) under MSIT sovereign-foundation-model project (blog snippet); LG AI Talk Concert 2026 (2026-09-14): &#x27;safety first&#x27; for robotics; analyst report snippet: &#x27;explainability&#x27; as core competitiveness of Expert </td></tr><tr><td>Samsung (Electronics / Research / SAIT)</td><td>SAE research papers</td><td>&#x27;Universal Sparse Autoencoders: Interpretable Cross-Model Concept Alignment&#x27; (2025, Samsung co-author per OpenAlex); &#x27;Interpretability Transfer from Language to Vision via Sparse Autoencoders&#x27; (2026); &#x27;Soft Head Selection for Injecting ICL-Derived Task Embeddi</td></tr><tr><td>Kakao</td><td>guardrail models</td><td>Kanana Safeguard (3 models: Safeguard 8B, Siren 8B, Prompt 2.1B), open-sourced Apache-2.0 on 2025-05-27 (&#x27;first among Korean companies&#x27; per Kakao)</td></tr><tr><td>SK Telecom</td><td>AI governance</td><td>AI Governance Portal (2025-09-02); first &#x27;AI Governance Report&#x27; (2026-10-26)</td></tr><tr><td>KT</td><td>Responsible AI</td><td>Responsible AI Center (RAIC) 2024; first telco Chief Responsible AI Officer; ASTRI 5 principles; KT Responsible AI Report (2024-10)</td></tr><tr><td>Upstage</td><td>LLM (Solar)</td><td>no safety/interpretability-specific program surfaced in search</td></tr><tr><td>NC AI</td><td>not researched in depth (time)</td><td></td></tr><tr><td>Korea AI Safety Institute (AISI)</td><td>government safety institute (ETRI)</td><td>opened 2024-11-27; statutory basis Art.12 AI Basic Act; 24-org consortium; hosted 2nd Seoul Forum on AI Safety (SFASS 2026) per NAVER report</td></tr><tr><td>ETRI</td><td>XAI trends research; hosts AISI</td><td>ETRI Trends article &#x27;Explainable AI (XAI) technology trends&#x27; (2026-08-03); 5 ETRI-affiliated works on core-interp terms 2023-26 (OpenAlex)</td></tr><tr><td>AIM Intelligence</td><td>AI security/red-teaming startup</td><td>Series A KRW 10bn (2026-04-10); LG Electronics + NAVER D2SF investment (2026-06); COMPASS with BMW accepted at ACL 2026; Microsoft MDASH partner (2026-06); Physical AI Safety Consortium PASC (2026-09)</td></tr><tr><td>Selectstar (DATUMO)</td><td>AI reliability evaluation (Datumo Eval, red-teaming)</td><td>Series B KRW 20.5bn, cumulative KRW 37.9bn (2025-08); Datumo Eval / Datumo Platform</td></tr><tr><td>INEEJI (인이지)</td><td>XAI for manufacturing process AI</td><td>founded 2019 by KAIST Prof. Jaesik Choi; targeting KOSDAQ listing (NH Investment as underwriter; ZDNet 2026-10-08)</td></tr></tbody></table></div>
+<h4>정책 타임라인</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>시점</th><th>지역</th><th>내용</th></tr></thead><tbody><tr><td>2023-11</td><td>UK/US</td><td>UK AI Safety Institute and US AISI created at the AI Safety Summit</td></tr><tr><td>2024-05</td><td>Global</td><td>AI Seoul Summit: leaders agree to form a network of AI Safety Institutes</td></tr><tr><td>2024-08-01</td><td>EU</td><td>EU AI Act (Reg. (EU) 2024/1689) in force</td></tr><tr><td>2024-11-27</td><td>KR</td><td>Korea AI Safety Institute (AI안전연구소) opens at Pangyo Global R&amp;D Center; first director Kim Myung-joo; 24-org &#x27;Korea AI Safety Consortium&#x27; MOU; positioned as &#x27;not a regulator but a partner&#x27;</td></tr><tr><td>2024-05 (plan)</td><td>KR</td><td>Planned budget KRW 10-20bn/year and &gt;=30 staff for Korea AISI (under ETRI)</td></tr><tr><td>2025-01-21</td><td>KR</td><td>AI Basic Act (인공지능 발전과 신뢰 기반 조성 등에 관한 기본법, Act No. 20676) promulgated; effective 1 year after promulgation</td></tr><tr><td>2025 (Aug)</td><td>EU</td><td>AI Act GPAI rules effective</td></tr><tr><td>2025</td><td>UK/US</td><td>UK AISI renamed AI Security Institute; US AISI became CAISI</td></tr><tr><td>2026-01-20</td><td>KR</td><td>AI Basic Act amended (Act No. 21311); main text effective 2026-01-22, some provisions 6 months after promulgation (current consolidated text dated 시행 2026-07-21)</td></tr><tr><td>2026-01-22</td><td>KR</td><td>AI Basic Act takes effect. Art.12 AISI legal basis; Art.31 transparency/notice; Art.32 safety duties for systems above a compute threshold (set by Presidential Decree); Art.34(2) high-impact AI must have an &#x27;explanation </td></tr><tr><td>2026-08</td><td>EU</td><td>AI Act transparency rules take effect</td></tr><tr><td>2026-12-02</td><td>EU</td><td>9th prohibited practice (added by the AI Omnibus) applicable</td></tr><tr><td>2026 (observed)</td><td>US</td><td>nist.gov/caisi now redirects to &#x27;Center for Advancing Innovation and Standards for Super Intelligence (CAISSI)&#x27;; focus on demonstrable cyber/bio/chem risks; joint UK AISI/CAISI Kimi K3 cyber assessment (2026-07-23)</td></tr><tr><td>2027-12-02</td><td>EU</td><td>High-risk AI obligations start (post-Omnibus date)</td></tr><tr><td>2027 (goal)</td><td>Industry</td><td>Anthropic goal: interpretability can reliably detect most model problems by 2027</td></tr></tbody></table></div></div>
+            </section>
+
+            <div class="date">Methods</div>
+            <section class="block" id="methods">
+                <h3>방법과 한계</h3>
+                <div class="byline">Caveats</div>
+                <div class="body">
+<ul>
+<li>학회 통계는 <b>제목만</b> 본 정규식 매칭이다. 설계부터 해석 가능한 모델, HCI의 &ldquo;design probe&rdquo;, 의료 장비 probe 같은 오탐과 제목에 용어가 없는 논문의 누락이 모두 있다. 초록까지 보면 ACL 계열에서 4–6배 많아진다.</li>
+<li>NAACL·COLING(2026년 미개최), ICCV(홀수 해) 등은 2026 판이 없다. ICASSP·ACCV·ICDM·CoRL·BMVC·RSS·AAMAS·CogSci는 측정하지 못했다. AAAI 전체 편수는 추정치다.</li>
+<li>arXiv API 일부 질의가 제한돼 arXiv 편수는 OpenAlex보다 낮게 나온다. 추세 지표로만 읽어야 한다.</li>
+<li>LinkedIn 수치는 비로그인 검색 상위 100건 중 제목 일치 수이고, 일부 투자 금액(Tilde, World Mechanics, AIM Intelligence 세부)은 뉴스 요약 등 2차 출처다.</li>
+<li>모든 조사는 2026-12-16에 로컬 Chrome 브라우저에서 읽기 전용으로 수행했다. 원자료(JSON)마다 출처 URL이 붙어 있다.</li>
+</ul></div>
+            </section>
+
+        </div>
+    </div>
+    <div class="footer">
+        <div class="info">
+            <h2>About</h2>
+            <p>이 페이지는 <a href="../../index.html">Interpretability Thread</a> 학습 노트의 별책이다. 공부한 기법들로 어떤 연구를 할지, 어디에 내고 어디로 갈지 판단하기 위한 자료로 만들었다.</p>
+            <p>수치는 모두 공개 페이지와 API에서 읽은 값이며, 추정치와 2차 출처는 본문에 따로 표시했다.</p>
+        </div>
+    </div>
+</body>
+</html>
