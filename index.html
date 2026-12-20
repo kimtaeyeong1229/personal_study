@@ -70,6 +70,7 @@
             line-height: 1.6em;
             max-width: 520px;
         }
+        .title p a { color: inherit; text-decoration: underline; text-decoration-color: rgba(0, 0, 0, 0.25); text-underline-offset: 2px; }
 
         .container {
             font-family: var(--serif);
@@ -240,6 +241,26 @@
             <b>Model Interpretability</b>는 Probe나 Lens처럼 내부 표현이 <i>무엇을</i> 담고 있는지 읽고 조작하는 접근이고,
             <b>Mechanistic Interpretability</b>는 Circuit, Feature, 인과적 개입으로 모델이 그 답을 <i>어떻게</i> 계산하는지
             가중치와 활성화 수준에서 역설계하는 접근이다. 후자는 Transformer Circuits Thread가 발전시켜 온 기법들을 중심으로 정리했다.
+        </p>
+        <p>
+            <b>OpenAI 시절의 출발점.</b> 그 시작은 2020년 3월 Distill에 실린
+            <a href="https://distill.pub/2020/circuits/zoom-in/"><b>&ldquo;Zoom In: An Introduction to Circuits&rdquo;</b></a>다.
+            Chris Olah를 비롯한 <b>OpenAI 연구자 6명</b>이 쓴 이 글은 이미지 모델 <b>InceptionV1</b>을 대상으로,
+            신경망 가중치 안에 사람이 이해할 수 있는 알고리즘이 들어 있는지 물었다.
+            현미경이 세포생물학을 열었듯, 신경망도 뉴런과 그 연결인 <b>Circuit(회로)</b> 단위로 &ldquo;확대해서&rdquo; 역설계할 수 있다는 것이 핵심 주장이었다.
+        </p>
+        <p>
+            <b>Anthropic으로 옮긴 뒤의 변화.</b> 2021년 Olah가 OpenAI 출신들과 함께 Anthropic을 세우면서 두 가지가 바뀌었다.
+            첫째, 연구 대상이 이미지 모델에서 <b>Transformer 언어 모델</b>로 옮겨 갔고, 질문도 &ldquo;언어 모델을 사람이 읽을 수 있는 프로그램으로 역설계할 수 있는가&rdquo;가 됐다.
+            둘째, Distill이 휴간하면서 독립 사이트 <a href="https://transformer-circuits.pub/"><b>transformer-circuits.pub</b></a>에 연구를 싣기 시작했고,
+            그 첫 글이 2021년 12월의 <a href="2026/circuits-framework/index.html"><b>&ldquo;A Mathematical Framework for Transformer Circuits&rdquo;</b></a>다.
+            이후 연구는 <b>Induction Head</b>, <b>Superposition과 Sparse Autoencoder</b>, <b>CrossCoder</b>, <b>Attribution Graph</b>로 이어지며
+            점점 더 큰 실제 모델로 넓어졌다.
+        </p>
+        <p>
+            <b>궁극적인 목표.</b> 목표는 모델이 안에서 <b>무엇을, 어떻게 계산하는지 직접 읽어 내는 것</b>이다.
+            겉으로 드러난 행동만 봐서는 알 수 없는 <b>위험한 능력이나 기만</b> 같은 문제를, 내부를 들여다봐야 찾아내고 고칠 수 있다는 생각이다.
+            Anthropic은 이 목표를 <b>&ldquo;2027년까지 해석 기법으로 모델 문제 대부분을 신뢰성 있게 탐지한다&rdquo;</b>는 형태로 공식화해 두었다.
         </p>
     </div>
 
