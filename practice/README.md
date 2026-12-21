@@ -8,13 +8,15 @@
 | `01_activation_patching/` | Activation Patching (Mar 2022) | `00_ioi_circuit_gpt2_small.ipynb` | GPT-2 Small |
 | `02_sparse_autoencoders/` | Superposition & SAE (Sep 2022) | `00_sae_features_gpt2_small.ipynb` | GPT-2 Small + `gpt2-small-res-jb` SAE |
 | `03_probes_steering/` | Probe & Steering (Oct 2024) | `00_probe_and_steering_gpt2_small.ipynb` | GPT-2 Small + `gpt2-small-res-jb` SAE |
-| `04_attribution_graphs/` | Transcoder & Attribution Graph (Mar 2025) | `00_circuit_tracing_qwen3_0.6b.ipynb` | Qwen3-0.6B + `mwhanna/qwen3-0.6b-transcoders-lowl0` |
-| `05_qk_tracing/` | QK Tracing & HeadVis (Apr 2025) | `00_qk_attribution_and_headvis_gpt2_small.ipynb` | GPT-2 Small + `gpt2-small-res-jb` SAE |
-| `06_lenses/` | Natural Language Autoencoder (May 2026) 중 Lens 부분 | `00_logit_tuned_jacobian_lens_gpt2_small.ipynb` | GPT-2 Small |
+| `04_crosscoders/` | CrossCoder & Model Diffing (Oct 2024) | `00_crosscoder_model_diffing_gpt2_small.ipynb` | GPT-2 Small + `lvwerra/gpt2-imdb` |
+| `05_attribution_graphs/` | Transcoder & Attribution Graph (Mar 2025) | `00_circuit_tracing_qwen3_0.6b.ipynb` | Qwen3-0.6B + `mwhanna/qwen3-0.6b-transcoders-lowl0` |
+| `06_qk_tracing/` | QK Tracing & HeadVis (Apr 2025) | `00_qk_attribution_and_headvis_gpt2_small.ipynb` | GPT-2 Small + `gpt2-small-res-jb` SAE |
+| `07_lenses/` | Natural Language Autoencoder (May 2026) 중 Lens 부분 | `00_logit_tuned_jacobian_lens_gpt2_small.ipynb` | GPT-2 Small |
 
 - 폴더 번호는 공부한 순서, 폴더 안의 노트북 번호는 진행 순서임
-- `04_attribution_graphs`는 transcoder 가중치를 약 19GB 내려받고, GPU 메모리를 10GB 넘게 씀
+- `05_attribution_graphs`는 transcoder 가중치를 약 19GB 내려받고, GPU 메모리를 10GB 넘게 씀
 - Natural Language Autoencoder는 대상 모델 크기의 LLM 두 개를 강화학습해야 해서 실습에서 뺐음
+- `04_crosscoders`는 crosscoder를 노트북 안에서 직접 학습해서, RTX 4070 Ti Super 기준 실행에 약 11분 걸림
 - 실습 환경 설정은 `docker/`에 있음
 
 ## 환경
