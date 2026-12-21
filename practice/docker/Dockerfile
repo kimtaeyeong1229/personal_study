@@ -4,10 +4,11 @@ FROM pytorch/pytorch:2.13.0-cuda13.0-cudnn9-devel
 ENV PIP_BREAK_SYSTEM_PACKAGES=1 PIP_NO_CACHE_DIR=1 PYTHONUNBUFFERED=1
 
 # 이미지의 torch(CUDA 빌드)를 다른 버전으로 바꾸지 않도록 고정한 채 설치
-# TransformerLens 4.0은 HookedTransformer를 없앴으므로, 노션 실습 코드와 같은 3.x API에 고정
+# TransformerLens 4.0은 HookedTransformer를 없앴으므로 3.x API에 고정함
+# circuit-tracer는 04_attribution_graphs의 Attribution Graph 계산에 씀
 RUN printf "torch==2.13.0\ntransformer_lens<4\n" > /tmp/constraints.txt && \
     pip install -c /tmp/constraints.txt \
-      transformer_lens sae_lens datasets \
+      transformer_lens sae_lens datasets circuit-tracer==0.5.5 \
       jupyterlab ipykernel ipywidgets nbconvert nbclient \
       matplotlib plotly pandas
 
