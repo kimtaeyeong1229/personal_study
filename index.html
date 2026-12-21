@@ -224,7 +224,9 @@
         .footer .info p { line-height: 1.6em; max-width: 700px; }
         .footer .info a { color: var(--color-ivory-light); font-weight: normal; text-decoration: none; }
         .footer .info a:hover { text-decoration: underline; }
-        .footer ol { line-height: 1.8em; padding-left: 1.2em; }
+        .footer ol, .footer ul { line-height: 1.8em; padding-left: 1.2em; max-width: 700px; }
+        .footer li { margin-bottom: 6px; }
+        .footer li b { color: var(--color-ivory-light); font-weight: 500; }
     </style>
 </head>
 <body>
@@ -236,31 +238,15 @@
     <div class="title">
         <h1><span>LLM의 기초에서 출발하는</span> Interpretability</h1>
         <p>
-            대형 언어 모델이 무엇을 하는지는 측정할 수 있어도, 그 안에서 어떻게 계산하는지는 아직 거의 모른다.
-            이 노트는 먼저 Transformer부터 최신 오픈 모델까지 LLM의 기본을 익힌 뒤, 모델 내부를 들여다보는 두 갈래의 연구를 따라간다.
-            <b>Model Interpretability</b>는 Probe나 Lens처럼 내부 표현이 <i>무엇을</i> 담고 있는지 읽고 조작하는 접근이고,
-            <b>Mechanistic Interpretability</b>는 Circuit, Feature, 인과적 개입으로 모델이 그 답을 <i>어떻게</i> 계산하는지
-            가중치와 활성화 수준에서 역설계하는 접근이다. 후자는 Transformer Circuits Thread가 발전시켜 온 기법들을 중심으로 정리했다.
+            LLM이 <i>무엇을</i> 하는지는 측정할 수 있어도, 안에서 <i>어떻게</i> 계산하는지는 아직 거의 모른다.
+            이 노트는 LLM의 기본을 먼저 익힌 뒤, 내부 표현이 무엇을 담는지 읽는 <b>Model Interpretability</b>와
+            모델이 어떻게 계산하는지 역설계하는 <b>Mechanistic Interpretability</b>를 따라간다.
         </p>
         <p>
-            <b>OpenAI 시절의 출발점.</b> 그 시작은 2020년 3월 Distill에 실린
-            <a href="https://distill.pub/2020/circuits/zoom-in/"><b>&ldquo;Zoom In: An Introduction to Circuits&rdquo;</b></a>다.
-            Chris Olah를 비롯한 <b>OpenAI 연구자 6명</b>이 쓴 이 글은 이미지 모델 <b>InceptionV1</b>을 대상으로,
-            신경망 가중치 안에 사람이 이해할 수 있는 알고리즘이 들어 있는지 물었다.
-            현미경이 세포생물학을 열었듯, 신경망도 뉴런과 그 연결인 <b>Circuit(회로)</b> 단위로 &ldquo;확대해서&rdquo; 역설계할 수 있다는 것이 핵심 주장이었다.
-        </p>
-        <p>
-            <b>Anthropic으로 옮긴 뒤의 변화.</b> 2021년 Olah가 OpenAI 출신들과 함께 Anthropic을 세우면서 두 가지가 바뀌었다.
-            첫째, 연구 대상이 이미지 모델에서 <b>Transformer 언어 모델</b>로 옮겨 갔고, 질문도 &ldquo;언어 모델을 사람이 읽을 수 있는 프로그램으로 역설계할 수 있는가&rdquo;가 됐다.
-            둘째, Distill이 휴간하면서 독립 사이트 <a href="https://transformer-circuits.pub/"><b>transformer-circuits.pub</b></a>에 연구를 싣기 시작했고,
-            그 첫 글이 2021년 12월의 <a href="2026/circuits-framework/index.html"><b>&ldquo;A Mathematical Framework for Transformer Circuits&rdquo;</b></a>다.
-            이후 연구는 <b>Induction Head</b>, <b>Superposition과 Sparse Autoencoder</b>, <b>CrossCoder</b>, <b>Attribution Graph</b>로 이어지며
-            점점 더 큰 실제 모델로 넓어졌다.
-        </p>
-        <p>
-            <b>궁극적인 목표.</b> 목표는 모델이 안에서 <b>무엇을, 어떻게 계산하는지 직접 읽어 내는 것</b>이다.
-            겉으로 드러난 행동만 봐서는 알 수 없는 <b>위험한 능력이나 기만</b> 같은 문제를, 내부를 들여다봐야 찾아내고 고칠 수 있다는 생각이다.
-            Anthropic은 이 목표를 <b>&ldquo;2027년까지 해석 기법으로 모델 문제 대부분을 신뢰성 있게 탐지한다&rdquo;</b>는 형태로 공식화해 두었다.
+            출발점은 2020년 OpenAI의 Chris Olah 팀이 쓴 <a href="https://distill.pub/2020/circuits/zoom-in/">Zoom In</a>이다.
+            2021년 Anthropic으로 옮긴 뒤 대상이 언어 모델로 바뀌었고, 연구는 <a href="https://transformer-circuits.pub/">transformer-circuits.pub</a>에서
+            <a href="2026/circuits-framework/index.html">A Mathematical Framework</a>부터 Attribution Graph까지 이어졌다.
+            목표는 행동만으로는 보이지 않는 위험한 능력이나 기만을 모델 안에서 찾아내는 것이다.
         </p>
     </div>
 
@@ -432,26 +418,12 @@
     <div class="footer">
         <div class="info">
             <h2>About</h2>
-            <p>
-                이 사이트는 Interpretability(해석 가능성)를 공부하기 위한 개인 학습 노트다.
-                먼저 <em>LLM</em> 글에서 Transformer, Pre-Training, Post-Training, 최신 오픈 모델 아키텍처 설계까지 언어 모델의 기본을 다진 뒤,
-                <em>Interpretability</em> 글에서 Transformer Circuits Thread가 모델 내부를 들여다보는 데 쓰는 기법들
-                (Probe, Circuit 분석, Activation Patching, Sparse Autoencoder, CrossCoder, Attribution Graph 등)을 하나씩 따라간다.
-            </p>
-            <p>
-                글 목록은 최신순이다. LLM 글은 다루는 기간(이론이 처음 나온 시점 – 마지막으로 다루는 기술의 시점)을 표시하되 시작 시점으로 정렬했고, Interpretability 글은 원문인 Transformer Circuits Thread 글이 처음 게시된 시점에 맞췄다. Part 번호는 LLM, Mechanistic Interpretability, Model Interpretability 분류마다 따로 시간순으로 붙였다. LLM과 Interpretability 글을 한 연표에 섞어 두어,
-                어떤 모델 기술이 나오기 전에 이미 어떤 해석 연구가 있었는지 함께 보이도록 했다.
-            </p>
-            <p>
-                Interpretability 글은 Transformer Circuits Thread 원문을 그대로 옮긴 번역이 아니라,
-                원문의 흐름을 따라 한국어로 다시 풀어 쓴 해설이며 각 글에 원문 링크를 밝혀 두었다.
-            </p>
-            <p>
-                글의 형식은 <a href="https://transformer-circuits.pub/">Transformer Circuits Thread</a>의 구성을,
-                인터랙티브 시각화는 <a href="https://poloclub.github.io/transformer-explainer/">Transformer Explainer</a>의 표현 방식을 참고했다.
-                각 그림은 직접 조작해 볼 수 있으며, 수치가 실제 모델 값이 아닌 예시인 경우 캡션에 따로 적어 두었다.
-            </p>
-            <p>표기 원칙: 고유명사와 핵심 용어는 영어로 쓰되, 글에서 처음 등장할 때 괄호 안에 한국어를 함께 적는다.</p>
+            <p>Interpretability를 공부하는 개인 학습 노트다. LLM 글로 언어 모델이 만들어지는 과정을 익히고, Interpretability 글로 그 모델의 속을 들여다본 연구들을 차례로 따라간다.</p>
+            <ul>
+                <li><b>목록:</b> 최신순이며, LLM 글은 다루는 기간을, Interpretability 글은 원문 게시 시점을 표시했다. Part 번호는 분류마다 따로 붙였다.</li>
+                <li><b>글:</b> 원문 번역이 아니라 흐름을 따라 다시 풀어 쓴 해설이며, 각 글에 원문 링크를 밝혀 두었다.</li>
+                <li><b>형식:</b> 구성은 <a href="https://transformer-circuits.pub/">Transformer Circuits Thread</a>, 시각화는 <a href="https://poloclub.github.io/transformer-explainer/">Transformer Explainer</a>를 참고했다. 예시 수치는 캡션에 따로 적었다.</li>
+            </ul>
         </div>
     </div>
 
