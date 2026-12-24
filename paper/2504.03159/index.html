@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Next Token: Towards Prompt-Robust Zero-Shot Classification via Efficient Multi-Token Prediction | personal_study</title>
+<meta name="description" content="다음 토큰 하나 대신 여러 위치를 함께 예측해 프롬프트 민감도를 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Beyond the Next Token: Towards Prompt-Robust Zero-Shot Classification via Efficient Multi-Token Prediction</h1>
+    <p class="one">다음 토큰 하나 대신 여러 위치를 함께 예측해 프롬프트 민감도를 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Junlang Qian,</span> <span class="author">Zixiao Zhu,</span> <span class="author">Hanzhang Zhou,</span> <span class="author">Zijian Feng,</span> <span class="author">Zepeng Zhai,</span> <span class="author">Kezhi Mao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NAACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2504.03159;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>zero-shot 텍스트 분류는 프롬프트에 크게 의존해서, 문구를 조금만 바꿔도 성능이 크게 달라졌다. 저자들은 다음 토큰 확률만 보는 것을 큰 원인으로 봤다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>P3(Placeholding Parallel Prediction)는 여러 위치의 토큰 확률을 한꺼번에 예측한다. 모델을 한 번 실행해 여러 생성 경로를 표본으로 뽑아 본 것과 비슷한 효과를 낸다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="649" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>정확도가 오르고 프롬프트에 따른 표준편차가 최대 98% 줄었다. 프롬프트 없이도 비슷한 성능을 유지했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2503.12096/index.html">O-TPT: Orthogonality Constraints for Calibrating Test-time Prompt Tuning in Vision-Language Models</a><br>프롬프트의 글 특징을 직교시켜 시험 시점 튜닝의 보정을 개선했다</li>
+<li><a href="../2503.12821/index.html">From Head to Tail: Towards Balanced Representation in Large Vision-Language Models through Adaptive Data Calibration</a><br>흔한 개념은 줄이고 드문 개념은 생성해 채우는 데이터 정리</li>
+<li><a href="../2504.19044/index.html">Calibrating Translation Decoding with Quality Estimation on LLMs</a><br>번역 후보의 확률이 실제 품질을 따르도록 보정</li>
+<li><a href="../2505.01997/index.html">Restoring Calibration for Aligned Large Language Models: A Calibration-Aware Fine-Tuning Approach</a><br>선호 정렬 뒤 무너진 LLM의 확신도 보정을 되살리는 방법을 제안했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

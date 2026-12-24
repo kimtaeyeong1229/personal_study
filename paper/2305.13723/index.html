@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIEClass: Weakly-Supervised Text Classification with Prompting and Noise-Robust Iterative Ensemble Training | personal_study</title>
+<meta name="description" content="라벨 이름만 가지고 프롬프트와 반복 학습으로 분류기를 만든다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>PIEClass: Weakly-Supervised Text Classification with Prompting and Noise-Robust Iterative Ensemble Training</h1>
+    <p class="one">라벨 이름만 가지고 프롬프트와 반복 학습으로 분류기를 만든다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yunyi Zhang,</span> <span class="author">Minhao Jiang,</span> <span class="author">Yu Meng,</span> <span class="author">Yu Zhang,</span> <span class="author">Jiawei Han</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2305.13723;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>라벨 이름을 키워드로 삼아 임시 정답을 만드는 방식은 문맥에 따른 뜻 차이를 놓친다. 그 단계의 오류는 분류기 학습까지 그대로 넘어간다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>PIEClass는 먼저 언어 모델에 프롬프트로 물어 문맥을 읽은 임시 정답을 얻는다. 이어서 두 가지 미세조정 방식이 서로를 견제하며, 분류기 학습과 정답 갱신을 반복한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="380" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>벤치마크 7개에서 전반적으로 강한 기준 방법보다 나았고, 감성 분류에서는 정답을 다 쓴 지도학습과 비슷했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2305.06522/index.html">Randomized Smoothing with Masked Inference for Adversarially Robust Text Classifications</a><br>무작위 흔들기와 단어 가리기를 결합해 속임수 글에 강한 분류기를 만든다</li>
+<li><a href="../2305.13547/index.html">Self-Evolution Learning for Mixup: Enhance Data Augmentation on Few-Shot Text Classification Tasks</a><br>모델의 학습 상태에 맞춰 섞는 예시와 라벨을 조절하는 mixup</li>
+<li><a href="../2305.14310/index.html">Navigating Prompt Complexity for Zero-Shot Classification: A Study of Large Language Models in Computational Social Science</a><br>사회과학 분류에서 ChatGPT의 무예시 성능을 작은 미세조정 모델과 비교했다</li>
+<li><a href="../2305.14794/index.html">Debiasing Made State-of-the-art: Revisiting the Simple Seed-based Weak Supervision for Text Classification</a><br>키워드만 지워도 단순한 키워드 방식 약지도 분류가 최신 수준이 된다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

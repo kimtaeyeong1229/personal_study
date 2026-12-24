@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-training Large Language Models for Diverse High-Quality Responses | personal_study</title>
+<meta name="description" content="답 묶음의 의미 다양성을 보상에 넣어 품질을 지키며 다양하게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Post-training Large Language Models for Diverse High-Quality Responses</h1>
+    <p class="one">답 묶음의 의미 다양성을 보상에 넣어 품질을 지키며 다양하게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yilei Chen,</span> <span class="author">Souradip Chakraborty,</span> <span class="author">Lorenz Wolf,</span> <span class="author">Yannis Paschalidis,</span> <span class="author">Aldo Pacchiano</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.04784;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>강화학습으로 후처리하면 과제 성능은 오르지만 답이 비슷비슷해진다. 기존 대책은 생성할 때만 손대거나 겉모습 차이만 봤다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DQO는 질문마다 답을 여러 개 뽑아 embedding으로 바꾼다. DPP(서로 다른 것이 모일수록 높게 치는 확률 모형)를 따라, 이 벡터들이 차지하는 부피를 행렬식으로 재서 품질과 함께 최적화한다. 기존 강화학습 알고리즘 위에 얹을 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="641" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>지시 따르기, 요약, 이야기 생성, 추론에서 모델 품질을 해치지 않고 의미 다양성을 크게 높였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.03817/index.html">Learning to Deliberate: Meta-policy Collaboration for Agentic LLMs with Multi-agent Reinforcement Learning</a><br>각 agent가 버틸지 고칠지 물러설지를 강화학습으로 정하게 했다</li>
+<li><a href="../2509.04063/index.html">Balancing Signal and Variance: Adaptive Offline RL Post-Training for VLA Flow Models</a><br>flow 방식 VLA 모델을 offline 강화학습으로 안정적으로 다듬었다</li>
+<li><a href="../2509.05367/index.html">Between a Rock and a Hard Place: The Tension Between Ethical Reasoning and Safety Alignment in LLMs</a><br>윤리적 딜레마를 앞세운 공격의 허점을 보이고 방어법을 냈다</li>
+<li><a href="../2509.06493/index.html">Scaling up Multi-Turn Off-Policy RL and Multi-Agent Tree Search for LLM Step-Provers</a><br>장기 RL과 계획자 기반 다중 agent 탐색으로 정리 증명을 확장했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

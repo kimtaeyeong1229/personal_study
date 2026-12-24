@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SED-SFT: Selectively Encouraging Diversity in Supervised Fine-Tuning | personal_study</title>
+<meta name="description" content="SFT 때 필요한 token에서만 다양성을 북돋는 SED-SFT">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>SED-SFT: Selectively Encouraging Diversity in Supervised Fine-Tuning</h1>
+    <p class="one">SFT 때 필요한 token에서만 다양성을 북돋는 SED-SFT</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yijie Chen,</span> <span class="author">Yijin Liu,</span> <span class="author">Fandong Meng</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.07464;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>cross-entropy로 SFT를 하면 모델이 특정 답 형태에만 쏠린다. 다양성이 부족하면 뒤따르는 RL에서 탐색이 막힌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>token마다 탐색할 여지를 보고 골라서 entropy 정규화를 건다. 선택적 masking을 넣은 항을 학습 목표에 더해 다양성과 정확도를 함께 챙긴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="451" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여덟 개 수학 benchmark에서 적은 추가 비용으로 다양성이 늘었다. 이후 RL 성능은 cross-entropy baseline보다 Llama-3.2-3B-Instruct에서 평균 2.06점, Qwen2.5-Math-7B-Instruct에서 1.20점 높았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.07078/index.html">The Optimal Token Baseline: Variance Reduction for Long-Horizon LLM-RL</a><br>token 단위 최적 baseline으로 적은 rollout에서도 RL을 안정화</li>
+<li><a href="../2602.07340/index.html">Revisiting Robustness for LLM Safety Alignment via Selective Geometry Control</a><br>중요한 파라미터 방향만 골라 안전 정렬의 견고성을 높인 ShaPO</li>
+<li><a href="../2602.07729/index.html">Do We Need Adam? Surprisingly Strong and Sparse Reinforcement Learning with SGD in LLMs</a><br>LLM의 RL에서는 SGD가 AdamW만큼, 때로는 더 잘 학습한다</li>
+<li><a href="../2602.07832/index.html">rePIRL: Learn PRM with Inverse RL for LLM Reasoning</a><br>역강화학습에서 착안해 단계별 보상 모델을 배우는 rePIRL</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

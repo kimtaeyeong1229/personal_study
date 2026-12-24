@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Surface: Enhancing LLM-as-a-Judge Alignment with Human via Internal Representations | personal_study</title>
+<meta name="description" content="LLM 심판의 중간 층 표현을 합쳐 사람 점수에 더 맞추기">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Beyond the Surface: Enhancing LLM-as-a-Judge Alignment with Human via Internal Representations</h1>
+    <p class="one">LLM 심판의 중간 층 표현을 합쳐 사람 점수에 더 맞추기</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Peng Lai,</span> <span class="author">Jianjie Zheng,</span> <span class="author">Sijie Cheng,</span> <span class="author">Yun Chen,</span> <span class="author">Peng Li,</span> <span class="author">Yang Liu,</span> <span class="author">Guanhua Chen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2508.03550;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 심판을 사람 선호에 맞추는 기존 방법은 마지막 출력에 주로 의존하고, 층마다 담긴 풍부한 정보는 놓쳤다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>중상위 층이 마지막 층보다 사람 판단에 가까운 경우가 많다는 점에 착안했다. LAGER는 모델을 고정한 채 여러 층의 점수 토큰 출력값을 모아 확률 분포를 만들고, 그 기댓값을 점수로 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="622" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Flask, HelpSteer, BIGGen에서 최고 기준보다 순위 상관이 최대 7.5% 올랐다. 추론 과정 없이도 추론형 방법과 같거나 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2507.17015/index.html">Can External Validation Tools Improve Annotation Quality for LLM-as-a-Judge?</a><br>검색과 코드 실행을 쓰는 LLM 심판이 더 정확한지 검증</li>
+<li><a href="../2508.00264/index.html">Calibrated Language Models and How to Find Them with Label Smoothing</a><br>라벨 스무딩으로 지시 미세조정 뒤에도 확신도를 유지했다</li>
+<li><a href="../2508.05674/index.html">Towards Effective Offensive Security LLM Agents: Hyperparameter Tuning, LLM as a Judge, and a Lightweight CTF Benchmark</a><br>보안 CTF를 푸는 LLM 에이전트의 성공 요인을 분석하고 평가 도구를 만들었다</li>
+<li><a href="../2508.08001/index.html">Interpreting Fedspeak with Confidence: A LLM-Based Uncertainty-Aware Framework Guided by Monetary Policy Transmission Paths</a><br>통화정책 전달 경로와 불확실성 판단으로 연준의 화법을 해석했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

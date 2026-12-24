@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLaVA Steering: Visual Instruction Tuning with 500x Fewer Parameters through Modality Linear Representation-Steering | personal_study</title>
+<meta name="description" content="시각 표현만 선형 변환으로 조정해 LoRA보다 500배 적은 파라미터로 학습했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>LLaVA Steering: Visual Instruction Tuning with 500x Fewer Parameters through Modality Linear Representation-Steering</h1>
+    <p class="one">시각 표현만 선형 변환으로 조정해 LoRA보다 500배 적은 파라미터로 학습했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jinhe Bi,</span> <span class="author">Yujun Wang,</span> <span class="author">Haokun Chen,</span> <span class="author">Xun Xiao,</span> <span class="author">Artur Hecker,</span> <span class="author">Volker Tresp,</span> <span class="author">Yunpu Ma</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2412.12359;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>multimodal LLM을 visual instruction tuning할 때 출력이 글 쪽 정보에 치우치는 불균형이 전체 학습과 일부 학습 모두에서 나타났다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>이 균형을 맞추면 학습할 파라미터를 크게 줄일 수 있다고 보고 MoReS를 제안한다. 각 layer의 시각 subspace에서 선형 변환으로 시각 표현을 조정한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="557" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LLaVA Steering 모델들은 시각 벤치마크 3개와 VQA 과제 8개에서 LoRA와 비슷한 성능을 내면서 학습 파라미터는 평균 500배 적었다. 모델 조립과 불균형 평가를 위한 플랫폼도 내놓았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.21331/index.html">Beyond Interpretability: The Gains of Feature Monosemanticity on Model Robustness</a><br>한 가지 뜻만 담는 feature가 모델을 더 강건하게 만든다고 보였다</li>
+<li><a href="../2412.06165/index.html">Conservative Contextual Bandits: Beyond Linear Representations</a><br>비선형 비용에서도 안전 조건을 지키는 contextual bandit 알고리즘을 만들었다</li>
+<li><a href="../2502.04878/index.html">Sparse Autoencoders Do Not Find Canonical Units of Analysis</a><br>SAE가 찾는 feature는 완전하지도 더 못 쪼개는 단위도 아니었다</li>
+<li><a href="../2502.11812/index.html">Towards Understanding Fine-Tuning Mechanisms of LLMs via Circuit Analysis</a><br>fine-tuning 전후의 circuit을 비교해 rank를 배분하는 LoRA를 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

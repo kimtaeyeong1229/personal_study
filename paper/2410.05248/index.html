@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SFTMix: Elevating Language Model Instruction Tuning with Mixup Recipe | personal_study</title>
+<meta name="description" content="확신도가 다른 학습 예시를 섞어 instruction tuning을 개선했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>SFTMix: Elevating Language Model Instruction Tuning with Mixup Recipe</h1>
+    <p class="one">확신도가 다른 학습 예시를 섞어 instruction tuning을 개선했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuxin Xiao,</span> <span class="author">Shujian Zhang,</span> <span class="author">Wenxuan Zhou,</span> <span class="author">Marzyeh Ghassemi,</span> <span class="author">Sanqiang Zhao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.05248;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM의 지시 학습을 개선하려면 보통 좋은 데이터를 골라야 했고, 상용 LLM이나 사람의 주석이 필요했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>LLM은 예시마다 확신하는 정도가 다르다. 확신하는 예시는 과적합되기 쉽고, 아닌 예시는 일반화가 어렵다. SFTMix는 학습 과정 기록으로 둘을 가려낸 뒤 중간 예시를 섞어 만들어(Mixup) 함께 학습시킨다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="687" height="758" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>일반 지시 따르기와 의료 작업에서 여러 LLM 계열, 크기와 품질이 다른 데이터셋에 걸쳐 꾸준히 좋아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.04612/index.html">Regressing the Relative Future: Efficient Policy Optimization for Multi-turn RLHF</a><br>모델이 직접 만든 대화로 Q값을 회귀 학습하는 multi-turn RLHF를 만들었다</li>
+<li><a href="../2410.04834/index.html">As Simple as Fine-tuning: LLM Alignment via Bidirectional Negative Feedback Loss</a><br>SFT처럼 간단한 양방향 음의 피드백 손실로 LLM을 정렬했다</li>
+<li><a href="../2410.06913/index.html">Utilize the Flow Before Stepping into the Same River Twice: Certainty Represented Knowledge Flow for Refusal-Aware Instruction Tuning</a><br>거절 학습에서 생기는 과잉 거절의 원인을 찾아 줄였다</li>
+<li><a href="../2410.07163/index.html">Simplicity Prevails: Rethinking Negative Preference Optimization for LLM Unlearning</a><br>기준 모델을 없앤 SimNPO로 LLM unlearning을 개선했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

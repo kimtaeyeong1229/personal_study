@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distributional Clarity: The Hidden Driver of RL-Friendliness in Large Language Models | personal_study</title>
+<meta name="description" content="강화학습이 잘 먹히는 모델은 정답과 오답의 확률이 뚜렷이 갈림을 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Distributional Clarity: The Hidden Driver of RL-Friendliness in Large Language Models</h1>
+    <p class="one">강화학습이 잘 먹히는 모델은 정답과 오답의 확률이 뚜렷이 갈림을 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Shaoning Sun,</span> <span class="author">Mingzhu Cai,</span> <span class="author">Huang He,</span> <span class="author">Bingjin Chen,</span> <span class="author">Siqi Bao,</span> <span class="author">Yujiu Yang,</span> <span class="author">Hua Wu,</span> <span class="author">Haifeng Wang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2601.06911;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>같은 방식으로 강화학습해도 Qwen은 크게 늘고 Llama는 덜 느는 차이가 났다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>정답과 오답에 주는 확률이 끼리끼리 모이고 서로 떨어진 정도를 Silhouette Coefficient로 쟀다. 이 값이 낮은 표본에 학습 가중치를 더 주는 방법도 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="571" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>값이 높을수록 강화학습 성능이 좋고 낮으면 논리 오류가 심했다. 가중치 조정은 모든 모델 계열에서 효과가 있어 AIME24에서 최대 5.9점 올랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2601.04731/index.html">Miner: Mining Intrinsic Mastery for Data-Efficient RL in Large Reasoning Models</a><br>모두 맞힌 문제에서도 모델의 불확실성을 보상 삼아 더 배우게 했다</li>
+<li><a href="../2601.04805/index.html">Thinking-Based Non-Thinking: Solving the Reward Hacking Problem in Training Hybrid Reasoning Models via Reinforcement Learning</a><br>생각 모드의 풀이를 참고해 비생각 답의 길이 상한을 정했다</li>
+<li><a href="../2601.07200/index.html">Safeguarding LLM Fine-tuning via Push-Pull Distributional Alignment</a><br>안전한 데이터는 당기고 해로운 데이터는 밀어 미세조정 표본에 가중치를 줬다</li>
+<li><a href="../2601.07349/index.html">Reward Modeling from Natural Language Human Feedback</a><br>사람의 비평문과 닮은 정도를 보상으로 써 생성형 reward model을 학습했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

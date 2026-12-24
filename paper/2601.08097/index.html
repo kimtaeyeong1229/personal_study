@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdaJudge: Adaptive Multi-Perspective Judging for Reward Modeling | personal_study</title>
+<meta name="description" content="보상 모델의 점수를 뽑는 방식을 고정 pooling에서 적응형으로 바꿨다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>AdaJudge: Adaptive Multi-Perspective Judging for Reward Modeling</h1>
+    <p class="one">보상 모델의 점수를 뽑는 방식을 고정 pooling에서 적응형으로 바꿨다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yongliang Miao,</span> <span class="author">Yangyang Liang,</span> <span class="author">Mengnan Du</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2601.08097;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>보상 모델은 긴 문장을 정해진 방식으로 눌러 점수 하나를 낸다. 과제마다 다른 선호 신호에 안 맞고, 생성용 표현은 미세한 구별에도 부적합하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>AdaJudge는 먼저 gate가 달린 정제 블록으로 표현을 구별에 알맞게 바꾼다. 그다음 여러 관점의 근거를 골라 합치는 pooling으로 점수를 낸다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="1005" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>RM-Bench, JudgeBench에서 강한 기성 보상 모델과 기존 pooling 방식을 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2601.07389/index.html">The Post-Training Dilemma: Why We Should Rethink the Sequential SFT-RL Paradigm</a><br>SFT와 강화학습은 순서가 어떻든 서로의 성과를 깎음을 증명했다</li>
+<li><a href="../2601.08000/index.html">Reasoning over Precedents Alongside Statutes: Case-Augmented Deliberative Alignment for LLM Safety</a><br>안전 규정을 길게 외우게 하기보다 사례로 보여 추론하게 했다</li>
+<li><a href="../2601.09555/index.html">Benchmarking Post-Training Quantization of Large Language Models under Microscaling Floating Point Formats</a><br>MXFP라는 저정밀 형식에서 기존 사후 양자화법들을 비교했다</li>
+<li><a href="../2601.10079/index.html">Sparse-RL: Breaking the Memory Wall in LLM Reinforcement Learning via Stable Sparse Rollouts</a><br>KV cache를 압축해도 강화학습이 무너지지 않게 보정했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

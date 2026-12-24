@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatically Interpreting Millions of Features in Large Language Models | personal_study</title>
+<meta name="description" content="LLM으로 SAE feature 수백만 개의 설명을 만들고 채점하는 도구를 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Automatically Interpreting Millions of Features in Large Language Models</h1>
+    <p class="one">LLM으로 SAE feature 수백만 개의 설명을 만들고 채점하는 도구를 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Gonçalo Paulo,</span> <span class="author">Alex Mallen,</span> <span class="author">Caden Juang,</span> <span class="author">Nora Belrose</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.13928;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>sparse autoencoder(SAE)가 뽑는 feature는 수백만 개에 이를 수 있어 사람이 하나씩 해석할 수 없다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>LLM이 feature 설명을 자연어로 쓰고 평가하는 공개 파이프라인을 만들었다. 기존보다 싼 채점 방법 5가지를 도입했는데, 그중 intervention scoring은 feature를 건드렸을 때의 효과가 해석되는지 본다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="557" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>SAE latent는 neuron보다 훨씬 해석하기 쉬웠고, 가까운 layer에서 따로 학습한 SAE끼리는 매우 비슷했다. intervention scoring은 기존 방법이 놓치던 feature를 설명했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.08025/index.html">The Computational Complexity of Circuit Discovery for Inner Interpretability</a><br>circuit 찾기 문제들이 계산상 얼마나 어려운지 정리했다</li>
+<li><a href="../2410.11227/index.html">Guarantees for Nonlinear Representation Learning: Non-identical Covariates, Dependent Data, Fewer Samples</a><br>분포가 다르고 서로 의존하는 데이터에서 비선형 표현 학습의 보장을 세웠다</li>
+<li><a href="../2410.21331/index.html">Beyond Interpretability: The Gains of Feature Monosemanticity on Model Robustness</a><br>한 가지 뜻만 담는 feature가 모델을 더 강건하게 만든다고 보였다</li>
+<li><a href="../2412.06165/index.html">Conservative Contextual Bandits: Beyond Linear Representations</a><br>비선형 비용에서도 안전 조건을 지키는 contextual bandit 알고리즘을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

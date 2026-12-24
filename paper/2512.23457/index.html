@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replay Failures as Successes: Sample-Efficient Reinforcement Learning for Instruction Following | personal_study</title>
+<meta name="description" content="실패한 답에 맞춰 지시를 고쳐 써 성공 사례로 재활용했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Replay Failures as Successes: Sample-Efficient Reinforcement Learning for Instruction Following</h1>
+    <p class="one">실패한 답에 맞춰 지시를 고쳐 써 성공 사례로 재활용했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Kongcheng Zhang,</span> <span class="author">Qi Yao,</span> <span class="author">Shunyu Liu,</span> <span class="author">Wenjian Zhang,</span> <span class="author">Min Cen,</span> <span class="author">Yang Zhou,</span> <span class="author">Wenkai Fang,</span> <span class="author">Yiru Zhao</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2512.23457;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>여러 조건이 붙은 지시는 초기 모델이 다 지키는 답을 잘 못 내, 강화학습할 보상이 드물고 구별되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>HiR(Hindsight instruction Replay)은 실패한 답이 실제로 지킨 조건을 골라 지시를 다시 쓴다. 그러면 그 답은 성공 사례가 된다. 원래 표본과 함께 참·거짓 보상만으로 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="274" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 지시 따르기 과제에서 더 적은 연산으로 좋은 결과를 냈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2512.23075/index.html">Trust Region Masking for Long-Horizon LLM Reinforcement Learning</a><br>신뢰 영역을 벗어난 sequence를 통째로 빼 긴 강화학습의 보장을 얻었다</li>
+<li><a href="../2512.23126/index.html">InSPO: Unlocking Intrinsic Self-Reflection for LLM Preference Optimization</a><br>상대 답을 함께 보고 스스로 돌아보게 하는 선호 최적화를 냈다</li>
+<li><a href="../2512.23461/index.html">Eliminating Inductive Bias in Reward Models with Information-Theoretic Guidance</a><br>정보 이론으로 reward model의 길이, 아첨, 형식 편향을 줄였다</li>
+<li><a href="../2512.25023/index.html">ResponseRank: Data-Efficient Reward Modeling through Preference Strength Learning</a><br>응답 시간 같은 단서로 선호의 강도까지 배우는 ResponseRank</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

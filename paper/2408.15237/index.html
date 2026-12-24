@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mamba in the Llama: Distilling and Accelerating Hybrid Models | personal_study</title>
+<meta name="description" content="Transformer의 attention 가중치를 재활용해 Mamba 혼합 모델로 증류">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>The Mamba in the Llama: Distilling and Accelerating Hybrid Models</h1>
+    <p class="one">Transformer의 attention 가중치를 재활용해 Mamba 혼합 모델로 증류</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Junxiong Wang,</span> <span class="author">Daniele Paliotta,</span> <span class="author">Avner May,</span> <span class="author">Alexander M. Rush,</span> <span class="author">Tri Dao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2408.15237;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Mamba 같은 선형 RNN은 배포에 유리하지만, 이미 큰 Transformer들이 사전학습돼 있어 이를 옮겨 오는 것이 과제였다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>attention의 선형 투영 가중치를 재사용해 적은 GPU로 증류한다. attention 층은 4분의 1만 남긴다. Mamba용 speculative decoding도 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="564" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>대화 평가에서 원래 모델과 비슷했고 처음부터 학습한 공개 혼합 모델들을 앞섰다. Llama3-8B-Instruct 증류 모델은 AlpacaEval 2에서 29.61을 기록했고, 증류 길이의 20배에서도 거의 완벽히 찾아냈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2408.11029/index.html">Scaling Law with Learning Rate Annealing</a><br>학습률 감쇠까지 넣어 전체 loss 곡선을 예측하는 scaling law</li>
+<li><a href="../2408.11396/index.html">MoE-LPR: Multilingual Extension of Large Language Models Through Mixture-of-Experts with Language Priors Routing</a><br>원래 언어를 얼리고 새 전문가를 붙여 다국어를 확장했다</li>
+<li><a href="../2408.15881/index.html">LLaVA-MoD: Making LLaVA Tiny via MoE-Knowledge Distillation</a><br>큰 멀티모달 모델을 작은 MoE 모델로 증류한 LLaVA-MoD</li>
+<li><a href="../2409.06211/index.html">STUN: Structured-Then-Unstructured Pruning for Scalable MoE Pruning</a><br>전문가를 통째로 먼저 자르고 가중치를 자르는 STUN</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

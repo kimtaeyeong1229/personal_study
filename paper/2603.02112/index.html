@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursive Models for Long-Horizon Reasoning | personal_study</title>
+<meta name="description" content="스스로를 재귀 호출해 짧은 문맥으로 긴 추론을 하는 모델">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Recursive Models for Long-Horizon Reasoning</h1>
+    <p class="one">스스로를 재귀 호출해 짧은 문맥으로 긴 추론을 하는 모델</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chenxiao Yang,</span> <span class="author">Nathan Srebro,</span> <span class="author">Zhiyuan Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.02112;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델은 정해진 문맥 길이 안에서 추론해 긴 추론에 근본적인 한계가 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>모델이 하위 문제를 분리된 문맥에서 풀도록 자신을 다시 부르는 재귀 모델을 제안했다. SAT 풀이 미세조정과 바둑 탐색 기록 학습으로 시험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="901" height="280" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>어떤 계산 가능한 문제도 훨씬 적은 문맥의 재귀 분해가 가능함을 증명했고, 두 실험에서 작은 문맥으로 긴 추론 정확도가 좋아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.16490/index.html">From Growing to Looping: A Unified View of Iterative Computation in LLMs</a><br>층 반복과 깊이 늘리기가 같은 종류의 반복 계산임을 분석</li>
+<li><a href="../2602.21228/index.html">ImpRIF: Stronger Implicit Reasoning Leads to Better Complex Instruction Following</a><br>지시문 속 숨은 추론 구조를 그래프로 학습시켜 지시 이행 개선</li>
+<li><a href="../2603.02193/index.html">Symbol-Equivariant Recurrent Reasoning Models</a><br>기호를 바꿔도 같은 답이 나오도록 설계한 작은 반복 추론 모델</li>
+<li><a href="../2603.17837/index.html">The Silent Thought: Modeling Internal Cognition in Full-Duplex Spoken Dialogue Models via Latent Reasoning</a><br>상대 말을 들으면서 동시에 속으로 생각하는 음성 대화 모델</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

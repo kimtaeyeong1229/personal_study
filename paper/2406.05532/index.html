@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploring Adversarial Robustness of Deep State Space Models | personal_study</title>
+<meta name="description" content="SSM은 적대적 학습의 효과를 보기 어려운 이유를 분석했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Exploring Adversarial Robustness of Deep State Space Models</h1>
+    <p class="one">SSM은 적대적 학습의 효과를 보기 어려운 이유를 분석했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Biqing Qi,</span> <span class="author">Yang Luo,</span> <span class="author">Junqi Gao,</span> <span class="author">Pengfei Li,</span> <span class="author">Kai Tian,</span> <span class="author">Zhiyuan Ma,</span> <span class="author">Bowen Zhou</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.05532;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>SSM은 적대적 교란에 취약하다. 방어의 표준인 적대적 학습이 SSM에도 잘 통하는지는 불분명했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SSM 변형들을 적대적 학습으로 평가하고, 교란 때 출력 오차를 이론으로 분석했다. 그 결과를 바탕으로 간단한 Adaptive Scaling을 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="654" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>순수 SSM은 혜택이 적고 attention을 섞으면 나아지지만 robust overfitting이 생겼다. Adaptive Scaling은 그 부작용 없이 attention을 섞은 모델에 가까운 성능을 냈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.02923/index.html">P-SPIKESSM: HARNESSING PROBABILISTIC SPIKING STATE SPACE MODELS FOR LONG-RANGE DEPENDENCY TASKS</a><br>확률적으로 spike를 뽑는 state space 방식의 spiking 신경망</li>
+<li><a href="../2406.05427/index.html">Decision Mamba: A Multi-Grained State Space Model with Self-Evolution Regularization for Offline RL</a><br>세밀한 SSM과 점진 정규화를 더한 offline RL용 Decision Mamba</li>
+<li><a href="../2406.16437/index.html">Theory on Mixture-of-Experts in Continual Learning</a><br>MoE가 연속 학습의 망각을 줄이는 원리를 선형 회귀로 분석</li>
+<li><a href="../2407.02490/index.html">MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention</a><br>attention의 패턴을 이용해 긴 입력의 prefilling을 최대 10배 빠르게</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

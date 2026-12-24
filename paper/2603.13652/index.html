@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Causal Attribution via Activation Patching | personal_study</title>
+<meta name="description" content="patch의 activation을 중립 맥락에 끼워 ViT 판단의 근거 영역을 찾았다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Causal Attribution via Activation Patching</h1>
+    <p class="one">patch의 activation을 중립 맥락에 끼워 ViT 판단의 근거 영역을 찾았다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Amirmohammad Izadi,</span> <span class="author">Mohammadali Banayeeanzade,</span> <span class="author">Alireza Mirrokni,</span> <span class="author">Hosein Hasani,</span> <span class="author">Mobin Bagherian,</span> <span class="author">Faridoun Mehri,</span> <span class="author">Mahdieh Soleymani Baghshah</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.13652;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Vision Transformer(ViT)가 어느 이미지 영역을 보고 판단했는지 찾는 방법들은 국소 근사에 기대거나 입력만 바꿔 내부 표현의 효과를 직접 재지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>CAAP는 patch마다 원본 이미지의 activation을 중립적인 대상 맥락의 중간 layer들에 넣고, 정답 class 점수가 얼마나 되는지를 기여도로 삼는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="592" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 ViT와 표준 지표에서 기존 방법보다 더 충실하고 위치가 또렷한 attribution을 만들었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.03031/index.html">Step-Level Sparse Autoencoder for Reasoning Process Interpretation</a><br>추론 한 단계를 단위로 하는 sparse autoencoder를 만들었다</li>
+<li><a href="../2603.06923/index.html">Reforming the Mechanism: Editing Reasoning Patterns in LLMs with Circuit Reshaping</a><br>circuit의 겹침을 줄인 뒤 편집해 특정 추론 패턴만 고쳤다</li>
+<li><a href="../2605.09438/index.html">fmxcoders: Factorized Masked Crosscoders for Cross-Layer Feature Discovery</a><br>여러 layer에 걸친 feature를 제대로 잡는 crosscoder를 만들었다</li>
+<li><a href="../2605.17204/index.html">Event-Grounded Sparse Autoencoders for Vision-Language-Action Policies</a><br>행동 사건을 기준으로 VLA 정책의 SAE feature를 골라 해석했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MP-ISMoE: Mixed-Precision Interactive Side Mixture-of-Experts for Efficient Transfer Learning | personal_study</title>
+<meta name="description" content="저비트 양자화로 아낀 메모리에 옆단 전문가를 키움">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>MP-ISMoE: Mixed-Precision Interactive Side Mixture-of-Experts for Efficient Transfer Learning</h1>
+    <p class="one">저비트 양자화로 아낀 메모리에 옆단 전문가를 키움</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yutong Zhang,</span> <span class="author">Zimeng Wu,</span> <span class="author">Shangcai Liao,</span> <span class="author">Shujiang Wu,</span> <span class="author">Jiaxin Chen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.04058;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>본체의 gradient를 계산하지 않고 작은 옆단 망만 학습하면 메모리는 아끼지만, 망이 너무 작아 성능이 크게 떨어진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MP-ISMoE는 가우시안 잡음을 섞은 반복 양자화로 가중치를 저비트로 줄여 메모리를 확보하고, 그만큼 옆단 MoE를 키운다. 전문가는 고정된 본체의 두드러진 특징과 상호작용해 고른다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="511" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>시각 언어 과제와 언어 과제에서 비슷한 파라미터, 메모리 효율을 지키며 기존 방법보다 정확도가 크게 올랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2604.08826/index.html">HiFloat4 Format for Language Model Pre-training on Ascend NPUs</a><br>HiFloat4 형식은 안정화 기법 없이도 FP4 사전학습이 됨</li>
+<li><a href="../2605.01862/index.html">QHyer: Q-conditioned Hybrid Attention-mamba Transformer for Offline Goal-conditioned RL</a><br>attention과 Mamba를 섞고 Q 추정으로 목표 도달을 학습</li>
+<li><a href="../2605.06663/index.html">EMO: Pretraining Mixture of Experts for Emergent Modularity</a><br>문서마다 전문가 묶음을 공유시켜 일부만 써도 되는 MoE</li>
+<li><a href="../2605.06763/index.html">Sparse Attention as a Range Searching Problem: Towards an Inference-Efficient Index for KV Cache</a><br>중요한 key를 빠뜨리지 않는 희소 attention용 KV 색인</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taming Extreme Tokens: Covariance-Aware GRPO with Gaussian-Kernel Advantage Reweighting | personal_study</title>
+<meta name="description" content="극단적인 token의 갱신을 Gaussian kernel로 줄이는 GRPO">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Taming Extreme Tokens: Covariance-Aware GRPO with Gaussian-Kernel Advantage Reweighting</h1>
+    <p class="one">극단적인 token의 갱신을 Gaussian kernel로 줄이는 GRPO</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Cheng Wang,</span> <span class="author">Qin Liu,</span> <span class="author">Wenxuan Zhou,</span> <span class="author">Muhao Chen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.11538;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>GRPO는 탐색과 활용의 균형을 잘 못 잡아 성능이 덜 나오곤 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>entropy 변화가 token 확률과 advantage의 공분산에 좌우된다는 이론에서 출발했다. 극단적인 token 갱신을 kernel 가중치로 자동 약화하며, 추가 hyperparameter가 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="597" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>추론 benchmark에서 GRPO보다 성능이 좋아졌고 학습 중 entropy가 안정됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.11182/index.html">The Many Faces of On-Policy Distillation: Pitfalls, Mechanisms, and Fixes</a><br>on-policy 증류가 언제 통하고 왜 실패하는지 실험 정리</li>
+<li><a href="../2605.11289/index.html">Quotient-Categorical Representations for Bellman-Compatible Average-Reward Distributional Reinforcement Learning</a><br>평균 보상 RL의 분포를 상수 이동을 무시하는 공간에서 정의</li>
+<li><a href="../2605.11609/index.html">Anti-Self-Distillation for Reasoning RL via Pointwise Mutual Information</a><br>자기 증류를 거꾸로 뒤집어 수학 추론을 빠르게 학습한 AntiSD</li>
+<li><a href="../2605.11739/index.html">Learning to Foresee: Unveiling the Unlocking Efficiency of On-Policy Distillation</a><br>on-policy 증류가 효율적인 것은 최종 방향을 일찍 잡기 때문</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

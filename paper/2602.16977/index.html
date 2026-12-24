@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fail-Closed Alignment for Large Language Models | personal_study</title>
+<meta name="description" content="거절 경로를 여러 개 만들어 하나가 뚫려도 버티게 하는 정렬">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Fail-Closed Alignment for Large Language Models</h1>
+    <p class="one">거절 경로를 여러 개 만들어 하나가 뚫려도 버티게 하는 정렬</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zachary Coalson,</span> <span class="author">Beth Sohler,</span> <span class="author">Aiden Gabriel,</span> <span class="author">Sanghyun Hong</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.16977;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>현재 LLM의 거절은 fail-open이다. jailbreak prompt가 지배적인 특징 하나를 억누르면 안전장치가 통째로 무너질 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>일부가 실패해도 거절이 유지되도록 서로 독립된 경로를 만든다. 이미 배운 거절 방향을 찾아 지우고, 모델이 새로운 방향으로 안전성을 다시 쌓게 하는 일을 반복한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="402" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>네 가지 jailbreak 공격에서 전체 견고성이 가장 높았고 과한 거절과 품질 저하는 줄였다. 내부 분석에서도 독립된 거절 방향이 여럿 확인됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.16660/index.html">Align Once, Benefit Multilingually: Enforcing Multilingual Consistency for LLM Safety Alignment</a><br>언어별 표현 방향을 맞춰 안전 정렬을 여러 언어로 넓힌 MLC loss</li>
+<li><a href="../2602.16802/index.html">References Improve LLM Alignment in Non-Verifiable Domains</a><br>모범 답안을 쥔 LLM 심판이 정답 없는 영역에서도 검증자 노릇을 했다</li>
+<li><a href="../2602.17025/index.html">WS-GRPO: Weakly-Supervised Group-Relative Policy Optimization for Rollout-Efficient Reasoning</a><br>정답 여부만으로 언제 멈출지 배우게 하는 WS-GRPO</li>
+<li><a href="../2602.17560/index.html">ODESteer: A Unified ODE-Based Steering Framework for LLM Alignment</a><br>activation steering을 ODE로 다시 보고 여러 걸음 조향을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

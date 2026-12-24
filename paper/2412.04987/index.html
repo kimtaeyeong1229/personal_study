@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowPolicy: Enabling Fast and Robust 3D Flow-Based Policy via Consistency Flow Matching for Robot Manipulation | personal_study</title>
+<meta name="description" content="3D flow matching으로 행동을 한 번의 추론에 생성했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>FlowPolicy: Enabling Fast and Robust 3D Flow-Based Policy via Consistency Flow Matching for Robot Manipulation</h1>
+    <p class="one">3D flow matching으로 행동을 한 번의 추론에 생성했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Qinglun Zhang,</span> <span class="author">Zhen Liu,</span> <span class="author">Haoqiang Fan,</span> <span class="author">Guanghui Liu,</span> <span class="author">Bing Zeng,</span> <span class="author">Shuaicheng Liu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2412.04987;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>diffusion과 flow matching 정책은 노이즈에서 행동까지 여러 번 반복해야 해서 느리고, 속도와 품질이 상충한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>FlowPolicy는 3D point cloud를 조건으로, velocity field(행동을 향해 움직이는 속도)가 스스로 일관되도록 학습하는 consistency flow matching을 쓴다. 그래서 곧은 경로를 한 step에 간다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="746" height="836" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Adroit와 Metaworld에서 최신 방법과 비슷한 평균 성공률을 유지하면서 추론이 7배 빨라졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2411.17465/index.html">ShowUI: One Vision-Language-Action Model for GUI Visual Agent</a><br>화면을 직접 보고 GUI를 다루는 2B 크기의 VLA 모델을 만들었다</li>
+<li><a href="../2412.03142/index.html">AffordDP: Generalizable Diffusion Policy with Transferable Affordance</a><br>접촉 지점과 움직임 지식을 옮겨 처음 보는 물체도 다루게 했다</li>
+<li><a href="../2502.13508/index.html">VLAS: Vision-Language-Action Model with Speech Instructions for Customized Robot Manipulation</a><br>말소리 명령을 바로 알아듣는 VLA 모델을 만들었다</li>
+<li><a href="../2503.02881/index.html">Reactive Diffusion Policy: Slow-Fast Visual-Tactile Policy Learning for Contact-Rich Manipulation</a><br>느린 계획과 빠른 촉각 반응을 나눈 diffusion 정책을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$f$-Divergence Regularized RLHF: Two Tales of Sampling and Unified Analyses | personal_study</title>
+<meta name="description" content="KL 말고 일반 f-divergence를 쓰는 online RLHF의 첫 성능 보장">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>$f$-Divergence Regularized RLHF: Two Tales of Sampling and Unified Analyses</h1>
+    <p class="one">KL 말고 일반 f-divergence를 쓰는 online RLHF의 첫 성능 보장</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Di Wu,</span> <span class="author">Chengshuai Shi,</span> <span class="author">Jing Yang,</span> <span class="author">Cong Shen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.06977;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>대부분의 RLHF는 reverse KL로 정규화한다. 다른 거리 척도를 쓰는 실험은 늘었지만 통합된 이론은 부족했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>척도를 하나씩 보지 않고 함수족 전체를 다룬다. 탐색 보너스를 주는 낙관주의 알고리즘과, 최적 policy가 보상 변화에 민감한 점을 이용하는 새 알고리즘을 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="736" height="407" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>두 알고리즘 모두 O(log T) regret과 O(1/T) 성능 격차를 달성할 수 있음을 증명했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.05403/index.html">When Helpfulness Becomes Sycophancy: Sycophancy is a Boundary Failure Between Social Alignment and Epistemic Integrity in Large Language Models</a><br>아첨을 사회적 맞춤이 판단의 정직성을 밀어낸 실패로 정의</li>
+<li><a href="../2605.06076/index.html">Navigating by Old Maps: The Pitfalls of Static Mechanistic Localization in LLM Post-Training</a><br>중요 회로를 미리 찾아 고치는 방식은 낡은 지도를 쓰는 셈</li>
+<li><a href="../2605.07105/index.html">Theoretical Limits of Language Model Alignment</a><br>KL 예산 안에서 정렬로 얻을 수 있는 보상의 한계를 구했다</li>
+<li><a href="../2605.07579/index.html">Your Language Model is Its Own Critic: Reinforcement Learning with Value Estimation from Actor’s Internal States</a><br>모델의 내부 상태를 작은 probe로 읽어 RL의 baseline으로 썼다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

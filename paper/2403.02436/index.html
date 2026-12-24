@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How does Architecture Influence the Base Capabilities of Pre-trained Language Models? A Case Study Based on FFN-Wider and MoE Transformers | personal_study</title>
+<meta name="description" content="FFN을 넓힌 Transformer의 기본 능력이 떨어지는 이유를 찾았다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>How does Architecture Influence the Base Capabilities of Pre-trained Language Models? A Case Study Based on FFN-Wider and MoE Transformers</h1>
+    <p class="one">FFN을 넓힌 Transformer의 기본 능력이 떨어지는 이유를 찾았다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xin Lu,</span> <span class="author">Yanyan Zhao,</span> <span class="author">Bing Qin,</span> <span class="author">Liangyu Huo,</span> <span class="author">Qing Yang,</span> <span class="author">Dongliang Xu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2403.02436;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사전학습 모델의 기본 능력(분포 밖 모델링, 전이, few-shot)은 크기의 영향만 주로 연구됐고 구조의 영향은 덜 살폈다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>분석 결과, 정보를 섞는 Multi-Head Attention이 기여하는 비율이 핵심이었다. FFN을 넓히면 이 비율이 줄어든다. 이를 보완하는 Combination Enhanced Architecture를 제안하고 MoE로도 넓혔다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="424" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>실험으로 설명을 확인했고, 140억 파라미터 MoE 모델의 기본 능력이 크게 향상됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2402.17400/index.html">Investigating Continual Pretraining in Large Language Models: Insights and Implications</a><br>새 분야를 이어서 사전학습할 때의 학습과 망각을 측정했다</li>
+<li><a href="../2402.18668/index.html">Simple linear attention language models balance the recall-throughput tradeoff</a><br>linear attention과 sliding window를 섞은 BASED로 기억과 메모리를 조절</li>
+<li><a href="../2403.06350/index.html">IndicLLMSuite: A Blueprint for Creating Pre-training and Fine-Tuning Datasets for Indian Languages</a><br>인도 22개 언어의 사전학습과 지시 데이터를 만들어 공개했다</li>
+<li><a href="../2404.17785/index.html">Temporal Scaling Law for Large Language Models</a><br>학습이 진행되며 loss가 어떻게 줄지 예측하는 시간 scaling law</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

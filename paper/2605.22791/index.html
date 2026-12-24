@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gated DeltaNet-2: Decoupling Erase and Write in Linear Attention | personal_study</title>
+<meta name="description" content="linear attention의 지우기와 쓰기를 따로 조절">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Gated DeltaNet-2: Decoupling Erase and Write in Linear Attention</h1>
+    <p class="one">linear attention의 지우기와 쓰기를 따로 조절</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ali Hatamizadeh,</span> <span class="author">Yejin Choi,</span> <span class="author">Jan Kautz</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.22791;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>linear attention은 고정 크기 상태에 기억을 압축한다. 기존 방식은 옛 내용을 얼마나 지울지와 새 내용을 얼마나 쓸지를 값 하나로 함께 정했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Gated DeltaNet-2는 채널마다 지우기 게이트와 쓰기 게이트를 따로 둔다. Gated DeltaNet과 KDA를 특수한 경우로 포함하며, 병렬 학습이 가능한 chunk 단위 알고리즘도 유도했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="583" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>FineWeb-Edu 100B 토큰으로 학습한 1.3B에서 Mamba-2, Gated DeltaNet, KDA, Mamba-3 변형보다 종합 성능이 가장 좋았고, 특히 긴 문맥 검색 과제에서 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.18106/index.html">Symmetry-Compatible Principle for Optimizer Design: Embeddings, LM Heads, SwiGLU MLPs, and MoE Routers</a><br>가중치 종류의 대칭성에 맞춘 optimizer를 층별로 설계</li>
+<li><a href="../2605.20948/index.html">Memory Grafting: Scaling Language Model Pre-training via Offline Conditional Memory</a><br>다른 모델의 은닉 상태를 외부 기억으로 붙여 사전학습</li>
+<li><a href="../2605.23477/index.html">Semantically Structured Mixture-of-Experts for Compositional Robotic Manipulation</a><br>동작 단계의 의미에 맞춰 전문가를 나눈 로봇 정책</li>
+<li><a href="../2605.23871/index.html">Move on Muon : A Hamiltonian probability gradient flow perspective of Muon optimizer</a><br>Muon을 확률분포 위의 감쇠 Hamiltonian 흐름으로 분석</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

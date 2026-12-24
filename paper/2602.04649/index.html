@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outcome Accuracy is Not Enough: Aligning the Reasoning Process of Reward Models | personal_study</title>
+<meta name="description" content="답만 맞는 게 아니라 판정 이유까지 맞는 reward model 학습">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Outcome Accuracy is Not Enough: Aligning the Reasoning Process of Reward Models</h1>
+    <p class="one">답만 맞는 게 아니라 판정 이유까지 맞는 reward model 학습</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Binghai Wang,</span> <span class="author">Yantao Liu,</span> <span class="author">Yuxuan Liu,</span> <span class="author">Tianyi Tang,</span> <span class="author">Shenzhi Wang,</span> <span class="author">Chang Gao,</span> <span class="author">Chujie Zheng,</span> <span class="author">Yichang Zhang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.04649;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM judge나 생성형 reward model은 틀린 이유로 맞는 판정을 내리곤 한다. 판정 결과의 정확도만 보고 학습, 평가한 탓에 RLHF에서 일반화가 떨어진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>모델의 추론 과정이 사람의 판단 근거와 얼마나 맞는지 재는 Rationale Consistency를 만들었다. 이 값을 결과 정확도와 합친 신호로 생성형 reward model을 학습했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="646" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>RM-Bench 87.1%, JudgeBench 82%로 결과만 쓰는 baseline보다 평균 5% 높았다. 이 모델로 RLHF를 하니 Arena Hard v2의 창작 글쓰기가 7% 올랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.03160/index.html">VALUEFLOW: Toward Pluralistic and Steerable Value-based Alignment in Large Language Models</a><br>LLM의 가치 성향을 강도까지 재고 조절하는 VALUEFLOW</li>
+<li><a href="../2602.03773/index.html">Reasoning Cache: Continual Improvement Over Long Horizons via Short-Horizon RL</a><br>요약을 이어받아 반복해서 푸는 방식으로 긴 추론을 가능케 한 RC</li>
+<li><a href="../2602.04879/index.html">Rethinking the Trust Region in LLM Reinforcement Learning</a><br>PPO의 ratio clipping을 분포 차이 직접 제약으로 바꾼 DPPO</li>
+<li><a href="../2602.05125/index.html">Rethinking Rubric Generation for Improving LLM Judge and Reward Modeling for Open-ended Tasks</a><br>채점 기준표를 쪼개고 걸러 LLM 심판과 보상 신호를 개선했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

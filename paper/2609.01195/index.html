@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaRL-EM: Cost-Aware Reinforcement Learning for Entity Matching with LLMs | personal_study</title>
+<meta name="description" content="비용을 따져 LLM 작업을 골라 부르는 entity matching 조절기를 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>CaRL-EM: Cost-Aware Reinforcement Learning for Entity Matching with LLMs</h1>
+    <p class="one">비용을 따져 LLM 작업을 골라 부르는 entity matching 조절기를 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chaohui Guo,</span> <span class="author">Michel Klein,</span> <span class="author">Zhisheng Huang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.01195;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>같은 대상을 가리키는 기록을 찾는 일에 LLM은 강하지만, 쌍마다 따로 판단하거나 고정된 절차를 쓰고 비용은 무시했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>CaRL-EM은 후보와 비용을 보고 Match, Compare 같은 작업과 모델 크기를 순서대로 고르는 강화학습 조절기다. 뒤의 LLM을 바꿔도 다시 학습할 필요가 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="684" height="513" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>benchmark 7개에서 강한 LLM 기반 방법과 손으로 짠 절차보다 적은 비용으로 같거나 높은 품질을 냈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.00892/index.html">CARE: Contrastive Anchor-based Rubric Evolution for Large Language Model Post-Training</a><br>최신 모델의 기준 답과 대조하며 채점 기준표를 진화시키는 CARE</li>
+<li><a href="../2609.01073/index.html">Post-hoc Alignment of LLM-judges to Human Judgment Distribution</a><br>LLM 심판의 판정 분포를 사람들의 의견 분포에 맞췄다</li>
+<li><a href="../2609.01573/index.html">Scaling Near-Optimal SFT-RL Annotation Budget Allocation from Small to Large LLMs</a><br>작은 모델로 SFT와 RL의 예산 배분 범위를 정해 큰 모델에 썼다</li>
+<li><a href="../2609.01658/index.html">PRO-Step: Step-level Process Reward Optimization for Retrieval-Augmented Generation</a><br>검색 추론의 단계마다 근거와 논리를 따져 선호 학습했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

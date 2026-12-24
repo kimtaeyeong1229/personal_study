@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptive Constraint Propagation: Scaling Structured Inference for Large Language Models via Meta-Reinforcement Learning | personal_study</title>
+<meta name="description" content="제약 전파 순서를 meta 강화학습으로 배워 구조화 추론을 빠르게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Adaptive Constraint Propagation: Scaling Structured Inference for Large Language Models via Meta-Reinforcement Learning</h1>
+    <p class="one">제약 전파 순서를 meta 강화학습으로 배워 구조화 추론을 빠르게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ibne Farabi Shihab,</span> <span class="author">Sanjeda Akter,</span> <span class="author">Anuj Sharma</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2601.00095;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>JSON 형식 준수나 다국어 구문 분석처럼 제약을 지켜야 하는 출력은 점점 많이 필요해지는데, 새 과제마다 따로 학습해야 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MetaJuLS는 구조화 추론을 제약을 차례로 퍼뜨리는 문제로 본다. 어떤 순서로 퍼뜨릴지를 graph attention network가 meta learning(배우는 법을 배우기)으로 익혀, 언어와 과제를 넘어 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="692" height="611" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GPU 최적화 기준보다 1.5~2.0배 빠르면서 최고 parser와 정확도 차이가 0.2% 이내였고, 새 언어와 과제에는 5~10 gradient step이면 적응했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2512.23461/index.html">Eliminating Inductive Bias in Reward Models with Information-Theoretic Guidance</a><br>정보 이론으로 reward model의 길이, 아첨, 형식 편향을 줄였다</li>
+<li><a href="../2512.25023/index.html">ResponseRank: Data-Efficient Reward Modeling through Preference Strength Learning</a><br>응답 시간 같은 단서로 선호의 강도까지 배우는 ResponseRank</li>
+<li><a href="../2601.00677/index.html">IRPM: Intergroup Relative Preference Modeling for Pointwise Generative Reward Models</a><br>답 묶음끼리 비교해 점수형 생성 보상 모델을 학습했다</li>
+<li><a href="../2601.01836/index.html">COMPASS: A Framework for Evaluating Organization-Specific Policy Alignment in LLMs</a><br>LLM이 회사별 허용·금지 규정을 지키는지 재는 틀을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

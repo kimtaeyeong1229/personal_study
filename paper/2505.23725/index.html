@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MuLoCo: Muon is a Practical Inner Optimizer for DiLoCo | personal_study</title>
+<meta name="description" content="DiLoCo의 내부 optimizer를 Muon으로 바꿔 확장성 개선">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>MuLoCo: Muon is a Practical Inner Optimizer for DiLoCo</h1>
+    <p class="one">DiLoCo의 내부 optimizer를 Muon으로 바꿔 확장성 개선</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Benjamin Thérien,</span> <span class="author">Xiaolong Huang,</span> <span class="author">Aaron Defazio,</span> <span class="author">Irina Rish,</span> <span class="author">Eugene Belilovsky</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.23725;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>장치 묶음이 따로 학습하다 가끔 합치는 DiLoCo는 작업자 수 K가 늘수록 성능이 떨어진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 원인 중 하나로 각 작업자가 쓰는 optimizer를 지목했다. AdamW 대신 Muon을 쓰면 합칠 때 쓰는 갱신 방향이 K가 늘어도 더 정확하다는 것을 확인하고, 150M부터 3.1B까지 모델에서 네 방식을 폭넓게 튜닝해 비교했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>MuLoCo는 모든 규모에서 DiLoCo보다 나았다. 15B에서는 K=16이 작업자 하나일 때 성능에 거의 맞먹었고, K=1은 1600만 토큰의 큰 배치로도 가장 좋은 기준선과 같았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.22582/index.html">Less, but Better: Efficient Multilingual Expansion for LLMs via Layer-wise Mixture-of-Experts</a><br>층마다 필요한 만큼만 전문가를 늘려 LLM에 새 언어 추가</li>
+<li><a href="../2505.23520/index.html">AnchorAttention: Difference-Aware Sparse Attention with Stripe Granularity</a><br>기준값과의 차이로 중요한 attention 영역을 띠 단위로 선별</li>
+<li><a href="../2505.24179/index.html">SALE : Low-bit Estimation for Efficient Sparse Attention in Long-context LLM Prefilling</a><br>4비트 추정으로 중요 영역을 골라 긴 입력 attention 가속</li>
+<li><a href="../2505.24593/index.html">Decoding Knowledge Attribution in Mixture-of-Experts: A Framework of Basic-Refinement Collaboration and Efficiency Analysis</a><br>MoE의 지식 처리 방식을 dense 모델과 비교해 분석</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

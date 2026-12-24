@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Instruction and Reasoning Data shape Post-Training: Data Quality through the Lens of Layer-wise Gradients | personal_study</title>
+<meta name="description" content="층별 기울기의 스펙트럼으로 학습 데이터 품질을 분석했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>How Instruction and Reasoning Data shape Post-Training: Data Quality through the Lens of Layer-wise Gradients</h1>
+    <p class="one">층별 기울기의 스펙트럼으로 학습 데이터 품질을 분석했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ming Li,</span> <span class="author">Yanhong Li,</span> <span class="author">Ziyue Li,</span> <span class="author">Tianyi Zhou</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2504.10766;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 사후학습이 지시 따르기에서 복잡한 추론으로 넓어졌지만, 데이터 종류에 따라 미세조정 과정이 어떻게 달라지는지는 잘 모른다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>품질이 높고 낮은 지시 데이터와 추론 데이터가 층마다 만드는 기울기를 SVD(특이값 분해)로 분석했다. IFD, Reward 같은 기존 데이터 평가 지표도 이 스펙트럼 성질로 설명했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="690" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>좋은 데이터일수록 대체로 nuclear norm은 낮고 effective rank(기울기가 퍼진 방향의 수)는 높았으며, 추론 데이터의 effective rank가 지시 데이터보다 훨씬 높았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2504.05294/index.html">Truthful or Fabricated? Using Causal Attribution to Mitigate Reward Hacking in Explanations</a><br>보상 모델에 인과 기여도를 알려 줘 꾸며낸 설명을 줄였다</li>
+<li><a href="../2504.06020/index.html">Information-Theoretic Reward Decomposition for Generalizable RLHF</a><br>보상을 답만으로 정해지는 몫과 질문에 달린 몫으로 나눠 학습했다</li>
+<li><a href="../2504.11536/index.html">ReTool: Reinforcement Learning for Strategic Tool Use in LLMs</a><br>코드 실행 도구를 언제 쓸지 강화학습으로 익히게 했다</li>
+<li><a href="../2504.13818/index.html">Not All Rollouts are Useful: Down-Sampling Rollouts in LLM Reinforcement Learning</a><br>생성한 풀이 중 일부만 골라 학습해 RL 비용을 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

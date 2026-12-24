@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibrating Language Models with Adaptive Temperature Scaling | personal_study</title>
+<meta name="description" content="토큰마다 온도를 예측해 RLHF 뒤에 망가진 확신도를 되돌린다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Calibrating Language Models with Adaptive Temperature Scaling</h1>
+    <p class="one">토큰마다 온도를 예측해 RLHF 뒤에 망가진 확신도를 되돌린다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Johnathan Xie,</span> <span class="author">Annie S. Chen,</span> <span class="author">Yoonho Lee,</span> <span class="author">Eric Mitchell,</span> <span class="author">Chelsea Finn</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2409.19817;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사전학습만 한 LLM은 확률이 잘 맞지만, RLHF(사람 피드백 강화학습)를 거치면 보정이 크게 나빠진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ATS는 토큰의 특징을 보고 출력 점수를 나눌 온도값을 토큰마다 예측한다. 일반 지도 미세조정 데이터로 맞추는 사후 처리라서, 어긋난 정도가 위치마다 달라도 대응한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="498" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>평가 벤치마크 3개에서 기존 보정법보다 10~50% 넘게 개선했고, RLHF로 얻은 성능 향상은 해치지 않았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2409.13312/index.html">GAProtoNet: A Multi-head Graph Attention-based Prototypical Network for Interpretable Text Classification</a><br>대표 예시와의 유사성으로 분류 이유를 보여주는 그래프 어텐션 모델</li>
+<li><a href="../2409.17929/index.html">The Lou Dataset - Exploring the Impact of Gender-Fair Language in German Text Classification</a><br>성별 포용 표현이 독일어 글 분류를 어떻게 흔드는지 재는 데이터</li>
+<li><a href="../2410.02681/index.html">Understanding and Mitigating Miscalibration in Prompt Tuning for Vision-Language Models</a><br>프롬프트 학습 뒤 어긋나는 CLIP의 확신도를 본 분류와 새 분류 모두 맞춘다</li>
+<li><a href="../2410.02736/index.html">Justice or Prejudice? Quantifying Biases in LLM-as-a-Judge</a><br>LLM 심판의 편향 12가지를 자동으로 재는 틀</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

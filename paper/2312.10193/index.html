@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptive Computation Modules: Granular Conditional Computation for Efficient Inference | personal_study</title>
+<meta name="description" content="토큰마다 난이도에 맞춰 층의 계산량을 조절하는 모듈">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Adaptive Computation Modules: Granular Conditional Computation for Efficient Inference</h1>
+    <p class="one">토큰마다 난이도에 맞춰 층의 계산량을 조절하는 모듈</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Bartosz Wójcik,</span> <span class="author">Alessio Devoto,</span> <span class="author">Karol Pustelnik,</span> <span class="author">Pasquale Minervini,</span> <span class="author">Simone Scardapane</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2312.10193;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Transformer는 모든 토큰에 층 전체를 쓰지만, 실제로 전부 필요한 토큰은 일부뿐이라 낭비가 크다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ACM은 앞 결과를 차례로 다듬는 작은 학습기를 여러 개 두고, 게이트가 토큰마다 몇 개를 실행할지 정한다. 사전학습 모델의 층을 증류로 이 모듈로 바꾸는 방법도 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="746" height="794" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>영상 인식과 음성 인식에서 여러 계산 예산 구간에 걸쳐 정확도 손실 없이 추론 비용이 크게 줄었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2311.11600/index.html">Deep Equilibrium Diffusion Restoration with Parallel Sampling</a><br>확산 기반 이미지 복원을 고정점 문제로 풀어 병렬로 복원</li>
+<li><a href="../2312.00234/index.html">Deep Equilibrium Based Neural Operators for Steady-State PDEs</a><br>정상 상태 PDE의 해를 고정점으로 바로 푸는 FNO-DEQ</li>
+<li><a href="../2401.08639/index.html">One-Step Diffusion Distillation via Deep Equilibrium Models</a><br>평형 모델을 학생으로 써 확산 모델을 한 단계 생성기로 증류</li>
+<li><a href="../2402.01107/index.html">Simulation of Graph Algorithms with Looped Transformers</a><br>반복 Transformer가 그래프 알고리즘을 흉내 낼 수 있음을 증명</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

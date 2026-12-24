@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hierarchical Verbalizer for Few-Shot Hierarchical Text Classification | personal_study</title>
+<meta name="description" content="라벨 계층을 프롬프트의 출력 벡터에 녹여 소량 데이터 계층 분류 개선">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Hierarchical Verbalizer for Few-Shot Hierarchical Text Classification</h1>
+    <p class="one">라벨 계층을 프롬프트의 출력 벡터에 녹여 소량 데이터 계층 분류 개선</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ke Ji,</span> <span class="author">Yixin Lian,</span> <span class="author">Jingsheng Gao,</span> <span class="author">Baoyuan Wang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2305.16885;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>라벨이 계층을 이루는 글 분류는 라벨링 비용이 커서, 학습 예시가 몇 개뿐일 때 성능이 낮다. 이런 상황에서 프롬프트 학습은 별로 연구되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>HierVerb는 계층의 층마다 분류 문제를 두고, 라벨을 나타내는 벡터(verbalizer)를 학습한다. 이 벡터에 계층 구조 제약과 계층 대조 학습을 적용해 라벨 관계를 담는다. 경로 단위로 엄격하게 채점하는 소량 학습 설정도 정의했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="858" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>널리 쓰는 세 데이터셋의 소량 학습에서 성능을 크게 올렸고, 그래프 인코더로 계층을 넣는 방법들을 뚜렷이 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2305.14963/index.html">PESCO: Prompt-enhanced Self Contrastive Learning for Zero-shot Text Classification</a><br>라벨과 글을 짝짓는 대조학습으로 라벨 없이 분류 성능을 높인다</li>
+<li><a href="../2305.15182/index.html">HiTIN: Hierarchy-aware Tree Isomorphism Network for Hierarchical Text Classification</a><br>라벨 계층을 작은 트리로 바꿔 가볍게 계층 분류를 한다</li>
+<li><a href="../2305.19187/index.html">Generating with Confidence: Uncertainty Quantification for Black-box Large Language Models</a><br>내부를 볼 수 없는 LLM의 답을 흩어짐 정도로 믿을지 판단한다</li>
+<li><a href="../2305.19249/index.html">Preserving Pre-trained Features Helps Calibrate Fine-tuned Language Models</a><br>사전학습 특징을 지키면 미세조정 모델의 과한 확신이 줄어든다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

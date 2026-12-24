@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRPO is Secretly a Process Reward Model | personal_study</title>
+<meta name="description" content="GRPO 안에 과정 보상 모델이 숨어 있음을 증명하고 결함을 고쳤다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>GRPO is Secretly a Process Reward Model</h1>
+    <p class="one">GRPO 안에 과정 보상 모델이 숨어 있음을 증명하고 결함을 고쳤다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Michael Sullivan,</span> <span class="author">Alexander Koller</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.21154;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>과정 보상 모델(PRM)은 풀이 단계마다 점수를 주고, 결과 보상 모델(ORM)은 전체에 점수 하나를 준다. 둘은 서로 다른 방식으로 여겨졌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>약한 가정 아래, ORM을 쓰는 GRPO가 Monte Carlo로 만든 PRM을 쓰는 목표와 같음을 이론으로 증명했다. 이 관점에서 단계와 보상이 고르지 않을 때 탐색과 활용을 방해하는 결함을 찾아, 간단히 고친 λ-GRPO를 냈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="800" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>λ-GRPO는 추론 과제에서 표준 GRPO보다 성능이 높고 최고점에 더 빨리 닿았으며, 추가 비용은 거의 없었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.21044/index.html">Reinforcement Learning Fine-Tuning Enhances Activation Intensity and Diversity in the Internal Circuitry of LLMs</a><br>RL fine-tuning이 LLM 내부 회로를 더 활발하고 다양하게 만듦을 보였다</li>
+<li><a href="../2509.21128/index.html">RL Squeezes, SFT Expands: A Comparative Study of Reasoning LLMs</a><br>RL은 틀린 경로를 압축하고 SFT는 맞는 경로를 넓힘을 보였다</li>
+<li><a href="../2509.21240/index.html">Tree Search for LLM Agent Reinforcement Learning</a><br>agent 강화학습에 tree 탐색을 넣어 적은 예산으로 더 많이 배우게 했다</li>
+<li><a href="../2509.21294/index.html">UPDESH: Synthesizing Grounded Instruction Tuning Data for 13 Indic Languages</a><br>Wikipedia를 바탕으로 인도 언어 지시 학습 데이터 950만 개를 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

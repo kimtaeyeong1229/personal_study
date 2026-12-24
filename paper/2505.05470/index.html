@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow-GRPO: Training Flow Matching Models via Online RL | personal_study</title>
+<meta name="description" content="flow matching 생성 모델에 online RL을 적용한 Flow-GRPO">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Flow-GRPO: Training Flow Matching Models via Online RL</h1>
+    <p class="one">flow matching 생성 모델에 online RL을 적용한 Flow-GRPO</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jie Liu,</span> <span class="author">Gongye Liu,</span> <span class="author">Jiajun Liang,</span> <span class="author">Yangguang Li,</span> <span class="author">Jiaheng Liu,</span> <span class="author">Xintao Wang,</span> <span class="author">Pengfei Wan,</span> <span class="author">Di Zhang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.05470;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>flow matching 모델은 생성 경로가 결정적(ODE)이라 RL에 필요한 확률적 탐색이 어렵고, online policy gradient RL이 적용된 적이 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>같은 분포를 유지하면서 결정적 ODE를 확률적 SDE로 바꿔 탐색이 가능하게 했다. 또 학습 때는 denoising 단계를 줄이고 추론 때는 원래 단계 수를 써서 표본 효율을 높였다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>SD3.5-M의 GenEval 정확도가 63%에서 95%로, 이미지 속 글자 정확도가 59%에서 92%로 올랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.02387/index.html">RM-R1: Reward Modeling as Reasoning</a><br>점수 매기기 전에 채점 기준부터 쓰고 추론하는 보상 모델 RM-R1</li>
+<li><a href="../2505.05327/index.html">RICo: Refined In-Context Contribution for Automatic Instruction-Tuning Data Selection</a><br>in-context learning으로 표본 기여도를 재 학습 데이터를 골랐다</li>
+<li><a href="../2505.07271/index.html">On the Robustness of Reward Models for Language Model Alignment</a><br>batch별 보상 합을 0으로 묶어 reward model을 강건하게 했다</li>
+<li><a href="../2505.07686/index.html">S-GRPO: Early Exit via Reinforcement Learning in Reasoning Models</a><br>추론 중간에 멈춰 답하는 법을 강화학습해 생각 길이를 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

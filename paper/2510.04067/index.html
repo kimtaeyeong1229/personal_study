@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Scales in Cross-Entropy Scaling Law? | personal_study</title>
+<meta name="description" content="cross-entropy 중 error-entropy만 규모 법칙을 따름">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>What Scales in Cross-Entropy Scaling Law?</h1>
+    <p class="one">cross-entropy 중 error-entropy만 규모 법칙을 따름</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Junxi Yan,</span> <span class="author">Zixi Wei,</span> <span class="author">Qingyao Ai,</span> <span class="author">Yiqun Liu,</span> <span class="author">Jingtao Zhan</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.04067;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모델이 커지면 cross-entropy가 거듭제곱 법칙으로 준다고 알려졌지만, 아주 큰 규모에서는 예상보다 느리게 줄었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 cross-entropy 전체가 아니라 일부만 규모를 따른다고 보고, Error-Entropy, Self-Alignment, Confidence 세 항으로 분해했다. 크기가 다섯 자릿수에 걸친 모델 32개로 확인했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="496" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>error-entropy만 뚜렷한 거듭제곱 법칙을 따랐고 나머지는 거의 그대로였다. 작은 모델에서는 이 항이 대부분이지만 커질수록 비중이 줄어, 기존 법칙이 큰 규모에서 어긋나는 이유가 설명된다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.01631/index.html">Demystifying Synthetic Data in LLM Pre-training: A Systematic Study of Scaling Laws, Benefits, and Pitfalls</a><br>합성 데이터는 적절히 섞을 때 사전학습에 도움</li>
+<li><a href="../2510.03313/index.html">Scaling Laws Revisited: Modeling the Role of Data Quality in Language Model Pretraining</a><br>데이터 품질 변수 Q를 넣은 언어 모델 규모 법칙</li>
+<li><a href="../2510.04694/index.html">Multilingual Routing in Mixture-of-Experts</a><br>중간 층 라우팅이 영어와 비슷할수록 그 언어 성능이 높음</li>
+<li><a href="../2510.05491/index.html">NorMuon: Making Muon more efficient and scalable</a><br>Muon에 뉴런별 적응 학습률을 더해 학습 효율 개선</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibrating MLLM-as-a-judge via Multimodal Bayesian Prompt Ensembles | personal_study</title>
+<meta name="description" content="이미지 특성에 따라 프롬프트 비중을 바꿔 멀티모달 심판을 보정했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Calibrating MLLM-as-a-judge via Multimodal Bayesian Prompt Ensembles</h1>
+    <p class="one">이미지 특성에 따라 프롬프트 비중을 바꿔 멀티모달 심판을 보정했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Eric Slyman,</span> <span class="author">Mehrab Tanjim,</span> <span class="author">Kushal Kafle,</span> <span class="author">Stefan Lee</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICCV 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.08777;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>글로 그림을 만드는 모델을 멀티모달 LLM이 평가하는데, 심판이 편향되고 과신하며 이미지 종류에 따라 성능이 들쭉날쭉했다. 글에서 쓰던 일반 프롬프트 앙상블도 잘 통하지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MMB는 여러 프롬프트의 판정을 베이지안 방식으로 합치되, 이미지를 군집으로 나눠 각 이미지의 시각 특성에 맞게 프롬프트 가중치를 정한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="741" height="918" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>HPSv2와 MJBench에서 기존 방법보다 사람 판단과 잘 맞았고 보정도 좋아졌다. 보정이 좋아지면 심판이 얼마나 불확실한지 가늠하기 쉬워진다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2508.18076/index.html">Neither Valid nor Reliable? Investigating the Use of LLMs as Judges</a><br>LLM을 심판으로 쓰는 것이 타당한지 따져 묻는 입장 논문</li>
+<li><a href="../2508.21476/index.html">Igniting Creative Writing in Small Language Models: LLM-as-a-Judge versus Multi-Agent Refined Rewards</a><br>작은 언어 모델의 창의적 글쓰기를 두 가지 AI 보상으로 비교</li>
+<li><a href="../2509.09438/index.html">GrACE: A Generative Approach to Better Confidence Elicitation and Efficient Test-Time Scaling in Large Language Models</a><br>특수 토큰과의 유사도로 LLM이 확신도를 바로 내놓게 했다</li>
+<li><a href="../2509.12908/index.html">All Roads Lead to Rome: Graph-Based Confidence Estimation for Large Language Model Reasoning</a><br>추론 경로를 그래프로 엮어 학습 없이 LLM의 확신도를 추정했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

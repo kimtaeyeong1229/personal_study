@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sharp Directions Are Against You: Curvature Analysis of Activation Steering | personal_study</title>
+<meta name="description" content="steering vector에서 민감한 성분을 빼 반대 효과를 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>The Sharp Directions Are Against You: Curvature Analysis of Activation Steering</h1>
+    <p class="one">steering vector에서 민감한 성분을 빼 반대 효과를 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Seyedarmin Azizi,</span> <span class="author">Arya Fayyazi,</span> <span class="author">Parsa Razmara,</span> <span class="author">Erfan Baghaei Potraghloo,</span> <span class="author">Souvik Kundu,</span> <span class="author">Massoud Pedram</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.16084;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>contrastive activation addition(CAA) steering은 많은 입력에서 의도와 반대 방향으로 행동을 바꾼다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>steering vector를 조금 바꿀 때 행동이 얼마나 출렁이는지를 Hessian(2차 미분)으로 잰다. 크게 출렁이는 sharp 방향 성분만 제거하면 vector는 거의 그대로다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="849" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>sharp 성분은 벡터 제곱 크기의 1~5%뿐인데 그 방향으로 밀면 모든 조건에서 행동이 뒤집혔다. 제거한 쪽은 개방형 생성 25개 조건 모두에서 CAA보다 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.32469/index.html">PULSE: Identifying Demonstration-Utility Features with Sparse Autoencoders</a><br>SAE feature로 어떤 예시가 실제로 도움 되는지 골랐다</li>
+<li><a href="../2609.39222/index.html">DC-SAE: Deep Compression Semantic Autoencoder for Faster Diffusion Convergence</a><br>의미 encoder와 pixel encoder를 나눠 32배 압축 tokenizer를 만들었다</li>
+<li><a href="../2611.10503/index.html">Learning a Unified Cross-Model Semantic Dictionary via Gated Bottleneck Sparse Autoencoders</a><br>여러 vision 모델이 함께 쓰는 개념 사전을 SAE로 배웠다</li>
+<li><a href="../2611.11398/index.html">Decomposing Earth Embeddings with Sparse Autoencoders</a><br>지구 관측 embedding을 SAE로 분해하고 평가 절차를 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

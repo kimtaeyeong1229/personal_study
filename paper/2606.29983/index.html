@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stabilizing Extrapolation in Looped Transformers via Learned Stochastic Stopping | personal_study</title>
+<meta name="description" content="반복 횟수를 무작위로 두면 looped Transformer가 긴 입력에 안정적이다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Stabilizing Extrapolation in Looped Transformers via Learned Stochastic Stopping</h1>
+    <p class="one">반복 횟수를 무작위로 두면 looped Transformer가 긴 입력에 안정적이다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hsun-Yu Kuo,</span> <span class="author">El Mahdi Chayti,</span> <span class="author">Patrik Reizinger,</span> <span class="author">Wieland Brendel,</span> <span class="author">Martin Jaggi</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.29983;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>같은 블록을 반복하는 looped Transformer는 긴 입력으로 일반화할 수 있지만 결과가 들쭉날쭉했다. 학습 분포 안에서 똑같이 잘해도 그랬다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 단순 알고리즘 과제에서 입력 길이와 반복 횟수가 함께 늘어나는 가짜 상관을 원인으로 짚었다. 학습 때 반복 횟수를 무작위로 바꾸고, 언제 멈출지를 강화학습으로 배우는 RL-Halting도 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="419" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>무작위성을 넣자 분포 밖 성능의 편차가 크게 줄었다. 학습된 멈춤은 정확도와 안정성의 균형을 대체로 더 좋게 했지만, 때로는 덜 좋은 계산 방식에 안착하기도 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.25013/index.html">Do Thinking Tokens Help with Safety?</a><br>추론 모델의 거절 여부는 생각하기 전에 이미 대부분 정해짐</li>
+<li><a href="../2606.29712/index.html">Why Struggle with Continuous Latents? Interpretable Discrete Latent Reasoning via Rendered Compression</a><br>연속 벡터 대신 이산 토큰으로 잠재 추론을 해 최대 20배 압축했다</li>
+<li><a href="../2606.31986/index.html">CoLT: Teaching Multi-Modal Models to Think with Chain of Latent Thoughts</a><br>글 대신 3단계 정도의 잠재 생각으로 추론하는 CoLT</li>
+<li><a href="../2607.00341/index.html">DiscoLoop: Looping Discrete Embeddings and Continuous Hidden States for Multi-hop Reasoning</a><br>토큰 임베딩과 숨은 상태를 함께 되돌리는 반복 구조 DiscoLoop</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

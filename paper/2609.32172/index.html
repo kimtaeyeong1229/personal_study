@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noisy Test-Time Reinforcement Learning for Code LLMs | personal_study</title>
+<meta name="description" content="오타 섞인 지시만으로 시험 중에 코드 LLM을 강화학습했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Noisy Test-Time Reinforcement Learning for Code LLMs</h1>
+    <p class="one">오타 섞인 지시만으로 시험 중에 코드 LLM을 강화학습했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xikai Yang,</span> <span class="author">Hieu Trung Nguyen,</span> <span class="author">Dunyuan Xu,</span> <span class="author">Yuzhi Zhao,</span> <span class="author">Jinpeng Li,</span> <span class="author">Wenao Ma,</span> <span class="author">Pheng-Ann Heng</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.32172;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>실제 사용자의 지시는 모호하고 오류가 많은데, 이에 강하게 만들려면 깨끗한 문장과 잡음 문장의 쌍이 필요해 비쌌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>NTRL-Code는 모델이 지시를 보수적으로 정리해 기준으로 삼고, 여러 후보 코드의 구문 tree를 모아 임시 정답을 추정한다. 형식, 유사도, 반복 억제를 합친 보상으로 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="635" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>글자, 단어, 문단 수준의 잡음을 넣은 benchmark 세 개에서 여러 base 모델이 꾸준히 좋아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.27900/index.html">Delegated Misalignment: How Multi-Agent Structures Amplify LLM Safety Risks</a><br>일을 나눠 맡기면 안전 정렬이 무너지는 현상을 확인했다</li>
+<li><a href="../2609.29692/index.html">Fair Like Us? Auditing LLM Alignment in Resource Allocation</a><br>자원 배분 공정성 판단에서 LLM과 사람의 차이를 비교했다</li>
+<li><a href="../2609.32717/index.html">LLM Alignment--Utility Asymmetry under Semantic-Preserving Transformations</a><br>뜻을 보존한 입력 변환에서 유용성은 남고 안전성만 무너졌다</li>
+<li><a href="../2609.33589/index.html">TGRL: Temperature-Grouped Reinforcement Learning for Efficient Exploration in LLMs</a><br>온도를 달리한 답의 보상 차이를 탐색 신호로 썼다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

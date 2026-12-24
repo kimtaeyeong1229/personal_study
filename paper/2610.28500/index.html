@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BitMTP: When Multi-Token Prediction Meets Low-Bit Large Language Models | personal_study</title>
+<meta name="description" content="저비트 LLM에서 여러 토큰 예측이 실제로 빨라지게 설계">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>BitMTP: When Multi-Token Prediction Meets Low-Bit Large Language Models</h1>
+    <p class="one">저비트 LLM에서 여러 토큰 예측이 실제로 빨라지게 설계</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ning Zhang,</span> <span class="author">Shihao Wang,</span> <span class="author">Jinrui Zhang,</span> <span class="author">Chaodong Xiao,</span> <span class="author">Lei Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.28500;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>초저비트 모델과 여러 토큰을 한 번에 예측하는 MTP는 그냥 합치면, 늘어난 계산과 KV 갱신이 이득을 상쇄해 같은 품질에서 빨라지지 않는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>BitMTP는 다음 토큰 예측과 MTP를 함께 학습해 모델 하나로 초안과 생성을 다 한다. 받아들인 앞부분, KV 경계, CUDA Graph 상태를 맞춰 캡처한 그래프를 재사용한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="425" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>H20에서 hybrid 디코딩이 비슷한 품질로 BitNet b1.58-2B는 평균 2.2배, 1.7B~4B Bonsai는 2.1~2.4배 빨랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.11317/index.html">DivMoE: Fine-Grained MoE Upcycling via Cross-Domain Expert Composition</a><br>분야별로 다르게 키운 전문가로 세분화 MoE upcycling</li>
+<li><a href="../2610.16261/index.html">Hardware-Friendly Token-Group Activation Quantization for Low-Bit Mamba Super-Resolution</a><br>토큰 묶음별 clipping 범위로 Mamba 초해상도 모델 양자화</li>
+<li><a href="../2611.13523/index.html">Parallel Broyden methods for efficiently evaluating nonlinear state space models</a><br>Broyden 방법으로 비선형 SSM을 병렬 계산</li>
+<li><a href="../2611.19393/index.html">From Facts to Personas: Interpretable Role Unlearning in LLMs via Mixture-of-Experts</a><br>역할마다 전문가를 분리해 특정 인물 흉내만 지우기</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

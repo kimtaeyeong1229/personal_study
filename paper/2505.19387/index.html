@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alignment of Large Language Models with Constrained Learning | personal_study</title>
+<meta name="description" content="LLM과 쌍대 변수를 번갈아 갱신하는 제약 정렬을 분석했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Alignment of Large Language Models with Constrained Learning</h1>
+    <p class="one">LLM과 쌍대 변수를 번갈아 갱신하는 제약 정렬을 분석했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Botong Zhang,</span> <span class="author">Shuo Li,</span> <span class="author">Ignacio Hounie,</span> <span class="author">Osbert Bastani,</span> <span class="author">Dongsheng Ding,</span> <span class="author">Alejandro Ribeiro</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.19387;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>제약을 지키며 주 보상을 키우는 정렬에서, 반복형 primal-dual 방법은 자주 수렴에 실패하고 비반복 방법은 최적에 이르지 못한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Lagrangian duality(제약을 벌점 가중치로 바꿔 푸는 기법)를 써서, 벌점이 포함된 목표로 LLM을 갱신하는 단계와 벌점 가중치를 갱신하는 단계를 번갈아 한다. 최적해와의 차이도 이론으로 분석했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LLM 파라미터화의 한계를 제외하면 최적 제약 정책을 찾을 수 있음을 보였고, PKU-SafeRLHF와 HH-RLHF 실험으로 효과를 확인했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.19030/index.html">RECAST: Expanding the Boundaries of LLMs&#x27; Complex Instruction Following with Multi-Constraint Data</a><br>제약이 10개를 훌쩍 넘는 복잡한 지시 데이터 RECAST를 만들었다</li>
+<li><a href="../2505.19241/index.html">ActiveDPO: Active Direct Preference Optimization for Sample-Efficient Alignment</a><br>비선형 보상까지 다루는 이론 기반 능동 선호 데이터 선택, ActiveDPO</li>
+<li><a href="../2505.19653/index.html">Token-Importance Guided Direct Preference Optimization</a><br>토큰 중요도를 반영해 DPO를 정교하게 만든 TI-DPO</li>
+<li><a href="../2505.19770/index.html">Understanding the Performance Gap in Preference Learning: A Dichotomy of RLHF and DPO</a><br>RLHF와 DPO의 성능 차이가 어디서 오는지 이론으로 따졌다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

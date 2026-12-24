@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step-GRPO: Internalizing Dynamic Early Exit for Efficient Reasoning | personal_study</title>
+<meta name="description" content="추론을 의미 단계로 끊어 알아서 일찍 멈추게 하는 Step-GRPO">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Step-GRPO: Internalizing Dynamic Early Exit for Efficient Reasoning</h1>
+    <p class="one">추론을 의미 단계로 끊어 알아서 일찍 멈추게 하는 Step-GRPO</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Benteng Chen,</span> <span class="author">Weida Wang,</span> <span class="author">Shufei Zhang,</span> <span class="author">Mingbao Lin,</span> <span class="author">Min Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2604.16890;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>긴 추론 모델은 불필요한 검산에 계산을 쓴다. 길이 벌점은 능력을 해치고, 추론 때 끊는 장치는 시스템 부담을 더한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>token 대신 언어 표지로 나눈 단계를 최적화 단위로 삼는다. 확신이 높은 짧은 경로를 잘라 경험하게 하고, 묶음 기준과 비교해 군더더기에 벌점을 준다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="714" height="819" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen3-8B에서 원래 모델보다 token 사용이 32.0% 줄었고 길이 벌점 방식의 정확도 하락은 피했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2604.14920/index.html">Dual-Axis Generative Reward Model Toward Semantic and Turn-taking Robustness in Interactive Spoken Dialogue Models</a><br>대화의 내용과 말 끼어들 타이밍을 따로 채점하는 음성 대화 보상 모델</li>
+<li><a href="../2604.15847/index.html">CiPO: Counterfactual Unlearning for Large Reasoning Models through Iterative Preference Optimization</a><br>반사실 추론 과정을 만들어 추론 모델에서 지식을 지우는 CiPO</li>
+<li><a href="../2604.17299/index.html">Cat-DPO: Category-Adaptive Safety Alignment</a><br>해악 범주마다 안전 여유를 따로 조절하는 Cat-DPO</li>
+<li><a href="../2604.17312/index.html">A Survey of Reinforcement Learning for Large Language Models under Data Scarcity: Challenges and Solutions</a><br>데이터가 부족할 때의 LLM RL 방법을 처음으로 체계 정리한 survey</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MILR: Improving Multimodal Image Generation via Test-Time Latent Reasoning | personal_study</title>
+<meta name="description" content="실행 중에 글과 이미지를 함께 잠재 공간에서 추론해 생성 개선">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>MILR: Improving Multimodal Image Generation via Test-Time Latent Reasoning</h1>
+    <p class="one">실행 중에 글과 이미지를 함께 잠재 공간에서 추론해 생성 개선</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yapeng Mi,</span> <span class="author">Yanpeng Zhao,</span> <span class="author">Hengli Li,</span> <span class="author">Chenxi Li,</span> <span class="author">Huimin Wu,</span> <span class="author">Xiaojian Ma,</span> <span class="author">Song-Chun Zhu,</span> <span class="author">Ying Nian Wu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.22761;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>이미지 생성의 추론 방식은 글이나 이미지 한쪽에서만 추론하거나 고품질 추론 데이터로 미세조정해야 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MILR은 글과 이미지 토큰의 벡터 표현을 함께 고쳐 가며 찾는다. 이미지 품질 평가기를 신호로 삼아 정책 경사로 최적화하며 추가 학습이 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="421" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GenEval, T2I-CompBench, WISE에서 최고 성능을 냈고, 지식이 필요한 WISE에서는 0.63으로 기준 모델보다 80% 높았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.08241/index.html">Sample-Efficient Online Control Policy Learning with Real-Time Recursive Model Updates</a><br>데이터를 받을 때마다 선형 모델을 갱신해 적은 데이터로 제어</li>
+<li><a href="../2509.20317/index.html">SIM-CoT: Supervised Implicit Chain-of-Thought</a><br>암묵 추론 토큰마다 정답 단계를 지도해 붕괴를 막는 SIM-CoT</li>
+<li><a href="../2509.23184/index.html">PonderLM-2: Pretraining LLM with Latent Thoughts in Continuous Space</a><br>토큰마다 한 번 더 생각하도록 사전학습한 언어 모델</li>
+<li><a href="../2509.23365/index.html">Emergence of Superposition: Unveiling the Training Dynamics of Chain of Continuous Thought</a><br>연속 추론에서 여러 풀이를 겹쳐 담는 능력이 학습 중 생기는 과정</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

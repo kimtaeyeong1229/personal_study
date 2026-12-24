@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validating LLM-as-a-Judge Systems under Rating Indeterminacy | personal_study</title>
+<meta name="description" content="정답이 여럿일 수 있는 채점에서 LLM 심판을 검증하는 방법">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Validating LLM-as-a-Judge Systems under Rating Indeterminacy</h1>
+    <p class="one">정답이 여럿일 수 있는 채점에서 LLM 심판을 검증하는 방법</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Luke Guerdan,</span> <span class="author">Solon Barocas,</span> <span class="author">Kenneth Holstein,</span> <span class="author">Hanna Wallach,</span> <span class="author">Zhiwei Steven Wu,</span> <span class="author">Alexandra Chouldechova</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2503.05965;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 심판은 항목마다 사람 평점을 하나의 정답으로 모아 검증한다. 그러나 기준을 여러 가지로 해석할 수 있는 항목에도 하나만 고르게 강제한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>이런 평점 불확정성 아래에서 일치 지표, 평점 수집 방식, 합산 방식의 관계를 이론으로 정리했다. 타당한 평점을 모두 고르게 하는 다중 라벨 방식을 쓰고, 실제 과제 11개와 상용 LLM 9개로 실험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="545" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>사람과 LLM이 애매함을 다르게 처리해 검증이 크게 치우칠 수 있었다. 강제 선택으로 고른 심판은 제안 방식으로 고른 것보다 최대 31% 나빴다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2503.02623/index.html">Rewarding Doubt: A Reinforcement Learning Approach to Calibrated Confidence Expression of Large Language Models</a><br>확신도를 솔직하게 말하면 보상하는 강화학습으로 LLM을 보정했다</li>
+<li><a href="../2503.04381/index.html">TRACT: Regression-Aware Fine-tuning Meets Chain-of-Thought Reasoning for LLM-as-a-Judge</a><br>추론 과정과 점수 오차를 함께 학습시켜 LLM 채점기를 개선했다</li>
+<li><a href="../2503.12096/index.html">O-TPT: Orthogonality Constraints for Calibrating Test-time Prompt Tuning in Vision-Language Models</a><br>프롬프트의 글 특징을 직교시켜 시험 시점 튜닝의 보정을 개선했다</li>
+<li><a href="../2503.12821/index.html">From Head to Tail: Towards Balanced Representation in Large Vision-Language Models through Adaptive Data Calibration</a><br>흔한 개념은 줄이고 드문 개념은 생성해 채우는 데이터 정리</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

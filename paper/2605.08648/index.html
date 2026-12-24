@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLUX: Geometry-Aware Longitudinal Flow Matching with Mixture of Experts | personal_study</title>
+<meta name="description" content="짝 없는 시점별 관측에서 흐름과 상태 전환을 함께 찾음">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>FLUX: Geometry-Aware Longitudinal Flow Matching with Mixture of Experts</h1>
+    <p class="one">짝 없는 시점별 관측에서 흐름과 상태 전환을 함께 찾음</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Josue Ortega Caro,</span> <span class="author">Yongxu Zhang,</span> <span class="author">Hannah M Batchelor,</span> <span class="author">Sizhuang He,</span> <span class="author">Jessica Cardin,</span> <span class="author">Shreya Saxena</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.08648;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>같은 세포나 개체를 계속 추적하지 못한 채 단계별 집단 관측만 있는 경우가 많다. 이때 굽은 저차원 공간을 따르는 변화와, 변화 방식이 바뀌는 지점을 함께 알아내야 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>FLUX는 데이터에서 거리 척도를 배워 인접 시점을 잇는 경로를 만들고, 그 속도장을 일부만 켜지는 전문가들의 합으로 나눈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="442" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Lorenz 계, 뇌 칼슘 영상, 세포 분화 데이터에서 흐름을 복원하며 해석 가능한 국면 구조를 찾았다. 기하 학습을 빼면 MoE만으로는 국면 발견이 실패하거나 약해졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.06663/index.html">EMO: Pretraining Mixture of Experts for Emergent Modularity</a><br>문서마다 전문가 묶음을 공유시켜 일부만 써도 되는 MoE</li>
+<li><a href="../2605.06763/index.html">Sparse Attention as a Range Searching Problem: Towards an Inference-Efficient Index for KV Cache</a><br>중요한 key를 빠뜨리지 않는 희소 attention용 KV 색인</li>
+<li><a href="../2605.09742/index.html">TIDES: Implicit Time-Awareness in Selective State Space Models</a><br>실제 시간 간격을 그대로 쓰는 선택형 SSM, TIDES</li>
+<li><a href="../2605.09887/index.html">The Geometric Wall: Manifold Structure Predicts Layerwise Sparse Autoencoder Scaling Laws</a><br>SAE 복원 오차의 층별 차이를 활성값의 기하 구조로 설명</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

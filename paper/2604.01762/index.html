@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FourierMoE: Fourier Mixture-of-Experts Adaptation of Large Language Models | personal_study</title>
+<meta name="description" content="주파수 영역에서 전문가를 나눠 LLM을 미세조정">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>FourierMoE: Fourier Mixture-of-Experts Adaptation of Large Language Models</h1>
+    <p class="one">주파수 영역에서 전문가를 나눠 LLM을 미세조정</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Juyong Jiang,</span> <span class="author">Fan Wang,</span> <span class="author">Hong Qi,</span> <span class="author">Sunghun Kim,</span> <span class="author">Jing Tang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2604.01762;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>적은 파라미터만 고치는 미세조정은 여러 과제를 함께 배울 때 서로 간섭하고 표현력이 모자란다. MoE를 붙인 방식은 중복과 파라미터 부담이 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>과제마다 주파수 에너지 분포가 다르다는 분석에서, FourierMoE는 라우터가 토큰을 주파수 대역별 전문가에게 보낸다. 전문가는 복소수 계수를 배우고, 역 Fourier 변환으로 실수 가중치를 만든다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="398" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>28개 벤치마크와 여러 모델에서 단일, 다중 과제 모두 기준선을 앞섰고 학습 파라미터는 훨씬 적었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.15569/index.html">Mamba-3: Improved Sequence Modeling using State Space Principles</a><br>추론 효율을 앞세워 설계를 고친 Mamba-3</li>
+<li><a href="../2603.21862/index.html">Holistic Scaling Laws for Optimal Mixture-of-Experts Architecture Optimization</a><br>계산 예산에 맞는 MoE 구조를 알려 주는 규모 법칙</li>
+<li><a href="../2604.08826/index.html">HiFloat4 Format for Language Model Pre-training on Ascend NPUs</a><br>HiFloat4 형식은 안정화 기법 없이도 FP4 사전학습이 됨</li>
+<li><a href="../2605.01862/index.html">QHyer: Q-conditioned Hybrid Attention-mamba Transformer for Offline Goal-conditioned RL</a><br>attention과 Mamba를 섞고 Q 추정으로 목표 도달을 학습</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Towards Privacy-Preserving Large Language Model: Text-free Inference Through Alignment and Adaptation | personal_study</title>
+<meta name="description" content="원문 대신 압축한 embedding만 서버에 보내는 PPFT">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Towards Privacy-Preserving Large Language Model: Text-free Inference Through Alignment and Adaptation</h1>
+    <p class="one">원문 대신 압축한 embedding만 서버에 보내는 PPFT</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jeongho Yoon,</span> <span class="author">Chanhee Park,</span> <span class="author">Yongchan Chun,</span> <span class="author">Hyeonseok Moon,</span> <span class="author">Heuiseok Lim</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2604.06831;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 서비스는 민감한 글도 원문 그대로 받는다. 기존 방어는 계산 부담이 크고 성능을 떨어뜨렸다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>사용자 쪽 encoder와 서버의 투영 모듈, LLM을 먼저 함께 학습해, 서버가 k개씩 모은 prompt embedding만 보고 답하게 한다. 이어 잡음을 섞은 embedding으로 분야별 비공개 데이터에 fine-tuning한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="687" height="536" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>분야별, 일반 benchmark에서 잡음 없는 상한과 비교해 성능 손실이 작으면서 개인정보를 보호했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2604.06210/index.html">Distributional Open-Ended Evaluation of LLM Cultural Value Alignment Based on Value Codebook</a><br>객관식 대신 자유 글의 분포로 문화 가치 정렬을 재는 DOVE</li>
+<li><a href="../2604.06268/index.html">RAGEN-2: Reasoning Collapse in Agentic RL</a><br>입력이 달라도 같은 틀로 생각하는 추론 붕괴를 찾아내고 막기</li>
+<li><a href="../2604.07484/index.html">ConsistRM: Improving Generative Reward Models via Consistency-Aware Self-Training</a><br>사람 라벨 없이 일관성을 신호로 생성형 reward model을 키우는 ConsistRM</li>
+<li><a href="../2604.07506/index.html">ReflectRM: Boosting Generative Reward Models via Self-Reflection within a Unified Judgment Framework</a><br>자기 분석을 다시 돌아보고 가장 믿을 것을 고르는 ReflectRM</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

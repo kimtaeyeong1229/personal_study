@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Equilibrium Diffusion Restoration with Parallel Sampling | personal_study</title>
+<meta name="description" content="확산 기반 이미지 복원을 고정점 문제로 풀어 병렬로 복원">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Deep Equilibrium Diffusion Restoration with Parallel Sampling</h1>
+    <p class="one">확산 기반 이미지 복원을 고정점 문제로 풀어 병렬로 복원</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jiezhang Cao,</span> <span class="author">Yue Shi,</span> <span class="author">Kai Zhang,</span> <span class="author">Yulun Zhang,</span> <span class="author">Radu Timofte,</span> <span class="author">Luc Van Gool</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CVPR 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2311.11600;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>확산 모델 복원은 긴 단계를 차례로 밟아 느리고, 입력과 결과의 관계를 기울기로 따져 보기도 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DeqIR은 전체 생성 단계를 하나의 연립 고정점 시스템(DEQ)으로 모델링한다. 이를 이용해 학습 없이 모든 단계를 병렬로 계산하고, 기울기를 빠르게 구해 시작 잡음을 최적화한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="742" height="456" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>대표적인 복원 과제와 실제 환경에서 효과를 확인했고, 시작값 최적화가 화질 향상과 생성 방향 조절에 도움이 됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2311.04449/index.html">Recursion in Recursion: Two-Level Nested Recursion for Length Generalization with Scalability</a><br>재귀 안에 재귀를 넣어 구조 이해력과 긴 입력 처리를 함께 얻기</li>
+<li><a href="../2311.04892/index.html">Bias Runs Deep: Implicit Reasoning Biases in Persona-Assigned LLMs</a><br>LLM에 인물 설정을 주면 숨은 편견이 드러나 추론 성능이 떨어짐</li>
+<li><a href="../2312.00234/index.html">Deep Equilibrium Based Neural Operators for Steady-State PDEs</a><br>정상 상태 PDE의 해를 고정점으로 바로 푸는 FNO-DEQ</li>
+<li><a href="../2312.10193/index.html">Adaptive Computation Modules: Granular Conditional Computation for Efficient Inference</a><br>토큰마다 난이도에 맞춰 층의 계산량을 조절하는 모듈</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

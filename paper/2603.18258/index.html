@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharpness-Aware Minimization in Logit Space Efficiently Enhances Direct Preference Optimization | personal_study</title>
+<meta name="description" content="출력층만 흔드는 SAM으로 DPO의 선호 답 확률 하락을 억제">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Sharpness-Aware Minimization in Logit Space Efficiently Enhances Direct Preference Optimization</h1>
+    <p class="one">출력층만 흔드는 SAM으로 DPO의 선호 답 확률 하락을 억제</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Haocheng Luo,</span> <span class="author">Zehang Deng,</span> <span class="author">Thanh-Toan Do,</span> <span class="author">Mehrtash Harandi,</span> <span class="author">Dinh Phung,</span> <span class="author">Trung Le</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.18258;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>DPO는 학습 중에 선호하는 응답의 확률까지 떨어지는 squeezing 현상이 생긴다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>logit 공간의 움직임을 이론으로 분석해, 곡률이 큰 방향으로 오차가 빠르게 커지는 것이 원인임을 보였다. 평평한 곳을 찾는 SAM이 이를 억제하므로, 출력층만 교란하는 가벼운 logits-SAM을 썼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="390" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Pythia-2.8B, Mistral-7B, Gemma-2B-IT에서 DPO 효과가 꾸준히 좋아졌고 다른 DPO 변형에도 쉽게 붙었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.16127/index.html">Pre-training LLM without Learning Rate Decay Enhances Supervised Fine-Tuning</a><br>학습률을 줄이지 않고 사전학습하면 SFT 뒤 성능이 더 좋다</li>
+<li><a href="../2603.17305/index.html">Contrastive Reasoning Alignment: Reinforcement Learning from Hidden Representations</a><br>은닉 표현에서 안전과 위험을 갈라 RL로 정렬하는 CRAFT</li>
+<li><a href="../2603.18507/index.html">Expert Personas Improve LLM Alignment but Damage Accuracy: Bootstrapping Intent-Based Persona Routing with PRISM</a><br>전문가 persona가 득이 되는 경우만 골라 쓰게 만든 PRISM</li>
+<li><a href="../2603.18773/index.html">Automatic Configuration of LLM Post-Training Pipelines</a><br>과거 실험에서 배워 후속 학습 설정을 싸게 찾는 AutoPipe</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

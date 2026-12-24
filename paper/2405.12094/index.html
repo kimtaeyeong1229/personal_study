@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is Mamba Compatible with Trajectory Optimization in Offline Reinforcement Learning? | personal_study</title>
+<meta name="description" content="Mamba가 offline RL의 궤적 최적화에 맞는지 따져 봤다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Is Mamba Compatible with Trajectory Optimization in Offline Reinforcement Learning?</h1>
+    <p class="one">Mamba가 offline RL의 궤적 최적화에 맞는지 따져 봤다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yang Dai,</span> <span class="author">Oubo Ma,</span> <span class="author">Longfei Zhang,</span> <span class="author">Xingxing Liang,</span> <span class="author">Shengchao Hu,</span> <span class="author">Mengzhu Wang,</span> <span class="author">Shouling Ji,</span> <span class="author">Jincai Huang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2405.12094;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Transformer 방식의 offline RL은 성능이 좋지만 파라미터가 많아 로봇이나 드론 같은 제한된 장치에 부담이다. Mamba가 대신할 수 있는지는 불분명했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Decision Mamba(DeMa)를 데이터 구조와 핵심 구성요소 면에서 실험했다. 긴 시퀀스는 뒤로 갈수록 영향이 급감해 Transformer식 구성을 택했고, 숨은 attention이 성공 요인임을 확인했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="650" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Atari에서 Decision Transformer보다 파라미터가 30% 적으면서 성능이 높았고, MuJoCo에서는 4분의 1 파라미터로도 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2404.17785/index.html">Temporal Scaling Law for Large Language Models</a><br>학습이 진행되며 loss가 어떻게 줄지 예측하는 시간 scaling law</li>
+<li><a href="../2405.02774/index.html">Get more for less: Principled Data Selection for Warming Up Fine-Tuning in LLMs</a><br>사전학습 분포를 목표 쪽으로 밀어 주는 데이터를 골랐다</li>
+<li><a href="../2405.13997/index.html">Sigmoid Gating is More Sample Efficient than Softmax Gating in Mixture of Experts</a><br>MoE에서 sigmoid gating이 softmax보다 표본을 덜 쓰는 것을 증명</li>
+<li><a href="../2405.14131/index.html">Statistical Advantages of Perturbing Cosine Router in Mixture of Experts</a><br>cosine router에 잡음을 더하면 추정 속도가 크게 빨라진다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

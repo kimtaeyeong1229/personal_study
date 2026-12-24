@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScalePRM: Training Process Reward Models by Scaling Verification Compute Without Ground Truth | personal_study</title>
+<meta name="description" content="검증을 여러 번 해 정답 없이 단계별 라벨을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>ScalePRM: Training Process Reward Models by Scaling Verification Compute Without Ground Truth</h1>
+    <p class="one">검증을 여러 번 해 정답 없이 단계별 라벨을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Salman Rahman,</span> <span class="author">Sruthi Gorantla,</span> <span class="author">Arpit Gupta,</span> <span class="author">Swastik Roy,</span> <span class="author">Nanyun Peng,</span> <span class="author">Yang Liu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2512.03244;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>과정 보상 모델을 학습하려면 단계별 정오 라벨이 필요한데, 비싼 사람 주석이나 정답에 의존했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ScalePRM은 풀이의 각 단계를 여러 번 독립적으로 검증해 판정을 모은다. 병렬로 뽑아 일치를 보는 방식과 비평을 다시 비평하는 방식으로 합성 라벨을 만들어 생성형 보상 모델을 학습했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="692" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>ProcessBench F1 67.5로 정답을 참고한 학습(66.4)을 앞섰다. 강화학습 보상으로 쓰면 평균 47.4%로 정답 기반 RLVR(43.9%)보다 높았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2512.02633/index.html">Zero-Shot Instruction Following in RL via Structured LTL Representations</a><br>논리식 지시를 graph로 표현해 처음 보는 지시도 따르게 했다</li>
+<li><a href="../2512.02807/index.html">SR-GRPO: Stable Rank as an Intrinsic Geometric Reward for Large Language Model Alignment</a><br>모델 내부 표현의 stable rank를 주석 없는 보상으로 썼다</li>
+<li><a href="../2512.05865/index.html">Interpretable Transformers with Sparse Attention Post-training</a><br>attention 연결을 0.4% 수준으로 줄여도 성능이 유지됨을 보였다</li>
+<li><a href="../2512.06343/index.html">When Distance Distracts: Representation Distance Bias in BT-Loss for Reward Models</a><br>BT 손실이 표현 거리에 휘둘리는 문제를 정규화로 고쳤다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

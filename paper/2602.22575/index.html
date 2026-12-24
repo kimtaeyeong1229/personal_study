@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2O: Early Stopping for Sparse Attention via Online Permutation | personal_study</title>
+<meta name="description" content="토큰을 중요도 순으로 불러 읽다가 일찍 멈추는 attention">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>S2O: Early Stopping for Sparse Attention via Online Permutation</h1>
+    <p class="one">토큰을 중요도 순으로 불러 읽다가 일찍 멈추는 attention</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yu Zhang,</span> <span class="author">Songwei Liu,</span> <span class="author">Chenqian Yan,</span> <span class="author">Sheng Lin,</span> <span class="author">Beichen Ning,</span> <span class="author">Fangmin Chen,</span> <span class="author">Xing Wang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.22575;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>블록 단위 희소 attention은 블록이 굵어, 아무리 잘 설계해도 건너뛸 수 있는 비율에 한계가 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>S2O는 메모리의 가상 주소 변환처럼 색인을 써서, 떨어진 토큰도 중요한 것끼리 한 블록에 불러 모은다. 중요한 블록부터 계산하다 점수가 기준 아래로 떨어지면 나머지는 건너뛴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="714" height="698" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Llama-3.1-8B, 128K 문맥에서 같은 희소율의 연산 오차(MSE)를 3.82배 줄였고, 정확도를 지키며 attention은 7.51배, 전체는 3.81배 빨라졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.17835/index.html">Influence-Preserving Proxies for Gradient-Based Data Selection in LLM FineTuning</a><br>대상 모델에서 직접 만든 대리 모델로 학습 데이터 선별</li>
+<li><a href="../2602.21340/index.html">HiPPO Zoo: Explicit Memory Mechanisms for Interpretable State Space Models</a><br>HiPPO의 다항식 기억을 확장해 SSM의 기억 작동을 드러냄</li>
+<li><a href="../2602.22681/index.html">Accelerating LLM Pre-Training through Flat-Direction Dynamics Enhancement</a><br>평평한 방향의 진전을 키워 Muon과 SOAP을 가속</li>
+<li><a href="../2603.15569/index.html">Mamba-3: Improved Sequence Modeling using State Space Principles</a><br>추론 효율을 앞세워 설계를 고친 Mamba-3</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

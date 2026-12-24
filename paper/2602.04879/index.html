@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rethinking the Trust Region in LLM Reinforcement Learning | personal_study</title>
+<meta name="description" content="PPO의 ratio clipping을 분포 차이 직접 제약으로 바꾼 DPPO">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Rethinking the Trust Region in LLM Reinforcement Learning</h1>
+    <p class="one">PPO의 ratio clipping을 분포 차이 직접 제약으로 바꾼 DPPO</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Penghui Qi,</span> <span class="author">Xiangxin Zhou,</span> <span class="author">Zichen Liu,</span> <span class="author">Tianyu Pang,</span> <span class="author">Chao Du,</span> <span class="author">Min Lin,</span> <span class="author">Wee Sun Lee</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.04879;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>PPO는 뽑힌 token 하나의 확률 비율로 갱신 폭을 제한한다. 어휘가 큰 LLM에서는 낮은 확률 token은 과하게 막고 높은 확률 token의 위험한 변화는 놓친다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>어림짐작 clipping 대신 policy가 실제로 얼마나 달라졌는지(Total Variation이나 KL)를 직접 추정해 제약한다. 메모리를 아끼려고 확률을 둘로 묶는 Binary와 상위 K개만 보는 Top-K 근사를 썼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="418" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>기존 방법보다 학습이 더 안정적이고 효율적이었다고 저자들은 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.03773/index.html">Reasoning Cache: Continual Improvement Over Long Horizons via Short-Horizon RL</a><br>요약을 이어받아 반복해서 푸는 방식으로 긴 추론을 가능케 한 RC</li>
+<li><a href="../2602.04649/index.html">Outcome Accuracy is Not Enough: Aligning the Reasoning Process of Reward Models</a><br>답만 맞는 게 아니라 판정 이유까지 맞는 reward model 학습</li>
+<li><a href="../2602.05125/index.html">Rethinking Rubric Generation for Improving LLM Judge and Reward Modeling for Open-ended Tasks</a><br>채점 기준표를 쪼개고 걸러 LLM 심판과 보상 신호를 개선했다</li>
+<li><a href="../2602.05547/index.html">Multi-Task GRPO: Reliable LLM Reasoning Across Tasks</a><br>가장 약한 과제를 챙기며 여러 추론 과제를 함께 학습하는 MT-GRPO</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

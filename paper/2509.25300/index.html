@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling Behaviors of LLM Reinforcement Learning Post-Training: An Empirical Study in Mathematical Reasoning | personal_study</title>
+<meta name="description" content="Qwen2.5 전 크기로 강화학습 후처리의 규모 법칙을 조사했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Scaling Behaviors of LLM Reinforcement Learning Post-Training: An Empirical Study in Mathematical Reasoning</h1>
+    <p class="one">Qwen2.5 전 크기로 강화학습 후처리의 규모 법칙을 조사했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zelin Tan,</span> <span class="author">Hejia Geng,</span> <span class="author">Xiaohang Yu,</span> <span class="author">Mulei Zhang,</span> <span class="author">Guancheng Wan,</span> <span class="author">Yifan Zhou,</span> <span class="author">Qiang He,</span> <span class="author">Xiangyuan Xue</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.25300;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사전학습의 scaling law(규모를 키울 때 성능이 변하는 법칙)는 많이 연구됐지만 강화학습 후처리에서는 거의 알려지지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>0.5B부터 72B까지 Qwen2.5 dense 모델로 수학 추론 실험을 해, 모델 크기, 데이터 양, 연산 예산이 성능에 어떻게 얽히는지 살폈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="793" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>큰 모델일수록 학습 효율이 높지만 그 증가는 점차 포화하는 경향이었다. test loss는 연산과 데이터의 거듭제곱 법칙으로 예측됐고, 데이터가 적으면 좋은 데이터를 반복해 써도 매우 효과적이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.24494/index.html">Why Tree-Style Branching Matters for Thought Advantage Estimation in GRPO</a><br>생각 하나마다 이어 쓰기를 여러 개 뽑아야 하는 이유를 분산으로 증명했다</li>
+<li><a href="../2509.25123/index.html">From f(x) and g(x) to f(g(x)): LLMs Learn New Skills in RL by Composing Old Ones</a><br>RL이 이미 아는 기술을 합성해 새 기술을 익힘을 보였다</li>
+<li><a href="../2509.25358/index.html">SARM: Stage-Aware Reward Modeling for Long Horizon Robot Manipulation</a><br>작업 단계와 진척을 영상에서 읽는 보상 모델로 로봇 학습을 높였다</li>
+<li><a href="../2509.25760/index.html">TruthRL: Incentivizing Truthful LLMs via Reinforcement Learning</a><br>정답, 환각, 기권을 구분하는 세 단계 보상으로 진실성을 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Importance-Aware Data Selection for Efficient LLM Instruction Tuning | personal_study</title>
+<meta name="description" content="모델의 약점을 메워 주는 데이터를 골라 지시 학습 효율을 높였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Importance-Aware Data Selection for Efficient LLM Instruction Tuning</h1>
+    <p class="one">모델의 약점을 메워 주는 데이터를 골라 지시 학습 효율을 높였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Tingyu Jiang,</span> <span class="author">Shen Li,</span> <span class="author">Yiyao Song,</span> <span class="author">Lan Zhang,</span> <span class="author">Hualei Zhu,</span> <span class="author">Yuan Zhao,</span> <span class="author">Xiaohang Xu,</span> <span class="author">Kenjiro Taura</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2511.07074;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>적은 고품질 데이터로도 전체 데이터만큼 학습할 수 있다. 하지만 데이터 자체의 품질 점수만 봐서는 특정 모델에 무엇이 도움 될지 모른다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MIWV는 예시를 곁들여 풀 때(ICL) 모델 답이 어떻게 달라지는지를 보고, 그 데이터가 모델 능력을 키우는 데 얼마나 중요한지 수치로 매긴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="749" height="425" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>MIWV 상위 1%만 골라 학습한 결과가 전체 데이터로 학습한 것보다 나을 수 있었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2511.06682/index.html">Textual Self-Attention Network: Test-Time Preference Optimization Through Textual Gradient-Based Attention</a><br>self-attention을 글로 흉내 내 여러 후보 답의 장점을 합쳤다</li>
+<li><a href="../2511.06778/index.html">SafeNLIDB: A Privacy-Preserving Safety Alignment Framework for LLM-based Natural Language Database Interfaces</a><br>자연어 데이터베이스 질의가 비밀을 흘리지 않도록 정렬했다</li>
+<li><a href="../2511.07317/index.html">RLVE: Scaling Up Reinforcement Learning for Language Models with Adaptive Verifiable Environments</a><br>난이도가 모델 실력을 따라가는 검증 가능한 환경 400개로 강화학습했다</li>
+<li><a href="../2511.07419/index.html">Routing Manifold Alignment Improves Generalization of Mixture-of-Experts LLMs</a><br>비슷한 과제가 비슷한 expert를 쓰게 router를 조정했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

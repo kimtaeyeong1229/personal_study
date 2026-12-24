@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TROLL: Trust Regions Improve Reinforcement Learning for Large Language Models | personal_study</title>
+<meta name="description" content="PPO의 clip을 token별 KL 신뢰 영역 투영으로 바꿨다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>TROLL: Trust Regions Improve Reinforcement Learning for Large Language Models</h1>
+    <p class="one">PPO의 clip을 token별 KL 신뢰 영역 투영으로 바꿨다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Philipp Becker,</span> <span class="author">Niklas Freymuth,</span> <span class="author">Serge Thilges,</span> <span class="author">Fabian Otto,</span> <span class="author">Gerhard Neumann</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026 Oral</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.03817;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 강화학습은 PPO식 clip을 표준으로 쓴다. 하지만 clip은 KL 신뢰 영역(정책이 벗어나도 되는 범위)의 거친 근사라 업데이트가 불안정하곤 하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>TROLL은 clip 대신 미분 가능한 투영으로 token마다 KL 제약을 건다. 계산을 아끼려고 중요한 logit 일부에만 적용한다. 학습 때만 바꾸고 추론 방식은 그대로다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="419" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>수학 추론과 코드 생성에서 여러 모델과 이득 추정법에 걸쳐 PPO식 clip보다 속도, 안정성, 최종 성공률이 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.03267/index.html">PT$^2$-LLM: Post-Training Ternarization for Large Language Models</a><br>학습 없이 LLM 가중치를 세 값으로 줄이는 PT2-LLM을 제안했다</li>
+<li><a href="../2510.03269/index.html">General Exploratory Bonus for Optimistic Exploration in RLHF</a><br>RLHF의 탐색 보너스가 실제로는 보수적임을 보이고 바로잡았다</li>
+<li><a href="../2510.04120/index.html">Probing Semantic Alignment, Lexical Invariance, and Syntactic Influence in LLM Metaphor Processing</a><br>LLM의 은유 처리 점수가 진짜 이해를 뜻하는지 세 방향으로 진단했다</li>
+<li><a href="../2510.04140/index.html">Selective Expert Guidance for Effective and Diverse Exploration in Reinforcement Learning of LLMs</a><br>전문가가 결정적인 지점에서만 도와 RLVR의 탐색을 넓혔다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

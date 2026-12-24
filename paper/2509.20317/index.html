@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIM-CoT: Supervised Implicit Chain-of-Thought | personal_study</title>
+<meta name="description" content="암묵 추론 토큰마다 정답 단계를 지도해 붕괴를 막는 SIM-CoT">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>SIM-CoT: Supervised Implicit Chain-of-Thought</h1>
+    <p class="one">암묵 추론 토큰마다 정답 단계를 지도해 붕괴를 막는 SIM-CoT</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xilin Wei,</span> <span class="author">Xiaoran Liu,</span> <span class="author">Yuhang Zang,</span> <span class="author">Xiaoyi Dong,</span> <span class="author">Yuhang Cao,</span> <span class="author">Jiaqi Wang,</span> <span class="author">Xipeng Qiu,</span> <span class="author">Dahua Lin</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.20317;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>글 대신 내부 토큰으로 생각하는 암묵 추론은 토큰을 아끼지만, 추론 토큰을 늘리면 표현이 서로 비슷해지며 학습이 무너졌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>학습 때만 보조 디코더를 두어 암묵 토큰 하나하나가 글로 쓴 추론의 해당 단계를 담도록 지도한다. 추론 때는 떼어 내 비용이 없고, 각 토큰이 어떤 단계를 뜻하는지 들여다볼 수도 있다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GPT-2의 Coconut은 8.2%, LLaMA-3.1 8B의 CODI는 3.0% 올랐다. GPT-2에서는 글 추론보다 2.1% 높고 토큰 효율이 2.3배였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2508.14187/index.html">Local Scale Equivariance with Latent Deep Equilibrium Canonicalizer</a><br>평형 모델로 이미지 속 물체의 크기 변화에 대응</li>
+<li><a href="../2509.08241/index.html">Sample-Efficient Online Control Policy Learning with Real-Time Recursive Model Updates</a><br>데이터를 받을 때마다 선형 모델을 갱신해 적은 데이터로 제어</li>
+<li><a href="../2509.22761/index.html">MILR: Improving Multimodal Image Generation via Test-Time Latent Reasoning</a><br>실행 중에 글과 이미지를 함께 잠재 공간에서 추론해 생성 개선</li>
+<li><a href="../2509.23184/index.html">PonderLM-2: Pretraining LLM with Latent Thoughts in Continuous Space</a><br>토큰마다 한 번 더 생각하도록 사전학습한 언어 모델</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

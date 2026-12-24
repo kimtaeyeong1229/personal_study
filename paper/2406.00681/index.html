@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Multimodal Behaviors from Scratch with Diffusion Policy Gradient | personal_study</title>
+<meta name="description" content="여러 행동 방식을 처음부터 배우고 유지하는 diffusion 강화학습을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Learning Multimodal Behaviors from Scratch with Diffusion Policy Gradient</h1>
+    <p class="one">여러 행동 방식을 처음부터 배우고 유지하는 diffusion 강화학습을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zechu Li,</span> <span class="author">Rickmer Krohn,</span> <span class="author">Tao Chen,</span> <span class="author">Anurag Ajay,</span> <span class="author">Pulkit Agrawal,</span> <span class="author">Georgia Chalvatzaki</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.00681;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>보통의 강화학습 정책은 한 가지 행동 방식만 배운다. diffusion policy는 온라인 강화학습에서 likelihood 계산이 어렵고 한 방식으로 쏠리기 쉽다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DDiffPG는 비지도 군집화와 새로움을 좇는 보상으로 여러 방식을 찾는다. 방식마다 따로 Q-learning을 해 쏠림을 막고, embedding으로 원하는 방식을 고를 수 있게 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="439" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>보상이 드문 고차원 연속 제어 과제에서 여러 행동 방식을 익혔고, 처음 보는 장애물이 있는 미로에서 경로를 다시 짜는 가능성도 보였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2404.02176/index.html">Versatile Navigation Under Partial Observability via Value-guided Diffusion Policy</a><br>일부만 보이는 환경에서 value를 길잡이로 삼는 diffusion 경로 계획을 했다</li>
+<li><a href="../2405.19424/index.html">Diffusion Policy Attacker: Crafting Adversarial Attacks for Diffusion-based Policies</a><br>diffusion policy가 적대적 교란에 쉽게 무너짐을 보였다</li>
+<li><a href="../2406.12538/index.html">Variational Distillation of Diffusion Policies into Mixture of Experts</a><br>diffusion policy를 Mixture of Experts로 증류해 빠르게 만들었다</li>
+<li><a href="../2407.00114/index.html">OmniJARVIS: Unified Vision-Language-Action Tokenization Enables Open-World Instruction Following Agents</a><br>생각과 행동까지 하나의 token으로 묶어 Minecraft agent를 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

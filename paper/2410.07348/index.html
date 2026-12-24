@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoE++: Accelerating Mixture-of-Experts Methods with Zero-Computation Experts | personal_study</title>
+<meta name="description" content="계산이 없는 전문가를 섞어 MoE를 더 빠르고 좋게 한 MoE++">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>MoE++: Accelerating Mixture-of-Experts Methods with Zero-Computation Experts</h1>
+    <p class="one">계산이 없는 전문가를 섞어 MoE를 더 빠르고 좋게 한 MoE++</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Peng Jin,</span> <span class="author">Bo Zhu,</span> <span class="author">Li Yuan,</span> <span class="author">Shuicheng Yan</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025 Oral</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.07348;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>보통의 MoE는 쉬운 토큰에도 같은 수의 FFN 전문가를 써서 효과와 효율에 아쉬움이 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>출력을 버리는 zero, 그대로 넘기는 copy, 상수로 바꾸는 constant 전문가를 추가해 토큰마다 쓰는 FFN 수가 달라지게 했다. 앞 층의 선택을 참고하는 gating 잔차도 넣었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="420" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>같은 크기의 MoE보다 성능이 좋고 전문가 처리량은 1.1~2.1배였다. 계산 없는 전문가는 GPU마다 두어 통신 부담도 적다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.06511/index.html">TorchTitan: One-stop PyTorch native solution for production ready LLM pretraining</a><br>LLM 사전학습 기법을 모은 PyTorch 분산 학습 시스템 TorchTitan</li>
+<li><a href="../2410.06722/index.html">Scaling Laws for Mixed Quantization</a><br>혼합 정밀도 양자화의 손실을 예측하는 scaling law</li>
+<li><a href="../2410.08245/index.html">Flex-MoE: Modeling Arbitrary Modality Combination via the Flexible Mixture-of-Experts</a><br>일부 데이터 종류가 빠져도 되는 멀티모달 MoE, Flex-MoE</li>
+<li><a href="../2410.08893/index.html">Drama: Mamba-Enabled Model-Based Reinforcement Learning Is Sample and Parameter Efficient</a><br>Mamba로 world model을 만든 표본 효율적인 RL, Drama</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

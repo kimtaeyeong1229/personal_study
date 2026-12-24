@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swap-guided Preference Learning for Personalized Reinforcement Learning from Human Feedback | personal_study</title>
+<meta name="description" content="개인화 RLHF에서 사용자 변수가 무시되는 문제를 고친 SPL">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Swap-guided Preference Learning for Personalized Reinforcement Learning from Human Feedback</h1>
+    <p class="one">개인화 RLHF에서 사용자 변수가 무시되는 문제를 고친 SPL</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Gihoon Kim,</span> <span class="author">Euntai Kim</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.12595;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>RLHF는 보상이 하나라고 가정해 취향 차이를 놓친다. 사용자별 잠재 변수를 쓰는 VPL은 데이터가 적으면 변수가 무시되는 posterior collapse가 생긴다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>선호를 뒤집은 가상의 평가자를 만들어, 원래 평가자와 거울처럼 반대인 성질로 encoder를 이끈다. 여기에 사전 분포를 유연하게 하는 flow와 적응형 조건 주기를 더했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="549" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>붕괴가 줄고 사용자 표현이 풍부해졌으며 선호 예측이 좋아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.12151/index.html">IsoCompute Playbook: Optimally Scaling Sampling Compute for LLM RL</a><br>LLM RL의 계산 예산을 rollout, 문제, step에 나누는 법칙</li>
+<li><a href="../2603.12246/index.html">Examining Reasoning LLMs-as-Judges in Non-Verifiable LLM Post-Training</a><br>추론형 LLM judge로 실제 정렬 학습을 하면 어떻게 되는지 조사</li>
+<li><a href="../2603.12963/index.html">Long-form RewardBench: Evaluating Reward Models for Long-form Generation</a><br>긴 글 생성에서 reward model의 채점 능력을 재는 첫 benchmark</li>
+<li><a href="../2603.13201/index.html">Neuron-Aware Data Selection in Instruction Tuning for Large Language Models</a><br>뉴런 활성 패턴이 닮은 지시 데이터를 골라 학습하는 NAIT</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

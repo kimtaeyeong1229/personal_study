@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efficient RL Training for LLMs with Experience Replay | personal_study</title>
+<meta name="description" content="LLM RL에서도 rollout을 저장해 다시 쓰면 계산이 크게 준다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Efficient RL Training for LLMs with Experience Replay</h1>
+    <p class="one">LLM RL에서도 rollout을 저장해 다시 쓰면 계산이 크게 준다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Charles Arnal,</span> <span class="author">Vivien Cabannes,</span> <span class="author">Taco Cohen,</span> <span class="author">Julia Kempe,</span> <span class="author">Remi Munos</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2604.08706;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM의 후속 학습에서는 방금 뽑은 on-policy 데이터가 필수라고 여겨 경험 재사용(replay)은 거의 연구되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>replay buffer 설계를 오래된 데이터가 만드는 분산, 표본 다양성, 생성 비용 사이의 균형 문제로 정리하고 체계적으로 실험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="421" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>생성이 비싸면 엄격한 on-policy는 최선이 아니었다. 잘 만든 buffer는 추론 계산을 크게 줄이면서 성능을 지키거나 높였고 entropy도 유지했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2604.08178/index.html">Aligning Agents via Planning: A Benchmark for Trajectory-Level Reward Modeling</a><br>agent의 도구 사용 궤적을 채점하는 능력을 재는 벤치마크</li>
+<li><a href="../2604.08577/index.html">Distributionally Robust Token Optimization in RLHF</a><br>어려운 답 구간에 무게를 더 주어 표현 변화에 강하게 만든 DRTO</li>
+<li><a href="../2604.08797/index.html">Lessons Without Borders? Evaluating Cultural Alignment of LLMs Using Multilingual Story Moral Generation</a><br>이야기의 교훈을 여러 언어로 쓰게 해 문화 정렬 평가</li>
+<li><a href="../2604.09482/index.html">Process Reward Agents for Steering Knowledge-Intensive Reasoning</a><br>생성 도중 단계마다 점수를 주어 고정된 모델을 이끄는 PRA</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BigMac: A Communication-Efficient Mixture-of-Experts Model Structure for Fast Training and Inference | personal_study</title>
+<meta name="description" content="MoE 전문가 입출구에서 차원을 줄여 통신량을 낮춘 구조">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>BigMac: A Communication-Efficient Mixture-of-Experts Model Structure for Fast Training and Inference</h1>
+    <p class="one">MoE 전문가 입출구에서 차원을 줄여 통신량을 낮춘 구조</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zewen Jin,</span> <span class="author">Shengnan Wang,</span> <span class="author">Jiaan Zhu,</span> <span class="author">Hongrui Zhan,</span> <span class="author">Youhui Bai,</span> <span class="author">Lin Zhang,</span> <span class="author">Zhenyu Ming,</span> <span class="author">Cheng Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.16927;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>전문가를 잘게 나눈 MoE는 계산 효율이 좋지만, 토큰을 여러 GPU에 주고받는 all-to-all 통신이 병목이 된다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>BigMac은 가장 큰 차원에서 통신하던 순서를 바꿔, 차원을 먼저 낮춘 뒤 통신하고 다시 올린다. 전문가 입구와 출구에 차원 축소, 복원 투영을 붙이고, 작은 전문가가 토큰을 처리할 만큼 복잡하도록 내부 구조도 새로 짰다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="746" height="491" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>전문가 수가 같고 파라미터 수가 비슷한 세분화 MoE와 품질이 비슷하거나 나았다. 학습 지연은 최대 3.09배 줄고 추론 처리량은 최대 3.11배 늘었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.06733/index.html">Dynamic Loss-Based Sample Reweighting for Improved Large Language Model Pretraining</a><br>loss를 보고 샘플마다 비중을 바꾸며 사전학습했다</li>
+<li><a href="../2502.06832/index.html">Optimizing Robustness and Accuracy in Mixture of Experts: A Dual-Model Approach</a><br>MoE의 약한 고리인 전문가를 보강해 적대적 견고성을 높였다</li>
+<li><a href="../2502.19363/index.html">DataMan: Data Manager for Pre-training Large Language Models</a><br>LLM이 정한 품질 기준으로 사전학습 데이터를 고르는 모델</li>
+<li><a href="../2502.20766/index.html">FlexPrefill: A Context-Aware Sparse Attention Mechanism for Efficient Long-Sequence Inference</a><br>입력과 head마다 희소 attention 패턴을 바꿔 긴 입력을 가속</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADWIN: Adaptive Windows for Horizon-Aware On-Policy Distillation | personal_study</title>
+<meta name="description" content="답 전체 대신 앞부분만 지도해 증류 비용을 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>ADWIN: Adaptive Windows for Horizon-Aware On-Policy Distillation</h1>
+    <p class="one">답 전체 대신 앞부분만 지도해 증류 비용을 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Kun Liang,</span> <span class="author">Chenming Tang,</span> <span class="author">Clive Bai,</span> <span class="author">Weijie Liu,</span> <span class="author">Saiyong Yang,</span> <span class="author">Yunfang Wu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.28396;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>on-policy distillation은 학생이 끝까지 생성한 답에 매번 선생 피드백을 받아, 비용이 크고 뒤쪽 지도는 별 도움이 안 될 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ADWIN은 지도할 길이를 학습 중에 정한다. 선생과 잘 맞는 짧은 앞부분으로 학습하되, 가끔 전체 답을 확인해 앞부분의 갱신 방향이 전체와 맞는지 보고 다음 길이를 조절한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="433" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>수학과 코드 추론에서 전체 길이 방식보다 학습 비용을 최대 4.1배 줄이면서 비슷하거나 더 높은 정확도를 냈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.27383/index.html">Bridging the Stability-Expressivity Gap: Synthetic Data Scaling and Preference Alignment for Low-Resource Spoken Language Models</a><br>합성 음성이 줄인 표현력을 자기 정렬로 되살렸다</li>
+<li><a href="../2605.27878/index.html">Narrative Flattening: How Post-Training Compresses Thematic, Affective, and Stylistic Variation in LLM Fiction</a><br>후속학습이 LLM 소설의 변화 폭을 좁힌다는 것을 확인했다</li>
+<li><a href="../2605.28802/index.html">Human Label Variation as Stable Signal: Learning Annotator-Specific Explanation Behavior via Cross-Annotator Preference Optimization</a><br>주석자마다 다른 label과 설명 습관을 모델이 배울 수 있음을 보였다</li>
+<li><a href="../2605.29310/index.html">Rubric-Guided Process Reward for Stepwise Model Routing</a><br>평가 기준표로 중간 과정을 채점해 단계별 모델 배분기를 학습했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

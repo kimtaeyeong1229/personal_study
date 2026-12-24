@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniQuant: Omnidirectionally Calibrated Quantization for Large Language Models | personal_study</title>
+<meta name="description" content="양자화 설정값까지 학습해 아주 낮은 비트에서도 LLM 성능 유지">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>OmniQuant: Omnidirectionally Calibrated Quantization for Large Language Models</h1>
+    <p class="one">양자화 설정값까지 학습해 아주 낮은 비트에서도 LLM 성능 유지</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wenqi Shao,</span> <span class="author">Mengzhao Chen,</span> <span class="author">Zhaoyang Zhang,</span> <span class="author">Peng Xu,</span> <span class="author">Lirui Zhao,</span> <span class="author">Zhiqian Li,</span> <span class="author">Kaipeng Zhang,</span> <span class="author">Peng Gao</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2308.13137;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM은 메모리와 계산이 많이 든다. 학습 후 양자화가 도움이 되지만 설정값을 손으로 정해, 특히 비트 수가 아주 낮을 때 성능이 떨어졌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>OmniQuant는 두 가지를 학습한다. 가중치의 극단값을 자르는 기준을 최적화하고, 다루기 힘든 활성값의 튀는 값은 등가 변환으로 가중치 쪽에 넘긴다. 블록 단위 오차를 줄이도록 미분 가능한 방식으로 조정한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="353" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>70억~700억 LLaMA-2를 A100-40G GPU 한 장과 샘플 128개로 1~16시간에 처리했다. 여러 비트 설정에서 뛰어난 성능을 보였고 실제 기기에서 속도와 메모리도 나아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2306.07111/index.html">Linear Classifier: An Often-Forgotten Baseline for Text Classification</a><br>BERT를 쓰기 전에 단순한 선형 분류기부터 돌려 보자는 주장</li>
+<li><a href="../2307.04401/index.html">ETHICIST: Targeted Training Data Extraction Through Loss Smoothed Soft Prompting and Calibrated Confidence Estimation</a><br>앞부분만 주고 언어 모델이 외운 학습 데이터 뒷부분을 빼내 본다</li>
+<li><a href="../2309.13308/index.html">Calibrating LLM-Based Evaluator</a><br>LLM 채점기의 채점 기준을 스스로 다듬어 사람 평가에 가깝게 만든다</li>
+<li><a href="../2310.07849/index.html">Synthetic Data Generation with Large Language Models for Text Classification: Potential and Limitations</a><br>주관적인 분류일수록 LLM 합성 데이터의 효과가 떨어짐을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

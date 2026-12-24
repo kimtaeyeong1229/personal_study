@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is On-Policy Data always the Best Choice for Direct Preference Optimization-Based LM Alignment? | personal_study</title>
+<meta name="description" content="DPO에서 on-policy 데이터가 늘 최선은 아님을 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Is On-Policy Data always the Best Choice for Direct Preference Optimization-Based LM Alignment?</h1>
+    <p class="one">DPO에서 on-policy 데이터가 늘 최선은 아님을 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zetian Sun,</span> <span class="author">Dongfang Li,</span> <span class="author">Xuhui Chen,</span> <span class="author">Baotian Hu,</span> <span class="author">Min Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2508.10530;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>DPO는 학습 중인 모델이 만든 답(on-policy)을 쓰면 좋아진다고 알려졌지만, 늘 그런지는 불분명했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>정렬을 두 단계로 보는 가설을 세웠다. 선호를 처음 주입하는 단계는 다양한 데이터가, 다듬는 단계는 고품질 데이터가 유리하다. 두 단계의 경계를 찾는 알고리즘도 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="302" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>on-policy 데이터의 효과는 고정 데이터에 비해 Llama-3에서는 3배, Zephyr에서는 0.4배였다. 가설은 5개 모델과 DPO, SLiC-HF에서 확인했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2508.09670/index.html">MEML-GRPO: Heterogeneous Multi-Expert Mutual Learning for RLVR Advancement</a><br>여러 전문가 프롬프트로 답을 넓히고 서로 배우게 했다</li>
+<li><a href="../2508.10164/index.html">Pruning Long Chain-of-Thought of Large Reasoning Models via Small-Scale Preference Optimization</a><br>적은 학습으로 추론 모델의 긴 출력을 절반 넘게 줄였다</li>
+<li><a href="../2508.11408/index.html">On-Policy RL Meets Off-Policy Experts: Harmonizing Supervised Fine-Tuning and Reinforcement Learning via Dynamic Weighting</a><br>SFT를 on-policy RL 안의 가중치 조절되는 보조 목표로 합쳤다</li>
+<li><a href="../2508.11414/index.html">From Value Conditioning to Behavioral Shift: Lightweight Value Alignment of LLMs</a><br>가치관 설문 응답으로 fine-tuning해 모델 행동이 바뀌는지 봤다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

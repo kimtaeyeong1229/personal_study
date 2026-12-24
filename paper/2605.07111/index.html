@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond LoRA vs. Full Fine-Tuning: Gradient-Guided Optimizer Routing for LLM Adaptation | personal_study</title>
+<meta name="description" content="LoRA와 전체 fine-tuning을 optimizer 단계에서 골라 가며 섞었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Beyond LoRA vs. Full Fine-Tuning: Gradient-Guided Optimizer Routing for LLM Adaptation</h1>
+    <p class="one">LoRA와 전체 fine-tuning을 optimizer 단계에서 골라 가며 섞었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Haozhan Tang,</span> <span class="author">Xiuqi Zhu,</span> <span class="author">Xinyin Zhang,</span> <span class="author">Boxun Li,</span> <span class="author">Virginia Smith,</span> <span class="author">Kevin Kuo</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.07111;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LoRA(적은 수의 추가 파라미터만 학습)와 전체 fine-tuning 중 어느 쪽이 나은지 논쟁이 있다. 저자들이 확인해 보니 과제와 모델에 따라 승자가 달랐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MoLF는 학습 중 두 방식 모두에 정확한 gradient를 주되, 선택된 쪽만 가중치를 갱신한다. 메모리가 부족하면 원래 가중치를 얼리고 LoRA 두 개 사이에서만 고르는 MoLF-Efficient를 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="453" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>9개 설정에서 MoLF는 두 방식 중 더 나은 쪽보다 좋거나 1.5 퍼센트포인트 안에 들었다. MoLF-Efficient는 8개 설정에서 AdaLoRA와 AdaMix를 모두 앞섰고, Fact에서는 더 강한 쪽보다 최대 11.70 퍼센트포인트 높았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.12372/index.html">Efficient Reasoning with Balanced Thinking</a><br>confidence를 보고 추론 방향을 조절해 과하거나 모자란 생각을 줄였다</li>
+<li><a href="../2605.06113/index.html">Tackling the Data-Parallel Load Balancing Bottleneck in LLM Serving: Practical Online Routing at Scale</a><br>DP worker 사이의 부하를 실시간으로 고르게 나눠 LLM serving 처리량을 높였다</li>
+<li><a href="../2605.18859/index.html">TwinRouterBench: Fast Static and Live Dynamic Evaluation for Realistic Agentic LLM Routing</a><br>agent의 호출별 모델 선택을 학습하고 평가하는 TwinRouterBench를 만들었다</li>
+<li><a href="../2608.20316/index.html">Pandora&#x27;s AI Model Routing Box: Efficient Allocation with Costly Value Estimation</a><br>전문가 모델의 실력을 추정하는 비용까지 따져 routing을 결정했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

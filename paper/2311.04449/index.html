@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursion in Recursion: Two-Level Nested Recursion for Length Generalization with Scalability | personal_study</title>
+<meta name="description" content="재귀 안에 재귀를 넣어 구조 이해력과 긴 입력 처리를 함께 얻기">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Recursion in Recursion: Two-Level Nested Recursion for Length Generalization with Scalability</h1>
+    <p class="one">재귀 안에 재귀를 넣어 구조 이해력과 긴 입력 처리를 함께 얻기</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jishnu Ray Chowdhury,</span> <span class="author">Cornelia Caragea</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2311.04449;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>균형 이진 트리로 문장을 합치는 재귀망은 긴 입력에 효율적이지만 간단한 수식 계산(ListOps)을 못 푼다. 이를 푸는 재귀망은 RNN보다 몇 배 비싸다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Recursion in Recursion은 두 겹의 재귀를 쓴다. 바깥은 k갈래 균형 트리이고, 그 안의 합성 함수를 Beam Tree RvNN이 맡는다. 이에 맞게 후보 묶음(beam)을 정렬하는 방법도 제안했다. 재귀 깊이가 제한되어 긴 입력도 다룬다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="475" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>ListOps에서 90% 이상의 길이 일반화를 내면서 Long Range Arena의 긴 입력도 학습한 첫 모델이라고 저자들은 밝혔다. 언어 과제에서는 상태 공간 모델과 견줄 만하고 Transformer를 크게 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2310.10767/index.html">Wide Neural Networks as Gaussian Processes: Lessons from Deep Equilibrium Models</a><br>층이 무한히 깊은 평형 모델도 넓어지면 가우시안 과정이 됨을 증명</li>
+<li><a href="../2311.03534/index.html">PcLast: Discovering Plannable Continuous Latent States</a><br>서로 갈 수 있는 상태가 가깝게 놓이는 표현으로 계획</li>
+<li><a href="../2311.04892/index.html">Bias Runs Deep: Implicit Reasoning Biases in Persona-Assigned LLMs</a><br>LLM에 인물 설정을 주면 숨은 편견이 드러나 추론 성능이 떨어짐</li>
+<li><a href="../2311.11600/index.html">Deep Equilibrium Diffusion Restoration with Parallel Sampling</a><br>확산 기반 이미지 복원을 고정점 문제로 풀어 병렬로 복원</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

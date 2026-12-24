@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolutionary Soups: Evolving Mixture-of-Experts for Multi-Objective LLM Alignment | personal_study</title>
+<meta name="description" content="진화 알고리즘으로 expert를 섞는 비율을 학습해 여러 목표를 조절했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Evolutionary Soups: Evolving Mixture-of-Experts for Multi-Objective LLM Alignment</h1>
+    <p class="one">진화 알고리즘으로 expert를 섞는 비율을 학습해 여러 목표를 조절했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Lingxiao Kong,</span> <span class="author">Steffen Staab,</span> <span class="author">Cong Yang,</span> <span class="author">Oya Beyan,</span> <span class="author">Zeyd Boukhers</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2608.29978;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>답은 서로 충돌하는 여러 목표를 만족해야 하고, 알맞은 절충은 사용자와 질문마다 달라 재학습 없이 조절해야 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Evolutionary Soups는 layer마다 gating network가 내부 상태를 보고 expert 결합 계수를 정한다. 이 network는 hypervolume 기여를 따지는 진화 알고리즘으로 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="686" height="567" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>세 과제 모두에서 조절 가능한 방법 중 hypervolume과 효용 지표가 가장 좋았고, 약 20% 개선됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2608.27115/index.html">Cross-Lingual Alignment Without Joint Training: Do Monolingual Language Models Converge on Universal Representations?</a><br>따로 학습한 단일 언어 모델끼리도 회전 하나로 표현이 맞았다</li>
+<li><a href="../2608.29109/index.html">Recognition–Refusal Misalignment in LLMs: Why Models Answer Structurally Unanswerable Questions</a><br>답할 수 없음을 알면서도 거절로 이어지지 않는 구조를 확인했다</li>
+<li><a href="../2608.30065/index.html">Pak3H: Evaluating the Cost of Cultural Mismatch in LLM Alignment with a Human-Contextualized Urdu Benchmark</a><br>문화에 맞춘 Urdu 평가 세트로 LLM 정렬의 빈틈을 드러냈다</li>
+<li><a href="../2608.30399/index.html">SemPOI-RL: Aligning LLM Semantic Reasoning for Interpretable Out-of-Town POI Sequential Generation</a><br>여행 취향을 글로 추론해 타지 방문 장소 순서를 생성한다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

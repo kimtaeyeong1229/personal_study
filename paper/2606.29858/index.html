@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smooth Scaling Laws Hide Stepwise Token Learning | personal_study</title>
+<meta name="description" content="토큰마다의 급격한 학습이 쌓여 매끄러운 규모 법칙이 됨">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Smooth Scaling Laws Hide Stepwise Token Learning</h1>
+    <p class="one">토큰마다의 급격한 학습이 쌓여 매끄러운 규모 법칙이 됨</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Pingjie Wang,</span> <span class="author">Zechen Hu,</span> <span class="author">Peiru Yang,</span> <span class="author">Fu Guo,</span> <span class="author">Debing Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.29858;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델의 손실이 왜 거듭제곱 법칙처럼 매끄럽게 주는지는 토큰 수준의 실제 데이터로 확인된 적이 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>문맥 속 토큰 하나하나의 손실 변화를 sigmoid 곡선에 맞춰 언제 배워지는지 구했다. 6B 파라미터, 300B 토큰까지의 사전학습 백 회 이상에서 확인했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="623" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>토큰은 짧은 구간에 배워졌고, 그 학습 시점의 분포가 검증 손실의 기울기를 재현했다. 시점에 맞춰 학습 데이터 분포를 바꾸면 검증 손실이 11% 빨리 줄었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.21514/index.html">Towards Understanding the Power and Limits of the Muon Optimizer: A River-Valley Perspective</a><br>Muon이 초반에 빠르고 후반에 주춤하는 이유를 설명</li>
+<li><a href="../2606.27866/index.html">FlexMoE: Learning One-for-All Multi-Budget Expert Pruning for Flexible MoE Deployment</a><br>학습 한 번으로 여러 예산의 작은 MoE를 만드는 가지치기</li>
+<li><a href="../2607.01104/index.html">CausalMix: Data Mixture as Causal Inference for Language Model Training</a><br>데이터 배합 정하기를 인과추론 문제로 풀기</li>
+<li><a href="../2609.00575/index.html">Residual Sparsification via Output Importance for Compressing Mixture-of-Experts LLMs</a><br>행렬 오차가 아니라 전문가 출력 오차를 기준으로 MoE 압축</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

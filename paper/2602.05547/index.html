@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Task GRPO: Reliable LLM Reasoning Across Tasks | personal_study</title>
+<meta name="description" content="가장 약한 과제를 챙기며 여러 추론 과제를 함께 학습하는 MT-GRPO">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Multi-Task GRPO: Reliable LLM Reasoning Across Tasks</h1>
+    <p class="one">가장 약한 과제를 챙기며 여러 추론 과제를 함께 학습하는 MT-GRPO</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Shyam Sundhar Ramesh,</span> <span class="author">Xiaotong Ji,</span> <span class="author">Matthieu Zimmer,</span> <span class="author">Sangwoong Yoon,</span> <span class="author">Zhiyong Wang,</span> <span class="author">Haitham Bou Ammar,</span> <span class="author">Aurelien Lucchi,</span> <span class="author">Ilija Bogunovic</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.05547;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>GRPO를 여러 과제에 그대로 쓰면 일부 과제가 학습을 주도하고 나머지는 정체된다. gradient가 0이 되는 prompt의 비율도 과제마다 달라 불균형이 더 커진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>성적이 가장 나쁜 과제를 끌어올리도록 과제별 가중치를 계속 바꾼다. 그 가중치가 gradient에 그대로 반영되도록 비율을 지키는 sampler를 함께 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="399" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>최저 과제 정확도가 GRPO보다 16~28%, DAPO보다 6% 절대값으로 높았고 평균 정확도는 비슷했다. 과제 3개 설정에서 최저 정확도 50%에 닿는 학습 step이 50% 적었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.04879/index.html">Rethinking the Trust Region in LLM Reinforcement Learning</a><br>PPO의 ratio clipping을 분포 차이 직접 제약으로 바꾼 DPPO</li>
+<li><a href="../2602.05125/index.html">Rethinking Rubric Generation for Improving LLM Judge and Reward Modeling for Open-ended Tasks</a><br>채점 기준표를 쪼개고 걸러 LLM 심판과 보상 신호를 개선했다</li>
+<li><a href="../2602.05548/index.html">Unveiling Implicit Advantage Symmetry: Why GRPO Struggles with Exploration and Difficulty Adaptation</a><br>GRPO의 advantage 대칭성이 탐색을 막는 것을 밝히고 고쳤다</li>
+<li><a href="../2602.05933/index.html">Approximation of Log-Partition Function in Policy Mirror Descent Induces Implicit Regularization for LLM Post-Training</a><br>정규화 상수를 평균 보상으로 근사하면 생기는 암묵적 정규화 분석</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

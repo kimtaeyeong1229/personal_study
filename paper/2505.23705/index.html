@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Insulating Vision-Language-Action Models: Train Fast, Run Fast, Generalize Better | personal_study</title>
+<meta name="description" content="행동 모듈의 기울기가 시각-언어 지식을 해치지 않게 격리">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Knowledge Insulating Vision-Language-Action Models: Train Fast, Run Fast, Generalize Better</h1>
+    <p class="one">행동 모듈의 기울기가 시각-언어 지식을 해치지 않게 격리</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Danny Driess,</span> <span class="author">Jost Tobias Springenberg,</span> <span class="author">Brian Ichter,</span> <span class="author">Lili Yu,</span> <span class="author">Adrian Li-Bell,</span> <span class="author">Karl Pertsch,</span> <span class="author">Allen Z. Ren,</span> <span class="author">Homer Walke</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.23705;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>VLA 모델은 실시간 제어를 위해 학습 안 된 연속 행동 모듈을 비전 언어 모델에 붙인다. 이것이 원래의 의미 지식과 학습 과정에 어떤 영향을 주는지는 불분명했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>확산이나 flow matching 행동 전문가를 둔 VLA에서 설계 선택들이 성능과 지식 전이에 주는 영향을 분석했다. 그리고 학습 중에 비전 언어 본체를 격리하는 knowledge insulation 기법을 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="438" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>행동 모듈을 그냥 붙이면 학습 속도와 지식 전이가 크게 나빠졌고, 격리 기법은 이 문제를 줄였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2612.23092/index.html">BitVLA on an Edge FPGA: Ternary Vision-Language-Action Inference End to End</a><br>가중치가 세 값뿐인 로봇 모델을 300달러짜리 소형 칩 보드에서 처음부터 끝까지 돌렸다.</li>
+<li><a href="../2612.23995/index.html">STAR: Stratified Invariance and Action Refinement Empower Tiny Policies to Rival Billion-Parameter VLAs</a><br>파라미터 59만개짜리 작은 로봇 모델이 수십억 개짜리 모델만큼 화면 변화에 버티게 했다.</li>
+<li><a href="../2507.01016/index.html">VQ-VLA: Improving Vision-Language-Action Models via Scaling Vector-Quantized Action Tokenizers</a><br>100배 넘는 궤적 데이터로 만든 행동 토크나이저 VQ-VLA</li>
+<li><a href="../2507.04447/index.html">DreamVLA: A Vision-Language-Action Model Dreamed with Comprehensive World Knowledge</a><br>행동 전에 움직임, 공간, 의미 정보를 먼저 예측하는 DreamVLA</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

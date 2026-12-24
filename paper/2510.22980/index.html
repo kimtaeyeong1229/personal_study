@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Muon’s Spectral Design Benefits Generalization: A Study on Imbalanced Data | personal_study</title>
+<meta name="description" content="Muon류 optimizer는 모든 주성분을 같은 속도로 배움">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>How Muon’s Spectral Design Benefits Generalization: A Study on Imbalanced Data</h1>
+    <p class="one">Muon류 optimizer는 모든 주성분을 같은 속도로 배움</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Bhavya Vasudeva,</span> <span class="author">Puneesh Deora,</span> <span class="author">Yize Zhao,</span> <span class="author">Vatsal Sharan,</span> <span class="author">Christos Thrampoulidis</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.22980;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Muon, Shampoo처럼 행렬의 스펙트럼을 고려하는 optimizer가 언제 일반화에서 더 나은지 이해할 필요가 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>불균형 데이터를 시험대로 삼고, 갱신마다 gradient의 SVD에서 특이값을 버리고 방향만 쓰는 Spectral Gradient Descent를 일반 경사하강법과 비교했다. 가우시안 혼합 데이터의 선형, 이중선형, 깊은 선형 모델을 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="388" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>경사하강법은 큰 주성분부터 배우지만 SpecGD는 모두 같은 속도로 배워, 학습 초기에 클래스 균형 손실의 격차가 벌어지고 깊을수록 커졌다. 여러 불균형 데이터 실험에서도 확인됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.19210/index.html">MoE-GS: Mixture of Experts for Dynamic Gaussian Splatting</a><br>여러 변형 방식을 섞는 동적 Gaussian splatting</li>
+<li><a href="../2510.21270/index.html">Sparser Block-Sparse Attention via Token Permutation</a><br>토큰 순서를 바꿔 블록 희소 attention의 효율 향상</li>
+<li><a href="../2510.23127/index.html">Lost in Tokenization: Context as the Key to Unlocking Biomolecular Understanding in Scientific LLMs</a><br>원시 서열보다 도구가 뽑은 설명이 과학 LLM에 유용</li>
+<li><a href="../2510.24273/index.html">SALS: Sparse Attention in Latent Space for KV Cache Compression</a><br>KV cache를 저차원에 압축한 채 중요 토큰만 복원</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

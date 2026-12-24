@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qronos: Correcting the Past by Shaping the Future... in Post-Training Quantization | personal_study</title>
+<meta name="description" content="이전 층의 오차까지 보정하는 사후 양자화 알고리즘 Qronos">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Qronos: Correcting the Past by Shaping the Future... in Post-Training Quantization</h1>
+    <p class="one">이전 층의 오차까지 보정하는 사후 양자화 알고리즘 Qronos</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Shihao Zhang,</span> <span class="author">Haoyu Zhang,</span> <span class="author">Ian Colbert,</span> <span class="author">Rayan Saab</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.11695;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>재학습 없는 양자화에서는 가중치와 활성값을 반올림하며 생기는 오차뿐 아니라 앞 층 양자화에서 넘어온 오차도 문제가 된다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Qronos는 가중치를 차례로 반올림하고 갱신하며, 이 세 가지 오차를 명시적으로 고친다. 매 단계 오차 보정과 분산을 번갈아 하고, Cholesky 분해로 최소제곱 문제를 풀어 효율적으로 구현된다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="275" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Llama3 계열에서 가중치, 활성값, KV cache를 양자화할 때 기존 최고 수준의 반올림 방법들을 꾸준히 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.11227/index.html">Is PRM Necessary? Problem-Solving RL Implicitly Induces PRM Capability in LLMs</a><br>풀이 RL만으로도 채점 능력이 함께 자라는지 조사했다</li>
+<li><a href="../2505.11614/index.html">Using Reinforcement Learning to Train Large Language Models to Explain Human Decisions</a><br>RL로 LLM이 사람의 위험 선택을 예측하면서 이유도 설명하게 했다</li>
+<li><a href="../2505.11711/index.html">Reinforcement Learning Finetunes Small Subnetworks in Large Language Models</a><br>RL fine-tuning은 parameter의 일부만 바꾼다는 것을 발견했다</li>
+<li><a href="../2505.12025/index.html">Spotlight Your Instructions: Instruction-following with Dynamic Attention Steering</a><br>중요한 지시 부분에 attention을 실어 지시 따르기를 개선했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

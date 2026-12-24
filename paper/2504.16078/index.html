@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLMs are Greedy Agents: Effects of RL Fine-tuning on Decision-Making Abilities | personal_study</title>
+<meta name="description" content="LLM 에이전트의 탐욕적 의사결정을 RL 미세조정으로 완화했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>LLMs are Greedy Agents: Effects of RL Fine-tuning on Decision-Making Abilities</h1>
+    <p class="one">LLM 에이전트의 탐욕적 의사결정을 RL 미세조정으로 완화했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Thomas Schmied,</span> <span class="author">Jörg Bornschein,</span> <span class="author">Jordi Grau-Moya,</span> <span class="author">Markus Wulfmeier,</span> <span class="author">Razvan Pascanu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2504.16078;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 에이전트는 탐색을 잘 못 하고, 아는 것을 행동으로 옮기지 못하는 문제(knowing-doing gap)가 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>탐욕성, 빈도 편향, 앎과 행동의 차이라는 세 가지 실패를 분석했다. 모델이 스스로 만든 추론 과정에 RL 미세조정을 적용했고, epsilon-greedy 같은 고전 탐색법과 자기 수정 같은 LLM식 기법도 함께 살폈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="406" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>multi-armed bandit, contextual bandit, 틱택토 실험에서 RL 미세조정이 탐색을 늘리고 앎과 행동의 간격을 좁혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2504.15275/index.html">Stop Summation: Min-Form Credit Assignment Is All Process Reward Model Needs for Reasoning</a><br>미래 보상의 합 대신 최솟값으로 가치를 매겨 reward hacking을 줄였다</li>
+<li><a href="../2504.15843/index.html">Pre-DPO: Improving Data Utilization in Direct Preference Optimization Using a Guiding Reference Model</a><br>길잡이 reference model로 DPO의 데이터 활용을 높였다</li>
+<li><a href="../2504.16628/index.html">ParetoHqD: Fast Offline Multiobjective Alignment of Large Language Models Using Pareto High-Quality Data</a><br>Pareto 경계 근처의 데이터로 여러 목표를 함께 맞췄다</li>
+<li><a href="../2504.16828/index.html">Process Reward Models That Think</a><br>적은 단계 라벨로 검증 과정을 글로 쓰는 ThinkPRM을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

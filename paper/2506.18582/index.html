@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parallel Continuous Chain-of-Thought with Jacobi Iteration | personal_study</title>
+<meta name="description" content="잠재 생각 토큰을 병렬로 반복 갱신해 학습 시간 절반 절약">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Parallel Continuous Chain-of-Thought with Jacobi Iteration</h1>
+    <p class="one">잠재 생각 토큰을 병렬로 반복 갱신해 학습 시간 절반 절약</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Haoyi Wu,</span> <span class="author">Zhihao Teng,</span> <span class="author">Kewei Tu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.18582;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>연속 CoT는 추론 토큰을 아끼지만 잠재 토큰이 순서대로 의존해 병렬 학습이 안 되고 오래 걸렸다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>PCCoT는 Jacobi 반복(모든 값을 직전 값으로 한꺼번에 갱신)을 써서 잠재 토큰을 병렬로 여러 번 고친다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="501" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>반복 수를 알맞게 정하면 비슷하거나 더 나은 성능을 내면서 학습과 추론 시간을 거의 50% 아꼈고, 학습도 더 안정적이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.02867/index.html">Demystifying Reasoning Dynamics with Mutual Information: Thinking Tokens are Information Peaks in LLM Reasoning</a><br>Wait 같은 생각 토큰에서 정답 정보가 급증함을 발견</li>
+<li><a href="../2506.08552/index.html">Efficient Post-Training Refinement of Latent Reasoning in Large Language Models</a><br>추가 학습 뒤에 잠재 추론 임베딩을 가볍게 다듬기</li>
+<li><a href="../2506.19418/index.html">Learning to Disentangle Latent Reasoning Rules with Language VAEs: A Systematic Study</a><br>언어 VAE 안에서 추론 규칙을 분리해 담을 수 있는지 체계적으로 연구</li>
+<li><a href="../2508.05129/index.html">Navigating Through Paper Flood: Advancing LLM-Based Paper Evaluation Through Domain-Aware Retrieval and Latent Reasoning</a><br>관련 최신 논문을 검색해 비교하며 논문을 평가하는 PaperEval</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

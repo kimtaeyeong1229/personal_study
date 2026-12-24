@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SRA: Span Representation Alignment for Large Language Model Distillation | personal_study</title>
+<meta name="description" content="token 대신 구간 표현을 맞추는 tokenizer 간 지식 증류 SRA">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>SRA: Span Representation Alignment for Large Language Model Distillation</h1>
+    <p class="one">token 대신 구간 표현을 맞추는 tokenizer 간 지식 증류 SRA</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Quoc Phong Dao,</span> <span class="author">Hoang Son Nguyen,</span> <span class="author">Pham Khanh Chi,</span> <span class="author">Tung Nguyen,</span> <span class="author">Linh Ngo Van,</span> <span class="author">Nguyen Thi Ngoc Diep,</span> <span class="author">Trung Le</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.01205;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>tokenizer가 다른 두 모델 사이의 증류는 token을 하나씩 대응시키는데, 이는 깨지기 쉽다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>tokenizer와 무관한 구간(span)을 정렬 단위로 삼는다. 구간을 입자 묶음으로 보고 attention으로 가중 평균한 질량 중심으로 나타낸다. 표현 공간 구조를 지키는 정규화와 구간 logit 증류를 더했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="688" height="512" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>구조가 다른 모델 간의 어려운 증류 실험에서 최신 방법들을 꾸준히 크게 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.00380/index.html">ResRL: Boosting LLM Reasoning via Negative Sample Projection Residual Reinforcement Learning</a><br>정답과 겹치는 표현은 덜 벌주는 잔차 투영 RL, ResRL</li>
+<li><a href="../2605.00422/index.html">BWLA: Breaking the Barrier of W1AX Post-Training Quantization for LLMs</a><br>1비트 가중치와 저비트 activation을 함께 쓰는 양자화 BWLA</li>
+<li><a href="../2605.01374/index.html">MTA: Multi-Granular Trajectory Alignment for Large Language Model Distillation</a><br>layer를 따라 변하는 표현 구조까지 단어와 구 단위로 증류</li>
+<li><a href="../2605.02495/index.html">Efficient Preference Poisoning Attack on Offline RLHF</a><br>선호 라벨 몇 개를 뒤집어 DPO를 원하는 쪽으로 미는 공격 분석</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

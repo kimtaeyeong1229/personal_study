@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracing Multilingual Representations in LLMs with Cross-Layer Transcoders | personal_study</title>
+<meta name="description" content="다국어 LLM은 표현을 공유하고 뒤 layer에서 언어별로 나뉘었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Tracing Multilingual Representations in LLMs with Cross-Layer Transcoders</h1>
+    <p class="one">다국어 LLM은 표현을 공유하고 뒤 layer에서 언어별로 나뉘었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Abir Harrasse,</span> <span class="author">Florent Draye,</span> <span class="author">Punya Syon Pandey,</span> <span class="author">Zhijing Jin,</span> <span class="author">Bernhard Schölkopf</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2511.10840;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM이 여러 언어를 내부에서 어떻게 표현하는지, 왜 주로 학습한 언어에서 성능이 좋은지 분명하지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>언어 비율을 달리해 모델을 학습하고, Cross-Layer Transcoder(layer를 건너 feature를 잇는 도구)와 attribution graph로 분석했다. 영어 성능 격차는 모델 비교로 살폈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="737" height="407" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>언어끼리 매우 비슷한 feature를 썼고 마지막 layer의 일부 feature로 출력 언어를 바꿀 수 있었다. 비영어가 약한 이유는 흐린 후반 feature와 영어에 치우친 tokenizer였고, fine-tuning이 이를 개선했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2511.00617/index.html">Belief Dynamics Reveal the Dual Nature of In-Context Learning and Activation Steering</a><br>in-context learning과 activation steering을 하나의 Bayes 모델로 설명했다</li>
+<li><a href="../2511.05923/index.html">Causal Tracing of Object Representations in Large Vision Language Models: Mechanistic Interpretability and Hallucination Mitigation</a><br>시각 정보가 흐르는 위치를 추적해 그곳을 보강하고 환각을 줄였다</li>
+<li><a href="../2512.10092/index.html">Interpretable Embeddings with Sparse Autoencoders: A Data Analysis Toolkit</a><br>SAE를 해석 가능한 embedding으로 써서 대량의 글을 분석했다</li>
+<li><a href="../2512.18634/index.html">From Shortcut to Induction Head: How Data Diversity Shapes Algorithm Selection in Transformers</a><br>학습 데이터가 다양할수록 위치 요령 대신 induction head가 생겼다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

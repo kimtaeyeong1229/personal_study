@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Parameters to Data: A Task-Parameter-Guided Fine-Tuning Pipeline for Efficient LLM Alignment | personal_study</title>
+<meta name="description" content="중요한 attention head로 데이터까지 골라 fine-tuning 비용을 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>From Parameters to Data: A Task-Parameter-Guided Fine-Tuning Pipeline for Efficient LLM Alignment</h1>
+    <p class="one">중요한 attention head로 데이터까지 골라 fine-tuning 비용을 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hao Chen,</span> <span class="author">Qi Zhang,</span> <span class="author">Liyao Li,</span> <span class="author">Zhanming Shen,</span> <span class="author">Wentao Ye,</span> <span class="author">Lirong Gao,</span> <span class="author">Ningtao Wang,</span> <span class="author">Xing Fu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.21558;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM을 특정 분야에 맞추려면 데이터와 계산이 많이 드는데, 데이터 선별과 파라미터 절약 학습을 따로 다뤄 왔다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>소수의 attention head가 과제 적응을 주도한다는 가설을 세웠다. P2D는 가벼운 지표로 그 head를 찾아, 학습할 파라미터를 고르는 동시에 잘 맞는 학습 표본을 걸러내는 필터로도 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="765" height="746" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>head 10%를 데이터 10%로만 갱신하고도 강한 baseline보다 8.3 pp 높았고, 전체 과정이 7.0배 빨라졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.20834/index.html">Conditional Equivalence of DPO and RLHF: Implicit Assumption, Failure Modes, and Provable Alignment</a><br>DPO와 RLHF가 같다는 주장은 특정 가정에서만 성립함을 보였다</li>
+<li><a href="../2605.20994/index.html">Towards Context-Invariant Safety Alignment for Large Language Models</a><br>검증 가능한 질문을 닻으로 삼아 표현을 바꿔도 안전하게 만들었다</li>
+<li><a href="../2605.21602/index.html">Benchmarking and Improving Monitors for Out-Of-Distribution Alignment Failure in LLMs</a><br>처음 보는 유형의 정렬 실패를 감시 장치가 잡는지 쟀다</li>
+<li><a href="../2605.21883/index.html">Token-weighted Direct Preference Optimization with Attention</a><br>모델 자신의 attention으로 token 중요도를 매겨 DPO를 개선했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

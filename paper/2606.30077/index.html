@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Data Selection for Instruction Tuning via Gaussian Processes | personal_study</title>
+<meta name="description" content="전체 데이터의 쓸모를 Gaussian process로 추정해 학습 표본을 골랐다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Online Data Selection for Instruction Tuning via Gaussian Processes</h1>
+    <p class="one">전체 데이터의 쓸모를 Gaussian process로 추정해 학습 표본을 골랐다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jun Wang,</span> <span class="author">Quoc Phong Nguyen,</span> <span class="author">Julien Monteil,</span> <span class="author">Vu Nguyen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.30077;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>학습 중에 데이터를 고르는 기존 방법은 무작위로 뽑힌 batch 안에서만 비교해, 선택이 국소적이었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>GAIA는 의미 공간 전체에 걸친 표본의 효용을 Gaussian process 회귀로 추정한다. 여러 선별 전략을 상황에 맞게 섞고, 점수가 계속 변해도 성능이 유지된다는 보장을 얻었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="647" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>데이터셋 세 개에서 GREATS 같은 최신 방법을 크게 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.29526/index.html">The Mirage of Optimizing Training Policies: Monotonic Inference Policies as the Real Objective for LLM Reinforcement Learning</a><br>학습 쪽이 아니라 실제 쓰는 추론 쪽 정책의 향상을 목표로 삼았다</li>
+<li><a href="../2606.29758/index.html">PS-PPO : Prefix-Sampling PPO for Critic-Free RLHF</a><br>답의 앞부분만 역전파해 PPO 학습 비용을 줄였다</li>
+<li><a href="../2606.30445/index.html">When Does Online Imitation Learning Help in LLM Post-Training? The Role of (Non-)Realizability Beyond Horizon</a><br>online 모방학습은 학생이 선생을 표현하지 못할 때 진가가 났다</li>
+<li><a href="../2606.30923/index.html">Behavior Cloning is Not All You Need: The Optimality of On-Policy Distillation for Noisy Expert Feedback</a><br>잡음 섞인 선생에게서는 on-policy distillation이 SFT보다 유리하다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

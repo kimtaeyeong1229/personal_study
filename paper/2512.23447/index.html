@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coupling Experts and Routers in Mixture-of-Experts via an Auxiliary Loss | personal_study</title>
+<meta name="description" content="보조 손실로 MoE 라우터와 전문가의 능력을 맞춤">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Coupling Experts and Routers in Mixture-of-Experts via an Auxiliary Loss</h1>
+    <p class="one">보조 손실로 MoE 라우터와 전문가의 능력을 맞춤</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ang Lv,</span> <span class="author">Jin Ma,</span> <span class="author">Yiyuan Ma,</span> <span class="author">Siyuan Qiao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026 Oral</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2512.23447;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE에는 라우터의 선택이 전문가의 실제 능력과 맞도록 하는 장치가 없어 성능이 제한된다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ERC loss는 라우터의 전문가 임베딩을 그 전문가가 맡는 토큰의 대리 토큰으로 본다. 각 전문가가 자기 대리 토큰에 가장 크게 반응하고, 대리 토큰도 자기 전문가를 가장 크게 반응시키도록 한다. 비용은 전문가 수 n의 제곱개 값만 보므로 배치 크기와 무관하다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="385" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>3B~15B MoE 사전학습에서 효과를 확인했고, 학습 중 전문가의 특화 정도를 조절하고 수치로 추적할 수 있었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2512.14080/index.html">SonicMoE: Accelerating MoE with IO and Tile-aware Optimizations</a><br>메모리와 GEMM 낭비를 줄여 MoE 학습을 가속한 커널</li>
+<li><a href="../2512.14954/index.html">Cross-Tokenizer Likelihood Scoring Algorithms for Language Model Distillation</a><br>tokenizer가 다른 두 모델 사이의 likelihood 계산법</li>
+<li><a href="../2601.02819/index.html">Punctuation-aware Hybrid Trainable Sparse Attention for Large Language Models</a><br>문장부호를 의미 경계로 삼는 학습형 희소 attention</li>
+<li><a href="../2601.06395/index.html">AfriqueLLM: How Data Mixing and Model Architecture Impact Continued Pre-training for African Languages</a><br>아프리카 언어 20개 적응에서 데이터 구성이 성패를 좌우</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiscoLoop: Looping Discrete Embeddings and Continuous Hidden States for Multi-hop Reasoning | personal_study</title>
+<meta name="description" content="토큰 임베딩과 숨은 상태를 함께 되돌리는 반복 구조 DiscoLoop">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>DiscoLoop: Looping Discrete Embeddings and Continuous Hidden States for Multi-hop Reasoning</h1>
+    <p class="one">토큰 임베딩과 숨은 상태를 함께 되돌리는 반복 구조 DiscoLoop</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hengyu Fu,</span> <span class="author">Tianyu Guo,</span> <span class="author">Zixuan Wang,</span> <span class="author">Hanlin Zhu,</span> <span class="author">Jason D. Lee,</span> <span class="author">Jiantao Jiao,</span> <span class="author">Stuart Russell,</span> <span class="author">Song Mei</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2607.00341;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>답 전에 지식 두 개를 머릿속에서 이어야 하는 두 단계 추론에서, 일반 Transformer는 앞 층에서 배운 사실이 뒤에서 안 쓰였고 반복 구조도 일반화가 불완전했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>첫 반복이 중간 개체를 읽어 낼 수는 있지만 그 숨은 상태가 해당 토큰 임베딩과 어긋남을 발견했다. 그래서 이산 임베딩 통로와 연속 숨은 상태 통로를 함께 반복시킨다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="526" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>기호, 합성 언어의 다단계 추론에서 훨씬 적은 학습으로 거의 완벽한 정확도를 냈고, 실제 사전학습에서도 반복 Transformer 기준보다 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.29983/index.html">Stabilizing Extrapolation in Looped Transformers via Learned Stochastic Stopping</a><br>반복 횟수를 무작위로 두면 looped Transformer가 긴 입력에 안정적이다</li>
+<li><a href="../2606.31986/index.html">CoLT: Teaching Multi-Modal Models to Think with Chain of Latent Thoughts</a><br>글 대신 3단계 정도의 잠재 생각으로 추론하는 CoLT</li>
+<li><a href="../2608.13570/index.html">Think in Latent, Explain in Language: Self-Explainable Latent Reasoning</a><br>잠재 추론을 하면서 같은 모델이 그 내용을 글로 풀어 설명</li>
+<li><a href="../2609.22228/index.html">Assessing Adversarial Robustness of Latent Reasoning Models</a><br>잠재 추론 모델은 글로 추론하는 모델보다 공격에 약했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

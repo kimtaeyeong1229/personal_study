@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpecPrune-VLA: Accelerating Vision-Language-Action Models via Action-Aware Self-Speculative Pruning | personal_study</title>
+<meta name="description" content="전체 흐름과 동작 속도를 보고 VLA의 토큰을 덜어 내기">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>SpecPrune-VLA: Accelerating Vision-Language-Action Models via Action-Aware Self-Speculative Pruning</h1>
+    <p class="one">전체 흐름과 동작 속도를 보고 VLA의 토큰을 덜어 내기</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hanzhen Wang,</span> <span class="author">Jiaming Xu,</span> <span class="author">Yushun Xiang,</span> <span class="author">Jiayi Pan,</span> <span class="author">Yongkang Zhou,</span> <span class="author">Yong-Lu Li,</span> <span class="author">Guohao Dai</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.05614;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>중요하지 않은 토큰을 버리는 VLA 가속은 현재 단계의 정보만 봐서, 어떤 상황에서는 성공률이 20% 넘게 떨어지고 가속도 제한적이었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SpecPrune-VLA는 연속 화면이 비슷하다는 점을 이용한다. 과거 기록과 현재 어텐션으로 행동마다 시각 토큰을 줄이고, 층마다 중요도에 따라 더 줄인다. 손끝 속도로 거친 동작과 섬세한 동작을 나눠 강도를 조절한다. 학습은 필요 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="975" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LIBERO 시뮬레이션에서 최대 1.57배, 실제 과제에서 1.70배 빨라졌고 성공률 저하는 미미했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2507.22424/index.html">Spec-VLA: Speculative Decoding for Vision-Language-Action Models with Relaxed Acceptance</a><br>가까운 행동 토큰은 받아 주는 추측 디코딩으로 VLA 가속</li>
+<li><a href="../2508.19257/index.html">TTF-VLA: Temporal Token Fusion via Pixel-Attention Integration for Vision-Language-Action Models</a><br>이전 장면의 시각 토큰을 섞어 학습 없이 VLA 성능 향상</li>
+<li><a href="../2510.06710/index.html">RLinf-VLA: A Unified and Efficient Framework for Reinforcement Learning of Vision-Language-Action Models</a><br>여러 VLA를 한 틀에서 빠르게 강화학습하는 시스템</li>
+<li><a href="../2511.10518/index.html">SemanticVLA: Semantic-Aligned Sparsification and Enhancement for Efficient Robotic Manipulation</a><br>지시와 관련된 시각 정보만 남겨 가볍고 정확하게 만든 SemanticVLA</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

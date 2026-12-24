@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Art of Scaling Reinforcement Learning Compute for LLMs | personal_study</title>
+<meta name="description" content="40만 GPU 시간 넘는 실험으로 강화학습의 규모 법칙을 정리했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>The Art of Scaling Reinforcement Learning Compute for LLMs</h1>
+    <p class="one">40만 GPU 시간 넘는 실험으로 강화학습의 규모 법칙을 정리했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Devvrit Khatri,</span> <span class="author">Lovish Madaan,</span> <span class="author">Rishabh Tiwari,</span> <span class="author">Rachit Bansal,</span> <span class="author">Sai Surya Duvvuri,</span> <span class="author">Manzil Zaheer,</span> <span class="author">Inderjit S. Dhillon,</span> <span class="author">David Brandfonbrener</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026 Oral</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.13786;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>강화학습에 쓰는 연산은 빠르게 늘지만, 사전학습처럼 성능을 미리 예측하는 방법이 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>연산량과 성능의 관계를 S자 곡선으로 맞추고, 여러 설계 선택을 하나씩 바꿔 최종 성능 한계와 효율에 주는 영향을 봤다. 결과를 모아 ScaleRL 설정을 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="566" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>설정마다 도달 한계가 달랐고, loss 집계나 off-policy 알고리즘 같은 세부는 주로 효율을 바꿨다. 10만 GPU 시간까지 키운 실행의 검증 성능을 예측해 냈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.13312/index.html">ChatR1: Reinforcement Learning for Conversational Reasoning and Retrieval Augmented Question Answering</a><br>검색과 추론을 턴마다 섞는 대화형 QA를 강화학습으로 만들었다</li>
+<li><a href="../2510.13434/index.html">M2PO: Multi-Perspective Multi-Pair Preference Optimization for Machine Translation</a><br>번역의 누락과 지어내기를 벌하도록 선호 최적화를 고쳤다</li>
+<li><a href="../2510.14420/index.html">Instructions are all you need: Self-supervised Reinforcement Learning for Instruction Following</a><br>정답 라벨 없이 지시문에서 보상을 뽑아 지시 따르기를 학습했다</li>
+<li><a href="../2510.14865/index.html">Midtraining Bridges Pretraining and Posttraining Distributions</a><br>중간 학습 단계가 사전학습과 후처리 분포를 잇는 다리임을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

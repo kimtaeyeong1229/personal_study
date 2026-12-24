@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening to the Wise Few: Query–Key Alignment Unlocks Latent Correct Answers in Large Language Models | personal_study</title>
+<meta name="description" content="객관식에서 틀린 답을 내도 중간 층 어텐션 head는 정답을 알고 있음">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Listening to the Wise Few: Query–Key Alignment Unlocks Latent Correct Answers in Large Language Models</h1>
+    <p class="one">객관식에서 틀린 답을 내도 중간 층 어텐션 head는 정답을 알고 있음</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Eduard Tulchinskii,</span> <span class="author">Kristian Kuznetsov,</span> <span class="author">Laida Kushnareva,</span> <span class="author">Anastasia Voznyuk,</span> <span class="author">Andrei Andriiainen,</span> <span class="author">Irina Piontkovskaya,</span> <span class="author">Evgeny Burnaev,</span> <span class="author">Serguei Barannikov</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.02343;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM은 객관식 문제의 정답 정보를 내부에 갖고 있으면서도 틀린 선택지를 내는 일이 흔했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>각 선택지 줄 끝의 key와 마지막 토큰의 query 내적을 위치 인코딩(RoPE) 적용 전에 계산한 QK 점수를 만들었다. 이 점수로 선택지를 고르는 head를 찾았고, 라벨 없이 head를 고르는 HeadScore도 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="292" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>24개 모델에서 head 하나의 점수가 모델 자체 정확도를 HellaSwag 최대 27.4, HaluDialogue 49.8 포인트 앞섰다. 그 head들을 끄면 객관식 정확도가 무작위에 가깝게 떨어졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2408.03459/index.html">Can DPO Learn Diverse Human Values? A Theoretical Scaling Law</a><br>가치가 다양할수록 DPO의 일반화가 어려워짐을 보인 이론</li>
+<li><a href="../2409.12917/index.html">Training Language Models to Self-Correct via Reinforcement Learning</a><br>모델이 스스로 만든 데이터로 자기 수정을 강화학습하는 SCoRe</li>
+<li><a href="../2410.03077/index.html">CommonIT: Commonality-Aware Instruction Tuning for Large Language Models via Data Partitions</a><br>비슷한 데이터끼리 미니배치를 묶어 instruction tuning 성능을 높였다</li>
+<li><a href="../2410.03523/index.html">A Probabilistic Perspective on Unlearning and Alignment for Large Language Models</a><br>LLM의 출력 분포 전체를 보는 확률적 평가 틀로 unlearning을 다시 쟀다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do Thinking Tokens Help with Safety? | personal_study</title>
+<meta name="description" content="추론 모델의 거절 여부는 생각하기 전에 이미 대부분 정해짐">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Do Thinking Tokens Help with Safety?</h1>
+    <p class="one">추론 모델의 거절 여부는 생각하기 전에 이미 대부분 정해짐</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Narutatsu Ri,</span> <span class="author">Abhishek Panigrahi,</span> <span class="author">Sanjeev Arora</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.25013;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>생각 토큰을 쓰는 모델은 답하기 전에 안전 원칙 위반을 따져 볼 수 있어 더 안전할 것이라 여겨졌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>GPT-OSS, Qwen, Olmo, Phi 계열에서 첫 토큰의 숨은 표현으로 거절할지 따를지 예측하는 작은 분류기를 학습하고, 생각 도중 결론이 바뀌는지와 기존 안전 개입의 영향을 살폈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="494" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>생각 전에도 AUROC 0.84~0.95로 예측됐고, 생각의 처음 약 20% 뒤에는 결론이 거의 안 바뀌었다. 기존 안전 개입은 주로 과잉 거절을 늘렸다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.16620/index.html">Entropy-Gated Latent Recursion</a><br>불확실한 토큰에서 위층을 몇 겹 반복할지 바꿔 다양한 답 만들기</li>
+<li><a href="../2606.20075/index.html">What Makes Effective Supervision in Latent Chain-of-Thought: An Information-Theoretic Analysis</a><br>잠재 추론을 어떻게 지도해야 하는지 정보 이론으로 분석</li>
+<li><a href="../2606.29712/index.html">Why Struggle with Continuous Latents? Interpretable Discrete Latent Reasoning via Rendered Compression</a><br>연속 벡터 대신 이산 토큰으로 잠재 추론을 해 최대 20배 압축했다</li>
+<li><a href="../2606.29983/index.html">Stabilizing Extrapolation in Looped Transformers via Learned Stochastic Stopping</a><br>반복 횟수를 무작위로 두면 looped Transformer가 긴 입력에 안정적이다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

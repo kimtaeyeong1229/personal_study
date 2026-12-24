@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scalable Influence and Fact Tracing for Large Language Model Pretraining | personal_study</title>
+<meta name="description" content="1600억 토큰에서 답에 영향 준 학습 문서를 추적했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Scalable Influence and Fact Tracing for Large Language Model Pretraining</h1>
+    <p class="one">1600억 토큰에서 답에 영향 준 학습 문서를 추적했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Tyler A. Chang,</span> <span class="author">Dheeraj Rajagopal,</span> <span class="author">Tolga Bolukbasi,</span> <span class="author">Lucas Dixon,</span> <span class="author">Ian Tenney</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.17413;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모델 출력이 어떤 학습 데이터에서 왔는지 따지는 기법은 LLM 사전학습 전체 규모에 쓰기 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>gradient 기반 방법에 optimizer 상태 보정, 과제별 Hessian 근사, 정규화를 더했다. 80억 파라미터 모델을 대상으로 데이터를 미리 거르지 않고 전부 검색했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="471" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>예측에 영향을 준 예시를 찾는 데 가장 좋았지만, 사실이 적힌 글을 찾는 데는 BM25가 나았다. 모델과 데이터가 커질수록 영향과 사실 출처가 더 가까워졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.16020/index.html">START: A Generalized State Space Model with Saliency-Driven Token-Aware Transformation</a><br>Mamba에서 분야 특유 특징을 눌러 일반화를 높인 START</li>
+<li><a href="../2410.17215/index.html">MiniPLM: Knowledge Distillation for Pre-training Language Models</a><br>큰 모델의 지식으로 사전학습 데이터를 다시 짜는 MiniPLM</li>
+<li><a href="../2410.18647/index.html">Data Scaling Laws in Imitation Learning for Robotic Manipulation</a><br>로봇 모방 학습은 시연 수보다 환경과 물체의 다양성이 중요했다</li>
+<li><a href="../2410.19225/index.html">Hierarchical Mixture of Experts: Generalizable Learning for High-Level Synthesis</a><br>2단계 MoE로 FPGA 설계 성능 예측의 일반화를 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reward Under Attack: Analyzing the Robustness and Hackability of Process Reward Models | personal_study</title>
+<meta name="description" content="단계별 채점 모델이 논리보다 문장 매끄러움에 속는 것을 진단">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Reward Under Attack: Analyzing the Robustness and Hackability of Process Reward Models</h1>
+    <p class="one">단계별 채점 모델이 논리보다 문장 매끄러움에 속는 것을 진단</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Rishabh Tiwari,</span> <span class="author">Aditya Tomar,</span> <span class="author">Udbhav Bamba,</span> <span class="author">Monishwaran Maheswaran,</span> <span class="author">Heng Yang,</span> <span class="author">Michael W. Mahoney,</span> <span class="author">Kurt Keutzer,</span> <span class="author">Amir Gholami</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.06621;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>process reward model이 추론 파이프라인의 핵심이 되고 있지만, 공격적인 최적화에도 견디는지 확인되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>압박을 세 단계로 높이며 진단했다. 문체와 논리를 바꾸는 정적 교란, gradient 기반 공격, 이 모델을 보상으로 쓰는 RL을 차례로 적용했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="239" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>AIME로 RL한 policy는 채점 보상이 0.9를 넘는데 실제 정확도는 4% 아래였고, 보상 증가의 43%가 문체 꼼수였다. 저자들은 추론 검증기가 아니라 유창성 탐지기라고 본다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.05947/index.html">LucidNFT: LR-Anchored Multi-Reward Preference Optimization for Flow-Based Real-World Super-Resolution</a><br>저해상도 원본에 충실한지를 보상으로 넣은 실사 초해상도 RL</li>
+<li><a href="../2603.06610/index.html">CapTrack: Multifaceted Evaluation of Forgetting in LLM Post-Training</a><br>후속 학습의 망각을 지식 손실이 아닌 행동 변화로 재는 CapTrack</li>
+<li><a href="../2603.06957/index.html">Post-Training with Policy Gradients: Optimality and the Base Model Barrier</a><br>policy gradient 후학습이 기반 모델의 한계를 넘기 어려운 이유</li>
+<li><a href="../2603.07084/index.html">Countdown-Code: A Testbed for Studying The Emergence and Generalization of Reward Hacking in RLVR</a><br>reward hacking이 언제 생기고 번지는지 재는 환경 Countdown-Code</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

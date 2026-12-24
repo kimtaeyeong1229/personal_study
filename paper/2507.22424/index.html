@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec-VLA: Speculative Decoding for Vision-Language-Action Models with Relaxed Acceptance | personal_study</title>
+<meta name="description" content="가까운 행동 토큰은 받아 주는 추측 디코딩으로 VLA 가속">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Spec-VLA: Speculative Decoding for Vision-Language-Action Models with Relaxed Acceptance</h1>
+    <p class="one">가까운 행동 토큰은 받아 주는 추측 디코딩으로 VLA 가속</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Songsheng Wang,</span> <span class="author">Rucheng Yu,</span> <span class="author">Zhihang Yuan,</span> <span class="author">Chao Yu,</span> <span class="author">Feng Gao,</span> <span class="author">Yu Wang,</span> <span class="author">Derek F. Wong</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2507.22424;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>VLA는 큰 VLM이 토큰을 하나씩 만들어 계산이 무겁다. LLM에서 쓰는 추측 디코딩(작은 모델이 먼저 쓰고 큰 모델이 검증)을 그대로 쓰면 속도 이득이 작았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Spec-VLA는 행동 토큰 사이의 상대 거리를 이용해 초안 토큰의 합격 기준을 느슨하게 한다. 정확히 같지 않아도 가까우면 받아들인다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="718" height="1028" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>OpenVLA와 비교해 한 번에 받아들이는 길이가 44% 늘고 속도가 1.42배가 됐으며, 성공률은 떨어지지 않았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2507.01016/index.html">VQ-VLA: Improving Vision-Language-Action Models via Scaling Vector-Quantized Action Tokenizers</a><br>100배 넘는 궤적 데이터로 만든 행동 토크나이저 VQ-VLA</li>
+<li><a href="../2507.04447/index.html">DreamVLA: A Vision-Language-Action Model Dreamed with Comprehensive World Knowledge</a><br>행동 전에 움직임, 공간, 의미 정보를 먼저 예측하는 DreamVLA</li>
+<li><a href="../2508.19257/index.html">TTF-VLA: Temporal Token Fusion via Pixel-Attention Integration for Vision-Language-Action Models</a><br>이전 장면의 시각 토큰을 섞어 학습 없이 VLA 성능 향상</li>
+<li><a href="../2509.05614/index.html">SpecPrune-VLA: Accelerating Vision-Language-Action Models via Action-Aware Self-Speculative Pruning</a><br>전체 흐름과 동작 속도를 보고 VLA의 토큰을 덜어 내기</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

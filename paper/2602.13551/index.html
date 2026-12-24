@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Reward Models via Backward Inference | personal_study</title>
+<meta name="description" content="응답에서 지시문을 거꾸로 추측해 점수를 매기는 작은 reward model">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Small Reward Models via Backward Inference</h1>
+    <p class="one">응답에서 지시문을 거꾸로 추측해 점수를 매기는 작은 reward model</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yike Wang,</span> <span class="author">Faeze Brahman,</span> <span class="author">Shangbin Feng,</span> <span class="author">Teng Xiao,</span> <span class="author">Hannaneh Hajishirzi,</span> <span class="author">Yulia Tsvetkov</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.13551;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM judge 방식은 큰 모델의 추론 능력이 필요하고, 다른 방법은 모범 답안이나 채점 기준이 있어야 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>FLIP은 응답만 보고 어떤 지시가 있었을지 복원한다. 복원한 지시가 원래 지시와 비슷할수록 좋은 응답으로 본다. 작은 모델은 판정보다 생성을 잘한다는 차이를 이용한 것이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="534" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>네 분야, 소형 모델 13개에서 LLM judge baseline을 평균 79.6% 앞섰다. 긴 출력에 특히 효과적이고 흔한 reward hacking에도 강했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.12579/index.html">VI-CuRL: Stabilizing Verifier-Independent RL Reasoning via Confidence-Guided Variance Reduction</a><br>모델의 확신도로 순서를 짜서 검증기 없는 RL을 안정시킨 VI-CuRL</li>
+<li><a href="../2602.12714/index.html">ADEPT: RL-Aligned Agentic Decoding of Emotion via Evidence Probing Tools — From Consensus Learning to Ambiguity-Driven Emotion Reasoning</a><br>도구로 음성 증거를 캐며 감정을 판단하는 agent, ADEPT</li>
+<li><a href="../2602.13562/index.html">Mitigating the Safety–Utility Trade-off in LLM Alignment via Adaptive Safe Context Learning</a><br>안전 규칙을 언제 찾아볼지 모델이 스스로 정하게 하는 ASCL</li>
+<li><a href="../2602.14028/index.html">GRRM: Group Relative Reward Modeling for Machine Translation</a><br>번역 후보를 한꺼번에 비교해 순위를 매기는 reward model GRRM</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

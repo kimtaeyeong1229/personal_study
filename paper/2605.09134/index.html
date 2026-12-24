@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOOSTAPR: Boosting Automated Program Repair via Execution-Grounded Reinforcement Learning with Dual Reward Models | personal_study</title>
+<meta name="description" content="어느 줄이 버그를 고쳤는지 가려 보상을 나눠 주는 BoostAPR">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>BOOSTAPR: Boosting Automated Program Repair via Execution-Grounded Reinforcement Learning with Dual Reward Models</h1>
+    <p class="one">어느 줄이 버그를 고쳤는지 가려 보상을 나눠 주는 BoostAPR</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuanhao Li,</span> <span class="author">Hongbo Wang,</span> <span class="author">Xiaotang Shang,</span> <span class="author">Xunzhu Tang,</span> <span class="author">Yiming Cao,</span> <span class="author">Xuhong Chen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.09134;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>프로그램 수리의 RL은 실행 피드백이 드물고 전체 점수만 주어, 어떤 수정이 효과였는지 알 수 없다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>실행으로 검증된 시범으로 SFT를 하고, 전체를 채점하는 모델과 줄 단위 공로를 나누는 모델을 학습한다. PPO에서 핵심 수정 부분에 보상을 몰아 준다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="442" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>SWE-bench Verified 40.7%로 base model보다 22.9pp 높았고, Defects4J 24.8%, HumanEval-Java 84.5%, QuixBugs 95.0%였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.07865/index.html">KL for a KL: On-Policy Distillation with Control Variate Baseline</a><br>token별 KL을 baseline으로 빼 on-policy distillation을 안정시켰다</li>
+<li><a href="../2605.08513/index.html">A Single Neuron Is Sufficient to Bypass Safety Alignment in Large Language Models</a><br>neuron 하나만 눌러도 LLM의 안전 거절이 뚫린다</li>
+<li><a href="../2605.09253/index.html">Cornerstones or Stumbling Blocks? Deciphering the Rock Tokens in On-Policy Distillation</a><br>distillation에서 끝까지 loss가 높은 토큰은 성능에 별 쓸모가 없었다</li>
+<li><a href="../2605.09433/index.html">Offline Preference Optimization for Rectified Flow with Noise-Tracked Pairs</a><br>생성에 쓴 초기 잡음까지 저장해 rectified flow를 정렬하는 PNAPO</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

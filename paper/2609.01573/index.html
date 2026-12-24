@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling Near-Optimal SFT-RL Annotation Budget Allocation from Small to Large LLMs | personal_study</title>
+<meta name="description" content="작은 모델로 SFT와 RL의 예산 배분 범위를 정해 큰 모델에 썼다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Scaling Near-Optimal SFT-RL Annotation Budget Allocation from Small to Large LLMs</h1>
+    <p class="one">작은 모델로 SFT와 RL의 예산 배분 범위를 정해 큰 모델에 썼다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jingtan Wang,</span> <span class="author">Arun Verma,</span> <span class="author">Xiaoqiang Lin,</span> <span class="author">Zhengyuan Liu,</span> <span class="author">Nancy F. Chen,</span> <span class="author">Daniela Rus,</span> <span class="author">Bryan Kian Hsiang Low</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.01573;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>정해진 주석 예산을 SFT와 RL에 어떻게 나눌지는 원칙이 없었고, 모델 크기가 달라도 같은 비율이 통하는지 몰랐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>최적 비율 하나 대신, 최고 성능에서 허용 오차 안에 드는 배분의 범위를 따졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="693" height="606" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>이 범위는 오차를 2~10%로 좁혀도 넓었고, 모델이 클수록 넓어지며 작은 모델에서 큰 모델로 잘 옮겨졌다. 작은 실험만으로 배분을 정할 수 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.01073/index.html">Post-hoc Alignment of LLM-judges to Human Judgment Distribution</a><br>LLM 심판의 판정 분포를 사람들의 의견 분포에 맞췄다</li>
+<li><a href="../2609.01195/index.html">CaRL-EM: Cost-Aware Reinforcement Learning for Entity Matching with LLMs</a><br>비용을 따져 LLM 작업을 골라 부르는 entity matching 조절기를 만들었다</li>
+<li><a href="../2609.01658/index.html">PRO-Step: Step-level Process Reward Optimization for Retrieval-Augmented Generation</a><br>검색 추론의 단계마다 근거와 논리를 따져 선호 학습했다</li>
+<li><a href="../2609.02273/index.html">CoMerge: Conflict-Driven Preference Optimization for Multi-Task Model Merging</a><br>단순 병합이 망친 답을 반면교사로 삼아 모델 병합을 다듬었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

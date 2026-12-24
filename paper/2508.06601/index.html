@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Ignorance: Filtering Pretraining Data Builds Tamper-Resistant Safeguards into Open-Weight LLMs | personal_study</title>
+<meta name="description" content="위험 주제를 학습 데이터에서 빼 변조에 강한 공개 모델 만들기">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Deep Ignorance: Filtering Pretraining Data Builds Tamper-Resistant Safeguards into Open-Weight LLMs</h1>
+    <p class="one">위험 주제를 학습 데이터에서 빼 변조에 강한 공개 모델 만들기</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Kyle O&#x27;Brien,</span> <span class="author">Stephen Casper,</span> <span class="author">Quentin Anthony,</span> <span class="author">Tomek Korbak,</span> <span class="author">Robert Kirk,</span> <span class="author">Xander Davies,</span> <span class="author">Ishan Mishra,</span> <span class="author">Geoffrey Irving</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2508.06601;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>가중치가 공개된 모델은 누구나 고쳐 유해한 행동을 끌어낼 수 있고, 학습 후 안전 조치는 악의적 미세조정 수십 단계도 잘 버티지 못했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>악용 가능한 주제의 글을 사전학습 데이터에서 여러 단계로 걸러 내고, 6.9B 모델을 처음부터 학습해 생물학 위협 지식이 줄어드는지 시험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="569" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>걸러 낸 모델은 관련 글 30000만 토큰, 10,000 단계의 공격에도 버텨 기존 학습 후 방법보다 10배 이상 강했고, 다른 능력은 떨어지지 않았다. 다만 검색 등으로 정보를 문맥에 주면 활용할 수 있어 여러 겹의 방어가 필요하다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2508.01598/index.html">Drift-aware Collaborative Assistance Mixture of Experts for Heterogeneous Multistream Learning</a><br>성격 다른 여러 데이터 흐름을 함께 배우는 적응형 MoE</li>
+<li><a href="../2508.02322/index.html">CAMERA: Multi-Matrix Joint Compression for MoE Models via Micro-Expert Redundancy Analysis</a><br>행렬에 걸친 micro-expert 단위로 MoE를 압축</li>
+<li><a href="../2508.07032/index.html">A Stage-Aware Mixture of Experts Framework for Neurodegenerative Disease Progression Modelling</a><br>병의 진행 단계에 따라 비중이 바뀌는 전문가로 퇴행 모델링</li>
+<li><a href="../2508.15096/index.html">Nemotron-CC-Math: A 133 Billion-Token-Scale High Quality Math Pretraining Dataset</a><br>Common Crawl에서 수식을 살려 뽑은 대규모 수학 말뭉치</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

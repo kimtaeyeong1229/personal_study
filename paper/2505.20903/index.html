@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Towards Objective Fine-tuning: How LLMs’ Prior Knowledge Causes Potential Poor Calibration? | personal_study</title>
+<meta name="description" content="LLM이 이미 아는 지식이 미세조정 뒤의 과신을 부를 수 있음을 밝혔다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Towards Objective Fine-tuning: How LLMs’ Prior Knowledge Causes Potential Poor Calibration?</h1>
+    <p class="one">LLM이 이미 아는 지식이 미세조정 뒤의 과신을 부를 수 있음을 밝혔다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ziming Wang,</span> <span class="author">Zeyu Shi,</span> <span class="author">Haoyi Zhou,</span> <span class="author">Shiqi Gao,</span> <span class="author">Qingyun Sun,</span> <span class="author">Jianxin Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.20903;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>미세조정한 LLM은 확신도와 실제 성능이 어긋날 때가 많다. 모델이 원래 가진 지식이 여기에 어떤 영향을 주는지는 덜 연구됐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>이미 아는 내용의 데이터는 과신을 부르고 새 지식은 보정을 개선한다는 것을 확인했다. 이를 바탕으로 모델이 아는지 모르는지에 따라 학습 방식을 달리하는 CogCalib을 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="970" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LLM 계열 3개, 과제 7개에서 성능을 유지하며 보정이 좋아졌다. Llama3-8B에서는 일반 미세조정보다 보정 오차(ECE)가 평균 57% 줄었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.16690/index.html">Your Pre-trained LLM is Secretly an Unsupervised Confidence Calibrator</a><br>사전학습 모델과 답이 같은 예시만 써서 확신도를 보정</li>
+<li><a href="../2505.20236/index.html">Seeing is Believing, but How Much? A Comprehensive Analysis of Verbalized Calibration in Vision-Language Models</a><br>시각 언어 모델이 말로 밝힌 확신도가 얼마나 믿을 만한지 조사했다</li>
+<li><a href="../2505.21772/index.html">Calibrating LLM Confidence by Probing Perturbed Representation Stability</a><br>내부 표현을 살짝 흔들어 보고 LLM 답이 맞을지 가늠했다</li>
+<li><a href="../2505.23224/index.html">MMBoundary: Advancing MLLM Knowledge Boundary Awareness through Reasoning Step Confidence Calibration</a><br>추론 단계마다 확신도를 보정해 멀티모달 LLM의 환각 누적을 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

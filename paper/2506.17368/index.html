@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAFEx: Analyzing Vulnerabilities of MoE-Based LLMs via Stable Safety-critical Expert Identification | personal_study</title>
+<meta name="description" content="MoE의 안전 행동이 소수 전문가에 몰려 있음을 확인">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>SAFEx: Analyzing Vulnerabilities of MoE-Based LLMs via Stable Safety-critical Expert Identification</h1>
+    <p class="one">MoE의 안전 행동이 소수 전문가에 몰려 있음을 확인</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhenglin Lai,</span> <span class="author">Mengyao Liao,</span> <span class="author">Bingzhe Wu,</span> <span class="author">Dong Xu,</span> <span class="author">Zebin Zhao,</span> <span class="author">Zhihang Yuan,</span> <span class="author">Chao Fan,</span> <span class="author">Jianqiang Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.17368;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE는 안전하게 답하는 행동이 특정 전문가에 의존할 수 있는데, dense 모델용 안전 기법은 이 위험을 충분히 다루지 못한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SAFEx는 안정적으로 뽑히는 안전 핵심 전문가를 찾아, 유해 내용을 알아채는 묶음과 응답을 통제하는 묶음으로 나눈다. 이 전문가들을 가려 인과를 확인하고, LoRA로 가볍게 조정해 방어를 시험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="511" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>전문가가 6,144개인 Qwen3-30B-A3B에서 12개만 꺼도 거절률이 22% 떨어졌다. 전체 재학습 없이 LoRA 결과를 합치는 방식으로 공격적 프롬프트에 대한 거절을 개선했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.05426/index.html">Mixture-of-Experts Meets In-Context Reinforcement Learning</a><br>토큰용과 과제용 MoE를 나란히 둬 문맥 내 강화학습 개선</li>
+<li><a href="../2506.06318/index.html">MoE-Gyro: Self-Supervised Over-Range Reconstruction and Denoising for MEMS Gyroscopes</a><br>두 전문가로 MEMS 자이로의 측정 범위와 잡음을 함께 개선</li>
+<li><a href="../2506.19697/index.html">Outlier-Safe Pre-Training for Robust 4-Bit Quantization of Large Language Models</a><br>학습 방식을 바꿔 이상치를 막고 4비트 양자화 성능 확보</li>
+<li><a href="../2506.21551/index.html">Grokking in LLM Pretraining? Monitor Memorization-to-Generalization without Test</a><br>LLM 사전학습에서도 grokking이 나타남을 MoE 경로로 추적</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

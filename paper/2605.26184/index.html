@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAC: Noise-Aware Adaptive Mixing for Hybrid SFT-RL Post-Training | personal_study</title>
+<meta name="description" content="gradient 잡음에 따라 SFT와 RL의 섞는 비율을 조절했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>GAC: Noise-Aware Adaptive Mixing for Hybrid SFT-RL Post-Training</h1>
+    <p class="one">gradient 잡음에 따라 SFT와 RL의 섞는 비율을 조절했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuelin Hu,</span> <span class="author">Wei Liu,</span> <span class="author">Zhenbo Yu,</span> <span class="author">Zhengxue Cheng,</span> <span class="author">Li Song</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.26184;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>SFT와 강화학습을 섞는 후속학습에서 비율을 고정해 두면, 두 신호의 잡음 크기가 변해도 맞출 수 없다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>섞은 gradient의 오차 상한을 최소화하는 비율을 잡음 분산과 두 신호의 불일치로 된 식으로 유도했다. 여기에 평활화와 갱신 폭 제한을 더한 조절기 GAC를 만들었고, 통계는 학습 중 값으로 추정한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="564" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>수학, 코드, 과학, 논리 benchmark에서 HPT보다 3.8점 높았고 추가 비용은 1% 미만이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.25389/index.html">Evo-Attacker: Memory-Augmented Reinforcement Learning for Long-Horizon Tool Attacks on LLM-MAS</a><br>공격 기억을 쌓으며 스스로 발전하는 도구 공격 agent를 만들었다</li>
+<li><a href="../2605.25629/index.html">When In-Distribution Gains Fail: Evaluating Weak-to-Strong Reward Models under Preference Shift</a><br>약한 지도로 배운 보상 모델은 분포가 바뀌면 흔들림을 보였다</li>
+<li><a href="../2605.26958/index.html">Tournament-GRPO: Group-Wise Tournament Rewards for Reinforcement Learning in Open-Ended Long-Form Generation</a><br>답끼리 여러 번 겨루게 한 결과를 보상으로 써 긴 글 생성을 학습했다</li>
+<li><a href="../2605.27095/index.html">Adversarial Dual On-Policy Distillation from Expressive Teacher</a><br>시연에서 배운 선생과 가벼운 학생을 함께 학습시켜 제어를 개선했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

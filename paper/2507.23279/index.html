@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unveiling Super Experts in Mixture-of-Experts Large Language Models | personal_study</title>
+<meta name="description" content="MoE 성능을 좌우하는 극소수 Super Expert 발견">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Unveiling Super Experts in Mixture-of-Experts Large Language Models</h1>
+    <p class="one">MoE 성능을 좌우하는 극소수 Super Expert 발견</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zunhai Su,</span> <span class="author">Qingyuan Li,</span> <span class="author">Hao Zhang,</span> <span class="author">Weihao Ye,</span> <span class="author">Qibo Xue,</span> <span class="author">YuLei Qian,</span> <span class="author">Yuchen Xie,</span> <span class="author">Ngai Wong</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2507.23279;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE LLM의 전문가들이 추론에서 실제로 얼마나 다른 비중을 갖는지, 내부 작동은 잘 알려지지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>공개 MoE 모델에서 특히 중요한 전문가를 찾아 Super Expert라 부르고, 활성값 특징을 분석한 뒤 잘라 내는 실험으로 영향을 쟀다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="627" height="495" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen3-30B-A3B는 6,144개 중 3개만 없애도 반복되고 내용 없는 출력을 냈다. 이들은 드물지만 극단적으로 큰 활성값을 내 attention sink(의미 없는 위치에 주목이 몰리는 현상)를 지탱했고, 특히 수학 추론에 영향이 컸다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2507.10792/index.html">A Generalizable Physics-Enhanced State Space Model for Long-Term Dynamics Forecasting in Complex Environments</a><br>일부만 아는 물리 법칙을 SSM에 넣어 장기 예측 개선</li>
+<li><a href="../2507.17702/index.html">Towards Greater Leverage: Scaling Laws for Efficient Mixture-of-Experts Language Models</a><br>MoE가 dense 대비 얼마나 이득인지 예측하는 규모 법칙</li>
+<li><a href="../2508.01598/index.html">Drift-aware Collaborative Assistance Mixture of Experts for Heterogeneous Multistream Learning</a><br>성격 다른 여러 데이터 흐름을 함께 배우는 적응형 MoE</li>
+<li><a href="../2508.02322/index.html">CAMERA: Multi-Matrix Joint Compression for MoE Models via Micro-Expert Redundancy Analysis</a><br>행렬에 걸친 micro-expert 단위로 MoE를 압축</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

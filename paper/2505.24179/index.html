@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SALE : Low-bit Estimation for Efficient Sparse Attention in Long-context LLM Prefilling | personal_study</title>
+<meta name="description" content="4비트 추정으로 중요 영역을 골라 긴 입력 attention 가속">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>SALE : Low-bit Estimation for Efficient Sparse Attention in Long-context LLM Prefilling</h1>
+    <p class="one">4비트 추정으로 중요 영역을 골라 긴 입력 attention 가속</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xiaodong Ji,</span> <span class="author">Hailin Zhang,</span> <span class="author">Fangcheng Fu,</span> <span class="author">Bin Cui</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.24179;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>긴 입력을 처음 읽을 때 attention이 병목인데, 기존 희소 방식은 attention 지도를 굵게 살펴 정확도를 꽤 잃는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SALE은 query와 key를 4비트로 양자화한 곱으로 attention 가중치를 싸고 세밀하게 추정한 뒤, 중요한 블록만 계산한다. 전용 CUDA 커널을 만들어 추가 비용은 전체 attention 시간의 약 11%로 줄였고, 파라미터 학습은 필요 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="480" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Llama-3.1-8B에서 64K가 넘는 입력에 품질을 지키며 최소 3.36배 빨라졌고, 정확도와 효율의 균형이 기존 방법보다 좋았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.23520/index.html">AnchorAttention: Difference-Aware Sparse Attention with Stripe Granularity</a><br>기준값과의 차이로 중요한 attention 영역을 띠 단위로 선별</li>
+<li><a href="../2505.23725/index.html">MuLoCo: Muon is a Practical Inner Optimizer for DiLoCo</a><br>DiLoCo의 내부 optimizer를 Muon으로 바꿔 확장성 개선</li>
+<li><a href="../2505.24593/index.html">Decoding Knowledge Attribution in Mixture-of-Experts: A Framework of Basic-Refinement Collaboration and Efficiency Analysis</a><br>MoE의 지식 처리 방식을 dense 모델과 비교해 분석</li>
+<li><a href="../2506.04667/index.html">FlashMoE: Fast Distributed MoE in a Single Kernel</a><br>MoE의 계산과 GPU 간 통신을 커널 하나에 합쳐 가속</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

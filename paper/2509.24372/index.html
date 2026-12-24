@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolution Strategies at Scale: LLM Fine-Tuning Beyond Reinforcement Learning | personal_study</title>
+<meta name="description" content="진화 전략으로 수십억 파라미터 LLM 전체를 미세조정했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Evolution Strategies at Scale: LLM Fine-Tuning Beyond Reinforcement Learning</h1>
+    <p class="one">진화 전략으로 수십억 파라미터 LLM 전체를 미세조정했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xin Qiu,</span> <span class="author">Yulu Gan,</span> <span class="author">Conor F. Hayes,</span> <span class="author">Qiyao Liang,</span> <span class="author">Yinggan Xu,</span> <span class="author">Roberto Dailey,</span> <span class="author">Elliot Meyerson,</span> <span class="author">Babak Hodjat</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.24372;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 미세조정은 강화학습이 주류다. 진화 전략(ES)은 파라미터를 조금씩 흔들어 보고 좋은 쪽을 고르는 방식인데, 큰 모델에는 안 통한다고 여겨졌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>차원을 줄이지 않고 수십억 규모 LLM의 모든 파라미터에 ES를 처음 성공적으로 적용했다. 역전파가 필요 없는 방식이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="677" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>기존 강화학습 구현보다 늦게 오는 보상을 잘 견디고, base 모델이 달라도 안정적이며, reward hacking에 덜 빠지고 학습이 안정적이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.24159/index.html">RE-PO: Robust Enhanced Policy Optimization as a General Framework for LLM Alignment</a><br>라벨이 맞을 확률을 추정해 가중치를 주는 강건한 정렬 틀을 냈다</li>
+<li><a href="../2509.24203/index.html">Group-Relative REINFORCE Is Secretly an Off-Policy Algorithm: Demystifying Some Myths About GRPO and Its Friends</a><br>그룹 평균을 기준으로 쓰는 REINFORCE가 본래 off-policy로 해석됨을 보였다</li>
+<li><a href="../2509.24494/index.html">Why Tree-Style Branching Matters for Thought Advantage Estimation in GRPO</a><br>생각 하나마다 이어 쓰기를 여러 개 뽑아야 하는 이유를 분산으로 증명했다</li>
+<li><a href="../2509.25123/index.html">From f(x) and g(x) to f(g(x)): LLMs Learn New Skills in RL by Composing Old Ones</a><br>RL이 이미 아는 기술을 합성해 새 기술을 익힘을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

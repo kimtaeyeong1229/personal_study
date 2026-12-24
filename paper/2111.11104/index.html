@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hierarchical Text Classification as Sub-hierarchy Sequence Generation | personal_study</title>
+<meta name="description" content="계층 분류를 부분 계층 생성 문제로 바꿔 더 작은 모델로 최고 성능 달성">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Hierarchical Text Classification as Sub-hierarchy Sequence Generation</h1>
+    <p class="one">계층 분류를 부분 계층 생성 문제로 바꿔 더 작은 모델로 최고 성능 달성</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2021</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2111.11104;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>문서를 계층형 라벨로 분류하는 모델은 계층 정보를 모델 구조에 넣는 경우가 많았다. 그러면 계층이 커질수록 파라미터가 늘어 구현하기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>계층 정보를 모델 구조가 아니라 정답 라벨의 순서열에 담는다. 저자들이 제안한 HiDEC은 글을 읽고 정답에 해당하는 부분 계층을 생성하는데, 같은 깊이의 부모 노드들을 한 번에 자식으로 펼쳐 가며 내려간다. 루트에서 잎까지의 경로는 attention과 계층을 고려한 masking으로 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="746" height="663" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>RCV1-v2, NYT, EURLEX57K에서 기존 모델보다 훨씬 적은 파라미터로 최고 수준 성능을 냈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2612.17970/index.html">Removing Position Bias in Decision Models</a><br>선택지마다 따로 계산하게 만들어, 선택지 순서를 바꿔도 답이 거의 바뀌지 않는 결정 모델을 만들었다.</li>
+<li><a href="../2612.33864/index.html">S1Skills: Selecting Agent Skills with LLM-Judge Accuracy at Retrieval Speed</a><br>에이전트가 쓸 스킬을 직접 찾지 않게 하고 빠른 모델이 골라 줘, LLM 심사만큼 정확하면서 31배 빨랐다.</li>
+<li><a href="../2202.09914/index.html">SOInter: A Novel Deep Energy-Based Interpretation Method for Explaining Structured Output Models</a><br>출력끼리의 상관관계를 고려해 구조적 출력 모델을 설명하는 SOInter</li>
+<li><a href="../2205.10183/index.html">Prototypical Calibration for Few-shot Learning of Language Models</a><br>클래스별 prototype 군집으로 예측을 보정해 few-shot 분류를 안정시켰다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

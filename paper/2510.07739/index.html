@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeSH: Memory-as-State-Highways for Recursive Transformers | personal_study</title>
+<meta name="description" content="상태를 외부 메모리로 빼내 반복 Transformer를 강화">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>MeSH: Memory-as-State-Highways for Recursive Transformers</h1>
+    <p class="one">상태를 외부 메모리로 빼내 반복 Transformer를 강화</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chengting Yu,</span> <span class="author">Xiaobo Shu,</span> <span class="author">Yadao Wang,</span> <span class="author">Yizhen Zhang,</span> <span class="author">Haoyi Wu,</span> <span class="author">Jiaang Li,</span> <span class="author">Rujiao Long,</span> <span class="author">Ziheng Chen</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.07739;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>층을 반복해 쓰는 Transformer는 같은 계산량에서 일반 모델에 뒤지곤 했다. 반복마다 비슷하게 계산하고, 오래 갈 정보와 잠깐 쓸 정보가 한 상태에 섞였기 때문이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MeSH는 상태 관리를 별도 메모리 버퍼로 옮기고, 가벼운 라우터가 반복마다 다른 계산을 하도록 조절한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="704" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Pythia 계열에서 반복 기준 모델보다 꾸준히 나았다. 1.4B에서는 임베딩 외 매개변수가 33% 적으면서 더 큰 일반 모델보다 평균 정확도가 +1.06% 높았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.02312/index.html">KaVa: Latent Reasoning via Compressed KV-Cache Distillation</a><br>교사의 압축 KV 캐시를 증류해 잠재 추론 모델 학습</li>
+<li><a href="../2510.04182/index.html">Thinking on the Fly: Test-Time Reasoning Enhancement via Latent Thought Policy Optimization</a><br>파라미터는 그대로 두고 문제마다 잠재 생각 벡터를 최적화</li>
+<li><a href="../2510.07745/index.html">Parallel Test-Time Scaling for Latent Reasoning Models</a><br>잠재 추론 모델도 여러 경로를 뽑아 고를 수 있게 하기</li>
+<li><a href="../2510.11919/index.html">LLM Reasoning for Machine Translation: Synthetic Data Generation over Thinking Tokens</a><br>번역에서는 생각 토큰이 도움이 안 됨을 여러 언어로 확인</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

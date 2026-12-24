@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Optimal Token Baseline: Variance Reduction for Long-Horizon LLM-RL | personal_study</title>
+<meta name="description" content="token 단위 최적 baseline으로 적은 rollout에서도 RL을 안정화">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>The Optimal Token Baseline: Variance Reduction for Long-Horizon LLM-RL</h1>
+    <p class="one">token 단위 최적 baseline으로 적은 rollout에서도 RL을 안정화</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yingru Li,</span> <span class="author">Jiawei Xu,</span> <span class="author">Ziniu Li,</span> <span class="author">Jiacai Liu,</span> <span class="author">Wei Liu,</span> <span class="author">Yuxuan Tong,</span> <span class="author">Longtao Zheng,</span> <span class="author">Zhenghai Xue</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.07078;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>긴 과제의 LLM RL은 gradient 분산이 커져 학습이 무너지곤 한다. 가치 모델은 학습이 어렵고, 묶음 평균 baseline은 응답 사이의 차이를 무시한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>token마다 다른 최적 baseline(OTB)을 유도해, 누적 gradient 크기에 반비례하게 가중해야 함을 보였다. gradient 크기는 비싸게 구하지 않고 forward에서 나온 확률로 근사한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="612" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>rollout N=4만으로 N=32의 성능을 냈고, 단일 turn과 도구를 쓰는 추론 과제에서 token 사용량이 65% 넘게 줄었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.06836/index.html">LLM Active Alignment: A Nash Equilibrium Perspective</a><br>LLM 집단의 행동을 Nash 균형으로 예측하고 조정하는 틀</li>
+<li><a href="../2602.06960/index.html">InftyThink+: Effective and Efficient Infinite-Horizon Reasoning via Reinforcement Learning</a><br>생각을 요약해 가며 이어 가는 추론을 통째로 RL 학습한 InftyThink+</li>
+<li><a href="../2602.07340/index.html">Revisiting Robustness for LLM Safety Alignment via Selective Geometry Control</a><br>중요한 파라미터 방향만 골라 안전 정렬의 견고성을 높인 ShaPO</li>
+<li><a href="../2602.07464/index.html">SED-SFT: Selectively Encouraging Diversity in Supervised Fine-Tuning</a><br>SFT 때 필요한 token에서만 다양성을 북돋는 SED-SFT</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReHyAt: Recurrent Hybrid Attention for Video Diffusion Transformers | personal_study</title>
+<meta name="description" content="softmax와 선형 어텐션을 섞은 순환 방식으로 긴 영상 생성">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>ReHyAt: Recurrent Hybrid Attention for Video Diffusion Transformers</h1>
+    <p class="one">softmax와 선형 어텐션을 섞은 순환 방식으로 긴 영상 생성</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Mohsen Ghafoorian,</span> <span class="author">Amirhossein Habibian</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CVPR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2601.04342;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>영상 확산 Transformer는 어텐션 비용이 길이의 제곱으로 늘어 긴 영상에 쓰기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ReHyAt은 softmax 어텐션의 품질과 선형 어텐션의 효율을 섞고, 영상을 조각 단위로 순환 처리해 메모리를 일정하게 유지한다. 기존 softmax 모델에서 증류해 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="742" height="810" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>학습 비용이 백 배 수준으로 줄어 약 160 GPU 시간이었고, VBench와 사람 평가에서 최고 수준 품질을 냈다. 어텐션 비용은 선형이 됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2512.19941/index.html">Block Recurrent Dynamics in Vision Transformers</a><br>ViT의 여러 층은 몇 개 블록의 반복으로 거의 재현됨</li>
+<li><a href="../2512.24601/index.html">Recursive Language Models</a><br>긴 입력을 코드로 뒤지며 자기를 재귀 호출하는 추론 방식</li>
+<li><a href="../2601.14750/index.html">Render-of-Thought: Rendering Textual Chain-of-Thought as Images for Visual Latent Reasoning</a><br>추론 단계를 글 대신 그림으로 렌더링해 토큰 압축</li>
+<li><a href="../2601.21582/index.html">Depth-Recurrent Attention Mixture (Dreamer): Giving Latent Reasoning the Attention it Deserves</a><br>깊이 방향 attention을 더한 반복형 모델로 토큰 효율을 높인 Dreamer</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

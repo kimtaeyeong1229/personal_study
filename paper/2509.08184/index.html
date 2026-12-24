@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selective induction Heads: How Transformers Select Causal Structures in Context | personal_study</title>
+<meta name="description" content="맥락에 따라 인과 구조를 골라 복사하는 selective induction head를 발견했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Selective induction Heads: How Transformers Select Causal Structures in Context</h1>
+    <p class="one">맥락에 따라 인과 구조를 골라 복사하는 selective induction head를 발견했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Francesco D&#x27;Angelo,</span> <span class="author">Francesco Croce,</span> <span class="author">Nicolas Flammarion</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.08184;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>induction head 연구는 Markov chain의 인과 구조를 고정해 두었다. 실제 언어에서는 token 사이의 관계가 맥락마다 달라진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>전이 확률은 고정하고, 몇 칸 앞을 보는지(lag)가 다른 Markov chain들을 섞은 데이터로 transformer를 학습했다. 이를 구현하는 3층 모델도 직접 구성했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="671" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>모델은 맞는 lag를 알아내 해당 과거 token을 복사하는 circuit을 만들었다. 이 방식이 점근적으로 최대 가능도 해에 수렴함을 증명했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.00328/index.html">Mechanistic Interpretability for Steering Vision-Language-Action Models</a><br>VLA 모델 내부의 의미 방향을 건드려 로봇 행동을 실시간으로 조절했다</li>
+<li><a href="../2509.03738/index.html">Mechanistic Interpretability with Sparse Autoencoder Neural Operators</a><br>개념을 숫자 대신 함수로 표현하는 SAE를 만들었다</li>
+<li><a href="../2510.00404/index.html">AbsTopK: Rethinking Sparse Autoencoders For Bidirectional Features</a><br>음수 activation도 살리는 AbsTopK SAE로 양방향 개념을 담았다</li>
+<li><a href="../2510.02324/index.html">Hallucination Reduction with CASAL: Contrastive Activation Steering for Amortized Learning</a><br>steering 효과를 가중치에 새겨 환각을 30%~40% 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

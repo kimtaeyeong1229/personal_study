@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boosting Few-Shot Text Classification via Distribution Estimation | personal_study</title>
+<meta name="description" content="라벨 없는 입력으로 새 분류의 분포를 추정해 학습 예시를 늘린다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Boosting Few-Shot Text Classification via Distribution Estimation</h1>
+    <p class="one">라벨 없는 입력으로 새 분류의 분포를 추정해 학습 예시를 늘린다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Han Liu,</span> <span class="author">Feng Zhang,</span> <span class="author">Xiaotong Zhang,</span> <span class="author">Siyang Zhao,</span> <span class="author">Fenglong Ma,</span> <span class="author">Xiao-Ming Wu,</span> <span class="author">Hongyang Chen,</span> <span class="author">Hong Yu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2303.16764;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>이미지에서는 많이 본 분류의 통계를 빌려 새 분류의 분포를 추정하는 방법이 잘 통한다. 글에서는 분류끼리 차이가 커서 오히려 해가 될 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>다른 분류의 통계 대신, 시험 입력 중 가까운 것 몇 개와 원래 예시로 새 분류의 평균과 퍼짐(가우시안 분포)을 추정한다. 그 분포에서 표본을 뽑아 학습 데이터를 늘린다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="338" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>적은 예시 글 분류 데이터 8개에서 기존 최신 기준 방법들보다 크게 나았다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2302.13439/index.html">Navigating the Grey Area: How Expressions of Uncertainty and Overconfidence Affect Language Models</a><br>확신이나 의심을 나타내는 말이 언어 모델의 정확도를 크게 흔든다</li>
+<li><a href="../2303.02860/index.html">A Multi-Grained Self-Interpretable Symbolic-Neural Model For Single/Multi-Labeled Text Classification</a><br>문장의 어느 구절이 어떤 분류를 뜻하는지 스스로 보여주는 모델</li>
+<li><a href="../2304.04152/index.html">Continual Graph Convolutional Network for Text Classification</a><br>새 문서가 들어올 때마다 그래프를 갱신하는 GCN 분류기</li>
+<li><a href="../2304.09820/index.html">A Two-Stage Framework with Self-Supervised Distillation for Cross-Domain Text Classification</a><br>두 단계 미세조정으로 라벨 없는 새 분야의 글을 분류한다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

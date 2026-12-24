@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not All Rollouts are Useful: Down-Sampling Rollouts in LLM Reinforcement Learning | personal_study</title>
+<meta name="description" content="생성한 풀이 중 일부만 골라 학습해 RL 비용을 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Not All Rollouts are Useful: Down-Sampling Rollouts in LLM Reinforcement Learning</h1>
+    <p class="one">생성한 풀이 중 일부만 골라 학습해 RL 비용을 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yixuan Even Xu,</span> <span class="author">Yash Savani,</span> <span class="author">Fei Fang,</span> <span class="author">J. Zico Kolter</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2504.13818;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>RL에서 풀이를 생성하는 rollout은 병렬화가 쉽고 메모리가 적게 들지만, 정책 업데이트는 통신과 메모리 부담이 크다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>PODS는 생성과 업데이트를 분리해, 만든 풀이 중 전략적으로 고른 일부로만 학습한다. 보상이 가장 다양해지도록 분산이 최대인 부분집합을 고르는 기준과 이를 효율적으로 계산하는 방법을 제시했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="629" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>PODS를 쓴 GRPO는 여러 추론 벤치마크와 하드웨어에서 기본 GRPO의 최고 정확도에 최소 1.7배 빠르게 도달했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2504.10766/index.html">How Instruction and Reasoning Data shape Post-Training: Data Quality through the Lens of Layer-wise Gradients</a><br>층별 기울기의 스펙트럼으로 학습 데이터 품질을 분석했다</li>
+<li><a href="../2504.11536/index.html">ReTool: Reinforcement Learning for Strategic Tool Use in LLMs</a><br>코드 실행 도구를 언제 쓸지 강화학습으로 익히게 했다</li>
+<li><a href="../2504.15275/index.html">Stop Summation: Min-Form Credit Assignment Is All Process Reward Model Needs for Reasoning</a><br>미래 보상의 합 대신 최솟값으로 가치를 매겨 reward hacking을 줄였다</li>
+<li><a href="../2504.15843/index.html">Pre-DPO: Improving Data Utilization in Direct Preference Optimization Using a Guiding Reference Model</a><br>길잡이 reference model로 DPO의 데이터 활용을 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

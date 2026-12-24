@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MemAgent: Reshaping Long-Context LLM with Multi-Conv RL-based Memory Agent | personal_study</title>
+<meta name="description" content="조각씩 읽고 메모리를 덮어쓰며 긴 글을 처리하는 MemAgent">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>MemAgent: Reshaping Long-Context LLM with Multi-Conv RL-based Memory Agent</h1>
+    <p class="one">조각씩 읽고 메모리를 덮어쓰며 긴 글을 처리하는 MemAgent</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hongli Yu,</span> <span class="author">Tinghong Chen,</span> <span class="author">Jiangtao Feng,</span> <span class="author">Jiangjie Chen,</span> <span class="author">Weinan Dai,</span> <span class="author">Qiying Yu,</span> <span class="author">Ya-Qin Zhang,</span> <span class="author">Wei-Ying Ma</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026 Oral</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2507.02259;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>아무리 긴 문서도 선형 비용으로, 성능 저하 없이 처리하는 것은 여전히 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MemAgent는 글을 구간별로 읽으며 정해진 메모리를 덮어써 갱신한다. 이 여러 번의 독립된 문맥 생성을 함께 학습하도록 DAPO 알고리즘을 확장해 RL로 긴 글 과제를 직접 최적화했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="360" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>8K 문맥으로 32K 글에서 학습하고도 3.5M 길이의 QA에서 성능 손실이 5% 미만이었고, 512K RULER 시험에서 95% 이상을 냈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2507.00018/index.html">Implicit Reward as the Bridge: A Unified View of SFT and DPO Connections</a><br>SFT와 DPO를 암묵적 보상으로 묶어 설명하는 이론</li>
+<li><a href="../2507.00439/index.html">Improving the Distributional Alignment of LLMs using Supervision</a><br>간단한 지도학습으로 LLM의 의견 분포를 집단에 더 맞췄다</li>
+<li><a href="../2507.02833/index.html">Generalizing Verifiable Instruction Following</a><br>처음 보는 출력 제약까지 따르는지 재는 IFBench를 만들었다</li>
+<li><a href="../2507.02834/index.html">ExPO: Unlocking Hard Reasoning with Self-Explanation-Guided Reinforcement Learning</a><br>정답을 보고 만든 자기 설명을 좋은 예시로 써서 RL을 도왔다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

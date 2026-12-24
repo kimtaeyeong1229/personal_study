@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alternating Reinforcement Learning for Rubric-Based Reward Modeling in Non-Verifiable LLM Post-Training | personal_study</title>
+<meta name="description" content="채점 기준 생성기와 판정기를 번갈아 RL로 학습하는 Rubric-ARM">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Alternating Reinforcement Learning for Rubric-Based Reward Modeling in Non-Verifiable LLM Post-Training</h1>
+    <p class="one">채점 기준 생성기와 판정기를 번갈아 RL로 학습하는 Rubric-ARM</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ran Xu,</span> <span class="author">Tianci Liu,</span> <span class="author">Zihan Dong,</span> <span class="author">Tony Yu,</span> <span class="author">Ilgee Hong,</span> <span class="author">Carl Yang,</span> <span class="author">Linjun Zhang,</span> <span class="author">Tao Zhao</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.01511;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>창작 글쓰기처럼 정답이 없는 과제에서 점수 하나만 내는 reward model은 응답 품질의 여러 면을 담지 못한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>채점 기준(rubric)을 고정해 두지 않고, 판정 정확도를 높이는 방향으로 기준 생성 자체를 학습한다. 생성기와 판정기를 선호 피드백으로 RL 학습하되, 둘을 동시에 바꾸면 불안정하므로 번갈아 갱신한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="507" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 benchmark에서 baseline 가운데 가장 좋았고, offline과 online RL 모두에서 이후 policy 정렬이 크게 나아졌다고 저자들은 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.01003/index.html">ESSAM: A Novel Competitive Evolution Strategies Approach to Reinforcement Learning for Memory Efficient LLMs Fine-Tuning</a><br>gradient 없는 진화 전략으로 GPU 메모리를 크게 줄인 추론 미세조정</li>
+<li><a href="../2602.01068/index.html">From Utterance to Vividity: Training Expressive Subtitle Translation LLM via Adaptive Local Preference Optimization</a><br>생생한 자막 번역 LLM을 위한 말뭉치와 선호 최적화 ALPO</li>
+<li><a href="../2602.01603/index.html">Inference-Aware Meta-Alignment of LLMs via Non-Linear GRPO</a><br>추론 시점 정렬이 잘 먹히도록 base model을 미리 학습하는 IAMA</li>
+<li><a href="../2602.01698/index.html">Restoring Exploration after Post-Training: Latent Exploration Decoding for Large Reasoning Models</a><br>중간 layer의 분포를 끌어와 추론 모델의 탐색을 되살리는 LED</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

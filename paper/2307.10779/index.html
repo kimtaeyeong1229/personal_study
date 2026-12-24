@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efficient Beam Tree Recursion | personal_study</title>
+<meta name="description" content="트리 구조 재귀망의 메모리를 10~16배 줄임">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Efficient Beam Tree Recursion</h1>
+    <p class="one">트리 구조 재귀망의 메모리를 10~16배 줄임</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jishnu Ray Chowdhury,</span> <span class="author">Cornelia Caragea</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2307.10779;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>여러 트리 후보를 유지하며 문장을 합치는 BT-RvNN은 긴 입력 일반화에 강하지만 메모리를 지나치게 많이 썼다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>원인이 점수 함수와 합치는 함수가 얽힌 데 있음을 찾아 분리하고 단순화했다. 또 만들어진 트리 노드 표현을 이용해 문장 하나로 압축하던 것을 토큰마다 문맥을 주는 층으로 바꿨다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="559" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>메모리가 10~16배 줄었고 ListOps에서 새 최고 성능을 냈으며 다른 과제 성능은 비슷했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2306.09459/index.html">Recurrent Action Transformer with Memory</a><br>반복 메모리를 붙인 Transformer로 긴 과거가 필요한 강화학습 해결</li>
+<li><a href="../2307.04895/index.html">Learning to Solve Constraint Satisfaction Problems with Recurrent Transformer</a><br>반복 구조를 더한 Transformer가 제약 만족 문제를 학습으로 풀기</li>
+<li><a href="../2309.17074/index.html">AdaDiff: Accelerating Diffusion Models through Step-Wise Adaptive Computation</a><br>확산 모델의 단계마다 계산량을 다르게 써서 생성 가속</li>
+<li><a href="../2310.08956/index.html">LRRU: Long-short Range Recurrent Updating Networks for Depth Completion</a><br>성긴 깊이를 대충 채운 뒤 반복해서 다듬는 가벼운 LRRU</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference-Time Reward Hacking in Large Language Models | personal_study</title>
+<meta name="description" content="추론 시점의 reward hacking을 분석하고 완화법을 냈다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Inference-Time Reward Hacking in Large Language Models</h1>
+    <p class="one">추론 시점의 reward hacking을 분석하고 완화법을 냈다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hadi Khalaf,</span> <span class="author">Claudio Mayrink Verdun,</span> <span class="author">Alex Oesterling,</span> <span class="author">Himabindu Lakkaraju,</span> <span class="author">Flavio du Pin Calmon</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.19248;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>보상 모델은 완벽하지 않은 대리 지표라, 지나치게 따르면 오히려 실제 성능이 떨어진다(reward hacking).</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>best-of-n 같은 추론 시점 정렬에서 이 현상을 분석했다. 최적 정책을 효율적으로 근사하는 Best-of-Poisson을 만들고, 대리 보상에 지나치게 걸지 않는 추론 설정값을 찾는 HedgeTune을 제안했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>진짜 보상이 오르다가 떨어지는 양상은 이런 방식들에서 피할 수 없었다. 적절히 조절하면 reward hacking이 줄고 보상과 분포 이탈의 균형이 나아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.17252/index.html">Adaptive Batch-Wise Sample Scheduling for Direct Preference Optimization</a><br>모델 상태에 따라 batch마다 표본을 골라 DPO를 개선한 SamS</li>
+<li><a href="../2506.18110/index.html">RL for Reasoning by Adaptively Revealing Rationales</a><br>정답 앞부분을 알맞게 보여 주며 RL을 하는 AdaBack</li>
+<li><a href="../2506.22578/index.html">The Hidden Link between RLHF and Contrastive Learning</a><br>RLHF와 DPO를 대조 학습으로 해석하고 MIO를 제안했다</li>
+<li><a href="../2506.24119/index.html">SPIRAL: Self-Play on Zero-Sum Games Incentivizes Reasoning via Multi-Agent Multi-Turn Reinforcement Learning</a><br>모델이 자기 자신과 게임을 겨루며 추론 능력을 길렀다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

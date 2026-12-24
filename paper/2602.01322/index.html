@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PolySAE: Modeling Feature Interactions in Sparse Autoencoders via Polynomial Decoding | personal_study</title>
+<meta name="description" content="SAE decoder에 곱셈 항을 넣어 feature끼리의 상호작용을 담았다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>PolySAE: Modeling Feature Interactions in Sparse Autoencoders via Polynomial Decoding</h1>
+    <p class="one">SAE decoder에 곱셈 항을 넣어 feature끼리의 상호작용을 담았다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Panagiotis Koromilas,</span> <span class="author">Andreas D. Demou,</span> <span class="author">James Oldfield,</span> <span class="author">Yannis Panagakis,</span> <span class="author">Mihalis Nicolaou</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.01322;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>sparse autoencoder(SAE)는 feature가 더해지기만 한다고 가정해, Starbucks가 star와 coffee의 결합인지 단순 동시 등장인지 구별하지 못한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>PolySAE는 해석에 중요한 선형 encoder는 두고, decoder에 두세 feature의 상호작용 항을 저차원 분해로 넣는다. GPT2 기준 파라미터는 3% 늘어난다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="606" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>언어 모델 4개와 SAE 3종에서 복원 오차는 비슷하면서 probing F1이 평균 약 8% 좋아졌다. 상호작용 가중치는 동시 등장 빈도와 거의 무관했다(r=0.06).</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2601.22010/index.html">Exploring Diverse Generation Paths via Inference-time Stiefel Activation Steering</a><br>동시에 생성하는 답들의 내부 값을 서로 벌려 다양성을 높였다</li>
+<li><a href="../2602.00510/index.html">PCBSchemaGen: Reward-Guided LLM Code Synthesis for Printed Circuit Boards (PCB) Schematic Design with Structured Verification</a><br>규칙 검증기를 보상 삼아 고정된 LLM이 PCB 회로도를 생성하고 고치게 했다</li>
+<li><a href="../2602.03051/index.html">SAES-SVD: Self-Adaptive Suppression of Accumulated and Local Errors for SVD-based LLM Compression</a><br>layer마다 쌓이는 오차까지 보정하는 SVD 압축을 만들었다</li>
+<li><a href="../2602.04428/index.html">Fine-Grained Activation Steering: Steering Less, Achieving More</a><br>block 전체 대신 유익한 차원만 골라 steering했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

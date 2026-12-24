@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distributionally Robust Token Optimization in RLHF | personal_study</title>
+<meta name="description" content="어려운 답 구간에 무게를 더 주어 표현 변화에 강하게 만든 DRTO">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Distributionally Robust Token Optimization in RLHF</h1>
+    <p class="one">어려운 답 구간에 무게를 더 주어 표현 변화에 강하게 만든 DRTO</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yeping Jin,</span> <span class="author">Jiaming Hu,</span> <span class="author">Ioannis Ch. Paschalidis</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2604.08577;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM은 말투, 형식, 언어가 조금만 바뀌어도 크게 틀리곤 한다. 여러 단계 추론에서 특히 그렇다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>token 수준 RLHF에 분포 견고 최적화(최악의 분포를 대비하는 방식)를 합친다. 응답 구간별 loss에 불확실성 집합을 두어 어려운 구간을 더 강조한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="404" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>표준 token 단위 방법보다 MATH-500에서 4.4 %p, LiveCodeBench에서 2.7 %p 높았고 분포 변화에도 일관성이 좋아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2604.07506/index.html">ReflectRM: Boosting Generative Reward Models via Self-Reflection within a Unified Judgment Framework</a><br>자기 분석을 다시 돌아보고 가장 믿을 것을 고르는 ReflectRM</li>
+<li><a href="../2604.08178/index.html">Aligning Agents via Planning: A Benchmark for Trajectory-Level Reward Modeling</a><br>agent의 도구 사용 궤적을 채점하는 능력을 재는 벤치마크</li>
+<li><a href="../2604.08706/index.html">Efficient RL Training for LLMs with Experience Replay</a><br>LLM RL에서도 rollout을 저장해 다시 쓰면 계산이 크게 준다</li>
+<li><a href="../2604.08797/index.html">Lessons Without Borders? Evaluating Cultural Alignment of LLMs Using Multilingual Story Moral Generation</a><br>이야기의 교훈을 여러 언어로 쓰게 해 문화 정렬 평가</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

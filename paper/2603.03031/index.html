@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step-Level Sparse Autoencoder for Reasoning Process Interpretation | personal_study</title>
+<meta name="description" content="추론 한 단계를 단위로 하는 sparse autoencoder를 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Step-Level Sparse Autoencoder for Reasoning Process Interpretation</h1>
+    <p class="one">추론 한 단계를 단위로 하는 sparse autoencoder를 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xuan Yang,</span> <span class="author">Jiayu Liu,</span> <span class="author">Yuhang Lai,</span> <span class="author">Hao Xu,</span> <span class="author">Zhenya Huang,</span> <span class="author">Ning Miao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.03031;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Chain-of-Thought를 분석하는 SAE는 대부분 token 단위라서, 추론 방향이나 의미 전환 같은 단계 수준의 정보를 잡기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SSAE는 앞 맥락을 조건으로 주고 단계를 복원하게 해, 새로 더해진 정보만 희소한 차원으로 분리한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="626" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 모델과 과제에서 이 feature에 linear probe를 쓰면 생성 길이뿐 아니라 단계의 정확성과 논리성도 쉽게 예측됐다. LLM이 생성 중에 이를 어느 정도 안다는 뜻으로 해석한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.09870/index.html">Steer2Edit: From Activation Steering to Component-Level Editing</a><br>steering vector를 진단 신호로 써서 가중치를 골라 편집했다</li>
+<li><a href="../2602.11246/index.html">How Many Features Can a Language Model Store Under the Linear Representation Hypothesis?</a><br>선형으로 읽을 수 있게 feature를 담으려면 neuron이 몇 개 필요한지 증명했다</li>
+<li><a href="../2603.06923/index.html">Reforming the Mechanism: Editing Reasoning Patterns in LLMs with Circuit Reshaping</a><br>circuit의 겹침을 줄인 뒤 편집해 특정 추론 패턴만 고쳤다</li>
+<li><a href="../2603.13652/index.html">Causal Attribution via Activation Patching</a><br>patch의 activation을 중립 맥락에 끼워 ViT 판단의 근거 영역을 찾았다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

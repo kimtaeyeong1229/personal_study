@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training Dynamics Impact Post-Training Quantization Robustness | personal_study</title>
+<meta name="description" content="학습 설정이 사후 양자화에 견디는 정도를 좌우함을 밝혔다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Training Dynamics Impact Post-Training Quantization Robustness</h1>
+    <p class="one">학습 설정이 사후 양자화에 견디는 정도를 좌우함을 밝혔다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Albert Catalan-Tatjer,</span> <span class="author">Niccolò Ajroldi,</span> <span class="author">Jonas Geiping</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.06213;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>학습이 끝난 LLM의 숫자 정밀도를 낮추는 양자화는 널리 쓰인다. 그런데 어떤 모델이 왜 잘 견디는지는 불분명했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>32B, 학습 token 15조까지의 공개 모델 학습 과정을 따라가며 양자화 손실을 쟀다. 원인을 조절해 보려고 1000억 token까지 직접 학습시키는 통제 실험도 했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="426" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>오차는 learning rate와 다른 설정의 얽힘에서 왔고, learning rate가 줄면 validation loss와 양자화 오차가 갈라졌다. 데이터를 늘려도 설정을 잘 잡으면 양자화 품질을 높일 수 있었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.06084/index.html">Spectrum Tuning: Post-Training for Distributional Coverage and In-Context Steerability</a><br>정답이 여럿인 과제를 위해 분포를 맞추는 post-training을 만들었다</li>
+<li><a href="../2510.06096/index.html">The Alignment Auditor: A Bayesian Framework for Verifying and Refining LLM Objectives</a><br>Bayesian 역강화학습으로 LLM이 무엇을 최적화하는지 감사했다</li>
+<li><a href="../2510.06214/index.html">Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning of LLM Search Agents</a><br>검색 행동이 비슷한 경로끼리 비교하는 Stratified GRPO를 만들었다</li>
+<li><a href="../2510.06672/index.html">XRPO: Pushing the Limits of GRPO with Targeted Exploration and Exploitation</a><br>답 뽑기 횟수를 문제별로 나눠 GRPO의 탐색과 활용을 키웠다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

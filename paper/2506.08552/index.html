@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efficient Post-Training Refinement of Latent Reasoning in Large Language Models | personal_study</title>
+<meta name="description" content="추가 학습 뒤에 잠재 추론 임베딩을 가볍게 다듬기">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Efficient Post-Training Refinement of Latent Reasoning in Large Language Models</h1>
+    <p class="one">추가 학습 뒤에 잠재 추론 임베딩을 가볍게 다듬기</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xinyuan Wang,</span> <span class="author">Dongjie Wang,</span> <span class="author">Wangyang Ying,</span> <span class="author">Haoyue Bai,</span> <span class="author">Nanxu Gong,</span> <span class="author">Sixun Dong,</span> <span class="author">Kunpeng Liu,</span> <span class="author">Yanjie Fu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.08552;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>CoT는 토큰이 많이 들고 경로가 고정된다. 잠재 추론은 대안이지만 추론 임베딩을 어떻게 고쳐야 더 정확해지는지가 문제였다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>좋은 기준과 나쁜 기준의 추론 임베딩을 비교해 고칠 방향을 정한다. 현재와 과거의 기울기를 조금씩 쌓아 갱신을 안정시킨다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="747" height="536" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>다섯 추론 벤치마크에서 효과를 확인했고, MathQA에서는 추가 학습 없이 정확도가 5% 올랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.23653/index.html">How do Transformers Learn Implicit Reasoning?</a><br>Transformer가 암묵적 다단계 추론을 배우는 세 단계를 관찰</li>
+<li><a href="../2506.02867/index.html">Demystifying Reasoning Dynamics with Mutual Information: Thinking Tokens are Information Peaks in LLM Reasoning</a><br>Wait 같은 생각 토큰에서 정답 정보가 급증함을 발견</li>
+<li><a href="../2506.18582/index.html">Parallel Continuous Chain-of-Thought with Jacobi Iteration</a><br>잠재 생각 토큰을 병렬로 반복 갱신해 학습 시간 절반 절약</li>
+<li><a href="../2506.19418/index.html">Learning to Disentangle Latent Reasoning Rules with Language VAEs: A Systematic Study</a><br>언어 VAE 안에서 추론 규칙을 분리해 담을 수 있는지 체계적으로 연구</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

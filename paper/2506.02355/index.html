@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rewarding the Unlikely: Lifting GRPO Beyond Distribution Sharpening | personal_study</title>
+<meta name="description" content="드물지만 맞는 풀이에 가산점을 줘 GRPO의 쏠림을 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Rewarding the Unlikely: Lifting GRPO Beyond Distribution Sharpening</h1>
+    <p class="one">드물지만 맞는 풀이에 가산점을 줘 GRPO의 쏠림을 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Andre He,</span> <span class="author">Daniel Fried,</span> <span class="author">Sean Welleck</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.02355;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>GRPO는 확률 높은 풀이를 강화하고 드문 풀이를 소홀히 한다. 그래서 원래 모델에서 더 많이 샘플링하는 것만 못할 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>검증기가 완벽한 형식 정리 증명에서 이 편향을 확인하고, 드문 정답의 가중치를 높이는 unlikeliness reward를 제안했다. batch당 갱신 횟수도 편향과 연결됨을 찾았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="1020" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 N에서 pass@N이 올랐고, miniF2F-test에서 DeepSeek-Prover-V1.5-RL과 겨룰 만한 공개 파이프라인을 만들었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.01939/index.html">Beyond the 80/20 Rule: High-Entropy Minority Tokens Drive Effective Reinforcement Learning for LLM Reasoning</a><br>entropy가 높은 토큰 20%만 갱신해도 RL 효과가 유지되거나 커졌다</li>
+<li><a href="../2506.02177/index.html">Act Only When It Pays: Efficient Reinforcement Learning for LLM Reasoning via Selective Rollouts</a><br>쓸모없을 문제는 풀이 생성 전에 건너뛰는 GRESO</li>
+<li><a href="../2506.02718/index.html">End-to-End Optimization of LLM-Driven Multi-Agent Search Systems via Heterogeneous-Group-Based Reinforcement Learning</a><br>검색 에이전트 여럿을 전체 성과 기준으로 함께 학습한 MHGPO</li>
+<li><a href="../2506.03136/index.html">Co-Evolving LLM Coder and Unit Tester via Reinforcement Learning</a><br>코드 작성과 단위 테스트 생성을 서로 맞물려 학습한 CURE</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

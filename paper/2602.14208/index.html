@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fast Catch-Up, Late Switching: Optimal Batch Size Scheduling via Functional Scaling Laws | personal_study</title>
+<meta name="description" content="어려운 과제는 배치 크기를 늦게 키우는 것이 최적">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Fast Catch-Up, Late Switching: Optimal Batch Size Scheduling via Functional Scaling Laws</h1>
+    <p class="one">어려운 과제는 배치 크기를 늦게 키우는 것이 최적</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jinbo Wang,</span> <span class="author">Binghui Li,</span> <span class="author">Zhanpeng Zhou,</span> <span class="author">Mingze Wang,</span> <span class="author">Yuxuan Sun,</span> <span class="author">Jiaqi Zhang,</span> <span class="author">Xunliang Cai,</span> <span class="author">Lei Wu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.14208;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>학습 중 배치 크기를 바꾸는 일정은 성능과 계산 효율에 큰 영향을 주지만 이론적 근거가 부족했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>functional scaling law라는 분석 틀로 데이터 예산이 정해졌을 때의 최적 일정을 구하고, 1.1B, 1T 토큰까지의 dense와 MoE 사전학습으로 검증했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="535" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>쉬운 과제는 계속 키우는 것이, 어려운 과제는 작은 배치를 오래 쓰다 막판에 키우는 것이 최적이었다. 키우면 손실이 처음부터 큰 배치를 쓴 곡선에 곧 따라붙어, 늦게 전환해도 손해 없이 데이터를 아꼈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.09316/index.html">Effective MoE-based LLM Compression by Exploiting Heterogeneous Inter-Group Experts Routing Frequency and Information Density</a><br>전문가 사용 빈도와 정보량에 따라 rank를 나눠 MoE 압축</li>
+<li><a href="../2602.11184/index.html">KBVQ-MoE: KLT-guided SVD with Bias-Corrected Vector Quantization for MoE Large Language Models</a><br>전문가 공통 성분은 공유하고 나머지만 벡터 양자화</li>
+<li><a href="../2602.15521/index.html">ExpertWeaver: Unlocking the Inherent MoE in Dense LLMs with GLU Activation Patterns</a><br>GLU 활성 패턴에서 dense LLM 속 MoE 구조를 꺼냄</li>
+<li><a href="../2602.17835/index.html">Influence-Preserving Proxies for Gradient-Based Data Selection in LLM FineTuning</a><br>대상 모델에서 직접 만든 대리 모델로 학습 데이터 선별</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

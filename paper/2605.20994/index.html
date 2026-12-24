@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Towards Context-Invariant Safety Alignment for Large Language Models | personal_study</title>
+<meta name="description" content="검증 가능한 질문을 닻으로 삼아 표현을 바꿔도 안전하게 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Towards Context-Invariant Safety Alignment for Large Language Models</h1>
+    <p class="one">검증 가능한 질문을 닻으로 삼아 표현을 바꿔도 안전하게 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yixu Wang,</span> <span class="author">Yang Yao,</span> <span class="author">Xin Wang,</span> <span class="author">Yifeng Gao,</span> <span class="author">Yan Teng,</span> <span class="author">Xingjun Ma,</span> <span class="author">Yingchun Wang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.20994;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM은 평범하게 물으면 거절하던 유해한 요청도 교묘한 말로 감싸면 따르곤 한다. 그냥 두 답을 같게 만들면 잘하던 쪽 성능이 떨어진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>객관식처럼 정답을 확인할 수 있는 변형을 닻으로 두고, 열린 형식의 변형만 닻의 성능 쪽으로 끌어당기는 AIR를 제안했다. 보조 손실로 붙여 GRPO 같은 방법과 함께 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="739" height="592" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>안전, 도덕 추론, 수학에서 학습 분포 안 group accuracy가 12.71%, 분포 밖 일관성이 33.49% 올랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.20744/index.html">Hack-Verifiable Environments: Towards Evaluating Reward Hacking at Scale</a><br>들키는 꼼수 기회를 환경에 심어 reward hacking을 자동 측정했다</li>
+<li><a href="../2605.20834/index.html">Conditional Equivalence of DPO and RLHF: Implicit Assumption, Failure Modes, and Provable Alignment</a><br>DPO와 RLHF가 같다는 주장은 특정 가정에서만 성립함을 보였다</li>
+<li><a href="../2605.21558/index.html">From Parameters to Data: A Task-Parameter-Guided Fine-Tuning Pipeline for Efficient LLM Alignment</a><br>중요한 attention head로 데이터까지 골라 fine-tuning 비용을 줄였다</li>
+<li><a href="../2605.21602/index.html">Benchmarking and Improving Monitors for Out-Of-Distribution Alignment Failure in LLMs</a><br>처음 보는 유형의 정렬 실패를 감시 장치가 잡는지 쟀다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

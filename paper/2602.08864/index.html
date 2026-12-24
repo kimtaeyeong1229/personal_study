@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understanding Dynamic Compute Allocation in Recurrent Transformers | personal_study</title>
+<meta name="description" content="난이도를 조절한 과제로 토큰별 계산 배분이 맞는지 검사">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Understanding Dynamic Compute Allocation in Recurrent Transformers</h1>
+    <p class="one">난이도를 조절한 과제로 토큰별 계산 배분이 맞는지 검사</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ibraheem Muhammad Moosa,</span> <span class="author">Suhas Lohit,</span> <span class="author">Ye Wang,</span> <span class="author">Moitreya Chatterjee,</span> <span class="author">Wenpeng Yin</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.08864;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>어려운 토큰에 계산을 더 주는 연구는 자연어 과제로 평가해, 실제 난이도에 맞게 배분하는지 알 수 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>난이도를 매개변수로 정하는 알고리즘·합성 언어 과제를 만들고, 토큰마다 깊이가 달라지는 순환 Transformer ANIRA로 배분 시점과 일반화를 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="749" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>난이도 지도 없이도 복잡도에 맞춘 배분이 생겼다. 그러나 더 계산해도 학습 때보다 큰 입력으로는 일반화하지 못했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.03024/index.html">Consistency Deep Equilibrium Models</a><br>일관성 증류로 평형 모델을 적은 단계에 추론</li>
+<li><a href="../2602.08783/index.html">Dynamics Within Latent Chain-of-Thought: An Empirical Study of Causal Structure</a><br>잠재 추론 단계를 하나씩 바꿔 보며 인과 구조를 조사</li>
+<li><a href="../2602.10229/index.html">Latent Thoughts Tuning: Bridging Context and Reasoning with Fused Information in Latent Tokens</a><br>문맥 상태와 어휘 의미를 섞어 잠재 생각을 구성</li>
+<li><a href="../2602.10520/index.html">Prioritize the Process, Not Just the Outcome: Rewarding Latent Thought Trajectories Improves Reasoning in Looped Language Models</a><br>반복 언어 모델의 추론 궤적 전체에 보상을 나눠 강화학습</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

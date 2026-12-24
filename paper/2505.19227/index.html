@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling Laws for Gradient Descent and Sign Descent for Linear Bigram Models under Zipf’s Law | personal_study</title>
+<meta name="description" content="Zipf 분포 데이터에서 경사하강이 느린 이유를 규모 법칙으로 분석">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Scaling Laws for Gradient Descent and Sign Descent for Linear Bigram Models under Zipf’s Law</h1>
+    <p class="one">Zipf 분포 데이터에서 경사하강이 느린 이유를 규모 법칙으로 분석</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Frederik Kunstner,</span> <span class="author">Francis Bach</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.19227;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Transformer의 첫 층과 마지막 층은 경사하강법으로 학습이 잘 안 되는데, 단어 빈도가 꼬리가 긴 분포를 따르는 탓으로 여겨진다. 기존 이론은 꼬리가 덜 두꺼운 경우만 다뤘다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>다음 토큰을 예측하는 선형 bigram 모델에서 토큰 빈도가 거듭제곱 법칙을 따른다고 두고, 경사하강법과 Adam의 대용인 sign descent의 최적화 규모 법칙을 유도했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="356" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>실제 글처럼 지수가 1일 때가 경사하강법에는 최악이어서 필요한 반복 수가 차원에 거의 비례한다. sign descent는 차원의 제곱근에 비례해, 어휘가 클수록 훨씬 유리하다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.14173/index.html">THOR-MoE: Hierarchical Task-Guided and Context-Responsive Routing for Neural Machine Translation</a><br>분야, 언어와 문맥을 보고 전문가를 고르는 번역용 MoE</li>
+<li><a href="../2505.14302/index.html">Scaling Law for Quantization-Aware Training</a><br>양자화 고려 학습의 오차를 예측하는 통합 규모 법칙</li>
+<li><a href="../2505.19645/index.html">MoESD: Unveil Speculative Decoding&#x27;s Potential for Accelerating Sparse MoE</a><br>중간 배치 크기에서 MoE가 추측 디코딩 덕을 더 봄</li>
+<li><a href="../2505.20380/index.html">GRAPE: Optimize Data Mixture for Group Robust Multi-target Adaptive Pretraining</a><br>여러 목표 과제를 함께 잘하도록 데이터 비율을 조정</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

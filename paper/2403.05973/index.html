@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibrating Large Language Models Using Their Generations Only | personal_study</title>
+<meta name="description" content="LLM의 입력과 출력 글만 보고 확신도를 예측하는 보조 모델">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Calibrating Large Language Models Using Their Generations Only</h1>
+    <p class="one">LLM의 입력과 출력 글만 보고 확신도를 예측하는 보조 모델</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Dennis Ulmer,</span> <span class="author">Martin Gubri,</span> <span class="author">Hwaran Lee,</span> <span class="author">Sangdoo Yun,</span> <span class="author">Seong Joon Oh</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2403.05973;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM의 답을 얼마나 믿을지 알아야 하는데, 생성된 글만 받을 수 있는 경우에는 보정하기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>APRICOT은 확신도의 학습 목표값을 만들고, 별도 모델이 입력과 출력 글에서 이를 예측하게 한다. 원래 모델의 생성에는 손대지 않는다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>자료 없이 답하는 질문답에서 틀린 답을 가려내는 데, 내부를 보는 모델과 못 보는 모델 모두 보정 오차가 겨룰 만했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2402.18825/index.html">Utilizing Local Hierarchy with Adversarial Training for Hierarchical Text Classification</a><br>글마다의 정답 라벨 구조를 보조 정보로 써 계층 분류를 돕는다</li>
+<li><a href="../2403.05766/index.html">FLAP: Flow-Adhering Planning with Constrained Decoding in LLMs</a><br>정해진 업무 절차를 지키도록 LLM의 계획 생성을 제약한다</li>
+<li><a href="../2403.08819/index.html">Thermometer: Towards Universal Calibration for Large Language Models</a><br>여러 과제로 학습한 보조 모델이 LLM의 새 과제 확신도를 맞춘다</li>
+<li><a href="../2403.14119/index.html">C-TPT: Calibrated Test-Time Prompt Tuning for Vision-Language Models via Text Feature Dispersion</a><br>라벨 없이 글 특징이 잘 퍼지게 프롬프트를 맞춰 확신도를 개선한다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

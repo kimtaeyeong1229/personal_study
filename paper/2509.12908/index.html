@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Roads Lead to Rome: Graph-Based Confidence Estimation for Large Language Model Reasoning | personal_study</title>
+<meta name="description" content="추론 경로를 그래프로 엮어 학습 없이 LLM의 확신도를 추정했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>All Roads Lead to Rome: Graph-Based Confidence Estimation for Large Language Model Reasoning</h1>
+    <p class="one">추론 경로를 그래프로 엮어 학습 없이 LLM의 확신도를 추정했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Caiqi Zhang,</span> <span class="author">Chang Shu,</span> <span class="author">Ehsan Shareghi,</span> <span class="author">Nigel Collier</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.12908;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>기존 확신도 추정은 주로 사실 질문용이라 추론 과제에는 잘 맞지 않았다. 특히 여러 단계를 거치는 추론에서는 답 하나의 확률만으로 부족했다. 추론 과제로 잘 옮겨 가지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>여러 추론 경로를 방향 그래프로 나타낸다. 어느 지점이 중심에 있는지, 경로들이 한곳으로 모이는지, 경로마다 가중치를 어떻게 줄지를 이용해 확신도를 계산한다. 따로 훈련할 필요는 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="395" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LLM 2개와 추론 데이터셋 3개에서 확신도 추정이 좋아졌고, 이를 쓰는 후속 과제 2개의 성능도 올랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.08777/index.html">Calibrating MLLM-as-a-judge via Multimodal Bayesian Prompt Ensembles</a><br>이미지 특성에 따라 프롬프트 비중을 바꿔 멀티모달 심판을 보정했다</li>
+<li><a href="../2509.09438/index.html">GrACE: A Generative Approach to Better Confidence Elicitation and Efficient Test-Time Scaling in Large Language Models</a><br>특수 토큰과의 유사도로 LLM이 확신도를 바로 내놓게 했다</li>
+<li><a href="../2509.15926/index.html">Beyond the Score: Uncertainty-Calibrated LLMs for Automated Essay Assessment</a><br>conformal prediction으로 자동 에세이 채점에 불확실성을 붙였다</li>
+<li><a href="../2509.16516/index.html">LLM-Guided Co-Training for Text Classification</a><br>LLM이 붙인 라벨을 두 인코더가 서로 가중치를 주며 배우게 했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

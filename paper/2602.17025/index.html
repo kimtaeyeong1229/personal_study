@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WS-GRPO: Weakly-Supervised Group-Relative Policy Optimization for Rollout-Efficient Reasoning | personal_study</title>
+<meta name="description" content="정답 여부만으로 언제 멈출지 배우게 하는 WS-GRPO">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>WS-GRPO: Weakly-Supervised Group-Relative Policy Optimization for Rollout-Efficient Reasoning</h1>
+    <p class="one">정답 여부만으로 언제 멈출지 배우게 하는 WS-GRPO</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Gagan Mundada,</span> <span class="author">Zihan Huang,</span> <span class="author">Rohan Surana,</span> <span class="author">Sheldon Yu,</span> <span class="author">Jennifer Yuntong Zhang,</span> <span class="author">Xintong Li,</span> <span class="author">Tong Yu,</span> <span class="author">Lina Yao</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.17025;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>GRPO는 묶음 안에서 상대 비교를 해, 오래 생각할수록 득 볼 기회가 늘어 과잉 추론이 생긴다. 길이 벌점은 조절이 어렵고 어디서 멈출지 알려 주는 라벨도 없다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>최종 정답 여부만으로 선호 모델을 학습해, 중간까지의 풀이를 보고 더 이어 가는 것이 도움이 되는지 신호를 낸다. 이를 계속하거나 멈추라는 안내로 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="816" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>추론 benchmark에서 GRPO와 겨룰 만한 정확도를 유지하면서 응답 길이를 크게 줄였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.16802/index.html">References Improve LLM Alignment in Non-Verifiable Domains</a><br>모범 답안을 쥔 LLM 심판이 정답 없는 영역에서도 검증자 노릇을 했다</li>
+<li><a href="../2602.16977/index.html">Fail-Closed Alignment for Large Language Models</a><br>거절 경로를 여러 개 만들어 하나가 뚫려도 버티게 하는 정렬</li>
+<li><a href="../2602.17560/index.html">ODESteer: A Unified ODE-Based Steering Framework for LLM Alignment</a><br>activation steering을 ODE로 다시 보고 여러 걸음 조향을 만들었다</li>
+<li><a href="../2602.17616/index.html">Stable Asynchrony: Variance-Controlled Off-Policy RL for LLMs</a><br>유효 표본 수에 맞춰 학습률을 줄여 비동기 RL을 안정시킨 VCPO</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

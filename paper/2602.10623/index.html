@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitigating Reward Hacking in RLHF via Bayesian Non-negative Reward Modeling | personal_study</title>
+<meta name="description" content="보상을 음수 없는 희소 요인으로 나눠 reward hacking을 줄인 BNRM">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Mitigating Reward Hacking in RLHF via Bayesian Non-negative Reward Modeling</h1>
+    <p class="one">보상을 음수 없는 희소 요인으로 나눠 reward hacking을 줄인 BNRM</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhibin Duan,</span> <span class="author">Guowei Rong,</span> <span class="author">Zhuo Li,</span> <span class="author">Bo Chen,</span> <span class="author">Mingyuan Zhou,</span> <span class="author">Dandan Guo</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026 Oral</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.10623;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사람 선호로 배운 reward model은 라벨 잡음과 길이, 문체 같은 편향 때문에 쉽게 속는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Bradley-Terry 선호 모델에 비음수 요인 분해를 넣었다. 응답별 잠재 변수는 보상의 구성 요소를 분리하고, 전체 요인의 희소성은 가짜 상관을 억누른다. 큰 모델에 쓰도록 변분 추론망으로 끝까지 한 번에 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="746" height="467" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>강한 baseline보다 보상 과최적화가 크게 줄고 분포 변화에 강했으며 보상 분해도 해석하기 쉬웠다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.10019/index.html">ADORA: Training Reasoning Models with Dynamic Advantage Estimation on Reinforcement Learning</a><br>샘플의 쓸모 변화를 따라 advantage 가중을 바꾸는 ADORA</li>
+<li><a href="../2602.10418/index.html">SecCodePRM: A Process Reward Model for Code Security</a><br>코드를 쓰는 중간중간 보안 점수를 매기는 SecCodePRM</li>
+<li><a href="../2602.11523/index.html">Unifying Stable Optimization and Reference Regularization in RLHF</a><br>두 정규화의 균형을 하나의 가중 SFT loss로 정리한 RLHF</li>
+<li><a href="../2602.11779/index.html">Temperature as a Meta-Policy: Adaptive Temperature in LLM Reinforcement Learning</a><br>RL 도중 생성 temperature를 스스로 고르게 학습하는 TAMPO</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asynchronous RLHF: Faster and More Efficient Off-Policy RL for Language Models | personal_study</title>
+<meta name="description" content="생성과 학습을 분리한 비동기 RLHF로 학습을 빠르게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Asynchronous RLHF: Faster and More Efficient Off-Policy RL for Language Models</h1>
+    <p class="one">생성과 학습을 분리한 비동기 RLHF로 학습을 빠르게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Michael Noukhovitch,</span> <span class="author">Shengyi Huang,</span> <span class="author">Sophie Xhonneux,</span> <span class="author">Arian Hosseini,</span> <span class="author">Rishabh Agarwal,</span> <span class="author">Aaron Courville</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.18252;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>현재 RLHF는 생성, 채점, 학습을 차례로 맞춰 돌려 계산 효율이 낮다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>새 샘플을 만드는 동안 이전 샘플로 학습하게 나눴다. 이러면 조금 낡은 모델이 만든 데이터를 배우게 되므로, 어느 알고리즘이 이를 얼마나 견디는지 비교했고 online DPO가 가장 강했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="452" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LLaMA 3.1 8B 챗봇 학습은 성능을 유지하며 동기 방식보다 약 40%, Rho 1B의 GSM8k 학습은 약 70% 빨랐다. 다만 계산을 더 아끼는 추가 최적화는 성능을 깎았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.16184/index.html">RM-Bench: Benchmarking Reward Models of Language Models with Subtlety and Style</a><br>미묘한 내용 차이와 문체 편향에 reward model이 약함을 보였다</li>
+<li><a href="../2410.17146/index.html">LiNeS: Post-training Layer Scaling Prevents Forgetting and Enhances Model Merging</a><br>층 깊이에 따라 fine-tuning 변화량을 조절해 망각을 줄였다</li>
+<li><a href="../2410.23463/index.html">MDCure: A Scalable Pipeline for Multi-Document Instruction-Following</a><br>여러 문서를 다루는 지시 데이터를 합성해 LLM의 다중 문서 능력을 높였다</li>
+<li><a href="../2410.23703/index.html">OCEAN: Offline Chain-of-thought Evaluation and Alignment in Large Language Models</a><br>knowledge graph로 chain-of-thought를 offline 평가하고 개선했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

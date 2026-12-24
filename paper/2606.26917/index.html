@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoAlign: Geometric Rollout Curation for Robust LLM Reinforcement Learning | personal_study</title>
+<meta name="description" content="batch 다수와 방향이 어긋나는 답을 걸러 강화학습을 안정시켰다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>GeoAlign: Geometric Rollout Curation for Robust LLM Reinforcement Learning</h1>
+    <p class="one">batch 다수와 방향이 어긋나는 답을 걸러 강화학습을 안정시켰다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ting Zhou,</span> <span class="author">Zhenqing Ling,</span> <span class="author">Yiyang Zhao,</span> <span class="author">Ying Shen,</span> <span class="author">Daoyuan Chen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.26917;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>보상에 잡음이 있으면, 보상 높은 소수의 답이 다수와 전혀 다른 방향으로 모델을 밀어 학습이 출렁인다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>GeoAlign은 같은 질문의 답으로 선호 쌍을 만들고 내부 상태에서 보상이 높아지는 방향을 모은다. 합의 방향에서 크게 벗어난 답은 같은 질문의 안정된 답으로 바꾼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="749" height="410" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>대화 정렬과 수학 추론에서 PF-PPO, PAR, PODS, Seed-GRPO보다 최종 성능이 높고 출렁임이 적었으며, 추가 비용은 아주 작았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.24143/index.html">AsyncOPD: How Stale Can On-Policy Distillation Be?</a><br>on-policy distillation을 비동기로 돌릴 때 낡은 데이터의 영향</li>
+<li><a href="../2606.26080/index.html">Neglected Free Lunch from Post-training: Progress Advantage for LLM Agents</a><br>강화학습 전후 모델의 확률 비율만으로 단계별 점수를 얻었다</li>
+<li><a href="../2606.27731/index.html">Enhancing Numerical Prediction in LLMs via Smooth MMD Alignment</a><br>숫자 token 사이의 거리를 반영한 손실로 수치 예측을 개선했다</li>
+<li><a href="../2606.27739/index.html">The Weakest Link Tells It All: Outcome-Supervised Process Reward Modeling via Learnable Credit Assignment</a><br>가장 약한 고리에 책임을 묻는 과정 reward model 학습</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

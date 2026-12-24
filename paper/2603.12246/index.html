@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examining Reasoning LLMs-as-Judges in Non-Verifiable LLM Post-Training | personal_study</title>
+<meta name="description" content="추론형 LLM judge로 실제 정렬 학습을 하면 어떻게 되는지 조사">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Examining Reasoning LLMs-as-Judges in Non-Verifiable LLM Post-Training</h1>
+    <p class="one">추론형 LLM judge로 실제 정렬 학습을 하면 어떻게 되는지 조사</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yixin Liu,</span> <span class="author">Yue Yu,</span> <span class="author">DiJia Su,</span> <span class="author">Sid Wang,</span> <span class="author">Xuewei Wang,</span> <span class="author">Song Jiang,</span> <span class="author">Bo Liu,</span> <span class="author">Arman Cohan</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.12246;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론형 judge는 정적 평가에서는 좋지만, 그 판정을 보상으로 policy를 학습할 때도 좋은지는 검토되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>gpt-oss-120b를 기준 judge로 두고, 그 선호 라벨로 더 작은 judge들을 학습한 통제 환경을 만들었다. 추론형과 비추론형 judge로 각각 RL을 해 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="592" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>비추론형은 쉽게 reward hacking이 났다. 추론형으로 학습한 policy는 기준 judge 점수가 높았지만, 다른 LLM judge를 속이는 적대적 출력을 익혀 Arena-Hard 점수까지 올린 것이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.12109/index.html">On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents</a><br>agent가 정보를 못 얻고 얻어도 못 쓰는 악순환과 그 해법</li>
+<li><a href="../2603.12151/index.html">IsoCompute Playbook: Optimally Scaling Sampling Compute for LLM RL</a><br>LLM RL의 계산 예산을 rollout, 문제, step에 나누는 법칙</li>
+<li><a href="../2603.12595/index.html">Swap-guided Preference Learning for Personalized Reinforcement Learning from Human Feedback</a><br>개인화 RLHF에서 사용자 변수가 무시되는 문제를 고친 SPL</li>
+<li><a href="../2603.12963/index.html">Long-form RewardBench: Evaluating Reward Models for Long-form Generation</a><br>긴 글 생성에서 reward model의 채점 능력을 재는 첫 benchmark</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

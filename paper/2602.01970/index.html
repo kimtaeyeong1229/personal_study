@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Generalizable Prompt Predictive Models Can Steer Efficient RL Post-Training of Large Reasoning Models | personal_study</title>
+<meta name="description" content="작은 모델로 prompt 난이도를 예측해 RL 학습용 문제를 고르는 GPS">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Small Generalizable Prompt Predictive Models Can Steer Efficient RL Post-Training of Large Reasoning Models</h1>
+    <p class="one">작은 모델로 prompt 난이도를 예측해 RL 학습용 문제를 고르는 GPS</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yun Qu,</span> <span class="author">Qi Wang,</span> <span class="author">Yixiu Mao,</span> <span class="author">Heming Zou,</span> <span class="author">Yuhang Jiang,</span> <span class="author">Weijie Liu,</span> <span class="author">Clive Bai,</span> <span class="author">Kai Yang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.01970;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론 모델의 RL은 rollout이 많이 필요해 비싸다. 학습 중 유용한 prompt를 고르는 기존 방법은 정확한 평가에 돈이 많이 들거나 다른 prompt로 일반화가 안 됐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>지금까지의 최적화 기록으로 가벼운 생성 모델을 학습해 prompt 난이도를 Bayesian 방식으로 추정한다. 중간 난이도를 우선하고 겹치지 않게 batch를 구성한다. 이 모델은 테스트 때 계산량을 배분하는 데도 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="343" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 추론 benchmark에서 학습 효율, 최종 성능, 테스트 효율이 baseline보다 크게 나아졌다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.01603/index.html">Inference-Aware Meta-Alignment of LLMs via Non-Linear GRPO</a><br>추론 시점 정렬이 잘 먹히도록 base model을 미리 학습하는 IAMA</li>
+<li><a href="../2602.01698/index.html">Restoring Exploration after Post-Training: Latent Exploration Decoding for Large Reasoning Models</a><br>중간 layer의 분포를 끌어와 추론 모델의 탐색을 되살리는 LED</li>
+<li><a href="../2602.02488/index.html">RLAnything: Forge Environment, Policy, and Reward Model in Completely Dynamic RL System</a><br>환경, policy, reward model이 함께 바뀌며 서로 돕는 RLAnything</li>
+<li><a href="../2602.02546/index.html">D$^2$Quant: Accurate Low-bit Post-Training Weight Quantization for LLMs</a><br>가중치와 활성값 양쪽을 손봐 4비트 미만 양자화 정확도를 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

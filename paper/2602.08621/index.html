@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparse Models, Sparse Safety: Unsafe Routes in Mixture-of-Experts LLMs | personal_study</title>
+<meta name="description" content="라우터 몇 개만 건드려도 MoE의 안전성이 무너짐">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Sparse Models, Sparse Safety: Unsafe Routes in Mixture-of-Experts LLMs</h1>
+    <p class="one">라우터 몇 개만 건드려도 MoE의 안전성이 무너짐</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yukun Jiang,</span> <span class="author">Hai Huang,</span> <span class="author">Mingjie Li,</span> <span class="author">Yage Zhang,</span> <span class="author">Michael Backes,</span> <span class="author">Yang Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.08621;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE 연구는 성능과 효율에 집중했고, 일부 전문가만 거치는 구조가 만드는 안전 위험은 거의 살피지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>층마다 라우터가 안전에 얼마나 중요한지 재는 RoSais 점수를 만들고, 안전한 답을 유해하게 바꾸는 경로를 찾았다. 토큰과 층 단위로 그런 경로를 탐색하는 F-SOUR도 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="736" height="401" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>DeepSeek-V2-Lite에서 라우터 5개를 가리면 JailbreakBench 공격 성공률이 4배 넘게 올라 0.79가 됐다. F-SOUR는 네 계열에서 평균 성공률이 JailbreakBench 0.90, AdvBench 0.98이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.03473/index.html">Scaling Continual Learning to 300+ Tasks with Bi-Level Routing Mixture-of-Experts</a><br>라우터부터 고르는 2단 MoE로 300개 넘는 과제를 이어 학습</li>
+<li><a href="../2602.04774/index.html">Theory of Optimal Learning Rate Schedules and Scaling Laws for a Random Feature Model</a><br>풀 수 있는 모델로 최적 학습률 일정과 규모 법칙을 유도</li>
+<li><a href="../2602.09316/index.html">Effective MoE-based LLM Compression by Exploiting Heterogeneous Inter-Group Experts Routing Frequency and Information Density</a><br>전문가 사용 빈도와 정보량에 따라 rank를 나눠 MoE 압축</li>
+<li><a href="../2602.11184/index.html">KBVQ-MoE: KLT-guided SVD with Bias-Corrected Vector Quantization for MoE Large Language Models</a><br>전문가 공통 성분은 공유하고 나머지만 벡터 양자화</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

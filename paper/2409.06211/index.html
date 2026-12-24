@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STUN: Structured-Then-Unstructured Pruning for Scalable MoE Pruning | personal_study</title>
+<meta name="description" content="전문가를 통째로 먼저 자르고 가중치를 자르는 STUN">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>STUN: Structured-Then-Unstructured Pruning for Scalable MoE Pruning</h1>
+    <p class="one">전문가를 통째로 먼저 자르고 가중치를 자르는 STUN</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jaeseong Lee,</span> <span class="author">seung-won hwang,</span> <span class="author">Aurick Qiao,</span> <span class="author">Daniel F Campos,</span> <span class="author">Zhewei Yao,</span> <span class="author">Yuxiong He</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2409.06211;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE는 일부만 켜도 전문가가 많아 서비스 비용이 크다. 가지치기는 개별 가중치를 자르는 방식이 가장 낫다고 여겨졌고, 전문가 제거는 탐색 비용이 너무 컸다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>전문가를 먼저 없앤 뒤 가중치를 자르면 더 낫다는 것을 발견했다. 전문가들의 행동 유사성을 이용해 하나씩 판단해도 함께 뺀 효과를 반영하는 O(1) 방법을 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="729" height="654" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>480B Snowflake Arctic을 H100 한 장과 2시간으로 40% 희소하게 만들고도 GSM8K까지 성능 손실이 거의 없었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2408.15237/index.html">The Mamba in the Llama: Distilling and Accelerating Hybrid Models</a><br>Transformer의 attention 가중치를 재활용해 Mamba 혼합 모델로 증류</li>
+<li><a href="../2408.15881/index.html">LLaVA-MoD: Making LLaVA Tiny via MoE-Knowledge Distillation</a><br>큰 멀티모달 모델을 작은 MoE 모델로 증류한 LLaVA-MoD</li>
+<li><a href="../2409.16953/index.html">PASS: Path-selective State Space Model for Event-based Recognition</a><br>SSM으로 길이와 주파수가 다른 event camera 신호를 인식한다</li>
+<li><a href="../2409.16986/index.html">Harnessing Diversity for Important Data Selection in Pretraining Large Language Models</a><br>품질과 다양성을 함께 보고 사전학습 데이터를 고르는 Quad</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

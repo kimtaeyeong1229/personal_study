@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approximation of Log-Partition Function in Policy Mirror Descent Induces Implicit Regularization for LLM Post-Training | personal_study</title>
+<meta name="description" content="정규화 상수를 평균 보상으로 근사하면 생기는 암묵적 정규화 분석">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Approximation of Log-Partition Function in Policy Mirror Descent Induces Implicit Regularization for LLM Post-Training</h1>
+    <p class="one">정규화 상수를 평균 보상으로 근사하면 생기는 암묵적 정규화 분석</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhenghao Xu,</span> <span class="author">Qin Lu,</span> <span class="author">Changlong Yu,</span> <span class="author">Tuo Zhao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.05933;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Kimi K1.5/K2 학습에 쓰인 policy mirror descent는 이상적인 갱신에 정규화 상수 추정이 필요하다. 행동 공간이 큰 LLM에서 적은 rollout으로는 믿을 만하게 구하기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>로그 정규화 항을 평균 보상으로 근사하고 로그 확률 공간에서 회귀하는 PMD-mean을 분석했다. 그 해는 KL과 카이제곱 거리가 섞인 정규화를 건 문제를 푸는 것과 같았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="442" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>보상이 낮을 때 더 보수적으로 갱신해 추정 오차에 강했다. 수학 추론 실험에서 성능, 안정성, 시간 효율이 좋았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.05547/index.html">Multi-Task GRPO: Reliable LLM Reasoning Across Tasks</a><br>가장 약한 과제를 챙기며 여러 추론 과제를 함께 학습하는 MT-GRPO</li>
+<li><a href="../2602.05548/index.html">Unveiling Implicit Advantage Symmetry: Why GRPO Struggles with Exploration and Difficulty Adaptation</a><br>GRPO의 advantage 대칭성이 탐색을 막는 것을 밝히고 고쳤다</li>
+<li><a href="../2602.06422/index.html">Alleviating Sparse Rewards by Modeling Step-Wise and Long-Term Sampling Effects in Flow-Based GRPO</a><br>단계별 보상과 전환점을 써서 flow 모델 GRPO의 희소 보상을 완화</li>
+<li><a href="../2602.06453/index.html">On the Plasticity and Stability for Post-Training Large Language Models</a><br>gradient 충돌을 확률적으로 중재해 GRPO를 안정시키는 PCR</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSRP: Chain-of-Thought Reasoning for Chinese Text Correction via Reinforcement Learning with Efficiency-Aware Rewards | personal_study</title>
+<meta name="description" content="불필요한 수정을 벌점 주는 3단계 학습으로 중국어 교정을 개선했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>CSRP: Chain-of-Thought Reasoning for Chinese Text Correction via Reinforcement Learning with Efficiency-Aware Rewards</h1>
+    <p class="one">불필요한 수정을 벌점 주는 3단계 학습으로 중국어 교정을 개선했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wei Tian,</span> <span class="author">Yuhao Zhou,</span> <span class="author">Man Lan</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.00020;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>중국어 문법 교정에서 범용 LLM은 미묘한 문법 지식이 부족하고, SFT만 하면 멀쩡한 곳까지 고치는 과교정이 생긴다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>CSRP는 590만 개 표본으로 추가 사전학습을 하고, 오류 이유를 설명하는 chain-of-thought SFT를 거친 뒤, 불필요한 수정을 벌하는 보상으로 GRPO를 돌린다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="687" height="458" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>NACGEC에서 F0.5 50.99, precision 57.17로 이전 최고를 크게 넘었고, CSCD 맞춤법 교정 F1은 59.61로 GPT-4보다 5.20점 높았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.30859/index.html">DARTS: Distribution-Aware Active Rollout Trajectory Shaping for Accelerating LLM Reinforcement Learning</a><br>rollout 길이 분포 자체를 짧게 바꿔 강화학습을 빠르게 했다</li>
+<li><a href="../2605.31494/index.html">Consolidating Rewarded Perturbations for LLM Post-Training</a><br>보상 좋은 무작위 변형들을 하나로 합쳐 gradient 없이 후속학습했다</li>
+<li><a href="../2606.00228/index.html">LithoGRPO: Fast Inverse Lithography via GRPO Reinforced Flow Matching</a><br>flow matching에 GRPO를 더해 반도체 마스크를 설계했다</li>
+<li><a href="../2606.00437/index.html">EST-PRM: Stress-Testing Process Reward Models Before They Become Load-Bearing</a><br>답의 결론은 두고 모양만 바꿔 단계 채점 모델의 약점을 시험했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

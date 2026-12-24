@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitigating the Safety–Utility Trade-off in LLM Alignment via Adaptive Safe Context Learning | personal_study</title>
+<meta name="description" content="안전 규칙을 언제 찾아볼지 모델이 스스로 정하게 하는 ASCL">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Mitigating the Safety–Utility Trade-off in LLM Alignment via Adaptive Safe Context Learning</h1>
+    <p class="one">안전 규칙을 언제 찾아볼지 모델이 스스로 정하게 하는 ASCL</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yanbo Wang,</span> <span class="author">Minzheng Wang,</span> <span class="author">Jian Liang,</span> <span class="author">Lu Wang,</span> <span class="author">Yongcan Yu,</span> <span class="author">Ran He</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.13562;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>안전 정렬은 유용성과 상충한다. 안전 규칙을 넣어 만든 chain-of-thought 데이터는 규칙 암기와 거절을 묶어 추론 능력을 해친다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>안전 정렬을 여러 turn의 도구 사용 과정으로 바꿨다. 모델이 규칙 조회 시점과 이어 갈 추론을 스스로 정한다. RL 중 규칙 조회만 선호하는 쏠림은 빈도의 역수로 advantage를 바로잡는 IFPO로 막는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="720" height="468" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>규칙 검색과 추론을 분리한 덕에 baseline보다 전체 성능이 높았다고 저자들은 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.12714/index.html">ADEPT: RL-Aligned Agentic Decoding of Emotion via Evidence Probing Tools — From Consensus Learning to Ambiguity-Driven Emotion Reasoning</a><br>도구로 음성 증거를 캐며 감정을 판단하는 agent, ADEPT</li>
+<li><a href="../2602.13551/index.html">Small Reward Models via Backward Inference</a><br>응답에서 지시문을 거꾸로 추측해 점수를 매기는 작은 reward model</li>
+<li><a href="../2602.14028/index.html">GRRM: Group Relative Reward Modeling for Machine Translation</a><br>번역 후보를 한꺼번에 비교해 순위를 매기는 reward model GRRM</li>
+<li><a href="../2602.14697/index.html">Evolutionary System Prompt Learning for Reinforcement Learning in LLMs</a><br>가중치는 RL로, system prompt는 진화로 함께 개선하는 E-SPL</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

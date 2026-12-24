@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investigating Non-Transitivity in LLM-as-a-Judge | personal_study</title>
+<meta name="description" content="LLM 심판의 선호가 물고 물려 순위가 기준 모델에 좌우됨을 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Investigating Non-Transitivity in LLM-as-a-Judge</h1>
+    <p class="one">LLM 심판의 선호가 물고 물려 순위가 기준 모델에 좌우됨을 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yi Xu,</span> <span class="author">Laura Ruis,</span> <span class="author">Tim Rocktäschel,</span> <span class="author">Robert Kirk</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.14074;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 평가는 흔히 기준 모델과 일대일로 비교해 순위를 매긴다. 이는 A가 B보다 낫고 B가 C보다 나으면 A가 C보다 낫다는 가정에 기대는데, 맞는지는 확인되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>AlpacaEval에서 이 가정을 시험하고, 모두가 서로 겨루는 리그전과 Bradley-Terry 선호 모델을 쓰는 방법을 제안했다. 계산 비용을 줄이려고 대진을 동적으로 짜는 Swim 방식도 내놓았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="836" height="985" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LLM 심판의 선호는 이 가정을 어겼다. 리그전 방식은 Chatbot Arena와의 Spearman 상관을 95.0%에서 96.4%로, Kendall 상관을 82.1%에서 86.3%로 높였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.12501/index.html">Crowd Comparative Reasoning: Unlocking Comprehensive Evaluations for LLM-as-a-Judge</a><br>여러 사람 몫의 답변을 곁들여 비교하게 해 LLM 심판의 정확도를 올렸다</li>
+<li><a href="../2502.12965/index.html">Text Classification Under Class Distribution Shift: A Survey</a><br>분포가 바뀌는 상황의 텍스트 분류 연구를 정리한 서베이</li>
+<li><a href="../2502.14634/index.html">CER: Confidence Enhanced Reasoning in LLMs</a><br>중간 단계의 확신도를 반영해 여러 추론 답을 합쳐 정확도를 높였다</li>
+<li><a href="../2502.18176/index.html">CLIPure: Purification in Latent Space via CLIP for Adversarially Robust Zero-Shot Classification</a><br>CLIP의 잠재 공간에서 공격 노이즈를 씻어 내는 CLIPure</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

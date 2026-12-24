@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jacobian Sparse Autoencoders: Sparsify Computations, Not Just Activations | personal_study</title>
+<meta name="description" content="activation뿐 아니라 계산 자체도 희소하게 만드는 Jacobian SAE를 제안했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Jacobian Sparse Autoencoders: Sparsify Computations, Not Just Activations</h1>
+    <p class="one">activation뿐 아니라 계산 자체도 희소하게 만드는 Jacobian SAE를 제안했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Lucy Farnik,</span> <span class="author">Tim Lawson,</span> <span class="author">Conor Houghton,</span> <span class="author">Laurence Aitchison</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.18147;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>sparse autoencoder(SAE)는 activation을 희소한 표현으로 바꿀 뿐, 모델이 수행하는 계산을 이해하기에는 부족하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>JSAE는 어떤 component의 입력과 출력 표현뿐 아니라 둘을 잇는 Jacobian(입력이 출력에 주는 영향)도 희소하게 만든다. 너무 커서 못 구하던 Jacobian을 효율적으로 계산하는 방법을 고안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="545" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>일반 SAE와 비슷하게 모델 성능을 유지하면서 계산의 희소성을 상당히 얻었다. 무작위 가중치 모델보다 학습된 모델에서 더 희소해, 학습으로 생긴 성질로 보인다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.16681/index.html">Are Sparse Autoencoders Useful? A Case Study in Sparse Probing</a><br>SAE를 probing에 써 보니 단순한 방법보다 꾸준히 낫지 않았다</li>
+<li><a href="../2502.17514/index.html">SAE-V: Interpreting Multimodal Models for Enhanced Alignment</a><br>SAE를 multimodal 모델로 넓혀 해석과 데이터 거르기에 썼다</li>
+<li><a href="../2502.20914/index.html">Everything, Everywhere, All at Once: Is Mechanistic Interpretability Identifiable?</a><br>같은 행동에 대한 mechanistic 설명이 하나로 정해지지 않음을 보였다</li>
+<li><a href="../2503.01822/index.html">Projecting Assumptions: The Duality Between Sparse Autoencoders and Concept Geometry</a><br>SAE의 구조가 무엇을 볼 수 있는지까지 정한다는 것을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

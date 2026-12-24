@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling Law for Quantization-Aware Training | personal_study</title>
+<meta name="description" content="양자화 고려 학습의 오차를 예측하는 통합 규모 법칙">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Scaling Law for Quantization-Aware Training</h1>
+    <p class="one">양자화 고려 학습의 오차를 예측하는 통합 규모 법칙</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Mengzhao Chen,</span> <span class="author">Chaoyi Zhang,</span> <span class="author">Jing Liu,</span> <span class="author">Yutao Zeng,</span> <span class="author">Zeyue Xue,</span> <span class="author">Zhiheng Liu,</span> <span class="author">Yunshui Li,</span> <span class="author">Jin Ma</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.14302;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>양자화를 고려해 학습하는 QAT가 특히 4비트에서 규모에 따라 어떻게 변하는지 잘 몰랐다. 기존 법칙은 학습 토큰 수와 양자화 묶음 크기를 자주 빠뜨렸다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>모델 크기, 학습 데이터 양, 양자화 묶음 크기로 양자화 오차를 나타내는 식을 세우고 268번의 QAT 실험을 했다. 오차를 가중치 몫과 활성값 몫으로 나눠 원인도 따졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="390" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>오차는 모델이 클수록 줄고, 학습 토큰이 많거나 묶음이 클수록 늘었다. 주된 병목은 FC2 층의 이상치 때문에 생기는 활성값 오차였고, 데이터가 더 많아지면 가중치 오차가 이를 넘어섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.03804/index.html">MoEQuant: Enhancing Quantization for Mixture-of-Experts Large Language Models via Expert-Balanced Sampling and Affinity Guidance</a><br>전문가 불균형을 고려한 MoE 양자화로 정확도 손실 완화</li>
+<li><a href="../2505.14173/index.html">THOR-MoE: Hierarchical Task-Guided and Context-Responsive Routing for Neural Machine Translation</a><br>분야, 언어와 문맥을 보고 전문가를 고르는 번역용 MoE</li>
+<li><a href="../2505.19227/index.html">Scaling Laws for Gradient Descent and Sign Descent for Linear Bigram Models under Zipf’s Law</a><br>Zipf 분포 데이터에서 경사하강이 느린 이유를 규모 법칙으로 분석</li>
+<li><a href="../2505.19645/index.html">MoESD: Unveil Speculative Decoding&#x27;s Potential for Accelerating Sparse MoE</a><br>중간 배치 크기에서 MoE가 추측 디코딩 덕을 더 봄</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

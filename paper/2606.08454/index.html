@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Linear Activation Steering: Invertible Latent Transformations for Controlling LLM Behavior | personal_study</title>
+<meta name="description" content="뒤집을 수 있는 신경망으로 비선형 activation steering을 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Beyond Linear Activation Steering: Invertible Latent Transformations for Controlling LLM Behavior</h1>
+    <p class="one">뒤집을 수 있는 신경망으로 비선형 activation steering을 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Tuc Nguyen,</span> <span class="author">Thai Le</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.08454;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>대부분의 steering은 모든 입력에 같은 방향을 더한다. 행동 특징이 휘어진 면에 놓여 있으면 적절한 개입이 입력마다 달라진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>INNSteer는 activation을 선형으로 다루기 쉬운 잠재 공간으로 보내는 가벼운 invertible network를 배운다. 거기서 옮긴 뒤 정확한 역변환으로 되돌려, 원래 공간에서는 입력에 따른 비선형 개입이 된다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="901" height="670" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 LLM과 행동, 안전 벤치마크에서 선형, 수송 기반, 비선형 기준 방법보다 조절이 잘 되면서 글의 유창성은 대체로 유지했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.06267/index.html">Many Circuits, One Mechanism: Input Variation and Evaluation Granularity in Circuit Discovery</a><br>구조가 달라 보이는 circuit들이 실은 같은 계산을 하고 있었다</li>
+<li><a href="../2606.06333/index.html">Subspace-Aware Sparse Autoencoders for Effective Mechanistic Interpretability</a><br>방향 하나 대신 subspace를 배우는 SAE로 feature 쪼개짐을 줄였다</li>
+<li><a href="../2606.11386/index.html">Overcoming State Inertia in Full-Duplex Spoken Language Models via Activation Steering</a><br>말하다 끊겼을 때 듣기 상태로 밀어 주어 끼어든 말을 더 잘 알아듣게 했다</li>
+<li><a href="../2606.15796/index.html">DifFRACT: Diffusion Feature Reconstruction and Attribution for Circuit Tracing</a><br>transcoder로 이미지 생성 diffusion transformer의 circuit을 추적했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

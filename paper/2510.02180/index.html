@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRACE: A Language Model Framework for Explainable Inverse Reinforcement Learning | personal_study</title>
+<meta name="description" content="전문가 시연에서 코드로 된 보상 함수를 LLM이 거꾸로 찾게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>GRACE: A Language Model Framework for Explainable Inverse Reinforcement Learning</h1>
+    <p class="one">전문가 시연에서 코드로 된 보상 함수를 LLM이 거꾸로 찾게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Silvia Sapora,</span> <span class="author">Devon Hjelm,</span> <span class="author">Alexander Toshev,</span> <span class="author">Omar Attia,</span> <span class="author">Bogdan Mazoure</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.02180;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>inverse RL(시연을 보고 보상을 추정하는 방법)은 속을 알 수 없는 보상 모델을 내놓아 해석과 수정이 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>GRACE는 LLM을 진화 탐색에 넣어, 전문가의 행동 기록을 설명하는 보상 함수를 코드로 작성하고 고쳐 간다. 결과가 실행 가능한 코드라 사람이 읽고 검증할 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="403" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>MuJoCo, BabyAI, AndroidWorld에서 정확한 보상을 효율적으로 배웠고, 그 보상으로 학습한 정책은 모방학습이나 정답 보상을 쓴 online RL과 견줘도 강했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.01624/index.html">Quagmires in SFT-RL Post-Training: When High SFT Scores Mislead and What to Use Instead</a><br>SFT 점수가 높아도 RL 뒤 성능이 좋지 않을 수 있음을 보였다</li>
+<li><a href="../2510.01833/index.html">Plan Then Action: High-Level Planning Guidance Reinforcement Learning for LLM Reasoning</a><br>풀이를 큰 계획으로 요약해 배우게 한 뒤 계획까지 강화학습했다</li>
+<li><a href="../2510.02230/index.html">The Reasoning Boundary Paradox: How Reinforcement Learning Constrains Language Models</a><br>RLVR이 풀 수 있는 문제 범위를 좁히는 까닭을 분석하고 완화했다</li>
+<li><a href="../2510.02393/index.html">AP2O-Coder: Adaptively Progressive Preference Optimization for Reducing Compilation and Runtime Errors in LLM-Generated Code</a><br>실패한 코드의 오류 유형별로 차례차례 선호 최적화하는 AP2O-Coder</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

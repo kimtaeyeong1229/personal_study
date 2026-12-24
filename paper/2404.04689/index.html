@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multicalibration for Confidence Scoring in LLMs | personal_study</title>
+<meta name="description" content="질문 묶음마다 확신도가 맞도록 보정해 LLM 답의 점수를 낸다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Multicalibration for Confidence Scoring in LLMs</h1>
+    <p class="one">질문 묶음마다 확신도가 맞도록 보정해 LLM 답의 점수를 낸다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Gianluca Detommaso,</span> <span class="author">Martin Bertran,</span> <span class="author">Riccardo Fogliato,</span> <span class="author">Aaron Roth</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2404.04689;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>전체 평균으로만 확신도를 맞추면 특정 종류의 질문에서는 여전히 어긋날 수 있다. LLM 출력에는 해석 가능하고 믿을 만한 점수가 필요하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>multicalibration(겹치는 여러 집단에서 동시에 보정)을 적용했다. 집단은 임베딩 군집과, LLM에게 질문에 관해 예·아니오를 물어보는 방식으로 만든다. 과적합을 줄인 새 알고리즘도 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="714" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 질문답 데이터와 LLM에서 기존 방법보다 세밀한 보정과 정확도 지표가 크게 좋아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2404.03163/index.html">Uncertainty in Language Models: Assessment through Rank-Calibration</a><br>불확실성 지표를 답의 품질 순위와 맞는지로 비교하는 평가 틀</li>
+<li><a href="../2404.04072/index.html">Label Propagation for Zero-shot Classification with Vision-Language Models</a><br>라벨 없는 이미지들의 이웃 관계를 따라 라벨을 퍼뜨려 분류를 개선한다</li>
+<li><a href="../2404.06854/index.html">Control-DAG: Constrained Decoding for Non-Autoregressive Directed Acyclic T5 using Weighted Finite State Automata</a><br>한꺼번에 글을 생성하는 T5의 오류를 상태 기계 제약으로 줄인다</li>
+<li><a href="../2404.11122/index.html">Small Language Models Are Good Too: An Empirical Study of Zero-Shot Classification</a><br>프롬프트로 분류할 때 작은 언어 모델도 큰 모델 못지않았다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

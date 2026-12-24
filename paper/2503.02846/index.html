@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mask-DPO: Generalizable Fine-grained Factuality Alignment of LLMs | personal_study</title>
+<meta name="description" content="사실인 문장만 골라 배우는 Mask-DPO로 환각을 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Mask-DPO: Generalizable Fine-grained Factuality Alignment of LLMs</h1>
+    <p class="one">사실인 문장만 골라 배우는 Mask-DPO로 환각을 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuzhe Gu,</span> <span class="author">Wenwei Zhang,</span> <span class="author">Chengqi Lyu,</span> <span class="author">Dahua Lin,</span> <span class="author">Kai Chen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2503.02846;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>환각이 섞인 응답에도 맞는 내용이 함께 있어, 응답 전체에 선호를 매기면 학습에 잡음이 들어간다. 기존 방법은 응답 단위로만 선호를 배웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>문장별 사실 여부를 mask로 써서, 선호 응답에서는 맞는 문장만 배우고 비선호 응답의 맞는 내용은 벌하지 않는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="424" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>ANAH 시험에서 Llama3.1-8B-Instruct가 49.19%에서 77.53%로 올라 Llama3.1-70B-Instruct(53.44%)를 넘었다. 학습에서는 질문 수보다 주제 수를 늘리는 편이 효과적이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2503.00030/index.html">RSPO: Regularized Self-Play Alignment of Large Language Models</a><br>self-play 정렬에 갈아 끼울 수 있는 규제를 더한 RSPO</li>
+<li><a href="../2503.02832/index.html">AlignDistil: Token-Level Language Model Alignment as Adaptive Policy Distillation</a><br>RLHF를 토큰 단위 증류로 바꿔 정렬하는 AlignDistil을 만들었다</li>
+<li><a href="../2503.05188/index.html">Fixing the Broken Compass: Diagnosing and Improving Inference-Time Reward Modeling</a><br>추론 중 reward model의 약점을 진단하고 묶음 채점으로 보완했다</li>
+<li><a href="../2503.09501/index.html">ReMA: Learning to Meta-Think for LLMs with Multi-agent Reinforcement Learning</a><br>생각을 감독하는 agent와 푸는 agent를 나눠 강화학습했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

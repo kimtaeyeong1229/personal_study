@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-Training Language Models for Crosslingual Consistency | personal_study</title>
+<meta name="description" content="같은 뜻의 질문에 언어가 달라도 비슷하게 답하도록 학습">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Post-Training Language Models for Crosslingual Consistency</h1>
+    <p class="one">같은 뜻의 질문에 언어가 달라도 비슷하게 답하도록 학습</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Tianyu Liu,</span> <span class="author">Jirui Qi,</span> <span class="author">Mrinmaya Sachan,</span> <span class="author">Ryan Cotterell,</span> <span class="author">Raquel Fernández,</span> <span class="author">Arianna Bisazza</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.04678;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM은 번역해도 뜻이 같은 prompt에 언어마다 다른 답을 내곤 해 다국어 서비스의 신뢰를 떨어뜨린다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>응답 분포가 다른 언어를 거쳐 돌아와도 얼마나 같은지로 일관성을 정의했다. 참조 모델에서 멀어지지 않는 KL 벌점과 함께 최적화한다. rollout 비용을 피하려 off-policy 대리 목표 DCO를 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="801" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 모델과 26개 언어에서 일관성이 크게 올랐고 기존 방법을 앞섰다. 저자원 언어를 겨냥한 정렬도 가능했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.03291/index.html">One Bias After Another: Mechanistic Reward Shaping and Persistent Biases in Language Reward Models</a><br>reward model의 남은 편향을 재고 내부를 손봐 줄이는 방법</li>
+<li><a href="../2603.03573/index.html">STRIDE: Post-Training LLMs to Reason and Refine Bio-Sequences via Edit Trajectories</a><br>삽입, 삭제, 치환 명령으로 단백질과 분자를 다듬게 한 STRIDE</li>
+<li><a href="../2603.04738/index.html">IF-RewardBench: Benchmarking Judge Models for Instruction-Following Evaluation</a><br>지시 따르기를 채점하는 judge 모델의 순위 능력을 재는 benchmark</li>
+<li><a href="../2603.04822/index.html">VISA: Value Injection via Shielded Adaptation for Personalized LLM Alignment</a><br>가치 표현을 조절하면서 원래 내용을 지키는 VISA</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Instance Selection to Fixed-Pool Data Recipe Search for Supervised Fine-Tuning | personal_study</title>
+<meta name="description" content="SFT 데이터를 점수순이 아니라 처리 절차 탐색으로 고르는 AutoSelection">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>From Instance Selection to Fixed-Pool Data Recipe Search for Supervised Fine-Tuning</h1>
+    <p class="one">SFT 데이터를 점수순이 아니라 처리 절차 탐색으로 고르는 AutoSelection</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Haodong Wu,</span> <span class="author">Jiahao Zhang,</span> <span class="author">Lijie Hu,</span> <span class="author">Yongqi Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.12944;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>데이터 선택은 흔히 예마다 점수를 매겨 상위만 남긴다. 실제 좋은 데이터는 거르기, 섞기, 중복 제거의 순서가 함께 만든다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>고정된 데이터에서 연산자 조합을 탐색한다. 미리 계산해 둔 신호로 부분집합을 싸게 만들고, 비싼 전체 SFT 평가는 제한된 횟수만 쓴다. 새 데이터를 생성하지는 않는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="472" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>9만 건에서 세 base model의 추론 평균이 가장 높았고 전체 데이터 학습, 무작위 탐색보다 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.12288/index.html">TokenRatio: Principled Token-Level Preference Optimization via Ratio Matching</a><br>token 단위 선호 모델을 세워 밀도비로 맞추는 TBPO</li>
+<li><a href="../2605.12474/index.html">Reward Hacking in Rubric-Based Reinforcement Learning</a><br>채점 기준표를 보상으로 쓰는 RL에서 reward hacking을 분석했다</li>
+<li><a href="../2605.13501/index.html">Reward-Weighted On-Policy Distillation with an Open Property-Equivalence Verifier for NL-to-SVA Generation</a><br>검증기를 통과한 답에서만 teacher를 따라 SVA를 배우는 RWOPD</li>
+<li><a href="../2605.14742/index.html">EARL: Towards a Unified Analysis-Guided Reinforcement Learning Framework for Egocentric Interaction Reasoning and Pixel Grounding</a><br>장면을 먼저 해석한 뒤 답과 pixel 영역을 내는 EARL</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

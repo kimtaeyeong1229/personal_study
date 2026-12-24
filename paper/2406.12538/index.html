@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variational Distillation of Diffusion Policies into Mixture of Experts | personal_study</title>
+<meta name="description" content="diffusion policy를 Mixture of Experts로 증류해 빠르게 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Variational Distillation of Diffusion Policies into Mixture of Experts</h1>
+    <p class="one">diffusion policy를 Mixture of Experts로 증류해 빠르게 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hongyi Zhou,</span> <span class="author">Denis Blessing,</span> <span class="author">Ge Li,</span> <span class="author">Onur Celik,</span> <span class="author">Xiaogang Jia,</span> <span class="author">Gerhard Neumann,</span> <span class="author">Rudolf Lioutikov</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.12538;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>diffusion 모델은 다양한 행동 분포를 잘 배우지만 반복 sampling 때문에 느려 실시간 로봇 제어에 부담이다. Mixture of Experts(MoE)는 빠르지만 학습이 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>VDD는 변분 추론으로 사전학습된 diffusion 정책을 MoE로 옮긴다. 목적 함수의 상한을 나눠 expert를 하나씩 학습해 안정적으로 최적화한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="506" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>복잡한 행동 과제 9개에서 분포를 정확히 옮겼고, 기존 증류 방법과 일반 MoE 학습법을 넘었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2405.19424/index.html">Diffusion Policy Attacker: Crafting Adversarial Attacks for Diffusion-based Policies</a><br>diffusion policy가 적대적 교란에 쉽게 무너짐을 보였다</li>
+<li><a href="../2406.00681/index.html">Learning Multimodal Behaviors from Scratch with Diffusion Policy Gradient</a><br>여러 행동 방식을 처음부터 배우고 유지하는 diffusion 강화학습을 만들었다</li>
+<li><a href="../2407.00114/index.html">OmniJARVIS: Unified Vision-Language-Action Tokenization Enables Open-World Instruction Following Agents</a><br>생각과 행동까지 하나의 token으로 묶어 Minecraft agent를 만들었다</li>
+<li><a href="../2407.07775/index.html">Mobility VLA: Multimodal Instruction Navigation with Long-Context VLMs and Topological Graphs</a><br>긴 맥락의 VLM과 지도 그래프를 나눠 써 안내 영상 기반 길 찾기를 했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

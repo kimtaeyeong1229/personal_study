@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Improving the Calibration of Confidence Scores in Text Generation Using the Output Distribution’s Characteristics | personal_study</title>
+<meta name="description" content="정답이 여러 개일 수 있는 생성 과제의 확신도 지표를 제안했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Improving the Calibration of Confidence Scores in Text Generation Using the Output Distribution’s Characteristics</h1>
+    <p class="one">정답이 여러 개일 수 있는 생성 과제의 확신도 지표를 제안했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Lorenzo Jaime Yu Flores,</span> <span class="author">Ori Ernst,</span> <span class="author">Jackie Chi Kit Cheung</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.00637;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>글 생성에서는 올바른 답이 여럿일 수 있다. 확신하는 모델도 확률을 여러 문장에 나눠 줄 수 있는데, 기존 방법은 이를 충분히 고려하지 않아 확신도가 잘 맞지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>추가 미세조정이나 경험 규칙 없이, 모델 출력에 붙은 확률만 써서 과제에 상관없이 쓸 수 있는 생성용 확신도 지표를 만들었다. 확률 분포의 특징을 이용한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="363" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>BART와 Flan-T5의 요약, 번역, 질의응답 데이터셋에서 보정이 좋아졌다. 확신도가 낮은 출력은 사용자가 다시 확인하게 할 수 있다는 것이 쓰임새다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.23804/index.html">Calibrating LLMs for Text-to-SQL Parsing by Leveraging Sub-clause Frequencies</a><br>SQL 하위 절의 빈도로 text-to-SQL의 확신도를 보정했다</li>
+<li><a href="../2505.24778/index.html">Revisiting Epistemic Markers in Confidence Estimation: Can Markers Accurately Reflect Large Language Models’ Uncertainty?</a><br>확신을 나타내는 말은 분포가 바뀌면 뜻하는 정확도가 흔들렸다</li>
+<li><a href="../2506.01151/index.html">Earley-Driven Dynamic Pruning for Efficient Structured Decoding</a><br>쓸모없는 파서 상태를 쳐내 형식 강제 생성을 빠르게</li>
+<li><a href="../2506.03444/index.html">Exploiting LLMs for Automatic Hypothesis Assessment via a Logit-Based Calibrated Prior</a><br>LLM의 사전 기대와 어긋나는 상관관계를 새로운 발견으로 가려내기</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

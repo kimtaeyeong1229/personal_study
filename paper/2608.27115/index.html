@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-Lingual Alignment Without Joint Training: Do Monolingual Language Models Converge on Universal Representations? | personal_study</title>
+<meta name="description" content="따로 학습한 단일 언어 모델끼리도 회전 하나로 표현이 맞았다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Cross-Lingual Alignment Without Joint Training: Do Monolingual Language Models Converge on Universal Representations?</h1>
+    <p class="one">따로 학습한 단일 언어 모델끼리도 회전 하나로 표현이 맞았다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ej Zhou,</span> <span class="author">Suchir Salhan,</span> <span class="author">Catherine Arnett,</span> <span class="author">Anna Korhonen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2608.27115;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 간 표현이 맞춰지는 것은 보통 함께 학습한 덕으로 여겨졌다. 따로 학습해도 그런지는 확인되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Goldfish 모델군과 서로 다른 연구실의 단일 언어 모델을 시험했다. 병렬 문장으로 Procrustes 회전 하나를 맞춰 내부 상태를 옮기고, 영어 상태를 독일어 모델에 끼워 넣었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="577" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>데이터와 모델이 크고 언어가 가까울수록 정렬이 강했고, 끼워 넣으면 대부분 예측이 영어 쪽 수도로 바뀌었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2608.23256/index.html">Is Next-Chunk Reasoning RL Really Better than SFT? Revisiting Training Strategies under no-CoT Data</a><br>풀이 글을 SFT에 섞는 단순한 방법이 복잡한 강화학습을 이겼다</li>
+<li><a href="../2608.25429/index.html">Distance Is Not Enough: Forget-Retain Alignment Gap Predicts LLM Relearning Robustness</a><br>잊을 것과 남길 것을 가려 건드렸는지가 재학습 저항을 예측했다</li>
+<li><a href="../2608.29109/index.html">Recognition–Refusal Misalignment in LLMs: Why Models Answer Structurally Unanswerable Questions</a><br>답할 수 없음을 알면서도 거절로 이어지지 않는 구조를 확인했다</li>
+<li><a href="../2608.29978/index.html">Evolutionary Soups: Evolving Mixture-of-Experts for Multi-Objective LLM Alignment</a><br>진화 알고리즘으로 expert를 섞는 비율을 학습해 여러 목표를 조절했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

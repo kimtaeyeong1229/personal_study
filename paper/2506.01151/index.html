@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earley-Driven Dynamic Pruning for Efficient Structured Decoding | personal_study</title>
+<meta name="description" content="쓸모없는 파서 상태를 쳐내 형식 강제 생성을 빠르게">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Earley-Driven Dynamic Pruning for Efficient Structured Decoding</h1>
+    <p class="one">쓸모없는 파서 상태를 쳐내 형식 강제 생성을 빠르게</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xintong Sun,</span> <span class="author">Chi Wei,</span> <span class="author">Minghao Tian,</span> <span class="author">Shiwen Ni</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.01151;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 출력이 JSON 같은 문법을 지키게 하려면 매 토큰마다 허용되는 토큰을 가려야 하는데, 어휘 전체를 검사해 부담이 컸다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>문맥 자유 문법을 해석하는 Earley 알고리즘에서 무효하거나 중복된 상태를 실시간으로 제거하는 ZapFormat을 제안했다. 메모리가 줄고 상태를 저장해 재사용할 수 있다. 이를 기존 최적화와 함께 Formatron 엔진으로 구현했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="1123" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>JSON 생성, 스키마 검증, 의미 분석에서 형식을 정확히 지키면서 기존 최고 구현보다 추론이 최대 2배 빨랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.24778/index.html">Revisiting Epistemic Markers in Confidence Estimation: Can Markers Accurately Reflect Large Language Models’ Uncertainty?</a><br>확신을 나타내는 말은 분포가 바뀌면 뜻하는 정확도가 흔들렸다</li>
+<li><a href="../2506.00637/index.html">Improving the Calibration of Confidence Scores in Text Generation Using the Output Distribution’s Characteristics</a><br>정답이 여러 개일 수 있는 생성 과제의 확신도 지표를 제안했다</li>
+<li><a href="../2506.03444/index.html">Exploiting LLMs for Automatic Hypothesis Assessment via a Logit-Based Calibrated Prior</a><br>LLM의 사전 기대와 어긋나는 상관관계를 새로운 발견으로 가려내기</li>
+<li><a href="../2506.07801/index.html">MultiMatch: Multihead Consistency Regularization Matching for Semi-Supervised Text Classification</a><br>여러 분류 헤드의 합의로 가짜 라벨을 골라 반지도 텍스트 분류를 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree Search for LLM Agent Reinforcement Learning | personal_study</title>
+<meta name="description" content="agent 강화학습에 tree 탐색을 넣어 적은 예산으로 더 많이 배우게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Tree Search for LLM Agent Reinforcement Learning</h1>
+    <p class="one">agent 강화학습에 tree 탐색을 넣어 적은 예산으로 더 많이 배우게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuxiang Ji,</span> <span class="author">Ziyu Ma,</span> <span class="author">Yong Wang,</span> <span class="author">Guanhua Chen,</span> <span class="author">Xiangxiang Chu,</span> <span class="author">Liaoni Wu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.21240;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>여러 턴에 걸친 agent 과제를 마지막 결과 보상만으로 학습하면 배울 신호가 너무 드물다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Tree-GRPO는 agent의 상호작용 한 단계를 tree의 마디 하나로 둔다. 앞부분을 공유하니 같은 token이나 도구 호출 예산으로 더 많은 시도를 얻고, 결과 보상만으로도 단계별 신호를 만들 수 있다. 한 tree 안과 tree 사이에서 각각 상대 이득을 계산한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="294" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>11개 데이터셋, 3가지 QA 과제에서 일렬로 뻗는 기존 강화학습보다 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.21128/index.html">RL Squeezes, SFT Expands: A Comparative Study of Reasoning LLMs</a><br>RL은 틀린 경로를 압축하고 SFT는 맞는 경로를 넓힘을 보였다</li>
+<li><a href="../2509.21154/index.html">GRPO is Secretly a Process Reward Model</a><br>GRPO 안에 과정 보상 모델이 숨어 있음을 증명하고 결함을 고쳤다</li>
+<li><a href="../2509.21294/index.html">UPDESH: Synthesizing Grounded Instruction Tuning Data for 13 Indic Languages</a><br>Wikipedia를 바탕으로 인도 언어 지시 학습 데이터 950만 개를 만들었다</li>
+<li><a href="../2509.21500/index.html">Chasing the Tail: Effective Rubric-based Reward Modeling for Large Language Model Post-Training</a><br>좋은 답과 아주 좋은 답을 가르는 채점 기준표로 보상 해킹을 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scene-Adaptive VLA: Efficient Autonomous Driving via Dynamic Layer Routing | personal_study</title>
+<meta name="description" content="장면이 복잡한 정도에 따라 쓸 층을 고르는 자율주행 VLA">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Scene-Adaptive VLA: Efficient Autonomous Driving via Dynamic Layer Routing</h1>
+    <p class="one">장면이 복잡한 정도에 따라 쓸 층을 고르는 자율주행 VLA</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yujia Yang,</span> <span class="author">Quan Yuan,</span> <span class="author">Jiawei Fan,</span> <span class="author">Yang Li,</span> <span class="author">Tiange Fu,</span> <span class="author">Xiaoyuan Fu,</span> <span class="author">Guiyang Luo,</span> <span class="author">Jinglin Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.24590;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>VLA는 매개변수가 많아 차량의 실시간 추론에 연산과 전력이 많이 든다. 효율화 연구는 주로 추론 길이나 토큰 조절에 머물렀다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>프레임 간 장면 변화와 판단의 편차로 장면 복잡도를 나타내고 이를 토큰으로 담는다. 이를 보고 사용할 매개변수 비율을 정한 뒤 층 조합을 고른다. 전체를 한 번에 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="708" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Bench2Drive에서 주행과 언어 능력은 거의 그대로 두고 추론 연산 부담을 53.5% 줄였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.27747/index.html">Less Language, More Latents: Annotation-Efficient VLAs for Driving</a><br>언어 주석을 5% 미만만 써서 말로 조종하는 주행 VLA</li>
+<li><a href="../2609.34982/index.html">ActionUNet: Improving Robustness of VLA Models with Efficient Multi-scale Fine-tuning</a><br>VLA에 여러 시간 규모의 가벼운 모듈을 덧붙여 견고하게</li>
+<li><a href="../2611.10443/index.html">Spatial Representation Distillation and Knowledge Routing for Vision-Language-Action Models</a><br>3D 감각은 따로 증류하고 필요한 시각 토큰만 보내는 VLA</li>
+<li><a href="../acl-2026.emnlp-main.1782/index.html">Does VLA Even Know the Basics? Limitations in Commonsense and World Knowledge of VLA Models</a><br>VLA 모델이 상식을 얼마나 간직하는지 행동으로 묻는 Act2Answer</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

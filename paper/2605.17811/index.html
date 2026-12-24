@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Model, Two Roles: Emergent Specialization in a Shared Recurrent Transformer | personal_study</title>
+<meta name="description" content="가중치를 공유한 반복 Transformer에서 두 상태의 역할이 저절로 나뉨">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>One Model, Two Roles: Emergent Specialization in a Shared Recurrent Transformer</h1>
+    <p class="one">가중치를 공유한 반복 Transformer에서 두 상태의 역할이 저절로 나뉨</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jucheng Shen,</span> <span class="author">Barbara Su,</span> <span class="author">Anastasios Kyrillidis</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.17811;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>같은 Transformer를 반복 적용해 추론하는 모델이, 모듈을 나누지 않고도 서로 다른 내부 역할을 가질 수 있는지가 궁금했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>한 모델이 두 상태를 번갈아 갱신하고, 한쪽 갱신에만 입력을 넣는 최소 구조 AIR를 Sudoku-Extreme과 Maze에서 분석했다. 상태 고정 실험, 제거 실험, 어텐션 분석을 했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="663" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>한 상태는 확정된 답안처럼, 다른 상태는 불확실한 중간 구조를 품은 것처럼 행동했다. 이런 분화에는 두 갱신을 구별할 신호가 필요했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.09165/index.html">Sparse Layers are Critical to Scaling Looped Language Models</a><br>전문가 혼합 구조를 쓰면 반복 언어 모델이 잘 커짐</li>
+<li><a href="../2605.11856/index.html">UniVLR: Unifying Text and Vision in Visual Latent Reasoning for Multimodal LLMs</a><br>글 추론까지 이미지로 합쳐 시각 잠재 토큰만으로 사고</li>
+<li><a href="../2605.19705/index.html">i-DEQ: A stable inertial Deep Equilibrium model for image restoration</a><br>관성 항을 넣어 이미지 복원용 DEQ를 안정되고 빠르게 만든 i-DEQ</li>
+<li><a href="../2605.19943/index.html">Probabilistic Tiny Recursive Model</a><br>반복 단계마다 잡음을 넣어 여러 풀이를 탐색하는 TRM</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

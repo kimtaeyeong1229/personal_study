@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distributed Direct Preference Optimization | personal_study</title>
+<meta name="description" content="분산 환경에서 DPO가 수렴하는 조건과 속도를 처음 분석했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Distributed Direct Preference Optimization</h1>
+    <p class="one">분산 환경에서 DPO가 수렴하는 조건과 속도를 처음 분석했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhanhong Jiang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.20696;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>선호 데이터가 성향이 다른 여러 사용자에게 흩어진 분산 학습에서는 DPO(보상 모델 없이 선호 쌍으로 바로 학습)의 수렴 보장이 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>사용자마다 선호 분포가 다른 offline 강화학습으로 문제를 세웠다. 중앙 서버가 모으는 federated 방식과 서버 없이 이웃끼리 주고받는 방식 각각의 수렴 속도를 유도했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="736" height="341" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>client마다 학습 방향이 벌어지는 정도, 통신 빈도, 연결망 구조가 수렴에 주는 영향을 밝혔고, 표준 alignment benchmark 실험이 이론과 맞았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.18822/index.html">Hybrid-LoRA: Bridging Full Fine-Tuning and Low-Rank Adaptation for Post-Training</a><br>LoRA에 안 맞는 일부 모듈만 전체 미세조정하는 Hybrid-LoRA</li>
+<li><a href="../2605.19538/index.html">CaptchaMind: Training CAPTCHA Solvers via Reinforcement Learning with Explicit Reasoning Supervision</a><br>CAPTCHA 학습용 데이터를 만들고 풀이 과정까지 가르친 solver를 학습했다</li>
+<li><a href="../2605.20744/index.html">Hack-Verifiable Environments: Towards Evaluating Reward Hacking at Scale</a><br>들키는 꼼수 기회를 환경에 심어 reward hacking을 자동 측정했다</li>
+<li><a href="../2605.20834/index.html">Conditional Equivalence of DPO and RLHF: Implicit Assumption, Failure Modes, and Provable Alignment</a><br>DPO와 RLHF가 같다는 주장은 특정 가정에서만 성립함을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

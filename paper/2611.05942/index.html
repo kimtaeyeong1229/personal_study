@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reward Budgeting Reduces Premature Convergence in Reinforcement Learning for LLM Reasoning | personal_study</title>
+<meta name="description" content="문제마다 보상 총량을 정해 강화학습의 이른 정체를 늦췄다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Reward Budgeting Reduces Premature Convergence in Reinforcement Learning for LLM Reasoning</h1>
+    <p class="one">문제마다 보상 총량을 정해 강화학습의 이른 정체를 늦췄다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Mengni Jia,</span> <span class="author">Mengyu Zhou,</span> <span class="author">Xiaoxi Jiang,</span> <span class="author">Guanjun Jiang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.05942;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론 강화학습은 정책이 한쪽으로 뾰족해지며 일찍 정체되는데, entropy를 높이는 것만으로는 그 수준이 잘 바뀌지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>reward budgeting은 질문마다 정해진 보상 총량을 답들에 나눠 advantage를 만든다. 맞는 답이 많아질수록 이득이 줄어드는 구조가 된다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="653" height="520" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen3-8B와 Llama3.2-3B-Instruct에서 AMC23은 최대 12.50, AIME24와 AIME25는 10.00 올랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.04491/index.html">SPA-Q: Structure-Preserving Adaptive Post-Training Quantization for Monocular Depth Estimation</a><br>attention 분포를 보존하는 4비트 깊이 추정 양자화</li>
+<li><a href="../2611.05591/index.html">C-GRPO: Conformal Group Relative Policy Optimization</a><br>통계적 보장이 있는 기준으로 GRPO의 rollout 수를 문제마다 정했다</li>
+<li><a href="../2611.07375/index.html">When Scores Conflict with Preferences: Pre-Alignment Diagnosis and Adaptive Correction of Constraint Drift in DPO</a><br>선호와 점수 기준이 충돌하는 쌍이 DPO를 엇나가게 했다</li>
+<li><a href="../2611.08082/index.html">DictLLM: Post-training Compression of Large Language Model with Dictionary Kernels</a><br>층 묶음이 공유하는 사전으로 학습 없이 LLM을 압축했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

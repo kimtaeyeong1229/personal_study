@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM-VA: Resolving the Jailbreak-Overrefusal Trade-off via Vector Alignment | personal_study</title>
+<meta name="description" content="답할지 정하는 방향을 안전 판단 방향에 맞춰 두 실패를 함께 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>LLM-VA: Resolving the Jailbreak-Overrefusal Trade-off via Vector Alignment</h1>
+    <p class="one">답할지 정하는 방향을 안전 판단 방향에 맞춰 두 실패를 함께 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Haonan Zhang,</span> <span class="author">Dongxia Wang,</span> <span class="author">Yi Liu,</span> <span class="author">Kexin Chen,</span> <span class="author">Wenhai Wang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2601.19487;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>안전 정렬 LLM은 해로운 요청에 답하거나(jailbreak) 멀쩡한 요청을 거절한다. 내부 벡터 세기를 조절하면 한쪽이 줄 때 다른 쪽이 늘었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>모델은 답할지와 입력이 안전한지를 거의 직교하는 별개 방향으로 담고 있었다. LLM-VA는 가중치를 수식으로 직접 고쳐 두 방향을 맞춰, 답할 의사가 안전 판단을 따르게 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="257" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LLM 12개에서 가장 좋은 기준보다 F1이 11.45% 높았고 유용성 95.92%를 지켰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2601.19249/index.html">GLOVE: Global Verifier for LLM Memory-Environment Realignment</a><br>기억을 새 관찰과 대조해 바뀐 환경에 맞게 고치는 틀을 냈다</li>
+<li><a href="../2601.19362/index.html">Revisiting Parameter Server in LLM Post-Training</a><br>길이가 제각각인 후처리 학습에 parameter server 방식을 되살렸다</li>
+<li><a href="../2601.20614/index.html">Harder Is Better: Boosting Mathematical Reasoning via Difficulty-Aware GRPO and Multi-Aspect Question Reformulation</a><br>어려운 문제에 힘을 싣는 GRPO와 문제 재구성으로 수학 추론을 높였다</li>
+<li><a href="../2601.20838/index.html">Reward Models Inherit Value Biases from Pretraining</a><br>reward model의 가치 편향이 기반 LLM에서 물려받은 것임을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

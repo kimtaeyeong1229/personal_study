@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple linear attention language models balance the recall-throughput tradeoff | personal_study</title>
+<meta name="description" content="linear attention과 sliding window를 섞은 BASED로 기억과 메모리를 조절">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Simple linear attention language models balance the recall-throughput tradeoff</h1>
+    <p class="one">linear attention과 sliding window를 섞은 BASED로 기억과 메모리를 조절</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Simran Arora,</span> <span class="author">Sabri Eyuboglu,</span> <span class="author">Michael Zhang,</span> <span class="author">Aman Timalsina,</span> <span class="author">Silas Alberti,</span> <span class="author">Dylan Zinsley,</span> <span class="author">James Zou,</span> <span class="author">Atri Rudra</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2402.18668;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>attention 모델은 앞 문맥을 잘 되살리지만 KV-cache가 메모리를 많이 먹는다. 효율적인 대안들은 상태 크기가 고정돼 되살리기에 약했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>상태 크기와 recall 능력의 맞교환을 실험과 이론으로 확인했다. BASED는 window 크기와 특징 차원으로 상태 크기를 조절하며, 입출력을 고려한 알고리즘도 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="364" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>13억 파라미터까지에서 Mamba와 perplexity가 비슷하고, 되살리기 과제는 6.22점 높았다. 1024 토큰 생성 처리량은 FlashAttention-2의 24배였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2402.13412/index.html">Scaling physics-informed hard constraints with mixture-of-experts</a><br>영역을 나눠 전문가마다 물리 법칙을 강제하는 MoE</li>
+<li><a href="../2402.17400/index.html">Investigating Continual Pretraining in Large Language Models: Insights and Implications</a><br>새 분야를 이어서 사전학습할 때의 학습과 망각을 측정했다</li>
+<li><a href="../2403.02436/index.html">How does Architecture Influence the Base Capabilities of Pre-trained Language Models? A Case Study Based on FFN-Wider and MoE Transformers</a><br>FFN을 넓힌 Transformer의 기본 능력이 떨어지는 이유를 찾았다</li>
+<li><a href="../2403.06350/index.html">IndicLLMSuite: A Blueprint for Creating Pre-training and Fine-Tuning Datasets for Indian Languages</a><br>인도 22개 언어의 사전학습과 지시 데이터를 만들어 공개했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

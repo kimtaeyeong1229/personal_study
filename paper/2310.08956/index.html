@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LRRU: Long-short Range Recurrent Updating Networks for Depth Completion | personal_study</title>
+<meta name="description" content="성긴 깊이를 대충 채운 뒤 반복해서 다듬는 가벼운 LRRU">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>LRRU: Long-short Range Recurrent Updating Networks for Depth Completion</h1>
+    <p class="one">성긴 깊이를 대충 채운 뒤 반복해서 다듬는 가벼운 LRRU</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yufei Wang,</span> <span class="author">Bo Li,</span> <span class="author">Ge Zhang,</span> <span class="author">Qi Liu,</span> <span class="author">Tao Gao,</span> <span class="author">Yuchao Dai</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICCV 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2310.08956;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>딥러닝 깊이 완성(드문 깊이 측정값으로 빽빽한 깊이 맵 만들기)은 층을 많이 쌓아 계산량이 커서 실제로 쓰기 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>LRRU는 먼저 빈 곳을 대충 채워 초기 깊이 맵을 만든 다음, 위치마다 다른 커널을 학습해 반복해서 갱신한다. 커널 가중치는 RGB 영상과 현재 깊이 맵을 함께 보고 정하며, 범위를 큰 것에서 작은 것으로 바꿔 먼 관계부터 가까운 관계까지 잡는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="758" height="531" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>더 적은 매개변수와 추론 시간으로 크기별 모델에서 최고 수준 성능을 냈다. LRRU-Base는 NYUv2에서 경쟁 방법을 앞섰고 제출 당시 KITTI 벤치마크 1위였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2307.10779/index.html">Efficient Beam Tree Recursion</a><br>트리 구조 재귀망의 메모리를 10~16배 줄임</li>
+<li><a href="../2309.17074/index.html">AdaDiff: Accelerating Diffusion Models through Step-Wise Adaptive Computation</a><br>확산 모델의 단계마다 계산량을 다르게 써서 생성 가속</li>
+<li><a href="../2310.09583/index.html">Two Sides of The Same Coin: Bridging Deep Equilibrium Models and Neural ODEs via Homotopy Continuation</a><br>호모토피 연속법으로 평형 모델과 Neural ODE를 잇기</li>
+<li><a href="../2310.10767/index.html">Wide Neural Networks as Gaussian Processes: Lessons from Deep Equilibrium Models</a><br>층이 무한히 깊은 평형 모델도 넓어지면 가우시안 과정이 됨을 증명</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

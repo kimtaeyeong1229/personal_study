@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechanistic Interpretability of RNNs emulating Hidden Markov Models | personal_study</title>
+<meta name="description" content="RNN이 Hidden Markov Model처럼 행동하는 원리를 분해해 밝혔다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Mechanistic Interpretability of RNNs emulating Hidden Markov Models</h1>
+    <p class="one">RNN이 Hidden Markov Model처럼 행동하는 원리를 분해해 밝혔다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Elia Torre,</span> <span class="author">Michele Viscione,</span> <span class="author">Lucas Pompe,</span> <span class="author">Benjamin F Grewe,</span> <span class="author">Valerio Mante</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.25674;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>자연스러운 행동은 확률적으로 바뀌는 몇 개의 상태로 나뉘는데, 연속 상태를 가진 RNN이 이를 어떻게 구현하는지는 잘 몰랐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>RNN이 HMM의 출력 통계를 따라 하도록 학습한 뒤, 학습된 망의 동역학과 연결 구조를 역으로 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="539" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>무작위 입력이 닫힌 궤도를 도는 움직임을 유지하고, 소수의 kick neuron이 느린 영역 사이의 전환을 일으켰다. 여러 HMM 구조에서 같은 동역학 조각을 재사용하는 해법이 나타났다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.03659/index.html">Does Higher Interpretability Imply Better Utility? A Pairwise Analysis on Sparse Autoencoders</a><br>SAE가 해석하기 좋다고 steering에도 좋은 것은 아니었다</li>
+<li><a href="../2510.21323/index.html">VL-SAE: Interpreting and Enhancing Vision-Language Alignment with a Unified Concept Set</a><br>이미지와 글의 표현을 하나의 개념 목록으로 해석하는 VL-SAE를 만들었다</li>
+<li><a href="../2511.00177/index.html">Can SAEs reveal and mitigate racial biases of LLMs in healthcare?</a><br>SAE로 의료 LLM의 인종 연상을 찾았지만 고치는 효과는 작았다</li>
+<li><a href="../2511.00617/index.html">Belief Dynamics Reveal the Dual Nature of In-Context Learning and Activation Steering</a><br>in-context learning과 activation steering을 하나의 Bayes 모델로 설명했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Tree-Style Branching Matters for Thought Advantage Estimation in GRPO | personal_study</title>
+<meta name="description" content="생각 하나마다 이어 쓰기를 여러 개 뽑아야 하는 이유를 분산으로 증명했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Why Tree-Style Branching Matters for Thought Advantage Estimation in GRPO</h1>
+    <p class="one">생각 하나마다 이어 쓰기를 여러 개 뽑아야 하는 이유를 분산으로 증명했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hongcheng Wang,</span> <span class="author">Yinuo Huang,</span> <span class="author">Sukai Wang,</span> <span class="author">Guanghui Ren,</span> <span class="author">Hao Dong</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.24494;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>GRPO에서 생각 단위의 이득을 가치 함수 없이 추정하면 분산이 크다. 갈래를 나눠 뽑는 방법을 쓰지만 왜 통하는지 설명이 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>생각을 K개 뽑고 생각마다 이어지는 답을 M개 뽑는 최소한의 tree 설정에서, 통계의 delta method로 추정 분산을 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="419" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>K만 늘리면 분산이 일정 수준 아래로 안 내려가지만, M을 늘리면 1/M 속도로 0에 가까워진다. 수학과 시각 과제에서 학습 안정성, 효율, 최종 성능이 나아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.24203/index.html">Group-Relative REINFORCE Is Secretly an Off-Policy Algorithm: Demystifying Some Myths About GRPO and Its Friends</a><br>그룹 평균을 기준으로 쓰는 REINFORCE가 본래 off-policy로 해석됨을 보였다</li>
+<li><a href="../2509.24372/index.html">Evolution Strategies at Scale: LLM Fine-Tuning Beyond Reinforcement Learning</a><br>진화 전략으로 수십억 파라미터 LLM 전체를 미세조정했다</li>
+<li><a href="../2509.25123/index.html">From f(x) and g(x) to f(g(x)): LLMs Learn New Skills in RL by Composing Old Ones</a><br>RL이 이미 아는 기술을 합성해 새 기술을 익힘을 보였다</li>
+<li><a href="../2509.25300/index.html">Scaling Behaviors of LLM Reinforcement Learning Post-Training: An Empirical Study in Mathematical Reasoning</a><br>Qwen2.5 전 크기로 강화학습 후처리의 규모 법칙을 조사했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

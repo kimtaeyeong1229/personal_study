@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Log Likelihood: Probability-Based Objectives for Supervised Fine-Tuning across the Model Capability Continuum | personal_study</title>
+<meta name="description" content="모델 실력에 따라 SFT에 좋은 loss가 달라짐을 밝혔다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Beyond Log Likelihood: Probability-Based Objectives for Supervised Fine-Tuning across the Model Capability Continuum</h1>
+    <p class="one">모델 실력에 따라 SFT에 좋은 loss가 달라짐을 밝혔다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Gaotang Li,</span> <span class="author">Ruizhong Qiu,</span> <span class="author">Xiusi Chen,</span> <span class="author">Heng Ji,</span> <span class="author">Hanghang Tong</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.00526;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>SFT는 흔히 NLL(정답의 확률을 높이는 loss)을 쓰지만 일반화가 약하다. 이미 지식을 가진 모델을 길고 잡음 섞인 정답으로 다듬을 때는 NLL의 최적 조건이 깨질 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>확률을 바탕으로 한 여러 목적 함수를 모델 8종, 벤치마크 27개, 7개 영역에서 비교하고 이론으로도 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="735" height="441" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>과제에 이미 강한 모델에서는 확률 낮은 token의 비중을 줄이는 목적 함수가 NLL보다 나았고, 약한 모델에서는 NLL이 앞섰다. 중간에서는 뚜렷한 승자가 없었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.26628/index.html">Attention as a Compass: Efficient Exploration for Process-Supervised RL in Reasoning Models</a><br>attention이 높은 단계에서 갈래를 쳐 추론 강화학습의 탐색을 늘렸다</li>
+<li><a href="../2510.00492/index.html">Rethinking Reward Models for Multi-Domain Test-Time Scaling</a><br>14개 분야에서 reward model 네 종류를 비교해 결과 채점 생성형이 가장 강건함을 보였다</li>
+<li><a href="../2510.00553/index.html">On Predictability of Reinforcement Learning Dynamics for Large Language Models</a><br>강화학습이 바꾸는 파라미터가 거의 한 방향으로 직선처럼 변함을 보였다</li>
+<li><a href="../2510.00819/index.html">Stabilizing Policy Gradients for Sample-Efficient Reinforcement Learning in LLM Reasoning</a><br>곡률 정보로 불안정한 샘플을 가려내 RL의 샘플 효율을 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

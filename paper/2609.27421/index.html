@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counterfactual Constraint-Conditioned On-Policy Distillation for Multi-Constraint Instruction Following | personal_study</title>
+<meta name="description" content="제약을 하나씩 빼 본 확률 차이를 증류 보상에 더했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Counterfactual Constraint-Conditioned On-Policy Distillation for Multi-Constraint Instruction Following</h1>
+    <p class="one">제약을 하나씩 빼 본 확률 차이를 증류 보상에 더했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yanzhao Zheng,</span> <span class="author">Yuanqiang Yu,</span> <span class="author">Tianze Xu,</span> <span class="author">Chao Ma,</span> <span class="author">Zhentao Zhang,</span> <span class="author">Jihuai Zhu,</span> <span class="author">Baohua Dong,</span> <span class="author">Hangcheng Zhu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.27421;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>지시에 제약이 여러 개면 좋은 모델도 일부를 어기고, 선생 하나의 증류는 제약이 많을수록 신호가 옅어진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>CC-OPD는 선생에게 주는 조건에서 제약을 하나씩 빼고 token 확률이 얼마나 달라지는지 잰다. 이 변화를 합쳐 OPD 보상에 token 단위로 더하며, 외부 검증기는 필요 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="379" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>일곱 benchmark 평균이 비교 방법 중 가장 높았고, 1.5B 학생이 MulDimIF에서 7B 선생을 넘었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.12651/index.html">Distortion of AI Alignment Revisited: RLHF is a Decent Utilitarian Aligner</a><br>RLHF의 평균 효용 손실은 분포 불일치 탓임을 분석했다</li>
+<li><a href="../2609.22256/index.html">DIPLOMAT: Dialogue-Span-Aware Direct Preference Optimization for Polite Persuasive Workplace Negotiation Dialogues</a><br>협상의 핵심 구간을 짚어 선호 학습한 공손한 대화 시스템을 만들었다</li>
+<li><a href="../2609.27900/index.html">Delegated Misalignment: How Multi-Agent Structures Amplify LLM Safety Risks</a><br>일을 나눠 맡기면 안전 정렬이 무너지는 현상을 확인했다</li>
+<li><a href="../2609.29692/index.html">Fair Like Us? Auditing LLM Alignment in Resource Allocation</a><br>자원 배분 공정성 판단에서 LLM과 사람의 차이를 비교했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

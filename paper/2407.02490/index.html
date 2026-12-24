@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention | personal_study</title>
+<meta name="description" content="attention의 패턴을 이용해 긴 입력의 prefilling을 최대 10배 빠르게">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention</h1>
+    <p class="one">attention의 패턴을 이용해 긴 입력의 prefilling을 최대 10배 빠르게</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Huiqiang Jiang,</span> <span class="author">Yucheng Li,</span> <span class="author">Chengruidong Zhang,</span> <span class="author">Qianhui Wu,</span> <span class="author">Xufang Luo,</span> <span class="author">Surin Ahn,</span> <span class="author">Zhenhua Han,</span> <span class="author">Amir H. Abdi</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2407.02490;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>프롬프트가 길어지면 attention 계산이 제곱으로 늘어, 8B 모델이 100만 토큰을 읽는 데 A100 한 장으로 30분이 걸렸다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>긴 문맥 attention 행렬에서 A자 모양, 세로와 대각선, 블록 희소라는 세 패턴을 찾았다. head마다 패턴을 미리 정하고 추론 때 희소 색인을 만들어 전용 GPU kernel로 계산한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="382" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>추가 학습 없이 여러 긴 문맥 모델에서 정확도를 지키며 prefilling 지연을 최대 10배 줄였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.05532/index.html">Exploring Adversarial Robustness of Deep State Space Models</a><br>SSM은 적대적 학습의 효과를 보기 어려운 이유를 분석했다</li>
+<li><a href="../2406.16437/index.html">Theory on Mixture-of-Experts in Continual Learning</a><br>MoE가 연속 학습의 망각을 줄이는 원리를 선형 회귀로 분석</li>
+<li><a href="../2407.13623/index.html">Scaling Laws with Vocabulary: Larger Models Deserve Larger Vocabularies</a><br>큰 모델일수록 더 큰 어휘가 유리하다는 scaling law</li>
+<li><a href="../2408.06793/index.html">Layerwise Recurrent Router for Mixture-of-Experts</a><br>층 사이 라우팅 결정을 GRU로 이어 주는 RMoE</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

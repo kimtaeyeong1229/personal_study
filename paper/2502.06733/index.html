@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic Loss-Based Sample Reweighting for Improved Large Language Model Pretraining | personal_study</title>
+<meta name="description" content="loss를 보고 샘플마다 비중을 바꾸며 사전학습했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Dynamic Loss-Based Sample Reweighting for Improved Large Language Model Pretraining</h1>
+    <p class="one">loss를 보고 샘플마다 비중을 바꾸며 사전학습했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Daouda Sow,</span> <span class="author">Herbert Woisetschläger,</span> <span class="author">Saikiran Bulusu,</span> <span class="author">Shiqiang Wang,</span> <span class="author">Hans-Arno Jacobsen,</span> <span class="author">Yingbin Liang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.06733;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사전학습은 모든 샘플을 똑같이 다뤘고, 기존 재가중은 묶음 단위라 학습 중에 변하는 개별 중요도를 반영하지 못했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>각 샘플의 loss를 보고 학습 중에 바로 가중치를 조정한다. 중복되거나 정보가 적은 데이터를 뒤로 미루는 전략을 설계하고, 수렴에 미치는 영향을 이론으로 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="367" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>70억, 14억 모델과 작은 모델, 선형 회귀에서 더 빨리 수렴하고 성능이 크게 좋아졌다. 정보 적은 데이터를 낮추는 쪽이 대체로 가장 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2501.13484/index.html">MambaQuant: Quantizing the Mamba Family with Variance Aligned Rotation Methods</a><br>회전 변환으로 분산을 맞춰 Mamba를 8비트로 양자화</li>
+<li><a href="../2502.02494/index.html">Analyzing Similarity Metrics for Data Selection for Language Model Pretraining</a><br>범용 임베딩 모델은 사전학습 데이터 선별에 잘 안 맞았다</li>
+<li><a href="../2502.06832/index.html">Optimizing Robustness and Accuracy in Mixture of Experts: A Dual-Model Approach</a><br>MoE의 약한 고리인 전문가를 보강해 적대적 견고성을 높였다</li>
+<li><a href="../2502.16927/index.html">BigMac: A Communication-Efficient Mixture-of-Experts Model Structure for Fast Training and Inference</a><br>MoE 전문가 입출구에서 차원을 줄여 통신량을 낮춘 구조</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

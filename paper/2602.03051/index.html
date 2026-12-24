@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAES-SVD: Self-Adaptive Suppression of Accumulated and Local Errors for SVD-based LLM Compression | personal_study</title>
+<meta name="description" content="layer마다 쌓이는 오차까지 보정하는 SVD 압축을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>SAES-SVD: Self-Adaptive Suppression of Accumulated and Local Errors for SVD-based LLM Compression</h1>
+    <p class="one">layer마다 쌓이는 오차까지 보정하는 SVD 압축을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xing Hu,</span> <span class="author">Dawei Yang,</span> <span class="author">Yuan Cheng,</span> <span class="author">Zhixuan Chen,</span> <span class="author">Zukang Xu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.03051;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>low-rank 압축은 보통 layer를 따로 줄여서, 생긴 오차가 뒤로 전달되며 누적되어 원래 모델과 크게 어긋난다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SAES-SVD는 각 layer의 복원 오차와 앞에서 쌓인 오차의 보상을 함께 목표로 삼아 닫힌 형태의 해를 구한다. 둘의 비중은 정해진 rank를 잘 쓰도록 자동 조절한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="613" height="528" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 LLM 구조와 과제에서 fine-tuning이나 rank 섞기 없이도 압축 뒤 성능을 꾸준히 높였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.00510/index.html">PCBSchemaGen: Reward-Guided LLM Code Synthesis for Printed Circuit Boards (PCB) Schematic Design with Structured Verification</a><br>규칙 검증기를 보상 삼아 고정된 LLM이 PCB 회로도를 생성하고 고치게 했다</li>
+<li><a href="../2602.01322/index.html">PolySAE: Modeling Feature Interactions in Sparse Autoencoders via Polynomial Decoding</a><br>SAE decoder에 곱셈 항을 넣어 feature끼리의 상호작용을 담았다</li>
+<li><a href="../2602.04428/index.html">Fine-Grained Activation Steering: Steering Less, Achieving More</a><br>block 전체 대신 유익한 차원만 골라 steering했다</li>
+<li><a href="../2602.09870/index.html">Steer2Edit: From Activation Steering to Component-Level Editing</a><br>steering vector를 진단 신호로 써서 가중치를 골라 편집했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

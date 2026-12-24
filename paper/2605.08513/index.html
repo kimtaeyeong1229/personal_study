@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Single Neuron Is Sufficient to Bypass Safety Alignment in Large Language Models | personal_study</title>
+<meta name="description" content="neuron 하나만 눌러도 LLM의 안전 거절이 뚫린다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>A Single Neuron Is Sufficient to Bypass Safety Alignment in Large Language Models</h1>
+    <p class="one">neuron 하나만 눌러도 LLM의 안전 거절이 뚫린다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hamid Kazemi,</span> <span class="author">Atoosa Chegini,</span> <span class="author">Maria Safi</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.08513;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>안전 정렬이 모델 가중치 전반에 튼튼하게 퍼져 있는지 확인할 필요가 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>해로운 지식을 말할지 막는 거절 neuron과 그 지식을 담는 개념 neuron을 구분했다. 각각 하나씩 억누르거나 키웠고, 학습이나 prompt 조작은 하지 않았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="585" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>두 계열 1.7B~70B의 일곱 모델에서, 거절 neuron 하나를 누르면 안전장치가 우회됐고 개념 neuron을 키우면 평범한 prompt에도 해로운 내용이 나왔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.07711/index.html">SimCT: Recovering Lost Supervision for Cross-Tokenizer On-Policy Distillation</a><br>tokenizer가 다른 teacher에게서 버려지던 신호를 되찾는 SimCT</li>
+<li><a href="../2605.07865/index.html">KL for a KL: On-Policy Distillation with Control Variate Baseline</a><br>token별 KL을 baseline으로 빼 on-policy distillation을 안정시켰다</li>
+<li><a href="../2605.09134/index.html">BOOSTAPR: Boosting Automated Program Repair via Execution-Grounded Reinforcement Learning with Dual Reward Models</a><br>어느 줄이 버그를 고쳤는지 가려 보상을 나눠 주는 BoostAPR</li>
+<li><a href="../2605.09253/index.html">Cornerstones or Stumbling Blocks? Deciphering the Rock Tokens in On-Policy Distillation</a><br>distillation에서 끝까지 loss가 높은 토큰은 성능에 별 쓸모가 없었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

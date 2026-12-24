@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VI-CuRL: Stabilizing Verifier-Independent RL Reasoning via Confidence-Guided Variance Reduction | personal_study</title>
+<meta name="description" content="모델의 확신도로 순서를 짜서 검증기 없는 RL을 안정시킨 VI-CuRL">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>VI-CuRL: Stabilizing Verifier-Independent RL Reasoning via Confidence-Guided Variance Reduction</h1>
+    <p class="one">모델의 확신도로 순서를 짜서 검증기 없는 RL을 안정시킨 VI-CuRL</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xin-Qiang Cai,</span> <span class="author">Masashi Sugiyama</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.12579;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>RLVR은 외부 검증기에 의존해 확장이 어렵다. 검증기를 빼면 GRPO 같은 방법은 gradient 분산이 커져 학습이 무너지곤 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>모델 자신의 확신도를 기준으로 curriculum을 만든다. 확신이 높은 표본을 먼저 써서 행동과 문제에서 오는 분산을 줄이고 편향과의 균형을 잡는다. 추정량이 점근적으로 편향이 없음도 증명했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="379" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>수학과 일반 추론 benchmark에서 검증기가 있든 없든 baseline들을 꾸준히 앞서고 학습이 안정적이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.12036/index.html">Composition-RL: Compose Your Verifiable Prompts for Reinforcement Learning of Large Language Models</a><br>너무 쉬워진 문제를 이어 붙여 RL 학습 데이터를 되살리는 Composition-RL</li>
+<li><a href="../2602.12116/index.html">P-GenRM: Personalized Generative Reward Model with Test-time User-based Scaling</a><br>사용자별 채점 기준을 만들고 비슷한 사용자를 참고하는 P-GenRM</li>
+<li><a href="../2602.12714/index.html">ADEPT: RL-Aligned Agentic Decoding of Emotion via Evidence Probing Tools — From Consensus Learning to Ambiguity-Driven Emotion Reasoning</a><br>도구로 음성 증거를 캐며 감정을 판단하는 agent, ADEPT</li>
+<li><a href="../2602.13551/index.html">Small Reward Models via Backward Inference</a><br>응답에서 지시문을 거꾸로 추측해 점수를 매기는 작은 reward model</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

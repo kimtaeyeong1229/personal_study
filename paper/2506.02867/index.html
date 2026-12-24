@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demystifying Reasoning Dynamics with Mutual Information: Thinking Tokens are Information Peaks in LLM Reasoning | personal_study</title>
+<meta name="description" content="Wait 같은 생각 토큰에서 정답 정보가 급증함을 발견">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Demystifying Reasoning Dynamics with Mutual Information: Thinking Tokens are Information Peaks in LLM Reasoning</h1>
+    <p class="one">Wait 같은 생각 토큰에서 정답 정보가 급증함을 발견</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chen Qian,</span> <span class="author">Dongrui Liu,</span> <span class="author">Haochen Wen,</span> <span class="author">Zhen Bai,</span> <span class="author">Yong Liu,</span> <span class="author">Jing Shao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.02867;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론 모델이 복잡한 문제를 잘 풀지만 내부에서 어떻게 추론하는지는 잘 모른다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>추론이 진행되는 동안 중간 표현과 정답 사이의 상호정보(서로 알려 주는 정보량)를 추적했다. 이론 분석과 함께 해당 토큰을 억제하거나 활용하는 실험을 했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="499" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>특정 단계에서 정보가 갑자기 치솟았고, 이는 Hmm, Wait, Therefore 같은 토큰과 자주 겹쳤다. 이 토큰은 성능에 중요했고, 이를 활용한 개선법 두 가지를 제안했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.23648/index.html">Continuous Chain of Thought Enables Parallel Exploration and Reasoning</a><br>연속값 토큰으로 생각하면 여러 풀이를 동시에 따라갈 수 있음</li>
+<li><a href="../2505.23653/index.html">How do Transformers Learn Implicit Reasoning?</a><br>Transformer가 암묵적 다단계 추론을 배우는 세 단계를 관찰</li>
+<li><a href="../2506.08552/index.html">Efficient Post-Training Refinement of Latent Reasoning in Large Language Models</a><br>추가 학습 뒤에 잠재 추론 임베딩을 가볍게 다듬기</li>
+<li><a href="../2506.18582/index.html">Parallel Continuous Chain-of-Thought with Jacobi Iteration</a><br>잠재 생각 토큰을 병렬로 반복 갱신해 학습 시간 절반 절약</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

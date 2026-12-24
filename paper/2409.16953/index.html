@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PASS: Path-selective State Space Model for Event-based Recognition | personal_study</title>
+<meta name="description" content="SSM으로 길이와 주파수가 다른 event camera 신호를 인식한다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>PASS: Path-selective State Space Model for Event-based Recognition</h1>
+    <p class="one">SSM으로 길이와 주파수가 다른 event camera 신호를 인식한다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jiazhou Zhou,</span> <span class="author">Kanghao Chen,</span> <span class="author">Lei Zhang,</span> <span class="author">Lin Wang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2409.16953;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>event camera 인식은 대개 고정 시간 간격으로 잘라 처리해, 다룰 수 있는 길이가 제한되고 주파수가 바뀌면 약했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>PASS는 이벤트 표현을 적응적으로 골라 훑어 고정 크기 특징으로 만들고, 새 손실로 선택의 무작위성과 중복을 줄인다. 길이에 선형인 SSM이 시간 모델링을 맡는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="348" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>공개 데이터 5개에서 기존 방법을 앞섰고, 추론 주파수가 바뀔 때 정확도 하락이 8.62%로 기준 모델의 20.69%보다 작았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2408.15881/index.html">LLaVA-MoD: Making LLaVA Tiny via MoE-Knowledge Distillation</a><br>큰 멀티모달 모델을 작은 MoE 모델로 증류한 LLaVA-MoD</li>
+<li><a href="../2409.06211/index.html">STUN: Structured-Then-Unstructured Pruning for Scalable MoE Pruning</a><br>전문가를 통째로 먼저 자르고 가중치를 자르는 STUN</li>
+<li><a href="../2409.16986/index.html">Harnessing Diversity for Important Data Selection in Pretraining Large Language Models</a><br>품질과 다양성을 함께 보고 사전학습 데이터를 고르는 Quad</li>
+<li><a href="../2410.03810/index.html">Exploring the Limitations of Mamba in COPY and CoT Reasoning</a><br>Mamba는 입력 복사와 CoT 추론에서 언제 이득이 없는지 분석</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

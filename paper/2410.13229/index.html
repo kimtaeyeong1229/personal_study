@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quamba: A Post-Training Quantization Recipe for Selective State Space Models | personal_study</title>
+<meta name="description" content="Mamba 같은 state space model을 8-bit로 양자화해 지연을 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Quamba: A Post-Training Quantization Recipe for Selective State Space Models</h1>
+    <p class="one">Mamba 같은 state space model을 8-bit로 양자화해 지연을 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hung-Yueh Chiang,</span> <span class="author">Chi-Chih Chang,</span> <span class="author">Natalia Frumkin,</span> <span class="author">Kai-Chiang Wu,</span> <span class="author">Diana Marculescu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.13229;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>SSM은 긴 문맥에 효율적이지만 기존 양자화 기법과 잘 맞지 않는다. selective scan 부분의 값이 매우 민감하고 출력에 튀는 값이 많다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>selective SSM에 들어가는 입력의 최댓값을 억눌러 정밀도를 높였다. 출력은 Hadamard 변환으로 튀는 값이 없는 공간에 옮겨 양자화하는 Quamba를 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="401" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Mamba 2.8B는 Nvidia Orin Nano 8G에서 생성 지연이 1.72배 줄었고, zero-shot 과제 평균 정확도는 0.9%만 떨어졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.12735/index.html">CREAM: Consistency Regularized Self-Rewarding Language Models</a><br>반복마다의 보상 일관성을 이용해 self-rewarding 학습을 안정화했다</li>
+<li><a href="../2410.12999/index.html">POROver: Improving Safety and Reducing Overrefusal in Large Language Models with Overgeneration and Preference Optimization</a><br>교사 모델 응답을 많이 만들고 선호 최적화해 안전성과 과잉 거절을 잡았다</li>
+<li><a href="../2410.13828/index.html">A Common Pitfall of Margin-based Language Model Alignment: Gradient Entanglement</a><br>margin 기반 정렬 손실에서 두 응답 확률이 함께 움직이는 문제를 밝혔다</li>
+<li><a href="../2410.16184/index.html">RM-Bench: Benchmarking Reward Models of Language Models with Subtlety and Style</a><br>미묘한 내용 차이와 문체 편향에 reward model이 약함을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA2: Alignment with ICL Activations improves Supervised Fine-Tuning | personal_study</title>
+<meta name="description" content="예시를 보고 풀 때의 내부 activation을 흉내 내게 해 SFT를 개선했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>IA2: Alignment with ICL Activations improves Supervised Fine-Tuning</h1>
+    <p class="one">예시를 보고 풀 때의 내부 activation을 흉내 내게 해 SFT를 개선했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Aayush Mishra,</span> <span class="author">Daniel Khashabi,</span> <span class="author">Anqi Liu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.22621;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>데이터가 적을 때는 프롬프트에 예시를 넣는 ICL이 SFT보다 잘 일반화하고 확신 정도도 정확하지만, 추론 비용이 더 든다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ICL과 SFT는 서로 다른 activation(내부 신호) 패턴을 보였다. 이에 ICL의 패턴을 SFT 모델이 따라 하게 하는 자기 증류 IA2를 만들어, SFT 전에 준비 단계로 넣었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="511" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>벤치마크 12개와 두 모델 계열에서 정확도와 확신 정도의 정확성이 크게 좋아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.21798/index.html">Evaluating and Improving Cultural Awareness of Reward Models for LLM Alignment</a><br>보상 모델의 문화 이해를 재는 벤치마크를 만들고 개선했다</li>
+<li><a href="../2509.22613/index.html">Benefits and Pitfalls of Reinforcement Learning for Language Model Planning: A Theoretical Perspective</a><br>계획 문제를 graph로 단순화해 강화학습의 장단점을 이론으로 밝혔다</li>
+<li><a href="../2509.23102/index.html">Multiplayer Nash Preference Optimization</a><br>두 명이 겨루는 Nash 정렬을 여러 명의 게임으로 넓혔다</li>
+<li><a href="../2509.23370/index.html">GRAPE: Let GRPO Supervise Query Rewriting by Ranking for Retrieval</a><br>검색 순위를 보상으로 삼아 질문을 고쳐 쓰는 LLM을 훈련했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

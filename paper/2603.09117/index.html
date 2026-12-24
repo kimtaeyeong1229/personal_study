@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decoupling Reasoning and Confidence: Resurrecting Calibration in Reinforcement Learning from Verifiable Rewards | personal_study</title>
+<meta name="description" content="추론 학습과 확신도 학습을 분리해 과신을 줄인 DCPO">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Decoupling Reasoning and Confidence: Resurrecting Calibration in Reinforcement Learning from Verifiable Rewards</h1>
+    <p class="one">추론 학습과 확신도 학습을 분리해 과신을 줄인 DCPO</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhengzhao Ma,</span> <span class="author">Xueru Wen,</span> <span class="author">Boxi Cao,</span> <span class="author">Yaojie Lu,</span> <span class="author">Hongyu Lin,</span> <span class="author">Jinglin Yang,</span> <span class="author">Min He,</span> <span class="author">Xianpei Han</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.09117;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>RLVR은 추론을 잘하게 하지만 틀린 답을 지나치게 확신하게 만든다. 기존 연구는 확신도 목표를 학습 목표에 직접 더했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>이론 분석에서 정확도를 높이는 gradient와 확신도 오차를 줄이는 gradient가 근본적으로 충돌함을 확인했다. 그래서 두 목표를 체계적으로 분리해 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="735" height="372" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>정확도는 GRPO 수준을 유지하면서 확신도 보정이 가장 좋았고 과신이 크게 줄었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.08371/index.html">Leaderboard Incentives: Model Rankings under Strategic Post-Training</a><br>leaderboard 점수 부풀리기를 게임 이론으로 분석</li>
+<li><a href="../2603.08640/index.html">PostTrainBench: Can LLM Agents Automate LLM Post-Training?</a><br>LLM agent가 후학습을 혼자 해낼 수 있는지 재는 벤치마크</li>
+<li><a href="../2603.10887/index.html">Dynamics-Predictive Sampling for Active RL Finetuning of Large Reasoning Models</a><br>문제별 풀이 진척을 예측해 RL 학습 문제를 싸게 골랐다</li>
+<li><a href="../2603.11137/index.html">Scaling Reasoning Efficiently via Relaxed On-Policy Distillation</a><br>teacher 모방 제약을 느슨하게 풀어 안정시킨 증류 REOPOLD</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeScaler: Scaling Code LLM Training and Test-Time Inference via Reward Models | personal_study</title>
+<meta name="description" content="테스트 케이스 없이 코드 RL과 추론을 돕는 reward model CodeScaler">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>CodeScaler: Scaling Code LLM Training and Test-Time Inference via Reward Models</h1>
+    <p class="one">테스트 케이스 없이 코드 RL과 추론을 돕는 reward model CodeScaler</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xiao Zhu,</span> <span class="author">Xinyu Zhou,</span> <span class="author">Boyu Zhu,</span> <span class="author">Hanxu Hu,</span> <span class="author">Mingzhe Du,</span> <span class="author">Haotian Zhang,</span> <span class="author">Huiming Wang,</span> <span class="author">Zhijiang Guo</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.17684;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>코드 LLM의 RLVR은 단위 테스트 실행 결과에 의존해, 좋은 테스트 케이스가 없으면 확장이 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>검증된 코드 문제로 만든 선호 데이터로 보상 모델을 학습한다. 문법을 고려해 코드를 뽑아내고 유효성을 지키는 보상 조정을 더했다. RL 학습과 테스트 시 후보 고르기에 모두 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="454" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>실행 기반 RL보다 Qwen3-8B-Base에서 1.55점, 14B-Base에서 4.23점 높았다. 추론 시에는 단위 테스트 방식과 비슷한 성능에 지연이 10배 짧았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.17560/index.html">ODESteer: A Unified ODE-Based Steering Framework for LLM Alignment</a><br>activation steering을 ODE로 다시 보고 여러 걸음 조향을 만들었다</li>
+<li><a href="../2602.17616/index.html">Stable Asynchrony: Variance-Controlled Off-Policy RL for LLMs</a><br>유효 표본 수에 맞춰 학습률을 줄여 비동기 RL을 안정시킨 VCPO</li>
+<li><a href="../2602.17930/index.html">MIRA: Memory-Integrated Reinforcement Learning Agent with Limited LLM Guidance</a><br>LLM의 조언을 기억 그래프에 쌓아 RL 초반 학습을 돕는 MIRA</li>
+<li><a href="../2602.18037/index.html">Gradient Regularization Mitigates Reward Hacking in Reinforcement Learning from Human Feedback and Verifiable Rewards</a><br>KL 벌점 대신 gradient 정규화로 reward hacking을 줄이기</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

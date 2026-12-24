@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QVLA: Not All Channels Are Equal in Vision-Language-Action Model&#x27;s Quantization | personal_study</title>
+<meta name="description" content="행동에 미치는 영향을 재서 채널마다 비트를 다르게 주는 QVLA">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>QVLA: Not All Channels Are Equal in Vision-Language-Action Model&#x27;s Quantization</h1>
+    <p class="one">행동에 미치는 영향을 재서 채널마다 비트를 다르게 주는 QVLA</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuhao Xu,</span> <span class="author">Yantai Yang,</span> <span class="author">Zhenyang Fan,</span> <span class="author">Yufan Liu,</span> <span class="author">Yuming Li,</span> <span class="author">Bing Li,</span> <span class="author">Zhipeng Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.03782;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM에 쓰던 균일 비트 양자화를 로봇의 VLA에 그대로 쓰면, 작은 행동 오차가 쌓여 과제를 크게 망칠 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>채널 하나를 여러 비트로 줄였을 때 최종 행동이 얼마나 달라지는지 직접 재고, 그 중요도로 비트를 전체 최적화해 배분한다. 0비트는 곧 가지치기가 된다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="402" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LIBERO에서 OpenVLA-OFT가 VRAM 29.2%만 쓰고 원래 성능의 98.9%를 유지하며 1.49배 빨라졌고, SmoothQuant보다 22.6% 좋았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2512.00903/index.html">SwiftVLA: Unlocking Spatiotemporal Dynamics for Lightweight VLA Models at Minimal Overhead</a><br>작은 VLA에 시공간 이해를 더하고 추론 때는 4D 가지를 떼기</li>
+<li><a href="../2601.09708/index.html">Fast-ThinkAct: Efficient Vision-Language-Action Reasoning via Verbalizable Latent Planning</a><br>긴 추론 글 대신 압축된 잠재 추론으로 VLA를 빠르게</li>
+<li><a href="../2602.12322/index.html">ForeAct: Steering Your VLA with Efficient Visual Foresight Planning</a><br>상상한 미래 화면과 하위 작업 설명으로 VLA를 안내</li>
+<li><a href="../2602.20200/index.html">Global Prior Meets Local Consistency: Dual-Memory Augmented Vision-Language-Action Model for Efficient Robotic Manipulation</a><br>과거 궤적 기억 두 가지로 빠르고 일관된 로봇 행동 생성</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

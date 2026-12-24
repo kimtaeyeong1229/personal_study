@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DartQuant: Efficient Rotational Distribution Calibration for LLM Quantization | personal_study</title>
+<meta name="description" content="회전 뒤 활성값 분포를 제약해 양자화용 회전 보정을 빠르게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>DartQuant: Efficient Rotational Distribution Calibration for LLM Quantization</h1>
+    <p class="one">회전 뒤 활성값 분포를 제약해 양자화용 회전 보정을 빠르게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuantian Shao,</span> <span class="author">Yuanteng Chen,</span> <span class="author">Peisong Wang,</span> <span class="author">Jianlin Yu,</span> <span class="author">Jing Lin,</span> <span class="author">Yiwu Yao,</span> <span class="author">Zhihui Wei,</span> <span class="author">Jian Cheng</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2511.04063;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>가중치를 회전시키면 튀는 값이 완만해져 양자화가 좋아진다. 하지만 회전 행렬을 처음부터 끝까지 최적화하면 비용이 크고 과적합하기 쉽다. 작은 장비에서는 큰 모델에 쓰기 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DartQuant는 회전 뒤 활성값의 분포를 제약해 최적화를 단순하게 만들고 과제별 손실에 덜 기댄다. 비싼 교대 최적화는 QR-Orth 방식으로 바꿨다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>70B 모델에서 기존보다 47배 빠르고 메모리를 10배 아꼈으며, 3090 GPU 한 장으로 70B 회전 보정을 처음 해냈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.26441/index.html">A-TPT: Angular Diversity Calibration Properties for Test-Time Prompt Tuning of Vision-Language Models</a><br>글 특징 벡터의 각도를 고르게 벌려 VLM 확신도 보정</li>
+<li><a href="../2511.00280/index.html">Calibration Across Layers: Understanding Calibration Evolution in LLMs</a><br>LLM의 확신도가 층을 지나며 어떻게 보정되는지 추적했다</li>
+<li><a href="../2511.04869/index.html">Trained on Tokens, Calibrated on Concepts: The Emergence of Semantic Calibration in LLMs</a><br>토큰만 맞히도록 배운 LLM이 뜻 단위 확신도도 잘 맞는 이유</li>
+<li><a href="../2511.07483/index.html">Beyond Correctness: Confidence-Aware Reward Modeling for Enhancing Large Language Model Reasoning</a><br>맞아도 확신이 낮으면 감점하는 보상 모델로 STEM 추론을 키웠다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

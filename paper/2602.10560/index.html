@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When to Memorize and When to Stop: Gated Recurrent Memory for Long-Context Reasoning | personal_study</title>
+<meta name="description" content="언제 기억하고 언제 멈출지 게이트로 정하는 긴 문맥 읽기">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>When to Memorize and When to Stop: Gated Recurrent Memory for Long-Context Reasoning</h1>
+    <p class="one">언제 기억하고 언제 멈출지 게이트로 정하는 긴 문맥 읽기</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Leheng Sheng,</span> <span class="author">Yongtao Zhang,</span> <span class="author">Wenchang Ma,</span> <span class="author">Yaorui Shi,</span> <span class="author">Ting Huang,</span> <span class="author">Xiang Wang,</span> <span class="author">An Zhang,</span> <span class="author">Ke Shen</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.10560;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>긴 글을 조각별로 읽으며 요약 메모를 갱신하는 방식은 근거 없는 조각에도 갱신해 메모가 불고, 근거를 다 모아도 멈추지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>GRU-Mem은 글로 조절하는 갱신 게이트와 종료 게이트를 둔다. 올바르게 갱신하고 멈추면 보상을 주는 강화학습으로 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="346" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>긴 문맥 추론 과제에서 기존 MemAgent보다 대체로 나았고 추론 속도는 최대 400% 빨라졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.10229/index.html">Latent Thoughts Tuning: Bridging Context and Reasoning with Fused Information in Latent Tokens</a><br>문맥 상태와 어휘 의미를 섞어 잠재 생각을 구성</li>
+<li><a href="../2602.10520/index.html">Prioritize the Process, Not Just the Outcome: Rewarding Latent Thought Trajectories Improves Reasoning in Looped Language Models</a><br>반복 언어 모델의 추론 궤적 전체에 보상을 나눠 강화학습</li>
+<li><a href="../2602.11451/index.html">LoopFormer: Elastic-Depth Looped Transformers for Latent Reasoning via Shortcut Modulation</a><br>반복 횟수를 바꿔 가며 써도 되는 반복 Transformer</li>
+<li><a href="../2602.11698/index.html">SpiralFormer: Looped Transformers Can Learn Hierarchical Dependencies via Multi-Resolution Recursion</a><br>해상도를 바꿔 가며 반복하는 Transformer로 효율 향상</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balancing Signal and Variance: Adaptive Offline RL Post-Training for VLA Flow Models | personal_study</title>
+<meta name="description" content="flow 방식 VLA 모델을 offline 강화학습으로 안정적으로 다듬었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Balancing Signal and Variance: Adaptive Offline RL Post-Training for VLA Flow Models</h1>
+    <p class="one">flow 방식 VLA 모델을 offline 강화학습으로 안정적으로 다듬었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hongyin Zhang,</span> <span class="author">Shiyuan Zhang,</span> <span class="author">Junxi Jin,</span> <span class="author">Qixin Zeng,</span> <span class="author">Yifan Qiao,</span> <span class="author">Hongchao Lu,</span> <span class="author">Donglin Wang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.04063;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>flow matching 기반 VLA(영상과 말을 받아 로봇 동작을 내는 모델)는 어려운 과제에서 동작이 정확하지 않았다. 모방학습만으로는 데이터 품질 차이를 깊이 반영하기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>VLA flow 모델용 offline RL(모아 둔 데이터만으로 하는 강화학습) 목표를 이론적으로 세웠다. ARFM은 loss에 곱하는 계수를 자동 조절해, 좋은 동작을 더 강조하는 효과와 gradient가 흔들리는 정도 사이의 균형을 맞춘다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="749" height="815" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>시뮬레이션과 실제 로봇 실험에서 일반화, 강건성, 소량 학습, 연속 학습 성능이 좋았다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.03646/index.html">Emergent Hierarchical Reasoning in LLMs through Reinforcement Learning</a><br>추론 학습이 실행에서 계획으로 옮겨 감을 보고 계획 token에 집중했다</li>
+<li><a href="../2509.03817/index.html">Learning to Deliberate: Meta-policy Collaboration for Agentic LLMs with Multi-agent Reinforcement Learning</a><br>각 agent가 버틸지 고칠지 물러설지를 강화학습으로 정하게 했다</li>
+<li><a href="../2509.04784/index.html">Post-training Large Language Models for Diverse High-Quality Responses</a><br>답 묶음의 의미 다양성을 보상에 넣어 품질을 지키며 다양하게 했다</li>
+<li><a href="../2509.05367/index.html">Between a Rock and a Hard Place: The Tension Between Ethical Reasoning and Safety Alignment in LLMs</a><br>윤리적 딜레마를 앞세운 공격의 허점을 보이고 방어법을 냈다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

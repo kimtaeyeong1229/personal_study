@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InfiFPO: Implicit Model Fusion via Preference Optimization in Large Language Models | personal_study</title>
+<meta name="description" content="여러 모델의 확률 정보를 합쳐 DPO의 기준 모델로 쓰는 InfiFPO">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>InfiFPO: Implicit Model Fusion via Preference Optimization in Large Language Models</h1>
+    <p class="one">여러 모델의 확률 정보를 합쳐 DPO의 기준 모델로 쓰는 InfiFPO</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yanggan Gu,</span> <span class="author">Yuanyi Wang,</span> <span class="author">Zhaoyi Yan,</span> <span class="author">Yiming Zhang,</span> <span class="author">Qi Zhou,</span> <span class="author">Fei Wu,</span> <span class="author">Hongxia Yang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.13878;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>여러 LLM의 강점을 합치는 model fusion은 지도 미세조정에 치우쳐 있다. 선호 정렬 단계의 기존 방법은 원본 모델의 답만 쓰고 확률 정보는 버린다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DPO의 reference model을 여러 원본 모델의 확률을 문장 단위로 합친 모델로 바꾼다. 어휘 맞추기 문제를 피하면서 확률 정보를 살리며, probability clipping과 max-margin 병합 전략을 더했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Phi-4를 중심 모델로 썼을 때 11개 벤치마크 평균이 79.95에서 83.33으로 올랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.12843/index.html">Bias Fitting to Mitigate Length Bias of Reward Model in RLHF</a><br>길이와 보상의 관계를 따로 학습해 reward model의 길이 편향을 뺐다</li>
+<li><a href="../2505.12929/index.html">Do Not Let Low-Probability Tokens Over-Dominate in RL for LLMs</a><br>확률 낮은 토큰이 RL 업데이트를 좌우하는 문제를 줄였다</li>
+<li><a href="../2505.14140/index.html">RL of Thoughts: Navigating LLM Reasoning with Inference-time Reinforcement Learning</a><br>작은 RL 조종 모델이 문제에 맞춰 추론 구조를 조립했다</li>
+<li><a href="../2505.14810/index.html">Scaling Reasoning, Losing Control: Evaluating Instruction Following in Large Reasoning Models</a><br>추론이 강해질수록 지시를 덜 따르는 경향을 MathIF로 확인했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dita: Scaling Diffusion Transformer for Generalist Vision-Language-Action Policy | personal_study</title>
+<meta name="description" content="Diffusion Transformer가 연속 행동을 직접 denoising하는 범용 정책을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Dita: Scaling Diffusion Transformer for Generalist Vision-Language-Action Policy</h1>
+    <p class="one">Diffusion Transformer가 연속 행동을 직접 denoising하는 범용 정책을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhi Hou,</span> <span class="author">Tianyi Zhang,</span> <span class="author">Yuwen Xiong,</span> <span class="author">Haonan Duan,</span> <span class="author">Hengjun Pu,</span> <span class="author">Ronglei Tong,</span> <span class="author">Chengyang Zhao,</span> <span class="author">Xizhou Zhu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICCV 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2503.19757;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>작은 action head로 행동을 내는 VLA는 로봇마다 다른 행동 공간에 적응하기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Dita는 Transformer 자체가 행동 sequence의 노이즈를 걷어 낸다. 압축한 embedding 대신 과거 관찰의 시각 token을 그대로 맥락에 넣어 정밀하게 맞춘다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="615" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>시뮬레이션에서 최고 수준이거나 비슷했고, 3인칭 카메라만으로 10번 시연 fine-tuning해 실제의 변화와 긴 과제에 적응했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2503.02881/index.html">Reactive Diffusion Policy: Slow-Fast Visual-Tactile Policy Learning for Contact-Rich Manipulation</a><br>느린 계획과 빠른 촉각 반응을 나눈 diffusion 정책을 만들었다</li>
+<li><a href="../2503.13446/index.html">MoManipVLA: Transferring Vision-language-action Models for General Mobile Manipulation</a><br>고정형 VLA를 이동 로봇에 옮겨 쓰는 방법을 만들었다</li>
+<li><a href="../2503.24278/index.html">AutoEval: Autonomous Evaluation of Generalist Robot Manipulation Policies in the Real World</a><br>사람 손 없이 실제 로봇 정책을 밤낮으로 평가하는 시스템을 만들었다</li>
+<li><a href="../2505.16278/index.html">DriveMoE: Mixture-of-Experts for Vision-Language-Action Model in End-to-End Autonomous Driving</a><br>시각과 행동 모두에 전문가 모듈을 두어 자율주행 VLA를 개선했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Selection for Language Models via Importance Resampling | personal_study</title>
+<meta name="description" content="importance resampling으로 사전학습 데이터를 골랐다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Data Selection for Language Models via Importance Resampling</h1>
+    <p class="one">importance resampling으로 사전학습 데이터를 골랐다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sang Michael Xie,</span> <span class="author">Shibani Santurkar,</span> <span class="author">Tengyu Ma,</span> <span class="author">Percy Liang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2302.03169;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>원하는 분야에 맞는 사전학습 데이터를 거대한 원시 자료에서 고르는 일은 단순 규칙이나 전문가 손에 맡겨져 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DSIR은 hashed n-gram 특징이라는 낮은 차원에서 목표 분포에 가까운 정도를 가중치로 추정하고, 그에 따라 다시 뽑는다. Pile에서 1억 개 문서를 4.5시간에 고른다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="491" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>특정 분야에서는 전문가 선별과 비슷했고, 범용 모델에서는 무작위나 규칙 선별보다 GLUE가 2~2.5% 올랐다. 데이터와 목표의 가까움은 성능과 상관 0.82를 보였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2612.19608/index.html">Nex N3-266B-Base Technical Report: Scaling Human Supervision to the Full Pre-training Corpus</a><br>데이터 파이프라인마다 사람의 품질 기준과 에이전트 검증을 넣어 266B 기본 모델을 학습했다.</li>
+<li><a href="../2612.24263/index.html">Bienenelfe-Mini: A Small Open-Weight Mixture-of-Experts Model</a><br>활성 파라미터 0.65B의 작은 영어 독일어 MoE 모델을 만들고 모든 단계를 공개했다.</li>
+<li><a href="../2303.01610/index.html">Sparse MoE as the New Dropout: Scaling Dense and Self-Slimmable Transformers</a><br>고정된 무작위 router로 전문가를 늘려 가는 SMoE-Dropout</li>
+<li><a href="../2305.02564/index.html">RetroMAE-2: Duplex Masked Auto-Encoder For Pre-Training Retrieval-Oriented Language Models</a><br>[CLS] 말고 모든 토큰 임베딩을 함께 학습한 검색용 모델</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

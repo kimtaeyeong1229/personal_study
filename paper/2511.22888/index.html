@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adversarial Training for Process Reward Models | personal_study</title>
+<meta name="description" content="오류를 만드는 모델과 잡는 모델을 겨루게 해 과정 보상 모델을 키웠다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Adversarial Training for Process Reward Models</h1>
+    <p class="one">오류를 만드는 모델과 잡는 모델을 겨루게 해 과정 보상 모델을 키웠다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Gurusha Juneja,</span> <span class="author">Deepak Nathani,</span> <span class="author">William Yang Wang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2511.22888;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>과정 보상 모델은 단계별 사람 주석이 비싸고, 고정된 학습 데이터로는 새로운 오류에 약하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>APRM에서는 생성기가 보상 모델을 속일 추론 오류를 만들고, 보상 모델은 이를 잡아내며 함께 배운다. 반례가 점점 어려워지며 단계별 라벨이 필요 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="525" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>수학 추론에서 가장 강한 과정 보상 모델 기준보다 풀이 정확도가 평균 3.4 pp, 분포 밖 과제에서는 5.3 pp 높았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2511.19895/index.html">RPM-MCTS: Knowledge-Retrieval as Process Reward Model with Monte Carlo Tree Search for Code Generation</a><br>지식 검색을 과정 보상으로 써 코드 생성 tree 탐색을 개선했다</li>
+<li><a href="../2511.20468/index.html">DRAFT-RL: Multi-Agent Chain-of-Draft Reasoning for Reinforcement Learning-Enhanced LLMs</a><br>agent마다 초안을 여러 개 쓰고 서로 평가하며 강화학습하게 했다</li>
+<li><a href="../2512.00920/index.html">Reward Auditor: Inference on Reward Modeling Suitability in Real-World Perturbed Scenarios</a><br>보상 모델이 특정 현실 상황에서 무너지는지 통계로 감사했다</li>
+<li><a href="../2512.02633/index.html">Zero-Shot Instruction Following in RL via Structured LTL Representations</a><br>논리식 지시를 graph로 표현해 처음 보는 지시도 따르게 했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

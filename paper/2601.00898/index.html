@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dichotomous Diffusion Policy Optimization | personal_study</title>
+<meta name="description" content="보상을 좇는 정책과 피하는 정책을 나눠 배워 diffusion policy를 안정적으로 최적화했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Dichotomous Diffusion Policy Optimization</h1>
+    <p class="one">보상을 좇는 정책과 피하는 정책을 나눠 배워 diffusion policy를 안정적으로 최적화했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ruiming Liang,</span> <span class="author">Yinan Zheng,</span> <span class="author">Kexin Zheng,</span> <span class="author">Tianyi Tan,</span> <span class="author">Jianxiong Li,</span> <span class="author">Liyuan Mao,</span> <span class="author">Zhihao Wang,</span> <span class="author">Guang Chen</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2601.00898;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>큰 diffusion policy의 강화학습은 value를 직접 키우면 불안정하고, Gaussian 근사를 쓰면 아주 작은 denoising step이 많이 필요해 비싸다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DIPOLE은 최적 정책을 보상을 최대화하는 쪽과 최소화하는 쪽 둘로 분해해 각각 안정적으로 배운다. 추론 때 두 score를 선형 결합해 얼마나 욕심낼지 조절한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="459" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>ExORL과 OGBench에서 효과를 확인했고, 자율주행 VLA에도 적용해 NAVSIM에서 평가하며 가능성을 보였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2512.22539/index.html">VLA-Arena: An Open-Source Framework for Benchmarking Vision-Language-Action Models</a><br>과제 구조, 지시문, 화면을 따로 바꿔 VLA의 한계를 재는 벤치마크를 만들었다</li>
+<li><a href="../2512.24426/index.html">Counterfactual VLA: Self-Reflective Vision-Language-Action Model with Adaptive Reasoning</a><br>행동 전에 결과를 가정해 보고 계획을 고치는 주행 VLA를 만들었다</li>
+<li><a href="../2601.03309/index.html">VLM4VLA: Revisiting Vision-Language-Models in Vision-Language-Action Models</a><br>VLM 자체의 실력은 VLA 성능을 잘 예측하지 못했다</li>
+<li><a href="../2601.08325/index.html">ActiveVLA: Injecting Active Perception into Vision-Language-Action Models for Precise 3D Robotic Manipulation</a><br>중요한 곳을 찾아 시점을 고르고 확대하는 VLA를 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

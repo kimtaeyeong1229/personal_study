@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLIPure: Purification in Latent Space via CLIP for Adversarially Robust Zero-Shot Classification | personal_study</title>
+<meta name="description" content="CLIP의 잠재 공간에서 공격 노이즈를 씻어 내는 CLIPure">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>CLIPure: Purification in Latent Space via CLIP for Adversarially Robust Zero-Shot Classification</h1>
+    <p class="one">CLIP의 잠재 공간에서 공격 노이즈를 씻어 내는 CLIPure</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Mingkun Zhang,</span> <span class="author">Keping Bi,</span> <span class="author">Wei Chen,</span> <span class="author">Jiafeng Guo,</span> <span class="author">Xueqi Cheng</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.18176;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>학습 없이 분류하는 CLIP을 적대적 공격(눈에 안 띄는 교란)에 강하게 만들려 한다. 특정 공격으로 미리 훈련하지 않는 정화 방식은 예상 밖 공격에도 대응할 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>공격과 정화 과정을 확률 미분방정식으로 분석해, CLIP의 다중 모달 잠재 벡터를 정화하는 방법을 끌어냈다. 생성 모델 DiffusionPrior를 쓰는 판과, &#x27;a photo of a.&#x27; 임베딩과의 코사인 유사도만 쓰는 가벼운 판이 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="541" height="612" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>이전 최고 대비 방어 성능이 CIFAR10에서 71.7%에서 91.1%로, ImageNet에서 59.6%에서 72.6%로 올랐고, 13개 데이터 평균은 상대적으로 108% 개선됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.14074/index.html">Investigating Non-Transitivity in LLM-as-a-Judge</a><br>LLM 심판의 선호가 물고 물려 순위가 기준 모델에 좌우됨을 보였다</li>
+<li><a href="../2502.14634/index.html">CER: Confidence Enhanced Reasoning in LLMs</a><br>중간 단계의 확신도를 반영해 여러 추론 답을 합쳐 정확도를 높였다</li>
+<li><a href="../2502.18782/index.html">Active Few-Shot Learning for Text Classification</a><br>능동학습으로 few-shot 학습에 넣을 예시를 잘 골랐다</li>
+<li><a href="../2502.18878/index.html">Learning to Generate Structured Output with Schema Reinforcement Learning</a><br>스키마에 맞는 JSON 생성 능력을 재고 강화학습으로 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

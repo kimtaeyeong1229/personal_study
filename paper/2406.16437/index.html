@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theory on Mixture-of-Experts in Continual Learning | personal_study</title>
+<meta name="description" content="MoE가 연속 학습의 망각을 줄이는 원리를 선형 회귀로 분석">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Theory on Mixture-of-Experts in Continual Learning</h1>
+    <p class="one">MoE가 연속 학습의 망각을 줄이는 원리를 선형 회귀로 분석</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hongbo Li,</span> <span class="author">Sen Lin,</span> <span class="author">Lingjie Duan,</span> <span class="author">Yingbin Liang,</span> <span class="author">Ness B. Shroff</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.16437;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE는 연속 학습의 망각을 잘 줄인다고 알려졌지만 이론 분석이 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>파라미터가 많은 선형 회귀 과제들을 차례로 배우는 상황에서, 망각과 일반화 오차의 식을 구하고 심층망 실험으로 넓혔다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="901" height="275" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>전문가들이 과제별로 특화되고 router가 잘 고르면 단일 모델보다 낫다. 수렴하려면 충분히 학습한 뒤 gating 갱신을 멈춰야 하며, 전문가를 늘리면 더 오래 걸리고 꼭 좋아지지는 않는다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.05427/index.html">Decision Mamba: A Multi-Grained State Space Model with Self-Evolution Regularization for Offline RL</a><br>세밀한 SSM과 점진 정규화를 더한 offline RL용 Decision Mamba</li>
+<li><a href="../2406.05532/index.html">Exploring Adversarial Robustness of Deep State Space Models</a><br>SSM은 적대적 학습의 효과를 보기 어려운 이유를 분석했다</li>
+<li><a href="../2407.02490/index.html">MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention</a><br>attention의 패턴을 이용해 긴 입력의 prefilling을 최대 10배 빠르게</li>
+<li><a href="../2407.13623/index.html">Scaling Laws with Vocabulary: Larger Models Deserve Larger Vocabularies</a><br>큰 모델일수록 더 큰 어휘가 유리하다는 scaling law</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

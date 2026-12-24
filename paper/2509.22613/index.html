@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benefits and Pitfalls of Reinforcement Learning for Language Model Planning: A Theoretical Perspective | personal_study</title>
+<meta name="description" content="계획 문제를 graph로 단순화해 강화학습의 장단점을 이론으로 밝혔다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Benefits and Pitfalls of Reinforcement Learning for Language Model Planning: A Theoretical Perspective</h1>
+    <p class="one">계획 문제를 graph로 단순화해 강화학습의 장단점을 이론으로 밝혔다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Siwei Wang,</span> <span class="author">Yifei Shen,</span> <span class="author">Haoran Sun,</span> <span class="author">Shi Feng,</span> <span class="author">Shang-Hua Teng,</span> <span class="author">Li Dong,</span> <span class="author">Yaru Hao,</span> <span class="author">Wei Chen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.22613;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>강화학습이 LLM의 계획 능력을 높이는 것은 보였지만 왜 그런지 이론은 부족했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>계획을 graph 위의 문제로 간단히 만든 뒤 policy gradient와 Q-learning을 분석했다. 그리고 실제 벤치마크 Blocksworld에서 같은 현상이 나오는지 확인했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="419" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>SFT는 함께 자주 나온 것에 기대는 가짜 해법을 배울 수 있고, 강화학습은 탐색 덕에 올바른 계획을 익혔다. policy gradient는 다양성이 줄지만 Q-learning은 유지했고, 대신 보상을 잘 설계해야 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.21500/index.html">Chasing the Tail: Effective Rubric-based Reward Modeling for Large Language Model Post-Training</a><br>좋은 답과 아주 좋은 답을 가르는 채점 기준표로 보상 해킹을 줄였다</li>
+<li><a href="../2509.21798/index.html">Evaluating and Improving Cultural Awareness of Reward Models for LLM Alignment</a><br>보상 모델의 문화 이해를 재는 벤치마크를 만들고 개선했다</li>
+<li><a href="../2509.22621/index.html">IA2: Alignment with ICL Activations improves Supervised Fine-Tuning</a><br>예시를 보고 풀 때의 내부 activation을 흉내 내게 해 SFT를 개선했다</li>
+<li><a href="../2509.23102/index.html">Multiplayer Nash Preference Optimization</a><br>두 명이 겨루는 Nash 정렬을 여러 명의 게임으로 넓혔다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

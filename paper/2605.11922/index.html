@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StepCodeReasoner: Aligning Code Reasoning with Stepwise Execution Traces via Reinforcement Learning | personal_study</title>
+<meta name="description" content="코드 실행의 중간 상태까지 맞히게 RL로 학습한 StepCodeReasoner">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>StepCodeReasoner: Aligning Code Reasoning with Stepwise Execution Traces via Reinforcement Learning</h1>
+    <p class="one">코드 실행의 중간 상태까지 맞히게 RL로 학습한 StepCodeReasoner</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hao Wang,</span> <span class="author">Rui Li,</span> <span class="author">Lei Sha,</span> <span class="author">Jie M. Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.11922;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>코드 추론 학습은 최종 출력만 지도해, 엉터리 추론으로 정답을 맞히는 reward hacking이 생긴다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>코드에 print 지점을 자동으로 넣어 단계마다 실행 상태를 예측하게 한다. 경로끼리 비교하고, 경로 안에서는 뒤 정확도에 미치는 영향에 따라 중간 단계를 보상한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="666" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>7B 모델이 CRUXEval 91.1%, LiveCodeBench 86.5%로 CodeReasoner-7B(86.0%, 77.7%)와 GPT-4o(85.6%, 75.1%)를 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.11609/index.html">Anti-Self-Distillation for Reasoning RL via Pointwise Mutual Information</a><br>자기 증류를 거꾸로 뒤집어 수학 추론을 빠르게 학습한 AntiSD</li>
+<li><a href="../2605.11739/index.html">Learning to Foresee: Unveiling the Unlocking Efficiency of On-Policy Distillation</a><br>on-policy 증류가 효율적인 것은 최종 방향을 일찍 잡기 때문</li>
+<li><a href="../2605.12112/index.html">When Policy Entropy Constraint Fails: Preserving Diversity in Flow-based RLHF via Perceptual Entropy</a><br>flow 모델의 다양성 붕괴를 지각 공간의 entropy로 막기</li>
+<li><a href="../2605.12288/index.html">TokenRatio: Principled Token-Level Preference Optimization via Ratio Matching</a><br>token 단위 선호 모델을 세워 밀도비로 맞추는 TBPO</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

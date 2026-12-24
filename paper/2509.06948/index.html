@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Two-Stage Training: Cooperative SFT and RL for LLM Reasoning | personal_study</title>
+<meta name="description" content="SFT가 RL에 도움 되는 지식만 골라 넘기도록 두 학습을 협력시켰다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Beyond Two-Stage Training: Cooperative SFT and RL for LLM Reasoning</h1>
+    <p class="one">SFT가 RL에 도움 되는 지식만 골라 넘기도록 두 학습을 협력시켰다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Liang Chen,</span> <span class="author">Xueting Han,</span> <span class="author">Li Shen,</span> <span class="author">Jing Bai,</span> <span class="author">Kam-Fai Wong</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.06948;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론 능력을 키우려고 SFT와 RLVR(정답 검증 보상 강화학습)을 한 단계로 섞는 시도가 있었다. 하지만 SFT 업데이트가 항상 보상을 높이는 것은 아니었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>BRIDGE는 두 업데이트를 번갈아 한다. 본 모델은 SFT와 RL의 gradient를 합쳐 고치고, 작은 LoRA adapter는 RL만 할 때보다 둘을 함께 할 때 보상이 얼마나 더 큰지를 키우는 쪽으로 두 목표를 조율한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="321" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>수학 벤치마크 다섯 개에서 두 단계 학습과 단순 혼합 등을 평균 3점 넘게 앞섰고 학습도 더 안정적이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.05367/index.html">Between a Rock and a Hard Place: The Tension Between Ethical Reasoning and Safety Alignment in LLMs</a><br>윤리적 딜레마를 앞세운 공격의 허점을 보이고 방어법을 냈다</li>
+<li><a href="../2509.06493/index.html">Scaling up Multi-Turn Off-Policy RL and Multi-Agent Tree Search for LLM Step-Provers</a><br>장기 RL과 계획자 기반 다중 agent 탐색으로 정리 증명을 확장했다</li>
+<li><a href="../2509.08105/index.html">MERLIN: Multi-Stage Curriculum Alignment for Multilingual Encoder-LLM Integration in Cross-Lingual Reasoning</a><br>커리큘럼 학습과 작은 가중치 조정으로 저자원 언어 추론을 높였다</li>
+<li><a href="../2509.08500/index.html">TCPO: Thought-Centric Preference Optimization for Effective Embodied Decision-making</a><br>행동뿐 아니라 생각 단계에도 선호를 매겨 로봇식 의사결정을 학습했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeCO: Zero-Communication Overhead Sequence Parallelism for Linear Attention | personal_study</title>
+<meta name="description" content="통신 부담을 거의 없앤 linear attention의 순서 방향 병렬화">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>ZeCO: Zero-Communication Overhead Sequence Parallelism for Linear Attention</h1>
+    <p class="one">통신 부담을 거의 없앤 linear attention의 순서 방향 병렬화</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuhong Chou,</span> <span class="author">Zehao Liu,</span> <span class="author">Ruijie Zhu,</span> <span class="author">Xinyi Wan,</span> <span class="author">Tianjian Li,</span> <span class="author">Congying Chu,</span> <span class="author">Qian Liu,</span> <span class="author">Jibin Wu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2507.01004;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>linear attention은 긴 입력에 유리하지만, 긴 입력을 여러 장치에 나눠 학습하면 장치 간 통신이 가장 큰 병목이 된다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ZeCO는 All-Scan이라는 새 집합 통신 연산을 쓴다. 각 장치가 자기 구간을 시작하는 데 필요한 상태만 최소한의 통신으로 정확히 받게 하며, 추가 시간과 공간이 무시할 만함을 증명했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="493" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>장치 64대로 1M 길이를 학습하는 시간이 장치 1대로 16k를 학습하는 시간과 비슷했다. GPU 256대, 8M 길이에서는 기존 최고 방법보다 60% 빨랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.23266/index.html">Sub-MoE: Efficient Mixture-of-Expert LLMs Compression via Subspace Expert Merging</a><br>전문가를 공통 부분공간에서 합쳐 MoE를 압축</li>
+<li><a href="../2507.00449/index.html">Overcoming Long Context Limitations of State Space Models via Context Dependent Sparse Attention</a><br>SSM에 문맥 의존 희소 attention을 더해 긴 문맥 한계 극복</li>
+<li><a href="../2507.10792/index.html">A Generalizable Physics-Enhanced State Space Model for Long-Term Dynamics Forecasting in Complex Environments</a><br>일부만 아는 물리 법칙을 SSM에 넣어 장기 예측 개선</li>
+<li><a href="../2507.17702/index.html">Towards Greater Leverage: Scaling Laws for Efficient Mixture-of-Experts Language Models</a><br>MoE가 dense 대비 얼마나 이득인지 예측하는 규모 법칙</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

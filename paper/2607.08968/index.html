@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every Sample Counts: Supervised Fine-Tuning of Language Models with Pointwise Constraints | personal_study</title>
+<meta name="description" content="평균이 아니라 표본 하나하나에 제약을 거는 fine-tuning을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Every Sample Counts: Supervised Fine-Tuning of Language Models with Pointwise Constraints</h1>
+    <p class="one">평균이 아니라 표본 하나하나에 제약을 거는 fine-tuning을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ignacio Hounie et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2607.08968;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>기존 제약 정렬은 평균으로만 제약을 지켜, 어떤 입력이나 사용자는 훨씬 불리할 수 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>평균 손실을 줄이면서 표본마다 제약을 건다. 지나치게 빡빡한 제약과 이상치를 위해 표본별 완화 폭을 함께 배우고, augmented Lagrangian 방법으로 최적화한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="364" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>지시 따르기의 안전, function calling의 선호, 재순위의 길이 제약에서 심한 위반이 줄었고 성능은 대체로 유지됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2607.03248/index.html">Unbiased Alignment for Large Language Models with Noisy Preferences</a><br>선호 데이터의 잡음을 손실 함수에서 수학적으로 바로잡았다</li>
+<li><a href="../2607.07646/index.html">How New Reasoning Strategies Emerge in RL Post-Training: A Controlled Study</a><br>RL이 작은 추론 동작을 묶어 새 풀이 전략을 만드는 과정을 관찰했다</li>
+<li><a href="../2607.09153/index.html">KV-PRM: Efficient Process Reward Modeling via KV-Cache Transfer for Multi-Agent Test-Time Scaling</a><br>생성 때 생긴 KV cache를 읽어 단계 채점을 싸게 했다</li>
+<li><a href="../2607.10474/index.html">Reinforcement Learning with Verifiable Physics: Post-training LLMs with Continuous Rewards</a><br>물리 정확도를 연속 보상으로 써 PDE solver 코드를 학습했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

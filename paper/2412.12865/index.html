@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preference-Oriented Supervised Fine-Tuning: Favoring Target Model over Aligned Large Language Models | personal_study</title>
+<meta name="description" content="정렬된 LLM보다 학습 모델이 더 높은 확률을 내게 해 SFT를 보강했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Preference-Oriented Supervised Fine-Tuning: Favoring Target Model over Aligned Large Language Models</h1>
+    <p class="one">정렬된 LLM보다 학습 모델이 더 높은 확률을 내게 해 SFT를 보강했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuchen Fan,</span> <span class="author">Yuzhong Hong,</span> <span class="author">Qiushi Wang,</span> <span class="author">Junwei Bao,</span> <span class="author">Hongfei Jiang,</span> <span class="author">Yang Song</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2412.12865;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>SFT에는 질 좋은 지시와 응답 쌍이 많이 필요하지만, 흔히 쓰는 데이터는 품질을 보장하기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>PoFT는 같은 데이터에 대해 학습 중인 모델이 이미 정렬된 LLM보다 높은 확률을 예측하도록 선호 조건을 건다. 정렬된 LLM이 매긴 확률이 데이터 품질 정보 구실을 한다. 이 평가 정보가 학습에 함께 반영된다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="746" height="599" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 데이터와 base 모델에서 SFT보다 안정적으로 나았다. 데이터 거르기나 뒤이은 DPO와 함께 쓰면 더 좋아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2412.11120/index.html">Latent Reward: LLM-Empowered Credit Assignment in Episodic Reinforcement Learning</a><br>LLM이 만든 코드로 다면 보상을 뽑아 강화학습의 공 배분을 개선했다</li>
+<li><a href="../2412.12497/index.html">NLSR: Neuron-Level Safety Realignment of Large Language Models Against Harmful Fine-Tuning</a><br>손상된 안전 neuron만 옮겨 심어 학습 없이 안전성을 되살렸다</li>
+<li><a href="../2412.13337/index.html">Unveiling the Secret Recipe: A Guide For Supervised Fine-Tuning Small LLMs</a><br>작은 LLM의 SFT 설정을 폭넓게 실험해 실용 지침을 정리했다</li>
+<li><a href="../2412.14510/index.html">PA-RAG: RAG Alignment via Multi-Perspective Preference Optimization</a><br>RAG 생성기를 여러 선호 관점에서 함께 정렬했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

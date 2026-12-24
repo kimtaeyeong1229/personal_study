@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parallel Test-Time Scaling for Latent Reasoning Models | personal_study</title>
+<meta name="description" content="잠재 추론 모델도 여러 경로를 뽑아 고를 수 있게 하기">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Parallel Test-Time Scaling for Latent Reasoning Models</h1>
+    <p class="one">잠재 추론 모델도 여러 경로를 뽑아 고를 수 있게 하기</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Runyang You,</span> <span class="author">Yongqi Li,</span> <span class="author">Meng Liu,</span> <span class="author">Wenjie Wang,</span> <span class="author">Liqiang Nie,</span> <span class="author">Wenjie Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.07745;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>여러 풀이를 병렬로 뽑아 모으는 방법이 잠재 추론에는 어려웠다. 연속 공간에서 표본을 뽑는 방법도, 경로를 평가할 확률 신호도 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>추론 때 dropout을 켜는 방식과 가우시안 잡음을 더하는 방식으로 다양한 경로를 만든다. 단계별 대조 목표로 학습한 LatentRM이 경로에 점수를 매기고 안내한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="259" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>두 표본 방식 모두 계산을 늘릴수록 효과가 커졌고 탐색 양상은 서로 달랐다. LatentRM은 좋은 경로를 잘 골랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.04182/index.html">Thinking on the Fly: Test-Time Reasoning Enhancement via Latent Thought Policy Optimization</a><br>파라미터는 그대로 두고 문제마다 잠재 생각 벡터를 최적화</li>
+<li><a href="../2510.07739/index.html">MeSH: Memory-as-State-Highways for Recursive Transformers</a><br>상태를 외부 메모리로 빼내 반복 Transformer를 강화</li>
+<li><a href="../2510.11919/index.html">LLM Reasoning for Machine Translation: Synthetic Data Generation over Thinking Tokens</a><br>번역에서는 생각 토큰이 도움이 안 됨을 여러 언어로 확인</li>
+<li><a href="../2510.13879/index.html">Catch Your Breath: Adaptive Computation for Self-Paced Sequence Production</a><br>모르겠다고 신호하고 더 계산한 뒤 답하도록 학습</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

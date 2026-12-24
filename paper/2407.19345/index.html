@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference-Time Selective Debiasing to Enhance Fairness in Text Classification Models | personal_study</title>
+<meta name="description" content="편향돼 보이는 예측만 골라 실행 시점에 편향을 지운다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Inference-Time Selective Debiasing to Enhance Fairness in Text Classification Models</h1>
+    <p class="one">편향돼 보이는 예측만 골라 실행 시점에 편향을 지운다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Gleb Kuzmin,</span> <span class="author">Neemesh Yadav,</span> <span class="author">Ivan Smirnov,</span> <span class="author">Timothy Baldwin,</span> <span class="author">Artem Shelmanov</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NAACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2407.19345;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모델을 다시 학습하기 어려운 상황에서도 성능과 공정성을 함께 높일 방법이 필요하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>믿기 어려운 예측을 버리는 선택적 분류에서 착안했다. 편향돼 보이는 예측을 KL 발산(두 확률 분포의 차이) 기반 수치로 골라, 버리지 않고 LEACE라는 사후 처리로 편향을 지운다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="645" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>이 선택 기준은 일반 불확실성 측정보다 나았고, 사후 처리와 학습·전처리 단계 방법 사이의 성능 차이를 좁혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.19230/index.html">Spiking Convolutional Neural Networks for Text Classification</a><br>전기 신호 같은 스파이크로 작동하는 신경망을 글 분류에 적용했다</li>
+<li><a href="../2407.05609/index.html">Open-world Multi-label Text Classification with Extremely Weak Supervision</a><br>짧은 설명만 받아 라벨 목록을 스스로 만들며 다중 라벨 분류를 한다</li>
+<li><a href="../2408.10528/index.html">NOMATTERXAI: Generating “No Matter What” Alterfactual Examples for Explaining Black-Box Text Classification Models</a><br>상관없어야 할 속성을 바꿔도 분류가 같은지 보는 예시 생성</li>
+<li><a href="../2408.13320/index.html">Online Zero-Shot Classification with CLIP</a><br>이미지가 하나씩 들어오는 상황에서 분포를 배워 CLIP 분류 개선</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

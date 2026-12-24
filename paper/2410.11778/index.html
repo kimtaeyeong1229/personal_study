@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the Training Convergence of Transformers for In-Context Classification of Gaussian Mixtures | personal_study</title>
+<meta name="description" content="한 층짜리 Transformer가 예시 보고 분류하기를 배우는 과정을 증명했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>On the Training Convergence of Transformers for In-Context Classification of Gaussian Mixtures</h1>
+    <p class="one">한 층짜리 Transformer가 예시 보고 분류하기를 배우는 과정을 증명했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wei Shen,</span> <span class="author">Ruida Zhou,</span> <span class="author">Jing Yang,</span> <span class="author">Cong Shen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.11778;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Transformer가 어떻게 문맥의 예시만으로 새 입력을 분류하는지에 대한 이론은 아직 초기 단계다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>가우시안 혼합(종 모양 분포 여러 개)에서 나온 데이터를 예시 보고 분류하는 과제를 놓고, 경사하강법으로 학습할 때의 변화를 수학으로 분석했다. 프롬프트 길이의 영향도 따졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="420" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>일정한 가정 아래 최적 모델로 선형 속도로 수렴하고, 프롬프트가 충분히 길면 실제 라벨 분포에 가까워짐을 보였다. 실험도 이론과 맞았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.09724/index.html">Taming Overconfidence in LLMs: Reward Calibration in RLHF</a><br>RLHF가 말로 하는 확신까지 부풀리는 원인을 보상 모델에서 찾아 수정</li>
+<li><a href="../2410.10414/index.html">On Calibration of LLM-based Guard Models for Reliable Content Moderation</a><br>유해 내용을 거르는 guard 모델의 확신도가 믿을 만한지 조사</li>
+<li><a href="../2410.13341/index.html">Limits to scalable evaluation at the frontier: LLM as judge won’t beat twice the data</a><br>심판이 평가 대상보다 낫지 않으면 필요한 정답 라벨은 절반 넘게 줄 수 없다</li>
+<li><a href="../2410.14248/index.html">Addressing Blind Guessing: Calibration of Selection Bias in Multiple-Choice Question Answering by Video Language Models</a><br>영상 모델이 보기 위치만 보고 찍는 버릇을 사후 보정으로 줄인다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

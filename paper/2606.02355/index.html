@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIRI: Self-Internalizing Reinforcement Learning with Intrinsic Skills for LLM Agent Training | personal_study</title>
+<meta name="description" content="agent가 자기 성공 기록에서 기술을 뽑아 몸에 익히게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>SIRI: Self-Internalizing Reinforcement Learning with Intrinsic Skills for LLM Agent Training</h1>
+    <p class="one">agent가 자기 성공 기록에서 기술을 뽑아 몸에 익히게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhongyu He,</span> <span class="author">Yuanfan Li,</span> <span class="author">Fei Huang,</span> <span class="author">Tianyu Chen,</span> <span class="author">Siyuan Chen,</span> <span class="author">Xingyang Li,</span> <span class="author">Meng Hsuan Yu,</span> <span class="author">Xiangrong Liu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.02355;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>재사용 기술을 쓰는 agent는 학습 때 외부 생성기가, 실행 때 기술 저장소 검색이 필요해 복잡하고 느렸다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SIRI는 먼저 강화학습으로 기본 능력을 키우고, 자기 성공 기록에서 기술을 요약해 있을 때와 없을 때를 비교해 검증한다. 도움이 된 행동만 원래 정책에 증류해 실행 때는 원래 prompt만 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="691" height="545" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen2.5-7B-Instruct에서 GiGPO 대비 ALFWorld는 0.908에서 0.930, WebShop은 0.728에서 0.813으로 올랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.01717/index.html">Decentralized Instruction Tuning: Conflict-Aware Splitting and Weight Merging</a><br>데이터를 충돌 방향으로 나눠 따로 학습한 뒤 한 번에 합쳤다</li>
+<li><a href="../2606.01755/index.html">TriAlign: Towards Universal Truth Consistency in Personalized LLM Alignment</a><br>집단마다 객관적 정답이 달라지지 않게 개인화 모델을 정렬했다</li>
+<li><a href="../2606.02530/index.html">SafeSteer: Localized On-Policy Distillation for Efficient Safety Alignment</a><br>안전과 관련된 token에만 증류를 적용해 일반 능력 손실을 줄였다</li>
+<li><a href="../2606.03073/index.html">Efficient Hyperparameter Optimization for LLM Reinforcement Learning</a><br>작은 대리 모델로 LLM 강화학습의 설정값 탐색을 아꼈다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

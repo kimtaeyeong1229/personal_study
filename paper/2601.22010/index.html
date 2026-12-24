@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploring Diverse Generation Paths via Inference-time Stiefel Activation Steering | personal_study</title>
+<meta name="description" content="동시에 생성하는 답들의 내부 값을 서로 벌려 다양성을 높였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Exploring Diverse Generation Paths via Inference-time Stiefel Activation Steering</h1>
+    <p class="one">동시에 생성하는 답들의 내부 값을 서로 벌려 다양성을 높였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Dongxuan Zhu,</span> <span class="author">Ly Tran Ho Khanh,</span> <span class="author">Andy Yat-Ming Cheung,</span> <span class="author">Man-Chung Yue,</span> <span class="author">Viet Anh Nguyen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2601.22010;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델은 확률 높은 몇 가지 답에 몰린다. sampling에 무작위성을 넣어도 여러 번 생성한 결과가 충분히 다르리라는 보장이 없다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>STARS는 token마다 동시 생성들의 hidden activation을 모아, 서로 직교하는 방향으로 밀어 벌어진 부피를 키운다. 지연을 줄이려고 한 번에 계산하는 가벼운 갱신을 쓴다. 학습은 필요 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="498" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>테스트 케이스 생성과 과학적 발견 벤치마크에서 일반 sampling보다 다양한 결과를 품질 손실 없이 냈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2512.18634/index.html">From Shortcut to Induction Head: How Data Diversity Shapes Algorithm Selection in Transformers</a><br>학습 데이터가 다양할수록 위치 요령 대신 induction head가 생겼다</li>
+<li><a href="../2601.05679/index.html">Do Sparse Autoencoders Identify Reasoning Features in Language Models?</a><br>SAE의 reasoning feature 상당수는 몇몇 단어만으로도 켜졌다</li>
+<li><a href="../2602.00510/index.html">PCBSchemaGen: Reward-Guided LLM Code Synthesis for Printed Circuit Boards (PCB) Schematic Design with Structured Verification</a><br>규칙 검증기를 보상 삼아 고정된 LLM이 PCB 회로도를 생성하고 고치게 했다</li>
+<li><a href="../2602.01322/index.html">PolySAE: Modeling Feature Interactions in Sparse Autoencoders via Polynomial Decoding</a><br>SAE decoder에 곱셈 항을 넣어 feature끼리의 상호작용을 담았다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

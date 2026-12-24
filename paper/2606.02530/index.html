@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeSteer: Localized On-Policy Distillation for Efficient Safety Alignment | personal_study</title>
+<meta name="description" content="안전과 관련된 token에만 증류를 적용해 일반 능력 손실을 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>SafeSteer: Localized On-Policy Distillation for Efficient Safety Alignment</h1>
+    <p class="one">안전과 관련된 token에만 증류를 적용해 일반 능력 손실을 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hao Li,</span> <span class="author">Jingkun An,</span> <span class="author">Zijun Song,</span> <span class="author">Pengyu Zhu,</span> <span class="author">Rui Li,</span> <span class="author">Hao Wang,</span> <span class="author">Wendi Feng,</span> <span class="author">Yesheng Liu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.02530;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM을 안전하게 맞추면 일반 능력이 떨어지곤 하며, 이를 막으려면 범용 데이터나 보상 모델이 많이 필요했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>안전 특징은 출력 중 드물게만 나타난다고 보고 그 부분만 고친다. SafeSteer는 activation steering으로 안전한 선생을 만들고, 안전 token을 골라 그 자리에만 reverse KL 벌점을 건다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="692" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>범용 데이터 없이 유해 표본 100개만으로, 안전 benchmark 일곱 개에서 강한 성능을 내며 일반 능력 저하는 아주 작았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.01755/index.html">TriAlign: Towards Universal Truth Consistency in Personalized LLM Alignment</a><br>집단마다 객관적 정답이 달라지지 않게 개인화 모델을 정렬했다</li>
+<li><a href="../2606.02355/index.html">SIRI: Self-Internalizing Reinforcement Learning with Intrinsic Skills for LLM Agent Training</a><br>agent가 자기 성공 기록에서 기술을 뽑아 몸에 익히게 했다</li>
+<li><a href="../2606.03073/index.html">Efficient Hyperparameter Optimization for LLM Reinforcement Learning</a><br>작은 대리 모델로 LLM 강화학습의 설정값 탐색을 아꼈다</li>
+<li><a href="../2606.03102/index.html">Small RL Controller, Large Language Model: RL-Guided Adaptive Sampling for Test-Time Scaling</a><br>작은 강화학습 조절기가 답을 언제 그만 뽑을지 정하게 했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

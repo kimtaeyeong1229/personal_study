@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safeguarding LLM Fine-tuning via Push-Pull Distributional Alignment | personal_study</title>
+<meta name="description" content="안전한 데이터는 당기고 해로운 데이터는 밀어 미세조정 표본에 가중치를 줬다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Safeguarding LLM Fine-tuning via Push-Pull Distributional Alignment</h1>
+    <p class="one">안전한 데이터는 당기고 해로운 데이터는 밀어 미세조정 표본에 가중치를 줬다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Haozhong Wang,</span> <span class="author">Zhuo Li,</span> <span class="author">Yibo Yang,</span> <span class="author">He Zhao,</span> <span class="author">Hongyuan Zha,</span> <span class="author">Dandan Guo</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2601.07200;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>무해해 보이는 데이터로 미세조정해도 안전 정렬이 깎인다. 기존 방어는 예시를 하나씩 어림으로 걸렀다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SOT는 optimal transport(분포를 옮기는 최소 비용)를 써서 분포 수준에서 다룬다. 학습 데이터 분포가 믿을 만한 안전 기준에는 가까워지고 해로운 기준에서는 멀어지도록 예시 가중치를 정한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="526" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 모델과 분야에서 안전성이 크게 오르고 과제 성능은 경쟁력을 유지해, 기준 방법보다 균형이 좋았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2601.04805/index.html">Thinking-Based Non-Thinking: Solving the Reward Hacking Problem in Training Hybrid Reasoning Models via Reinforcement Learning</a><br>생각 모드의 풀이를 참고해 비생각 답의 길이 상한을 정했다</li>
+<li><a href="../2601.06911/index.html">Distributional Clarity: The Hidden Driver of RL-Friendliness in Large Language Models</a><br>강화학습이 잘 먹히는 모델은 정답과 오답의 확률이 뚜렷이 갈림을 보였다</li>
+<li><a href="../2601.07349/index.html">Reward Modeling from Natural Language Human Feedback</a><br>사람의 비평문과 닮은 정도를 보상으로 써 생성형 reward model을 학습했다</li>
+<li><a href="../2601.07389/index.html">The Post-Training Dilemma: Why We Should Rethink the Sequential SFT-RL Paradigm</a><br>SFT와 강화학습은 순서가 어떻든 서로의 성과를 깎음을 증명했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

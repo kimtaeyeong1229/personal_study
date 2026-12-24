@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SonicMoE: Accelerating MoE with IO and Tile-aware Optimizations | personal_study</title>
+<meta name="description" content="메모리와 GEMM 낭비를 줄여 MoE 학습을 가속한 커널">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>SonicMoE: Accelerating MoE with IO and Tile-aware Optimizations</h1>
+    <p class="one">메모리와 GEMM 낭비를 줄여 MoE 학습을 가속한 커널</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wentao Guo,</span> <span class="author">Mayank Mishra,</span> <span class="author">Xinle Cheng,</span> <span class="author">Ion Stoica,</span> <span class="author">Tri Dao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2512.14080;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>전문가를 잘게 나누면 활성값 메모리와 입출력 비용이 커지고, 희소할수록 묶음 행렬곱 커널에서 빈칸 채우기 때문에 계산이 낭비된다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SonicMoE는 역전파용 저장을 최소화한 알고리즘, 메모리 읽기와 계산을 겹치는 GPU 커널, 토큰 수를 타일 크기에 맞게 조정하는 &#x27;token rounding&#x27;을 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="297" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>7B MoE에서 ScatterMoE보다 활성 메모리를 45% 줄이고 Hopper GPU 처리량을 1.86배 높였다. H100 64대로 하루 2130억 토큰을 학습해, ScatterMoE가 96대로 낸 2250억에 가까웠다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2511.19822/index.html">Mosaic Pruning: A Hierarchical Framework for Generalizable Pruning of Mixture-of-Experts Models</a><br>기능별로 묶어 대표 전문가를 남기는 MoE 가지치기</li>
+<li><a href="../2512.13727/index.html">RAST-MoE-RL: A Regime-Aware Spatio-Temporal MoE Framework for Deep Reinforcement Learning in Ride-Hailing</a><br>MoE를 쓴 강화학습으로 승차 호출의 대기 시간 단축</li>
+<li><a href="../2512.14954/index.html">Cross-Tokenizer Likelihood Scoring Algorithms for Language Model Distillation</a><br>tokenizer가 다른 두 모델 사이의 likelihood 계산법</li>
+<li><a href="../2512.23447/index.html">Coupling Experts and Routers in Mixture-of-Experts via an Auxiliary Loss</a><br>보조 손실로 MoE 라우터와 전문가의 능력을 맞춤</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

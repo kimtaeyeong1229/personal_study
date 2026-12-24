@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRPM: Intergroup Relative Preference Modeling for Pointwise Generative Reward Models | personal_study</title>
+<meta name="description" content="답 묶음끼리 비교해 점수형 생성 보상 모델을 학습했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>IRPM: Intergroup Relative Preference Modeling for Pointwise Generative Reward Models</h1>
+    <p class="one">답 묶음끼리 비교해 점수형 생성 보상 모델을 학습했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Haonan Song,</span> <span class="author">Qingchen Xie,</span> <span class="author">Huan Zhu,</span> <span class="author">Feng Xiao,</span> <span class="author">Luxi Xing,</span> <span class="author">Liu Kang,</span> <span class="author">Fuzhen Li,</span> <span class="author">Zhiyong Zheng</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2601.00677;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>둘 비교형 생성 보상 모델은 후보 n개를 견주려면 O(n^2)번 판정이 필요해 RLHF의 병목이 된다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>IRPM은 Bradley-Terry(둘 중 선호 확률 모형)를 묶음 간 비교로 넓혔다. 선호된 답 묶음과 거절된 답 묶음을 견줘, 둘 비교 데이터에서 답 하나씩의 점수를 강화학습으로 배운다. 평가는 O(n)이면 된다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="388" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>JudgeBench, RewardBench에서 점수형 중 최고였고 선두 비교형에 근접했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2512.25023/index.html">ResponseRank: Data-Efficient Reward Modeling through Preference Strength Learning</a><br>응답 시간 같은 단서로 선호의 강도까지 배우는 ResponseRank</li>
+<li><a href="../2601.00095/index.html">Adaptive Constraint Propagation: Scaling Structured Inference for Large Language Models via Meta-Reinforcement Learning</a><br>제약 전파 순서를 meta 강화학습으로 배워 구조화 추론을 빠르게 했다</li>
+<li><a href="../2601.01836/index.html">COMPASS: A Framework for Evaluating Organization-Specific Policy Alignment in LLMs</a><br>LLM이 회사별 허용·금지 규정을 지키는지 재는 틀을 만들었다</li>
+<li><a href="../2601.02813/index.html">HAL: Inducing Human-likeness in LLMs with Alignment</a><br>사람다운 대화의 특징을 뽑아 점수로 만들고 그에 맞춰 정렬했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

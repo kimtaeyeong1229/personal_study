@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetroMAE-2: Duplex Masked Auto-Encoder For Pre-Training Retrieval-Oriented Language Models | personal_study</title>
+<meta name="description" content="[CLS] 말고 모든 토큰 임베딩을 함께 학습한 검색용 모델">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>RetroMAE-2: Duplex Masked Auto-Encoder For Pre-Training Retrieval-Oriented Language Models</h1>
+    <p class="one">[CLS] 말고 모든 토큰 임베딩을 함께 학습한 검색용 모델</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Shitao Xiao,</span> <span class="author">Zheng Liu,</span> <span class="author">Yingxia Shao,</span> <span class="author">Zhao Cao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2305.02564;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>검색용 언어 모델 연구는 대부분 대표 토큰 [CLS]의 표현을 키우는 데 집중했다. 다른 토큰에도 유용한 정보가 있다는 점은 덜 활용됐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DupMAE는 두 복원 과제를 함께 푼다. [CLS] 임베딩으로는 입력 문장을 복원하고, 나머지 토큰 임베딩으로는 문장에 나온 단어 모음을 예측한다. 둘을 압축해 최종 표현을 만든다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="612" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>MS MARCO와 BEIR에서 검색 성능이 더 좋아지고 다른 과제로의 전이도 크게 향상됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2302.03169/index.html">Data Selection for Language Models via Importance Resampling</a><br>importance resampling으로 사전학습 데이터를 골랐다</li>
+<li><a href="../2303.01610/index.html">Sparse MoE as the New Dropout: Scaling Dense and Self-Slimmable Transformers</a><br>고정된 무작위 router로 전문가를 늘려 가는 SMoE-Dropout</li>
+<li><a href="../2309.13850/index.html">Statistical Perspective of Top-K Sparse Softmax Gating Mixture of Experts</a><br>Top-K sparse softmax gating MoE의 수렴 속도를 이론으로 밝혔다</li>
+<li><a href="../2310.10638/index.html">In-Context Pretraining: Language Modeling Beyond Document Boundaries</a><br>관련 문서끼리 이어 붙여 사전학습한 In-Context Pretraining</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLMEmbed: Rethinking Lightweight LLM’s Genuine Function in Text Classification | personal_study</title>
+<meta name="description" content="가벼운 LLM의 여러 층 임베딩을 뽑아 작은 분류기를 학습한다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>LLMEmbed: Rethinking Lightweight LLM’s Genuine Function in Text Classification</h1>
+    <p class="one">가벼운 LLM의 여러 층 임베딩을 뽑아 작은 분류기를 학습한다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chun Liu,</span> <span class="author">Hongguang Zhang,</span> <span class="author">Kainan Zhao,</span> <span class="author">Xinghai Ju,</span> <span class="author">Lin Yang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.03725;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 분류 연구는 대개 단계별 추론 프롬프트에 기대는데, 복잡한 데 비해 효율이 낮다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>LLMEmbed는 가벼운 LLM들에서 서로 다른 깊이의 글 임베딩을 뽑아 합친 뒤, 그 위의 분류기만 학습한다. LLM 자체는 미세조정하지 않는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="640" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GPT-3 같은 큰 모델과 복잡한 프롬프트 방식에 견줘, 파라미터 4%, 전력 1.8%, 실행 시간 1.5%만 쓰고 충분한 정확도를 냈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2405.18711/index.html">Calibrating Reasoning in Language Models with Internal Consistency</a><br>중간 층과 마지막 층의 답이 일치하는 정도로 추론 신뢰도 판단</li>
+<li><a href="../2406.03199/index.html">Bayesian WeakS-to-Strong from Text Classification to Generation</a><br>약한 모델 여러 개의 감독으로 더 강한 모델을 가르치는 방법</li>
+<li><a href="../2406.09206/index.html">Self-Training for Sample-Efficient Active Learning for Text Classification with Pre-Trained Language Models</a><br>라벨 없는 데이터에 임시 정답을 달아 능동 학습의 라벨 비용을 줄인다</li>
+<li><a href="../2406.11115/index.html">Text Grafting: Near-Distribution Weak Supervision for Minority Classes in Text Classification</a><br>말뭉치에서 틀을 뽑고 LLM이 채워 드문 분류의 학습 글을 만든다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

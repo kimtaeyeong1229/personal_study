@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NLSR: Neuron-Level Safety Realignment of Large Language Models Against Harmful Fine-Tuning | personal_study</title>
+<meta name="description" content="손상된 안전 neuron만 옮겨 심어 학습 없이 안전성을 되살렸다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>NLSR: Neuron-Level Safety Realignment of Large Language Models Against Harmful Fine-Tuning</h1>
+    <p class="one">손상된 안전 neuron만 옮겨 심어 학습 없이 안전성을 되살렸다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xin Yi,</span> <span class="author">Shunfan Zheng,</span> <span class="author">Linlin Wang,</span> <span class="author">Gerard de Melo,</span> <span class="author">Xiaoling Wang,</span> <span class="author">Liang He</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2412.12497;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>fine-tuning 서비스에 악의적 데이터 몇 개만 넣어도 정렬이 깨진다. 기존 방어는 LoRA를 써도 gradient 학습이 필요해 비용이 든다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>처음 정렬된 모델에서 안전 특징을 키운 기준 모델을 만든다. NLSR은 fine-tuning 전후로 유사도가 크게 달라진 안전 핵심 neuron만 기준 모델의 것으로 바꿔 끼운다. 바꿀 neuron은 patch로 미리 준비해 둔다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="747" height="477" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 하위 과제의 정확도를 대체로 유지하면서 안전성이 크게 좋아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2412.09544/index.html">Sail into the Headwind: Alignment via Robust Rewards and Dynamic Labels against Reward Hacking</a><br>두 종류의 reward hacking을 구분하고 각각을 줄이는 방법을 냈다</li>
+<li><a href="../2412.11120/index.html">Latent Reward: LLM-Empowered Credit Assignment in Episodic Reinforcement Learning</a><br>LLM이 만든 코드로 다면 보상을 뽑아 강화학습의 공 배분을 개선했다</li>
+<li><a href="../2412.12865/index.html">Preference-Oriented Supervised Fine-Tuning: Favoring Target Model over Aligned Large Language Models</a><br>정렬된 LLM보다 학습 모델이 더 높은 확률을 내게 해 SFT를 보강했다</li>
+<li><a href="../2412.13337/index.html">Unveiling the Secret Recipe: A Guide For Supervised Fine-Tuning Small LLMs</a><br>작은 LLM의 SFT 설정을 폭넓게 실험해 실용 지침을 정리했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

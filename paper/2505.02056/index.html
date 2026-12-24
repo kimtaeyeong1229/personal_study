@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handling Imbalanced Pseudolabels for Vision-Language Models with Concept Alignment and Confusion-Aware Calibrated Margin | personal_study</title>
+<meta name="description" content="개념 어긋남과 혼동을 바로잡아 VLM의 치우친 가짜 라벨을 개선했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Handling Imbalanced Pseudolabels for Vision-Language Models with Concept Alignment and Confusion-Aware Calibrated Margin</h1>
+    <p class="one">개념 어긋남과 혼동을 바로잡아 VLM의 치우친 가짜 라벨을 개선했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuchen Wang,</span> <span class="author">Xuefeng Bai,</span> <span class="author">Xiucheng Li,</span> <span class="author">Weili Guan,</span> <span class="author">Liqiang Nie,</span> <span class="author">Xinyang Chen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.02056;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>시각 언어 모델(VLM)이 만든 가짜 라벨(모델 예측을 정답처럼 쓰는 것)은 일부 클래스에 몰려 적응 성능을 떨어뜨렸다. 그 원인은 충분히 밝혀지지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>원인을 모델이 이해한 개념이 실제와 어긋나는 것과 개념끼리 헷갈리는 것 두 가지로 봤다. 개념을 맞추는 장치와 혼동 정도를 고려해 여백(margin)을 조정하는 장치를 넣어, 성능이 낮은 클래스를 끌어올렸다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="416" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>데이터셋 6개와 학습 방식 3가지에서 가짜 라벨의 정확도와 균형이 좋아졌고, 최고 기존 방법보다 상대적으로 6.29% 향상됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2504.19044/index.html">Calibrating Translation Decoding with Quality Estimation on LLMs</a><br>번역 후보의 확률이 실제 품질을 따르도록 보정</li>
+<li><a href="../2505.01997/index.html">Restoring Calibration for Aligned Large Language Models: A Calibration-Aware Fine-Tuning Approach</a><br>선호 정렬 뒤 무너진 LLM의 확신도 보정을 되살리는 방법을 제안했다</li>
+<li><a href="../2505.10320/index.html">J1: Incentivizing Thinking in LLM-as-a-Judge via Reinforcement Learning</a><br>강화학습으로 생각하고 판정하는 LLM 심판 J1을 훈련했다</li>
+<li><a href="../2505.12423/index.html">PSC: Extending Context Window of Large Language Models via Phase Shift Calibration</a><br>위상 이동을 보정하는 작은 모듈로 LLM의 문맥 길이 확장을 개선했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

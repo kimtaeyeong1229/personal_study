@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TwinRouterBench: Fast Static and Live Dynamic Evaluation for Realistic Agentic LLM Routing | personal_study</title>
+<meta name="description" content="agent의 호출별 모델 선택을 학습하고 평가하는 TwinRouterBench를 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>TwinRouterBench: Fast Static and Live Dynamic Evaluation for Realistic Agentic LLM Routing</h1>
+    <p class="one">agent의 호출별 모델 선택을 학습하고 평가하는 TwinRouterBench를 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Pei Yang,</span> <span class="author">Wanyi Chen,</span> <span class="author">Tongyun Yang,</span> <span class="author">Pengbin Feng,</span> <span class="author">Jiarong Xing,</span> <span class="author">Wentao Guo,</span> <span class="author">Yuhang Yao,</span> <span class="author">Yuhang Han</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.18859;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>agent가 한 번의 호출에 어떤 모델을 쓰느냐에 따라 다음 호출의 상황이 달라진다. 그래서 router 학습용 정답을 모으기 비싸고, 기록만으로는 평가하기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>성공한 실행에서 시작해 호출을 하나씩 더 싼 모델로 바꿔 보고, 이전 단계 수 안에서 여전히 성공하면 그대로 둔다. 이렇게 5개 작업 유형의 520개 과제에서 970개 호출에 label을 붙여 공개했다. 평가는 실제 벤치마크 안에서 점수와 모든 시도의 API 비용을 잰다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="383" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>SWE-bench Verified 100문제에서 이 label로 학습한 logistic router는 25.66달러로 75개를 풀었다. Claude Opus 4.6만 쓴 경우는 54.73달러로 74개였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.06113/index.html">Tackling the Data-Parallel Load Balancing Bottleneck in LLM Serving: Practical Online Routing at Scale</a><br>DP worker 사이의 부하를 실시간으로 고르게 나눠 LLM serving 처리량을 높였다</li>
+<li><a href="../2605.07111/index.html">Beyond LoRA vs. Full Fine-Tuning: Gradient-Guided Optimizer Routing for LLM Adaptation</a><br>LoRA와 전체 fine-tuning을 optimizer 단계에서 골라 가며 섞었다</li>
+<li><a href="../2608.20316/index.html">Pandora&#x27;s AI Model Routing Box: Efficient Allocation with Costly Value Estimation</a><br>전문가 모델의 실력을 추정하는 비용까지 따져 routing을 결정했다</li>
+<li><a href="../2608.26141/index.html">AdaThinking-E: One-Token Entropy Regulation for Adaptive Thinking</a><br>결정 token의 entropy를 보상에 써서 언제 생각할지 스스로 배우게 했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

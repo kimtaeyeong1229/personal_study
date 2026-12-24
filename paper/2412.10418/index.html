@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constrained Decoding with Speculative Lookaheads | personal_study</title>
+<meta name="description" content="작은 모델이 앞을 미리 써 보게 해 제약 디코딩을 빠르게 한다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Constrained Decoding with Speculative Lookaheads</h1>
+    <p class="one">작은 모델이 앞을 미리 써 보게 해 제약 디코딩을 빠르게 한다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Nishanth Nakshatri,</span> <span class="author">Shamik Roy,</span> <span class="author">Rajarshi Das,</span> <span class="author">Suthee Chaidaroon,</span> <span class="author">Leonid Boytsov,</span> <span class="author">Rashmi Gangadharaiah</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NAACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2412.10418;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>몇 단어 앞까지 써 보고 다음 단어를 고르는 제약 디코딩은 효과가 좋지만 너무 비싸다. 단순한 선택 방식은 빠르나 제약을 거의 못 지킨다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>CDSL은 speculative decoding에서 착안했다. 작은 초안 모델이 앞부분을 써 보고, 큰 모델과 과제별 보상 함수가 이를 검증한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="757" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>제약 과제 2개와 LLM 3계열에서, 성능을 크게 잃지 않으면서 기존 방식보다 2.2~12.15배 빨랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2412.06575/index.html">Data Quality Enhancement on the Basis of Diversity with Large Language Models for Text Classification: Uncovered, Difficult, and Noisy</a><br>틀린 예측을 유형별로 나눠 LLM 분류의 학습 데이터 품질을 높인다</li>
+<li><a href="../2412.09922/index.html">Low-Resource Fast Text Classification Based on Intra-Class and Inter-Class Distance Calculation</a><br>압축기를 분류마다 두고 글 사이 거리를 재는 가볍고 빠른 분류기</li>
+<li><a href="../2412.14516/index.html">Cal-DPO: Calibrated Direct Preference Optimization for Language Model Alignment</a><br>선호 학습의 내부 보상 크기를 실제 보상 수준에 맞춘다</li>
+<li><a href="../2412.14660/index.html">Unveiling Uncertainty: A Deep Dive into Calibration and Performance of Multimodal Large Language Models</a><br>멀티모달 LLM의 확신도가 어긋나는 정도와 모른다고 말하는지를 조사했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

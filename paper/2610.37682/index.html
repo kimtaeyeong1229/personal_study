@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rank-Aware Differentially Private Release of Listwise Preferences for LLM Alignment | personal_study</title>
+<meta name="description" content="순위 정보를 활용해 선호 목록을 적은 잡음으로 비공개화했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Rank-Aware Differentially Private Release of Listwise Preferences for LLM Alignment</h1>
+    <p class="one">순위 정보를 활용해 선호 목록을 적은 잡음으로 비공개화했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Junwei Chen,</span> <span class="author">Manjiang Yu,</span> <span class="author">Pengpeng Qiao,</span> <span class="author">Yang Cao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.37682;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>전체 순위 피드백은 정보가 많지만 민감하다. 순위 공간이 커서 local differential privacy를 그대로 쓰면 잡음이 지나쳐 이점이 사라진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>순위를 고정 크기의 두 묶음으로 나누는 낮은 민감도의 형태로 바꾼다. 잡음이 모든 항목에 고르게 가지 않고 경계에 걸친 항목에 몰리게 뽑는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="532" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>같은 개인정보 예산에서 기존 LDP 방법들보다 정렬 성능이 꾸준히 좋았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.36477/index.html">Proposing Better Rollouts for On-Policy Distillation</a><br>학생과 선생을 섞은 분포에서 답을 뽑아 on-policy distillation을 개선했다</li>
+<li><a href="../2610.37085/index.html">On the Sparsity of Direct Preference Optimization: Weight Disentanglement in the NTK Regime</a><br>DPO의 갱신이 왜 드문 일부에 몰리는지 이론으로 설명했다</li>
+<li><a href="../2610.40998/index.html">Steering Vectors as a Training Signal in LLM Post-Training</a><br>steering vector를 추론 때가 아니라 학습 신호로 썼다</li>
+<li><a href="../2611.02503/index.html">Towards Multi-Value Alignment via Value Localization in LLMs</a><br>가치에 민감한 attention head를 찾아 학습 없이 조절했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

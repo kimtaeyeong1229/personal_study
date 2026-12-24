@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Differentially Private Steering for Large Language Model Alignment | personal_study</title>
+<meta name="description" content="차등 privacy를 보장하며 activation을 조정해 LLM을 정렬했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Differentially Private Steering for Large Language Model Alignment</h1>
+    <p class="one">차등 privacy를 보장하며 activation을 조정해 LLM을 정렬했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Anmol Goel,</span> <span class="author">Yaxi Hu,</span> <span class="author">Iryna Gurevych,</span> <span class="author">Amartya Sanyal</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2501.18532;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>activation을 편집해 모델 행동을 바꿀 때 예시가 비공개 데이터라면 그 정보가 새어 나갈 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>차등 privacy(개인 정보 유출 정도를 수학적으로 제한하는 기법)를 적용한 activation 편집 알고리즘 PSA를 제안했다. 실제 유출을 점검하는 membership inference 공격도 처음 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="382" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>5억~70억 parameter의 여러 모델과 benchmark 일곱 개에서 정렬, 생성 품질, 추론 성능을 거의 잃지 않고 privacy를 보장했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2501.12735/index.html">Online Preference Alignment for Language Models via Count-based Exploration</a><br>처음 보는 응답에 보너스를 주는 online RLHF로 탐색을 늘렸다</li>
+<li><a href="../2501.14294/index.html">Examining Alignment of Large Language Models through Representative Heuristics: the case of political stereotypes</a><br>LLM이 정당의 입장을 사람보다 더 과장한다는 것을 보였다</li>
+<li><a href="../2501.18539/index.html">Can we Retrieve Everything All at Once? ARM: An Alignment-Oriented LLM-based Retrieval Method</a><br>데이터 구성에 맞춰 질문을 풀어 한 번에 검색하는 방법을 냈다</li>
+<li><a href="../2502.00313/index.html">Distributive Fairness in Large Language Models: Evaluating Alignment with Human Values</a><br>LLM의 자원 분배 판단이 사람의 공정성 감각과 다름을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Supervised Fine-Tuning Fails to Learn: A Systematic Study of Incomplete Learning in Large Language Models | personal_study</title>
+<meta name="description" content="SFT가 학습 데이터조차 다 못 배우는 현상을 원인별로 진단">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Why Supervised Fine-Tuning Fails to Learn: A Systematic Study of Incomplete Learning in Large Language Models</h1>
+    <p class="one">SFT가 학습 데이터조차 다 못 배우는 현상을 원인별로 진단</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chao Xue,</span> <span class="author">Yao Wang,</span> <span class="author">Mengqiao Liu,</span> <span class="author">Di Liang,</span> <span class="author">Xingsheng Han,</span> <span class="author">Peiyang Liu,</span> <span class="author">Xianjie Wu,</span> <span class="author">Chenyao Lu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2604.10079;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>SFT가 수렴한 뒤에도 모델은 자기가 배운 예의 일부를 제대로 재현하지 못하곤 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>원인을 다섯 가지로 나눴다. 선행 지식 부족, 사전학습 지식과의 충돌, 데이터 내부 모순, 순차 학습의 망각, 드물거나 복잡한 패턴의 학습 부족이다. 못 배운 예를 원인에 대응시키는 진단 틀을 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="698" height="507" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen, LLaMA, OLMo2에서 이 현상은 흔하고 유형이 다양했다. 평균 지표가 올라도 끝내 못 배운 부분이 가려질 수 있었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2604.09855/index.html">Instructing LLMs to Negotiate using Reinforcement Learning with Verifiable Rewards</a><br>실제 이득을 보상으로 주어 LLM에게 가격 흥정을 가르치기</li>
+<li><a href="../2604.10031/index.html">CoSToM: Causal-oriented Steering for Intrinsic Theory-of-Mind Alignment in Large Language Models</a><br>마음 읽기 능력이 담긴 layer를 찾아 직접 조종하는 CoSToM</li>
+<li><a href="../2604.10480/index.html">Tracing the Roots: A Multi-Agent Framework for Uncovering Data Lineage in Post-Training LLMs</a><br>multi-agent로 후학습 데이터셋의 족보를 복원했다</li>
+<li><a href="../2604.10547/index.html">Agent$^2$ RL-Bench: Can LLM Agents Engineer Agentic RL Post-Training?</a><br>LLM agent가 RL 후학습 파이프라인을 짤 수 있는지 시험했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>
