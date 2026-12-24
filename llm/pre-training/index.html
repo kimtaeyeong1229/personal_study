@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pre-training | personal_study</title>
+    <meta name="description" content="많은 글을 읽혀 모델의 바탕을 만드는 단계다. 데이터, 구조(MoE, attention), scaling law, optimizer를 다룬다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/site.css?v=1">
+</head>
+<body class="section">
+
+    <div class="article-header">
+        <a class="home-link" href="../../index.html">personal_study</a>
+        <nav class="tabs" aria-label="분야"><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a></nav>
+    </div>
+
+    <nav class="tabs subtabs" aria-label="세부 분야"><a href="../../llm/pre-training/index.html" aria-current="page">pre-training</a><a href="../../llm/post-training/index.html">post-training</a><a href="../../llm/looped-transformer/index.html">looped-transformer</a></nav>
+    <div class="title">
+        <h1>Pre-training</h1>
+        <p>많은 글을 읽혀 모델의 바탕을 만드는 단계다. 데이터, 구조(MoE, attention), scaling law, optimizer를 다룬다.</p>
+        <div class="views" role="tablist" aria-label="보기"><button type="button" role="tab" data-view="notes" aria-controls="panel-notes" aria-selected="true">글<span class="n">6</span></button><button type="button" role="tab" data-view="essential" aria-controls="panel-essential" aria-selected="false">필수 논문<span class="n">31</span></button><button type="button" role="tab" data-view="recent" aria-controls="panel-recent" aria-selected="false">최신 논문<span class="n">13</span></button><button type="button" role="tab" data-view="labs" aria-controls="panel-labs" aria-selected="false">연구실<span class="n">10</span></button><button type="button" role="tab" data-view="conf" aria-controls="panel-conf" aria-selected="false">학회별<span class="n">1,198</span></button></div>
+    </div>
+
+    <div class="container">
+        <div class="panel" id="panel-notes" role="tabpanel">
+            <div class="date">August 2026</div>
+            <a href="../../2026/qwen-next-architecture/index.html" class="paper">
+                <img src="../../images/qwen-next-architecture.svg" alt="">
+                <h3>Qwen3.8-Next의 아키텍처 설계: Loss, 효율, 안정성을 한 문제로 풀기</h3>
+                <div class="byline">LLM · Part 7</div>
+                <div class="description">Qwen3.8-Flash-Next(125B, 활성 6B, Host 메모리의 N-gram 테이블 51B)를 만든 네 부품, 즉 Gated DeltaNet Hybrid, Qwen Sparse Attention, 4개 Branch의 Gated Residual, N-gram Embedding을 DeepSeek-V4·MiniMax와 비교하며 읽는다. 모든 후보 변경을 품질(Loss+벤치마크), 비용, 최적화·안정성의 세 축으로 평가하면서 Loss와 정확도가 엇갈린 사례와, 넓어진 Residual이 회로 분석 도구에 던지는 질문까지 정리한다.</div>
+            </a>
+            <div class="date">January 2025 –<br>December 2026</div>
+            <a href="../../2026/minimax-pipeline/index.html" class="paper">
+                <img src="../../images/minimax-pipeline.svg" alt="">
+                <h3>MiniMax의 학습 파이프라인과 데이터: Lightning Attention에서 Scale-Out RL까지</h3>
+                <div class="byline">LLM · Part 6</div>
+                <div class="description">MiniMax-01부터 M4까지, 한 연구실이 Lightning Attention의 Hybrid 구조에서 Sparse Attention으로 아키텍처를 바꾸는 동안 데이터 선택과 RL은 어떻게 깊어졌는지 기술 보고서로 따라간다. 품질 점수와 반복 한도로 고르는 Pre-Training 데이터, 토큰을 버리지 않는 CISPO, 28개 도메인 전문가 RL을 하나로 합치는 MOPD를 거쳐 DeepSeek-V4와 비교하고 시리즈 전체를 정리한다.</div>
+            </a>
+            <div class="date">January 2024 –<br>April 2026</div>
+            <a href="../../2026/deepseek-v4-architecture/index.html" class="paper">
+                <img src="../../images/deepseek-v4-architecture.svg" alt="">
+                <h3>DeepSeek-V4로 읽는 현대 LLM 아키텍처와 Pre-Training</h3>
+                <div class="byline">LLM · Part 4</div>
+                <div class="description">GPT-2 이후 7년 동안 Decoder-only Transformer의 뼈대는 그대로 둔 채 MoE, MLA→CSA/HCA, mHC, MTP가 각 부품의 내부를 어떻게 바꿨는지 DeepSeek-V4 기술 보고서를 따라 읽는다. 그리고 이 아키텍처를 32T 토큰 위에서 Muon, 단계적 학습 일정, 손실 급등 대응 기법으로 Pre-Training한 과정을 직접 조작하는 그림과 원 논문 캡처로 정리한다.</div>
+            </a>
+            <div class="date">January 2022 –<br>April 2023</div>
+            <a href="../../2026/grokking/index.html" class="paper">
+                <img src="../../images/grokking.svg" alt="">
+                <h3>Grokking: 외운 다음에 이해하는 모델</h3>
+                <div class="byline">LLM · Part 3</div>
+                <div class="description">작은 Transformer가 학습 데이터를 다 외운 뒤 한참 지나서야 갑자기 일반화하는 Grokking 현상을, 모델 내부의 Fourier 덧셈 회로와 Weight Norm의 손실 지형으로 풀어 본다. 나아가 LLM의 Emergent Abilities 논쟁과 연결해 &ldquo;지표의 급변이 곧 내부의 급변은 아니다&rdquo;라는 교훈을 정리한다.</div>
+            </a>
+            <div class="date">December 2017 –<br>December 2023</div>
+            <a href="../../2026/scaling-laws/index.html" class="paper">
+                <img src="../../images/scaling-laws.svg" alt="">
+                <h3>Scaling Laws: 얼마나 크게, 얼마나 오래 학습할 것인가</h3>
+                <div class="byline">LLM · Part 2</div>
+                <div class="description">작은 모델 수백 개로 측정한 멱법칙이 어떻게 거대 모델의 손실과 최적의 모델·데이터 배분을 미리 알려 주는지, Hestness·Kaplan에서 Chinchilla까지 따라간다. 두 법칙이 왜 다른 답을 냈는지, 그리고 추론 비용을 넣으면 LLaMA처럼 작게 더 오래 학습하는 것이 왜 최적이 되는지를 직접 조작하며 살펴본다.</div>
+            </a>
+            <div class="date">June 2017 –<br>February 2019</div>
+            <a href="../../2026/transformer-gpt2/index.html" class="paper">
+                <img src="../../images/transformer-gpt2.svg" alt="">
+                <h3>Transformer와 GPT-2: Next-Token Prediction이 표준이 되기까지</h3>
+                <div class="byline">LLM · Part 1</div>
+                <div class="description">Seq2Seq 번역기의 병목에서 Attention이 태어나고, Query·Key·Value라는 단순한 연산이 Transformer가 되기까지. 그리고 GPT-2가 &ldquo;다음 토큰 맞히기&rdquo; 하나로 모든 과제를 풀 수 있음을 보이며 연구 생태계를 어떻게 바꿨는지 살펴본다.</div>
+            </a>
+        </div>
+        <div class="panel" id="panel-essential" role="tabpanel">
+            <div class="date">2023</div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2302.13971">LLaMA: Open and Efficient Foundation Language Models</a></h3>
+                <div class="meta"><b>arXiv</b> · Hugo Touvron et al. · 2023-02</div>
+                <p>공개 데이터만으로 GPT-3급 성능을 낸 LLaMA, 공개 모델 흐름의 출발점</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2304.01373">Pythia: A Suite for Analyzing Large Language Models Across Training and Scaling</a></h3>
+                <div class="meta"><b>ICML 2023 Oral</b> · Stella Biderman et al. · 2023-04</div>
+                <p>같은 데이터 순서로 크기만 바꿔 학습 과정을 공개한 분석용 모델 묶음</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2305.10429">DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining</a></h3>
+                <div class="meta"><b>NeurIPS 2023</b> · Sang Michael Xie et al. · 2023-05</div>
+                <p>작은 모델로 영역별 데이터 비율을 정해 학습을 빠르게 하는 방법</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2305.13048">RWKV: Reinventing RNNs for the Transformer Era</a></h3>
+                <div class="meta"><b>arXiv</b> · Bo Peng et al. · 2023-05</div>
+                <p>RNN처럼 추론하면서 Transformer처럼 병렬 학습하는 RWKV</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2305.13245">GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints</a></h3>
+                <div class="meta"><b>EMNLP 2023</b> · Joshua Ainslie et al. · 2023-05</div>
+                <p>KV 헤드를 묶어 추론 메모리를 줄이는 GQA, 지금은 거의 표준</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2305.16264">Scaling Data-Constrained Language Models</a></h3>
+                <div class="meta"><b>NeurIPS 2023 Oral</b> · Niklas Muennighoff et al. · 2023-05</div>
+                <p>데이터가 모자랄 때 반복 학습의 이득이 언제까지인지 측정</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2306.01116">The RefinedWeb Dataset for Falcon LLM: Outperforming Curated Corpora with Web Data, and Web Data Only</a></h3>
+                <div class="meta"><b>arXiv</b> · Guilherme Penedo et al. · 2023-06</div>
+                <p>웹 데이터만 잘 걸러도 정제 말뭉치를 이긴다는 것을 보인 RefinedWeb</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2306.11644">Textbooks Are All You Need</a></h3>
+                <div class="meta"><b>arXiv</b> · Suriya Gunasekar et al. · 2023-06</div>
+                <p>교과서 품질의 데이터로 작은 코드 모델을 키운 phi-1</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2307.08621">Retentive Network: A Successor to Transformer for Large Language Models</a></h3>
+                <div class="meta"><b>arXiv</b> · Yutao Sun et al. · 2023-07</div>
+                <p>병렬 학습과 순환 추론을 함께 지원하는 Retention 구조</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2307.09288">Llama 2: Open Foundation and Fine-Tuned Chat Models</a></h3>
+                <div class="meta"><b>arXiv</b> · Hugo Touvron et al. · 2023-07</div>
+                <p>사전학습부터 채팅 모델까지 과정을 공개한 Llama 2</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2309.00071">YaRN: Efficient Context Window Extension of Large Language Models</a></h3>
+                <div class="meta"><b>ICLR 2024</b> · Bowen Peng et al. · 2023-09</div>
+                <p>RoPE를 조정해 적은 추가 학습으로 문맥 길이를 늘리는 YaRN</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2312.00752">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a></h3>
+                <div class="meta"><b>arXiv</b> · Albert Gu et al. · 2023-12</div>
+                <p>입력에 따라 상태를 고르는 선형 시간 구조 Mamba</p>
+            </div>
+            <div class="date">2024</div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2401.04088">Mixtral of Experts</a></h3>
+                <div class="meta"><b>arXiv</b> · Albert Q. Jiang et al. · 2024-01</div>
+                <p>전문가 8개 중 2개만 쓰는 공개 MoE 모델 Mixtral</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2401.06066">DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models</a></h3>
+                <div class="meta"><b>ACL 2024</b> · Damai Dai et al. · 2024-01</div>
+                <p>전문가를 잘게 나누고 공유 전문가를 둔 DeepSeekMoE</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2402.00838">OLMo: Accelerating the Science of Language Models</a></h3>
+                <div class="meta"><b>ACL 2024</b> · Dirk Groeneveld et al. · 2024-02</div>
+                <p>가중치, 데이터, 코드, 로그를 모두 공개한 OLMo</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2404.19737">Better &amp; Faster Large Language Models via Multi-token Prediction</a></h3>
+                <div class="meta"><b>ICML 2024</b> · Fabian Gloeckle et al. · 2024-04</div>
+                <p>한 번에 여러 토큰을 예측하도록 학습해 품질과 속도를 높인 방법</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2405.04434">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model</a></h3>
+                <div class="meta"><b>arXiv</b> · DeepSeek-AI et al. · 2024-05</div>
+                <p>MLA로 KV cache를 크게 줄인 DeepSeek-V2</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2405.21060">Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality</a></h3>
+                <div class="meta"><b>ICML 2024</b> · Tri Dao et al. · 2024-05</div>
+                <p>Mamba와 attention의 수학적 연결을 밝히고 더 빠르게 만든 Mamba-2</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2406.11794">DataComp-LM: In search of the next generation of training sets for language models</a></h3>
+                <div class="meta"><b>NeurIPS 2024</b> · Jeffrey Li et al. · 2024-06</div>
+                <p>데이터 거르는 방법만 겨루는 실험장을 만든 DataComp-LM</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2406.17557">The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale</a></h3>
+                <div class="meta"><b>NeurIPS 2024</b> · Guilherme Penedo et al. · 2024-06</div>
+                <p>15조 토큰 웹 데이터 FineWeb과 그 제작 과정 공개</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2407.21783">The Llama 3 Herd of Models</a></h3>
+                <div class="meta"><b>arXiv</b> · Aaron Grattafiori et al. · 2024-07</div>
+                <p>405B까지의 학습 전 과정을 상세히 기록한 Llama 3 보고서</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2412.06464">Gated Delta Networks: Improving Mamba2 with Delta Rule</a></h3>
+                <div class="meta"><b>ICLR 2025</b> · Songlin Yang et al. · 2024-12</div>
+                <p>게이트와 delta rule을 합친 선형 attention, Qwen-Next 계열이 채택</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2412.09871">Byte Latent Transformer: Patches Scale Better Than Tokens</a></h3>
+                <div class="meta"><b>ACL 2025</b> · Artidoro Pagnoni et al. · 2024-12</div>
+                <p>토큰 대신 바이트 묶음을 쓰는 BLT, 같은 연산에서 토큰 모델에 대등</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2412.19437">DeepSeek-V3 Technical Report</a></h3>
+                <div class="meta"><b>arXiv</b> · DeepSeek-AI et al. · 2024-12</div>
+                <p>671B MoE를 2,048개 GPU로 학습한 DeepSeek-V3</p>
+            </div>
+            <div class="date">2025</div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2502.11089">Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention</a></h3>
+                <div class="meta"><b>ACL 2025</b> · Jingyang Yuan et al. · 2025-02</div>
+                <p>학습 단계부터 희소하고 하드웨어에 맞춘 attention NSA</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2502.16982">Muon is Scalable for LLM Training</a></h3>
+                <div class="meta"><b>arXiv</b> · Jingyuan Liu et al. · 2025-02</div>
+                <p>Muon optimizer를 대규모 LLM 학습에 맞게 다듬은 연구</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2505.09388">Qwen3 Technical Report</a></h3>
+                <div class="meta"><b>arXiv</b> · An Yang et al. · 2025-05</div>
+                <p>생각 모드와 일반 모드를 한 모델에 합친 Qwen3</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2507.20534">Kimi K2: Open Agentic Intelligence</a></h3>
+                <div class="meta"><b>arXiv</b> · Kimi Team et al. · 2025-07</div>
+                <p>1조 파라미터 MoE를 MuonClip으로 안정적으로 학습한 Kimi K2</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2510.26692">Kimi Linear: An Expressive, Efficient Attention Architecture</a></h3>
+                <div class="meta"><b>arXiv</b> · Kimi Team et al. · 2025-10</div>
+                <p>선형 attention이 전체 attention을 넘었다고 보고한 Kimi Linear</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2512.02556">DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models</a></h3>
+                <div class="meta"><b>arXiv</b> · DeepSeek-AI et al. · 2025-12</div>
+                <p>희소 attention DSA와 대규모 RL을 결합한 DeepSeek-V3.2</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2512.24880">mHC: Manifold-Constrained Hyper-Connections</a></h3>
+                <div class="meta"><b>ICML 2026</b> · Zhenda Xie et al. · 2025-12</div>
+                <p>Hyper-Connections를 다양체 위에 묶어 대규모 학습을 안정시킨 mHC</p>
+            </div>
+        </div>
+        <div class="panel" id="panel-recent" role="tabpanel">
+            <div class="date">December 2026</div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2612.24263">Bienenelfe-Mini: A Small Open-Weight Mixture-of-Experts Model</a></h3>
+                <div class="meta"><b>arXiv</b> · Aleph Alpha et al. · 2026-12</div>
+                <p>학습 중간 단계까지 모두 공개한 작은 MoE 모델</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2612.19608">Nex N3-266B-Base Technical Report: Scaling Human Supervision to the Full Pre-training Corpus</a></h3>
+                <div class="meta"><b>arXiv</b> · Kangjie Bao et al. · 2026-12</div>
+                <p>데이터셋 4,000여 개의 제작 과정에 사람의 품질 기준을 넣은 266B 모델 보고서</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2612.07395">MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale</a></h3>
+                <div class="meta"><b>arXiv</b> · Xunhao Lai et al. · 2026-12</div>
+                <p>GPU 특성에 맞춰 다시 설계한 긴 문맥용 희소 attention</p>
+            </div>
+            <div class="date">November 2026</div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2611.37471">Scaling Laws for LLM Memory Sparsity</a></h3>
+                <div class="meta"><b>arXiv</b> · Maciej Stefaniak et al. · 2026-11</div>
+                <p>전문가 대신 메모리를 희소하게 찾는 구조의 scaling law</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2611.36205">Grouped Mixture-of-Experts</a></h3>
+                <div class="meta"><b>arXiv</b> · Chao Wang et al. · 2026-11</div>
+                <p>은닉 상태를 여러 묶음으로 나눠 묶음마다 전문가를 두는 MoE</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2611.18956">Supercharging Olmo-core for Efficient and Scalable MoE Training</a></h3>
+                <div class="meta"><b>arXiv</b> · Tianhua Tao et al. · 2026-11</div>
+                <p>MoE를 싸게 학습하도록 OLMo의 학습 코드를 다시 짠 기록</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2611.16882">Pretraining Data Statistics Shape the Phases of Learning Entity Comparison in Language Models</a></h3>
+                <div class="meta"><b>NeurIPS 2026</b> · Yik Siu Chan et al. · 2026-11</div>
+                <p>사전학습 데이터의 통계가 비교 능력을 배우는 순서를 정함을 확인</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2611.16560">When and How SignSGD Outperforms SGD: A Functional Scaling Law Perspective</a></h3>
+                <div class="meta"><b>NeurIPS 2026</b> · Zilin Wang et al. · 2026-11</div>
+                <p>SignSGD가 SGD보다 나은 조건을 scaling law로 설명</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2611.11027">MoTo: Mixture of Tokenizers Towards Fair Multilingual Language Modeling</a></h3>
+                <div class="meta"><b>NeurIPS 2026</b> · Gül Sena Altıntaş et al. · 2026-11</div>
+                <p>언어마다 토크나이저를 두고 하나의 어휘로 합쳐 공정성을 높임</p>
+            </div>
+            <div class="date">October 2026</div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2610.21025">Learning to Read Out: Unembedding Dynamics in Language Model Pretraining</a></h3>
+                <div class="meta"><b>NeurIPS 2026</b> · Matteo He et al. · 2026-10</div>
+                <p>모델이 이미 아는 것을 출력층이 늦게 드러낸다는 관찰</p>
+            </div>
+            <div class="date">September 2026</div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2609.32484">Towards Scalable Data Diversification for Language Model Pretraining via Leverage Score Sampling</a></h3>
+                <div class="meta"><b>NeurIPS 2026</b> · Zailin Ma et al. · 2026-09</div>
+                <p>품질만 거르면 다양성이 무너지는 문제를 표본 추출로 해결</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2609.08690">Hyperparameter Scaling Laws Across MoE Sparsity</a></h3>
+                <div class="meta"><b>arXiv</b> · Changxin Tian et al. · 2026-09</div>
+                <p>MoE가 희소해질수록 최적 학습률과 배치 크기가 달라짐을 1,800회 학습으로 측정</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2609.00791">Instella-MoE Technical Report</a></h3>
+                <div class="meta"><b>arXiv</b> · Jiang Liu et al. · 2026-09</div>
+                <p>구조부터 후학습까지 공개한 Instella-MoE 보고서</p>
+            </div>
+        </div>
+        <div class="panel" id="panel-labs" role="tabpanel">
+            <div class="date">국내</div>
+            <div class="entry lab">
+                <h3><a href="https://clova.ai/hyperclova">NAVER Cloud HyperCLOVA X Team / NAVER AI Lab</a></h3>
+                <div class="meta">네이버 · Nako Sung (성낙호), Dongyoon Han</div>
+                <p>한국어 LLM 사전학습과 정규화 구조, 옵티마이저, 학습 데이터를 연구한다.</p>
+                <details><summary>대표 논문 5편</summary><ul><li><a href="https://arxiv.org/abs/2502.02732">Peri-LN: Revisiting Normalization Layer in the Transformer Architecture</a> <span>ICML 2025 · 2025-02</span></li><li><a href="https://arxiv.org/abs/2602.10657">The Lexical Imprint of Pre-training Data</a> <span>NeurIPS 2026 · 2026-02</span></li><li><a href="https://arxiv.org/abs/2611.16905">Factored One-sided Adam-Moment for Practical and Scalable SOAP</a> <span>NeurIPS 2026 · 2026-11</span></li><li><a href="https://arxiv.org/abs/2602.23057">Affine-Scaled Attention: Towards Flexible and Stable Transformer Attention</a> <span>ICML 2026 · 2026-02</span></li><li><a href="https://arxiv.org/abs/2506.22403">HyperCLOVA X THINK Technical Report</a> <span>arXiv · 2025-06</span></li></ul></details>
+            </div>
+            <div class="entry lab">
+                <h3><a href="https://www.lgresearch.ai/exaone">LG AI Research (EXAONE)</a></h3>
+                <div class="meta">LG AI연구원 · Woohyung Lim (임우형)</div>
+                <p>EXAONE 계열과 대규모 MoE 모델을 직접 설계하고 사전학습한다.</p>
+                <details><summary>대표 논문 3편</summary><ul><li><a href="https://arxiv.org/abs/2608.04505">K-EXAONE 2.0 Technical Report</a> <span>arXiv · 2026-08</span></li><li><a href="https://arxiv.org/abs/2601.01739">K-EXAONE Technical Report</a> <span>arXiv · 2026-01</span></li><li><a href="https://arxiv.org/abs/2408.03541">EXAONE 3.0 7.8B Instruction Tuned Language Model</a> <span>arXiv · 2024-08</span></li></ul></details>
+            </div>
+            <div class="entry lab">
+                <h3><a href="https://www.upstage.ai">Upstage (Solar)</a></h3>
+                <div class="meta">업스테이지 · Sunghun Kim (김성훈), Sungrae Park</div>
+                <p>Solar 계열 모델의 사전학습과 깊이 확장, MoE 구조를 연구한다.</p>
+                <details><summary>대표 논문 3편</summary><ul><li><a href="https://arxiv.org/abs/2607.20062">Solar Open 2 Technical Report</a> <span>arXiv · 2026-07</span></li><li><a href="https://arxiv.org/abs/2601.07022">Solar Open Technical Report</a> <span>arXiv · 2026-01</span></li><li><a href="https://arxiv.org/abs/2312.15166">SOLAR 10.7B: Scaling Large Language Models with Simple yet Effective Depth Up-Scaling</a> <span>NAACL 2024 Industry Track · 2023-12</span></li></ul></details>
+            </div>
+            <div class="entry lab">
+                <h3><a href="https://osi.kaist.ac.kr">OSI Lab (Optimization and Statistical Inference Lab)</a></h3>
+                <div class="meta">KAIST 김재철AI대학원 · Se-Young Yun (윤세영)</div>
+                <p>사전학습 안정성, 데이터 평가용 소형 모델, 효율적 구조를 연구한다.</p>
+                <details><summary>대표 논문 4편</summary><ul><li><a href="https://arxiv.org/abs/2509.21013">Predicting LLM Reasoning Performance with Small Proxy Model</a> <span>ICLR 2026 · 2025-09</span></li><li><a href="https://arxiv.org/abs/2507.10524">Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation</a> <span>NeurIPS 2025 · 2025-07</span></li><li><a href="https://arxiv.org/abs/2406.02657">Block Transformer: Global-to-Local Language Modeling for Fast Inference</a> <span>NeurIPS 2024 · 2024-06</span></li><li><a href="https://arxiv.org/abs/2409.07787">Stable Language Model Pre-training by Reducing Embedding Variability</a> <span>EMNLP 2024 · 2024-09</span></li></ul></details>
+            </div>
+            <div class="entry lab">
+                <h3><a href="https://motiftech.io">Motif Technologies</a></h3>
+                <div class="meta">모티프테크놀로지스 · Junghwan Lim (임정환)</div>
+                <p>자체 어텐션 구조와 MoE를 적용한 모델을 처음부터 사전학습한다.</p>
+                <details><summary>대표 논문 4편</summary><ul><li><a href="https://arxiv.org/abs/2608.09119">Motif 3: Technical Report</a> <span>arXiv · 2026-08</span></li><li><a href="https://arxiv.org/abs/2511.07464">Motif 2 12.7B technical report</a> <span>arXiv · 2025-11</span></li><li><a href="https://arxiv.org/abs/2510.06949">Grouped Differential Attention</a> <span>arXiv · 2025-10</span></li><li><a href="https://arxiv.org/abs/2508.09148">Motif 2.6B Technical Report</a> <span>arXiv · 2025-08</span></li></ul></details>
+            </div>
+            <div class="date">해외</div>
+            <div class="entry lab">
+                <h3><a href="https://huggingface.co/deepseek-ai">DeepSeek-AI</a></h3>
+                <div class="meta">DeepSeek, 중국 · Wenfeng Liang</div>
+                <p>MoE, 희소 어텐션, 잔차 연결 등 사전학습 구조를 새로 설계한다.</p>
+                <details><summary>대표 논문 5편</summary><ul><li><a href="https://arxiv.org/abs/2512.24880">mHC: Manifold-Constrained Hyper-Connections</a> <span>ICML 2026 · 2025-12</span></li><li><a href="https://arxiv.org/abs/2601.07372">Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models</a> <span>ACL 2026 · 2026-01</span></li><li><a href="https://arxiv.org/abs/2502.11089">Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention</a> <span>ACL 2025 · 2025-02</span></li><li><a href="https://arxiv.org/abs/2412.19437">DeepSeek-V3 Technical Report</a> <span>arXiv · 2024-12</span></li><li><a href="https://arxiv.org/abs/2401.06066">DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models</a> <span>ACL 2024 · 2024-01</span></li></ul></details>
+            </div>
+            <div class="entry lab">
+                <h3><a href="https://qwen.ai/research">Qwen Team</a></h3>
+                <div class="meta">Alibaba, 중국 · Jingren Zhou</div>
+                <p>Qwen 모델의 어텐션, MoE 학습 손실, 데이터 선별을 연구한다.</p>
+                <details><summary>대표 논문 5편</summary><ul><li><a href="https://arxiv.org/abs/2505.06708">Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free</a> <span>NeurIPS 2025 · 2025-05</span></li><li><a href="https://arxiv.org/abs/2505.10475">Parallel Scaling Law for Language Models</a> <span>NeurIPS 2025 · 2025-05</span></li><li><a href="https://arxiv.org/abs/2602.05400">OPUS: Towards Efficient and Principled Data Selection in Large Language Model Pre-training in Every Iteration</a> <span>ICML 2026 · 2026-02</span></li><li><a href="https://arxiv.org/abs/2501.11873">Demons in the Detail: On Implementing Load Balancing Loss for Training Specialized Mixture-of-Expert Models</a> <span>ACL 2025 · 2025-01</span></li><li><a href="https://arxiv.org/abs/2505.09388">Qwen3 Technical Report</a> <span>arXiv · 2025-05</span></li></ul></details>
+            </div>
+            <div class="entry lab">
+                <h3><a href="https://allenai.org/olmo">Ai2 Olmo Team</a></h3>
+                <div class="meta">Allen Institute for AI, 미국 · Iz Beltagy, Noah A. Smith</div>
+                <p>데이터, 코드, 체크포인트까지 공개하는 완전 공개형 사전학습을 한다.</p>
+                <details><summary>대표 논문 5편</summary><ul><li><a href="https://arxiv.org/abs/2611.18956">Supercharging Olmo-core for Efficient and Scalable MoE Training</a> <span>arXiv · 2026-11</span></li><li><a href="https://arxiv.org/abs/2512.13961">Olmo 3</a> <span>arXiv · 2025-12</span></li><li><a href="https://arxiv.org/abs/2409.02060">OLMoE: Open Mixture-of-Experts Language Models</a> <span>ICLR 2025 · 2024-09</span></li><li><a href="https://arxiv.org/abs/2402.00838">OLMo: Accelerating the Science of Language Models</a> <span>ACL 2024 · 2024-02</span></li><li><a href="https://arxiv.org/abs/2402.00159">Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research</a> <span>ACL 2024 · 2024-02</span></li></ul></details>
+            </div>
+            <div class="entry lab">
+                <h3><a href="https://crfm.stanford.edu">Stanford CRFM / Marin</a></h3>
+                <div class="meta">Stanford University, 미국 · Percy Liang, Tatsunori Hashimoto, Tengyu Ma</div>
+                <p>스케일링 법칙, 사전학습 데이터 선별과 옵티마이저를 연구한다.</p>
+                <details><summary>대표 논문 5편</summary><ul><li><a href="https://arxiv.org/abs/2612.02061">Generative Curation Yields Bigger and Better Data for Pretraining LLMs</a> <span>arXiv · 2026-12</span></li><li><a href="https://arxiv.org/abs/2611.02270">Hinted Scaling Laws</a> <span>arXiv · 2026-11</span></li><li><a href="https://arxiv.org/abs/2409.05816">Improving Pretraining Data Using Perplexity Correlations</a> <span>ICLR 2025 · 2024-09</span></li><li><a href="https://arxiv.org/abs/2305.14342">Sophia: A Scalable Stochastic Second-order Optimizer for Language Model Pre-training</a> <span>ICLR 2024 · 2023-05</span></li><li><a href="https://arxiv.org/abs/2305.10429">DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining</a> <span>NeurIPS 2023 · 2023-05</span></li></ul></details>
+            </div>
+            <div class="entry lab">
+                <h3><a href="https://www.moonshot.ai">Moonshot AI (Kimi Team)</a></h3>
+                <div class="meta">Moonshot AI, 중국 · Zhilin Yang</div>
+                <p>Muon 옵티마이저의 대규모 적용과 선형 어텐션, 잔차 구조를 연구한다.</p>
+                <details><summary>대표 논문 4편</summary><ul><li><a href="https://arxiv.org/abs/2603.15031">Attention Residuals</a> <span>arXiv · 2026-03</span></li><li><a href="https://arxiv.org/abs/2510.26692">Kimi Linear: An Expressive, Efficient Attention Architecture</a> <span>arXiv · 2025-10</span></li><li><a href="https://arxiv.org/abs/2507.20534">Kimi K2: Open Agentic Intelligence</a> <span>arXiv · 2025-07</span></li><li><a href="https://arxiv.org/abs/2502.16982">Muon is Scalable for LLM Training</a> <span>arXiv · 2025-02</span></li></ul></details>
+            </div>
+        </div>
+        <div class="panel" id="panel-conf" role="tabpanel" data-src="../../data/conf/pre-training.json">
+            <div class="filters">
+                <input class="q" type="search" placeholder="제목이나 저자" aria-label="제목이나 저자로 찾기">
+                <select class="venue" aria-label="학회"><option value="">모든 학회</option></select>
+                <select class="year" aria-label="연도"><option value="">모든 연도</option></select>
+            </div>
+            <p class="count" aria-live="polite">목록을 불러오는 중입니다.</p>
+            <div class="list"></div>
+            <button type="button" class="more" hidden>더 보기</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="info">
+            <h2>About</h2>
+            <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다.</p>
+            <ul>
+                <li><b>필수 논문:</b> 2023년 이후 논문 가운데 개념의 출발점이거나 널리 쓰이는 것을 골랐다.</li>
+                <li><b>최신 논문:</b> 2026년 9월부터 12월 사이에 나온 논문이다. 아직 검증이 덜 된 결과가 섞여 있다.</li>
+                <li><b>학회 표기:</b> 학회 목록이나 저자 표기로 확인한 것만 적고, 나머지는 arXiv로 두었다.</li>
+                <li><b>학회별:</b> 제목의 핵심어로 자동 분류한 목록이라 빠지거나 잘못 들어간 논문이 있을 수 있다.</li>
+                <li><b>형식:</b> 구성은 <a href="https://transformer-circuits.pub/">Transformer Circuits Thread</a>를 참고했다.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="../../assets/section.js?v=1"></script>
+</body>
+</html>

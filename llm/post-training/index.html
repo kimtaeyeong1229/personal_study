@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Post-training | personal_study</title>
+    <meta name="description" content="바탕 모델을 쓸모 있게 다듬는 단계다. SFT, 선호 학습, 추론 RL, distillation을 다룬다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/site.css?v=1">
+</head>
+<body class="section">
+
+    <div class="article-header">
+        <a class="home-link" href="../../index.html">personal_study</a>
+        <nav class="tabs" aria-label="분야"><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a></nav>
+    </div>
+
+    <nav class="tabs subtabs" aria-label="세부 분야"><a href="../../llm/pre-training/index.html">pre-training</a><a href="../../llm/post-training/index.html" aria-current="page">post-training</a><a href="../../llm/looped-transformer/index.html">looped-transformer</a></nav>
+    <div class="title">
+        <h1>Post-training</h1>
+        <p>바탕 모델을 쓸모 있게 다듬는 단계다. SFT, 선호 학습, 추론 RL, distillation을 다룬다.</p>
+        <div class="views" role="tablist" aria-label="보기"><button type="button" role="tab" data-view="notes" aria-controls="panel-notes" aria-selected="true">글<span class="n">2</span></button><button type="button" role="tab" data-view="essential" aria-controls="panel-essential" aria-selected="false">필수 논문<span class="n">29</span></button><button type="button" role="tab" data-view="recent" aria-controls="panel-recent" aria-selected="false">최신 논문<span class="n">13</span></button><button type="button" role="tab" data-view="labs" aria-controls="panel-labs" aria-selected="false">연구실<span class="n">10</span></button><button type="button" role="tab" data-view="conf" aria-controls="panel-conf" aria-selected="false">학회별<span class="n">1,878</span></button></div>
+    </div>
+
+    <div class="container">
+        <div class="panel" id="panel-notes" role="tabpanel">
+            <div class="date">January 2025 –<br>December 2026</div>
+            <a href="../../2026/minimax-pipeline/index.html" class="paper">
+                <img src="../../images/minimax-pipeline.svg" alt="">
+                <h3>MiniMax의 학습 파이프라인과 데이터: Lightning Attention에서 Scale-Out RL까지</h3>
+                <div class="byline">LLM · Part 6</div>
+                <div class="description">MiniMax-01부터 M4까지, 한 연구실이 Lightning Attention의 Hybrid 구조에서 Sparse Attention으로 아키텍처를 바꾸는 동안 데이터 선택과 RL은 어떻게 깊어졌는지 기술 보고서로 따라간다. 품질 점수와 반복 한도로 고르는 Pre-Training 데이터, 토큰을 버리지 않는 CISPO, 28개 도메인 전문가 RL을 하나로 합치는 MOPD를 거쳐 DeepSeek-V4와 비교하고 시리즈 전체를 정리한다.</div>
+            </a>
+            <div class="date">February 2024 –<br>April 2026</div>
+            <a href="../../2026/deepseek-v4-post-training/index.html" class="paper">
+                <img src="../../images/deepseek-v4-post-training.svg" alt="">
+                <h3>DeepSeek-V4로 읽는 Post-Training: Specialist, GRPO, 그리고 On-Policy Distillation</h3>
+                <div class="byline">LLM · Part 5</div>
+                <div class="description">InstructGPT의 RLHF에서 DPO, GRPO, DeepSeek-R1으로 이어지는 Post-Training의 계보를 따라간 뒤, DeepSeek-V4가 도메인별 Specialist를 SFT와 GRPO로 키우고 Multi-Teacher On-Policy Distillation으로 하나의 모델에 합치는 과정을 살펴본다. Forward/Reverse KL, 전체 어휘 KL과 토큰 단위 추정의 차이, MXFP4 QAT, 선점에 강한 Rollout까지 직접 조작하는 시각화로 확인한다.</div>
+            </a>
+        </div>
+        <div class="panel" id="panel-essential" role="tabpanel">
+            <div class="date">2022</div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2212.10560">Self-Instruct: Aligning Language Models with Self-Generated Instructions</a></h3>
+                <div class="meta"><b>ACL 2023</b> · Yizhong Wang et al. · 2022-12</div>
+                <p>모델이 만든 지시문으로 스스로를 가르치는 Self-Instruct</p>
+            </div>
+            <div class="date">2023</div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2304.12244">WizardLM: Empowering large pre-trained language models to follow complex instructions</a></h3>
+                <div class="meta"><b>ICLR 2024</b> · Can Xu et al. · 2023-04</div>
+                <p>지시문을 점점 어렵게 바꿔 데이터를 만드는 Evol-Instruct</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2305.11206">LIMA: Less Is More for Alignment</a></h3>
+                <div class="meta"><b>NeurIPS 2023</b> · Chunting Zhou et al. · 2023-05</div>
+                <p>엄선한 1,000개 예시만으로도 정렬이 상당히 된다는 LIMA</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2305.14314">QLoRA: Efficient Finetuning of Quantized LLMs</a></h3>
+                <div class="meta"><b>NeurIPS 2023 Oral</b> · Tim Dettmers et al. · 2023-05</div>
+                <p>4비트 모델 위에 LoRA를 얹어 GPU 한 장으로 튜닝하는 QLoRA</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a></h3>
+                <div class="meta"><b>NeurIPS 2023 Oral</b> · Rafael Rafailov et al. · 2023-05</div>
+                <p>보상 모델 없이 선호 데이터로 바로 학습하는 DPO</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2305.20050">Let&#x27;s Verify Step by Step</a></h3>
+                <div class="meta"><b>ICLR 2024</b> · Hunter Lightman et al. · 2023-05</div>
+                <p>답이 아니라 풀이 단계마다 채점하는 보상 모델이 더 낫다는 결과</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2306.13649">On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes</a></h3>
+                <div class="meta"><b>ICLR 2024</b> · Rishabh Agarwal et al. · 2023-06</div>
+                <p>학생이 직접 쓴 글에 교사가 피드백하는 On-Policy Distillation(GKD)</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2309.00267">RLAIF vs. RLHF: Scaling Reinforcement Learning from Human Feedback with AI Feedback</a></h3>
+                <div class="meta"><b>ICML 2024</b> · Harrison Lee et al. · 2023-09</div>
+                <p>사람 대신 AI의 선호로도 RLHF에 견줄 결과가 나옴을 확인</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2310.01377">UltraFeedback: Boosting Language Models with Scaled AI Feedback</a></h3>
+                <div class="meta"><b>ICML 2024</b> · Ganqu Cui et al. · 2023-10</div>
+                <p>GPT-4 피드백으로 만든 대규모 선호 데이터</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2310.12036">A General Theoretical Paradigm to Understand Learning from Human Preferences</a></h3>
+                <div class="meta"><b>arXiv</b> · Mohammad Gheshlaghi Azar et al. · 2023-10</div>
+                <p>DPO와 RLHF를 묶어 설명하고 과적합을 막는 IPO를 제안</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2310.16944">Zephyr: Direct Distillation of LM Alignment</a></h3>
+                <div class="meta"><b>arXiv</b> · Lewis Tunstall et al. · 2023-10</div>
+                <p>AI 피드백과 DPO만으로 작은 모델을 정렬한 Zephyr</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2312.08935">Math-Shepherd: Verify and Reinforce LLMs Step-by-step without Human Annotations</a></h3>
+                <div class="meta"><b>ACL 2024</b> · Peiyi Wang et al. · 2023-12</div>
+                <p>사람 라벨 없이 풀이 단계 보상을 만드는 Math-Shepherd</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2312.09390">Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision</a></h3>
+                <div class="meta"><b>ICML 2024 Oral</b> · Collin Burns et al. · 2023-12</div>
+                <p>약한 모델의 감독으로 강한 모델을 가르칠 수 있는지 시험</p>
+            </div>
+            <div class="date">2024</div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2401.10020">Self-Rewarding Language Models</a></h3>
+                <div class="meta"><b>ICML 2024</b> · Weizhe Yuan et al. · 2024-01</div>
+                <p>모델이 자기 답을 채점해 다시 배우는 Self-Rewarding</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2402.01306">KTO: Model Alignment as Prospect Theoretic Optimization</a></h3>
+                <div class="meta"><b>ICML 2024</b> · Kawin Ethayarajh et al. · 2024-02</div>
+                <p>비교 쌍 없이 좋다/나쁘다 표시만으로 정렬하는 KTO</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2402.03300">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a></h3>
+                <div class="meta"><b>arXiv</b> · Zhihong Shao et al. · 2024-02</div>
+                <p>GRPO를 처음 제안한 DeepSeekMath</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2402.14740">Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs</a></h3>
+                <div class="meta"><b>ACL 2024</b> · Arash Ahmadian et al. · 2024-02</div>
+                <p>복잡한 PPO 대신 단순한 REINFORCE로 충분함을 보인 연구</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2403.07691">ORPO: Monolithic Preference Optimization without Reference Model</a></h3>
+                <div class="meta"><b>EMNLP 2024</b> · Jiwoo Hong et al. · 2024-03</div>
+                <p>SFT와 선호 학습을 한 단계로 합친 ORPO, KAIST 연구</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2403.13787">RewardBench: Evaluating Reward Models for Language Modeling</a></h3>
+                <div class="meta"><b>arXiv</b> · Nathan Lambert et al. · 2024-03</div>
+                <p>보상 모델을 비교하는 첫 표준 벤치마크</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2405.14734">SimPO: Simple Preference Optimization with a Reference-Free Reward</a></h3>
+                <div class="meta"><b>NeurIPS 2024</b> · Yu Meng et al. · 2024-05</div>
+                <p>참조 모델을 없애고 길이로 정규화한 SimPO</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2411.15124">Tulu 3: Pushing Frontiers in Open Language Model Post-Training</a></h3>
+                <div class="meta"><b>arXiv</b> · Nathan Lambert et al. · 2024-11</div>
+                <p>데이터, 코드, 레시피까지 공개한 후학습 교본 Tülu 3</p>
+            </div>
+            <div class="date">2025</div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2501.12599">Kimi k1.5: Scaling Reinforcement Learning with LLMs</a></h3>
+                <div class="meta"><b>arXiv</b> · Kimi Team et al. · 2025-01</div>
+                <p>긴 사고 연쇄를 RL로 키운 Kimi k1.5</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a></h3>
+                <div class="meta"><b>Nature 2025</b> · DeepSeek-AI et al. · 2025-01</div>
+                <p>RL만으로 추론 능력이 자라남을 보인 DeepSeek-R1</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2501.19393">s1: Simple test-time scaling</a></h3>
+                <div class="meta"><b>EMNLP 2025</b> · Niklas Muennighoff et al. · 2025-01</div>
+                <p>1,000개 예시와 생각 길이 조절로 추론을 끌어올린 s1</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2503.14476">DAPO: An Open-Source LLM Reinforcement Learning System at Scale</a></h3>
+                <div class="meta"><b>NeurIPS 2025</b> · Qiying Yu et al. · 2025-03</div>
+                <p>대규모 RL 학습의 세부 요령을 모두 공개한 DAPO</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2503.20783">Understanding R1-Zero-Like Training: A Critical Perspective</a></h3>
+                <div class="meta"><b>arXiv</b> · Zichen Liu et al. · 2025-03</div>
+                <p>R1-Zero식 학습의 편향을 찾아 고친 Dr. GRPO</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2504.13837">Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?</a></h3>
+                <div class="meta"><b>NeurIPS 2025 Oral</b> · Yang Yue et al. · 2025-04</div>
+                <p>RL이 새 능력을 만드는지, 있던 능력을 고르는지 따진 연구</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2505.03335">Absolute Zero: Reinforced Self-play Reasoning with Zero Data</a></h3>
+                <div class="meta"><b>NeurIPS 2025</b> · Andrew Zhao et al. · 2025-05</div>
+                <p>외부 데이터 없이 스스로 문제를 내고 푸는 학습</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2507.18071">Group Sequence Policy Optimization</a></h3>
+                <div class="meta"><b>arXiv</b> · Chujie Zheng et al. · 2025-07</div>
+                <p>토큰이 아닌 문장 단위로 비율을 재 학습을 안정시킨 GSPO</p>
+            </div>
+        </div>
+        <div class="panel" id="panel-recent" role="tabpanel">
+            <div class="date">December 2026</div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2612.10296">Strong Post-Training from Permissive, Reasoning-Dominant, Web-Scale Pretraining</a></h3>
+                <div class="meta"><b>NeurIPS 2026</b> · Ali Elganzory et al. · 2026-12</div>
+                <p>사용이 허용된 데이터만으로도 추론형 사전학습 뒤 강한 후학습이 가능함을 확인</p>
+            </div>
+            <div class="date">November 2026</div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2611.21020">SWE-OPD: On-Policy Distillation for Agentic Coding</a></h3>
+                <div class="meta"><b>arXiv</b> · Yuhang He et al. · 2026-11</div>
+                <p>코딩 에이전트에 on-policy distillation을 적용한 기준 연구</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2611.18648">Rethinking Offline On-Policy Distillation: From Scalar Advantages to Distributional Supervision</a></h3>
+                <div class="meta"><b>arXiv</b> · Qi Sun et al. · 2026-11</div>
+                <p>저장해 둔 교사 점수로 하는 distillation이 무너지는 이유와 해법</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2611.18627">FlashREINFORCE: Critic-Free Single-Rollout Asynchronous RL for Agentic Language Models</a></h3>
+                <div class="meta"><b>arXiv</b> · Jian Hu et al. · 2026-11</div>
+                <p>질문당 한 번만 시도하는 대규모 비동기 RL</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2611.15404">Is the Importance Ratio Necessary for Stable Reinforcement Learning in LLMs?</a></h3>
+                <div class="meta"><b>NeurIPS 2026</b> · Shuibai Zhang et al. · 2026-11</div>
+                <p>GRPO의 importance ratio 없이도 신뢰 구간만 있으면 학습이 안정적임을 확인</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2611.13560">Are Dense Rewards Worth Their Tokens in GRPO?</a></h3>
+                <div class="meta"><b>arXiv</b> · Vikash Singh et al. · 2026-11</div>
+                <p>단계별 보상의 비용을 토큰으로 따져 GRPO와 공정하게 비교</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2611.10866">The Surprising Effectiveness of Deleting Weights in LLM Post-Training</a></h3>
+                <div class="meta"><b>NeurIPS 2026</b> · Jack Lu et al. · 2026-11</div>
+                <p>가중치 0.05% 미만을 지우기만 해도 전체 튜닝에 맞먹는다는 발견</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2611.09828">Designing Effective Monitor-Based Interventions for Mitigating Reward Hacking During RL</a></h3>
+                <div class="meta"><b>NeurIPS 2026</b> · Aria Wong et al. · 2026-11</div>
+                <p>보상 해킹을 감시하고 벌줄 때 어떤 방식이 효과적인지 실험</p>
+            </div>
+            <div class="date">October 2026</div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2610.22194">AutoSFT: An Agentic System for Automated Data Research in Supervised Fine-Tuning</a></h3>
+                <div class="meta"><b>arXiv</b> · Bingxiang He et al. · 2026-10</div>
+                <p>SFT 데이터 구성을 자동으로 고치는 다중 에이전트</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2610.16352">LoongSage: A Production-Grade, High-Efficiency Agentic RL Framework for Frontier LLMs with Validated Recipes</a></h3>
+                <div class="meta"><b>arXiv</b> · LoongSage Team et al. · 2026-10</div>
+                <p>도구를 쓰는 에이전트용 비동기 RL 학습 틀</p>
+            </div>
+            <div class="date">September 2026</div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2609.29421">Rufus-Air: An Open LLM Post-Training Recipe</a></h3>
+                <div class="meta"><b>arXiv</b> · Chia-Yuan Chang et al. · 2026-09</div>
+                <p>단계 순서와 보상 설계까지 공개한 후학습 레시피</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2609.19465">Compositional Reasoning in Language Models under Reinforcement Learning Post-Training</a></h3>
+                <div class="meta"><b>NeurIPS 2026</b> · Yu He et al. · 2026-09</div>
+                <p>나눠 배운 기술이 합쳐진 문제로 잘 옮겨 가지 않음을 확인</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2609.01422">From Rollouts to Recipes: Self-Contained Post-Training for LLMs</a></h3>
+                <div class="meta"><b>EMNLP 2026</b> · Yifei Li et al. · 2026-09</div>
+                <p>표본마다 GRPO, distillation, 건너뛰기를 골라 적용</p>
+            </div>
+        </div>
+        <div class="panel" id="panel-labs" role="tabpanel">
+            <div class="date">국내</div>
+            <div class="entry lab">
+                <h3><a href="https://osi.kaist.ac.kr">OSI Lab (Optimization and Statistical Inference Lab)</a></h3>
+                <div class="meta">KAIST 김재철AI대학원 · Se-Young Yun (윤세영)</div>
+                <p>LLM 지식 증류와 온라인 RLHF 이론, 보상 학습을 연구한다.</p>
+                <details><summary>대표 논문 5편</summary><ul><li><a href="https://arxiv.org/abs/2609.08798">Eliciting Weak-to-Strong Generalization with On-Policy Reverse Distillation</a> <span>arXiv · 2026-09</span></li><li><a href="https://arxiv.org/abs/2607.04412">LLM-as-a-Tutor: Policy-Aware Prompt Adaptation for Non-Verifiable RL</a> <span>NeurIPS 2026 · 2026-07</span></li><li><a href="https://arxiv.org/abs/2602.23116">Provably Efficient Regularized Online RLHF with Generalized Bilinear Preferences</a> <span>NeurIPS 2026 · 2026-02</span></li><li><a href="https://arxiv.org/abs/2503.07067">DistiLLM-2: A Contrastive Approach Boosts the Distillation of LLMs</a> <span>ICML 2025 · 2025-03</span></li><li><a href="https://arxiv.org/abs/2402.03898">DistiLLM: Towards Streamlined Distillation for Large Language Models</a> <span>ICML 2024 · 2024-02</span></li></ul></details>
+            </div>
+            <div class="entry lab">
+                <h3><a href="https://www.lgresearch.ai">LG AI Research</a></h3>
+                <div class="meta">LG AI연구원 · Woohyung Lim (임우형), Honglak Lee (이홍락)</div>
+                <p>안전한 선호 최적화와 추론 모델의 사후학습을 연구한다.</p>
+                <details><summary>대표 논문 4편</summary><ul><li><a href="https://arxiv.org/abs/2606.09124">A Regret Minimization Framework on Preference Learning in Large Language Models</a> <span>ICML 2026 · 2026-06</span></li><li><a href="https://arxiv.org/abs/2505.20065">SafeDPO: A Simple Approach to Direct Preference Optimization with Enhanced Safety</a> <span>ICLR 2026 · 2025-05</span></li><li><a href="https://arxiv.org/abs/2502.13177">KL Penalty Control via Perturbation for Direct Preference Optimization</a> <span>NeurIPS 2025 · 2025-02</span></li><li><a href="https://arxiv.org/abs/2503.12524">EXAONE Deep: Reasoning Enhanced Language Models</a> <span>arXiv · 2025-03</span></li></ul></details>
+            </div>
+            <div class="entry lab">
+                <h3><a href="https://mli.kaist.ac.kr/">MLILAB (Machine Learning and Intelligence Lab)</a></h3>
+                <div class="meta">KAIST 김재철AI대학원 · Eunho Yang (양은호)</div>
+                <p>검증 가능한 보상을 쓰는 추론 강화학습의 효율과 안정성을 연구한다.</p>
+                <details><summary>대표 논문 5편</summary><ul><li><a href="https://arxiv.org/abs/2610.33512">Eat Your Precision: Precision Objective Mitigates Reward Hacking in Rubric-based RL</a> <span>ICLR 2027 · 2026-10</span></li><li><a href="https://arxiv.org/abs/2610.14448">KV4-RL: Unlocking Faster Asynchronous Rollouts for RLVR with INT4 KV Cache Quantization</a> <span>ICLR 2027 · 2026-10</span></li><li><a href="https://arxiv.org/abs/2603.18444">Discounted Beta-Bernoulli Reward Estimation for Sample-Efficient Reinforcement Learning with Verifiable Rewards</a> <span>ICML 2026 · 2026-03</span></li><li><a href="https://arxiv.org/abs/2510.03259">Verifying Meta-Awareness via Predictive Rewards in Reasoning Models</a> <span>ICML 2026 · 2025-09</span></li><li><a href="https://arxiv.org/abs/2509.21880">No Prompt Left Behind: Exploiting Zero-Variance Prompts in LLM Reinforcement Learning via Entropy-Guided Advantage Shaping</a> <span>ICLR 2026 · 2025-09</span></li></ul></details>
+            </div>
+            <div class="entry lab">
+                <h3><a href="https://sites.google.com/view/kiminlee">Kimin Lee&#x27;s Research Group</a></h3>
+                <div class="meta">KAIST 김재철AI대학원 · Kimin Lee (이기민)</div>
+                <p>RLHF의 취약점, 온폴리시 증류, 에이전트 강화학습을 연구한다.</p>
+                <details><summary>대표 논문 5편</summary><ul><li><a href="https://arxiv.org/abs/2612.25436">Hindsight Process Reward Modeling for Reinforcement Learning of Multi-turn LLM Agents</a> <span>arXiv · 2026-12</span></li><li><a href="https://arxiv.org/abs/2605.27355">Alignment Tampering: How Reinforcement Learning from Human Feedback Is Exploited to Optimize Misaligned Biases</a> <span>ICML 2026 · 2026-05</span></li><li><a href="https://arxiv.org/abs/2603.07079">Entropy-Aware On-Policy Distillation of Language Models</a> <span>ICML 2026 · 2026-03</span></li><li><a href="https://arxiv.org/abs/2508.21107">Learning to Generate Unit Test via Adversarial Reinforcement Learning</a> <span>ICLR 2026 · 2025-08</span></li><li><a href="https://arxiv.org/abs/2406.04412">Spread Preference Annotation: Direct Preference Judgment for Efficient LLM Alignment</a> <span>ICLR 2025 · 2024-06</span></li></ul></details>
+            </div>
+            <div class="entry lab">
+                <h3><a href="https://github.com/aailab-kaist">AAI Lab (Applied Artificial Intelligence Lab)</a></h3>
+                <div class="meta">KAIST 산업및시스템공학과 · Il-Chul Moon (문일철)</div>
+                <p>확률 분포 거리에 기반한 LLM 증류와 정렬 목적함수를 연구한다.</p>
+                <details><summary>대표 논문 5편</summary><ul><li><a href="https://arxiv.org/abs/2610.07706">WASD: Wasserstein-based Knowledge Distillation for Large Language Models</a> <span>NeurIPS 2026 · 2026-10</span></li><li><a href="https://arxiv.org/abs/2602.01685">Semantic-aware Wasserstein Policy Regularization for Large Language Model Alignment</a> <span>ICLR 2026 · 2026-02</span></li><li><a href="https://arxiv.org/abs/2510.15982">AMiD: Knowledge Distillation for LLMs with $α$-mixture Assistant Distribution</a> <span>ICLR 2026 · 2025-10</span></li><li><a href="https://arxiv.org/abs/2509.25837">Distillation of Large Language Models via Concrete Score Matching</a> <span>ICLR 2026 · 2025-09</span></li><li><a href="https://arxiv.org/abs/2505.19601">Preference Optimization by Estimating the Ratio of the Data Distribution</a> <span>NeurIPS 2025 · 2025-05</span></li></ul></details>
+            </div>
+            <div class="date">해외</div>
+            <div class="entry lab">
+                <h3><a href="https://huggingface.co/deepseek-ai">DeepSeek-AI</a></h3>
+                <div class="meta">DeepSeek, 중국 · Wenfeng Liang</div>
+                <p>GRPO와 추론 강화학습, 범용 보상 모델을 연구한다.</p>
+                <details><summary>대표 논문 4편</summary><ul><li><a href="https://arxiv.org/abs/2512.02556">DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models</a> <span>arXiv · 2025-12</span></li><li><a href="https://arxiv.org/abs/2504.02495">Inference-Time Scaling for Generalist Reward Modeling</a> <span>arXiv · 2025-04</span></li><li><a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a> <span>Nature 2025 · 2025-01</span></li><li><a href="https://arxiv.org/abs/2402.03300">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a> <span>arXiv · 2024-02</span></li></ul></details>
+            </div>
+            <div class="entry lab">
+                <h3><a href="https://github.com/PRIME-RL">THUNLP / PRIME-RL</a></h3>
+                <div class="meta">Tsinghua University, 중국 · Zhiyuan Liu, Ning Ding, Bowen Zhou</div>
+                <p>추론 강화학습, 과정 보상, 온폴리시 증류를 연구한다.</p>
+                <details><summary>대표 논문 5편</summary><ul><li><a href="https://arxiv.org/abs/2609.04172">Rethinking On-Policy Distillation of Large Language Models II: One Training Example</a> <span>arXiv · 2026-09</span></li><li><a href="https://arxiv.org/abs/2512.16649">JustRL: Scaling a 1.5B LLM with a Simple RL Recipe</a> <span>ICLR 2026 · 2025-12</span></li><li><a href="https://arxiv.org/abs/2504.16084">TTRL: Test-Time Reinforcement Learning</a> <span>NeurIPS 2025 · 2025-04</span></li><li><a href="https://arxiv.org/abs/2412.01981">Free Process Rewards without Process Labels</a> <span>ICML 2025 · 2024-12</span></li><li><a href="https://arxiv.org/abs/2310.01377">UltraFeedback: Boosting Language Models with Scaled AI Feedback</a> <span>ICML 2024 · 2023-10</span></li></ul></details>
+            </div>
+            <div class="entry lab">
+                <h3><a href="https://allenai.org/olmo">Ai2 Olmo / Tulu Team</a></h3>
+                <div class="meta">Allen Institute for AI, 미국 · Noah A. Smith, Iz Beltagy</div>
+                <p>사후학습 레시피와 보상 모델 평가, 연구 에이전트 학습을 공개한다.</p>
+                <details><summary>대표 논문 5편</summary><ul><li><a href="https://arxiv.org/abs/2612.02821">DR Tulu 2: Scaling Simulated Environments for Deep Research Agents</a> <span>arXiv · 2026-12</span></li><li><a href="https://arxiv.org/abs/2511.19399">DR Tulu: Reinforcement Learning with Evolving Rubrics for Deep Research</a> <span>ICML 2026 · 2025-11</span></li><li><a href="https://arxiv.org/abs/2506.01937">RewardBench 2: Advancing Reward Model Evaluation</a> <span>ICLR 2026 · 2025-06</span></li><li><a href="https://arxiv.org/abs/2411.15124">Tulu 3: Pushing Frontiers in Open Language Model Post-Training</a> <span>arXiv · 2024-11</span></li><li><a href="https://arxiv.org/abs/2406.09279">Unpacking DPO and PPO: Disentangling Best Practices for Learning from Preference Feedback</a> <span>NeurIPS 2024 · 2024-06</span></li></ul></details>
+            </div>
+            <div class="entry lab">
+                <h3><a href="https://ai.stanford.edu">Stanford AI Laboratory (SAIL)</a></h3>
+                <div class="meta">Stanford University, 미국 · Stefano Ermon, Chelsea Finn, Tatsunori Hashimoto</div>
+                <p>직접 선호 최적화와 적은 데이터로 하는 추론 학습을 연구한다.</p>
+                <details><summary>대표 논문 5편</summary><ul><li><a href="https://arxiv.org/abs/2611.30325">Verifiable On-Policy Distillation</a> <span>arXiv · 2026-11</span></li><li><a href="https://arxiv.org/abs/2512.03759">Principled RL for Diffusion LLMs Emerges from a Sequence-Level Perspective</a> <span>ICLR 2026 · 2025-12</span></li><li><a href="https://arxiv.org/abs/2501.19393">s1: Simple test-time scaling</a> <span>EMNLP 2025 · 2025-01</span></li><li><a href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a> <span>NeurIPS 2023 · 2023-05</span></li><li><a href="https://arxiv.org/abs/2305.14387">AlpacaFarm: A Simulation Framework for Methods that Learn from Human Feedback</a> <span>NeurIPS 2023 · 2023-05</span></li></ul></details>
+            </div>
+            <div class="entry lab">
+                <h3><a href="https://princeton-nlp.github.io">Princeton NLP Group / Princeton Language and Intelligence</a></h3>
+                <div class="meta">Princeton University, 미국 · Danqi Chen, Sanjeev Arora</div>
+                <p>선호 최적화 알고리즘과 사후학습의 원리를 연구한다.</p>
+                <details><summary>대표 논문 5편</summary><ul><li><a href="https://arxiv.org/abs/2512.01775">How Does RL Post-training Induce Skill Composition? A Case Study on Countdown</a> <span>NeurIPS 2026 · 2025-12</span></li><li><a href="https://arxiv.org/abs/2507.07981">Why is Your Language Model a Poor Implicit Reward Model?</a> <span>ICLR 2026 · 2025-07</span></li><li><a href="https://arxiv.org/abs/2410.08847">Unintentional Unalignment: Likelihood Displacement in Direct Preference Optimization</a> <span>ICLR 2025 · 2024-10</span></li><li><a href="https://arxiv.org/abs/2405.14734">SimPO: Simple Preference Optimization with a Reference-Free Reward</a> <span>NeurIPS 2024 · 2024-05</span></li><li><a href="https://arxiv.org/abs/2402.04333">LESS: Selecting Influential Data for Targeted Instruction Tuning</a> <span>ICML 2024 · 2024-02</span></li></ul></details>
+            </div>
+        </div>
+        <div class="panel" id="panel-conf" role="tabpanel" data-src="../../data/conf/post-training.json">
+            <div class="filters">
+                <input class="q" type="search" placeholder="제목이나 저자" aria-label="제목이나 저자로 찾기">
+                <select class="venue" aria-label="학회"><option value="">모든 학회</option></select>
+                <select class="year" aria-label="연도"><option value="">모든 연도</option></select>
+            </div>
+            <p class="count" aria-live="polite">목록을 불러오는 중입니다.</p>
+            <div class="list"></div>
+            <button type="button" class="more" hidden>더 보기</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="info">
+            <h2>About</h2>
+            <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다.</p>
+            <ul>
+                <li><b>필수 논문:</b> 2023년 이후 논문 가운데 개념의 출발점이거나 널리 쓰이는 것을 골랐다.</li>
+                <li><b>최신 논문:</b> 2026년 9월부터 12월 사이에 나온 논문이다. 아직 검증이 덜 된 결과가 섞여 있다.</li>
+                <li><b>학회 표기:</b> 학회 목록이나 저자 표기로 확인한 것만 적고, 나머지는 arXiv로 두었다.</li>
+                <li><b>학회별:</b> 제목의 핵심어로 자동 분류한 목록이라 빠지거나 잘못 들어간 논문이 있을 수 있다.</li>
+                <li><b>형식:</b> 구성은 <a href="https://transformer-circuits.pub/">Transformer Circuits Thread</a>를 참고했다.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="../../assets/section.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Local LLM + VLA | personal_study</title>
+    <meta name="description" content="로봇이나 소비자용 GPU에서 직접 돌아가는 작은 VLA다. 소형 모델, 양자화, 토큰 가지치기, 비동기 실행을 다룬다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/site.css?v=1">
+</head>
+<body class="section">
+
+    <div class="article-header">
+        <a class="home-link" href="../../index.html">personal_study</a>
+        <nav class="tabs" aria-label="분야"><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html" aria-current="true">robotics</a></nav>
+    </div>
+
+    <nav class="tabs subtabs" aria-label="세부 분야"><a href="../../robotics/vla/index.html">vla</a><a href="../../robotics/frontier-llm-vla/index.html">frontier llm + vla</a><a href="../../robotics/local-llm-vla/index.html" aria-current="page">local llm + vla</a></nav>
+    <div class="title">
+        <h1>Local LLM + VLA</h1>
+        <p>로봇이나 소비자용 GPU에서 직접 돌아가는 작은 VLA다. 소형 모델, 양자화, 토큰 가지치기, 비동기 실행을 다룬다.</p>
+        <div class="views" role="tablist" aria-label="보기"><button type="button" role="tab" data-view="essential" aria-controls="panel-essential" aria-selected="true">필수 논문<span class="n">20</span></button><button type="button" role="tab" data-view="recent" aria-controls="panel-recent" aria-selected="false">최신 논문<span class="n">14</span></button><button type="button" role="tab" data-view="labs" aria-controls="panel-labs" aria-selected="false">연구실<span class="n">10</span></button><button type="button" role="tab" data-view="conf" aria-controls="panel-conf" aria-selected="false">학회별<span class="n">75</span></button></div>
+    </div>
+
+    <div class="container">
+        <div class="panel" id="panel-essential" role="tabpanel">
+            <div class="date">2024</div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2406.04339">RoboMamba: Efficient Vision-Language-Action Model for Robotic Reasoning and Manipulation</a></h3>
+                <div class="meta"><b>NeurIPS 2024</b> · Jiaming Liu et al. · 2024-06</div>
+                <p>Mamba로 추론과 조작을 가볍게 합친 RoboMamba</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2409.12514">TinyVLA: Towards Fast, Data-Efficient Vision-Language-Action Models for Robotic Manipulation</a></h3>
+                <div class="meta"><b>arXiv</b> · Junjie Wen et al. · 2024-09</div>
+                <p>작은 VLM과 확산 행동부로 빠르게 만든 TinyVLA</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2410.15549">A Dual Process VLA: Efficient Robotic Manipulation Leveraging VLM</a></h3>
+                <div class="meta"><b>arXiv</b> · ByungOk Han et al. · 2024-10</div>
+                <p>느린 VLM과 빠른 정책을 나눠 돌리는 DP-VLA, 한국 연구</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2411.02359">DeeR-VLA: Dynamic Inference of Multimodal Large Language Models for Efficient Robot Execution</a></h3>
+                <div class="meta"><b>NeurIPS 2024</b> · Yang Yue et al. · 2024-11</div>
+                <p>쉬운 장면에서는 일찍 멈춰 계산을 줄이는 DeeR-VLA</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2412.01034">Quantization-Aware Imitation-Learning for Resource-Efficient Robotic Control</a></h3>
+                <div class="meta"><b>arXiv</b> · Seongmin Park et al. · 2024-12</div>
+                <p>양자화를 고려해 학습하는 로봇 정책, 한국 연구</p>
+            </div>
+            <div class="date">2025</div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2502.02175">VLA-Cache: Efficient Vision-Language-Action Manipulation via Adaptive Token Caching</a></h3>
+                <div class="meta"><b>NeurIPS 2025</b> · Siyu Xu et al. · 2025-02</div>
+                <p>변하지 않은 화면 토큰을 재사용하는 VLA-Cache</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2503.02310">PD-VLA: Accelerating Vision-Language-Action Model Integrated with Action Chunking via Parallel Decoding</a></h3>
+                <div class="meta"><b>IROS 2025</b> · Wenxuan Song et al. · 2025-03</div>
+                <p>행동 묶음을 한꺼번에 풀어 빠르게 하는 PD-VLA</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2504.19854">NORA: A Small Open-Sourced Generalist Vision Language Action Model for Embodied Tasks</a></h3>
+                <div class="meta"><b>arXiv</b> · Chia-Yu Hung et al. · 2025-04</div>
+                <p>3B 크기의 공개 범용 VLA인 NORA</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2506.01844">SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics</a></h3>
+                <div class="meta"><b>arXiv</b> · Mustafa Shukor et al. · 2025-06</div>
+                <p>450M 크기로 소비자용 장비에서 도는 SmolVLA</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2506.07339">Real-Time Execution of Action Chunking Flow Policies</a></h3>
+                <div class="meta"><b>NeurIPS 2025</b> · Kevin Black et al. · 2025-06</div>
+                <p>추론 지연 중에도 동작을 매끄럽게 잇는 Real-Time Chunking</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2506.07530">BitVLA: 1-bit Vision-Language-Action Models for Robotics Manipulation</a></h3>
+                <div class="meta"><b>arXiv</b> · Hongyu Wang et al. · 2025-06</div>
+                <p>1비트 가중치로 메모리를 크게 줄인 BitVLA</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2506.10100">EfficientVLA: Training-Free Acceleration and Compression for Vision-Language-Action Models</a></h3>
+                <div class="meta"><b>NeurIPS 2025</b> · Yantai Yang et al. · 2025-06</div>
+                <p>층, 토큰, 확산 단계를 함께 줄이는 EfficientVLA</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2506.12723">SP-VLA: A Joint Model Scheduling and Token Pruning Approach for VLA Model Acceleration</a></h3>
+                <div class="meta"><b>ICLR 2026</b> · Ye Li et al. · 2025-06</div>
+                <p>모델 전환과 토큰 가지치기를 함께 쓰는 SP-VLA</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2506.13725">CEED-VLA: Consistency Vision-Language-Action Model with Early-Exit Decoding</a></h3>
+                <div class="meta"><b>arXiv</b> · Wenxuan Song et al. · 2025-06</div>
+                <p>일관성 증류와 조기 종료로 디코딩을 줄인 CEED-VLA</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2507.14049">EdgeVLA: Efficient Vision-Language-Action Models</a></h3>
+                <div class="meta"><b>arXiv</b> · Paweł Budzianowski et al. · 2025-07</div>
+                <p>행동 예측을 한 번에 끝내 엣지에서 돌리는 EdgeVLA</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2509.04996">FLOWER: Democratizing Generalist Robot Policies with Efficient Vision-Language-Action Flow Policies</a></h3>
+                <div class="meta"><b>CoRL 2025</b> · Moritz Reuss et al. · 2025-09</div>
+                <p>950M 크기로 학습 비용을 낮춘 FLOWER</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2509.09372">VLA-Adapter: An Effective Paradigm for Tiny-Scale Vision-Language-Action Model</a></h3>
+                <div class="meta"><b>AAAI 2026</b> · Yihao Wang et al. · 2025-09</div>
+                <p>작은 백본과 연결 모듈만으로 높은 성능을 낸 VLA-Adapter</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2510.10274">X-VLA: Soft-Prompted Transformer as Scalable Cross-Embodiment Vision-Language-Action Model</a></h3>
+                <div class="meta"><b>ICLR 2026</b> · Jinliang Zheng et al. · 2025-10</div>
+                <p>로봇별 soft prompt로 여러 몸체에 맞추는 0.9B X-VLA</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2510.26742">Running VLAs at Real-time Speed</a></h3>
+                <div class="meta"><b>arXiv</b> · Yunchao Ma et al. · 2025-10</div>
+                <p>소비자용 GPU 한 장에서 π0를 실시간으로 돌린 방법</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2511.04555">Evo-1: Lightweight Vision-Language-Action Model with Preserved Semantic Alignment</a></h3>
+                <div class="meta"><b>CVPR 2026</b> · Tao Lin et al. · 2025-11</div>
+                <p>로봇 데이터 사전학습 없이 작은 크기로 높은 성능을 낸 Evo-1</p>
+            </div>
+        </div>
+        <div class="panel" id="panel-recent" role="tabpanel">
+            <div class="date">December 2026</div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2612.23995">STAR: Stratified Invariance and Action Refinement Empower Tiny Policies to Rival Billion-Parameter VLAs</a></h3>
+                <div class="meta"><b>arXiv</b> · Yukun Zuo et al. · 2026-12</div>
+                <p>0.59M 크기의 정책이 큰 VLA에 견주는지 LIBERO에서 시험</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2612.23092">BitVLA on an Edge FPGA: Ternary Vision-Language-Action Inference End to End</a></h3>
+                <div class="meta"><b>arXiv</b> · Sangram Rout · 2026-12</div>
+                <p>BitVLA를 엣지 FPGA 보드에서 처음부터 끝까지 실행</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2612.17132">Real-Time VLAs with World Model Foresight</a></h3>
+                <div class="meta"><b>arXiv</b> · Kangye Ji et al. · 2026-12</div>
+                <p>추론하는 동안 바뀔 장면을 예측해 지연을 메우는 방법</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2612.13120">vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics</a></h3>
+                <div class="meta"><b>arXiv</b> · Alex He et al. · 2026-12</div>
+                <p>AMD 내장 GPU 한 개로 공개 정책 11종을 돌리는 추론 엔진</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2612.12066">Fully On-Board: Real-Time Multimodal VLA Navigation on Embedded Hardware</a></h3>
+                <div class="meta"><b>arXiv</b> · Peter Böhm et al. · 2026-12</div>
+                <p>Gemma-4 기반 주행 VLA를 Jetson에서 완전히 자체 실행</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2612.05650">When Does a Small VLA Pay Off? A Controlled Study of SmolVLA, Diffusion Policy and ACT on PushT and ALOHA</a></h3>
+                <div class="meta"><b>arXiv</b> · Aniello Raffaele Patrone · 2026-12</div>
+                <p>한 가지 좁은 작업에서 SmolVLA가 정말 이득인지 통제 비교</p>
+            </div>
+            <div class="date">November 2026</div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2611.41603">Two Bits per Weight, One Demo per Task: Data-Efficient W2A4 Quantization of VLA Models</a></h3>
+                <div class="meta"><b>arXiv</b> · Xuhong Qiu et al. · 2026-11</div>
+                <p>2비트 가중치로 줄인 VLA를 과제당 시연 한 개로 복구</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2611.36064">TrailBlazer-R: Speculative Decoding for Autoregressive Vision-Language-Action Models in Robotics</a></h3>
+                <div class="meta"><b>arXiv</b> · Haibo Hu et al. · 2026-11</div>
+                <p>가벼운 초안 모델로 VLA 행동 생성을 앞당기는 speculative decoding</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2611.30178">Quantizing in the Loop: Drift-Aware Ultra-Low-Bit Vision-Language-Action Models</a></h3>
+                <div class="meta"><b>arXiv</b> · Yanlong Chen et al. · 2026-11</div>
+                <p>양자화된 정책이 실제로 가는 상태에 맞춰 보정하는 LoopQ</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2611.14969">Scaling VLA Serving Under Robotic Execution Constraints</a></h3>
+                <div class="meta"><b>arXiv</b> · Yue Zhang et al. · 2026-11</div>
+                <p>로봇 수백 대에 VLA를 제공하는 운영용 추론 시스템</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2611.11854">Decoupled Asynchronous System for Humanoids (DASH): Latency-Agnostic Scaling of Vision-Language-Action Models for Humanoid Manipulation</a></h3>
+                <div class="meta"><b>arXiv</b> · Bingzhang Wang et al. · 2026-11</div>
+                <p>느린 VLM과 빠른 행동부를 떼어 휴머노이드의 반응 속도를 확보</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2611.05093">LoopQ: Fair, Closed-Loop Evaluation of Quantized Vision-Language-Action Models</a></h3>
+                <div class="meta"><b>arXiv</b> · Syed Umer Bukhari et al. · 2026-11</div>
+                <p>양자화 방법을 같은 조건에서 견주는 폐루프 벤치마크</p>
+            </div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2611.03103">VLALagBench: Understanding When and Why VLA Inference Latency Matters</a></h3>
+                <div class="meta"><b>arXiv</b> · Qi Wen et al. · 2026-11</div>
+                <p>추론 지연 100ms만으로도 움직이는 물체에서 성공률이 거의 반토막</p>
+            </div>
+            <div class="date">October 2026</div>
+            <div class="entry">
+                <h3><a href="https://arxiv.org/abs/2610.05273">When and What to Prune? Stage-Aware Visual Token Pruning for Efficient VLA</a></h3>
+                <div class="meta"><b>NeurIPS 2026</b> · Tianjun Shi et al. · 2026-10</div>
+                <p>단계에 따라 지울 시각 토큰을 다르게 고르는 가지치기</p>
+            </div>
+        </div>
+        <div class="panel" id="panel-labs" role="tabpanel">
+            <div class="date">국내</div>
+            <div class="entry lab">
+                <h3><a href="https://sites.google.com/view/aihalab">AI Hardware and Algorithm Lab (AIHA)</a></h3>
+                <div class="meta">한양대학교 · Jungwook Choi</div>
+                <p>VLA를 저비트로 양자화해 엣지 GPU에서 돌리는 연구</p>
+                <details><summary>대표 논문 3편</summary><ul><li><a href="https://arxiv.org/abs/2505.15304">Saliency-Aware Quantized Imitation Learning for Efficient Robotic Control</a> <span>ICCV 2025 · 2025-05</span></li><li><a href="https://arxiv.org/abs/2412.01034">Quantization-Aware Imitation-Learning for Resource-Efficient Robotic Control</a> <span>arXiv · 2024-12</span></li><li><a href="https://arxiv.org/abs/2610.15675">Recovering Low-Bit Failures in Vision-Language-Action Policies via Quantization-Conditioned Reinforcement Learning</a> <span>arXiv · 2026-10</span></li></ul></details>
+            </div>
+            <div class="entry lab">
+                <h3><a href="https://csiagentgroup.com/">CSI-Agent Group</a></h3>
+                <div class="meta">성균관대학교 · Honguk Woo</div>
+                <p>소형 언어 모델로 로봇 계획을 기기 안에서 돌리는 연구</p>
+                <details><summary>대표 논문 4편</summary><ul><li><a href="https://arxiv.org/abs/2412.11499">Embodied CoT Distillation From LLM To Off-the-shelf Agents</a> <span>ICML 2024 · 2024-12</span></li><li><a href="https://arxiv.org/abs/2406.11128">Model Adaptation for Time Constrained Embodied Control</a> <span>CVPR 2024 · 2024-06</span></li><li><a href="https://arxiv.org/abs/2510.19429">NeSyPr: Neurosymbolic Proceduralization For Efficient Embodied Reasoning</a> <span>NeurIPS 2025 · 2025-10</span></li><li><a href="https://arxiv.org/abs/2606.07999">Efficient Skill Grounding via Code Refactoring with Small Language Models</a> <span>ICML 2026 · 2026-06</span></li></ul></details>
+            </div>
+            <div class="entry lab">
+                <h3><a href="https://bi.snu.ac.kr/">SNU Biointelligence Lab</a></h3>
+                <div class="meta">서울대학교 · Byoung-Tak Zhang</div>
+                <p>온디바이스 VLA와 가벼운 어댑터를 연구</p>
+                <details><summary>대표 논문 3편</summary><ul><li><a href="https://arxiv.org/abs/2602.18813">Habilis-β: A Fast-Motion and Long-Lasting On-Device Vision-Language-Action Model</a> <span>arXiv · 2026-02</span></li><li><a href="https://arxiv.org/abs/2411.00508">CLIP-RT: Learning Language-Conditioned Robotic Policies from Natural Language Supervision</a> <span>RSS 2025 · 2024-11</span></li><li><a href="https://arxiv.org/abs/2610.24804">SARAM: Sparse Adapter Allocation with Reuse and Merging for Lifelong Robot Learning</a> <span>arXiv · 2026-10</span></li></ul></details>
+            </div>
+            <div class="entry lab">
+                <h3><a href="https://gsai.kaist.ac.kr/people/">BISPL (Bio Imaging, Signal Processing &amp; Learning Lab)</a></h3>
+                <div class="meta">KAIST 김재철AI대학원 · Jong Chul Ye</div>
+                <p>큰 VLA를 가벼운 모델과 적은 단계로 증류하는 연구</p>
+                <details><summary>대표 논문 4편</summary><ul><li><a href="https://arxiv.org/abs/2610.02832">FastOPD: On-Policy Distillation for Lightweight VLA Deployment</a> <span>arXiv · 2026-10</span></li><li><a href="https://arxiv.org/abs/2610.00317">DriftOPD: Sequence-Level Reverse-KL Distillation for One-Step VLA Policies</a> <span>arXiv · 2026-09</span></li><li><a href="https://arxiv.org/abs/2609.34911">Don&#x27;t Throw Away the Tail: Action Upcycling for Policy Acceleration</a> <span>arXiv · 2026-09</span></li><li><a href="https://arxiv.org/abs/2611.30534">DelayOPSD: On-Policy Self-Distillation from a Synchronous Teacher for Real-time Asynchronous Policies</a> <span>arXiv · 2026-11</span></li></ul></details>
+            </div>
+            <div class="entry lab">
+                <h3><a href="https://alinlab.kaist.ac.kr/">AGI-LAB (Algorithmic General Intelligence Laboratory, 구 ALIN Lab)</a><span class="tag">인접 분야</span></h3>
+                <div class="meta">KAIST 김재철AI대학원 · Jinwoo Shin</div>
+                <p>VLA의 추론 비용과 실행 시간을 줄이는 연구</p>
+                <details><summary>대표 논문 3편</summary><ul><li><a href="https://arxiv.org/abs/2510.04246">ContextVLA: Vision-Language-Action Model with Amortized Multi-Frame Context</a> <span>arXiv · 2025-10</span></li><li><a href="https://arxiv.org/abs/2610.25961">PaceVLA: Adaptive Temporal Action Quantization in Vision-Language-Action Models</a> <span>arXiv · 2026-10</span></li><li><a href="https://arxiv.org/abs/2611.34864">RePace: Reasoning about Demonstration Speedup for Faster Vision-Language-Action Policies</a> <span>arXiv · 2026-11</span></li></ul></details>
+            </div>
+            <div class="date">해외</div>
+            <div class="entry lab">
+                <h3><a href="https://huggingface.co/lerobot">LeRobot</a></h3>
+                <div class="meta">Hugging Face, 미국·프랑스 · Thomas Wolf 외 LeRobot 팀</div>
+                <p>저가 하드웨어에서 도는 소형 공개 VLA와 도구를 개발</p>
+                <details><summary>대표 논문 3편</summary><ul><li><a href="https://arxiv.org/abs/2506.01844">SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics</a> <span>arXiv · 2025-06</span></li><li><a href="https://arxiv.org/abs/2602.22818">LeRobot: An Open-Source Library for End-to-End Robot Learning</a> <span>ICLR 2026 · 2026-02</span></li><li><a href="https://arxiv.org/abs/2609.36416">FineART: Fine-Grained Annotated Robotic Trajectory Dataset and Vision-Language-Action Model for Bimanual Manipulation</a> <span>arXiv · 2026-09</span></li></ul></details>
+            </div>
+            <div class="entry lab">
+                <h3><a href="http://changxu.xyz/">Chang Xu Group</a></h3>
+                <div class="meta">The University of Sydney, 호주 · Chang Xu</div>
+                <p>토큰 캐시와 가지치기로 VLA 추론을 줄이는 연구</p>
+                <details><summary>대표 논문 4편</summary><ul><li><a href="https://arxiv.org/abs/2502.02175">VLA-Cache: Efficient Vision-Language-Action Manipulation via Adaptive Token Caching</a> <span>NeurIPS 2025 · 2025-02</span></li><li><a href="https://arxiv.org/abs/2509.22093">Action-aware Dynamic Pruning for Efficient Vision-Language-Action Manipulation</a> <span>ICLR 2026 · 2025-09</span></li><li><a href="https://arxiv.org/abs/2605.11817">See What Matters: Differentiable Grid Sample Pruning for Generalizable Vision-Language-Action Model</a> <span>ICML 2026 · 2026-05</span></li><li><a href="https://arxiv.org/abs/2606.31382">Revisiting Parameter Redundancy in Vision-Language-Action Models: Insights from VLM-to-VLA Adaptation</a> <span>ECCV 2026 · 2026-06</span></li></ul></details>
+            </div>
+            <div class="entry lab">
+                <h3><a href="https://mint-sjtu.github.io/">MINT-SJTU (Machine Intelligence and Interaction Lab)</a></h3>
+                <div class="meta">Shanghai Jiao Tong University, 중국 · Bo Zhao</div>
+                <p>10억 파라미터 이하의 경량 VLA Evo 시리즈를 개발</p>
+                <details><summary>대표 논문 4편</summary><ul><li><a href="https://arxiv.org/abs/2511.04555">Evo-1: Lightweight Vision-Language-Action Model with Preserved Semantic Alignment</a> <span>CVPR 2026 · 2025-11</span></li><li><a href="https://arxiv.org/abs/2605.14950">Evo-Depth: A Lightweight Depth-Enhanced Vision-Language-Action Model</a> <span>NeurIPS 2026 · 2026-05</span></li><li><a href="https://arxiv.org/abs/2610.25927">CondenseVLA: Learnable History Condensation for Efficient Multi-Frame VLA</a> <span>NeurIPS 2026 · 2026-10</span></li><li><a href="https://arxiv.org/abs/2610.12936">Evo-World: A Lightweight Vision-Language-Action Model with Future Motion Prediction via Optical-Flow Supervision</a> <span>arXiv · 2026-10</span></li></ul></details>
+            </div>
+            <div class="entry lab">
+                <h3><a href="https://cs.pku.edu.cn/info/1236/2067.htm">HMI Lab (Human Machine Intelligence Lab)</a></h3>
+                <div class="meta">Peking University, 중국 · Shanghang Zhang</div>
+                <p>층 건너뛰기와 토큰 가지치기로 VLA를 가볍게 하는 연구</p>
+                <details><summary>대표 논문 4편</summary><ul><li><a href="https://arxiv.org/abs/2406.04339">RoboMamba: Efficient Vision-Language-Action Model for Robotic Reasoning and Manipulation</a> <span>NeurIPS 2024 · 2024-06</span></li><li><a href="https://arxiv.org/abs/2503.20384">MoLe-VLA: Dynamic Layer-skipping Vision Language Action Model via Mixture-of-Layers for Efficient Robot Manipulation</a> <span>AAAI 2026 · 2025-03</span></li><li><a href="https://arxiv.org/abs/2507.23318">FastDriveVLA: Efficient End-to-End Driving via Plug-and-Play Reconstruction-based Token Pruning</a> <span>AAAI 2026 · 2025-07</span></li><li><a href="https://arxiv.org/abs/2506.01953">Fast-in-Slow: A Dual-System Foundation Model Unifying Fast Manipulation within Slow Reasoning</a> <span>NeurIPS 2025 · 2025-06</span></li></ul></details>
+            </div>
+            <div class="entry lab">
+                <h3><a href="https://milab.westlake.edu.cn/">MiLAB (Machine Intelligence Lab)</a></h3>
+                <div class="meta">Westlake University, 중국 · Donglin Wang</div>
+                <p>소형 VLA와 병렬 디코딩으로 지연을 줄이는 연구</p>
+                <details><summary>대표 논문 4편</summary><ul><li><a href="https://arxiv.org/abs/2509.09372">VLA-Adapter: An Effective Paradigm for Tiny-Scale Vision-Language-Action Model</a> <span>AAAI 2026 · 2025-09</span></li><li><a href="https://arxiv.org/abs/2412.15576">QUART-Online: Latency-Free Large Multimodal Language Model for Quadruped Robot Learning</a> <span>ICRA 2025 · 2024-12</span></li><li><a href="https://arxiv.org/abs/2503.02310">PD-VLA: Accelerating Vision-Language-Action Model Integrated with Action Chunking via Parallel Decoding</a> <span>IROS 2025 · 2025-03</span></li><li><a href="https://arxiv.org/abs/2603.25661">Fast-dVLA: Accelerating Discrete Diffusion VLA to Real-Time Performance</a> <span>ECCV 2026 · 2026-03</span></li></ul></details>
+            </div>
+        </div>
+        <div class="panel" id="panel-conf" role="tabpanel" data-src="../../data/conf/local-llm-vla.json">
+            <div class="filters">
+                <input class="q" type="search" placeholder="제목이나 저자" aria-label="제목이나 저자로 찾기">
+                <select class="venue" aria-label="학회"><option value="">모든 학회</option></select>
+                <select class="year" aria-label="연도"><option value="">모든 연도</option></select>
+            </div>
+            <p class="count" aria-live="polite">목록을 불러오는 중입니다.</p>
+            <div class="list"></div>
+            <button type="button" class="more" hidden>더 보기</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="info">
+            <h2>About</h2>
+            <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다.</p>
+            <ul>
+                <li><b>필수 논문:</b> 2023년 이후 논문 가운데 개념의 출발점이거나 널리 쓰이는 것을 골랐다.</li>
+                <li><b>최신 논문:</b> 2026년 9월부터 12월 사이에 나온 논문이다. 아직 검증이 덜 된 결과가 섞여 있다.</li>
+                <li><b>학회 표기:</b> 학회 목록이나 저자 표기로 확인한 것만 적고, 나머지는 arXiv로 두었다.</li>
+                <li><b>학회별:</b> 제목의 핵심어로 자동 분류한 목록이라 빠지거나 잘못 들어간 논문이 있을 수 있다.</li>
+                <li><b>형식:</b> 구성은 <a href="https://transformer-circuits.pub/">Transformer Circuits Thread</a>를 참고했다.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="../../assets/section.js?v=1"></script>
+</body>
+</html>
