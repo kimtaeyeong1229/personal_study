@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direct Multi-Turn Preference Optimization for Language Agents | personal_study</title>
+<meta name="description" content="여러 턴 에이전트 과제에 맞게 DPO를 고친 DMPO">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Direct Multi-Turn Preference Optimization for Language Agents</h1>
+    <p class="one">여러 턴 에이전트 과제에 맞게 DPO를 고친 DMPO</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wentao Shi,</span> <span class="author">Mengqi Yuan,</span> <span class="author">Junkang Wu,</span> <span class="author">Qifan Wang,</span> <span class="author">Fuli Feng</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.14868;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>DPO를 여러 턴 과제에 쓰면 식의 정규화 상수(partition function)가 지워지지 않아 그대로 적용할 수 없다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>RL 목적의 정책 제약을 상태·행동 방문 분포 제약으로 바꾸고, Bradley-Terry 모델에 길이 정규화를 넣는다. 선호 궤적과 비선호 궤적의 길이 차이를 다루기 위해서다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="531" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>3개의 여러 턴 에이전트 데이터셋에서 DMPO 손실이 효과적이고 더 나았다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.13925/index.html">GenderAlign: An Alignment Dataset for Mitigating Gender Bias in Large Language Models</a><br>성별 편향을 줄이기 위한 선호 데이터셋 GenderAlign</li>
+<li><a href="../2406.14532/index.html">RL on Incorrect Synthetic Data Scales the Efficiency of LLM Math Reasoning by Eight-Fold</a><br>틀린 풀이도 단계별로 가치를 매기면 수학 학습 데이터 효율이 8배</li>
+<li><a href="../2406.15513/index.html">PKU-SafeRLHF: Towards Multi-Level Safety Alignment for LLMs with Human Preference</a><br>도움과 무해성을 따로 표시한 안전 선호 데이터 PKU-SafeRLHF</li>
+<li><a href="../2406.15951/index.html">Modular Pluralism: Pluralistic Alignment via Multi-LLM Collaboration</a><br>큰 모델에 작은 집단별 모델을 붙여 다양한 가치관을 반영</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

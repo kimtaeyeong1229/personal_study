@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocMamba: Efficient Document Pre-training with State Space Model | personal_study</title>
+<meta name="description" content="Mamba 계열로 긴 문서를 선형 비용으로 이해하게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>DocMamba: Efficient Document Pre-training with State Space Model</h1>
+    <p class="one">Mamba 계열로 긴 문서를 선형 비용으로 이해하게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Pengfei Hu,</span> <span class="author">Zhenrong Zhang,</span> <span class="author">Jiefeng Ma,</span> <span class="author">Shuhang Liu,</span> <span class="author">Jun Du,</span> <span class="author">Jianshu Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2409.11887;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>글과 배치가 함께 있는 문서 이해에는 Transformer가 주류지만 attention의 제곱 비용 때문에 긴 문서를 다루기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DocMamba는 상태 공간 모델로 전체를 보는 능력을 지키며 복잡도를 선형으로 낮춘다. 연속된 의미를 잡도록 영역 우선 양방향 scan(SFBS)을 도입했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="746" height="930" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>FUNSD, CORD, SORIE에서 최고 성능을 내며 속도와 메모리도 크게 개선했다. HRDoc에서는 긴 길이로의 확장 가능성을 보였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2409.05780/index.html">Breaking Neural Network Scaling Laws with Modularity</a><br>모듈 구조가 차원에 상관없이 일반화할 수 있음을 이론으로 보였다</li>
+<li><a href="../2409.06211/index.html">STUN: Structured-Then-Unstructured Pruning for Scalable MoE Pruning</a><br>전문가를 통째로 먼저 자르고 가중치를 자르는 STUN</li>
+<li><a href="../2409.16953/index.html">PASS: Path-selective State Space Model for Event-based Recognition</a><br>SSM으로 길이와 주파수가 다른 event camera 신호를 인식한다</li>
+<li><a href="../2409.16986/index.html">Harnessing Diversity for Important Data Selection in Pretraining Large Language Models</a><br>품질과 다양성을 함께 보고 사전학습 데이터를 고르는 Quad</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracing the Representation Geometry of Language Models from Pretraining to Post-training | personal_study</title>
+<meta name="description" content="학습 중 표현 공간의 모양이 세 단계를 거쳐 변함을 추적했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Tracing the Representation Geometry of Language Models from Pretraining to Post-training</h1>
+    <p class="one">학습 중 표현 공간의 모양이 세 단계를 거쳐 변함을 추적했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Melody Zixuan Li,</span> <span class="author">Kumar Krishna Agrawal,</span> <span class="author">Arna Ghosh,</span> <span class="author">Komal Kumar Teru,</span> <span class="author">Adam Santoro,</span> <span class="author">Guillaume Lajoie,</span> <span class="author">Blake A. Richards</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.23024;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>loss 같은 보통의 학습 지표로는 LLM에 복잡한 능력이 어떻게 생기는지 설명하지 못했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>내부 표현이 몇 차원을 실제로 쓰는지(RankMe)와 고유값이 얼마나 빨리 줄어드는지(α-ReQ)를 쟀다. 대상은 OLMo와 Pythia의 사전학습 과정과 이후의 SFT, DPO, RLVR이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="687" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>사전학습은 표현이 급히 쪼그라드는 단계, 차원이 넓어지며 암기가 느는 단계, 중요한 방향만 남겨 압축하며 과제 성능이 오르는 단계를 거쳤다. SFT와 DPO는 차원을 넓히고 RLVR은 압축했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.22621/index.html">IA2: Alignment with ICL Activations improves Supervised Fine-Tuning</a><br>예시를 보고 풀 때의 내부 activation을 흉내 내게 해 SFT를 개선했다</li>
+<li><a href="../2509.22807/index.html">MTRec: Learning to Align with User Preferences via Mental Reward Models</a><br>사용자의 속마음 만족도를 추정하는 보상 모델로 추천을 개선했다</li>
+<li><a href="../2509.23102/index.html">Multiplayer Nash Preference Optimization</a><br>두 명이 겨루는 Nash 정렬을 여러 명의 게임으로 넓혔다</li>
+<li><a href="../2509.23370/index.html">GRAPE: Let GRPO Supervise Query Rewriting by Ranking for Retrieval</a><br>검색 순위를 보상으로 삼아 질문을 고쳐 쓰는 LLM을 훈련했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

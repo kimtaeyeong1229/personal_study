@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Head Attention as a Source of Catastrophic Forgetting in MoE Transformers | personal_study</title>
+<meta name="description" content="multi-head attention이 MoE의 망각을 부른다고 보고 head별로 routing했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Multi-Head Attention as a Source of Catastrophic Forgetting in MoE Transformers</h1>
+    <p class="one">multi-head attention이 MoE의 망각을 부른다고 보고 head별로 routing했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Anrui Chen,</span> <span class="author">Ruijun Huang,</span> <span class="author">Xin Zhang,</span> <span class="author">Fang Dong,</span> <span class="author">Hengjie Cao,</span> <span class="author">Zhendong Huang,</span> <span class="author">Yifeng Yang,</span> <span class="author">Mengyi Chen</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.12587;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE는 sparse routing 덕에 이어 배우기에 유리할 것 같지만, expert를 고르게 써도 상당히 잊는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 head들의 신호를 이어 붙인 하나의 입력으로 routing해서 서로 다른 특징 조합이 같은 경로로 몰리는 것이 원인이라고 보았다. MH-MoE는 head 단위의 부분 표현마다 따로 routing한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="572" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>TRACE 평가의 Qwen3-0.6B에서 망각 지표 BWT가 LoRAMoE의 11.2%에서 4.5%로 줄었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.12499/index.html">A Theoretical Analysis of Mamba’s Training Dynamics: Filtering Relevant Features for Generalization in State Space Models</a><br>단순화한 Mamba가 관련 특징을 골라 일반화함을 이론으로 증명했다</li>
+<li><a href="../2602.12556/index.html">SD-MoE: Spectral Decomposition for Effective Expert Specialization</a><br>parameter와 gradient의 큰 공통 성분을 분리해 MoE expert를 차별화했다</li>
+<li><a href="../2602.12675/index.html">SLA2: Sparse-Linear Attention with Learnable Routing and Quantization-aware Training</a><br>sparse와 linear attention의 배분을 학습해 영상 diffusion을 빠르게 했다</li>
+<li><a href="../2602.13515/index.html">SpargeAttention2: Trainable Sparse Attention via Hybrid Top-k+Top-p Masking and Distillation Fine-Tuning</a><br>Top-k와 Top-p를 섞고 증류식 학습을 써서 sparse attention을 학습시켰다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

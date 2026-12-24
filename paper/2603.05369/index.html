@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progressive Residual Warmup for Language Model Pretraining | personal_study</title>
+<meta name="description" content="깊은 층일수록 늦게 참여시키는 warmup으로 사전학습을 안정시켰다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Progressive Residual Warmup for Language Model Pretraining</h1>
+    <p class="one">깊은 층일수록 늦게 참여시키는 warmup으로 사전학습을 안정시켰다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Tianhao Chen,</span> <span class="author">Xin Xu,</span> <span class="author">Lu Yin,</span> <span class="author">Hao Chen,</span> <span class="author">Yang Wang,</span> <span class="author">Shizhe Diao,</span> <span class="author">Can Yang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.05369;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>층을 차례로 쌓는 Transformer는 사전학습의 안정성과 수렴 속도가 중요한 문제다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ProRes는 층마다 residual에 0에서 1로 서서히 커지는 값을 곱한다. 깊은 층일수록 더 오래 걸려, 앞 층이 안정된 뒤 학습에 참여한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="736" height="675" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 모델 크기와 정규화, 초기화 방식에서 학습이 안정되고 수렴이 빨라졌으며 일반화와 과제 성능이 좋아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.03597/index.html">NuMuon: Nuclear-Norm-Constrained Muon for Compressible LLM Training</a><br>Muon에 nuclear norm 제약을 더해 압축하기 쉬운 LLM을 학습했다</li>
+<li><a href="../2603.04882/index.html">DeformTrace: A Deformable State Space Model with Relay Tokens for Temporal Forgery Localization</a><br>변형 가능한 SSM으로 영상과 음성의 조작 구간을 찾아냈다</li>
+<li><a href="../2603.05691/index.html">Improved Scaling Laws via Weak-to-Strong Generalization in Random Feature Ridge Regression</a><br>약한 teacher의 label로 배운 student는 scaling law까지 나아질 수 있다</li>
+<li><a href="../2603.06274/index.html">Stem: Rethinking Causal Information Flow in Sparse Attention</a><br>앞쪽 token을 더 많이 남기는 sparse attention을 제안했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

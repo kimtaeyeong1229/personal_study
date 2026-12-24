@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RLTHF: Targeted Human Feedback for LLM Alignment | personal_study</title>
+<meta name="description" content="LLM이 틀리기 쉬운 표본만 사람이 고치게 하는 RLTHF">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>RLTHF: Targeted Human Feedback for LLM Alignment</h1>
+    <p class="one">LLM이 틀리기 쉬운 표본만 사람이 고치게 하는 RLTHF</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yifei Xu,</span> <span class="author">Tusher Chakraborty,</span> <span class="author">Emre Kıcıman,</span> <span class="author">Bibek Aryal,</span> <span class="author">Eduardo Rodrigues,</span> <span class="author">Srinagesh Sharma,</span> <span class="author">Roberto Estevao,</span> <span class="author">Maria Angels de Luis Balaguer</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.13417;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>RLHF는 사람 주석이 비싸고, AI 피드백만 쓰면 일반화에 한계가 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>먼저 LLM 라벨로 초기 정렬을 한다. reward model의 점수 분포로 LLM이 잘못 매겼을 어려운 표본을 찾아 사람이 고치고, 맞게 매긴 것은 그대로 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="437" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>HH-RLHF와 TL;DR에서 사람 주석의 6~7%만으로 전체 주석 수준에 도달했다. 뒤이은 과제에서는 전체를 사람이 주석한 데이터보다 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.12853/index.html">S2R: Teaching LLMs to Self-verify and Self-correct via Reinforcement Learning</a><br>스스로 검증하고 고치는 습관을 적은 데이터로 가르치는 S2R</li>
+<li><a href="../2502.13179/index.html">PTQ1.61: Push the Real Limit of Extremely Low-Bit Post-Training Quantization Methods for Large Language Models</a><br>가중치를 1.61비트까지 줄이는 post-training 양자화</li>
+<li><a href="../2502.13647/index.html">Instruction Tuning on Public Government and Cultural Data for Low-Resource Language: a Case Study in Kazakh</a><br>카자흐스탄의 행정과 문화를 담은 지시 데이터셋을 만들었다</li>
+<li><a href="../2502.13922/index.html">LongPO: Long Context Self-Evolution of Large Language Models through Short-to-Long Preference Optimization</a><br>짧은 문맥 응답을 본보기 삼아 긴 문맥 능력을 스스로 키웠다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

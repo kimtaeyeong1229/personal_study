@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantifying LLM Attention-Head Stability: Implications for Circuit Universality | personal_study</title>
+<meta name="description" content="다시 학습하면 같은 attention head가 나오는지 층별로 쟀다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Quantifying LLM Attention-Head Stability: Implications for Circuit Universality</h1>
+    <p class="one">다시 학습하면 같은 attention head가 나오는지 층별로 쟀다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Karan Bali,</span> <span class="author">Jack Stanley,</span> <span class="author">Praneet Suresh,</span> <span class="author">Danilo Bzdok</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.16740;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>해석 연구가 보고하는 회로가 같은 구조를 새로 학습한 다른 모델에서도 나타나는지는 거의 시험하지 않았다. 우연한 결과라면 안전 분야에서 믿기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>크기와 복잡도가 다른 Transformer를 서로 다른 초기값으로 여러 번 학습하고, 층마다 attention head가 배운 표현이 얼마나 닮았는지 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="739" height="935" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>중간 층 head가 가장 불안정하면서 표현이 가장 뚜렷했고, 깊은 모델일수록 차이가 컸다. weight decay(가중치를 작게 누르는 학습 설정)를 쓰면 안정성이 크게 좋아졌고, residual stream은 비교적 안정적이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.12026/index.html">Protein Circuit Tracing via Cross-layer Transcoders</a><br>층을 가로지르는 transcoder로 단백질 언어 모델의 회로를 추적했다</li>
+<li><a href="../2602.14111/index.html">Sanity Checks for Sparse Autoencoders: Do SAEs Beat Random Baselines?</a><br>무작위 값을 섞은 비교 대상이 학습한 SAE와 비슷한 점수를 냈다</li>
+<li><a href="../2602.16823/index.html">Formal Mechanistic Interpretability: Automated Circuit Discovery with Provable Guarantees</a><br>증명 가능한 보장이 붙는 회로 자동 발견 알고리즘을 만들었다</li>
+<li><a href="../2602.20330/index.html">Circuit Tracing in Vision-Language Models: Understanding the Internal Mechanisms of Multimodal Thinking</a><br>시각 언어 모델 안의 회로를 추적하는 틀을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

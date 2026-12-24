@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory-Efficient LLM Pretraining via Minimalist Optimizer Design | personal_study</title>
+<meta name="description" content="SGD에 최소한만 더해 Adam 수준의 성능을 메모리 절반 이하로 냈다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Memory-Efficient LLM Pretraining via Minimalist Optimizer Design</h1>
+    <p class="one">SGD에 최소한만 더해 Adam 수준의 성능을 메모리 절반 이하로 냈다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Athanasios Glentis,</span> <span class="author">Jiaxiang Li,</span> <span class="author">Andi Han,</span> <span class="author">Mingyi Hong</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.16659;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Adam 같은 적응형 optimizer는 모멘트를 저장하느라 SGD보다 메모리가 훨씬 많이 든다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SGD에서 출발해 꼭 필요한 것만 찾았다. 출력 차원 방향으로 gradient를 정규화하고, momentum은 gradient 분산이 가장 큰 출력층에만 쓰는 SCALE을 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="735" height="575" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>6000만~10억 모델에서 전체 메모리의 35~45%만 쓰고 Adam 이상이었고, GaLore, Fira, APOLLO도 앞섰다. LLaMA 7B에서도 APOLLO, Muon보다 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.14913/index.html">Winter Soldier: Backdooring Language Models at Pre-Training with Indirect Data Poisoning</a><br>학습 데이터에 없는 비밀 응답을 심어 데이터 사용을 추적했다</li>
+<li><a href="../2506.16640/index.html">Long-Context Generalization with Sparse Attention</a><br>온도를 학습하는 희소 attention으로 긴 문맥 일반화를 높였다</li>
+<li><a href="../2506.17368/index.html">SAFEx: Analyzing Vulnerabilities of MoE-Based LLMs via Stable Safety-critical Expert Identification</a><br>MoE의 안전 행동이 소수 전문가에 몰려 있음을 확인</li>
+<li><a href="../2506.18145/index.html">Routing Mamba: Scaling State Space Models with Mixture-of-Experts Projection</a><br>Mamba의 투영 층을 전문가 혼합으로 바꿔 효율적으로 확장했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

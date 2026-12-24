@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAIN: Mutual Alignment Is Necessary for instruction tuning | personal_study</title>
+<meta name="description" content="지시와 답이 서로 맞도록 제약해 지시 학습 데이터를 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>MAIN: Mutual Alignment Is Necessary for instruction tuning</h1>
+    <p class="one">지시와 답이 서로 맞도록 제약해 지시 학습 데이터를 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Fanyi Yang,</span> <span class="author">Jianfeng Liu,</span> <span class="author">Xin Zhang,</span> <span class="author">Haoyu Liu,</span> <span class="author">Xixin Cao,</span> <span class="author">Yuefeng Zhan,</span> <span class="author">Hao Sun,</span> <span class="author">Weiwei Deng</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2504.12913;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>지시 미세조정에는 좋은 지시와 답의 쌍이 많이 필요하다. 그런데 데이터를 대량 합성하는 기존 방법은 지시와 답이 서로 잘 맞는지를 자주 놓친다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 쌍의 품질이 각각의 품질보다 둘이 얼마나 맞물리는지에 달렸다고 가정했다. 지시와 답이 서로를 제약해 일관성을 지키도록 하는 Mutual Alignment Framework(MAIN)를 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="687" height="719" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LLaMA, Mistral, Qwen 모델에서 여러 벤치마크에 걸쳐 당시 최고 수준의 성능을 냈고, 모델 구조와 크기가 달라도 잘 통했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2504.10766/index.html">How Instruction and Reasoning Data shape Post-Training: Data Quality through the Lens of Layer-wise Gradients</a><br>층별 기울기의 스펙트럼으로 학습 데이터 품질을 분석했다</li>
+<li><a href="../2504.11536/index.html">ReTool: Reinforcement Learning for Strategic Tool Use in LLMs</a><br>코드 실행 도구를 언제 쓸지 강화학습으로 익히게 했다</li>
+<li><a href="../2504.13630/index.html">ReMedy: Learning Machine Translation Evaluation from Human Preferences with Reward Modeling</a><br>번역 평가를 보상 모델 문제로 바꿔 점수 노이즈를 피했다</li>
+<li><a href="../2504.13818/index.html">Not All Rollouts are Useful: Down-Sampling Rollouts in LLM Reinforcement Learning</a><br>생성한 풀이 중 일부만 골라 학습해 RL 비용을 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

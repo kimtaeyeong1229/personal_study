@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Mixing Laws: Optimizing Data Mixtures by Predicting Language Modeling Performance | personal_study</title>
+<meta name="description" content="데이터 섞는 비율에 따른 성능을 식으로 예측했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Data Mixing Laws: Optimizing Data Mixtures by Predicting Language Modeling Performance</h1>
+    <p class="one">데이터 섞는 비율에 따른 성능을 식으로 예측했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jiasheng Ye,</span> <span class="author">Peiju Liu,</span> <span class="author">Tianxiang Sun,</span> <span class="author">Jun Zhan,</span> <span class="author">Yunhua Zhou,</span> <span class="author">Xipeng Qiu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2403.16952;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>웹, 논문, 코드 같은 영역을 어떤 비율로 섞느냐가 모델 능력에 크게 작용한다. 지금은 경험적 요령이나 정성적 방법으로 정한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>비율과 성능의 관계가 함수로 예측됨을 발견해 data mixing law라 불렀다. 작은 규모의 표본 혼합에 맞춘 뒤 다른 scaling law와 겹쳐 큰 모델의 성능을 예측한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="399" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>100B token으로 학습한 1B 모델의 비율을 최적화하니 기본 비율로 48% 더 학습한 것과 비슷했다. 이어 학습할 때 망각을 피하는 비율도 예측했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2403.12422/index.html">Jetfire: Efficient and Accurate Transformer Pretraining with INT8 Data Flow and Per-Block Quantization</a><br>데이터 흐름을 INT8로 유지해 transformer 사전학습을 빠르게 했다</li>
+<li><a href="../2403.13638/index.html">Pretraining Language Models Using Translationese</a><br>기계번역으로 만든 글로 저자원 언어 모델을 사전학습했다</li>
+<li><a href="../2404.01847/index.html">Accelerating Transformer Pre-training with 2:4 Sparsity</a><br>2:4 sparsity를 써서 FFN 사전학습 속도를 높였다</li>
+<li><a href="../2404.02421/index.html">Revisiting subword tokenization: A case study on affixal negation in large language models</a><br>tokenizer가 형태소를 못 갈라도 LLM은 접사 부정을 대체로 알아듣는다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InstructRetro: Instruction Tuning post Retrieval-Augmented Pretraining | personal_study</title>
+<meta name="description" content="검색을 붙여 이어서 사전학습한 뒤 지시 학습한 Retro 48B">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>InstructRetro: Instruction Tuning post Retrieval-Augmented Pretraining</h1>
+    <p class="one">검색을 붙여 이어서 사전학습한 뒤 지시 학습한 Retro 48B</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Boxin Wang,</span> <span class="author">Wei Ping,</span> <span class="author">Lawrence McAfee,</span> <span class="author">Peng Xu,</span> <span class="author">Bo Li,</span> <span class="author">Mohammad Shoeybi,</span> <span class="author">Bryan Catanzaro</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2310.07713;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>외부 자료를 검색하며 사전학습한 LLM은 정확성이 좋지만, 기존 모델은 75억 매개변수의 Retro처럼 작아 지시 학습과 일반화에 한계가 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>430억 GPT 모델을 Retro 방식으로 1000억 토큰 더 사전학습했고, 검색 대상은 1.2조 토큰이었다. 그다음 지시 학습을 해 InstructRetro를 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="353" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GPU 시간을 2.58%만 더 쓰고 원래 GPT보다 perplexity가 크게 좋아졌다. 지시 학습한 GPT와 견줘 짧은 질의응답 7%, 긴 질의응답 10%, 요약 16% 향상됐고, 인코더를 떼고 디코더만 써도 결과가 비슷했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2310.07301/index.html">Parrot: Enhancing Multi-Turn Instruction Following for Large Language Models</a><br>여러 턴 대화의 지시를 잘 따르게 하는 Parrot</li>
+<li><a href="../2310.07641/index.html">Evaluating Large Language Models at Evaluating Instruction Following</a><br>LLM 심판이 지시 준수를 제대로 가리는지 시험하는 LLMBar</li>
+<li><a href="../2310.09520/index.html">Reward-Augmented Decoding: Efficient Controlled Text Generation With a Unidirectional Reward Model</a><br>작은 reward model로 생성 중에 토큰 확률을 조정하는 RAD</li>
+<li><a href="../2310.10505/index.html">ReMax: A Simple, Effective, and Efficient Reinforcement Learning Method for Aligning Large Language Models</a><br>PPO 대신 REINFORCE 기반의 단순한 RLHF 방법 ReMax</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

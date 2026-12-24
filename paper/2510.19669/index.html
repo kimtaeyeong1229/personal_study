@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiffAdapt: Difficulty-Adaptive Reasoning for Token-Efficient LLM Inference | personal_study</title>
+<meta name="description" content="문제 난이도를 읽어 추론 설정을 골라 토큰을 아꼈다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>DiffAdapt: Difficulty-Adaptive Reasoning for Token-Efficient LLM Inference</h1>
+    <p class="one">문제 난이도를 읽어 추론 설정을 골라 토큰을 아꼈다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xiang Liu,</span> <span class="author">Xuming Hu,</span> <span class="author">Xiaowen Chu,</span> <span class="author">Eunsol Choi</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.19669;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론 모델은 긴 생각 흔적을 만들지만 그것이 얼마나 쓸모 있는지는 분명하지 않다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>세 모델에서 추론 중 토큰 확률의 entropy가 쉬운 문제와 어려운 문제에서 높고 중간에서 낮은 U자 모양임을 발견했다. DiffAdapt는 모델의 마지막 hidden state를 읽는 작은 분류기로 Easy, Normal, Hard 중 하나를 고른다. 각 설정은 프롬프트, temperature, 최대 토큰 수가 정해져 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="484" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>모델 5개와 벤치마크 8개에서 정확도를 유지하거나 높이면서 토큰 사용을 최대 22.4% 줄였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.19208/index.html">DiSRouter: Distributed Self-Routing for LLM Selections</a><br>중앙 라우터 없이 각 LLM이 직접 답할지 넘길지 정한다</li>
+<li><a href="../2510.19506/index.html">Lookahead Routing for Large Language Models</a><br>모델이 낼 답을 미리 내다보고 어느 LLM에 보낼지 정한다</li>
+<li><a href="../2510.27419/index.html">DeepCompress: A Dual Reward Strategy for Dynamically Exploring and Compressing Reasoning Chains</a><br>쉬운 문제는 짧게, 어려운 문제는 길게 생각하도록 보상을 나눴다</li>
+<li><a href="../2511.00086/index.html">Generalizing Test-time Compute-optimal Scaling as an Optimizable Graph</a><br>여러 LLM의 협업 구조를 그래프로 두고 최적 조합을 탐색</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

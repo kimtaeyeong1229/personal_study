@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoT-Valve: Length-Compressible Chain-of-Thought Tuning | personal_study</title>
+<meta name="description" content="한 모델로 추론 사슬의 길이를 조절하는 CoT-Valve">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>CoT-Valve: Length-Compressible Chain-of-Thought Tuning</h1>
+    <p class="one">한 모델로 추론 사슬의 길이를 조절하는 CoT-Valve</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">ACL 2025;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>CoT(생각을 단계별로 쓰기)는 추론을 돕지만 사슬이 길어 비용이 크다. 쉬운 문제는 짧게 줄일 수 있어도 어려운 문제는 그렇지 않다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>파라미터 공간에서 생성 길이를 좌우하는 방향을 찾아 조절한다. 같은 문제에 긴 풀이부터 짧은 풀이까지 모은 데이터로 길이 압축을 학습시켰다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="271" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>QwQ-32B-Preview에 적용하니 GSM8K 풀이가 741토큰에서 225토큰으로 줄고 정확도는 95.07%에서 94.92%가 됐다. AIME에서는 6827토큰이 4629토큰이 됐고 오답이 하나 늘었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2024.lrec-main.1463/index.html">Triple-R: Automatic Reasoning for Fact Verification Using Language Models</a><br>웹 근거를 검색해 설명과 함께 판정하는 사실 검증 Triple-R</li>
+<li><a href="../acl-2024.naacl-long.202/index.html">Know When To Stop: A Study of Semantic Drift in Text Generation</a><br>긴 생성문이 뒤로 갈수록 틀리는 현상을 측정하고 일찍 멈추기</li>
+<li><a href="../acl-2025.acl-long.339/index.html">Unlocking General Long Chain-of-Thought Reasoning Capabilities of Large Language Models via Representation Engineering</a><br>긴 추론 능력이 표현 속에 있음을 확인하고 끌어내는 GLoRE</li>
+<li><a href="../acl-2025.acl-long.550/index.html">Dynamic Parallel Tree Search for Efficient LLM Reasoning</a><br>Tree of Thoughts 탐색을 병렬화해 2~4배 효율 높이기</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

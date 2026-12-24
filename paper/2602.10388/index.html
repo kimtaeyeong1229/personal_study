@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Less is Enough: Synthesizing Diverse Data in LLM Feature Space with Sparse Autoencoders | personal_study</title>
+<meta name="description" content="SAE 특징 공간에서 빠진 것을 찾아 학습 데이터를 합성했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Less is Enough: Synthesizing Diverse Data in LLM Feature Space with Sparse Autoencoders</h1>
+    <p class="one">SAE 특징 공간에서 빠진 것을 찾아 학습 데이터를 합성했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhongzhi Li,</span> <span class="author">Xuansheng Wu,</span> <span class="author">Yijiang Li,</span> <span class="author">Lijie Hu,</span> <span class="author">Ninghao Liu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026 Oral</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.10388;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>후학습 데이터는 다양해야 하지만, 글의 표현 차이로 재는 다양성은 실제 성능을 좌우하는 특징을 잘 알려 주지 못한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>sparse autoencoder의 특징 중 데이터가 몇 가지를 건드리는지 세는 FAC 지표를 만들었다. 기존 데이터에 없는 특징을 찾고, 그 특징이 드러나는 예시를 새로 생성한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="735" height="861" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>지시 따르기, 유해성 탐지, reward model, 행동 조향에서 다양성과 성능이 함께 올랐다. LLaMA, Mistral, Qwen 사이에 공통 특징 공간이 있어 지식을 옮길 수도 있었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.09870/index.html">Steer2Edit: From Activation Steering to Component-Level Editing</a><br>steering vector를 진단 신호로 써서 가중치를 골라 편집했다</li>
+<li><a href="../2602.10134/index.html">Reverse-Engineering Model Editing on Language Models</a><br>모델 지식 수정의 가중치 변화에서 지운 내용을 되살릴 수 있음을 보였다</li>
+<li><a href="../2602.11246/index.html">How Many Features Can a Language Model Store Under the Linear Representation Hypothesis?</a><br>선형으로 읽을 수 있게 feature를 담으려면 neuron이 몇 개 필요한지 증명했다</li>
+<li><a href="../2602.12026/index.html">Protein Circuit Tracing via Cross-layer Transcoders</a><br>층을 가로지르는 transcoder로 단백질 언어 모델의 회로를 추적했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

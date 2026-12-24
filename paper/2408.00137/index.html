@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correcting Negative Bias in Large Language Models through Negative Attention Score Alignment | personal_study</title>
+<meta name="description" content="예·아니오 판단에서 아니오로 기우는 편향을 attention 조정으로 교정">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Correcting Negative Bias in Large Language Models through Negative Attention Score Alignment</h1>
+    <p class="one">예·아니오 판단에서 아니오로 기우는 편향을 attention 조정으로 교정</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sangwon Yu,</span> <span class="author">Jongyoon Song,</span> <span class="author">Bongkyu Hwang,</span> <span class="author">Hoyoung Kang,</span> <span class="author">Sooah Cho,</span> <span class="author">Junhwa Choi,</span> <span class="author">Seongho Joe,</span> <span class="author">Taehee Lee</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NAACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2408.00137;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델은 복잡한 추론의 예·아니오 판단이나 답 검증에서 부정 쪽으로 치우친다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>negative attention score로 편향을 수치화한다. 질문과 무관하게 지시문의 부정 답 후보에 주목하는 attention head를 찾고, 그 head만 겨냥해 적은 파라미터로 미세조정한다(NASA).</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="313" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>일반화 능력은 유지하면서, 편향 때문에 생긴 정밀도와 재현율의 격차를 크게 줄였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2407.20635/index.html">Autonomous Improvement of Instruction Following Skills via Foundation Models</a><br>비전 언어 모델이 수집과 평가를 맡아 로봇이 혼자 지시 수행 개선</li>
+<li><a href="../2407.21417/index.html">Dancing in Chains: Reconciling Instruction Following and Faithfulness in Language Models</a><br>지시 따르기와 문맥 충실성의 상충을 ReSet으로 완화</li>
+<li><a href="../2408.01147/index.html">Astra: Efficient Transformer Architecture and Contrastive Dynamics Learning for Embodied Instruction Following</a><br>지시를 따르는 로봇용 trajectory attention 구조 Astra</li>
+<li><a href="../2408.02599/index.html">Progressively Label Enhancement for Large Language Model Alignment</a><br>생성 데이터의 품질 변화에 맞춰 학습 방식을 바꾸는 PLE</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

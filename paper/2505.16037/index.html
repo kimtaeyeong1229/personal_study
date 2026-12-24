@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Causal LLM Routing: End-to-End Regret Minimization from Observational Data | personal_study</title>
+<meta name="description" content="실제 배포한 모델의 결과만 있는 기록으로 routing을 학습했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Causal LLM Routing: End-to-End Regret Minimization from Observational Data</h1>
+    <p class="one">실제 배포한 모델의 결과만 있는 기록으로 routing을 학습했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Asterios Tsiourvas,</span> <span class="author">Wei Sun,</span> <span class="author">Georgia Perakis</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.16037;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>기존 routing은 성능을 예측한 뒤 모델을 골라 오차가 쌓이고, 모든 모델의 결과가 있는 비싼 데이터가 필요했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>인과 추론 관점에서, 관측 데이터만으로 결정의 후회(최선과의 차이)를 직접 최소화한다. 최적화를 위한 두 가지 대리 목적 함수를 만들고 비용 선호가 달라지는 경우로 넓혔다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="441" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>공개 benchmark에서 여러 embedding 모델에 걸쳐 비교 방법보다 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.13866/index.html">Reasoning Path Compression: Compressing Generation Trajectories for Efficient LLM Reasoning</a><br>긴 추론의 KV cache를 중요한 것만 남겨 압축하는 RPC</li>
+<li><a href="../2505.14604/index.html">Let LRMs Break Free from Overthinking via Self-Braking Tuning</a><br>모델이 스스로 추론을 멈추도록 학습해 overthinking 완화</li>
+<li><a href="../2505.16122/index.html">Plan and Budget: Effective and Efficient Test-Time Scaling on Reasoning Large Language Models</a><br>문제를 하위 질문으로 나눠 토큰 예산을 배분하는 Plan-and-Budget</li>
+<li><a href="../2505.16448/index.html">The First Impression Problem: Internal Bias Triggers Overthinking in Reasoning Models</a><br>추론 모델의 첫인상이 overthinking을 부른다는 것을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

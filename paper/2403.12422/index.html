@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jetfire: Efficient and Accurate Transformer Pretraining with INT8 Data Flow and Per-Block Quantization | personal_study</title>
+<meta name="description" content="데이터 흐름을 INT8로 유지해 transformer 사전학습을 빠르게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Jetfire: Efficient and Accurate Transformer Pretraining with INT8 Data Flow and Per-Block Quantization</h1>
+    <p class="one">데이터 흐름을 INT8로 유지해 transformer 사전학습을 빠르게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Haocheng Xi,</span> <span class="author">Yuxiang Chen,</span> <span class="author">Kang Zhao,</span> <span class="author">Kai Jun Teh,</span> <span class="author">Jianfei Chen,</span> <span class="author">Jun Zhu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2403.12422;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>완전 양자화 학습은 매번 양자화하고 계산한 뒤 되돌리는 방식이 많다. 메모리 접근 부담 때문에 속도 이득이 작고 transformer에서는 성능도 크게 떨어진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Jetfire는 INT8 상태로 데이터를 흘려 메모리 접근을 줄인다. 정확도를 지키려고 블록별로 양자화한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="692" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>FP16 학습과 비슷한 정확도를 내며 기존 INT8 방법을 앞섰다. 표준 transformer 블록에서 FP16 대비 1.42배 빠르고 메모리는 1.49배 줄었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2403.09859/index.html">MAMBA: an Effective World Model Approach for Meta-Reinforcement Learning</a><br>world model을 쓰는 방식으로 meta 강화학습의 표본 효율을 높였다</li>
+<li><a href="../2403.11203/index.html">TRELM: Towards Robust and Efficient Pre-training for Knowledge-Enhanced Language Models</a><br>FFN의 필요한 뉴런만 고쳐 지식 강화 모델의 사전학습을 빠르게 했다</li>
+<li><a href="../2403.13638/index.html">Pretraining Language Models Using Translationese</a><br>기계번역으로 만든 글로 저자원 언어 모델을 사전학습했다</li>
+<li><a href="../2403.16952/index.html">Data Mixing Laws: Optimizing Data Mixtures by Predicting Language Modeling Performance</a><br>데이터 섞는 비율에 따른 성능을 식으로 예측했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

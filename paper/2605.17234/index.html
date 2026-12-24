@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Active Budget Allocation for Efficient Scaling Law Estimation via Surrogate-Guided Pruning | personal_study</title>
+<meta name="description" content="학습을 중간에 솎아 내 scaling law 추정 비용을 크게 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Active Budget Allocation for Efficient Scaling Law Estimation via Surrogate-Guided Pruning</h1>
+    <p class="one">학습을 중간에 솎아 내 scaling law 추정 비용을 크게 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Viktoria Schram,</span> <span class="author">Markus Hiller,</span> <span class="author">Daniel Beck,</span> <span class="author">Trevor Cohn</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.17234;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>scaling law를 얻으려면 여러 크기의 모델을 학습해 학습 곡선을 모아야 해서 계산이 많이 든다. 예산을 어떻게 나눌지는 별로 연구되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>성능이 나쁜 후보를 단계마다 절반씩 버리는 Successive Halving을 적용했다. 여기에 학습 곡선을 예측하는 보조 모델을 결합해 계산 예산을 배분했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="413" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>균등 배분이나 절반 버리기만 쓸 때보다 더 좋은 곡선을 얻었고, 평균 상대 개선은 실제 데이터에서 최대 2.84%, 합성 데이터에서 5.47%였다. 전부 학습하는 전통 방식보다 비용을 최대 98.7% 아꼈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.15403/index.html">$\phi$-Balancing for Mixture-of-Experts Training</a><br>expert를 고르게 쓰도록 하는 부하 분산을 원리에서 다시 설계했다</li>
+<li><a href="../2605.16508/index.html">The Scaling Laws of Skills in LLM Agent Systems</a><br>LLM agent의 skill 수가 늘 때 성능이 변하는 법칙을 찾았다</li>
+<li><a href="../2605.17787/index.html">Revisiting the Adam-SGD Gap in LLM Pre-Training: The Role of Large Effective Learning Rates</a><br>큰 학습률을 버티게 하면 SGD도 LLM pretraining에서 Adam에 가까워졌다</li>
+<li><a href="../2605.18106/index.html">Symmetry-Compatible Principle for Optimizer Design: Embeddings, LM Heads, SwiGLU MLPs, and MoE Routers</a><br>가중치 종류의 대칭성에 맞춘 optimizer를 층별로 설계</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

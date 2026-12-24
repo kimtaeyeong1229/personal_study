@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InfoRM: Mitigating Reward Hacking in RLHF via Information-Theoretic Reward Modeling | personal_study</title>
+<meta name="description" content="정보 병목으로 reward model의 가짜 단서를 걸러 냈다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>InfoRM: Mitigating Reward Hacking in RLHF via Information-Theoretic Reward Modeling</h1>
+    <p class="one">정보 병목으로 reward model의 가짜 단서를 걸러 냈다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuchun Miao,</span> <span class="author">Sen Zhang,</span> <span class="author">Liang Ding,</span> <span class="author">Rong Bao,</span> <span class="author">Lefei Zhang,</span> <span class="author">Dacheng Tao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2402.09345;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>reward model이 사람 선호와 상관없는 특징에 점수를 주면, 모델이 이를 노려 reward hacking이 일어난다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>InfoRM은 variational information bottleneck(꼭 필요한 정보만 좁은 통로로 통과시키는 방법)으로 무관한 정보를 거른다. 그 잠재 공간의 이상치가 과최적화와 연관된 것을 보고, 이를 재는 지표 CSI를 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="408" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>70M, 440M, 1.4B, 7B 크기의 reward model에서 효과를 보였고, 과최적화 탐지가 여러 데이터셋에서 견고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2402.09136/index.html">DolphCoder: Echo-Locating Code Large Language Models with Diverse and Multi-Objective Instruction Tuning</a><br>다양한 풀이와 자기 평가를 함께 배운 코드 모델 DolphCoder</li>
+<li><a href="../2402.09267/index.html">Self-Alignment for Factuality: Mitigating Hallucinations in LLMs via Self-Evaluation</a><br>모델이 자기 답의 사실성을 스스로 채점해 환각을 줄였다</li>
+<li><a href="../2402.09497/index.html">Instruction Tuning for Secure Code Generation</a><br>보안 fine-tuning을 지시 학습에 섞어 안전한 코드를 늘렸다</li>
+<li><a href="../2402.09642/index.html">Answer is All You Need: Instruction-following Text Embedding via Answering the Question</a><br>지시를 질문으로 보고 예상 답을 인코딩해 임베딩을 만든다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

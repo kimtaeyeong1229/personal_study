@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training Matryoshka Mixture-of-Experts for Elastic Inference-Time Expert Utilization | personal_study</title>
+<meta name="description" content="켜는 expert 수를 바꿔도 성능이 유지되는 MoE 학습법을 제안했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Training Matryoshka Mixture-of-Experts for Elastic Inference-Time Expert Utilization</h1>
+    <p class="one">켜는 expert 수를 바꿔도 성능이 유지되는 MoE 학습법을 제안했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yaoxiang Wang,</span> <span class="author">Qingguo Hu,</span> <span class="author">Yucheng Ding,</span> <span class="author">Ruizhe Wang,</span> <span class="author">Yeyun Gong,</span> <span class="author">Jian Jiao,</span> <span class="author">Yelong Shen,</span> <span class="author">Peng Cheng</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.26520;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Mixture-of-Experts(MoE)는 보통 Top-K router로 학습하는데, 추론할 때 켜는 expert 수를 바꾸면 성능이 급격히 떨어진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Matryoshka MoE는 학습 중에 켜는 expert 수를 계속 바꾼다. 그러면 상위 expert는 큰 틀의 능력을, 뒤의 expert는 더 세밀한 부분을 맡는 순서가 생긴다. 여러 단위를 시험해 층마다 무작위로 바꾸는 방식이 가장 낫다고 봤다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>모델 하나가 expert 수별로 따로 학습한 전문 모델들에 가까운 성능을 냈고, 총 학습 비용은 그 일부였다. 층마다 계산 예산을 다르게 줄 수도 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.25913/index.html">Understanding the Mixture-of-Experts with Nadaraya-Watson Kernel</a><br>MoE를 kernel 회귀로 해석해 softmax 대신 쓰는 라우터</li>
+<li><a href="../2509.26030/index.html">Muon Outperforms Adam in Tail-End Associative Memory Learning</a><br>Muon이 Adam보다 드문 클래스를 더 잘 배우는 이유 분석</li>
+<li><a href="../2510.00207/index.html">FlowMoE: A Scalable Pipeline Scheduling Framework for Distributed Mixture-of-Experts Training</a><br>분산 MoE 학습의 작업들을 겹쳐 돌려 시간과 에너지, 메모리를 줄였다</li>
+<li><a href="../2510.00399/index.html">How Can Mamba Learn In Context with Outliers and Generalize Provably?</a><br>한 층 Mamba가 이상치 섞인 예시에서도 문맥 학습을 해내는 이유를 분석했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

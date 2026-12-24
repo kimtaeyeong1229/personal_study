@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transcending Scaling Laws with 0.1% Extra Compute | personal_study</title>
+<meta name="description" content="학습이 끝난 LLM을 다른 목표로 조금 더 학습해 확장 곡선을 끌어올렸다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Transcending Scaling Laws with 0.1% Extra Compute</h1>
+    <p class="one">학습이 끝난 LLM을 다른 목표로 조금 더 학습해 확장 곡선을 끌어올렸다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">EMNLP 2023;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델을 키우면 성능은 좋아지지만 계산 비용이 매우 크다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>UL2R은 완성된 LLM을 UL2의 혼합 denoiser 목표(여러 방식으로 가린 글 복원)로 몇 단계 더 학습한다. 새 데이터는 쓰지 않는다. PaLM에 적용해 8B, 62B, 540B의 U-PaLM을 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="687" height="624" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>540B에서 U-PaLM은 계산 예산 약 절반으로 최종 PaLM 540B와 같은 성능을 냈다. 약 440만 TPUv4 시간을 아끼는 셈이다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2023.emnlp-main.303/index.html">MMNMT: Modularizing Multilingual Neural Machine Translation with Flexibly Assembled MoE and Dense Blocks</a><br>일반 층과 MoE 층을 조립해 자원이 많은 언어와 적은 언어 번역을 함께 개선했다</li>
+<li><a href="../acl-2023.emnlp-main.583/index.html">On the Benefits of Learning to Route in Mixture-of-Experts Models</a><br>MoE의 router가 똑똑하게 나눠 주는 것 자체가 이득임을 보였다</li>
+<li><a href="../acl-2024.acl-long.106/index.html">LoRAMoE: Alleviating World Knowledge Forgetting in Large Language Models via MoE-Style Plugin</a><br>LoRA 여러 개를 router로 묶어 파인튜닝 때 세상 지식을 잊는 문제를 줄였다</li>
+<li><a href="../acl-2024.acl-long.385/index.html">Dialogue Summarization with Mixture of Experts based on Large Language Models</a><br>역할별로 전문가를 고르고 결과를 합치는 LLM 방식으로 대화를 요약했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convex Dominance in Deep Learning I: A Scaling Law of Loss and Learning Rate | personal_study</title>
+<meta name="description" content="학습이 곧 약한 볼록성을 띤다는 점으로 learning rate의 scaling law를 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Convex Dominance in Deep Learning I: A Scaling Law of Loss and Learning Rate</h1>
+    <p class="one">학습이 곧 약한 볼록성을 띤다는 점으로 learning rate의 scaling law를 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhiqi Bu,</span> <span class="author">Shiyun Xu,</span> <span class="author">Jialin Mao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.07145;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>딥러닝의 손실 지형은 non-convex라 최적화 과정을 분석하고 제어하기 어렵다. 그런데 경험적으로는 볼록 문제처럼 움직일 때가 많다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>convexity와 Lipschitz 연속성을 적용할 수 있는지 살펴, learning rate 일정으로 손실 변화를 정밀하게 조절하고자 했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="386" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>학습은 짧은 시간 뒤 약하게 볼록해지고 마지막 시점 손실의 상한으로 예측할 수 있었다. 이 법칙은 학습 길이로는 80배, 모델 크기로는 70배 밖까지 맞았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.05725/index.html">Muon in Associative Memory Learning: Training Dynamics and Scaling Laws</a><br>Muon이 경사하강보다 빈도가 낮은 지식을 빨리 배우는 이유를 분석했다</li>
+<li><a href="../2602.05846/index.html">Optimal scaling laws in learning hierarchical multi-index models</a><br>계층형 목표를 배우는 2층 신경망의 최적 scaling law를 구했다</li>
+<li><a href="../2602.07223/index.html">Vegas: Self-Speculative Decoding with Verification-Guided Sparse Attention</a><br>검증 때 알게 되는 중요도로 KV cache 일부만 써서 생성을 빠르게 했다</li>
+<li><a href="../2602.07397/index.html">Scout Before You Attend: Sketch-and-Walk Sparse Attention for Efficient LLM Inference</a><br>가벼운 근사와 walk로 중요한 attention 블록을 골라 추론을 빠르게 했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting ViT in Shape: Scaling Laws for Compute-Optimal Model Design | personal_study</title>
+<meta name="description" content="ViT의 폭과 깊이를 scaling law로 정해 더 큰 모델에 맞먹는 성능을 냈다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Getting ViT in Shape: Scaling Laws for Compute-Optimal Model Design</h1>
+    <p class="one">ViT의 폭과 깊이를 scaling law로 정해 더 큰 모델에 맞먹는 성능을 냈다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ibrahim Alabdulmohsin,</span> <span class="author">Xiaohua Zhai,</span> <span class="author">Alexander Kolesnikov,</span> <span class="author">Lucas Beyer</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2305.13035;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>scaling law는 주로 주어진 계산량에서 파라미터 수를 얼마로 할지 정하는 데 쓰였다. 같은 계산량으로 폭과 깊이 같은 모양을 어떻게 잡을지는 덜 다뤄졌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 기존 방법을 다듬어 계산량에 가장 알맞은 모델 모양을 추정했다. 이를 vision transformer에 적용해 SoViT를 만들고, 분류, 캡션 생성, VQA(이미지 질의응답), zero-shot 전이 등에서 평가했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="389" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>SoViT-400m/14는 ILSRCV2012 fine-tuning 정확도 90.3%로 훨씬 큰 ViT-g/14를 앞섰고 ViT-G/14에 근접했다. 추론 비용은 절반에 못 미쳤다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2305.11863/index.html">Scaling laws for language encoding models in fMRI</a><br>언어 모델이 클수록 뇌 반응 예측이 log 비례로 좋아졌다</li>
+<li><a href="../2305.12268/index.html">Patton: Language Model Pretraining on Text-Rich Networks</a><br>글과 연결 구조를 함께 배우는 network용 사전학습을 만들었다</li>
+<li><a href="../2305.13252/index.html">“According to . . . ”: Prompting Language Models Improves Quoting from Pre-Training Data</a><br>&#x27;~에 따르면&#x27; 식 prompt로 모델이 학습 자료에 더 기대어 답하게 했다</li>
+<li><a href="../2305.13707/index.html">Do All Languages Cost the Same? Tokenization in the Era of Commercial Language Models</a><br>token 단위 과금이 언어에 따라 불공평하다는 점을 22개 언어로 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

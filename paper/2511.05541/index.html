@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temporal Sparse Autoencoders: Leveraging the Sequential Nature of Language for Interpretability | personal_study</title>
+<meta name="description" content="이웃 토큰에서 특징이 이어지게 해 SAE가 의미 개념을 더 잘 찾게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Temporal Sparse Autoencoders: Leveraging the Sequential Nature of Language for Interpretability</h1>
+    <p class="one">이웃 토큰에서 특징이 이어지게 해 SAE가 의미 개념을 더 잘 찾게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Usha Bhalla,</span> <span class="author">Alex Oesterling,</span> <span class="author">Claudio Mayrink Verdun,</span> <span class="author">Himabindu Lakkaraju,</span> <span class="author">Flavio P. Calmon</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026 Oral</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2511.05541;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Sparse autoencoder(SAE)는 모델 표현에서 사람이 읽을 특징을 찾지만, 특정 토큰에만 반응하거나 잡음이 많고 좁은 개념이 자주 나온다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 말의 뜻은 문장을 따라 천천히 바뀌는데 기존 SAE가 이 순서를 무시한다고 봤다. Temporal SAE는 인접한 토큰에서 상위 수준 특징이 비슷하게 켜지도록 하는 대조 손실(가까운 것은 닮게 하는 항)을 추가한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="541" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>의미 특징과 문법 특징이 정답 표시 없이 분리됐고, 복원 품질을 유지하면서 더 매끄럽고 일관된 개념을 찾았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2511.00177/index.html">Can SAEs reveal and mitigate racial biases of LLMs in healthcare?</a><br>SAE로 의료 LLM의 인종 연상을 찾았지만 고치는 효과는 작았다</li>
+<li><a href="../2511.00617/index.html">Belief Dynamics Reveal the Dual Nature of In-Context Learning and Activation Steering</a><br>in-context learning과 activation steering을 하나의 Bayes 모델로 설명했다</li>
+<li><a href="../2511.05923/index.html">Causal Tracing of Object Representations in Large Vision Language Models: Mechanistic Interpretability and Hallucination Mitigation</a><br>시각 정보가 흐르는 위치를 추적해 그곳을 보강하고 환각을 줄였다</li>
+<li><a href="../2511.07896/index.html">SparseRM: A Lightweight Preference Modeling with Sparse Autoencoder</a><br>SAE로 선호 신호를 뽑아 아주 가벼운 reward model을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

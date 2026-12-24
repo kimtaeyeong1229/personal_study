@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intent-conditioned and Non-toxic Counterspeech Generation using Multi-Task Instruction Tuning with RLAIF | personal_study</title>
+<meta name="description" content="혐오 발언에 의도를 맞춘 반박 댓글을 만드는 CoARL">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Intent-conditioned and Non-toxic Counterspeech Generation using Multi-Task Instruction Tuning with RLAIF</h1>
+    <p class="one">혐오 발언에 의도를 맞춘 반박 댓글을 만드는 CoARL</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Amey Hengle,</span> <span class="author">Aswini Kumar,</span> <span class="author">Sahajpreet Singh,</span> <span class="author">Anil Bandhakavi,</span> <span class="author">Md Shad Akhtar,</span> <span class="author">Tanmoy Chakroborty</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NAACL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2403.10088;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>혐오 발언은 편견을 짧은 한 문장에 은근히 담는 경우가 많다. 언어 모델은 맥락이 짧으면 이런 함의를 잘 못 읽는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>먼저 발언의 의도, 예상 반응, 해악을 이해하도록 지시 미세조정을 하고, 반박문 생성용 LoRA 계열 어댑터를 학습한다. 마지막에 RL로 효과성과 무해성을 다듬는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="699" height="504" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>기존 기준보다 의도 일치 지표가 평균 3점, 논증 품질 지표가 4점 높았다. 사람 평가에서도 ChatGPT 등 기존 시스템보다 맥락에 맞는 답을 냈다고 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2403.08635/index.html">Human Alignment of Large Language Models through Online Preference Optimisation</a><br>정렬 방법 IPO와 Nash-MD가 같음을 보이고 IPO-MD 제안</li>
+<li><a href="../2403.10056/index.html">Don’t Half-listen: Capturing Key-part Information in Continual Instruction Tuning</a><br>지시문의 핵심 부분에 집중해 연속 학습의 망각을 줄이는 KPIG</li>
+<li><a href="../2403.10692/index.html">EXPLORER: Exploration-guided Reasoning for Textual Reinforcement Learning</a><br>탐색은 신경망, 활용은 규칙으로 하는 텍스트 게임 에이전트 EXPLORER</li>
+<li><a href="../2403.11124/index.html">Scaling Data Diversity for Fine-Tuning Language Models in Human Alignment</a><br>질문을 늘리기보다 질문당 답을 늘리는 편이 정렬에 낫다는 분석</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

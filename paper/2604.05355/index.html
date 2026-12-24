@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETR: Entropy Trend Reward for Efficient Chain-of-Thought Reasoning | personal_study</title>
+<meta name="description" content="불확실성이 점점 줄어드는 흐름에 보상을 줘 풀이를 짧게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>ETR: Entropy Trend Reward for Efficient Chain-of-Thought Reasoning</h1>
+    <p class="one">불확실성이 점점 줄어드는 흐름에 보상을 줘 풀이를 짧게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xuan Xiong,</span> <span class="author">Huan Liu,</span> <span class="author">Li Gu,</span> <span class="author">Zhixiang Chi,</span> <span class="author">Yue Qiu,</span> <span class="author">Yuanhao Yu,</span> <span class="author">Yang Wang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2604.05355;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>기존 방법은 길이 벌점이나 전체 entropy 감소를 써서, 추론 내내 불확실성이 낮아야 좋다고 가정했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 entropy가 전반적으로 내려가는 흐름을 보이는 풀이가 훨씬 짧음을 확인했다. ETR은 중간의 작은 탐색은 허용하면서 점차 불확실성이 줄도록 보상을 주며, 강화학습 방법 GRPO에 넣어 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="788" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>DeepSeek-R1-Distill-7B에서 벤치마크 4개에 걸쳐 정확도는 9.9% 오르고 풀이 길이는 67% 줄었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.17310/index.html">InfoDensity: Rewarding Information-Dense Traces for Efficient Reasoning</a><br>불확실성이 빨리 낮아지는 알찬 풀이에 보상을 줬다</li>
+<li><a href="../2603.23140/index.html">DAK-UCB: Diversity-Aware Prompt Routing for LLMs and Generative Models</a><br>생성 결과의 다양성까지 고려해 모델을 고르는 bandit 방법</li>
+<li><a href="../2604.06787/index.html">When Is Thinking Enough? Early Exit via Sufficiency Assessment for Efficient Reasoning</a><br>지금까지의 생각으로 답할 수 있는지 스스로 점검해 일찍 끝낸다</li>
+<li><a href="../2604.07922/index.html">SAT: Balancing Reasoning Accuracy and Efficiency with Stepwise Adaptive Thinking</a><br>풀이 단계의 난이도에 따라 생각 속도를 바꿔 토큰을 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

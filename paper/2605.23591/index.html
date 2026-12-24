@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asymmetric Scaling Laws from Sparse Features | personal_study</title>
+<meta name="description" content="드물게 켜지는 특징이 scaling law의 모양을 바꾼다는 모형을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Asymmetric Scaling Laws from Sparse Features</h1>
+    <p class="one">드물게 켜지는 특징이 scaling law의 모양을 바꾼다는 모형을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">John Sous,</span> <span class="author">Michael Winer</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.23591;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>activation이 sparse(대부분 0)한 경우의 scaling law는 모든 특징이 늘 쓰이는 dense 모형으로는 설명하기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>학습 입력에 한 번도 안 나타난 드문 좌표가 test loss를 좌우하는 모형을 세웠다. 파라미터가 모자랄 때와 넘칠 때의 loss를 식으로 유도하고 gradient descent의 동작도 분석했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>파라미터가 데이터를 겨우 맞추는 지점에서 loss가 다시 솟고, 양쪽의 scaling 지수가 다르다. 계산 예산이 정해져 있으면 모델보다 데이터를 늘리는 편이 유리했고, 비선형 activation에서도 효과가 남았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.23078/index.html">GEMQ: Global Expert-Level Mixed-Precision Quantization for MoE LLMs</a><br>모델 전체를 보고 expert마다 bit 수를 나누는 MoE 양자화를 만들었다</li>
+<li><a href="../2605.23477/index.html">Semantically Structured Mixture-of-Experts for Compositional Robotic Manipulation</a><br>동작 단계의 의미에 맞춰 전문가를 나눈 로봇 정책</li>
+<li><a href="../2605.23857/index.html">Strong Teacher Not Needed? On Distillation in LLM Pretraining</a><br>작고 덜 학습한 teacher도 distillation으로 큰 student를 도왔다</li>
+<li><a href="../2605.23871/index.html">Move on Muon : A Hamiltonian probability gradient flow perspective of Muon optimizer</a><br>Muon을 확률분포 위의 감쇠 Hamiltonian 흐름으로 분석</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Alignment for Factuality: Mitigating Hallucinations in LLMs via Self-Evaluation | personal_study</title>
+<meta name="description" content="모델이 자기 답의 사실성을 스스로 채점해 환각을 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Self-Alignment for Factuality: Mitigating Hallucinations in LLMs via Self-Evaluation</h1>
+    <p class="one">모델이 자기 답의 사실성을 스스로 채점해 환각을 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xiaoying Zhang,</span> <span class="author">Baolin Peng,</span> <span class="author">Ye Tian,</span> <span class="author">Jingyan Zhou,</span> <span class="author">Lifeng Jin,</span> <span class="author">Linfeng Song,</span> <span class="author">Haitao Mi,</span> <span class="author">Helen Meng</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2402.09267;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM은 관련 지식이 있어도 틀린 사실을 지어내곤 한다. 이를 고치려면 보통 사람이 단 사실성 주석이 필요했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Self-Eval로 모델이 자기 답이 사실인지 내부 지식만으로 판정하게 하고, SK-Tuning으로 자신감 추정을 더 정확하게 만든다. 이렇게 표시한 답으로 DPO fine-tuning한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="944" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>TruthfulQA와 BioGEN의 지식 중심 과제 세 가지에서 Llama 계열 모델의 사실 정확도가 크게 올랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2402.09063/index.html">Soft Prompt Threats: Attacking Safety Alignment and Unlearning in Open-Source LLMs through the Embedding Space</a><br>입력 임베딩을 직접 조작해 공개 LLM의 정렬을 뚫었다</li>
+<li><a href="../2402.09136/index.html">DolphCoder: Echo-Locating Code Large Language Models with Diverse and Multi-Objective Instruction Tuning</a><br>다양한 풀이와 자기 평가를 함께 배운 코드 모델 DolphCoder</li>
+<li><a href="../2402.09345/index.html">InfoRM: Mitigating Reward Hacking in RLHF via Information-Theoretic Reward Modeling</a><br>정보 병목으로 reward model의 가짜 단서를 걸러 냈다</li>
+<li><a href="../2402.09497/index.html">Instruction Tuning for Secure Code Generation</a><br>보안 fine-tuning을 지시 학습에 섞어 안전한 코드를 늘렸다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

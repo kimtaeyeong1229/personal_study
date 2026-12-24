@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAEMark: Steering Personalized Multilingual LLM Watermarks with Sparse Autoencoders | personal_study</title>
+<meta name="description" content="모델을 건드리지 않고 출력을 골라 watermark를 심는다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>SAEMark: Steering Personalized Multilingual LLM Watermarks with Sparse Autoencoders</h1>
+    <p class="one">모델을 건드리지 않고 출력을 골라 watermark를 심는다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhuohao Yu,</span> <span class="author">Xingru Jiang,</span> <span class="author">Weizheng Gu,</span> <span class="author">Yidong Wang,</span> <span class="author">Qingsong Wen,</span> <span class="author">Shikun Zhang,</span> <span class="author">Wei Ye</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2508.08211;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM이 쓴 글에 표시를 넣는 기존 watermark는 품질을 떨어뜨리고 모델의 logit을 바꿔야 해서, API 모델과 다국어에 쓰기 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SAEMark는 여러 생성 결과에서 SAE 특징을 뽑아, 비밀 키로 정한 목표 통계에 맞는 글을 골라낸다(rejection sampling). 학습도 logit 수정도 없다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>데이터셋 4개에서 성능이 안정적이었고 영어 F1은 99.7%였다. 글 품질도 좋았고 폐쇄 모델에도 바로 쓸 수 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2507.22928/index.html">How Does Chain of Thought Think? Mechanistic Interpretability of Chain-of-Thought Reasoning with Sparse Autoencoding</a><br>SAE와 patching으로 CoT가 내부 추론을 바꾸는지 확인</li>
+<li><a href="../2508.07208/index.html">What One Cannot, Two Can: Two-Layer Transformers Provably Represent Induction Heads on Any-Order Markov Chains</a><br>2층 transformer도 임의 차수 Markov chain의 induction head를 만들 수 있다</li>
+<li><a href="../2508.12535/index.html">CorrSteer: Generation-Time LLM Steering via Correlated Sparse Autoencoder Features</a><br>정답 여부와 상관있는 SAE 특징을 골라 자동으로 조종</li>
+<li><a href="../2508.16560/index.html">Sparse but Wrong: Incorrect L0 Leads to Incorrect Features in Sparse Autoencoders</a><br>SAE에서 켜는 특징 수를 잘못 잡으면 특징이 섞였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

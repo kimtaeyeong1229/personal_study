@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoftMoE: Soft Differentiable Routing for Mixture-of-Experts in LLMs | personal_study</title>
+<meta name="description" content="expert 선택을 부드럽게 바꿔 층마다 쓸 expert 수까지 학습했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>SoftMoE: Soft Differentiable Routing for Mixture-of-Experts in LLMs</h1>
+    <p class="one">expert 선택을 부드럽게 바꿔 층마다 쓸 expert 수까지 학습했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Mikołaj Zasada,</span> <span class="author">Łukasz Struski,</span> <span class="author">Jacek Tabor,</span> <span class="author">Marcin Kurdziel</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.17952;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>top-k routing은 미분이 안 되고 입력마다 켜는 expert 수가 고정돼 계산이 낭비된다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SoftMoE는 딱 자르는 선택을 미분 가능한 부드러운 top-k 근사로 바꾼다. 층별 평균 활성 expert 수를 학습 대상으로 두고 전체 예산을 제한해, 층 사이 배분을 모델이 정하게 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="1101" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>언어 모델링과 후속 과제에서 기존 sparse MoE와 같거나 나았고 켜는 expert는 훨씬 적었다. 뒤쪽 층일수록 더 많이 켰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.14560/index.html">Free Heavy-Tailed Lunch for Muon: A Theoretical Justification of Empirical Success</a><br>꼬리가 두꺼운 잡음에서 Muon이 차원 부담 없이 수렴함을 증명했다</li>
+<li><a href="../2606.15044/index.html">Equity with Efficiency: An Empirical Study of Tokenizers for Multilingual Large Language Models</a><br>동남아 11개 언어에서 공평함을 고려한 tokenizer들을 비교했다</li>
+<li><a href="../2606.18304/index.html">Attribution-Guided and Coverage-Maximized Pruning for Structural MoE Compression</a><br>MoE expert 안의 channel 단위로 잘라 내 메모리를 크게 줄였다</li>
+<li><a href="../2606.18650/index.html">BLADE: Scalable Bi-level Adaptive Data Selection for LLM Training</a><br>Hessian 계산 없이 학습에 맞춰 가며 데이터를 고름</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

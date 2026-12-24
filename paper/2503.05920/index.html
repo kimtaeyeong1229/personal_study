@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the Efficiency of Structured Pruning in Small Language Model Pretraining | personal_study</title>
+<meta name="description" content="크게 학습한 뒤 가지치기하는 과정을 하나로 묶어 작은 모델 성능을 높였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>On the Efficiency of Structured Pruning in Small Language Model Pretraining</h1>
+    <p class="one">크게 학습한 뒤 가지치기하는 과정을 하나로 묶어 작은 모델 성능을 높였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yixiao Li,</span> <span class="author">Xianzhi Du,</span> <span class="author">Ajay Jaiswal,</span> <span class="author">Tao Lei,</span> <span class="author">Tuo Zhao,</span> <span class="author">Chong Wang,</span> <span class="author">Jianyu Wang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2503.05920;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>구조적 가지치기는 목표 크기 모델을 처음부터 학습하는 것보다 token 효율이 좋을 수 있다. 하지만 크게 부풀린 모델을 먼저 사전학습하는 단계는 자주 무시됐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>확대 모델 학습, 가지치기, 회복을 하나의 cosine learning rate 일정으로 잇는다. 파라미터는 조금씩 반복해서 제거해, 남은 뉴런이 역할을 다시 나눠 갖게 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="456" height="388" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>28억 모델을 13억으로 줄이며 최대 2조 token으로 학습한 실험에서, 통합 방식이 더 나은 가지치기 모델을 만들었다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2503.05066/index.html">Capacity-Aware Inference: Mitigating the Straggler Effect in Mixture of Experts</a><br>전문가별 처리 한도를 둬 MoE 추론의 지연 쏠림을 완화</li>
+<li><a href="../2503.05641/index.html">Skill-Based Mixture-of-Experts: Adaptive Routing for Heterogeneous Reasoning via Inferred Skills</a><br>문제에 필요한 기술을 추론해 LLM 전문가를 고르는 Skill-MoE를 만들었다</li>
+<li><a href="../2503.07639/index.html">Mixture of Experts Made Intrinsically Interpretable</a><br>처음부터 해석하기 쉽게 설계한 MoE 언어 모델 MoE-X를 만들었다</li>
+<li><a href="../2503.08640/index.html">Efficient Many-Shot In-Context Learning with Dynamic Block-Sparse Attention</a><br>예시 수백 개를 넣는 in-context learning을 블록 희소 attention으로 빠르게 했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

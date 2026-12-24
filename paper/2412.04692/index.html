@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smoothie: Label Free Language Model Routing | personal_study</title>
+<meta name="description" content="정답 라벨 없이 질문마다 LLM을 골라 주는 방법을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Smoothie: Label Free Language Model Routing</h1>
+    <p class="one">정답 라벨 없이 질문마다 LLM을 골라 주는 방법을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Neel Guha,</span> <span class="author">Mayee F. Chen,</span> <span class="author">Trevor Chow,</span> <span class="author">Ishan S. Khare,</span> <span class="author">Christopher Ré</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2412.04692;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM을 고르는 routing은 대개 사람이 주석한 데이터로 보조 모델을 학습해야 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Smoothie는 weak supervision에서 착안해, 여러 LLM 출력의 embedding과 모르는 진짜 답을 잇는 확률 그래프 모형을 만든다. 여기서 표본별 품질 점수를 추정해 가장 높은 모델을 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="370" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>14개 과제 중 9개에서 최적 모델을 맞혔고 routing 정확도가 비교 방법보다 최대 10점 높았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.13284/index.html">Learning to Route LLMs with Confidence Tokens</a><br>답이 맞는지 확신을 토큰으로 말하게 LLM을 학습했다</li>
+<li><a href="../2412.01572/index.html">MBA-RAG: a Bandit Approach for Adaptive Retrieval-Augmented Generation through Question Complexity</a><br>bandit 알고리즘으로 질문 복잡도에 맞는 검색 전략을 골랐다</li>
+<li><a href="../2412.11664/index.html">C3oT: Generating Shorter Chain-of-Thought Without Compromising Effectiveness</a><br>긴 추론과 압축한 추론을 함께 배워 CoT를 짧게 생성</li>
+<li><a href="../2412.19707/index.html">Toward Adaptive Reasoning in Large Language Models with Thought Rollback</a><br>LLM이 틀린 생각으로 되돌아가 고치게 하는 추론 틀을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

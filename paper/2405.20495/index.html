@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfer Q-star : Principled Decoding for LLM Alignment | personal_study</title>
+<meta name="description" content="다른 보상에 정렬된 모델을 빌려 디코딩만으로 정렬하는 Transfer Q*">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Transfer Q-star : Principled Decoding for LLM Alignment</h1>
+    <p class="one">다른 보상에 정렬된 모델을 빌려 디코딩만으로 정렬하는 Transfer Q*</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Souradip Chakraborty,</span> <span class="author">Soumya Suvra Ghosal,</span> <span class="author">Ming Yin,</span> <span class="author">Dinesh Manocha,</span> <span class="author">Mengdi Wang,</span> <span class="author">Amrit Singh Bedi,</span> <span class="author">Furong Huang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2405.20495;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>미세조정은 비싸서 생성 때 확률을 조정하는 방식이 대안인데, 원칙적으로는 최적 가치 함수가 필요하다. 기존에는 기준 SFT 모델의 값이나 눈앞의 보상으로 대신해 성능이 떨어졌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Transfer Q*는 다른 기준 보상에 이미 정렬된 모델을 이용해, 목표 보상의 최적 가치를 간접 추정한다. 기준 SFT 모델에서 얼마나 벗어날지는 설정값 하나로 조절하며, 최적에서의 차이 상한을 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="419" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>기존 최고 방법보다 최적과의 차이를 크게 줄였고, 여러 데이터에서 일관성, 다양성, 품질이 좋았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2405.20053/index.html">Would I Lie To You? Inference Time Alignment of Language Models using Direct Preference Heads</a><br>선호 신호를 별도 보상 헤드로 배우는 Direct Preference Heads</li>
+<li><a href="../2405.20304/index.html">Group Robust Preference Optimization in Reward-free RLHF</a><br>가장 불리한 집단의 성능을 챙기는 선호 최적화 GRPO</li>
+<li><a href="../2405.21046/index.html">Exploratory Preference Optimization: Harnessing Implicit Q*-Approximation for Sample-Efficient RLHF</a><br>DPO에 탐험 보너스 한 줄을 더한 XPO</li>
+<li><a href="../2406.00045/index.html">Personalized Steering of Large Language Models: Versatile Steering Vectors Through Bi-directional Preference Optimization</a><br>선호 쌍의 확률을 직접 움직이게 조향 벡터를 학습</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

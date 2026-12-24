@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language Model Adaption for Reinforcement Learning with Natural Language Action Space | personal_study</title>
+<meta name="description" content="언어 모델의 사전 분포를 학습 중에 조정해 행동 공간 축소">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Language Model Adaption for Reinforcement Learning with Natural Language Action Space</h1>
+    <p class="one">언어 모델의 사전 분포를 학습 중에 조정해 행동 공간 축소</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">ACL 2024;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>행동이 자연어인 강화학습은 조합이 너무 많다. 사전학습 모델로 공간을 줄일 수 있지만 일반 말뭉치로 배운 선입견이 환경의 특성과 어긋날 수 있다. 상호작용 비용이 큰 환경일수록 이 비효율이 부담이 된다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MIPO는 언어 모델이 주는 사전 분포에서 출발해, 상호정보량 정규화의 안내를 받아 학습 중에 이 분포를 계속 고친다. 그 결과 행동 공간이 암묵적이고 동적으로 줄어든다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="330" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>정규화한 강화학습 목표가 단조롭게 개선됨을 이론으로 보였고, 여러 환경 실험에서 효과를 확인했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2023.emnlp-main.892/index.html">A Frustratingly Easy Post-Training Quantization Scheme for LLMs</a><br>양자화 파라미터를 늘려 오차를 줄이고 추론 전에 접어 넣는 Z-FOLD</li>
+<li><a href="../acl-2024.acl-long.122/index.html">LRQuant: Learnable and Robust Post-Training Quantization for Large Language Models</a><br>학습 가능한 smoothing과 테스트 시점 적응으로 튼튼한 양자화</li>
+<li><a href="../acl-2024.emnlp-main.1189/index.html">Enhancing Language Model Alignment: A Confidence-Based Approach to Label Smoothing</a><br>확신도에 맞춰 label smoothing 강도를 정하는 RLHF, CALS</li>
+<li><a href="../acl-2024.emnlp-main.485/index.html">Zero-shot Cross-domain Dialogue State Tracking via Context-aware Auto-prompting and Instruction-following Contrastive Decoding</a><br>대화 맥락에 맞춘 slot 질문과 decoding으로 새 도메인 상태 추적</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

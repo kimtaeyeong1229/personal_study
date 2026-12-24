@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kronecker Factorization Improves Efficiency and Interpretability of Sparse Autoencoders | personal_study</title>
+<meta name="description" content="작은 요소 둘을 AND처럼 묶어 SAE latent를 만든다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Kronecker Factorization Improves Efficiency and Interpretability of Sparse Autoencoders</h1>
+    <p class="one">작은 요소 둘을 AND처럼 묶어 SAE latent를 만든다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Vadim Kurochkin,</span> <span class="author">Yaroslav Aksenov,</span> <span class="author">Daniil Laptev,</span> <span class="author">Daniil Gavrilov,</span> <span class="author">Nikita Balagansky</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.22255;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>보통의 SAE encoder는 latent를 서로 무관한 평평한 좌표로 다뤄, 계층과 상호작용이 우연히 생기길 기대한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>KronSAE는 latent 공간을 여러 head로 나누고, 더 작은 pre-latent 두 개를 mAND라는 미분 가능한 AND 연산으로 짝지어 특징을 만든다. TopK 같은 기존 SAE 변형과 함께 쓸 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="1184" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>강력한 기준 모델과 대등한 성능을 내면서 해석 가능성과 상관 구조 포착이 좋아졌고, encoder 계산 비용도 줄었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.16188/index.html">SAE-SSV: Supervised Steering in Sparse Representation Spaces for Reliable Control of Language Models</a><br>SAE의 작은 부분 공간에서 지도학습으로 조종 벡터를 만든다</li>
+<li><a href="../2505.16694/index.html">Beyond Induction Heads: In-Context Meta Learning Induces Multi-Phase Circuit Emergence</a><br>문맥에서 과제를 알아내는 능력은 여러 단계의 회로로 생겼다</li>
+<li><a href="../2505.24428/index.html">Model Unlearning via Sparse Autoencoder Subspace Guided Projections</a><br>SAE feature로 만든 subspace를 길잡이 삼아 위험한 지식을 지웠다</li>
+<li><a href="../2505.24473/index.html">Train One Sparse Autoencoder Across Multiple Sparsity Budgets to Preserve Interpretability and Accuracy</a><br>SAE 하나로 여러 희소성 수준을 함께 학습했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

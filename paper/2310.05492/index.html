@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Abilities in Large Language Models are Affected by Supervised Fine-tuning Data Composition | personal_study</title>
+<meta name="description" content="수학, 코드, 일반 능력 데이터를 섞어 미세조정할 때 생기는 일 분석">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>How Abilities in Large Language Models are Affected by Supervised Fine-tuning Data Composition</h1>
+    <p class="one">수학, 코드, 일반 능력 데이터를 섞어 미세조정할 때 생기는 일 분석</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Guanting Dong,</span> <span class="author">Hongyi Yuan,</span> <span class="author">Keming Lu,</span> <span class="author">Chengpeng Li,</span> <span class="author">Mingfeng Xue,</span> <span class="author">Dayiheng Liu,</span> <span class="author">Wei Wang,</span> <span class="author">Zheng Yuan</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2310.05492;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>상용 LLM은 여러 능력을 고루 갖추지만, 지도 미세조정(SFT) 데이터의 구성이 여러 능력에 어떻게 함께 영향을 주는지는 잘 몰랐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>수학 추론, 코드 생성, 일반 정렬 데이터를 대상으로 데이터 양, 섞는 비율, 모델 크기, 학습 순서를 바꿔 가며 성능을 쟀다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="500" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>수학과 코드는 데이터가 늘수록 계속 좋아졌지만 일반 능력은 천 개쯤에서 멈췄다. 섞으면 데이터가 적을 때는 도움이 되고 많을 때는 충돌할 수 있었다. 차례로 배우면 앞 능력을 잊기 쉬워, 저자들은 두 단계 혼합 학습(DMT)을 제안했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2310.04373/index.html">Confronting Reward Model Overoptimization with Constrained RLHF</a><br>여러 reward model이 각자 믿을 만한 범위를 넘지 않게 제약했다</li>
+<li><a href="../2310.04799/index.html">Chat Vector: A Simple Approach to Equip LLMs with Instruction Following and Model Alignment in New Languages</a><br>chat 모델과 base 모델의 차이를 더해 새 언어의 대화 능력을 붙였다</li>
+<li><a href="../2310.05910/index.html">SALMON: Self-Alignment with Instructable Reward Models</a><br>원칙을 바꾸면 채점 기준이 바뀌는 보상 모델로 LLM 정렬</li>
+<li><a href="../2310.06452/index.html">Understanding the Effects of RLHF on LLM Generalisation and Diversity</a><br>RLHF는 일반화를 높이지만 출력 다양성은 줄임을 단계별로 분석</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

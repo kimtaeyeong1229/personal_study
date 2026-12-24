@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unilaw-R1: A Large Language Model for Legal Reasoning with Reinforcement Learning and Iterative Inference | personal_study</title>
+<meta name="description" content="SFT와 강화학습으로 70억 파라미터 법률 추론 모델을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Unilaw-R1: A Large Language Model for Legal Reasoning with Reinforcement Learning and Iterative Inference</h1>
+    <p class="one">SFT와 강화학습으로 70억 파라미터 법률 추론 모델을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hua Cai,</span> <span class="author">Shuang Zhao,</span> <span class="author">Liang Zhang,</span> <span class="author">Xuli Shen,</span> <span class="author">Qing Xu,</span> <span class="author">Weilin Shen,</span> <span class="author">Zihao Wen,</span> <span class="author">Tianke Ban</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.10072;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론 모델이 복잡한 법률 문제를 얼마나 다루는지는 덜 연구됐다. 법 지식 부족, 믿기 어려운 논리, 약한 업무 일반화가 문제였다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>추려 낸 CoT 예시 17K개를 만들고, SFT 뒤에 강화학습을 하는 두 단계로 Unilaw-R1을 훈련했다. 객관식 법률 평가용 Unilaw-R1-Eval도 내놓았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="545" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>비슷한 크기 모델을 모두 앞섰고 훨씬 큰 DeepSeek-R1-Distill-Qwen-32B(54.9%)와 비슷했다. LawBench와 LexEval에서는 Qwen-2.5-7B-Instruct(46.6%)를 평균 6.6% 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.09259/index.html">Detecting Data Contamination from Reinforcement Learning Post-training for Large Language Models</a><br>RL 학습에 섞인 benchmark 오염을 탐지하는 방법을 냈다</li>
+<li><a href="../2510.09330/index.html">Safety Game: Inference-Time Alignment of Black-Box LLMs via Constrained Optimization</a><br>모델 내부를 안 보고 게임 이론으로 안전과 유용성의 균형을 맞췄다</li>
+<li><a href="../2510.10963/index.html">APLOT: Robust Reward Modeling via Adaptive Preference Learning with Optimal Transport</a><br>헷갈리는 샘플에 더 큰 margin을 주는 reward model을 학습했다</li>
+<li><a href="../2510.11062/index.html">Stronger-MAS: Multi-Agent Reinforcement Learning for Collaborative LLMs</a><br>agent와 턴별로 묶는 GRPO로 다중 agent 시스템을 학습시켰다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

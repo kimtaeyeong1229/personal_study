@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DrPO: Drifting Preference Optimization for One-Step Generative Models | personal_study</title>
+<meta name="description" content="점수 순위만으로 한 번에 그리는 이미지 생성기를 선호에 맞춰 조정">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>DrPO: Drifting Preference Optimization for One-Step Generative Models</h1>
+    <p class="one">점수 순위만으로 한 번에 그리는 이미지 생성기를 선호에 맞춰 조정</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhou Jiang,</span> <span class="author">Yandong Wen,</span> <span class="author">Zhen Liu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.02521;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>한 번의 계산으로 그림을 내는 text-to-image 생성기는 선호 미세조정이 어렵다. 기존 방법은 정책 확률, 잡음 제거 경로, 미분 가능한 보상 등이 필요한 경우가 많다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DrPO는 프롬프트마다 후보 이미지를 여러 장 만들고 보상으로 순위를 매긴다. 점수가 높은 것 쪽으로, 낮은 것에서 멀어지는 특징 공간의 이동 방향을 만들어 학습 목표로 삼는다. 보상은 순위에만 쓰여 미분할 수 없어도 된다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="489" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>보상 기울기를 쓰지 않는 비교 방법보다 정렬이 좋았다. 같은 유효 배치 조건에서 HPSv3 학습 계산량을 3.51배 줄였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.01755/index.html">TriAlign: Towards Universal Truth Consistency in Personalized LLM Alignment</a><br>집단마다 객관적 정답이 달라지지 않게 개인화 모델을 정렬했다</li>
+<li><a href="../2606.02355/index.html">SIRI: Self-Internalizing Reinforcement Learning with Intrinsic Skills for LLM Agent Training</a><br>agent가 자기 성공 기록에서 기술을 뽑아 몸에 익히게 했다</li>
+<li><a href="../2606.02530/index.html">SafeSteer: Localized On-Policy Distillation for Efficient Safety Alignment</a><br>안전과 관련된 token에만 증류를 적용해 일반 능력 손실을 줄였다</li>
+<li><a href="../2606.03073/index.html">Efficient Hyperparameter Optimization for LLM Reinforcement Learning</a><br>작은 대리 모델로 LLM 강화학습의 설정값 탐색을 아꼈다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

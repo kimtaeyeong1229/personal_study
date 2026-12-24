@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lazy-k Decoding: Constrained Decoding for Information Extraction | personal_study</title>
+<meta name="description" content="제약을 지키는 decoding으로 정보 추출 성능을 올림">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Lazy-k Decoding: Constrained Decoding for Information Extraction</h1>
+    <p class="one">제약을 지키는 decoding으로 정보 추출 성능을 올림</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">EMNLP 2023;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>정보 추출용 token 분류 모델은 파라미터를 늘려 성능을 올리는데 비용이 크다. 또 모든 라벨 확률을 내면서도 보통 1순위 예측만 쓴다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>제약을 만족하면서 전체 확률이 가장 큰 라벨 조합을 찾는 constrained decoding을 token 분류에 붙였다. 기존 방법들을 평가하고 새 방법 Lazy-k도 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="684" height="486" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>제약 decoding은 성능을 크게 올렸고 특히 작은 모델에서 효과가 컸다. Lazy-k는 decoding 시간과 정확도를 더 유연하게 맞바꿀 수 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2023.eacl-main.85/index.html">K-hop neighbourhood regularization for few-shot learning on graphs: A case study of text classification</a><br>단어-문서 그래프를 정규화해 적은 데이터로 문서 분류</li>
+<li><a href="../acl-2023.emnlp-main.101/index.html">Memory-Based Invariance Learning for Out-of-Domain Text Classification</a><br>key-value memory로 처음 보는 도메인의 분류 성능을 높임</li>
+<li><a href="../acl-2023.emnlp-main.475/index.html">Semantic matching for text classification with complex class descriptions</a><br>텍스트 분류를 설명문과의 짝 맞추기로 바꿔 새 클래스에 대응</li>
+<li><a href="../acl-2023.emnlp-main.905/index.html">Self-Ensemble of N-best Generation Hypotheses by Lexically Constrained Decoding</a><br>N-best 후보의 좋은 조각을 모아 더 나은 문장을 생성</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary Classifier Optimization for Large Language Model Alignment | personal_study</title>
+<meta name="description" content="좋아요·싫어요만으로 LLM을 정렬하는 BCO">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Binary Classifier Optimization for Large Language Model Alignment</h1>
+    <p class="one">좋아요·싫어요만으로 LLM을 정렬하는 BCO</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Seungjae Jung,</span> <span class="author">Gunsoo Han,</span> <span class="author">Daniel Wontae Nam,</span> <span class="author">Kyoung-Woon On</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2404.04656;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>실제 서비스 사용자는 주로 좋아요나 싫어요 하나만 남긴다. 그런데 기존 정렬 연구는 대부분 좋은 답과 나쁜 답의 쌍이 필요하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>답이 좋은지 나쁜지 맞히는 이진 분류기를 학습하고, 그 출력값(logit)을 암묵적 보상으로 쓴다. 분류 손실이 DPO 손실의 상한임을 보이고, 보상 기준점을 옮기는 기법으로 그 간격을 좁혔다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="1276" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>쌍 데이터에서는 DPO와 비슷했다. 실제 사용자 질문의 5점 척도 데이터를 포함해 4개 모델, 3개 데이터셋에서 안정적으로 정렬됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2404.01054/index.html">Regularized Best-of-N Sampling with Minimum Bayes Risk Objective for Language Model Alignment</a><br>Best-of-N 고르기에 기준 정책 근접성을 더한 MBR-BoN</li>
+<li><a href="../2404.04102/index.html">ROPO: Robust Preference Optimization for Large Language Models</a><br>잡음 섞인 선호 데이터를 스스로 걸러 가며 정렬하는 ROPO</li>
+<li><a href="../2404.04659/index.html">Multilingual Pretraining and Instruction Tuning Improve Cross-Lingual Knowledge Alignment, But Only Shallowly</a><br>다국어 학습이 언어 간 지식을 얼마나 연결하는지 재는 CLiKA</li>
+<li><a href="../2404.04850/index.html">How Many Languages Make Good Multilingual Instruction Tuning? A Case Study on BLOOM</a><br>BLOOM을 1~52개 언어로 지시 미세조정해 언어 수의 효과를 분석</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

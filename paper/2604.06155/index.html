@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toward Consistent World Models with Multi-Token Prediction and Latent Semantic Enhancement | personal_study</title>
+<meta name="description" content="multi-token 예측을 실제 hidden state에 묶어 헛된 지름길을 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Toward Consistent World Models with Multi-Token Prediction and Latent Semantic Enhancement</h1>
+    <p class="one">multi-token 예측을 실제 hidden state에 묶어 헛된 지름길을 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Qimin Zhong,</span> <span class="author">Hao Liao,</span> <span class="author">Haiming Qin,</span> <span class="author">Mingyang Zhou,</span> <span class="author">Rui Mao,</span> <span class="author">Wei Chen,</span> <span class="author">Naipeng Chao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2604.06155;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>여러 token을 예측하는 MTP는 구조적인 표현을 배우게 하지만, 이산 token만 감독하면 환경 규칙을 어기는 지름길이 생긴다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MTP가 gradient 결합으로 내부 믿음 상태에 수렴하게 함을 이론으로 분석했다. LSE-MTP는 예측을 정답 hidden state의 궤적에 고정한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="382" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>인공 그래프와 Manhattan 택시 데이터에서 표현 정렬이 좋아지고 구조적 환각이 줄었으며 교란에 강해졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2604.02178/index.html">The Expert Strikes Back: Interpreting Mixture-of-Experts Language Models at Expert Level</a><br>MoE는 expert 단위로 보면 해석하기 쉽다는 것을 보였다</li>
+<li><a href="../2604.04891/index.html">Muon Dynamics as a Spectral Wasserstein Flow</a><br>Muon식 정규화 학습을 새로운 Wasserstein 거리의 흐름으로 해석했다</li>
+<li><a href="../2604.06515/index.html">Efficient Quantization of Mixture-of-Experts with Theoretical Generalization Guarantees</a><br>expert마다 중요도에 따라 bit 수를 다르게 줘 MoE를 양자화했다</li>
+<li><a href="../2604.07963/index.html">Rethinking Data Mixing from the Perspective of Large Language Models</a><br>gradient 관점에서 데이터 분야를 정의하고 비중을 조절했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

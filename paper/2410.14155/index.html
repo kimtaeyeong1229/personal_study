@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Towards Faithful Natural Language Explanations: A Study Using Activation Patching in Large Language Models | personal_study</title>
+<meta name="description" content="activation patching으로 LLM 설명이 진짜 근거인지 쟀다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Towards Faithful Natural Language Explanations: A Study Using Activation Patching in Large Language Models</h1>
+    <p class="one">activation patching으로 LLM 설명이 진짜 근거인지 쟀다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wei Jie Yeo,</span> <span class="author">Ranjan Satapathy,</span> <span class="author">Erik Cambria</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.14155;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM은 답을 그럴듯하게 설명하지만 그 설명이 실제 판단 근거인지는 믿기 어렵다. 기존 측정법은 학습 분포를 벗어난 입력에 기대는 문제가 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>activation patching(한 실행의 내부 값을 다른 실행에 옮겨 심는 인과 기법)을 쓴다. Causal Faithfulness는 설명과 답에 대해 원인으로 지목되는 내부 부분이 얼마나 일치하는지 잰다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="646" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>2B~27B 모델에서 정렬 학습을 거친 모델이 더 충실하고 그럴듯한 설명을 내는 경향이 있었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.12299/index.html">Semantics-Adaptive Activation Intervention for LLMs via Dynamic Steering Vectors</a><br>입력 뜻에 맞춰 바뀌는 조종 벡터로 LLM 행동을 고쳤다</li>
+<li><a href="../2410.13928/index.html">Automatically Interpreting Millions of Features in Large Language Models</a><br>LLM으로 SAE feature 수백만 개의 설명을 만들고 채점하는 도구를 만들었다</li>
+<li><a href="../2410.15999/index.html">Steering Knowledge Selection Behaviours in LLMs via SAE-Based Representation Engineering</a><br>SAE 특징을 조절해 문맥과 기억 중 무엇을 따를지 조종</li>
+<li><a href="../2410.21331/index.html">Beyond Interpretability: The Gains of Feature Monosemanticity on Model Robustness</a><br>한 가지 뜻만 담는 feature가 모델을 더 강건하게 만든다고 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

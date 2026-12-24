@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokenizer-Aware Cross-Lingual Adaptation of Decoder-Only LLMs through Embedding Relearning and Swapping | personal_study</title>
+<meta name="description" content="tokenizer를 바꾸고 embedding만 다시 학습해 LLM을 새 언어에 적응시켰다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Tokenizer-Aware Cross-Lingual Adaptation of Decoder-Only LLMs through Embedding Relearning and Swapping</h1>
+    <p class="one">tokenizer를 바꾸고 embedding만 다시 학습해 LLM을 새 언어에 적응시켰다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">EACL 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM에 새 언어를 더하면 비용이 크고 원래 능력을 잊기 쉽다. embedding 재학습은 가볍지만 옛 encoder 모델과 자원 많은 언어에서만 확인됐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>decoder 전용 LLM에 대상 언어용 tokenizer를 끼우고 나머지 가중치는 고정한 채 embedding 층만 다시 배운다. 여러 언어를 함께 적응시켰다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="638" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>96개 언어에서 Gemma2가 최대 20% 좋아졌고, 전체를 학습하는 방식과 견줄 만하면서 훨씬 쌌다. 비라틴 문자 언어에서는 tokenizer 맞춤이 특히 중요했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2026.acl-long.982/index.html">Profiling-Free Mixed-Precision Quantization for MoE LLMs via Fuzzy Rule Interpolation</a><br>일부만 재고 나머지는 보간해 MoE 혼합 정밀도 양자화의 준비 시간을 줄였다</li>
+<li><a href="../acl-2026.eacl-long.117/index.html">NeuronMoE: Efficient Cross-Lingual Extension via Neuron-Guided Mixture-of-Experts</a><br>언어별 뉴런 차이를 재서 층마다 둘 전문가 수를 정했다</li>
+<li><a href="../acl-2026.eacl-long.55/index.html">Lexical Popularity: Quantifying the Impact of Pre-training for LLM Performance</a><br>시험 문장이 사전학습 어휘와 겹치는 정도가 LLM 성능과 관련 있음을 봤다</li>
+<li><a href="../acl-2026.eacl-short.22/index.html">Morpheme Matters: Morpheme-Based Subword Tokenization for Korean Language Models</a><br>어절 안팎을 형태소에 맞춰 나누는 tokenizer로 한국어 모델을 학습했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

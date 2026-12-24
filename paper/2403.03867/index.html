@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the Origins of Linear Representations in Large Language Models | personal_study</title>
+<meta name="description" content="개념이 선형 방향으로 저장되는 이유를 단순 모델로 설명">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>On the Origins of Linear Representations in Large Language Models</h1>
+    <p class="one">개념이 선형 방향으로 저장되는 이유를 단순 모델로 설명</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yibo Jiang,</span> <span class="author">Goutham Rajendran,</span> <span class="author">Pradeep Ravikumar,</span> <span class="author">Bryon Aragam,</span> <span class="author">Victor Veitch</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2403.03867;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM에서 고수준 의미 개념이 표현 공간의 직선 방향에 담긴다는 주장이 있었지만, 왜 그렇게 되는지는 설명이 필요했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>다음 토큰 예측에서 개념이 어떻게 움직이는지를 잠재 변수 모델로 단순화했다. 그리고 softmax와 cross-entropy 학습 목표, gradient descent의 내재된 편향이 함께 선형 표현을 만든다는 것을 보였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="614" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>이 모델에 맞는 데이터로 학습하면 선형 표현이 실제로 나타났다. 이론의 예측 일부는 LLaMA-2에서도 확인됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2402.11004/index.html">The Evolution of Statistical Induction Heads: In-Context Learning Markov Chains</a><br>Markov chain 학습으로 induction head가 생기는 단계를 분석</li>
+<li><a href="../2402.13731/index.html">Cracking Factual Knowledge: A Comprehensive Analysis of Degenerate Knowledge Neurons in Large Language Models</a><br>같은 지식을 겹쳐 저장하는 neuron 묶음을 엄밀히 정의했다</li>
+<li><a href="../2404.07129/index.html">What needs to go right for an induction head? A mechanistic study of in-context learning circuits and their formation</a><br>학습 중 activation을 조작해 induction head가 생기는 조건을 밝혔다</li>
+<li><a href="../2405.02421/index.html">What does the Knowledge Neuron Thesis Have to do with Knowledge?</a><br>knowledge neuron 가설이 지식 저장을 설명하기엔 부족함을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

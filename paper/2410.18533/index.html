@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOGO --- Long cOntext aliGnment via efficient preference Optimization | personal_study</title>
+<meta name="description" content="선호 최적화를 긴 문맥 정렬에 처음 적용한 LOGO">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>LOGO --- Long cOntext aliGnment via efficient preference Optimization</h1>
+    <p class="one">선호 최적화를 긴 문맥 정렬에 처음 적용한 LOGO</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zecheng Tang,</span> <span class="author">Zechen Sun,</span> <span class="author">Juntao Li,</span> <span class="author">Qiaoming Zhu,</span> <span class="author">Min Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.18533;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>긴 문맥 모델은 필요한 정보를 잘 찾으면서도 생성 결과는 부실해 환각 같은 어긋난 답을 냈다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>긴 입력은 GPU 메모리를 많이 쓰므로 reference 모델이 필요 없는 선호 최적화를 택했다. 학습 데이터는 position synthesis 방법으로 만든다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="597" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>0.3B 데이터로 8×A800 GPU 한 대에서 16시간 학습한 Llama-3-8B-Instruct-80K가 실제 긴 문맥 과제에서 GPT-4와 비슷했다. 다른 능력은 유지됐고 문맥 길이도 늘릴 수 있었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.18027/index.html">Cross-lingual Transfer of Reward Models in Multilingual Alignment</a><br>영어 reward model이 다른 언어에도 잘 옮겨 쓰인다</li>
+<li><a href="../2410.18252/index.html">Asynchronous RLHF: Faster and More Efficient Off-Policy RL for Language Models</a><br>생성과 학습을 분리한 비동기 RLHF로 학습을 빠르게 했다</li>
+<li><a href="../2410.18608/index.html">Learning Transparent Reward Models via Unsupervised Feature Selection</a><br>상태 특징을 자동으로 골라 읽을 수 있는 reward model을 만든다</li>
+<li><a href="../2410.18640/index.html">Weak-to-Strong Preference Optimization: Stealing Reward from Weak Aligned Model</a><br>약한 모델의 정렬 전후 차이를 배워 강한 모델을 정렬한다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

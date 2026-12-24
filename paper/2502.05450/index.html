@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConRFT: A Reinforced Fine-tuning Method for VLA Models via Consistency Policy | personal_study</title>
+<meta name="description" content="consistency policy와 사람 개입으로 VLA를 강화학습 미세조정했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>ConRFT: A Reinforced Fine-tuning Method for VLA Models via Consistency Policy</h1>
+    <p class="one">consistency policy와 사람 개입으로 VLA를 강화학습 미세조정했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuhui Chen,</span> <span class="author">Shuai Tian,</span> <span class="author">Shugao Liu,</span> <span class="author">Yingting Zhou,</span> <span class="author">Haoran Li,</span> <span class="author">Dongbin Zhao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>RSS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.05450;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>시연이 적고 들쭉날쭉하면, 특히 접촉이 많은 작업에서 지도 학습만으로는 VLA가 안정적이지 않다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ConRFT는 offline 단계에서 behavior cloning과 Q-learning을 함께 써 적은 시연에서 정책을 뽑는다. online 단계에서는 consistency policy(적은 단계로 동작을 내는 생성 정책)로 더 다듬고, 사람이 개입해 안전하게 탐색한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="516" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>실제 과제 8개에서 45~90분 온라인 학습으로 평균 성공률 96.3%였다. 기존 지도 방식보다 성공률이 144% 높고 수행 길이는 1.9배 짧았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.01800/index.html">Flow-based Domain Randomization for Learning and Sequencing Robotic Skills</a><br>시뮬레이션의 환경 분포를 normalizing flow로 자동으로 배웠다</li>
+<li><a href="../2502.04778/index.html">Behavior-Regularized Diffusion Policy Optimization for Offline Reinforcement Learning</a><br>확산 정책에 행동 규제를 정확히 계산해 넣은 offline RL BDPO</li>
+<li><a href="../2502.10862/index.html">Accelerated co-design of robots through morphological pretraining</a><br>어떤 몸에도 쓰는 제어기를 미리 학습해 로봇 형태를 바로 평가했다</li>
+<li><a href="../2502.11612/index.html">Maximum Entropy Reinforcement Learning with Diffusion Policy</a><br>확산 정책으로 최대 entropy 강화학습의 탐색을 넓혔다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

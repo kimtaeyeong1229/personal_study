@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ODIN: Disentangled Reward Mitigates Hacking in RLHF | personal_study</title>
+<meta name="description" content="길이를 맡는 head를 따로 둬 긴 답이 점수받는 문제를 없앴다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>ODIN: Disentangled Reward Mitigates Hacking in RLHF</h1>
+    <p class="one">길이를 맡는 head를 따로 둬 긴 답이 점수받는 문제를 없앴다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Lichang Chen,</span> <span class="author">Chen Zhu,</span> <span class="author">Davit Soselia,</span> <span class="author">Jiuhai Chen,</span> <span class="author">Tianyi Zhou,</span> <span class="author">Tom Goldstein,</span> <span class="author">Heng Huang,</span> <span class="author">Mohammad Shoeybi</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2402.07319;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>RLHF에서는 잘 꾸며 길기만 하고 도움은 덜 되는 답이 높은 점수를 받곤 한다. reward model과 평가자 모두 속는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>점수와 길이의 균형을 함께 보는 평가 절차를 세웠다. ODIN은 reward model에 head 두 개를 둬, 하나는 길이와 상관있게, 하나는 상관없게 학습한다. RL 때는 길이 head를 버린다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="393" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>보상과 길이의 상관이 거의 사라졌고, 얻은 정책도 큰 폭으로 좋아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2402.06886/index.html">Principled Penalty-based Methods for Bilevel Reinforcement Learning and RLHF</a><br>벌점 형태로 bilevel 강화학습을 푸는 틀을 만들었다</li>
+<li><a href="../2402.07314/index.html">Online Iterative Reinforcement Learning from Human Feedback with General Preference Model</a><br>reward 함수 가정 없이 선호 판정만으로 하는 RLHF 이론</li>
+<li><a href="../2402.08925/index.html">MaxMin-RLHF: Alignment with Diverse Human Preferences</a><br>가장 불리한 선호 집단을 챙기는 MaxMin-RLHF</li>
+<li><a href="../2402.08958/index.html">Towards Next-Level Post-Training Quantization of Hyper-Scale Transformers</a><br>attention 단위 복원으로 빠르고 정확하게 양자화한 aespa</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

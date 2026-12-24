@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ensembling Sparse Autoencoders | personal_study</title>
+<meta name="description" content="SAE 여러 개를 합치니 복원과 안정성이 좋아졌다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Ensembling Sparse Autoencoders</h1>
+    <p class="one">SAE 여러 개를 합치니 복원과 안정성이 좋아졌다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Soham Gadgil,</span> <span class="author">Chris Lin,</span> <span class="author">Su-In Lee</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.16077;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>SAE 하나는 activation 공간에서 뽑을 수 있는 특징의 일부만 잡는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SAE 앙상블을 두 가지로 만들었다. bagging은 초기값이 다른 SAE들을 합치고, boosting은 앞 SAE가 남긴 오차를 다음 SAE가 차례로 학습한다. 복원 오차가 주는 이유를 이론으로도 보였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="588" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>특징 수가 같은 큰 SAE 하나보다 복원과 안정성이 좋았고, 개념 탐지와 가짜 상관 제거에서도 성능이 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.14536/index.html">Breaking Bad Tokens: Detoxification of LLMs Using Sparse Autoencoders</a><br>SAE에서 독성 방향을 찾아 눌러 욕설 출력을 줄였다</li>
+<li><a href="../2505.16004/index.html">Evaluating Adversarial Robustness of Concept Representations in Sparse Autoencoders</a><br>작은 입력 교란만으로 SAE 개념 해석이 뒤바뀌었다</li>
+<li><a href="../2505.16188/index.html">SAE-SSV: Supervised Steering in Sparse Representation Spaces for Reliable Control of Language Models</a><br>SAE의 작은 부분 공간에서 지도학습으로 조종 벡터를 만든다</li>
+<li><a href="../2505.16694/index.html">Beyond Induction Heads: In-Context Meta Learning Induces Multi-Phase Circuit Emergence</a><br>문맥에서 과제를 알아내는 능력은 여러 단계의 회로로 생겼다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

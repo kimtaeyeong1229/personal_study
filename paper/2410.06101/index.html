@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coevolving with the Other You: Fine-Tuning LLM with Sequential Cooperative Multi-Agent Reinforcement Learning | personal_study</title>
+<meta name="description" content="LLM을 둘로 복제해 협력하며 강화학습하는 CORY를 제안했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Coevolving with the Other You: Fine-Tuning LLM with Sequential Cooperative Multi-Agent Reinforcement Learning</h1>
+    <p class="one">LLM을 둘로 복제해 협력하며 강화학습하는 CORY를 제안했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hao Ma,</span> <span class="author">Tianyi Hu,</span> <span class="author">Zhiqiang Pu,</span> <span class="author">Boyin Liu,</span> <span class="author">Xiaolin Ai,</span> <span class="author">Yanyan Liang,</span> <span class="author">Min Chen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.06101;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM의 강화학습 미세조정은 대부분 PPO 계열을 쓴다. 성능이 최선에 못 미치고, 출력 분포가 무너지기 쉬웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>CORY는 모델을 pioneer와 observer 두 에이전트로 복제한다. pioneer는 질문만 보고, observer는 질문과 pioneer의 답을 함께 보고 답한다. 둘은 함께 학습하며 주기적으로 역할을 바꾼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="551" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GPT-2와 Llama-2를 IMDB Review와 GSM8K로 학습했다. PPO보다 최적 성능, 분포 붕괴에 대한 저항, 학습 안정성이 좋았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.05269/index.html">Data Advisor: Dynamic Data Curation for Safety Alignment of Large Language Models</a><br>생성 중인 데이터의 약점을 점검하며 안전 학습 데이터를 만든다</li>
+<li><a href="../2410.05584/index.html">Rethinking Reward Model Evaluation: Are We Barking up the Wrong Tree?</a><br>reward model의 정확도만으로는 정렬 성능을 알기 어렵다</li>
+<li><a href="../2410.06554/index.html">The Accuracy Paradox in RLHF: When Better Reward Models Don’t Yield Better Language Models</a><br>더 정확한 reward model이 항상 더 좋은 언어 모델을 만들지는 않는다</li>
+<li><a href="../2410.06913/index.html">Utilize the Flow Before Stepping into the Same River Twice: Certainty Represented Knowledge Flow for Refusal-Aware Instruction Tuning</a><br>거절 학습에서 생기는 과잉 거절의 원인을 찾아 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

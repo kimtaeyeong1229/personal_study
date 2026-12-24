@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training Dynamics of In-Context Learning in Linear Attention | personal_study</title>
+<meta name="description" content="linear attention이 in-context learning을 익히는 과정을 수식으로 밝혔다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Training Dynamics of In-Context Learning in Linear Attention</h1>
+    <p class="one">linear attention이 in-context learning을 익히는 과정을 수식으로 밝혔다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yedi Zhang,</span> <span class="author">Aaditya K. Singh,</span> <span class="author">Peter E. Latham,</span> <span class="author">Andrew Saxe</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2501.16265;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>attention 모델은 프롬프트 속 예시만 보고 배우는 in-context learning을 잘한다. 그런데 gradient descent로 학습하며 이 능력이 어떻게 생기는지는 이론이 부족했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>in-context 선형 회귀를 푸는 multi-head linear self-attention의 학습 과정을 분석했다. key와 query 가중치를 하나로 합친 경우와 따로 둔 경우를 나눠 살폈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="301" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>합친 경우에는 손실이 한 번 갑자기 떨어지고, 따로 둔 경우에는 여러 정체 구간을 차례로 거치며 내려간다. 모델은 문맥 안에서 주성분 회귀를 하며, 학습이 진행될수록 쓰는 주성분 수가 늘어난다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2501.13484/index.html">MambaQuant: Quantizing the Mamba Family with Variance Aligned Rotation Methods</a><br>회전 변환으로 분산을 맞춰 Mamba를 8비트로 양자화</li>
+<li><a href="../2501.15316/index.html">ToMoE: Converting Dense Large Language Models to Mixture-of-Experts through Dynamic Structural Pruning</a><br>밀집 LLM을 파라미터 삭제 없이 MoE로 바꿔 실행 비용을 줄였다</li>
+<li><a href="../2501.17088/index.html">Mamba-Shedder: Post-Transformer Compression for Efficient Selective Structured State Space Models</a><br>Mamba 계열 모델에서 중복 부품을 덜어 내 추론을 빠르게 했다</li>
+<li><a href="../2501.18914/index.html">Scaling Laws for Differentially Private Language Models</a><br>차등 프라이버시를 적용한 LLM 학습의 scaling law를 세웠다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distributionally Robust Mixture-of-Experts Training | personal_study</title>
+<meta name="description" content="routing이 빗나가도 버티도록 MoE를 학습해 후속 과제 성능을 높였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Distributionally Robust Mixture-of-Experts Training</h1>
+    <p class="one">routing이 빗나가도 버티도록 MoE를 학습해 후속 과제 성능을 높였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xin Teng,</span> <span class="author">Muxiao Li,</span> <span class="author">Hongyi Wen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.07207;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE는 routing이 완벽하지 않으면, 부하는 고르게 맞췄더라도 해당 입력을 충분히 배우지 못한 expert로 토큰이 갈 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DRMoET는 층별 expert를 지켜야 할 집단으로 본다. loss가 큰 expert의 비중을 높이는 분포를 갱신해 2순위 이하 경로도 튼튼하게 만든다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="560" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>103억 파라미터, 670억 토큰 학습에서 7개 과제 평균이 0.6625에서 0.6767로 올랐고, 보조 loss 없는 방식은 0.6431이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.30935/index.html">Estimating and Orthogonalizing Unknown Pre-training Gradients for Continual Fine-tuning of Large Language Models</a><br>알 수 없는 사전학습 gradient를 추정해 망각을 줄임</li>
+<li><a href="../2610.04753/index.html">More Value per Key: Asymmetric Sparse Attention for Faster LLM Decoding</a><br>key head를 value head보다 적게 두어 LLM 디코딩을 빠르게 했다</li>
+<li><a href="../2610.09092/index.html">MaRK: Markov-adapted Recurrent Kernels for Dynamic Operator Conditioning in State Space Models</a><br>조건에 따라 SSM의 점화식 자체를 조절</li>
+<li><a href="../2610.11317/index.html">DivMoE: Fine-Grained MoE Upcycling via Cross-Domain Expert Composition</a><br>분야별로 다르게 키운 전문가로 세분화 MoE upcycling</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

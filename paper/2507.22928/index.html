@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Does Chain of Thought Think? Mechanistic Interpretability of Chain-of-Thought Reasoning with Sparse Autoencoding | personal_study</title>
+<meta name="description" content="SAE와 patching으로 CoT가 내부 추론을 바꾸는지 확인">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>How Does Chain of Thought Think? Mechanistic Interpretability of Chain-of-Thought Reasoning with Sparse Autoencoding</h1>
+    <p class="one">SAE와 patching으로 CoT가 내부 추론을 바꾸는지 확인</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xi Chen,</span> <span class="author">Aske Plaat,</span> <span class="author">Niki van Stein</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2507.22928;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>chain-of-thought는 정확도를 높이지만, 써 놓은 생각이 실제 내부 추론을 반영하는지는 결론이 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Pythia-70M과 Pythia-2.8B가 GSM8K를 풀 때 SAE 특징을 뽑았다. CoT로 켜진 특징 일부를 CoT 없는 실행에 바꿔 넣어 답 확률 변화를 쟀다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="320" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>2.8B에서는 정답 log probability가 크게 올랐지만 70M에서는 안정된 효과가 없어 규모의 문턱이 보였다. 큰 모델은 CoT에서 활성이 더 희소하고 해석하기 좋았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.23845/index.html">Position: Use Sparse Autoencoders to Discover Unknowns</a><br>SAE는 모르는 개념을 발견하는 데 쓰라는 제안</li>
+<li><a href="../2507.08802/index.html">The Non-Linear Representation Dilemma: Is Causal Abstraction Enough for Mechanistic Interpretability?</a><br>직선 제약을 없애면 causal abstraction은 아무 알고리즘이나 맞출 수 있다</li>
+<li><a href="../2508.07208/index.html">What One Cannot, Two Can: Two-Layer Transformers Provably Represent Induction Heads on Any-Order Markov Chains</a><br>2층 transformer도 임의 차수 Markov chain의 induction head를 만들 수 있다</li>
+<li><a href="../2508.08211/index.html">SAEMark: Steering Personalized Multilingual LLM Watermarks with Sparse Autoencoders</a><br>모델을 건드리지 않고 출력을 골라 watermark를 심는다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

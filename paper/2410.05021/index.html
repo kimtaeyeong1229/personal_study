@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEPT: Decoupled Embeddings for Pre-training Language Models | personal_study</title>
+<meta name="description" content="embedding을 본체와 분리해 공통 어휘 없이 여러 데이터로 사전학습했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>DEPT: Decoupled Embeddings for Pre-training Language Models</h1>
+    <p class="one">embedding을 본체와 분리해 공통 어휘 없이 여러 데이터로 사전학습했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Alex Iacob,</span> <span class="author">Lorenzo Sani,</span> <span class="author">Meghdad Kurmanji,</span> <span class="author">William F. Shen,</span> <span class="author">Xinchi Qiu,</span> <span class="author">Dongqi Cai,</span> <span class="author">Yan Gao,</span> <span class="author">Nicholas D. Lane</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025 Oral</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.05021;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>분야와 언어가 섞인 말뭉치로 학습하면 비용이 크고, 데이터 사이의 차이 때문에 서로 방해가 생긴다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DEPT는 데이터별 embedding을 transformer 본체에서 떼어 놓고 본체는 여러 원천에 함께 학습한다. 원천마다 맞춤 어휘를 쓸 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="901" height="410" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>평균 perplexity를 최대 20% 개선했다. 10억 급 모델의 federated 사전학습에서 통신 비용을 자릿수 단위로, embedding 메모리를 4~5x 줄였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.03292/index.html">Demystifying the Token Dynamics of Deep Selective State Space Models</a><br>Mamba 안에서 token이 0이나 무한으로 가는 현상을 분석했다</li>
+<li><a href="../2410.03810/index.html">Exploring the Limitations of Mamba in COPY and CoT Reasoning</a><br>Mamba는 입력 복사와 CoT 추론에서 언제 이득이 없는지 분석</li>
+<li><a href="../2410.05076/index.html">TidalDecode: Fast and Accurate LLM Decoding with Position Persistent Sparse Attention</a><br>일부 층에서만 토큰을 골라 sparse attention 디코딩을 빠르게 했다</li>
+<li><a href="../2410.05454/index.html">Meta-Dynamical State Space Models for Integrative Neural Data Analysis</a><br>여러 신경 기록이 공유하는 동역학의 가족을 meta 학습했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invariant Tokenization of Crystalline Materials for Language Model Enabled Generation | personal_study</title>
+<meta name="description" content="결정 구조를 하나의 고유한 문자열로 바꾸는 Mat2Seq를 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Invariant Tokenization of Crystalline Materials for Language Model Enabled Generation</h1>
+    <p class="one">결정 구조를 하나의 고유한 문자열로 바꾸는 Mat2Seq를 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Keqiang Yan,</span> <span class="author">Xiner Li,</span> <span class="author">Hongyi Ling,</span> <span class="author">Kenna Ashen,</span> <span class="author">Carl Edwards,</span> <span class="author">Raymundo Arróyave,</span> <span class="author">Marinka Zitnik,</span> <span class="author">Heng Ji</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2503.00152;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델로 결정 재료를 생성하려면 3차원 구조를 1차원 순서로 바꿔야 한다. 기존의 CIF 파일 방식은 같은 결정이 여러 표현을 가질 수 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Mat2Seq는 회전, 이동, 주기 반복을 다르게 적은 같은 결정이 항상 같은 순서열이 되도록 변환한다. 이 불변성은 증명할 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="502" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>저자들은 언어 모델에 Mat2Seq를 쓰면 이전 방법들과 비교해 결정 구조 생성에서 유망한 성능이 나온다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.19363/index.html">DataMan: Data Manager for Pre-training Large Language Models</a><br>LLM이 정한 품질 기준으로 사전학습 데이터를 고르는 모델</li>
+<li><a href="../2502.20766/index.html">FlexPrefill: A Context-Aware Sparse Attention Mechanism for Efficient Long-Sequence Inference</a><br>입력과 head마다 희소 attention 패턴을 바꿔 긴 입력을 가속</li>
+<li><a href="../2503.02502/index.html">LADM: Long-context Training Data Selection with Attention-based Dependency Measurement for LLMs</a><br>attention으로 문맥 의존을 재어 긴 문맥용 학습 데이터를 골랐다</li>
+<li><a href="../2503.03499/index.html">State-offset Tuning: State-based Parameter-Efficient Fine-Tuning for State Space Models</a><br>SSM의 상태를 직접 조정하는 파라미터 효율 학습법을 제안했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

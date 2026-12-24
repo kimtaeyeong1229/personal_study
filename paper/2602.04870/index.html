@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Head LatentMoE and Head Parallel: Communication-Efficient and Deterministic MoE Parallelism | personal_study</title>
+<meta name="description" content="expert 수가 늘어도 통신 비용이 일정한 MoE 병렬 학습 구조를 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Multi-Head LatentMoE and Head Parallel: Communication-Efficient and Deterministic MoE Parallelism</h1>
+    <p class="one">expert 수가 늘어도 통신 비용이 일정한 MoE 병렬 학습 구조를 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chenwei Cui,</span> <span class="author">Rockwell Jackson,</span> <span class="author">Benjamin Joseph Herrera,</span> <span class="author">Ana María Tárano,</span> <span class="author">Hannah Kerner</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.04870;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE를 expert parallel로 분산 학습하면 켜는 expert 수에 비례해 통신이 늘고, 부하가 불균형하며, 데이터에 따라 통신이 달라진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Multi-Head LatentMoE라는 구조와 head 단위로 나누는 Head Parallel을 제안했다. 통신 비용이 일정하고 통신량이 완전히 균등하며 예측 가능하다. 입출력을 고려한 routing과 계산으로 가속했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="392" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>expert parallel MoE와 같은 성능에서 학습이 최대 1.61배 빨랐다. 분할을 두 배 잘게 하면 성능이 더 높고 1.11배 빨랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.04711/index.html">Addressing Corpus Knowledge Poisoning Attacks on RAG Using Sparse Attention</a><br>검색된 문서끼리 attention을 끊어 RAG 오염 공격을 막았다</li>
+<li><a href="../2602.04774/index.html">Theory of Optimal Learning Rate Schedules and Scaling Laws for a Random Feature Model</a><br>풀 수 있는 모델로 최적 학습률 일정과 규모 법칙을 유도</li>
+<li><a href="../2602.05230/index.html">ZeroS: Zero‑Sum Linear Attention for Efficient Transformers</a><br>linear attention에 음수 가중치를 허용해 softmax에 맞먹는 성능을 냈다</li>
+<li><a href="../2602.05711/index.html">OmniMoE: An Efficient MoE by Orchestrating Atomic Experts at Scale</a><br>아주 잘게 나눈 expert를 빠르게 돌리는 MoE를 설계했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Near-Optimal Online Deployment and Routing for Streaming LLMs | personal_study</title>
+<meta name="description" content="동시에 띄울 LLM을 고르고 질문을 보내는 온라인 알고리즘을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Near-Optimal Online Deployment and Routing for Streaming LLMs</h1>
+    <p class="one">동시에 띄울 LLM을 고르고 질문을 보내는 온라인 알고리즘을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Shaoang Li,</span> <span class="author">Jian Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.17254;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모델은 계속 새로 나오고 낡아 가는데, 동시에 띄울 수 있는 수와 질문당 비용은 제한돼 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>StageRoute는 정해진 점검 시점마다 낙관적인 보상 추정과 비용 추정으로 띄울 모델을 고르고, 질문마다 예산과 처리량 제약 아래에서 bandit 방식으로 보낸다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="446" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>regret(최선과의 누적 차이)의 상한과 그에 맞는 하한을 증명해 거의 최적임을 보였고, 실험에서도 예산이 빠듯할 때 강한 기준을 잘 따라갔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.12860/index.html">QFFT, Question-Free Fine-Tuning for Adaptive Reasoning</a><br>질문을 빼고 긴 추론 답만으로 학습해 평소엔 짧게 생각하게 했다</li>
+<li><a href="../2506.15707/index.html">Every Rollout Counts: Optimal Resource Allocation for Efficient Test-Time Scaling</a><br>추론 탐색의 rollout 예산을 풀이 방향 단위로 나눠 정확도를 높였다</li>
+<li><a href="../2506.17670/index.html">Online Multi-LLM Selection via Contextual Bandits Under Unstructured Context Evolution</a><br>대화가 이어지며 프롬프트가 바뀌는 상황의 LLM 선택 bandit</li>
+<li><a href="../2506.18896/index.html">ReasonFlux-PRM: Trajectory-Aware PRMs for Long Chain-of-Thought Reasoning in LLMs</a><br>긴 사고 과정과 답을 함께 평가하는 process reward model</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Modeling Makes a Better Planner: Dual Preference Optimization for Embodied Task Planning | personal_study</title>
+<meta name="description" content="다음 상태 예측도 함께 선호 학습해 로봇 작업 계획을 개선했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>World Modeling Makes a Better Planner: Dual Preference Optimization for Embodied Task Planning</h1>
+    <p class="one">다음 상태 예측도 함께 선호 학습해 로봇 작업 계획을 개선했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Siyin Wang,</span> <span class="author">Zhaoye Fei,</span> <span class="author">Qinyuan Cheng,</span> <span class="author">Shiduo Zhang,</span> <span class="author">Panpan Cai,</span> <span class="author">Jinlan Fu,</span> <span class="author">Xipeng Qiu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2503.10480;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>시각 언어 모델의 작업 계획은 작업 간 선후 제약과 효율에서 약했다. 행동 선택만 최적화하거나 추론 때만 world model을 썼다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>D2PO는 상태 예측과 행동 선택을 선호 학습으로 함께 최적화한다. 궤적과 단계별 선호 데이터는 tree search의 시행착오로 사람 주석 없이 모은다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="641" height="895" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>VoTa-Bench에서 Qwen2-VL, LLaVA-1.6, LLaMA-3.2에 적용해 기존 방법과 GPT-4o보다 성공률이 높고 실행 경로도 효율적이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2503.09501/index.html">ReMA: Learning to Meta-Think for LLMs with Multi-agent Reinforcement Learning</a><br>생각을 감독하는 agent와 푸는 agent를 나눠 강화학습했다</li>
+<li><a href="../2503.10093/index.html">Efficient Safety Alignment of Large Language Models via Preference Re-ranking and Representation-based Reward Modeling</a><br>분포는 비슷하다는 가정으로 online sampling을 재정렬로 바꿨다</li>
+<li><a href="../2503.11751/index.html">reWordBench: Benchmarking and Improving the Robustness of Reward Models with Transformed Inputs</a><br>뜻을 유지한 작은 입력 변형에도 reward model은 크게 흔들린다</li>
+<li><a href="../2503.15477/index.html">What Makes a Reward Model a Good Teacher? An Optimization Perspective</a><br>reward model은 정확해도 점수 분산이 작으면 나쁜 스승이 된다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

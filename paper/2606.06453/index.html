@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vortex: Efficient and Programmable Sparse Attention Serving | personal_study</title>
+<meta name="description" content="희소 attention을 쉽게 작성하고 실제 서빙에 올리는 시스템 Vortex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Vortex: Efficient and Programmable Sparse Attention Serving</h1>
+    <p class="one">희소 attention을 쉽게 작성하고 실제 서빙에 올리는 시스템 Vortex</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhuoming Chen,</span> <span class="author">Xinrui Zhong,</span> <span class="author">Qilong Feng,</span> <span class="author">Ranajoy Sadhukhan,</span> <span class="author">Yang Zhou,</span> <span class="author">Michael Qizhe Shieh,</span> <span class="author">Zhihao Jia,</span> <span class="author">Beidi Chen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.06453;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>긴 생성에는 일부만 골라 보는 희소 attention이 중요해지지만, 새 알고리즘을 큰 규모로 배포해 평가하려면 공이 많이 든다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Python에 내장한 언어와 페이지 단위 텐서 표현으로 다양한 희소 attention을 적는다. 실행부는 최신 LLM 서빙 소프트웨어에 밀착해 붙여, 이론상의 이득이 실제 처리량으로 이어지게 했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="599" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>AI 에이전트가 만든 최고 알고리즘은 정확도를 지키며 전체 attention보다 처리량이 최대 3.46배였다. GLM-4.7-Flash에서는 최대 4.7배, MiniMax-M2.7에서는 1.37배였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.04980/index.html">AlphaQ: Calibration-Free Bit Allocation for Mixture-of-Experts Quantization</a><br>보정 데이터 없이 가중치 모양만 보고 전문가별 비트를 배분</li>
+<li><a href="../2606.05538/index.html">Less is MoE: Trimming Experts in Domain-Specialist Language Models</a><br>expert를 통째로 버리지 않고 FFN 내부 차원을 골라 MoE를 압축했다</li>
+<li><a href="../2606.06888/index.html">Data-Constrained Language Model Pretraining: Improved Regularization and Scaling Laws</a><br>데이터를 반복 학습하는 상황의 규제 기법과 규모 법칙</li>
+<li><a href="../2606.07616/index.html">Item Response Scaling Laws: A Measurement Theory Approach for Efficient and Generalizable Neural Scaling Estimation</a><br>문항반응이론으로 적은 문제만으로 규모 법칙을 추정</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

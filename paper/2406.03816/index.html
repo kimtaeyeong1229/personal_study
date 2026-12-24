@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReST-MCTS*: LLM Self-Training via Process Reward Guided Tree Search | personal_study</title>
+<meta name="description" content="트리 탐색으로 풀이 단계마다 점수를 추정해 자기 학습">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>ReST-MCTS*: LLM Self-Training via Process Reward Guided Tree Search</h1>
+    <p class="one">트리 탐색으로 풀이 단계마다 점수를 추정해 자기 학습</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Dan Zhang,</span> <span class="author">Sining Zhoubian,</span> <span class="author">Ziniu Hu,</span> <span class="author">Yisong Yue,</span> <span class="author">Yuxiao Dong,</span> <span class="author">Jie Tang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.03816;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 자기 학습은 보통 최종 답이 맞은 풀이만 골라 쓰는데, 중간 추론이 틀린 것도 섞여 데이터 질이 낮았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ReST-MCTS*는 정답만 주어진 상태에서 트리 탐색으로, 각 단계가 정답에 이를 확률을 추정해 단계 점수로 삼는다. 사람이 단계를 채점할 필요가 없다. 이 점수로 보상 모델을 다듬고, 좋은 풀이를 골라 정책 모델을 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="558" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>같은 탐색 예산에서 Best-of-N, Tree-of-Thought보다 정확했고, 세 언어 모델을 여러 차례 개선하며 다른 자기 학습 방법을 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.02900/index.html">Scaling Laws for Reward Model Overoptimization in Direct Alignment Algorithms</a><br>DPO 계열도 보상 과최적화를 겪는다는 대규모 실험</li>
+<li><a href="../2406.03363/index.html">LLM-based Rewriting of Inappropriate Argumentation using Reinforcement Learning from Machine Feedback</a><br>온라인 토론의 부적절한 주장을 RL로 다시 쓰기</li>
+<li><a href="../2406.04854/index.html">Uncertainty Aware Learning for Language Model Alignment</a><br>어려운 샘플의 불확실성을 반영하는 정렬 학습 UAL</li>
+<li><a href="../2406.05882/index.html">Distributional Preference Alignment of LLMs via Optimal Transport</a><br>좋은 답과 나쁜 답의 보상 분포를 통째로 벌리는 AOT</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

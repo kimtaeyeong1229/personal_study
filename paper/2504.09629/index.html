@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantization Error Propagation: Revisiting Layer-Wise Post-Training Quantization | personal_study</title>
+<meta name="description" content="층을 따라 쌓이는 양자화 오차를 전달해 보정하는 QEP를 제안했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Quantization Error Propagation: Revisiting Layer-Wise Post-Training Quantization</h1>
+    <p class="one">층을 따라 쌓이는 양자화 오차를 전달해 보정하는 QEP를 제안했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yamato Arai,</span> <span class="author">Yuma Ichikawa</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2504.09629;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>재학습 없이 층별로 LLM을 압축하는 양자화는 간단하지만 발전이 정체됐다. 특히 비트 수가 아주 낮으면 오차가 층을 거치며 커져 성능이 크게 떨어진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Quantization Error Propagation(QEP)은 앞 층에서 생긴 오차를 명시적으로 다음 층에 전달하고 누적분을 보상한다. 전달 강도를 조절할 수 있어 과적합을 막고 계산 비용도 맞출 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="491" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 LLM에서 기존 방법보다 정확도가 훨씬 높았고, 비트 수가 극히 낮을 때 차이가 가장 컸다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2504.06020/index.html">Information-Theoretic Reward Decomposition for Generalizable RLHF</a><br>보상을 답만으로 정해지는 몫과 질문에 달린 몫으로 나눠 학습했다</li>
+<li><a href="../2504.08600/index.html">SQL-R1: Training Natural Language to SQL Reasoning Model By Reinforcement Learning</a><br>RL로 자연어를 SQL로 바꾸는 추론 모델 SQL-R1을 만들었다</li>
+<li><a href="../2504.09696/index.html">GRPO-LEAD: A Difficulty-Aware Reinforcement Learning Approach for Concise Mathematical Reasoning in Language Models</a><br>길이, 오답, 난이도를 반영해 GRPO를 고친 GRPO-LEAD</li>
+<li><a href="../2504.09802/index.html">Enhancing Reasoning Abilities of Small LLMs with Cognitive Alignment</a><br>작은 모델의 능력에 맞게 추론 과정을 다듬어 가르쳤다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

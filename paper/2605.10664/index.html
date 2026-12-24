@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt–Activation Duality: Improving Activation Steering via Attention-Level Interventions | personal_study</title>
+<meta name="description" content="시스템 프롬프트의 attention 기여를 신호로 써서 긴 대화에서도 조향을 유지한다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Prompt–Activation Duality: Improving Activation Steering via Attention-Level Interventions</h1>
+    <p class="one">시스템 프롬프트의 attention 기여를 신호로 써서 긴 대화에서도 조향을 유지한다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Diancheng Kang,</span> <span class="author">Zheyuan Liu,</span> <span class="author">Ningshan Ma,</span> <span class="author">Yue Huang,</span> <span class="author">Zhaoxuan Tan,</span> <span class="author">Meng Jiang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.10664;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>일반적인 residual stream 조향은 여러 차례 대화에서 무너질 수 있다. 조향된 토큰 상태가 KV cache에 저장돼 반복 사용되면서 왜곡이 쌓인다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>GCAD는 self-attention에서 시스템 프롬프트가 보태는 부분을 뽑아 조향 신호로 삼고, 토큰마다 적용할지 문을 두어 조절한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="476" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>주요 다회 대화 벤치마크에서 일관성 변화가 -18.6에서 -1.9로 좋아졌고, 10번째 차례의 성격 표현 점수는 78.0에서 93.1로 올랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.06458/index.html">Invariant Features in Language Models: Geometric Characterization and Model Attribution</a><br>바꿔 말해도 변하지 않는 의미 표현의 기하 구조를 분석했다</li>
+<li><a href="../2605.09438/index.html">fmxcoders: Factorized Masked Crosscoders for Cross-Layer Feature Discovery</a><br>여러 layer에 걸친 feature를 제대로 잡는 crosscoder를 만들었다</li>
+<li><a href="../2605.11920/index.html">Domain Restriction via Multi SAE Layer Transitions</a><br>층 사이의 SAE 표현 변화로 분야를 벗어난 입력을 가려낸다</li>
+<li><a href="../2605.12639/index.html">OceanCBM: A Concept Bottleneck Model for Mechanistic Interpretability in Ocean Forecasting</a><br>물리 개념을 중간에 거치는 모델로 해양 열량을 해석 가능하게 예측했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

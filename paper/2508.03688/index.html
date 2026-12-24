@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning quadratic neural networks in high dimensions: SGD dynamics and scaling laws | personal_study</title>
+<meta name="description" content="2차 활성 함수 신경망의 SGD 학습 과정과 scaling law를 분석했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Learning quadratic neural networks in high dimensions: SGD dynamics and scaling laws</h1>
+    <p class="one">2차 활성 함수 신경망의 SGD 학습 과정과 scaling law를 분석했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Gérard Ben Arous,</span> <span class="author">Murat A. Erdogdu,</span> <span class="author">Nuri Mert Vural,</span> <span class="author">Denny Wu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2508.03688;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>저자들은 고차원에서 신경망을 gradient로 학습할 때 필요한 시간과 표본이 얼마인지 정확히 알고자 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>2차 활성 함수를 쓰는 2층 신경망을 대상으로, 방향별 중요도가 거듭제곱으로 줄어든다고 가정했다. 무한 표본 극한과 유한 표본 학습의 SGD 움직임을 행렬 Riccati 방정식으로 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="404" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>예측 위험이 학습 시간, 표본 수, 모델 폭에 거듭제곱으로 의존하는 scaling law를 유도하고 수렴 보장을 증명했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2508.01625/index.html">EAC-MoE: Expert-Selection Aware Compressor for Mixture-of-Experts Large Language Models</a><br>전문가 선택을 보정하는 양자화와 가지치기로 MoE를 압축했다</li>
+<li><a href="../2508.02322/index.html">CAMERA: Multi-Matrix Joint Compression for MoE Models via Micro-Expert Redundancy Analysis</a><br>행렬에 걸친 micro-expert 단위로 MoE를 압축</li>
+<li><a href="../2508.05257/index.html">MoBE: Mixture-of-Basis-Experts for Compressing MoE-based LLMs</a><br>전문가들이 기저 행렬을 공유하게 해 거대 MoE를 작게 만들었다</li>
+<li><a href="../2508.06601/index.html">Deep Ignorance: Filtering Pretraining Data Builds Tamper-Resistant Safeguards into Open-Weight LLMs</a><br>위험 주제를 학습 데이터에서 빼 변조에 강한 공개 모델 만들기</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

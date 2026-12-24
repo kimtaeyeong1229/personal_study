@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harder Task Needs More Experts: Dynamic Routing in MoE Models | personal_study</title>
+<meta name="description" content="입력이 어려울수록 전문가를 더 많이 켜는 MoE routing을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Harder Task Needs More Experts: Dynamic Routing in MoE Models</h1>
+    <p class="one">입력이 어려울수록 전문가를 더 많이 켜는 MoE routing을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">ACL 2024;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>기존 MoE는 쉬운 입력이든 어려운 입력이든 정해진 수의 전문가를 켠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>전문가 선택의 확신도를 보고 입력마다 켜는 수를 정한다. 확신이 낮은 복잡한 작업에는 더 많이, 쉬운 작업에는 적게 배정한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="349" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Top2 routing보다 파라미터를 90% 미만만 켜고도 평균 0.7% 나았다. 복잡한 추론 과제인 BBH에 전문가를 더 보냈고, 층마다 필요한 수도 달랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2024.acl-long.106/index.html">LoRAMoE: Alleviating World Knowledge Forgetting in Large Language Models via MoE-Style Plugin</a><br>LoRA 여러 개를 router로 묶어 파인튜닝 때 세상 지식을 잊는 문제를 줄였다</li>
+<li><a href="../acl-2024.acl-long.385/index.html">Dialogue Summarization with Mixture of Experts based on Large Language Models</a><br>역할별로 전문가를 고르고 결과를 합치는 LLM 방식으로 대화를 요약했다</li>
+<li><a href="../acl-2024.acl-long.95/index.html">An Effective Pronunciation Assessment Approach Leveraging Hierarchical Transformers and Pre-training Strategies</a><br>말소리 단위의 계층을 반영한 모델로 외국어 발음 점수를 매겼다</li>
+<li><a href="../acl-2024.emnlp-main.50/index.html">Integrating Plutchik’s Theory with Mixture of Experts for Enhancing Emotion Classification</a><br>Plutchik의 감정 바퀴 이론에 따른 라벨과 MoE로 감정 분류를 개선했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

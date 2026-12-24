@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAK-UCB: Diversity-Aware Prompt Routing for LLMs and Generative Models | personal_study</title>
+<meta name="description" content="생성 결과의 다양성까지 고려해 모델을 고르는 bandit 방법">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>DAK-UCB: Diversity-Aware Prompt Routing for LLMs and Generative Models</h1>
+    <p class="one">생성 결과의 다양성까지 고려해 모델을 고르는 bandit 방법</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Donya Jafari,</span> <span class="author">Farzan Farnia</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.23140;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>질문에 맞는 생성 모델을 고르는 기존 방법은 질문을 얼마나 잘 따랐는지만 점수로 봤다. 그래서 결과가 다양하지 않은 문제를 놓칠 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DAK-UCB는 contextual bandit(상황을 보고 선택지를 고르며 배우는 방법)이다. 이전에 생성한 질문과 결과 쌍들로 질문별 다양성 점수를 계산해, 충실도와 함께 모델 선택에 반영한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="890" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>이어지는 질문들에서 생성 충실도를 유지하면서 다양성을 높이는 모델 선택을 해냈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.14251/index.html">Mitigating Overthinking in Large Reasoning Language Models via Reasoning Path Deviation Monitoring</a><br>헷갈리는 전환 토큰이 잦아지면 추론을 멈추는 방법</li>
+<li><a href="../2603.17310/index.html">InfoDensity: Rewarding Information-Dense Traces for Efficient Reasoning</a><br>불확실성이 빨리 낮아지는 알찬 풀이에 보상을 줬다</li>
+<li><a href="../2604.05355/index.html">ETR: Entropy Trend Reward for Efficient Chain-of-Thought Reasoning</a><br>불확실성이 점점 줄어드는 흐름에 보상을 줘 풀이를 짧게 했다</li>
+<li><a href="../2604.06787/index.html">When Is Thinking Enough? Early Exit via Sufficiency Assessment for Efficient Reasoning</a><br>지금까지의 생각으로 답할 수 있는지 스스로 점검해 일찍 끝낸다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

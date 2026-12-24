@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direct Preference Optimization for Neural Machine Translation with Minimum Bayes Risk Decoding | personal_study</title>
+<meta name="description" content="DPO로 튜닝해 추가 계산 없이 MBR decoding의 번역 품질을 얻었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Direct Preference Optimization for Neural Machine Translation with Minimum Bayes Risk Decoding</h1>
+    <p class="one">DPO로 튜닝해 추가 계산 없이 MBR decoding의 번역 품질을 얻었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Guangyu Yang,</span> <span class="author">Jinghong Chen,</span> <span class="author">Weizhe Lin,</span> <span class="author">Bill Byrne</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NAACL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2311.08380;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MBR decoding은 후보를 여럿 만들어 서로 비교해 고르는 방식이다. 번역은 좋아지지만 계산 비용이 크다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DPO로 다국어 LLM을 fine-tuning해, 추론 때 MBR을 쓰지 않아도 그 이득이 나오게 한다. 필요한 것은 작은 단일 언어 데이터뿐이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="606" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 기계번역 시험 세트에서 DPO를 쓰지 않은 모델보다 성능이 크게 좋아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2311.06899/index.html">Flames: Benchmarking Value Alignment of LLMs in Chinese</a><br>중국적 가치까지 넣은 어려운 정렬 벤치마크 Flames</li>
+<li><a href="../2311.08089/index.html">Improving In-context Learning of Multilingual Generative Language Models with Cross-lingual Alignment</a><br>번역 문장 쌍으로 언어 사이를 맞춰 다국어 능력을 높였다</li>
+<li><a href="../2311.08711/index.html">PLUG: Leveraging Pivot Language in Cross-Lingual Instruction Tuning</a><br>영어로 지시를 먼저 처리한 뒤 목표 언어로 답하게 했다</li>
+<li><a href="../2311.08788/index.html">X-Eval: Generalizable Multi-aspect Text Evaluation via Augmented Instruction Tuning with Auxiliary Evaluation Aspects</a><br>학습 때 없던 평가 항목까지 채점하는 글 평가 모델 X-Eval</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

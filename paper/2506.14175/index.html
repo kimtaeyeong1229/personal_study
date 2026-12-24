@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRAM: A Generative Foundation Reward Model for Reward Generalization | personal_study</title>
+<meta name="description" content="라벨 없는 데이터로 먼저 배운 생성형 보상 모델 GRAM">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>GRAM: A Generative Foundation Reward Model for Reward Generalization</h1>
+    <p class="one">라벨 없는 데이터로 먼저 배운 생성형 보상 모델 GRAM</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chenglong Wang,</span> <span class="author">Yang Gan,</span> <span class="author">Yifu Huo,</span> <span class="author">Yongyu Mu,</span> <span class="author">Qiaozhi He,</span> <span class="author">Murun Yang,</span> <span class="author">Bei Li,</span> <span class="author">Tong Xiao</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.14175;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>보상 모델은 보통 판별 모델로, 사람이 라벨을 붙인 선호 데이터만 써서 학습한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>생성 모델을 바탕으로 대규모 비지도 학습을 먼저 하고 지도 학습으로 미세조정한다. label smoothing을 쓰면 정규화된 쌍별 순위 손실을 최적화하는 셈임을 보여, 생성과 판별 방식을 하나로 이었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="1089" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>답 순위 매기기, RLHF, 과제 적응에서 잘 일반화했고 여러 강한 비교 모델보다 크게 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.12704/index.html">Flexible Realignment of Language Models</a><br>학습과 추론 때 정렬 강도를 조절하는 재정렬 틀</li>
+<li><a href="../2506.13284/index.html">AceReason-Nemotron 1.1: Advancing Math and Code Reasoning through SFT and RL Synergy</a><br>SFT 데이터를 늘리고 RL의 temperature를 맞춰 추론 모델을 키웠다</li>
+<li><a href="../2506.14245/index.html">Reinforcement Learning with Verifiable Rewards Implicitly Incentivizes Correct Reasoning in Base LLMs</a><br>RLVR이 정답 보상만으로도 올바른 추론을 유도함을 보였다</li>
+<li><a href="../2506.14574/index.html">TGDPO: Harnessing Token-Level Reward Guidance for Enhancing Direct Preference Optimization</a><br>토큰 단위 보상 안내를 DPO에 넣은 TGDPO</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

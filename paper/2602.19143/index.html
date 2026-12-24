@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incremental Learning of Sparse Attention Patterns in Transformers | personal_study</title>
+<meta name="description" content="Transformer가 sparse attention 패턴을 한 단계씩 배우는 과정을 분석했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Incremental Learning of Sparse Attention Patterns in Transformers</h1>
+    <p class="one">Transformer가 sparse attention 패턴을 한 단계씩 배우는 과정을 분석했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Oğuz Kaan Yüksel,</span> <span class="author">Rodrigo Alvarez Lucendo,</span> <span class="author">Nicolas Flammarion</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.19143;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>과거 여러 위치의 정보를 써야 하는 과제에서 attention 구조와 head의 전문화가 어떻게 생기는지 설명이 필요했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>위치마다 중요도가 다른 고차 Markov chain을 단순한 Transformer에 학습시키고, 이 동역학을 단순화한 미분방정식으로 모델링했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="636" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>정해진 커리큘럼 없이 단계적으로 배웠다. 처음에는 모든 head가 가장 중요한 위치에 몰리다가, 이후 서로 다른 패턴을 나눠 맡는 협력 단계로 넘어갔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.17038/index.html">Phase-Aware Mixture of Experts for Agentic Reinforcement Learning</a><br>작업 단계별로 같은 expert에 맡기는 MoE를 agent 강화학습에 썼다</li>
+<li><a href="../2602.17835/index.html">Influence-Preserving Proxies for Gradient-Based Data Selection in LLM FineTuning</a><br>대상 모델에서 직접 만든 대리 모델로 학습 데이터 선별</li>
+<li><a href="../2602.19241/index.html">Scaling Laws for Precision in High-Dimensional Linear Regression</a><br>저정밀 학습의 scaling law를 선형 회귀로 이론화했다</li>
+<li><a href="../2602.21204/index.html">Test-Time Training with KV Binding Is Secretly Linear Attention</a><br>KV binding을 쓰는 test-time training이 사실 linear attention임을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

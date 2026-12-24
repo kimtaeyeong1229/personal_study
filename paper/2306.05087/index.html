@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PandaLM: An Automatic Evaluation Benchmark for LLM Instruction Tuning Optimization | personal_study</title>
+<meta name="description" content="어느 LLM의 답이 나은지 판정하는 심판 모델 PandaLM">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>PandaLM: An Automatic Evaluation Benchmark for LLM Instruction Tuning Optimization</h1>
+    <p class="one">어느 LLM의 답이 나은지 판정하는 심판 모델 PandaLM</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yidong Wang,</span> <span class="author">Zhuohao Yu,</span> <span class="author">Zhengran Zeng,</span> <span class="author">Linyi Yang,</span> <span class="author">Cunxiang Wang,</span> <span class="author">Hao Chen,</span> <span class="author">Chaoya Jiang,</span> <span class="author">Rui Xie</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2306.05087;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>지시 학습은 하이퍼파라미터를 고르기 어렵고 결과 평가도 까다롭다. 정확하고 믿을 만하면서 데이터가 새지 않는 자동 평가 기준이 필요했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>여러 LLM의 답 중 더 나은 것을 가려내는 PandaLM을 학습했다. 정답 여부뿐 아니라 간결함, 명료함, 지시 준수, 충실함, 격식도 본다. 검증을 위해 사람이 쓴 문맥에 사람 선호 라벨을 단 시험 데이터를 모았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="412" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>PandaLM-7B는 F1 점수 기준 GPT-3.5 평가 능력의 93.75%, GPT-4의 88.28%를 냈다. 이것으로 조정한 모델은 Alpaca 기본 설정보다 크게 좋아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2306.00317/index.html">FlexRound: Learnable Rounding based on Element-wise Division for Post-Training Quantization</a><br>덧셈 대신 원소별 나눗셈으로 반올림을 학습하는 양자화 FlexRound</li>
+<li><a href="../2306.04751/index.html">How Far Can Camels Go? Exploring the State of Instruction Tuning on Open Resources</a><br>공개 지시 학습 데이터들이 실제로 어떤 능력을 키우는지 체계적으로 비교</li>
+<li><a href="../2306.07052/index.html">Gradient Ascent Post-training Enhances Language Model Generalization</a><br>gradient ascent를 몇 걸음 했더니 작은 모델의 일반화가 좋아졌다</li>
+<li><a href="../2306.07929/index.html">Large Language Models Are Semi-Parametric Reinforcement Learning Agents</a><br>경험 기억을 쌓아 fine-tuning 없이 성장하는 LLM 에이전트</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

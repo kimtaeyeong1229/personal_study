@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compiling Activation Steering into Weights via Null-Space Constraints for Stealthy Backdoors | personal_study</title>
+<meta name="description" content="activation steering 방향을 가중치에 심는 은밀한 backdoor 분석">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Compiling Activation Steering into Weights via Null-Space Constraints for Stealthy Backdoors</h1>
+    <p class="one">activation steering 방향을 가중치에 심는 은밀한 backdoor 분석</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Rui Yin,</span> <span class="author">Tianxu Han,</span> <span class="author">Naen Xu,</span> <span class="author">Changjiang Li,</span> <span class="author">Ping He,</span> <span class="author">Chunyi Zhou,</span> <span class="author">Jun Wang,</span> <span class="author">Zhihui Fu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2604.12359;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>기존 가중치 편집 backdoor는 긍정 첫마디만 강제해, 모델이 몇 토큰 뒤 다시 거절로 돌아가기 쉬웠다. 배포되는 checkpoint의 공급망 위험을 보여 주는 문제다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>겉 토큰 대신 내부 표현을 목표로 삼아, 순응과 거절의 차이를 담은 steering vector를 trigger가 있을 때만 작동하는 가중치 수정으로 바꾼다. null-space 제약으로 평소 입력에서는 잠들게 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="691" height="1082" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 안전 정렬 LLM에서 trigger 공격 성공률이 높으면서 평소의 안전성과 유용성은 유지됐다. 저자들의 결과는 표준 평가만으로는 이런 위험을 놓칠 수 있음을 시사한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.30002/index.html">Tracking Equivalent Mechanistic Interpretations Across Neural Networks</a><br>두 모델이 같은 해석을 공유하는지 해석을 적지 않고 판정한다</li>
+<li><a href="../2604.05724/index.html">Beyond Semantics: Disentangling Information Scope in Sparse Autoencoders for CLIP</a><br>CLIP의 SAE 특징이 좁게 보는지 넓게 보는지 재는 지표를 만들었다</li>
+<li><a href="../2604.14477/index.html">Seeing Through Circuits: Faithful Mechanistic Interpretability for Vision Transformers</a><br>Vision Transformer에서 연결선 단위의 회로를 자동으로 찾았다</li>
+<li><a href="../2604.14925/index.html">Improving Sparse Autoencoder with Dynamic Attention</a><br>sparsemax 주의 메커니즘으로 켜질 특징 수를 스스로 정하는 SAE를 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

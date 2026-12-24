@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoBE: Mixture-of-Basis-Experts for Compressing MoE-based LLMs | personal_study</title>
+<meta name="description" content="전문가들이 기저 행렬을 공유하게 해 거대 MoE를 작게 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>MoBE: Mixture-of-Basis-Experts for Compressing MoE-based LLMs</h1>
+    <p class="one">전문가들이 기저 행렬을 공유하게 해 거대 MoE를 작게 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xiaodong Chen,</span> <span class="author">Mingming Ha,</span> <span class="author">Zhenzhong Lan,</span> <span class="author">Jing Zhang,</span> <span class="author">Jianguo Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2508.05257;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>큰 MoE LLM은 메모리를 많이 요구한다. 기존 압축법은 조금만 줄여도 정확도가 상대적으로 7~14% 떨어지곤 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MoBE는 전문가의 up, gate 행렬을 두 행렬의 곱으로 나눈다. 한쪽은 전문가마다 따로 두고, 큰 쪽은 같은 층이 공유하는 기저 행렬의 조합으로 표현한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="645" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen3-235B, DeepSeek-V3-0324, Kimi-K2-Instruct의 파라미터를 24%~30% 줄이고도 정확도 하락은 1%~2%였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2508.02322/index.html">CAMERA: Multi-Matrix Joint Compression for MoE Models via Micro-Expert Redundancy Analysis</a><br>행렬에 걸친 micro-expert 단위로 MoE를 압축</li>
+<li><a href="../2508.03688/index.html">Learning quadratic neural networks in high dimensions: SGD dynamics and scaling laws</a><br>2차 활성 함수 신경망의 SGD 학습 과정과 scaling law를 분석했다</li>
+<li><a href="../2508.06601/index.html">Deep Ignorance: Filtering Pretraining Data Builds Tamper-Resistant Safeguards into Open-Weight LLMs</a><br>위험 주제를 학습 데이터에서 빼 변조에 강한 공개 모델 만들기</li>
+<li><a href="../2508.07032/index.html">A Stage-Aware Mixture of Experts Framework for Neurodegenerative Disease Progression Modelling</a><br>병의 진행 단계에 따라 비중이 바뀌는 전문가로 퇴행 모델링</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

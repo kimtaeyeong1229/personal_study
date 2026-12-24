@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semi-LAR: Semi-supervised Contrastive Learning with Linear Attention for Removal of Nighttime Flares | personal_study</title>
+<meta name="description" content="짝 없는 사진도 활용해 야간 사진의 렌즈 플레어를 지웠다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Semi-LAR: Semi-supervised Contrastive Learning with Linear Attention for Removal of Nighttime Flares</h1>
+    <p class="one">짝 없는 사진도 활용해 야간 사진의 렌즈 플레어를 지웠다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xiyu Zhu,</span> <span class="author">Wei Wang,</span> <span class="author">Kui Jiang,</span> <span class="author">Zhengguo Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.18156;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>렌즈 플레어는 넓게 퍼지고 장면과 뒤섞여 지우기 어렵다. 기존 방법은 플레어가 있는 사진과 없는 사진의 짝이 대량으로 필요하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>정답 없는 사진은 모델이 만든 임시 정답으로 학습한다. 화질 평가로 좋은 임시 정답만 골라 점점 갱신하고, 플레어가 낀 입력과는 조각 단위로 표현이 멀어지게 하는 contrastive loss를 썼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="735" height="738" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 플레어 benchmark에서 어떤 복원 모델에 붙여도 성능과 안정성이 꾸준히 좋아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.17787/index.html">Revisiting the Adam-SGD Gap in LLM Pre-Training: The Role of Large Effective Learning Rates</a><br>큰 학습률을 버티게 하면 SGD도 LLM pretraining에서 Adam에 가까워졌다</li>
+<li><a href="../2605.18106/index.html">Symmetry-Compatible Principle for Optimizer Design: Embeddings, LM Heads, SwiGLU MLPs, and MoE Routers</a><br>가중치 종류의 대칭성에 맞춘 optimizer를 층별로 설계</li>
+<li><a href="../2605.19049/index.html">KVBuffer: IO-aware Serving for Linear Attention</a><br>최근 key와 value를 모아 두어 linear attention 서빙을 빠르게 했다</li>
+<li><a href="../2605.19781/index.html">From SGD to Muon: Adaptive Optimization via Schatten-p Norms</a><br>층마다 데이터를 보고 optimizer의 update 모양을 SGD와 Muon 사이에서 골랐다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diffusion Policy Policy Optimization | personal_study</title>
+<meta name="description" content="확산 정책도 policy gradient로 잘 미세조정된다는 것을 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Diffusion Policy Policy Optimization</h1>
+    <p class="one">확산 정책도 policy gradient로 잘 미세조정된다는 것을 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Allen Z. Ren,</span> <span class="author">Justin Lidard,</span> <span class="author">Lars L. Ankile,</span> <span class="author">Anthony Simeonov,</span> <span class="author">Pulkit Agrawal,</span> <span class="author">Anirudha Majumdar,</span> <span class="author">Benjamin Burchfiel,</span> <span class="author">Hongkai Dai</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2409.00588;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>policy gradient 강화학습은 널리 쓰이지만, 확산 정책에는 비효율적일 것이라고 추측돼 왔다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DPPO는 확산 정책을 연속 제어와 로봇 과제에서 policy gradient로 미세조정하는 틀과 요령을 정리한 것이다. 잘 되는 이유도 실험으로 살폈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="461" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>확산 정책용 다른 강화학습이나 다른 정책 형태의 미세조정보다 성능과 효율이 가장 좋았다. 탐색이 그럴듯한 행동 범위 안에서 이뤄졌고, 시뮬레이션에서 배운 정책이 실제 로봇의 긴 다단계 과제에 바로 통했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2407.12998/index.html">Surgical Robot Transformer (SRT): Imitation Learning for Surgical Tasks</a><br>상대 동작 표현으로 da Vinci 수술 로봇의 모방 학습을 성공시켰다</li>
+<li><a href="../2407.18911/index.html">HRP: Human affordances for Robotic Pre-training</a><br>사람 영상에서 뽑은 손, 물체, 접촉 단서로 로봇 시각 표현을 사전학습했다</li>
+<li><a href="../2409.03403/index.html">RoVi-Aug: Robot and Viewpoint Augmentation for Cross-Embodiment Robot Learning</a><br>생성 모델로 다른 로봇과 카메라 시점의 시연을 만들어 학습했다</li>
+<li><a href="../2409.05622/index.html">Forward KL Regularized Preference Optimization for Aligning Diffusion Policies</a><br>보상 함수 없이 선호 데이터로 확산 정책을 직접 맞췄다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

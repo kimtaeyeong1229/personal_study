@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReMax: A Simple, Effective, and Efficient Reinforcement Learning Method for Aligning Large Language Models | personal_study</title>
+<meta name="description" content="PPO 대신 REINFORCE 기반의 단순한 RLHF 방법 ReMax">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>ReMax: A Simple, Effective, and Efficient Reinforcement Learning Method for Aligning Large Language Models</h1>
+    <p class="one">PPO 대신 REINFORCE 기반의 단순한 RLHF 방법 ReMax</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ziniu Li,</span> <span class="author">Tian Xu,</span> <span class="author">Yushun Zhang,</span> <span class="author">Zhihang Lin,</span> <span class="author">Yang Yu,</span> <span class="author">Ruoyu Sun,</span> <span class="author">Zhi-Quan Luo</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2310.10505;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>RLHF에 흔히 쓰는 PPO는 LLM에는 지나치게 복잡해, hyperparameter 조정이 번거롭고 계산 부담이 크다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>RLHF는 시뮬레이션이 빠르고, 전이가 결정적이며, 보상이 문장 전체에 매겨진다는 점을 활용했다. ReMax는 value model을 따로 학습하지 않고 분산을 줄이는 새 기법을 더한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="732" height="414" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>7B 모델 학습에서 PPO보다 GPU 메모리를 약 46% 아꼈다. Mistral-7B에 적용해 AlpacaEval 승률 94.78%, MT-bench 7.739점을 냈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2310.07713/index.html">InstructRetro: Instruction Tuning post Retrieval-Augmented Pretraining</a><br>검색을 붙여 이어서 사전학습한 뒤 지시 학습한 Retro 48B</li>
+<li><a href="../2310.09520/index.html">Reward-Augmented Decoding: Efficient Controlled Text Generation With a Unidirectional Reward Model</a><br>작은 reward model로 생성 중에 토큰 확률을 조정하는 RAD</li>
+<li><a href="../2310.11523/index.html">Group Preference Optimization: Few-Shot Alignment of Large Language Models</a><br>적은 선호 데이터로 집단별 취향에 LLM을 맞추는 GPO</li>
+<li><a href="../2310.12344/index.html">LACMA: Language-Aligning Contrastive Learning with Meta-Actions for Embodied Instruction Following</a><br>지시문과 내부 상태를 대조 학습으로 맞추고 중간 단위 행동 추가</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

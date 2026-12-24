@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitigating Overthinking in Large Reasoning Language Models via Reasoning Path Deviation Monitoring | personal_study</title>
+<meta name="description" content="헷갈리는 전환 토큰이 잦아지면 추론을 멈추는 방법">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Mitigating Overthinking in Large Reasoning Language Models via Reasoning Path Deviation Monitoring</h1>
+    <p class="one">헷갈리는 전환 토큰이 잦아지면 추론을 멈추는 방법</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Weixin Guan,</span> <span class="author">Liang Li,</span> <span class="author">Jiapeng Liu,</span> <span class="author">Bing Li,</span> <span class="author">Peng Fu,</span> <span class="author">Chengyang Fang,</span> <span class="author">Xiaoshuai Hao,</span> <span class="author">Can Ma</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.14251;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론 모델의 과잉 사고는 비효율과 성능 저하를 부른다. 기존 조기 종료는 보조 모델 학습이 필요하거나, 중간 답을 자주 뽑아 느리거나, 너무 많이 잘라 냈다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>과잉 사고가 시작되면 올바른 경로에서 벗어나고, 이때 entropy가 높은 전환 토큰이 자주 나온다는 관찰에서 출발했다. 이 빈도를 경로 이탈 지표로 삼아 추론 과정 안에서 바로 감지해 끊는다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 종류와 크기의 모델, 여러 벤치마크에서 기존 조기 종료 방법들 가운데 일반 CoT 대비 성능 향상이 가장 컸다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.12372/index.html">Efficient Reasoning with Balanced Thinking</a><br>confidence를 보고 추론 방향을 조절해 과하거나 모자란 생각을 줄였다</li>
+<li><a href="../2603.12529/index.html">TERMINATOR: Learning Optimal Exit Points for Early Stopping in Chain-of-Thought Reasoning</a><br>답이 처음 나오는 지점을 배워 추론을 거기서 끊는다</li>
+<li><a href="../2603.17310/index.html">InfoDensity: Rewarding Information-Dense Traces for Efficient Reasoning</a><br>불확실성이 빨리 낮아지는 알찬 풀이에 보상을 줬다</li>
+<li><a href="../2603.23140/index.html">DAK-UCB: Diversity-Aware Prompt Routing for LLMs and Generative Models</a><br>생성 결과의 다양성까지 고려해 모델을 고르는 bandit 방법</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

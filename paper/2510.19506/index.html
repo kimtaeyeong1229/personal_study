@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lookahead Routing for Large Language Models | personal_study</title>
+<meta name="description" content="모델이 낼 답을 미리 내다보고 어느 LLM에 보낼지 정한다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Lookahead Routing for Large Language Models</h1>
+    <p class="one">모델이 낼 답을 미리 내다보고 어느 LLM에 보낼지 정한다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Canbin Huang,</span> <span class="author">Tianyuan Shi,</span> <span class="author">Yuhua Zhu,</span> <span class="author">Ruijun Chen,</span> <span class="author">Xiaojun Quan</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.19506;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>기존 LLM 라우터는 대개 입력 질문만 보고 분류한다. 답을 만들어 봐야 드러나는 의도나 미묘한 맥락을 놓쳐, 복잡하거나 모호한 질문에서 잘못 고를 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Lookahead는 각 모델이 낼 출력의 내부 표현(latent representation)을 예측해 모델 선택에 쓴다. 답 전체를 생성하지 않아도 된다. causal 언어모델과 masked 언어모델을 쓰는 두 방식으로 구현했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="376" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>지시 따르기, 수학, 코드 생성을 아우르는 벤치마크 7개에서 기존 최고 방법보다 평균 7.7% 나은 성능을 냈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.13918/index.html">Optimal Aggregation of LLM and PRM Signals for Efficient Test-Time Scaling</a><br>LLM과 PRM의 신호를 가중치로 합쳐 적은 계산으로 더 잘 고른다</li>
+<li><a href="../2510.19208/index.html">DiSRouter: Distributed Self-Routing for LLM Selections</a><br>중앙 라우터 없이 각 LLM이 직접 답할지 넘길지 정한다</li>
+<li><a href="../2510.19669/index.html">DiffAdapt: Difficulty-Adaptive Reasoning for Token-Efficient LLM Inference</a><br>문제 난이도를 읽어 추론 설정을 골라 토큰을 아꼈다</li>
+<li><a href="../2510.27419/index.html">DeepCompress: A Dual Reward Strategy for Dynamically Exploring and Compressing Reasoning Chains</a><br>쉬운 문제는 짧게, 어려운 문제는 길게 생각하도록 보상을 나눴다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

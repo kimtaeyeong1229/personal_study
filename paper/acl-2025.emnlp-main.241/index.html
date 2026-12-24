@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Co-Evolving LLMs and Embedding Models via Density-Guided Preference Optimization for Text Clustering | personal_study</title>
+<meta name="description" content="LLM과 임베딩 모델이 서로 가르치는 텍스트 clustering">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Co-Evolving LLMs and Embedding Models via Density-Guided Preference Optimization for Text Clustering</h1>
+    <p class="one">LLM과 임베딩 모델이 서로 가르치는 텍스트 clustering</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">EMNLP 2025;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>텍스트를 묶는 clustering에서 LLM은 보통 물어보기만 하는 고정된 조언자였고, 임베딩 모델의 피드백으로 LLM을 개선하지는 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>LLM이 입력 글의 해석을 만들면, 임베딩 공간의 분포 밀도로 임베딩 모델이 선호하는 해석을 고른다. 이것으로 LLM을 선호 최적화하고, 임베딩 모델은 해석으로 contrastive learning한다. 이 과정을 반복한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="436" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>5개 태스크의 벤치마크 데이터셋 14개에서 방법의 효과를 확인했다. 핵심은 두 모델이 양방향으로 서로를 개선한다는 점이다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2025.emnlp-main.1498/index.html">FISTAPruner: Layer-wise Post-training Pruning for Large Language Models</a><br>가지치기를 볼록 최적화로 풀어 재학습 없이 LLM을 압축</li>
+<li><a href="../acl-2025.emnlp-main.1532/index.html">Expectation Preference Optimization: Reliable Preference Estimation for Improving the Reasoning Capability of Large Language Models</a><br>답 여러 개씩 묶어 비교해 선호를 더 정확히 추정하는 EPO</li>
+<li><a href="../acl-2025.emnlp-main.406/index.html">Layer-Aware Representation Filtering: Purifying Finetuning Data to Preserve LLM Safety Alignment</a><br>안전성을 해치는 학습 데이터를 층별 표현으로 걸러내는 LARF</li>
+<li><a href="../acl-2025.emnlp-main.480/index.html">Token-Aware Editing of Internal Activations for Large Language Model Alignment</a><br>token마다 다른 강도로 내부 activation을 고치는 정렬, TAE</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

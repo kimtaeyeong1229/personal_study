@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RepLoRA: Reparameterizing Low-rank Adaptation via the Perspective of Mixture of Experts | personal_study</title>
+<meta name="description" content="LoRA 행렬을 작은 MLP로 다시 매개변수화해 데이터 효율을 높였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>RepLoRA: Reparameterizing Low-rank Adaptation via the Perspective of Mixture of Experts</h1>
+    <p class="one">LoRA 행렬을 작은 MLP로 다시 매개변수화해 데이터 효율을 높였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Tuan Truong,</span> <span class="author">Chau Nguyen,</span> <span class="author">Huy Nguyen,</span> <span class="author">Minh Le,</span> <span class="author">Trung Le,</span> <span class="author">Nhat Ho</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.03044;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LoRA는 큰 모델을 적은 파라미터로 fine-tuning하는 방법으로 널리 쓰인다. 그런데 왜 잘 되는지에 관한 이론은 부족했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>LoRA를 MoE 모델과 연결해 분석하고, 행렬을 다시 매개변수화하면 추정이 빨라지고 필요한 데이터가 지수 규모에서 다항식 규모로 줄어듦을 증명했다. 이를 바탕으로 가벼운 MLP를 붙인 RepLoRA를 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="749" height="677" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 분야에서 LoRA보다 꾸준히 나았다. 데이터가 적을 때는 LoRA를 최대 40.0% 앞섰고, 학습 데이터의 30.0%만으로 LoRA의 성능을 냈다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.03009/index.html">Scaling Laws for Upcycling Mixture-of-Experts Language Models</a><br>작은 모델을 MoE로 키우는 upcycling의 scaling law를 찾았다</li>
+<li><a href="../2502.03023/index.html">Parametric Scaling Law of Tuning Bias in Conformal Prediction</a><br>conformal prediction에서 튜닝 데이터 재사용이 만드는 편향을 분석했다</li>
+<li><a href="../2502.04066/index.html">Beyond Scaling: Measuring and Predicting the Upper Bound of Knowledge Retention in Language Model Pre-Training</a><br>학습 전에 언어 모델이 지식을 얼마나 기억할지 예측하는 지표를 만들었다</li>
+<li><a href="../2502.04416/index.html">Analytical FFN-to-MoE Restructuring via Activation Pattern Analysis</a><br>학습된 FFN을 활성 패턴만 분석해 빠르게 MoE로 바꿨다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

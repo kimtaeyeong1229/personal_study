@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuperST: Superficial Self-Training for Few-Shot Text Classification | personal_study</title>
+<meta name="description" content="잡음 섞인 pseudo-label은 얕게 배우는 self-training, SuperST">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>SuperST: Superficial Self-Training for Few-Shot Text Classification</h1>
+    <p class="one">잡음 섞인 pseudo-label은 얕게 배우는 self-training, SuperST</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>COLING 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">COLING 2024;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>few-shot 분류의 self-training은 모델이 붙인 pseudo-label로 데이터를 늘린다. 이 라벨의 잡음을 다 배우면 잡음이 쌓여 성능이 나빠진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>교육학에서 따온 superficial learning, 즉 완전히 이해하지 않고 어느 정도만 배우는 방식을 쓴다. SuperST는 잡음이 많은 데이터는 얕게 배우고 덜한 데이터는 fine-tuning해 잡음에 과적합하지 않게 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="369" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>최신 반지도 학습 기준선보다 few-shot 분류 정확도가 최대 18.5%, 평균 8.0% 올랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2024.lrec-main.1060/index.html">NER-guided Comprehensive Hierarchy-aware Prompt Tuning for Hierarchical Text Classification</a><br>계층 분류를 개체명 인식 문제로 바꿔 라벨 경로의 일관성을 지켰다</li>
+<li><a href="../acl-2024.lrec-main.1109/index.html">PDAMeta: Meta-Learning Framework with Progressive Data Augmentation for Few-Shot Text Classification</a><br>LLM 프롬프트와 attention으로 두 번 증강하는 few-shot 분류 PDAMeta</li>
+<li><a href="../acl-2024.lrec-main.1515/index.html">Well Begun Is Half Done: An Implicitly Augmented Generative Framework with Distribution Modification for Hierarchical Text Classification</a><br>희소 클래스의 분포를 보완해 불균형 계층 분류를 돕는 IMAGE</li>
+<li><a href="../acl-2024.lrec-main.359/index.html">Correcting Language Model Bias for Text Classification in True Zero-Shot Learning</a><br>특정 라벨 단어로 쏠리는 편향을 바로잡아 zero-shot 분류를 개선</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

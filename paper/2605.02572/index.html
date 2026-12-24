@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On Training Large Language Models for Long-Horizon Tasks: An Empirical Study of Horizon Length | personal_study</title>
+<meta name="description" content="agent 과제의 길이 자체가 학습 병목임을 보이고 줄여서 해결했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>On Training Large Language Models for Long-Horizon Tasks: An Empirical Study of Horizon Length</h1>
+    <p class="one">agent 과제의 길이 자체가 학습 병목임을 보이고 줄여서 해결했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sunghwan Kim,</span> <span class="author">Junhee Cho,</span> <span class="author">Beong-woo Kwak,</span> <span class="author">Taeyoon Kwon,</span> <span class="author">Liang Wang,</span> <span class="author">Nan Yang,</span> <span class="author">Xingxing Zhang,</span> <span class="author">Furu Wei</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.02572;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM agent는 긴 상호작용으로 과제를 푸는데, 과제 길이(horizon)가 학습에 주는 영향은 잘 몰랐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>결정 규칙과 추론 구조는 같고 필요한 행동 순서의 길이만 다른 과제를 만들어 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="376" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>길이만 늘려도 탐색과 공로 배분이 어려워 학습이 심하게 불안정했다. 길이를 줄여 학습하면 안정되고 성능이 좋았으며, 더 긴 과제로도 잘 일반화했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.01910/index.html">Stochastic Sparse Attention for Memory-Bound Inference</a><br>value cache를 확률적으로 일부만 읽어 디코딩을 빠르게 했다</li>
+<li><a href="../2605.02364/index.html">InfoLaw: Information Scaling Laws for Large Language Models with Quality-Weighted Mixture Data and Repetition</a><br>데이터 품질과 반복까지 반영하는 scaling law를 만들었다</li>
+<li><a href="../2605.04058/index.html">MP-ISMoE: Mixed-Precision Interactive Side Mixture-of-Experts for Efficient Transfer Learning</a><br>저비트 양자화로 아낀 메모리에 옆단 전문가를 키움</li>
+<li><a href="../2605.04712/index.html">SPHERE: Mitigating the Loss of Spectral Plasticity in Mixture-of-Experts for Deep Reinforcement Learning</a><br>continual 강화학습에서 MoE의 학습 능력 상실을 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

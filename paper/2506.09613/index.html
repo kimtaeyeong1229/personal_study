@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SparseSSM: Efficient Selective Structured State Space Models Can Be Pruned in One-Shot | personal_study</title>
+<meta name="description" content="재학습 없이 Mamba의 SSM 가중치 절반을 잘라 냈다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>SparseSSM: Efficient Selective Structured State Space Models Can Be Pruned in One-Shot</h1>
+    <p class="one">재학습 없이 Mamba의 SSM 가중치 절반을 잘라 냈다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Kaiwen Tuo,</span> <span class="author">Huan Wang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.09613;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Mamba는 Transformer급 품질을 선형 시간에 내지만 파라미터가 수십억 개다. 기존 one-shot 가지치기는 attention에 맞춰져 SSM의 핵심 행렬을 고려하지 못했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SparseSSM은 Optimal Brain Surgeon을 SSM에 확장했다. 시간 단계 전체의 Hessian 정보를 모아 중요도를 매기고, 구성 요소별 민감도 분석으로 FFN 가지치기를 안내한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="539" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>fine-tuning 없이 SSM 가중치 50%를 잘라도 zero-shot 정확도가 떨어지지 않았다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.08415/index.html">Improved Scaling Laws in Linear Regression via Data Reuse</a><br>데이터를 여러 번 다시 쓰면 scaling law가 좋아짐을 선형 회귀에서 증명했다</li>
+<li><a href="../2506.09351/index.html">DIVE into MoE: Diversity-Enhanced Reconstruction of Large Language Models from Dense into Mixture-of-Experts</a><br>데이터별 가지치기로 서로 다른 전문가를 만들어 밀집 LLM을 MoE로 바꿨다</li>
+<li><a href="../2506.10766/index.html">One Tokenizer To Rule Them All: Emergent Language Plasticity via Multilingual Tokenizers</a><br>더 많은 언어를 담은 tokenizer가 나중의 언어 적응을 돕는다고 보였다</li>
+<li><a href="../2506.11300/index.html">Beyond Random Sampling: Efficient Language Model Pretraining via Curriculum Learning</a><br>쉬운 글부터 보여 주는 curriculum이 사전학습 수렴을 앞당겼다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

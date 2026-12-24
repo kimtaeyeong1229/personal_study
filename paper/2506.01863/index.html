@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unified Scaling Laws for Compressed Representations | personal_study</title>
+<meta name="description" content="여러 압축 형식의 성능을 함께 예측하는 scaling law를 세웠다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Unified Scaling Laws for Compressed Representations</h1>
+    <p class="one">여러 압축 형식의 성능을 함께 예측하는 scaling law를 세웠다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Andrei Panferov,</span> <span class="author">Alexandra Volkova,</span> <span class="author">Ionut-Vlad Modoranu,</span> <span class="author">Vage Egiazarian,</span> <span class="author">Mher Safaryan,</span> <span class="author">Dan Alistarh</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.01863;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>scaling law는 크기, 계산, 데이터로 성능을 예측한다. 양자화나 희소화처럼 압축한 표현으로 학습할 때도 한 틀로 예측되는지는 알아봐야 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>희소, 스칼라 양자화, 희소 양자화, 벡터 양자화에서 일반 scaling law 식을 검증했다. 각 표현이 무작위 가우시안 데이터를 얼마나 잘 맞추는지를 capacity라는 지표로 삼았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="341" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>이 capacity 하나로 여러 압축 형식의 파라미터 효율을 안정적으로 예측할 수 있음을 이론과 실험으로 보였고, 희소 양자화용 학습 알고리즘도 개선했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.01656/index.html">Mixture of Experts Provably Detect and Learn the Latent Cluster Structure in Gradient-Based Learning</a><br>MoE는 데이터의 숨은 군집 구조를 찾지만 일반 신경망은 못 찾음을 증명했다</li>
+<li><a href="../2506.01732/index.html">Common Corpus: The Largest Collection of Ethical Data for LLM Pre-Training</a><br>저작권 문제가 없는 약 2조 token의 사전학습 데이터를 공개했다</li>
+<li><a href="../2506.04667/index.html">FlashMoE: Fast Distributed MoE in a Single Kernel</a><br>MoE의 계산과 GPU 간 통신을 커널 하나에 합쳐 가속</li>
+<li><a href="../2506.04761/index.html">Log-Linear Attention</a><br>숨은 상태를 길이의 로그만큼 늘리는 log-linear attention을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RC-NF: Robot-Conditioned Normalizing Flow for Real-Time Anomaly Detection in Robotic Manipulation | personal_study</title>
+<meta name="description" content="로봇 상태와 물체 움직임의 이상을 100ms 안에 알리는 RC-NF">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>RC-NF: Robot-Conditioned Normalizing Flow for Real-Time Anomaly Detection in Robotic Manipulation</h1>
+    <p class="one">로봇 상태와 물체 움직임의 이상을 100ms 안에 알리는 RC-NF</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Shijie Zhou,</span> <span class="author">Bin Zhu,</span> <span class="author">Jiarui Yang,</span> <span class="author">Xiangyu Zhao,</span> <span class="author">Jingjing Chen,</span> <span class="author">Yu-Gang Jiang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CVPR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.11106;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모방 학습한 VLA는 동적 환경과 낯선 조건에서 자주 실패한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>normalizing flow(확률 밀도를 정확히 계산하는 모델)로 정상 시연만 보고 학습한다. 과제를 아는 로봇 상태와 물체 상태를 나눠 처리하고, 확률이 낮으면 이상으로 본다. 평가용 LIBERO-Anomaly-10도 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="476" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>모든 이상 유형에서 기존 방법보다 좋았다. pi0 같은 VLA에 붙여 100 ms 안에 신호를 내 되돌리기나 재계획을 가능하게 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.09542/index.html">NS-VLA: Towards Neuro-Symbolic Vision-Language-Action Models</a><br>기본 동작 추론과 정책 실행을 나눈 neuro-symbolic VLA</li>
+<li><a href="../2603.10158/index.html">Cross-Hand Latent Representation for Vision-Language-Action Models</a><br>여러 로봇 손이 함께 쓰는 잠재 동작 공간을 만든 XL-VLA</li>
+<li><a href="../2603.14604/index.html">Tactile Modality Fusion for Vision-Language-Action Models</a><br>촉각 표현으로 시각 특징을 조절해 VLA의 접촉 작업을 개선했다</li>
+<li><a href="../2603.16806/index.html">DexGrasp-Zero: A Morphology-Aligned Policy for Zero-Shot Cross-Embodiment Dexterous Grasping</a><br>손 모양을 공통 그래프로 맞춰 처음 보는 로봇 손도 바로 잡게 했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

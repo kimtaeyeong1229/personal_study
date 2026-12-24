@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Sparse Attention: Efficient Long-Context Inference with Interleaved Token Selection | personal_study</title>
+<meta name="description" content="층과 head마다 token을 잠깐 골라 계산하는 sparse attention을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Token Sparse Attention: Efficient Long-Context Inference with Interleaved Token Selection</h1>
+    <p class="one">층과 head마다 token을 잠깐 골라 계산하는 sparse attention을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Dongwon Jo,</span> <span class="author">Beomseok Kang,</span> <span class="author">Jiwon Song,</span> <span class="author">Jae-Joon Kim</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.03216;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>긴 문맥 추론은 attention 비용이 병목이다. 정해진 패턴을 쓰거나 token을 영구히 버리는 방법은 불필요한 것을 남기거나 되돌릴 수 없는 결정을 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>head마다 Q, K, V를 골라낸 token으로 줄여 attention한 뒤 원래 길이로 복원한다. 그래서 다음 층에서 다시 판단할 수 있고, Flash Attention이나 다른 sparse kernel과 함께 쓸 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="732" height="576" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>128K 문맥에서 정확도 하락 1% 미만으로 attention이 최대 3.23배 빨라졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.02443/index.html">Certain Head, Uncertain Tail: Expert-Sample for Test-Time Scaling in Fine-Grained MoE</a><br>확신 낮은 expert 선택에만 무작위를 줘 여러 답의 품질을 높였다</li>
+<li><a href="../2602.03152/index.html">FASA: FREQUENCY-AWARE SPARSE ATTENTION</a><br>RoPE 주파수 일부로 중요 토큰을 골라 KV cache를 줄임</li>
+<li><a href="../2602.03473/index.html">Scaling Continual Learning to 300+ Tasks with Bi-Level Routing Mixture-of-Experts</a><br>라우터부터 고르는 2단 MoE로 300개 넘는 과제를 이어 학습</li>
+<li><a href="../2602.04029/index.html">PluRel: Synthetic Data unlocks Scaling Laws for Relational Foundation Models</a><br>합성 관계형 데이터베이스를 만들어 관계형 기반 모델의 scaling law를 관찰했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

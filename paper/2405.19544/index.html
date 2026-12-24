@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-Shot Safety Alignment for Large Language Models via Optimal Dualization | personal_study</title>
+<meta name="description" content="안전 제약 정렬을 제약 없는 문제로 바꿔 한 번에 푸는 CAN">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>One-Shot Safety Alignment for Large Language Models via Optimal Dualization</h1>
+    <p class="one">안전 제약 정렬을 제약 없는 문제로 바꿔 한 번에 푸는 CAN</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xinmeng Huang,</span> <span class="author">Shuo Li,</span> <span class="author">Edgar Dobriban,</span> <span class="author">Osbert Bastani,</span> <span class="author">Hamed Hassani,</span> <span class="author">Dongsheng Ding</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2405.19544;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>안전 제약을 둔 RLHF는 보통 정책과 제약 가중치(라그랑주 승수)를 번갈아 갱신하는데, 비싸고 자주 불안정하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>식을 직접 풀 수 있는 매끄럽고 볼록한 쌍대 함수를 먼저 최적화한다. 그러면 번갈아 반복할 필요 없이 제약 없는 정렬 한 번으로 바뀐다. 보상 모델 기반 MoCAN과 선호 기반 PeCAN 두 가지로 구현했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="317" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>폭넓은 실험에서 효과와 장점을 확인했다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2405.19262/index.html">Weak-to-Strong Search: Align Large Language Models via Searching over Small Language Models</a><br>작은 모델 두 개의 차이를 길잡이로 큰 모델을 정렬하는 weak-to-strong search</li>
+<li><a href="../2405.19320/index.html">Value-Incentivized Preference Optimization: A Unified Approach to Online and Offline RLHF</a><br>가치 함수로 낙관과 비관을 조절하는 온라인, 오프라인 RLHF</li>
+<li><a href="../2405.19874/index.html">Is In-Context Learning Sufficient for Instruction Following in LLMs?</a><br>예시 몇 개를 보여 주는 정렬이 지시 미세조정을 대신할 수 있는지 점검</li>
+<li><a href="../2405.20053/index.html">Would I Lie To You? Inference Time Alignment of Language Models using Direct Preference Heads</a><br>선호 신호를 별도 보상 헤드로 배우는 Direct Preference Heads</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

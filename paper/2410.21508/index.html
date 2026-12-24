@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group-SAE: Efficient Training of Sparse Autoencoders for Large Language Models via Layer Groups | personal_study</title>
+<meta name="description" content="비슷한 층끼리 묶어 SAE 하나를 함께 학습시켰다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Group-SAE: Efficient Training of Sparse Autoencoders for Large Language Models via Layer Groups</h1>
+    <p class="one">비슷한 층끼리 묶어 SAE 하나를 함께 학습시켰다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Davide Ghilardi,</span> <span class="author">Federico Belotti,</span> <span class="author">Marco Molinari,</span> <span class="author">Tao Ma,</span> <span class="author">Matteo Palmonari</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.21508;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>SAE는 보통 층마다 하나씩 학습해서, 모델이 커질수록 비용이 크게 늘어난다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Group-SAE는 이웃한 층의 residual stream 표현이 비슷하면 한 묶음으로 만들어 SAE 하나를 학습한다. 묶음 수는 표현 사이 각도 거리를 재는 AMAD 지표로 고른다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="687" height="1259" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Pythia 모델에서 학습이 크게 빨라졌고, 층별로 학습한 SAE와 비교해 복원 품질 손해는 작고 과제 성능과 해석 가능성은 비슷했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.15999/index.html">Steering Knowledge Selection Behaviours in LLMs via SAE-Based Representation Engineering</a><br>SAE 특징을 조절해 문맥과 기억 중 무엇을 따를지 조종</li>
+<li><a href="../2410.21331/index.html">Beyond Interpretability: The Gains of Feature Monosemanticity on Model Robustness</a><br>한 가지 뜻만 담는 feature가 모델을 더 강건하게 만든다고 보였다</li>
+<li><a href="../2410.22366/index.html">One-Step is Enough: Sparse Autoencoders for Text-to-Image Diffusion Models</a><br>이미지 생성 모델에 SAE를 걸어 특징을 켜고 끄며 편집</li>
+<li><a href="../2411.04105/index.html">A Implies B: Circuit Analysis in LLMs for Propositional Logical Reasoning</a><br>명제 논리 문제를 푸는 LLM의 회로를 찾아냈다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

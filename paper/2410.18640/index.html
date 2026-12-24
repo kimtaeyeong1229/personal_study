@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weak-to-Strong Preference Optimization: Stealing Reward from Weak Aligned Model | personal_study</title>
+<meta name="description" content="약한 모델의 정렬 전후 차이를 배워 강한 모델을 정렬한다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Weak-to-Strong Preference Optimization: Stealing Reward from Weak Aligned Model</h1>
+    <p class="one">약한 모델의 정렬 전후 차이를 배워 강한 모델을 정렬한다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wenhong Zhu,</span> <span class="author">Zhiwei He,</span> <span class="author">Xiaofeng Wang,</span> <span class="author">Pengfei Liu,</span> <span class="author">Rui Wang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.18640;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>강한 모델이 약한 모델의 라벨로 배워도 스승을 넘는 weak-to-strong 일반화가 있다. 이 생각을 모델 정렬에도 쓸 수 있는지가 질문이었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>약한 모델의 정렬 행동은 강한 모델로 옮겨지며 증폭되기도 한다. WSPO는 약한 모델의 정렬 전후 출력 분포 차이를 강한 모델이 배우게 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="411" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen2-7B-Instruct의 Arena-Hard 승률이 39.70에서 49.60으로 올랐다. AlpacaEval 2 길이 보정 승률은 47.04, MT-bench는 7.33점이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.18533/index.html">LOGO --- Long cOntext aliGnment via efficient preference Optimization</a><br>선호 최적화를 긴 문맥 정렬에 처음 적용한 LOGO</li>
+<li><a href="../2410.18608/index.html">Learning Transparent Reward Models via Unsupervised Feature Selection</a><br>상태 특징을 자동으로 골라 읽을 수 있는 reward model을 만든다</li>
+<li><a href="../2410.18837/index.html">High-dimensional Analysis of Knowledge Distillation: Weak-to-Strong Generalization and Scaling Laws</a><br>weak-to-strong 학습이 되는 조건을 고차원 회귀 이론으로 밝혔다</li>
+<li><a href="../2410.21027/index.html">Transferable Post-training via Inverse Value Learning</a><br>post-training의 변화를 따로 학습해 다른 모델에 옮겨 붙인다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

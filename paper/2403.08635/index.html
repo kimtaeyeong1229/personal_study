@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human Alignment of Large Language Models through Online Preference Optimisation | personal_study</title>
+<meta name="description" content="정렬 방법 IPO와 Nash-MD가 같음을 보이고 IPO-MD 제안">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Human Alignment of Large Language Models through Online Preference Optimisation</h1>
+    <p class="one">정렬 방법 IPO와 Nash-MD가 같음을 보이고 IPO-MD 제안</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Daniele Calandriello,</span> <span class="author">Daniel Guo,</span> <span class="author">Remi Munos,</span> <span class="author">Mark Rowland,</span> <span class="author">Yunhao Tang,</span> <span class="author">Bernardo Avila Pires,</span> <span class="author">Pierre Harvey Richemond,</span> <span class="author">Charline Le Lan</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2403.08635;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>RLHF, DPO, SLiC 등 정렬 방법이 여럿 나왔지만 서로의 관계가 다 밝혀진 것은 아니다. IPO는 오프라인, Nash-MD는 선호 모델을 쓰는 온라인 방법이라 달라 보였다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>IPO를 온라인으로 바꿔, 현재 정책이 두 응답을 뽑고 선호 모델이 채점하게 하면 그 최적화가 선호 모델의 자기 대결 균형(Nash 균형)을 찾는 것과 같음을 증명했다. 이를 바탕으로 현재 정책과 기준 정책을 섞어 데이터를 만드는 IPO-MD를 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="689" height="384" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>요약 과제에서 online-IPO, IPO-MD를 DPO와 SLiC 손실의 온라인 판과 비교했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2403.03185/index.html">Correlated Proxies: A New Definition and Improved Mitigation for Reward Hacking</a><br>reward hacking을 상관관계가 깨지는 현상으로 새로 정의하고 완화법 제안</li>
+<li><a href="../2403.07548/index.html">Online Continual Learning for Interactive Instruction Following Agents</a><br>새 행동과 새 환경을 계속 배우는 embodied 에이전트 설정과 CAMA</li>
+<li><a href="../2403.10056/index.html">Don’t Half-listen: Capturing Key-part Information in Continual Instruction Tuning</a><br>지시문의 핵심 부분에 집중해 연속 학습의 망각을 줄이는 KPIG</li>
+<li><a href="../2403.10088/index.html">Intent-conditioned and Non-toxic Counterspeech Generation using Multi-Task Instruction Tuning with RLAIF</a><br>혐오 발언에 의도를 맞춘 반박 댓글을 만드는 CoARL</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

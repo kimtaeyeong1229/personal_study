@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlphaPO: Reward Shape Matters for LLM Alignment | personal_study</title>
+<meta name="description" content="보상 함수의 모양을 alpha 값으로 조절하는 AlphaPO">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>AlphaPO: Reward Shape Matters for LLM Alignment</h1>
+    <p class="one">보상 함수의 모양을 alpha 값으로 조절하는 AlphaPO</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Aman Gupta,</span> <span class="author">Shao Tang,</span> <span class="author">Qingquan Song,</span> <span class="author">Sirou Zhu,</span> <span class="author">Jiwoo Hong,</span> <span class="author">Ankan Saha,</span> <span class="author">Viral Gupta,</span> <span class="author">Noah Lee</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2501.03884;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>DPO, SimPO처럼 reward model 없이 정렬하는 방법은 선호하는 답의 확률까지 떨어뜨리는 현상(likelihood displacement)이 자주 생긴다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>AlphaPO는 alpha라는 조절값으로 보상 함수를 표준 log 보상과 다른 모양으로 바꾼다. 이를 통해 확률 하락과 과도한 최적화를 세밀하게 통제한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="382" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Mistral-7B와 Llama3-8B instruct에서 SimPO보다 약 7%~10%, DPO보다 15%~50% 상대 개선됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2501.02086/index.html">Instruction-Following Pruning for Large Language Models</a><br>지시에 따라 쓸 파라미터를 바꾸는 동적 pruning</li>
+<li><a href="../2501.03124/index.html">PRMBench: A Fine-grained and Challenging Benchmark for Process-Level Reward Models</a><br>단계별 채점 모델의 세밀한 오류 탐지를 시험하는 PRMBench</li>
+<li><a href="../2501.04961/index.html">Demystifying Domain-adaptive Post-training for Financial LLMs</a><br>금융 분야용 LLM의 post-training 방법을 단계별로 분석했다</li>
+<li><a href="../2501.07886/index.html">Iterative Label Refinement Matters More than Preference Optimization under Weak Supervision</a><br>감독이 부정확할 때는 DPO보다 라벨 고치기가 낫다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

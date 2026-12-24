@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Consistency Preference Optimization | personal_study</title>
+<meta name="description" content="여러 답 중 일치하는 답을 선호하도록 정답 없이 학습한다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Self-Consistency Preference Optimization</h1>
+    <p class="one">여러 답 중 일치하는 답을 선호하도록 정답 없이 학습한다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Archiki Prasad,</span> <span class="author">Weizhe Yuan,</span> <span class="author">Richard Yuanzhe Pang,</span> <span class="author">Jing Xu,</span> <span class="author">Maryam Fazel-Zarandi,</span> <span class="author">Mohit Bansal,</span> <span class="author">Sainbayar Sukhbaatar,</span> <span class="author">Jason Weston</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2411.04109;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사람 주석 없이 모델이 스스로 나아지는 방법은 복잡한 추론에서 보상을 정확히 매기기 어려워 잘 안 됐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>추론 때 여러 번 답을 뽑아 다수 답을 고르는 self-consistency를 학습에 옮겼다. ScPO는 정답 없는 새 문제에서 일치하는 답이 선호되도록 반복 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="436" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GSM8K와 MATH에서 reward model 학습보다 크게 좋아졌다. ZebraLogic에서는 Llama-3 8B가 Llama-3 70B, Gemma-2 27B, Claude-3 Haiku를 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2411.02337/index.html">WebRL: Training LLM Web Agents via Self-Evolving Online Curriculum Reinforcement Learning</a><br>과제를 스스로 늘려 가며 공개 LLM을 웹 에이전트로 키웠다</li>
+<li><a href="../2411.02442/index.html">TODO: Enhancing LLM Alignment with Ternary Preferences</a><br>무승부까지 다루는 선호 모델로 DPO를 확장했다</li>
+<li><a href="../2411.04427/index.html">One fish, two fish, but not the whole sea: Alignment reduces language models’ conceptual diversity</a><br>정렬한 모델은 개념의 다양성이 줄어드는 경향이 있다</li>
+<li><a href="../2411.05193/index.html">Q-SFT: Q-Learning for Language Models via Supervised Fine-Tuning</a><br>Q-learning을 SFT 형태로 바꿔 LLM의 offline RL을 쉽게 했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pushing Mixture of Experts to the Limit: Extremely Parameter Efficient MoE for Instruction Tuning | personal_study</title>
+<meta name="description" content="가벼운 전문가만 학습하는 MoE로 파라미터 1% 미만 튜닝">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Pushing Mixture of Experts to the Limit: Extremely Parameter Efficient MoE for Instruction Tuning</h1>
+    <p class="one">가벼운 전문가만 학습하는 MoE로 파라미터 1% 미만 튜닝</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ted Zadouri,</span> <span class="author">Ahmet Üstün,</span> <span class="author">Arash Ahmadian,</span> <span class="author">Beyza Ermiş,</span> <span class="author">Acyr Locatelli,</span> <span class="author">Sara Hooker</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2309.05444;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Mixture of Experts(MoE)는 계산량을 일정하게 두고 성능을 높이지만, 모든 전문가를 메모리에 올려야 해서 크게 키우기 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>전문가를 아주 가벼운 모듈로 만든 MoE를 제안하고, 이 가벼운 전문가들만 갱신한다. 과제가 무엇인지 미리 알 필요가 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="407" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>11B 모델 파라미터의 1% 미만만 고쳐 기존의 parameter-efficient fine-tuning을 앞섰고 전체 fine-tuning과 비슷했다. 처음 보는 과제에도 일반화했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2308.10819/index.html">Evaluating the Instruction-Following Robustness of Large Language Models to Prompt Injection</a><br>지시 따르기를 잘하는 LLM이 끼워 넣은 지시에 얼마나 속는지 재는 벤치마크</li>
+<li><a href="../2308.12032/index.html">From Quantity to Quality: Boosting LLM Performance with Self-Guided Data Selection for Instruction Tuning</a><br>모델이 어려워하는 샘플을 스스로 골라 10% 데이터로 더 잘 배웠다</li>
+<li><a href="../2309.05447/index.html">DoG-Instruct: Towards Premium Instruction-Tuning Data via Text-Grounded Instruction Wrapping</a><br>사람이 쓴 문서를 지시와 답 쌍으로 바꾸는 모델을 학습했다</li>
+<li><a href="../2309.05653/index.html">MAmmoTH: Building Math Generalist Models through Hybrid Instruction Tuning</a><br>풀이 글과 프로그램을 섞어 학습한 수학 특화 LLM MAmmoTH</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

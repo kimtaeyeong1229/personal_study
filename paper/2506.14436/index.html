@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoORE: SVD-based Model MoE-ization for Conflict- and Oblivion-Resistant Multi-Task Adaptation | personal_study</title>
+<meta name="description" content="SVD로 가중치를 직교 전문가들로 나눠 다중 과제 적응의 충돌을 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>MoORE: SVD-based Model MoE-ization for Conflict- and Oblivion-Resistant Multi-Task Adaptation</h1>
+    <p class="one">SVD로 가중치를 직교 전문가들로 나눠 다중 과제 적응의 충돌을 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Shen Yuan,</span> <span class="author">Yin Zheng,</span> <span class="author">Taifeng Wang,</span> <span class="author">Binbin Liu,</span> <span class="author">Hongteng Xu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.14436;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>큰 모델을 여러 과제에 맞추면 과제끼리 충돌하고 원래 능력을 잊기 쉽다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MoORE는 사전학습 가중치를 SVD로 쪼개 특이 벡터 쌍 하나하나를 전문가로 본다. router가 과제와 입력에 따라 특이값을 조절하고, 직교 변환으로 용량을 늘린다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="714" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>전문가가 직교하고 원래 열 공간이 유지돼 충돌과 망각에 강했다. 여러 데이터셋에서 기존 다중 과제 적응법보다 꾸준히 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.13216/index.html">Capability Salience Vector: Fine-grained Alignment of Loss and Capabilities for Downstream Task Scaling Law</a><br>token마다 중요도를 달리해 손실과 과제 성능의 관계를 맞췄다</li>
+<li><a href="../2506.14038/index.html">Load Balancing Mixture of Experts with Similarity Preserving Routers</a><br>비슷한 입력은 비슷한 전문가에게 가도록 하는 부하 균형 손실을 냈다</li>
+<li><a href="../2506.14913/index.html">Winter Soldier: Backdooring Language Models at Pre-Training with Indirect Data Poisoning</a><br>학습 데이터에 없는 비밀 응답을 심어 데이터 사용을 추적했다</li>
+<li><a href="../2506.16640/index.html">Long-Context Generalization with Sparse Attention</a><br>온도를 학습하는 희소 attention으로 긴 문맥 일반화를 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

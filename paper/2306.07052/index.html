@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradient Ascent Post-training Enhances Language Model Generalization | personal_study</title>
+<meta name="description" content="gradient ascent를 몇 걸음 했더니 작은 모델의 일반화가 좋아졌다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Gradient Ascent Post-training Enhances Language Model Generalization</h1>
+    <p class="one">gradient ascent를 몇 걸음 했더니 작은 모델의 일반화가 좋아졌다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Dongkeun Yoon,</span> <span class="author">Joel Jang,</span> <span class="author">Sungdong Kim,</span> <span class="author">Minjoon Seo</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2306.07052;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>과제별 fine-tuning 없이 사전학습 LM의 zero-shot 성능을 높이는 방법이 필요했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>GAP는 사전학습을 마친 LM(350M, 1.3B, 2.7B)에 레이블 없는 임의의 글을 주고 gradient ascent(손실이 커지는 방향의 갱신)를 몇 번만 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="963" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>NLP 과제 12개에서 2~3배 큰 모델과 비슷해질 수 있었다. 학습 분포 밖의 글을 쓸 때 향상이 가장 안정적이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2306.04751/index.html">How Far Can Camels Go? Exploring the State of Instruction Tuning on Open Resources</a><br>공개 지시 학습 데이터들이 실제로 어떤 능력을 키우는지 체계적으로 비교</li>
+<li><a href="../2306.05087/index.html">PandaLM: An Automatic Evaluation Benchmark for LLM Instruction Tuning Optimization</a><br>어느 LLM의 답이 나은지 판정하는 심판 모델 PandaLM</li>
+<li><a href="../2306.07929/index.html">Large Language Models Are Semi-Parametric Reinforcement Learning Agents</a><br>경험 기억을 쌓아 fine-tuning 없이 성장하는 LLM 에이전트</li>
+<li><a href="../2306.17194/index.html">On the Exploitability of Instruction Tuning</a><br>적은 양의 오염 데이터로 모델의 행동을 은밀히 바꿨다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

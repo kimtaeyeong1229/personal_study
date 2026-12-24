@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiSRouter: Distributed Self-Routing for LLM Selections | personal_study</title>
+<meta name="description" content="중앙 라우터 없이 각 LLM이 직접 답할지 넘길지 정한다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>DiSRouter: Distributed Self-Routing for LLM Selections</h1>
+    <p class="one">중앙 라우터 없이 각 LLM이 직접 답할지 넘길지 정한다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hang Zheng,</span> <span class="author">Hongshen Xu,</span> <span class="author">Yongkai Lin,</span> <span class="author">Shuai Fan,</span> <span class="author">Lu Chen,</span> <span class="author">Kai Yu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.19208;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>중앙의 작은 라우터는 정해진 LLM 묶음에 맞춰 학습돼 유연하지 않고, 각 LLM이 어디까지 아는지 제대로 파악하지 못한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DiSRouter에서는 질문이 LLM 에이전트들의 연결망을 지나간다. 각 모델은 자기 능력을 스스로 판단해 답하거나 다른 에이전트에게 넘긴다. 이 자기 인식을 높이는 두 단계 학습 과정도 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="405" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 상황에서 기존 라우팅 방법보다 효용이 크게 높았고, 쉬운 질문과 어려운 질문을 잘 가렸다. 저자들은 외부에서 평가하는 것보다 모델의 자기 인식을 쓰는 편이 낫다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.12838/index.html">A$^2$FM: An Adaptive Agent Foundation Model for Tool-Aware Hybrid Reasoning</a><br>즉답, 추론, 도구 사용을 스스로 고르는 A²FM</li>
+<li><a href="../2510.13918/index.html">Optimal Aggregation of LLM and PRM Signals for Efficient Test-Time Scaling</a><br>LLM과 PRM의 신호를 가중치로 합쳐 적은 계산으로 더 잘 고른다</li>
+<li><a href="../2510.19506/index.html">Lookahead Routing for Large Language Models</a><br>모델이 낼 답을 미리 내다보고 어느 LLM에 보낼지 정한다</li>
+<li><a href="../2510.19669/index.html">DiffAdapt: Difficulty-Adaptive Reasoning for Token-Efficient LLM Inference</a><br>문제 난이도를 읽어 추론 설정을 골라 토큰을 아꼈다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

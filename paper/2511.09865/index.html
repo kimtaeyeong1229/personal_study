@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In-Token Rationality Optimization: Towards Accurate and Concise LLM Reasoning via Self-Feedback | personal_study</title>
+<meta name="description" content="토큰마다 정답 관련 가중치를 되먹여 정확하고 짧게 추론">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>In-Token Rationality Optimization: Towards Accurate and Concise LLM Reasoning via Self-Feedback</h1>
+    <p class="one">토큰마다 정답 관련 가중치를 되먹여 정확하고 짧게 추론</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2511.09865;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모범 풀이 하나로 지도 미세조정하면 다른 타당한 풀이를 벌해 일반화가 나빠진다. 검증 보상 RL은 어느 부분이 공을 세웠는지 가리기 어렵고 비싸다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>InTRO는 생성 정책과 정답을 알고 있는 정책의 정보 차이로 토큰별 중요도 가중치를 추정해 다음 토큰 선택을 이끈다. 한 번의 순전파에서 토큰 수준의 탐색과 스스로 만든 피드백을 함께 얻는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="746" height="555" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>수학 벤치마크 6개에서 기준 방법들보다 좋았고 정확도를 base 모델보다 최대 20% 높였다. 추론은 더 간결했고 수학 밖 과제로도 옮겨 갔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2511.06190/index.html">Confidence-Guided Stepwise Model Routing for Cost-Efficient Reasoning</a><br>작은 모델의 확신도로 추론 단계마다 큰 모델 호출</li>
+<li><a href="../2511.07396/index.html">C3PO: Optimized Large Language Model Cascades with Probabilistic Cost Constraints for Reasoning</a><br>정답 없이 비용 한도를 보장하며 LLM cascade 최적화</li>
+<li><a href="../2511.10645/index.html">ParoQuant: Pairwise Rotation Quantization for Efficient Reasoning LLM Inference</a><br>채널을 둘씩 회전시켜 추론 모델 양자화의 정확도 손실을 줄였다</li>
+<li><a href="../2511.12309/index.html">Optimal Self-Consistency for Efficient Reasoning with Large Language Models</a><br>다수결 추론의 규모 법칙을 분석해 샘플을 4.8배 아꼈다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

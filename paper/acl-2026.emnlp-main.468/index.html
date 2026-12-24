@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechanism Alignment for Socially Embedded Decision Making in LLMs | personal_study</title>
+<meta name="description" content="LLM이 또래의 영향을 반영해 결정하는지 시험하고 파인튜닝으로 바로잡았다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Mechanism Alignment for Socially Embedded Decision Making in LLMs</h1>
+    <p class="one">LLM이 또래의 영향을 반영해 결정하는지 시험하고 파인튜닝으로 바로잡았다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">EMNLP 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사회 시뮬레이션에서 LLM은 말은 그럴듯하지만 결정 방식까지 맞는지는 알 수 없다. 사람의 선택은 가까운 또래와의 비교에 좌우되기도 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>네트워크 효용 이론을 바탕으로 효용 복원, 비교가 필요한 때를 가리는지, 새 형태로의 전이를 재는 benchmark를 만들었다. 이론이 알려 주는 잠재 효용 값을 감독 신호로 파인튜닝했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="408" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>효용 복원이 Llama-3.1-8B에서 8.3점, Qwen3-8B에서 13.9점 올랐고 판별 정확도는 95%를 넘었다. 개인 단위 교정이 다중 에이전트의 거시 결과도 바꿨다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2026.emnlp-main.326/index.html">HEAL: Latent Head Alignment for Post-Training Quantization of Large Language Models</a><br>양자화 보정 때 attention head별 오차까지 맞춰 저비트 LLM 성능을 높였다</li>
+<li><a href="../acl-2026.emnlp-main.391/index.html">LQ-Rewriter: Generative Reward Model-Guided Lazy Query Rewriting for Role-Playing Dialogue</a><br>역할극에서 성의 없는 대답을 풍부한 문장으로 바꿔 주는 모델</li>
+<li><a href="../acl-2026.emnlp-main.535/index.html">Expanding the Solvable Frontier: Policy-Adaptive Curriculum Learning for Reasoning RL</a><br>현재 모델이 풀 수 있는 경계를 추적해 문제를 배치하는 curriculum</li>
+<li><a href="../acl-2026.emnlp-main.570/index.html">P-Search: A Parallel Plan–Act–Verify Framework with Decoupled GRPO for Deep Research</a><br>조사 과제를 독립된 갈래로 나눠 병렬 검색하고 검증하는 에이전트를 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

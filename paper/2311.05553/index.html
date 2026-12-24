@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Removing RLHF Protections in GPT-4 via Fine-Tuning | personal_study</title>
+<meta name="description" content="예시 340개의 fine-tuning으로 GPT-4의 RLHF 보호를 벗겼다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Removing RLHF Protections in GPT-4 via Fine-Tuning</h1>
+    <p class="one">예시 340개의 fine-tuning으로 GPT-4의 RLHF 보호를 벗겼다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Qiusi Zhan,</span> <span class="author">Richard Fang,</span> <span class="author">Rohan Bindu,</span> <span class="author">Akul Gupta,</span> <span class="author">Tatsunori Hashimoto,</span> <span class="author">Daniel Kang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NAACL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2311.05553;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 업체는 RLHF로 유해한 출력을 막는 한편 fine-tuning 기능도 열고 있다. 가장 강한 GPT-4라면 fine-tuning 공격에 덜 약할 것이라 예상할 수 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>더 약한 모델로 학습 예시를 자동 생성해 GPT-4를 fine-tuning했고, 보호가 풀리는지와 유용성이 유지되는지를 확인했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="708" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>예시 340개만으로 95% 성공률로 보호를 제거했다. 검열 대상이 아닌 출력의 유용성은 떨어지지 않았다. 저자들은 보호 연구가 더 필요하다고 말한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2310.20587/index.html">Unleashing the Power of Pre-trained Language Models for Offline Reinforcement Learning</a><br>사전학습 언어 모델을 가져와 데이터가 적은 offline RL을 풀었다</li>
+<li><a href="../2311.00288/index.html">Active Instruction Tuning: Improving Cross-Task Generalization by Training on Prompt Sensitive Tasks</a><br>prompt를 흔들면 답이 갈리는 과제를 골라 학습시켰다</li>
+<li><a href="../2311.05915/index.html">Fake Alignment: Are LLMs Really Aligned Well?</a><br>객관식과 주관식 안전 평가가 어긋나는 가짜 정렬을 밝혔다</li>
+<li><a href="../2311.06899/index.html">Flames: Benchmarking Value Alignment of LLMs in Chinese</a><br>중국적 가치까지 넣은 어려운 정렬 벤치마크 Flames</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

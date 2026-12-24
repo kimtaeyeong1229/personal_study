@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpikingSSMs: Learning Long Sequences with Sparse and Parallel Spiking State Space Models | personal_study</title>
+<meta name="description" content="spiking 신경망과 SSM을 합쳐 긴 순차를 적은 연산으로 배웠다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>SpikingSSMs: Learning Long Sequences with Sparse and Parallel Spiking State Space Models</h1>
+    <p class="one">spiking 신경망과 SSM을 합쳐 긴 순차를 적은 연산으로 배웠다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Shuaijie Shen,</span> <span class="author">Chao Wang,</span> <span class="author">Renzhuo Huang,</span> <span class="author">Yan Zhong,</span> <span class="author">Qinghai Guo,</span> <span class="author">Zhichao Lu,</span> <span class="author">Jianguo Zhang,</span> <span class="author">Luziwei Leng</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2408.14909;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>spiking neural network(뉴런이 신호를 spike로 주고받는 망)는 전력이 적게 들지만 긴 순차 과제에는 거의 쓰이지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>수상돌기 뉴런 구조에서 착안해 뉴런 동역학을 SSM 블록에 계층적으로 넣었다. 병렬 학습이 되도록 reset 뒤 막전위를 예측하는 가벼운 대리망을 두었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="482" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Long Range Arena에서 최신 SSM에 견주며 평균 90% sparsity를 냈다. WikiText-103에서는 3분의 1 크기로 기존 spiking LLM을 크게 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2408.11029/index.html">Scaling Law with Learning Rate Annealing</a><br>학습률 감쇠까지 넣어 전체 loss 곡선을 예측하는 scaling law</li>
+<li><a href="../2408.11396/index.html">MoE-LPR: Multilingual Extension of Large Language Models Through Mixture-of-Experts with Language Priors Routing</a><br>원래 언어를 얼리고 새 전문가를 붙여 다국어를 확장했다</li>
+<li><a href="../2408.15237/index.html">The Mamba in the Llama: Distilling and Accelerating Hybrid Models</a><br>Transformer의 attention 가중치를 재활용해 Mamba 혼합 모델로 증류</li>
+<li><a href="../2408.15881/index.html">LLaVA-MoD: Making LLaVA Tiny via MoE-Knowledge Distillation</a><br>큰 멀티모달 모델을 작은 MoE 모델로 증류한 LLaVA-MoD</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

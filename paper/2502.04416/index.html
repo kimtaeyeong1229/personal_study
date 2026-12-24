@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytical FFN-to-MoE Restructuring via Activation Pattern Analysis | personal_study</title>
+<meta name="description" content="학습된 FFN을 활성 패턴만 분석해 빠르게 MoE로 바꿨다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Analytical FFN-to-MoE Restructuring via Activation Pattern Analysis</h1>
+    <p class="one">학습된 FFN을 활성 패턴만 분석해 빠르게 MoE로 바꿨다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zehua Pei,</span> <span class="author">Hui-Ling Zhen,</span> <span class="author">Lancheng Zou,</span> <span class="author">Xianzhi Yu,</span> <span class="author">Wulong Liu,</span> <span class="author">Sinno Jialin Pan,</span> <span class="author">Mingxuan Yuan,</span> <span class="author">Bei Yu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.04416;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 추론 비용은 대부분 FFN에서 나온다. 기존 모델을 MoE로 바꾸려면 보통 수천억 token으로 다시 학습해야 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>작은 보정 데이터로 뉴런이 언제 켜지는지 분석한다. 늘 켜지는 뉴런은 공유 전문가로, 조건부로 켜지는 뉴런은 선택형 전문가로 나누고, router는 뉴런 통계로 직접 계산해 만든다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="371" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>몇 분의 처리와 샘플 2천 개 fine-tuning으로 계산이 병목인 상황에서 최대 1.17 배 빨라졌다. 저자들은 훨씬 많은 자원을 쓰는 방법들보다 나았다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.03044/index.html">RepLoRA: Reparameterizing Low-rank Adaptation via the Perspective of Mixture of Experts</a><br>LoRA 행렬을 작은 MLP로 다시 매개변수화해 데이터 효율을 높였다</li>
+<li><a href="../2502.04066/index.html">Beyond Scaling: Measuring and Predicting the Upper Bound of Knowledge Retention in Language Model Pre-Training</a><br>학습 전에 언어 모델이 지식을 얼마나 기억할지 예측하는 지표를 만들었다</li>
+<li><a href="../2502.04664/index.html">Implicit Bias of Spectral Descent and Muon on Multiclass Separable Data</a><br>Muon과 Spectral Descent가 어떤 해로 수렴하는지 증명했다</li>
+<li><a href="../2502.04958/index.html">SSMLoRA: Enhancing Low-Rank Adaptation with State Space Model</a><br>LoRA 행렬을 state space model로 이어 파라미터를 절반으로 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

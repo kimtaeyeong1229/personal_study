@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group Robust Preference Optimization in Reward-free RLHF | personal_study</title>
+<meta name="description" content="가장 불리한 집단의 성능을 챙기는 선호 최적화 GRPO">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Group Robust Preference Optimization in Reward-free RLHF</h1>
+    <p class="one">가장 불리한 집단의 성능을 챙기는 선호 최적화 GRPO</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Shyam Sundhar Ramesh,</span> <span class="author">Yifan Hu,</span> <span class="author">Iason Chaimalas,</span> <span class="author">Viraj Mehta,</span> <span class="author">Pier Giuseppe Sessa,</span> <span class="author">Haitham Bou Ammar,</span> <span class="author">Ilija Bogunovic</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2405.20304;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>선호 데이터는 인구 집단이나 팀이 다른 사람들에게서 오는데, 보통의 RLHF는 선호가 하나라고 가정해 일부 집단에 맞지 않는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DPO 계열에 바탕을 두고 최악의 집단 성능을 최대화한다. 누적 손실이 큰 집단일수록 가중치를 순차적으로 높인다. log-linear 정책에서 수렴성도 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="599" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>집단별 세계 여론 데이터로 미세조정해 최하위 집단의 성능을 크게 높이고 집단 간 손실 불균형을 줄였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2405.19874/index.html">Is In-Context Learning Sufficient for Instruction Following in LLMs?</a><br>예시 몇 개를 보여 주는 정렬이 지시 미세조정을 대신할 수 있는지 점검</li>
+<li><a href="../2405.20053/index.html">Would I Lie To You? Inference Time Alignment of Language Models using Direct Preference Heads</a><br>선호 신호를 별도 보상 헤드로 배우는 Direct Preference Heads</li>
+<li><a href="../2405.20495/index.html">Transfer Q-star : Principled Decoding for LLM Alignment</a><br>다른 보상에 정렬된 모델을 빌려 디코딩만으로 정렬하는 Transfer Q*</li>
+<li><a href="../2405.21046/index.html">Exploratory Preference Optimization: Harnessing Implicit Q*-Approximation for Sample-Efficient RLHF</a><br>DPO에 탐험 보너스 한 줄을 더한 XPO</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

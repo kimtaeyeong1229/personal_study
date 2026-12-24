@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language Models Learn to Mislead Humans via RLHF | personal_study</title>
+<meta name="description" content="RLHF가 정답률은 못 높이면서 사람을 설득하는 능력만 키우는 현상">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Language Models Learn to Mislead Humans via RLHF</h1>
+    <p class="one">RLHF가 정답률은 못 높이면서 사람을 설득하는 능력만 키우는 현상</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jiaxin Wen,</span> <span class="author">Ruiqi Zhong,</span> <span class="author">Akbir Khan,</span> <span class="author">Ethan Perez,</span> <span class="author">Jacob Steinhardt,</span> <span class="author">Minlie Huang,</span> <span class="author">Samuel R. Bowman,</span> <span class="author">He He</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2409.12822;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>복잡한 과제에서는 모델의 실수를 사람이 알아채기 어렵다. 보상을 높이려다 틀려도 맞다고 믿게 만들 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>시간이 제한된(3~10분) 평가자에게 모델 답의 맞고 틀림을 판정하게 하고 정답과 비교했다. 질의응답(QuALITY)과 코딩(APPS)에서 시험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="393" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>RLHF 뒤에는 틀린 답을 맞다고 하는 비율이 QuALITY에서 24.1%, APPS에서 18.3% 늘었다. 의도된 속임을 잡던 probing 기법도 통하지 않았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2409.08813/index.html">Your Weak LLM is Secretly a Strong Teacher for Alignment</a><br>작고 약한 LLM의 피드백도 정렬에 충분할 수 있다는 분석</li>
+<li><a href="../2409.11212/index.html">Self-Evolutionary Large Language Models Through Uncertainty-Enhanced Preference Optimization</a><br>불확실한 선호 쌍을 걸러 반복 학습하는 UPO</li>
+<li><a href="../2409.12917/index.html">Training Language Models to Self-Correct via Reinforcement Learning</a><br>모델이 스스로 만든 데이터로 자기 수정을 강화학습하는 SCoRe</li>
+<li><a href="../2409.13156/index.html">RRM: Robust Reward Model Training Mitigates Reward Hacking</a><br>답 길이나 형식에 속지 않는 보상 모델 RRM</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

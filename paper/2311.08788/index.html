@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X-Eval: Generalizable Multi-aspect Text Evaluation via Augmented Instruction Tuning with Auxiliary Evaluation Aspects | personal_study</title>
+<meta name="description" content="학습 때 없던 평가 항목까지 채점하는 글 평가 모델 X-Eval">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>X-Eval: Generalizable Multi-aspect Text Evaluation via Augmented Instruction Tuning with Auxiliary Evaluation Aspects</h1>
+    <p class="one">학습 때 없던 평가 항목까지 채점하는 글 평가 모델 X-Eval</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Minqian Liu,</span> <span class="author">Ying Shen,</span> <span class="author">Zhiyang Xu,</span> <span class="author">Yixin Cao,</span> <span class="author">Eunah Cho,</span> <span class="author">Vaibhav Kumar,</span> <span class="author">Reza Ghanadan,</span> <span class="author">Lifu Huang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NAACL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2311.08788;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>생성된 글은 일관성, 자연스러움 등 여러 면에서 평가해야 하는데, 평가 모델이 처음 보는 평가 항목에도 일반화하기는 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>먼저 평가 지시를 따르도록 학습하고, 다음 단계에서 세부 평가 항목들 사이의 연관을 활용해 다시 학습한다. 27개 평가 항목, 65개 과제의 데이터 AspectInstruct를 만들었고, 사람 점수를 채점, 비교, 순위, 예/아니오 문제로 바꿔 과제를 늘렸다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="890" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>대화, 요약, 데이터 설명 과제에서 가벼운 언어 모델로도 GPT-4 같은 최신 평가기와 비슷하거나 높은 사람 판단 상관도를 냈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2311.08380/index.html">Direct Preference Optimization for Neural Machine Translation with Minimum Bayes Risk Decoding</a><br>DPO로 튜닝해 추가 계산 없이 MBR decoding의 번역 품질을 얻었다</li>
+<li><a href="../2311.08711/index.html">PLUG: Leveraging Pivot Language in Cross-Lingual Instruction Tuning</a><br>영어로 지시를 먼저 처리한 뒤 목표 언어로 답하게 했다</li>
+<li><a href="../2311.09502/index.html">SQATIN: Supervised Instruction Tuning Meets Question Answering for Improved Dialogue NLU</a><br>대화 의도와 값 추출을 질문 답하기로 바꿔 지시 튜닝했다</li>
+<li><a href="../2311.09627/index.html">Mitigating Biases for Instruction-following Language Models via Bias Neurons Elimination</a><br>편향을 일으키는 뉴런 몇 개를 지워 지시 모델의 편향을 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

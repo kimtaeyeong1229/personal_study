@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XFT: Unlocking the Power of Code Instruction Tuning by Simply Merging Upcycled Mixture-of-Experts | personal_study</title>
+<meta name="description" content="MoE로 부풀려 학습한 뒤 다시 합쳐 코드 모델 성능을 올린 XFT">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>XFT: Unlocking the Power of Code Instruction Tuning by Simply Merging Upcycled Mixture-of-Experts</h1>
+    <p class="one">MoE로 부풀려 학습한 뒤 다시 합쳐 코드 모델 성능을 올린 XFT</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yifeng Ding,</span> <span class="author">Jiawei Liu,</span> <span class="author">Yuxiang Wei,</span> <span class="author">Terry Yue Zhuo,</span> <span class="author">Lingming Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2404.15247;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>일반 모델을 전문가 여러 개짜리 MoE로 바꾸는 sparse upcycling만으로는 코드 지시 학습이 나아지지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>모두가 함께 쓰는 공유 전문가와 새 가중치 정규화를 넣어 upcycling을 고친다. 미세조정 뒤에는 학습 가능한 병합으로 MoE를 일반 dense 모델로 되돌려, 추론 비용은 그대로 둔다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="901" height="528" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>1.3B 모델이 HumanEval에서 pass@1 67.1을 내 3B 미만 코드 모델 중 최고였다. 같은 조건의 SFT보다 HumanEval+에서 13% 높았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2404.12318/index.html">Reuse Your Rewards: Reward Model Transfer for Zero-Shot Cross-Lingual Alignment</a><br>한 언어의 보상 모델을 다른 언어 정렬에 그대로 재사용</li>
+<li><a href="../2404.13846/index.html">Filtered Direct Preference Optimization</a><br>DPO 학습 중 품질 낮은 선호 데이터를 걸러내는 fDPO</li>
+<li><a href="../2404.16019/index.html">The PRISM Alignment Dataset: What Participatory, Representative and Individualised Human Feedback Reveals About the Subjective and Multicultural Alignment of Large Language Models</a><br>75개국 1,500명의 선호와 대화 피드백을 모은 PRISM 데이터셋</li>
+<li><a href="../2404.16418/index.html">Instruction Matters: A Simple yet Effective Task Selection for Optimized Instruction Tuning of Specific Tasks</a><br>지시문 정보만으로 도움이 될 학습 과제를 고르는 방법</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

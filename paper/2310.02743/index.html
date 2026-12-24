@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reward Model Ensembles Help Mitigate Overoptimization | personal_study</title>
+<meta name="description" content="보상 모델 여럿을 보수적으로 묶어 과최적화 억제">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Reward Model Ensembles Help Mitigate Overoptimization</h1>
+    <p class="one">보상 모델 여럿을 보수적으로 묶어 과최적화 억제</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Thomas Coste,</span> <span class="author">Usman Anwar,</span> <span class="author">Robert Kirk,</span> <span class="author">David Krueger</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2310.02743;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>RLHF의 보상 모델은 진짜 선호의 불완전한 근사라서, 지나치게 최적화하면 점수는 올라도 실제 품질은 나빠진다. 이전 연구는 모델이나 데이터를 키워도 이 문제가 남음을 보였다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>큰 보상 모델을 정답 역할로 두는 실험에서, 앙상블 중 최악의 값을 쓰는 방식(WCO)과 불확실성을 반영하는 방식(UWO)을 best-of-n 표집과 PPO에 적용했다. 현실에 가깝게 라벨 노이즈 25%도 넣었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="409" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>best-of-n에서는 과최적화가 거의 사라지고 성능이 최대 70% 올랐다. PPO에서도 늘 과최적화가 줄었고, 작은 KL 벌점을 더하면 성능 손해 없이 막았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2310.01045/index.html">Tool-Augmented Reward Modeling</a><br>계산기와 검색 같은 도구를 쓰는 보상 모델 Themis</li>
+<li><a href="../2310.01352/index.html">RA-DIT: Retrieval-Augmented Dual Instruction Tuning</a><br>LLM과 검색기를 번갈아 fine-tuning해 검색 활용 능력을 붙였다</li>
+<li><a href="../2310.03013/index.html">SemiReward: A General Reward Model for Semi-supervised Learning</a><br>보상 점수를 예측해 좋은 pseudo label만 고르는 SemiReward</li>
+<li><a href="../2310.04373/index.html">Confronting Reward Model Overoptimization with Constrained RLHF</a><br>여러 reward model이 각자 믿을 만한 범위를 넘지 않게 제약했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

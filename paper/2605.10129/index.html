@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synthetic Pre-Pre-Training Improves Language Model Robustness to Noisy Pre-Training Data | personal_study</title>
+<meta name="description" content="합성 데이터로 먼저 학습해 noise 섞인 pretraining을 견디게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Synthetic Pre-Pre-Training Improves Language Model Robustness to Noisy Pre-Training Data</h1>
+    <p class="one">합성 데이터로 먼저 학습해 noise 섞인 pretraining을 견디게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xu Guo,</span> <span class="author">Runyu Peng,</span> <span class="author">Jian Tong,</span> <span class="author">Yunhua Zhou,</span> <span class="author">Haijun Lv,</span> <span class="author">Zhihui Lu,</span> <span class="author">Qipeng Guo</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.10129;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>웹에서 모은 pretraining 데이터에는 noise가 많아 모델 성능을 깎는다. 데이터를 정제해도 다 없애지는 못한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>본 학습 전에, 배울 수 있는 순서 구조를 가진 합성 데이터로 짧은 pre-pre-training(PPT)을 한다. 여러 종류의 오염 환경에서 효과를 재고 attention이 어떻게 변하는지 들여다봤다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="492" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>noise가 심할수록 이득이 컸다. 10억 파라미터 모델은 합성 토큰 6500만 개의 PPT만으로, PPT 없는 경우와 같은 최종 loss에 자연어 토큰을 최대 49% 덜 쓰고 도달했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.09887/index.html">The Geometric Wall: Manifold Structure Predicts Layerwise Sparse Autoencoder Scaling Laws</a><br>SAE 복원 오차의 층별 차이를 활성값의 기하 구조로 설명</li>
+<li><a href="../2605.09991/index.html">Optimizer-Induced Mode Connectivity: From AdamW to Muon</a><br>optimizer마다 찾는 해들이 서로 이어지는지 분석했다</li>
+<li><a href="../2605.10395/index.html">Sharp feature-learning transitions and Bayes-optimal neural scaling laws in extensive-width networks</a><br>넓은 신경망은 특징을 하나씩 급격히 배우며 규모 법칙을 따름</li>
+<li><a href="../2605.10468/index.html">Can Muon Fine-tune Adam-Pretrained Models?</a><br>Adam으로 pretraining한 모델도 LoRA를 쓰면 Muon과의 격차가 줄었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

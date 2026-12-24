@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Makes a Reward Model a Good Teacher? An Optimization Perspective | personal_study</title>
+<meta name="description" content="reward model은 정확해도 점수 분산이 작으면 나쁜 스승이 된다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>What Makes a Reward Model a Good Teacher? An Optimization Perspective</h1>
+    <p class="one">reward model은 정확해도 점수 분산이 작으면 나쁜 스승이 된다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Noam Razin,</span> <span class="author">Zixuan Wang,</span> <span class="author">Hubert Strauss,</span> <span class="author">Stanley Wei,</span> <span class="author">Jason D. Lee,</span> <span class="author">Sanjeev Arora</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2503.15477;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>reward model의 품질은 주로 정확도로 재는데, 그것으로 좋은 스승인지 다 알 수 있는지는 불분명했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>최적화 관점에서, 보상 분산이 작으면 RLHF 목적 함수의 지형이 평평해짐을 증명했다. 최대 8B 파라미터 모델로 실험해 확인했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="586" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>완벽히 정확한 모델도 덜 정확하지만 분산이 큰 모델보다 최적화가 느릴 수 있다. 분산은 안내받는 언어 모델에 따라서도 달라진다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2503.10480/index.html">World Modeling Makes a Better Planner: Dual Preference Optimization for Embodied Task Planning</a><br>다음 상태 예측도 함께 선호 학습해 로봇 작업 계획을 개선했다</li>
+<li><a href="../2503.11751/index.html">reWordBench: Benchmarking and Improving the Robustness of Reward Models with Transformed Inputs</a><br>뜻을 유지한 작은 입력 변형에도 reward model은 크게 흔들린다</li>
+<li><a href="../2503.15573/index.html">Task-Specific Data Selection for Instruction Tuning via Monosemantic Neuronal Activations</a><br>sparse autoencoder로 분해한 neuron 활성으로 과제용 학습 데이터를 골랐다</li>
+<li><a href="../2503.18130/index.html">Mitigating Reward Over-Optimization in RLHF via Behavior-Supported Regularization</a><br>reward 학습 데이터 밖의 응답을 벌하는 BSPO로 과최적화를 막았다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

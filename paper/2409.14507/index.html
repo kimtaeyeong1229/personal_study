@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A is for Absorption: Studying Feature Splitting and Absorption in Sparse Autoencoders | personal_study</title>
+<meta name="description" content="SAE의 일반 특징이 하위 특징에 흡수돼 빠지는 현상을 발견">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>A is for Absorption: Studying Feature Splitting and Absorption in Sparse Autoencoders</h1>
+    <p class="one">SAE의 일반 특징이 하위 특징에 흡수돼 빠지는 현상을 발견</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">David Chanin,</span> <span class="author">James Wilken-Smith,</span> <span class="author">Tomáš Dulka,</span> <span class="author">Hardik Bhatnagar,</span> <span class="author">Satvik Golechha,</span> <span class="author">Joseph Bloom</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025 Oral</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2409.14507;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>sparse autoencoder(SAE, 내부 activation을 해석 가능한 특징으로 푸는 모델)를 키우면 큰 특징이 세부 특징으로 갈라진다. 이 분해가 믿을 만한지가 문제였다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>뜻이 하나로 보이는 특징이 켜져야 할 곳에서 안 켜지고, 하위 특징이 그 역할을 가져가는 현상을 feature absorption이라 불렀다. 이를 재는 지표를 만들어 수백 개의 SAE에서 확인했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="335" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>특징에 계층이 있으면 희소성 최적화가 이 현상을 일으켰다. SAE 크기나 희소성을 바꾸는 것으로는 해결되지 않았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2409.05907/index.html">Programming Refusal with Conditional Activation Steering</a><br>조건이 맞을 때만 거절하도록 activation 조종을 걸었다</li>
+<li><a href="../2409.10559/index.html">Unveiling Induction Heads: Provable Training Dynamics and Feature Learning in Transformers</a><br>transformer가 학습하며 induction head를 만드는 과정을 증명했다</li>
+<li><a href="../2410.01280/index.html">Sparse Autoencoders Reveal Temporal Difference Learning in Large Language Models</a><br>LLM 안에서 강화학습의 TD 오차를 닮은 표현을 찾았다</li>
+<li><a href="../2410.08025/index.html">The Computational Complexity of Circuit Discovery for Inner Interpretability</a><br>circuit 찾기 문제들이 계산상 얼마나 어려운지 정리했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

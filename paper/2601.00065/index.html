@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Same Coefficients Reach Different Places: Asymmetric Realizability in Transplanting Tokenizers across Large Language Models | personal_study</title>
+<meta name="description" content="tokenizer를 옮겨 심는 과정의 비대칭을 악용한 공격을 찾았다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>When the Same Coefficients Reach Different Places: Asymmetric Realizability in Transplanting Tokenizers across Large Language Models</h1>
+    <p class="one">tokenizer를 옮겨 심는 과정의 비대칭을 악용한 공격을 찾았다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xiaoze Liu,</span> <span class="author">Weichen Yu,</span> <span class="author">Matt Fredrikson,</span> <span class="author">Xiaoqian Wang,</span> <span class="author">Jing Gao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2601.00065;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>어휘가 다른 LLM을 합칠 때는 한쪽에만 있는 token의 embedding을 공통 단어들의 가중합으로 다시 만든다. 같은 계수가 두 모델에서 다른 결과를 낼 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>주는 쪽 모델에서는 통계적으로 조용하지만 받는 쪽에서는 크게 두드러지는 breaker token을 만들었다. 65개 모델 쌍에서 여러 재구성 방법으로 확인했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Gemma-2-2B checkpoint 하나로 13개 모델에 이 구성이 통했다. 사례 연구에서 LoRA fine-tuning은 충분한 방어가 아니었고 시험한 스펙트럼 필터는 놓쳤다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2512.23447/index.html">Coupling Experts and Routers in Mixture-of-Experts via an Auxiliary Loss</a><br>보조 손실로 MoE 라우터와 전문가의 능력을 맞춤</li>
+<li><a href="../2512.23995/index.html">RepetitionCurse: Measuring and Understanding Router Imbalance in Mixture-of-Experts LLMs under DoS Stress</a><br>반복 입력만으로 MoE의 expert를 쏠리게 해 서비스를 느리게 할 수 있음을 보였다</li>
+<li><a href="../2601.00364/index.html">The Role of Mixed-Language Documents for Multilingual Large Language Model Pretraining</a><br>2%뿐인 이중언어 문서가 번역 능력을 크게 좌우함을 보였다</li>
+<li><a href="../2601.02819/index.html">Punctuation-aware Hybrid Trainable Sparse Attention for Large Language Models</a><br>문장부호를 의미 경계로 삼는 학습형 희소 attention</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

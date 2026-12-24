@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autocorrelation Matters: Understanding the Role of Initialization Schemes for State Space Models | personal_study</title>
+<meta name="description" content="입력의 자기상관을 고려해 SSM 초기화를 분석했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Autocorrelation Matters: Understanding the Role of Initialization Schemes for State Space Models</h1>
+    <p class="one">입력의 자기상관을 고려해 SSM 초기화를 분석했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Fusheng Liu,</span> <span class="author">Qianxiao Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2411.19455;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>SSM 초기화는 주로 HiPPO에 기대는데, HiPPO는 입력의 시간 구조가 최적화에 주는 영향을 명시적으로 고려하지 않는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>입력 순열의 autocorrelation(자기 자신과의 시간차 상관)을 넣어 초기화의 역할을 이론적으로 분석했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>적절한 timescale이 길이에 어떻게 달라지는지 밝혔고, 고윳값의 실수부를 0으로 두면 기억의 저주가 완화됨을 보였다. 허수부는 최적화의 조건을 좌우한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2411.12580/index.html">Procedural Knowledge in Pretraining Drives Reasoning in Large Language Models</a><br>추론 답에 영향 준 학습 문서는 답이 아닌 풀이 절차를 담았다</li>
+<li><a href="../2411.18797/index.html">SEUF: Is Unlearning One Expert Enough for Mixture-of-Experts LLMs?</a><br>관련 expert에만 집중해 MoE의 지식을 지웠다</li>
+<li><a href="../2411.19477/index.html">Provable Scaling Laws for the Test-Time Compute of Large Language Models</a><br>여러 답을 겨루게 해 실패 확률이 줄어드는 법칙을 증명했다</li>
+<li><a href="../2412.05418/index.html">No Free Lunch from Random Feature Ensembles: Scaling Laws and Near-Optimality Conditions</a><br>파라미터 총량이 같으면 큰 모델 하나가 ensemble보다 나음을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

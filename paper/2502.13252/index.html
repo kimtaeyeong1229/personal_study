@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multilingual Language Model Pretraining using Machine-translated Data | personal_study</title>
+<meta name="description" content="기계 번역한 영어 고품질 데이터로 다국어 LLM을 잘 사전학습시켰다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Multilingual Language Model Pretraining using Machine-translated Data</h1>
+    <p class="one">기계 번역한 영어 고품질 데이터로 다국어 LLM을 잘 사전학습시켰다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jiayi Wang,</span> <span class="author">Yao Lu,</span> <span class="author">Maurice Weber,</span> <span class="author">Max Ryabinin,</span> <span class="author">David Adelani,</span> <span class="author">Yihong Chen,</span> <span class="author">Raphael Tang,</span> <span class="author">Pontus Stenetorp</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.13252;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>영어 같은 자원이 많은 언어는 좋은 LLM이 나오지만 대부분의 언어는 성능이 낮다. 다국어 말뭉치의 품질과 다양성이 부족한 탓으로 보인다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>영어 웹 데이터 FineWeb-Edu를 9개 언어로 번역해 1.7조 token의 TransWebEdu를 만들고, 13억 파라미터 모델 TransWebLLM을 처음부터 학습했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="376" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>9개 비영어 추론 과제에서 데이터를 훨씬 적게 쓰고도 Llama3.2, Qwen2.5, Gemma 같은 모델과 같거나 나았다. 분야 데이터로 5% 미만만 더해도 여러 언어에서 최고 기록을 냈다고 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.12120/index.html">LLMs on the Line: Data Determines Loss-to-Loss Scaling Laws</a><br>loss 간 scaling의 모양은 사전학습 데이터가 정한다는 것을 보였다</li>
+<li><a href="../2502.12216/index.html">Tactic: Adaptive Sparse Attention with Clustering and Distribution Fitting for Long-Context LLMs</a><br>attention 점수 비율에 맞춰 token 수를 조절하는 희소 attention을 만들었다</li>
+<li><a href="../2502.15588/index.html">Improving the Scaling Laws of Synthetic Data with Deliberate Practice</a><br>어려운 합성 데이터를 골라 생성해 적은 표본으로 더 좋은 성능을 냈다</li>
+<li><a href="../2502.15612/index.html">LaTIM: Measuring Latent Token-to-Token Interactions in Mamba Models</a><br>Mamba에서 token끼리 주고받는 영향을 분해해 보는 방법을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

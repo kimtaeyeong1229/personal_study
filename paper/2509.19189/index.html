@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functional Scaling Laws in Kernel Regression: Loss Dynamics and Learning Rate Schedules | personal_study</title>
+<meta name="description" content="손실 곡선 전체를 learning rate 일정과 함께 설명하는 법칙을 세웠다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Functional Scaling Laws in Kernel Regression: Loss Dynamics and Learning Rate Schedules</h1>
+    <p class="one">손실 곡선 전체를 learning rate 일정과 함께 설명하는 법칙을 세웠다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Binghui Li,</span> <span class="author">Fengling Chen,</span> <span class="author">Zixun Huang,</span> <span class="author">Lean Wang,</span> <span class="author">Lei Wu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.19189;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>scaling law는 대부분 마지막 손실만 본다. 학습 전 과정이 비슷한 법칙을 따르는지, 일정이 어떻게 바꾸는지는 열려 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>거듭제곱 꼴 커널 회귀를 SGD로 푸는 이론 모형에서, 반복 횟수 대신 내재 시간으로 진행을 재어 Functional Scaling Law를 유도했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="618" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>learning rate 감소가 효율을 높이고 WSD가 순수 감소보다 나은 이유를 설명했다. 1억~10억 LLM 학습의 손실 곡선을 맞추고 예측하는 데도 유용했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.17514/index.html">Achilles&#x27; Heel of Mamba: Essential difficulties of the Mamba architecture demonstrated by synthetic data</a><br>Mamba가 대칭 패턴을 어려워하는 원인이 앞단 convolution임을 보였다</li>
+<li><a href="../2509.18542/index.html">Symphony-MoE: Harmonizing Disparate Pre-trained Models into a Coherent Mixture-of-Experts</a><br>서로 다른 사전학습 모델들을 전문가로 묶어 하나의 MoE 구성</li>
+<li><a href="../2509.19371/index.html">How to inject knowledge efficiently? Knowledge Infusion Scaling Law for Pre-training Large Language Models</a><br>작은 모델을 보고 큰 모델에 넣을 도메인 지식의 양을 예측한다</li>
+<li><a href="../2509.20045/index.html">Tokenization and Representation Biases in Multilingual Models on Dialectal NLP Tasks</a><br>토큰화의 언어 간 불균형이 방언 과제 성능과 어떻게 연결되는지 분석했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activation Steering Decoding: Mitigating Hallucination in Large Vision-Language Models through Bidirectional Hidden State Intervention | personal_study</title>
+<meta name="description" content="환각 방향을 찾아 활성값에서 밀어내는 디코딩">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Activation Steering Decoding: Mitigating Hallucination in Large Vision-Language Models through Bidirectional Hidden State Intervention</h1>
+    <p class="one">환각 방향을 찾아 활성값에서 밀어내는 디코딩</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">ACL 2025;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>대형 시각 언어 모델(LVLM)은 이미지와 맞지 않는 내용을 지어내는 환각이 잦다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>환각이 hidden state에서 구별되는 패턴으로 나타남을 확인했다. ASD는 작은 보정 데이터로 그 방향을 찾고, 양의 방향과 음의 방향으로 조정한 예측의 차이를 이용해(contrast decoding) 환각을 누른다. 재학습은 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="522" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 benchmark에서 환각을 크게 줄이면서 일반 시각 이해 성능은 유지했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2612.08673/index.html">Revisiting Activation Steering Through an Optimization Lens</a><br>조향 방향을 최적화의 기울기로 보고 momentum을 더했다</li>
+<li><a href="../2612.12690/index.html">The PFAD Not Taken: Characterizing Polysemanticity via Feature Affine Decomposition</a><br>특징의 반응 전체를 여러 선형 모형으로 나눠 다중 의미를 살폈다</li>
+<li><a href="../acl-2025.emnlp-main.1474/index.html">Toward Efficient Sparse Autoencoder-Guided Steering for Improved In-Context Learning in Large Language Models</a><br>SAE feature를 골라 in-context learning 성능 높이기</li>
+<li><a href="../acl-2025.emnlp-main.877/index.html">SynC-LLM: Generation of Large-Scale Synthetic Circuit Code with Hierarchical Language Models</a><br>그래프 생성과 LLM을 이어 큰 합성 회로 코드 만들기</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

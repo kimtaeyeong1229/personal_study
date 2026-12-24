@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoARa: Module-Aware Rank Allocation and Structure-Preserving Decomposition for Low-Rank LLM Pre-training | personal_study</title>
+<meta name="description" content="모듈마다 rank를 다르게 주어 저랭크 pretraining을 더 빨리 수렴시켰다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>MoARa: Module-Aware Rank Allocation and Structure-Preserving Decomposition for Low-Rank LLM Pre-training</h1>
+    <p class="one">모듈마다 rank를 다르게 주어 저랭크 pretraining을 더 빨리 수렴시켰다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Keunyoung Kim,</span> <span class="author">Nojun Kwak</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.15037;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>gradient를 저차원에 투영하면 optimizer 메모리는 줄지만 목표 품질까지 step과 시간이 더 든다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MoARa는 사전 측정으로 민감한 Transformer 모듈에 rank를 더 주고, gradient를 블록별 크기와 방향으로 나눠 투영한다. Llama, Qwen, DeepSeek 구조에서 시험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="688" height="647" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Llama 2 7B에서 표준 GaLore의 최종 perplexity에 37% 적은 step, 34% 짧은 시간으로 도달했고 메모리 추가는 0.2%였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.07681/index.html">On the Recall Scaling Laws in Mamba: A Theoretical and Mechanistic Study via Hashing</a><br>Mamba가 선형 hash 함수를 배워 기억을 떠올린다는 것을 밝혔다</li>
+<li><a href="../2609.07868/index.html">SGD in Multiclass Logistic Regression: Sequential Learning and Scaling Laws</a><br>class가 많은 logistic regression은 흔한 class부터 차례로 배움을 보였다</li>
+<li><a href="../2609.16540/index.html">On the Importance of Gating: Memorization vs. In-Context Learning in State Space Models</a><br>SSM의 gating이 문맥에서 배우기보다 암기를 먼저 하게 만듦을 보였다</li>
+<li><a href="../2609.18131/index.html">Colla-Q: Toward Collaborative Experts in MoE Quantization via Minimax Precision Balancing</a><br>expert들의 성능이 고르게 유지되도록 bit 수를 나누는 MoE 양자화를 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

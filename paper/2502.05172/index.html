@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joint MoE Scaling Laws: Mixture of Experts Can Be Memory Efficient | personal_study</title>
+<meta name="description" content="메모리 예산이 같으면 MoE가 밀집 모델보다 효율적일 수 있음을 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Joint MoE Scaling Laws: Mixture of Experts Can Be Memory Efficient</h1>
+    <p class="one">메모리 예산이 같으면 MoE가 밀집 모델보다 효율적일 수 있음을 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jan Ludziejewski,</span> <span class="author">Maciej Pióro,</span> <span class="author">Jakub Krajewski,</span> <span class="author">Maciej Stefaniak,</span> <span class="author">Michał Krutul,</span> <span class="author">Jan Małaśnicki,</span> <span class="author">Marek Cygan,</span> <span class="author">Piotr Sankowski</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.05172;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE는 계산 효율이 좋지만, 메모리가 제한될 때도 잘 확장되는지는 덜 연구됐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>활성 파라미터 수, 데이터 양, 전문가 수를 함께 담은 밀집 모델과 MoE의 공동 scaling law를 세웠다. 활성 파라미터 27억, 전체 50억까지의 실험 280개 이상으로 검증했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="462" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>저자들은 통념과 달리 MoE가 밀집 모델보다 메모리를 더 효율적으로 쓸 수 있다고 보고했다. 메모리와 계산 예산에 맞춰 MoE 구성을 고르는 기준도 제시했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.04664/index.html">Implicit Bias of Spectral Descent and Muon on Multiclass Separable Data</a><br>Muon과 Spectral Descent가 어떤 해로 수렴하는지 증명했다</li>
+<li><a href="../2502.04958/index.html">SSMLoRA: Enhancing Low-Rank Adaptation with State Space Model</a><br>LoRA 행렬을 state space model로 이어 파라미터를 절반으로 줄였다</li>
+<li><a href="../2502.05790/index.html">Breaking the Frozen Subspace: Importance Sampling for Low-Rank Optimization in LLM Pretraining</a><br>중요도 샘플링으로 저랭크 LLM 사전학습의 부분공간 고착을 풀었다</li>
+<li><a href="../2502.06042/index.html">Scaling Laws for Forgetting during Finetuning with Pretraining Data Injection</a><br>fine-tuning에 사전학습 데이터를 1% 섞으면 망각을 막는다고 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

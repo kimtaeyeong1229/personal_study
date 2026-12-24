@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Circuit Analyses Are Consistent Across Training and Scale | personal_study</title>
+<meta name="description" content="학습량과 모델 크기가 달라도 회로가 비슷하게 생김을 확인">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>LLM Circuit Analyses Are Consistent Across Training and Scale</h1>
+    <p class="one">학습량과 모델 크기가 달라도 회로가 비슷하게 생김을 확인</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Curt Tigges,</span> <span class="author">Michael Hanna,</span> <span class="author">Qinan Yu,</span> <span class="author">Stella Biderman</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2407.10827;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>배포되는 LLM은 계속 추가 학습되는데, 내부 회로 연구는 대부분 한 시점의 모델만 봤다. 결과가 그대로 통할지 의문이었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>7,000만~28억 parameter의 decoder 모델들에서 3,000억 토큰의 학습 동안 회로가 생기고 변하는 과정을 추적했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="506" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>과제 능력과 부품은 크기와 상관없이 비슷한 토큰 수에서 나타났다. 담당 head는 바뀌어도 알고리즘은 유지돼, 작은 모델의 회로 분석이 더 큰 모델에도 도움이 될 수 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.17969/index.html">Encourage or Inhibit Monosemanticity? Revisit Monosemanticity from a Feature Decorrelation Perspective</a><br>neuron이 한 개념만 맡는 성질을 높이면 선호 정렬이 좋아졌다</li>
+<li><a href="../2407.00886/index.html">Efficient Automated Circuit Discovery in Transformers using Contextual Decomposition</a><br>contextual decomposition으로 circuit 탐색 시간을 시간 단위에서 초 단위로 줄였다</li>
+<li><a href="../2407.13594/index.html">Validating Mechanistic Interpretations: An Axiomatic Approach</a><br>신경망 해석이 맞는지 검증할 공리를 세웠다</li>
+<li><a href="../2407.14494/index.html">InterpBench: Semi-Synthetic Transformers for Evaluating Mechanistic Interpretability Techniques</a><br>정답 회로를 아는 transformer 모음으로 해석 기법을 평가</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

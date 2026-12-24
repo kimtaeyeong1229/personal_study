@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weak-to-Strong Jailbreaking on Large Language Models | personal_study</title>
+<meta name="description" content="작은 모델 두 개로 큰 정렬 모델의 생성 확률을 뒤틀어 뚫었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Weak-to-Strong Jailbreaking on Large Language Models</h1>
+    <p class="one">작은 모델 두 개로 큰 정렬 모델의 생성 확률을 뒤틀어 뚫었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xuandong Zhao,</span> <span class="author">Xianjun Yang,</span> <span class="author">Tianyu Pang,</span> <span class="author">Chao Du,</span> <span class="author">Lei Li,</span> <span class="author">Yu-Xiang Wang,</span> <span class="author">William Yang Wang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2401.17256;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM은 jailbreak에 취약하지만, 기존 공격 방법은 계산 비용이 컸다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>뚫린 모델과 정렬된 모델은 생성 초반의 확률 분포만 다르다는 관찰에서 출발했다. 안전한 작은 모델과 위험한 작은 모델의 차이를 이용해 큰 안전 모델의 디코딩 확률을 바꾼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="737" height="632" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>공개 LLM 5개에서 예시당 forward 한 번으로 두 데이터셋의 비정렬 비율을 99% 넘게 올렸다. 방어법도 제안했지만 더 나은 방어는 여전히 과제다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2401.13246/index.html">SEER: Facilitating Structured Reasoning and Explanation via Reinforcement Learning</a><br>추론의 나무 구조를 반영한 return으로 설명을 생성하는 SEER</li>
+<li><a href="../2401.16335/index.html">Iterative Data Smoothing: Mitigating Reward Overfitting and Overoptimization in RLHF</a><br>레이블을 모델 예측으로 조금씩 부드럽게 바꿔 reward 과적합을 막았다</li>
+<li><a href="../2402.00530/index.html">Superfiltering: Weak-to-Strong Data Filtering for Fast Instruction-Tuning</a><br>작은 모델로 고른 데이터로 큰 모델을 학습해도 더 좋았다</li>
+<li><a href="../2402.00658/index.html">Learning Planning-based Reasoning by Trajectories Collection and Process Reward Synthesizing</a><br>풀이 궤적에 합성 점수를 매겨 DPO로 계획형 추론을 가르쳤다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

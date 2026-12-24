@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language Model Tokenizers Introduce Unfairness Between Languages | personal_study</title>
+<meta name="description" content="tokenizer 단계에서 이미 언어 간 불공평이 생긴다는 것을 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Language Model Tokenizers Introduce Unfairness Between Languages</h1>
+    <p class="one">tokenizer 단계에서 이미 언어 간 불공평이 생긴다는 것을 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Aleksandar Petrov,</span> <span class="author">Emanuele La Malfa,</span> <span class="author">Philip H. S. Torr,</span> <span class="author">Adel Bibi</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2305.15425;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>최근 언어 모델은 여러 언어에서 좋은 성능을 보이지만 언어마다 품질이 다를 수 있다는 걱정이 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 모델을 부르기 전인 tokenization 단계를 살폈다. 같은 글을 여러 언어로 옮겼을 때 token 길이가 어떻게 달라지는지 여러 tokenizer에서 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="614" height="645" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>길이 차이는 최대 15배였고 다국어용 tokenizer에서도 남았다. 문자 단위, byte 단위 모델도 일부 언어 쌍에서 4배 넘게 벌어져 비용, 지연 시간, 넣을 수 있는 문맥량에서 불이익이 생긴다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2305.14457/index.html">Pre-training Language Models for Comparative Reasoning</a><br>비교 추론을 잘하도록 언어 모델을 사전학습하는 틀과 벤치마크를 만들었다</li>
+<li><a href="../2305.15358/index.html">Context-Aware Transformer Pre-Training for Answer Sentence Selection</a><br>주변 문맥을 쓰는 정답 문장 고르기에 맞춘 사전학습 목표를 제안했다</li>
+<li><a href="../2306.02870/index.html">On “Scientific Debt” in NLP: A Case for More Rigour in Language Model Pre-Training Research</a><br>공정하게 맞춰 비교하면 BERT 이전 모델도 BERT만큼 할 수 있음을 보였다</li>
+<li><a href="../2306.04073/index.html">Patch-level Routing in Mixture-of-Experts is Provably Sample-efficient for Convolutional Neural Networks</a><br>patch 단위 MoE가 학습 표본을 덜 필요로 한다는 것을 이론으로 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

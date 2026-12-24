@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the Recall Scaling Laws in Mamba: A Theoretical and Mechanistic Study via Hashing | personal_study</title>
+<meta name="description" content="Mamba가 선형 hash 함수를 배워 기억을 떠올린다는 것을 밝혔다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>On the Recall Scaling Laws in Mamba: A Theoretical and Mechanistic Study via Hashing</h1>
+    <p class="one">Mamba가 선형 hash 함수를 배워 기억을 떠올린다는 것을 밝혔다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuval Koren,</span> <span class="author">Assaf Ben-Kish,</span> <span class="author">Raja Giryes,</span> <span class="author">Lior Wolf,</span> <span class="author">Itamar Zimerman</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.07681;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>문맥 속 짝 정보를 떠올리는 associative recall은 언어 모델링 성능과 관련이 깊지만, Mamba가 내부에서 어떻게 하는지는 몰랐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>내부 회로를 역추적해 선형 hash 방식을 확인했다. 이를 바탕으로 유사도를 보존하는 hashing 이론을 빌려 Recall Scaling Laws라는 분석 틀을 세웠다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="678" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>어휘 크기와 사실 수가 주어지면 완벽한 회상에 필요한 차원과 성공 확률을 예측할 수 있고, 실험과도 잘 맞았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.06072/index.html">ACE: Adapter Consolidation across Experts for Parameter-Efficient Fine-Tuning of MoE LLMs</a><br>비슷해진 expert별 LoRA를 묶어 MoE fine-tuning을 효율화했다</li>
+<li><a href="../2609.06076/index.html">Beyond Retraining-Free MoE Compression: A Cost-Normalized Study of Post-Compression Adjustment</a><br>압축한 MoE를 아주 조금만 다시 학습해도 성능이 상당히 돌아옴을 보였다</li>
+<li><a href="../2609.07868/index.html">SGD in Multiclass Logistic Regression: Sequential Learning and Scaling Laws</a><br>class가 많은 logistic regression은 흔한 class부터 차례로 배움을 보였다</li>
+<li><a href="../2609.15037/index.html">MoARa: Module-Aware Rank Allocation and Structure-Preserving Decomposition for Low-Rank LLM Pre-training</a><br>모듈마다 rank를 다르게 주어 저랭크 pretraining을 더 빨리 수렴시켰다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

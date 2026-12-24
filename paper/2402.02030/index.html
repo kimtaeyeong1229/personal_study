@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panacea: Pareto Alignment via Preference Adaptation for LLMs | personal_study</title>
+<meta name="description" content="선호 벡터만 바꿔 여러 취향에 즉시 맞추는 모델 하나">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Panacea: Pareto Alignment via Preference Adaptation for LLMs</h1>
+    <p class="one">선호 벡터만 바꿔 여러 취향에 즉시 맞추는 모델 하나</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yifan Zhong,</span> <span class="author">Chengdong Ma,</span> <span class="author">Xiaoyuan Zhang,</span> <span class="author">Ziran Yang,</span> <span class="author">Haojun Chen,</span> <span class="author">Qingfu Zhang,</span> <span class="author">Siyuan Qi,</span> <span class="author">Yaodong Yang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2402.02030;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>정렬은 대개 점수 하나로 된 선호를 써서, 여러 차원이고 사람마다 다른 선호를 지나치게 단순화한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Panacea는 정렬을 다차원 선호 최적화로 본다. SVD 기반 low-rank adaptation을 써서, 선호 벡터를 singular value 자리에 넣기만 하면 추가 튜닝 없이 행동이 바뀐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="515" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>조건이 맞으면 흔한 손실 결합 방식으로 Pareto front(어느 쪽도 손해 없이 더 낫게 할 수 없는 해들) 전체를 복원함을 증명했고, 모델 하나로 아주 넓은 선호를 표현할 수 있음을 실험으로 보였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2402.01109/index.html">Vaccine: Perturbation-aware Alignment for Large Language Models against Harmful Fine-tuning Attack</a><br>정렬할 때 교란을 미리 넣어 유해 fine-tuning에 버티게 했다</li>
+<li><a href="../2402.01878/index.html">LiPO: Listwise Preference Optimization through Learning-to-Rank</a><br>응답 순위 목록 전체에 맞추는 선호 최적화 LiPO</li>
+<li><a href="../2402.02423/index.html">Uni-RLHF: Universal Platform and Benchmark Suite for Reinforcement Learning with Diverse Human Feedback</a><br>다양한 사람 피드백을 모으고 비교하는 RLHF 플랫폼 Uni-RLHF</li>
+<li><a href="../2402.02992/index.html">Decoding-time Realignment of Language Models</a><br>재학습 없이 추론 때 정렬 강도를 조절하는 DeRa</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

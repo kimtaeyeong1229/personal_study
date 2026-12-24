@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTSA: Multi-turn Safety Alignment for LLMs through Multi-round Red-teaming | personal_study</title>
+<meta name="description" content="공격 모델과 방어 모델을 번갈아 키워 다중 턴 안전 정렬을 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>MTSA: Multi-turn Safety Alignment for LLMs through Multi-round Red-teaming</h1>
+    <p class="one">공격 모델과 방어 모델을 번갈아 키워 다중 턴 안전 정렬을 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Weiyang Guo,</span> <span class="author">Jing Li,</span> <span class="author">Wenya Wang,</span> <span class="author">YU LI,</span> <span class="author">Daojing He,</span> <span class="author">Jun Yu,</span> <span class="author">Min Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.17147;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>여러 번 주고받는 대화에서는 악의가 흐름 속에 숨어, LLM이 해로운 답을 내기 더 쉽다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MTSA는 먼저 red-team 모델이 생각 과정을 거쳐 여러 턴짜리 jailbreak 공격을 만드는 법을 배운다. 그다음 공격 모델과 대상 모델이 맞붙으며 함께 발전한다. 미래 보상을 반영하는 다중 턴 RL 알고리즘도 도입했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="749" height="886" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>공격 모델은 당시 최고 수준의 공격력을, 대상 모델은 안전 벤치마크에서 뚜렷한 향상을 보였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.16483/index.html">Teaching Large Language Models to Maintain Contextual Faithfulness via Synthetic Tasks and Reinforcement Learning</a><br>합성 QA와 규칙 보상으로 문맥에 충실하지 않은 환각을 줄였다</li>
+<li><a href="../2505.16505/index.html">Sparse Activation Editing for Reliable Instruction Following in Narratives</a><br>지시 관련 뉴런을 찾아 편집해 긴 이야기 속 지시 따르기를 개선했다</li>
+<li><a href="../2505.17652/index.html">Rethinking the Sampling Criteria in Reinforcement Learning for LLM Reasoning: A Competence-Difficulty Alignment Perspective</a><br>모델 실력에 맞는 난이도의 문제를 골라 RL 효율을 높였다</li>
+<li><a href="../2505.18098/index.html">Planning without Search: Refining Frontier LLMs with Offline Goal-Conditioned RL</a><br>목표 조건 value function으로 API 모델도 계획하게 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

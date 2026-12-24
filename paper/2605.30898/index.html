@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniScale: Adaptive Unified Inference Scaling via Online Joint Optimization of Model Routing and Test-Time Scaling | personal_study</title>
+<meta name="description" content="모델 선택과 계산량 조절을 한 문제로 묶어 온라인으로 최적화">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>UniScale: Adaptive Unified Inference Scaling via Online Joint Optimization of Model Routing and Test-Time Scaling</h1>
+    <p class="one">모델 선택과 계산량 조절을 한 문제로 묶어 온라인으로 최적화</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Kaiyu Huang,</span> <span class="author">Xingyu Wang,</span> <span class="author">Mingze Kong,</span> <span class="author">Zhubo Shi,</span> <span class="author">Yuqian Hou,</span> <span class="author">Hong Xu,</span> <span class="author">Zhongxiang Dai,</span> <span class="author">Minchen Yu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.30898;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>품질과 비용을 맞추는 방법인 모델 라우팅과 test-time scaling(한 모델의 계산량 조절)은 따로 쓰였다. 앞의 것은 조절 단위가 거칠고, 뒤의 것은 성능 한계가 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>둘을 하나의 선택 공간으로 합친 뒤, UniScale이 이를 contextual bandit 문제로 보고 LinUCB로 정책을 배운다. 비용 모델을 함께 써 선택지가 많아도 안정되게 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="744" height="636" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>다양하고 변하는 추론 상황에서 품질과 비용의 균형을 더 세밀하고 꾸준히 좋게 맞췄다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.30651/index.html">LARK: Learnability-Grounded Trajectory Selection for Efficient Reasoning Distillation</a><br>학생 모델이 잘 배울 수 있는 풀이를 골라 증류한다</li>
+<li><a href="../2605.30832/index.html">SLAT: Segment-Level Adaptive Trimming for Efficient CoT Reasoning</a><br>쓸모가 적은 구간만 골라 잘라 풀이 길이를 절반으로 줄였다</li>
+<li><a href="../2606.00206/index.html">Quantized Reasoning Models Think They Need to Think Longer, but They Do Not</a><br>양자화 모델의 쓸데없는 되새김 단어에 벌점을 줘 풀이를 줄였다</li>
+<li><a href="../2606.03768/index.html">HybridThinker: Efficient Chain-of-Thought Reasoning via Compressed Memory and Transient Thought Steps</a><br>압축한 기억과 원문 생각 일부를 함께 써 CoT 압축 손실을 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

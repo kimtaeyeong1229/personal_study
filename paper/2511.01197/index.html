@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CryptoMoE: Privacy-Preserving and Scalable Mixture of Experts Inference via Balanced Expert Routing | personal_study</title>
+<meta name="description" content="입력을 암호로 보호한 채 MoE 모델을 추론하는 첫 틀을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>CryptoMoE: Privacy-Preserving and Scalable Mixture of Experts Inference via Balanced Expert Routing</h1>
+    <p class="one">입력을 암호로 보호한 채 MoE 모델을 추론하는 첫 틀을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yifan Zhou et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2511.01197;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>암호 기법으로 입력을 숨기고 추론하는 방식은 dense LLM만 지원했다. MoE의 routing은 제대로 가리지 않으면 입력 정보가 샐 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>CryptoMoE는 expert별 부하를 고르게 맞춰 어느 expert로 갔는지를 숨기고, 안전하게 나눠 보내고 합치는 protocol을 설계했다. 확신도에 따른 token 선택과 batch 행렬 곱 protocol도 더했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="292" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>DeepSeekMoE-16.4B 등 세 모델에서 dense 기준 방식보다 지연 시간이 2.8~3.5배, 통신량이 2.9~4.3배 줄었고 정확도 손실은 작았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.25803/index.html">Mixture-of-Experts Operator Transformer for Large-Scale PDE Pre-Training</a><br>MoE 구조로 PDE 사전학습 모델의 오차를 줄이고 추론 비용을 눌렀다</li>
+<li><a href="../2510.25804/index.html">Beyond Length: Quantifying Long-Range Information for Long-Context LLM Pretraining Data</a><br>긴 문맥이 실제로 필요한 글을 골라내는 데이터 선별법을 만들었다</li>
+<li><a href="../2511.01315/index.html">MVSMamba: Multi-View Stereo with State Space Model</a><br>Mamba를 처음으로 multi-view stereo에 써서 정확도와 효율을 함께 높였다</li>
+<li><a href="../2511.02331/index.html">RoME: Domain-Robust Mixture-of-Experts for MILP Solution Prediction across Domains</a><br>여러 분야에 통하는 MILP 해 예측용 MoE</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

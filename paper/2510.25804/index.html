@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Length: Quantifying Long-Range Information for Long-Context LLM Pretraining Data | personal_study</title>
+<meta name="description" content="긴 문맥이 실제로 필요한 글을 골라내는 데이터 선별법을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Beyond Length: Quantifying Long-Range Information for Long-Context LLM Pretraining Data</h1>
+    <p class="one">긴 문맥이 실제로 필요한 글을 골라내는 데이터 선별법을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Haoran Deng,</span> <span class="author">Yingyu Lin,</span> <span class="author">Zhenghao Lin,</span> <span class="author">Xiao Liu,</span> <span class="author">Yizhou Sun,</span> <span class="author">Yi-An Ma,</span> <span class="author">Yeyun Gong</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.25804;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>긴 글 데이터 상당수는 가까운 문맥만으로 예측된다. 먼 관계가 없는 글로 긴 문맥 모델을 학습하면 비효율적이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>LongFilter는 긴 문맥을 줄 때와 짧은 문맥을 줄 때의 모델 예측을 비교해, 긴 문맥이 주는 정보 이득을 잰다. 이득이 큰 글을 사전학습 데이터로 고른다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="901" height="548" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LLaMA-3-8B의 문맥을 8K에서 64K로 늘리는 실험에서 HELMET, LongBench, RULER 성능이 크게 좋아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.24606/index.html">Long-Context Modeling with Dynamic Hierarchical Sparse Attention for Memory-Constrained LLM Inference</a><br>문맥의 어느 부분을 볼지 실시간으로 예측해 긴 문맥 추론을 가볍게 했다</li>
+<li><a href="../2510.25803/index.html">Mixture-of-Experts Operator Transformer for Large-Scale PDE Pre-Training</a><br>MoE 구조로 PDE 사전학습 모델의 오차를 줄이고 추론 비용을 눌렀다</li>
+<li><a href="../2511.01197/index.html">CryptoMoE: Privacy-Preserving and Scalable Mixture of Experts Inference via Balanced Expert Routing</a><br>입력을 암호로 보호한 채 MoE 모델을 추론하는 첫 틀을 만들었다</li>
+<li><a href="../2511.01315/index.html">MVSMamba: Multi-View Stereo with State Space Model</a><br>Mamba를 처음으로 multi-view stereo에 써서 정확도와 효율을 함께 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

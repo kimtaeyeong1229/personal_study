@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SE(3)-Equivariant Diffusion Policy in Spherical Fourier Space | personal_study</title>
+<meta name="description" content="구면 Fourier 공간에서 SE(3) 등변 확산 정책을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>SE(3)-Equivariant Diffusion Policy in Spherical Fourier Space</h1>
+    <p class="one">구면 Fourier 공간에서 SE(3) 등변 확산 정책을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xupeng Zhu,</span> <span class="author">Fan Wang,</span> <span class="author">Robin Walters,</span> <span class="author">Jane Shi</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2507.01723;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>확산 정책은 사람 시연에서 잘 배우지만, 물체가 3D 공간에서 새롭게 놓이면 일반화가 나빠 실제 성능이 떨어진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Spherical Diffusion Policy는 상태, 동작, 잡음 제거 과정을 구면 Fourier 공간에 담아, 장면이 회전하거나 이동하면 궤적도 함께 바뀌게 한다. 조건을 넣는 층과 시간축 U-net도 등변으로 설계했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="797" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>시뮬레이션 과제 20개와 실제 로봇 과제 5개에서 강한 비교 모델보다 크게 좋았고, 한 팔과 양팔에 모두 적용됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.19850/index.html">Unified Vision-Language-Action Model</a><br>영상, 언어, 동작을 하나의 토큰 열로 예측하는 UniVLA</li>
+<li><a href="../2506.22242/index.html">4D-VLA: Spatiotemporal Vision-Language-Action Pretraining with Cross-Scene Calibration</a><br>깊이와 시간 정보를 넣어 VLA의 사전학습 혼란을 줄였다</li>
+<li><a href="../2507.06224/index.html">EC-Flow: Enabling Versatile Robotic Manipulation from Action-Unlabeled Videos via Embodiment-Centric Flow</a><br>로봇 몸의 움직임 흐름을 예측해 행동 label 없는 영상에서 조작을 배웠다</li>
+<li><a href="../2507.06710/index.html">Spatial-Temporal Aware Visuomotor Diffusion Policy Learning</a><br>미래 3D 장면을 예측하며 배우는 4D Diffusion Policy</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

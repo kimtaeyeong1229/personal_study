@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Merging Scaling Laws in Large Language Models | personal_study</title>
+<meta name="description" content="모델 병합의 성능이 전문가 수와 모델 크기의 거듭제곱 법칙을 따름을 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Model Merging Scaling Laws in Large Language Models</h1>
+    <p class="one">모델 병합의 성능이 전문가 수와 모델 크기의 거듭제곱 법칙을 따름을 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuanyi Wang,</span> <span class="author">Yanggan Gu,</span> <span class="author">Yiming Zhang,</span> <span class="author">Qi Zhou,</span> <span class="author">Zhaoyi Yan,</span> <span class="author">Congkai Xie,</span> <span class="author">Xinyao Wang,</span> <span class="author">Jianbo Yuan</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.24244;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>여러 모델의 가중치를 합치는 model merging은 널리 쓰이지만, 전문 모델을 더 넣거나 기본 모델을 키우면 얼마나 좋아질지 예측하는 규칙이 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>병합 모델의 cross-entropy 손실을 재어 모델 크기와 전문가 수를 잇는 power law를 찾고, 이를 설명하는 간단한 이론을 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="807" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>모델이 클수록 손실의 바닥값이 낮아지고, 전문가를 늘리는 이득은 대략 1/k로 줄어 대부분의 이득이 초반에 온다. 여러 구조와 병합 방법에서 곡선에 잘 맞았으며, 저자들은 목표 손실에 필요한 전문가 수를 미리 가늠할 수 있다고 본다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.23779/index.html">Trained Mamba Emulates Online Gradient Descent in In-Context Linear Regression</a><br>Mamba가 문맥 속 선형 회귀를 online gradient descent 방식으로 푼다는 것을 보였다</li>
+<li><a href="../2509.24012/index.html">Pretraining Scaling Laws for Generative Evaluations of Language Models</a><br>pass@k 성능을 작은 모델들로 예측하는 세 가지 규모 법칙</li>
+<li><a href="../2509.24483/index.html">One-Prompt Strikes Back: Sparse Mixture of Experts for Prompt-based Continual Learning</a><br>공유 프롬프트를 여러 전문가로 나눠 지속학습 간섭 완화</li>
+<li><a href="../2509.24745/index.html">ProxyAttn: Guided Sparse Attention via Representative Heads</a><br>대표 head의 점수로 모든 head의 중요 블록을 추정</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

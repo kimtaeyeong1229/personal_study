@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DenseMixer: Improving MoE Post-Training via Precise Router Gradient | personal_study</title>
+<meta name="description" content="MoE의 router 기울기를 더 정확히 추정해 파인튜닝 성능을 높였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>DenseMixer: Improving MoE Post-Training via Precise Router Gradient</h1>
+    <p class="one">MoE의 router 기울기를 더 정확히 추정해 파인튜닝 성능을 높였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">EMNLP 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Mixture-of-Experts는 입력마다 상위 K개 전문가만 고른다. 이 선택은 미분이 안 돼서 일반 모델보다 학습이 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DenseMixer는 계산을 조금 더 써서 router에 전달되는 기울기를 더 정밀하게 추정한다. 추론 속도는 그대로이고 LoRA 같은 기법, 기존 학습 라이브러리와 함께 쓸 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="432" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>7B~30B 크기의 여러 MoE 구조와 지시 튜닝, 긴 추론 데이터에서 기존 방식보다 꾸준히 나았고, 추가 계산은 크지 않았다고 저자들은 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2026.emnlp-main.1522/index.html">TRACE-GRPO: Teacher-Refined Advantage Credit Estimation for Long-Horizon Agentic RL</a><br>교사 LLM의 평가를 턴과 토큰 단위 보상으로 나눠 긴 에이전트 작업의 학습을 개선했다</li>
+<li><a href="../acl-2026.emnlp-main.1613/index.html">SPIRE: Unifying Partial Rollouts, Replay, and Asynchrony in LLM Reinforcement Learning via Segment-wise Prefix Importance Sampling</a><br>서로 다른 정책이 만든 조각이 섞인 RL 데이터를 조각별 중요도 보정으로 다뤘다</li>
+<li><a href="../acl-2026.emnlp-main.1868/index.html">CuRLRank: Adaptive Curriculum Reinforcement Learning for Reasoning-Intensive Reranking</a><br>난이도 순 강화학습과 반복 걸러내기로 추론형 문서 재순위화</li>
+<li><a href="../acl-2026.emnlp-main.1909/index.html">EQUAL: Evaluating Pluralistic Alignment of LLMs Across Educational Perspectives</a><br>교육에서 가치관이 갈리는 문제를 LLM이 다루는지 재는 EQUAL</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

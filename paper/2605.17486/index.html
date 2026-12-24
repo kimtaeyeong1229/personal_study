@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DyGRO-VLA: Cross-Task Scaling of Vision–Language–Action Models via Dynamic Grouped Residual Optimization | personal_study</title>
+<meta name="description" content="과제 공통 표현과 여러 RL 보정항으로 VLA의 과적합을 막는다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>DyGRO-VLA: Cross-Task Scaling of Vision–Language–Action Models via Dynamic Grouped Residual Optimization</h1>
+    <p class="one">과제 공통 표현과 여러 RL 보정항으로 VLA의 과적합을 막는다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sixu Lin,</span> <span class="author">Yunpeng Qing,</span> <span class="author">Litao Liu,</span> <span class="author">Ming Zhou,</span> <span class="author">Ruixing Jin,</span> <span class="author">Xiaoyi Fan,</span> <span class="author">Guiliang Liu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.17486;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>RL로 VLA를 최적화하면 조작은 정밀해지지만 대개 특정 과제에만 맞춰져, 범용 모델이 좁은 과제에 과적합하게 된다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>과제를 넘나드는 특징 표현이 일반화에 중요함을 분석했다. DyGRO-VLA는 먼저 정보 이론에 따라 과제 공통 잠재 표현을 잡고, 다음으로 여러 RL residual을 섞어 상황에 맞게 정책을 다듬으며 표현이 훼손되는 것을 줄인다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="368" height="515" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LIBERO, RoboTwin2와 실제 환경에서 다과제 학습과 분포 변화 조건 모두 강한 기준 방법보다 꾸준히 좋았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.13403/index.html">RotVLA: Rotational Latent Action for Vision-Language-Action Model</a><br>회전으로 표현한 연속 latent action으로 VLA를 사전학습했다</li>
+<li><a href="../2605.15705/index.html">Feedback World Model Enables Precise Guidance of Diffusion Policy</a><br>실행 뒤 관찰로 world model의 예측 오차를 바로잡았다</li>
+<li><a href="../2605.17522/index.html">RoboFlow4D: A Lightweight Flow World Model Toward Real-Time Flow-Guided Robotic Manipulation</a><br>3D 움직임 흐름을 바로 예측해 조작을 이끄는 가벼운 RoboFlow4D</li>
+<li><a href="../2605.18287/index.html">StableVLA: Towards Robust Vision-Language-Action Models without Extra Data</a><br>잡음을 거르는 작은 adapter로 VLA의 시각 교란 강건성을 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

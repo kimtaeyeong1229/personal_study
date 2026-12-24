@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNACHUNKER: Learnable Tokenization for DNA Language Models | personal_study</title>
+<meta name="description" content="DNA 서열을 나누는 경계를 학습하는 언어 모델을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>DNACHUNKER: Learnable Tokenization for DNA Language Models</h1>
+    <p class="one">DNA 서열을 나누는 경계를 학습하는 언어 모델을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Taewon Kim,</span> <span class="author">Jihwan Shin,</span> <span class="author">Hyomin Kim,</span> <span class="author">Youngmok Jung,</span> <span class="author">Jonghoon Lee,</span> <span class="author">Won-Chul Lee,</span> <span class="author">Sungsoo Ahn,</span> <span class="author">Insu Han</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2601.03019;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>DNA에는 단어처럼 정해진 경계가 없어, 고정된 길이로 자르는 방식은 염기 삽입이나 결실, 반복에 취약하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DNAChunker는 masked DNA 언어 모델에 문맥에 따라 길이가 다른 조각으로 나누는 모듈을 넣었다. 기능이 많은 부위는 잘게, 반복되는 부위는 크게 묶도록 배우며 인간 참조 유전체로 사전학습했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="524" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>5개 benchmark에서 고정 토큰화 기준 모델보다 일관되게 나았고, 나누는 방식이 생물학적 정보를 반영하며 돌연변이에 강했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2601.00364/index.html">The Role of Mixed-Language Documents for Multilingual Large Language Model Pretraining</a><br>2%뿐인 이중언어 문서가 번역 능력을 크게 좌우함을 보였다</li>
+<li><a href="../2601.02819/index.html">Punctuation-aware Hybrid Trainable Sparse Attention for Large Language Models</a><br>문장부호를 의미 경계로 삼는 학습형 희소 attention</li>
+<li><a href="../2601.03425/index.html">The Illusion of Specialization: Unveiling the Domain-Invariant &quot;Standing Committee&quot; in Mixture-of-Experts Models</a><br>MoE는 분야가 달라도 같은 소수의 expert 묶음을 주로 쓴다</li>
+<li><a href="../2601.03448/index.html">Enhancing Linguistic Competence of Language Models through Pre-training with Language Learning Tasks</a><br>언어 학습 연습 문제를 섞어 사전학습해 언어 능력을 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

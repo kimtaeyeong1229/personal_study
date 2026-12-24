@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muon Does Not Converge on Convex Lipschitz Functions | personal_study</title>
+<meta name="description" content="Muon이 convex Lipschitz 함수에서 수렴하지 않음을 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Muon Does Not Converge on Convex Lipschitz Functions</h1>
+    <p class="one">Muon이 convex Lipschitz 함수에서 수렴하지 않음을 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Tetiana Parshakova,</span> <span class="author">Ahmed Khaled,</span> <span class="author">Michael Crawshaw,</span> <span class="author">Guillaume Garrigos,</span> <span class="author">Robert M. Gower</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.08980;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Muon은 실제로 잘 작동하지만 수렴 분석은 함수가 매끄럽다는 가정에 기댄다. 많은 optimizer 설계의 바탕인 convex Lipschitz(볼록하고 기울기가 제한된) 함수에서는 어떤지 따져 보지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>이 함수들에서 Muon이 수렴하는지 이론으로 살폈다. 또 update에서 버려진 오차를 다시 반영하는 error feedback을 넣고 CIFAR-10 분류와 nanoGPT 언어 모델링에서 시험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="468" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>학습률 일정을 어떻게 잡아도 Muon은 수렴하지 않았다. error feedback은 이론상 수렴을 되살리지만 실제 성능은 떨어뜨렸다. 저자들은 Muon의 성공이 매끄러움 같은 다른 구조에서 온다고 본다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.08541/index.html">Tokens-per-Parameter Coverage Is Critical for Robust LLM Scaling Law Extrapolation</a><br>파라미터당 토큰 비율을 다양하게 섞어야 scaling law 외삽이 안정됨을 보였다</li>
+<li><a href="../2605.08648/index.html">FLUX: Geometry-Aware Longitudinal Flow Matching with Mixture of Experts</a><br>짝 없는 시점별 관측에서 흐름과 상태 전환을 함께 찾음</li>
+<li><a href="../2605.09281/index.html">TileQ: Efficient Low-Rank Quantization of Mixture-of-Experts with 2D Tiling</a><br>MoE expert들이 저차원 인자를 2D 타일처럼 공유해 메모리를 아꼈다</li>
+<li><a href="../2605.09552/index.html">Phases of Muon: When Muon Eclipses SignSGD</a><br>Muon과 SignSGD 중 어느 쪽이 유리한지 데이터 분포로 갈라 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

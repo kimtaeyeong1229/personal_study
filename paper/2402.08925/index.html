@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaxMin-RLHF: Alignment with Diverse Human Preferences | personal_study</title>
+<meta name="description" content="가장 불리한 선호 집단을 챙기는 MaxMin-RLHF">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>MaxMin-RLHF: Alignment with Diverse Human Preferences</h1>
+    <p class="one">가장 불리한 선호 집단을 챙기는 MaxMin-RLHF</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Souradip Chakraborty,</span> <span class="author">Jiahao Qiu,</span> <span class="author">Hui Yuan,</span> <span class="author">Alec Koppel,</span> <span class="author">Furong Huang,</span> <span class="author">Dinesh Manocha,</span> <span class="author">Amrit Singh Bedi,</span> <span class="author">Mengdi Wang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2402.08925;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>RLHF는 선호 데이터로 보상 모델 하나를 만들어, 여러 사용자의 서로 다른 취향을 놓친다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>보상 하나로는 다양한 선호에 맞출 수 없음을 먼저 이론으로 보였다. 그다음 기댓값 최대화(EM) 알고리즘으로 선호 분포 여러 개를 섞은 형태를 학습하고, 가장 만족이 낮은 집단을 최대한 높이는 평등주의적 목표로 정책을 학습했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="441" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GPT-2와 Tulu2-7B 실험에서 기존 RLHF보다 승률이 평균 16% 넘게 올랐고, 다수 집단 성능을 해치지 않으면서 소수 집단 승률을 33% 넘게 개선했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2402.07314/index.html">Online Iterative Reinforcement Learning from Human Feedback with General Preference Model</a><br>reward 함수 가정 없이 선호 판정만으로 하는 RLHF 이론</li>
+<li><a href="../2402.07319/index.html">ODIN: Disentangled Reward Mitigates Hacking in RLHF</a><br>길이를 맡는 head를 따로 둬 긴 답이 점수받는 문제를 없앴다</li>
+<li><a href="../2402.08958/index.html">Towards Next-Level Post-Training Quantization of Hyper-Scale Transformers</a><br>attention 단위 복원으로 빠르고 정확하게 양자화한 aespa</li>
+<li><a href="../2402.09063/index.html">Soft Prompt Threats: Attacking Safety Alignment and Unlearning in Open-Source LLMs through the Embedding Space</a><br>입력 임베딩을 직접 조작해 공개 LLM의 정렬을 뚫었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

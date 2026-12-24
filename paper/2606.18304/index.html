@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attribution-Guided and Coverage-Maximized Pruning for Structural MoE Compression | personal_study</title>
+<meta name="description" content="MoE expert 안의 channel 단위로 잘라 내 메모리를 크게 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Attribution-Guided and Coverage-Maximized Pruning for Structural MoE Compression</h1>
+    <p class="one">MoE expert 안의 channel 단위로 잘라 내 메모리를 크게 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yifu Ding,</span> <span class="author">Jiacheng Wang,</span> <span class="author">Ge Yang,</span> <span class="author">Yongcheng Jing,</span> <span class="author">Jinyang Guo,</span> <span class="author">Xianglong Liu,</span> <span class="author">Dacheng Tao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.18304;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE는 메모리를 많이 쓴다. 기존 압축은 expert를 통째로 버리거나 거칠게 순위를 매겨, expert 안의 낭비를 못 잡는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>중요한 expert조차 정보가 소수 channel에 몰려 있음을 관찰했다. 어디를 얼마나 자를지를, 남는 channel 점수가 최대한 많이 덮이도록 하는 문제로 바꿔 attribution(출력에 기여한 정도) 근사로 푼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="450" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>50%나 25% 구조 가지치기에 4bit 양자화를 더해도 정확도를 지켰다. Qwen3-30B-A3B에서는 메모리를 5.27배 줄였고 기존 방법보다 꾸준히 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.15044/index.html">Equity with Efficiency: An Empirical Study of Tokenizers for Multilingual Large Language Models</a><br>동남아 11개 언어에서 공평함을 고려한 tokenizer들을 비교했다</li>
+<li><a href="../2606.17952/index.html">SoftMoE: Soft Differentiable Routing for Mixture-of-Experts in LLMs</a><br>expert 선택을 부드럽게 바꿔 층마다 쓸 expert 수까지 학습했다</li>
+<li><a href="../2606.18650/index.html">BLADE: Scalable Bi-level Adaptive Data Selection for LLM Training</a><br>Hessian 계산 없이 학습에 맞춰 가며 데이터를 고름</li>
+<li><a href="../2606.19036/index.html">Geometric and Stochastic Analysis of Discontinuities in Sparse Mixture-of-Experts</a><br>희소 MoE의 불연속면을 분석하고 매끄럽게 만드는 방법</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label-Free Post-hoc Alignment of Frozen Language Model Hidden States for Sentence-Similarity Retrieval | personal_study</title>
+<meta name="description" content="LLM의 내부 상태를 라벨 없이 선형 변환해 문장 검색에 쓸 수 있게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Label-Free Post-hoc Alignment of Frozen Language Model Hidden States for Sentence-Similarity Retrieval</h1>
+    <p class="one">LLM의 내부 상태를 라벨 없이 선형 변환해 문장 검색에 쓸 수 있게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">EMNLP 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>decoder 전용 LLM의 내부 상태는 의미 정보가 많지만 방향이 한쪽에 쏠려 있고 차원이 커서 검색에 그대로 쓰기 어렵다. 전용 embedding 모델 학습에는 짝 데이터와 연산이 든다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>LLM은 그대로 두고 후처리만 한다. NCWP는 whitening으로 쏠림을 펴고, 이웃 문장을 이용한 대조 학습으로 투영을 배운다. 추론 때는 선형 투영 하나면 된다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="564" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>STSBenchmark에서 8배 압축한 Qwen1.5-4B는 원래 상태보다 Spearman이 23.8 높았다. 검색 품질은 오르고 색인 크기는 줄었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2026.emnlp-main.2297/index.html">GRADFILTERING: Uncertainty-Aware Gradient Signal-to-Noise Data Selection for Instruction Tuning</a><br>작은 대리 모델의 기울기 신호로 instruction 데이터를 골라낸다</li>
+<li><a href="../acl-2026.emnlp-main.2317/index.html">PR-LoRA: Direction-Regularized Low-Rank Adaptation for Behavioral Alignment in Large Language Models</a><br>행동 방향 벡터로 LoRA를 초기화해 적은 데이터로 행동 교정</li>
+<li><a href="../acl-2026.emnlp-main.240/index.html">Q-Align: Query-Boundary Multilingual Alignment for LLM Safety Guardrails</a><br>질문이 끝나는 지점의 표현만 맞춰 다국어 안전 탐지를 개선했다</li>
+<li><a href="../acl-2026.emnlp-main.2406/index.html">dwDPO: Training Multi-Turn LLM Agents via Divergence-Weighted Direct Preference Optimization</a><br>두 행동 기록이 처음 갈라지는 단계에 DPO 손실을 집중시켰다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

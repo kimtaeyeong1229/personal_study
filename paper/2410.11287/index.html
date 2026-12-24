@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process Reward Model with Q-value Rankings | personal_study</title>
+<meta name="description" content="추론 단계의 점수를 Q-value 순위로 학습하는 PQM">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Process Reward Model with Q-value Rankings</h1>
+    <p class="one">추론 단계의 점수를 Q-value 순위로 학습하는 PQM</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wendi Li,</span> <span class="author">Yixuan Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.11287;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론의 중간 단계를 채점하는 process reward model은 보통 분류 문제로 만들어 각 단계를 따로 맞고 틀림으로 본다. 단계끼리 서로 의존하는 점을 반영하지 못했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>PQM은 단계별 추론을 Markov Decision Process(상태에서 행동을 고르는 과정)로 다시 정의한다. 새 비교 손실 함수로 Q-value의 순위를 최적화한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="321" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 샘플링 방식, 언어 모델, 다단계 추론 벤치마크에서 분류 기반 방식보다 성능이 좋았다. ablation으로 비교 손실의 효과도 확인했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.10148/index.html">AlphaDPO: Adaptive Reward Margin for Direct Preference Optimization</a><br>보상 차이의 목표치를 상황에 맞게 바꾸는 alpha-DPO를 제안했다</li>
+<li><a href="../2410.10630/index.html">Thinking LLMs: General Instruction Following with Thought Generation</a><br>LLM이 답하기 전에 생각하는 법을 사람 데이터 없이 익히게 했다</li>
+<li><a href="../2410.11348/index.html">RATE: Causal Explainability of Reward Models with Imperfect Counterfactuals</a><br>두 번 고쳐 쓰기로 reward model이 무엇에 점수를 주는지 잰다</li>
+<li><a href="../2410.11711/index.html">Zero-shot Model-based Reinforcement Learning using Large Language Models</a><br>LLM의 in-context 학습으로 연속 상태 환경의 동역학을 예측했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

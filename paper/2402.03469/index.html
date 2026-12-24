@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rethinking the Role of Proxy Rewards in Language Model Alignment | personal_study</title>
+<meta name="description" content="해석 가능한 특징만으로 만든 reward가 강한 모델과 겨뤘다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Rethinking the Role of Proxy Rewards in Language Model Alignment</h1>
+    <p class="one">해석 가능한 특징만으로 만든 reward가 강한 모델과 겨뤘다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sungdong Kim,</span> <span class="author">Minjoon Seo</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2402.03469;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 정렬에 쓰는 proxy reward model은 속을 알 수 없고, 믿을 만하게 학습되게 만들기도 쉽지 않다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>사람이 이해할 수 있는 특징을 조합해 white-box reward 함수를 거꾸로 설계했다. 이것으로 강화학습했을 때 gold reward와 함께 올라가는지를 살폈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="691" height="945" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>열린 질문에는 관련 있고 충분히 긴 답, 닫힌 질문에는 일관된 답이 중요했다. 이 reward로 학습한 모델은 정렬 벤치마크에서 강한 공개 RM과 견줄 만했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2402.02992/index.html">Decoding-time Realignment of Language Models</a><br>재학습 없이 추론 때 정렬 강도를 조절하는 DeRa</li>
+<li><a href="../2402.03282/index.html">A Theoretical Framework for Partially-Observed Reward States in RLHF</a><br>사람의 숨은 내적 상태를 넣은 RLHF 이론 틀</li>
+<li><a href="../2402.04291/index.html">BiLLM: Pushing the Limit of Post-Training Quantization for LLMs</a><br>LLM 가중치를 약 1비트로 줄여도 정확도를 지킨 BiLLM</li>
+<li><a href="../2402.04588/index.html">UltraLink: An Open-Source Knowledge-Enhanced Multilingual Supervised Fine-tuning Dataset</a><br>언어별 지식은 늘리고 공통 데이터는 줄인 다국어 SFT 데이터</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

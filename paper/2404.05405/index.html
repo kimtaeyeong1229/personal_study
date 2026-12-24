@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics of Language Models: Part 3.3, Knowledge Capacity Scaling Laws | personal_study</title>
+<meta name="description" content="언어 모델은 파라미터당 지식 2 bit를 저장한다는 것을 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Physics of Language Models: Part 3.3, Knowledge Capacity Scaling Laws</h1>
+    <p class="one">언어 모델은 파라미터당 지식 2 bit를 저장한다는 것을 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zeyuan Allen-Zhu,</span> <span class="author">Yuanzhi Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2404.05405;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>scaling law는 보통 loss나 벤치마크로 능력을 잰다. 모델이 지식을 실제 얼마나 담는지는 다르게 재야 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>(국가, 수도, 도시) 같은 튜플 형태의 사실 지식을 통제된 데이터로 학습시켜 저장된 bit 수를 추정했다. 학습 시간, 구조, 양자화, MoE, 데이터 품질의 영향도 살폈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="372" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>int8 양자화를 해도 파라미터당 2 bit였고 그 이상은 못 담았다. 7B 모델은 14B bit로, 영어 Wikipedia와 교과서를 합친 것보다 많다고 저자들은 추정했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2404.03862/index.html">Verifiable by Design: Aligning Language Models to Quote from Pre-Training Data</a><br>믿을 만한 원문을 그대로 인용하도록 모델을 맞췄다</li>
+<li><a href="../2404.05019/index.html">Shortcut-connected Expert Parallelism for Accelerating Mixture of Experts</a><br>통신과 계산을 겹치는 shortcut 구조로 MoE를 빠르게 했다</li>
+<li><a href="../2404.05560/index.html">Chinese Sequence Labeling with Semi-Supervised Boundary-Aware Language Model Pre-training</a><br>단어 경계 정보를 지도 방식으로 넣어 중국어 모델을 개선했다</li>
+<li><a href="../2404.08801/index.html">Megalodon: Efficient LLM Pretraining and Inference with Unlimited Context Length</a><br>문맥 길이 제한이 없는 Megalodon으로 Llama2와 겨뤘다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

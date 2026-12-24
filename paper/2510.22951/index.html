@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hankel Singular Value Regularization for Highly Compressible State Space Models | personal_study</title>
+<meta name="description" content="Hankel singular value를 규제해 SSM을 훨씬 잘 압축되게 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Hankel Singular Value Regularization for Highly Compressible State Space Models</h1>
+    <p class="one">Hankel singular value를 규제해 SSM을 훨씬 잘 압축되게 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Paul Schwerdtner,</span> <span class="author">Jules Berman,</span> <span class="author">Benjamin Peherstorfer</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.22951;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>state space model을 층으로 쓰는 신경망은 긴 시퀀스에 강하지만 학습 후 압축이 어려울 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>상태의 중요도를 나타내는 Hankel singular value의 합에 벌점을 주면 값들이 빠르게 작아져 버리기 쉬워진다. 시스템 행렬의 block-diagonal 구조를 이용해 학습 중에도 이 값을 효율적으로 계산하는 알고리즘을 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="490" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Long Range Arena 실험에서 표준 state space 층보다 최대 10배 더 압축되면서 높은 정확도를 유지했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.22037/index.html">ATLAS: Adaptive Transfer Scaling Laws for Multilingual Pretraining, Finetuning, and Decoding the Curse of Multilinguality</a><br>774번의 다국어 학습 실험으로 언어 전이를 반영한 scaling law를 만들었다</li>
+<li><a href="../2510.22673/index.html">Alias-Free ViT: Fractional Shift Invariance via Linear Attention</a><br>aliasing을 없앤 ViT로 이미지가 조금 밀려도 흔들리지 않게 했다</li>
+<li><a href="../2510.22980/index.html">How Muon’s Spectral Design Benefits Generalization: A Study on Imbalanced Data</a><br>Muon류 optimizer는 모든 주성분을 같은 속도로 배움</li>
+<li><a href="../2510.23013/index.html">MoEMeta: Mixture-of-Experts Meta Learning for Few-Shot Relational Learning</a><br>공통 지식과 과제별 문맥을 나눠 지식 그래프의 few-shot 관계 학습을 개선했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

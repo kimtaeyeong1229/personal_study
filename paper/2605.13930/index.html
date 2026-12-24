@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechanistic Interpretability of EEG Foundation Models via Sparse Autoencoders | personal_study</title>
+<meta name="description" content="뇌파(EEG) 기반 모델을 SAE로 풀어 조향이 되는 개념과 안 되는 개념을 가렸다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Mechanistic Interpretability of EEG Foundation Models via Sparse Autoencoders</h1>
+    <p class="one">뇌파(EEG) 기반 모델을 SAE로 풀어 조향이 되는 개념과 안 되는 개념을 가렸다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">William Lehn-Schiøler,</span> <span class="author">Magnus Ruud Kjær,</span> <span class="author">Rahul Thapa,</span> <span class="author">Magnus Guldberg Pedersen,</span> <span class="author">Anton Mosquera Storgaard,</span> <span class="author">Nick Williams,</span> <span class="author">Radu Gatej,</span> <span class="author">Tue Lehn-Schiøler</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.13930;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>EEG 기반 모델은 임상 성능이 높지만 내부 계산을 알 수 없어 의료에서 믿고 쓰기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SleepFM, REVE, LaBraM 세 Transformer에 TopK sparse autoencoder를 학습하고, 특징을 이상 여부, 나이, 성별, 약물 분류에 연결했다. 특징을 조향해 원하는 개념만 바뀌는지 쟀다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="852" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>개념은 골라서 조절되는 것, 담겨 있지만 얽힌 것, 담기지 않은 것으로 나뉘었다. 나이와 병적 소견처럼 하나를 누르면 다른 것도 망가지는 얽힘과, 전체 성능을 무너뜨리는 개입도 드러났다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.11920/index.html">Domain Restriction via Multi SAE Layer Transitions</a><br>층 사이의 SAE 표현 변화로 분야를 벗어난 입력을 가려낸다</li>
+<li><a href="../2605.12639/index.html">OceanCBM: A Concept Bottleneck Model for Mechanistic Interpretability in Ocean Forecasting</a><br>물리 개념을 중간에 거치는 모델로 해양 열량을 해석 가능하게 예측했다</li>
+<li><a href="../2605.14694/index.html">The Rate-Distortion-Polysemanticity Tradeoff in SAEs</a><br>SAE에서 복원, 성김, 뜻의 단일성 사이의 맞교환을 이론으로 밝혔다</li>
+<li><a href="../2605.15687/index.html">ASRU: Activation Steering Meets Reinforcement Unlearning for Multimodal Large Language Models</a><br>삭제 뒤의 답변 품질까지 목표로 삼는 멀티모달 unlearning을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

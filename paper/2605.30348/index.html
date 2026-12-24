@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLMSurgeon: Diagnosing Data Mixture of Large Language Models | personal_study</title>
+<meta name="description" content="모델이 생성한 글만 보고 pretraining 데이터의 분야 비율을 추정했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>LLMSurgeon: Diagnosing Data Mixture of Large Language Models</h1>
+    <p class="one">모델이 생성한 글만 보고 pretraining 데이터의 분야 비율을 추정했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yaxin Luo,</span> <span class="author">Jiacheng Cui,</span> <span class="author">Xiaohan Zhao,</span> <span class="author">Xinyi Shang,</span> <span class="author">Jiacheng Liu,</span> <span class="author">Xinyue Bi,</span> <span class="author">Zhaoyi Li,</span> <span class="author">Zhiqiang Shen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.30348;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM이 어떤 데이터를 어떤 비율로 배웠는지는 거의 공개되지 않아 사후에 점검하기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>LLMSurgeon은 생성한 글을 분류기로 나눈 결과를 그대로 세지 않는다. 분류기가 분야를 헷갈리는 정도를 추정해 역문제를 풀어 원래 비율을 되찾는다. 학습 비율이 공개된 모델들로 평가용 모음 LLMScan도 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="687" height="561" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>정해진 절차로 LLMScan에서 분야 비율을 높은 정확도로 복원했다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.29708/index.html">RASET: Router-Agnostic Safety-Critical Expert Tuning Exposes Localized Safety Enforcement Failures in Mixture-of-Experts LLMs</a><br>MoE의 안전 행동이 일부 expert에 몰려 있어 routing을 안 바꿔도 뚫림을 보였다</li>
+<li><a href="../2605.29714/index.html">Leveraging Routing Dynamics in Mixture-of-Experts Models for Efficient Language Adaptation</a><br>MoE가 여러 언어를 어떻게 나눠 처리하는지 보고 일부 expert만 고쳐 적응시켰다</li>
+<li><a href="../2605.31463/index.html">PithTrain: A Compact and Agent-Native MoE Training System</a><br>coding agent가 다루기 쉽게 만든 작은 MoE 학습 프레임워크를 내놓았다</li>
+<li><a href="../2606.00467/index.html">On the Limits of LLM Adaptability: Impact of LLM Pre-Training on Annotation Task Performance</a><br>LLM이 과제의 정의를 원래 얼마나 비슷하게 아는지가 주석 성능을 좌우</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

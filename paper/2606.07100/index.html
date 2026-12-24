@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LARA: Latent Action Representation Alignment for Vision-Language-Action Models | personal_study</title>
+<meta name="description" content="사람 영상의 잠재 행동 모델과 VLA를 표현 정렬로 함께 학습">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>LARA: Latent Action Representation Alignment for Vision-Language-Action Models</h1>
+    <p class="one">사람 영상의 잠재 행동 모델과 VLA를 표현 정렬로 함께 학습</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Mengya Liu,</span> <span class="author">Baoxiong Jia,</span> <span class="author">Jiangyong Huang,</span> <span class="author">Jingze Zhang,</span> <span class="author">Siyuan Huang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.07100;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>VLA는 실제 로봇 행동 데이터가 부족하다. 사람 영상에서 잠재 행동을 배우는 모델(LAM)은 보통 VLA와 따로 학습해, LAM은 실제 행동에 닻이 없고 VLA는 고정된 표현에 묶인다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>LARA는 표현 정렬로 둘을 함께 최적화한다. LAM은 행동 궤적을 보고 엉뚱한 화면 변화를 배우지 않게 되고, VLA는 LAM의 forward dynamics(행동 뒤 변화 예측)로 쓸모없는 궤적을 덜 만든다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="460" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>모의 3개와 실제 1개 벤치마크에서 사전학습, post-training 보강, LAM 개선에 각각 평균 ~10%, ~5%, ~15% 향상을 냈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.00336/index.html">From Noise to Control: Parameterized Diffusion Policies</a><br>행동 지도 위의 연속 파라미터로 diffusion policy를 조종한다</li>
+<li><a href="../2606.01865/index.html">Set-Supervised Diffusion Policy: Learning Action-Chunking Diffusion through Corrections</a><br>사람이 고쳐 준 행동과 잘못한 행동을 함께 써서 diffusion 학습</li>
+<li><a href="../2606.08414/index.html">PACT: Self-Evolving Physical Safety Alignment for Diffusion Policies in Embodied Manipulation</a><br>시범 데이터 없이 diffusion policy를 안전 제약 안으로 옮기는 PACT</li>
+<li><a href="../2606.09009/index.html">Scaling by Diversified Experience for Vision-Language-Action Models</a><br>제어에 필요한 특징을 분리하고 비슷한 샘플로 RL을 안정시킨 SyVLA</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

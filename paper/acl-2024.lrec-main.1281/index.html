@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sequence Reducible Holdout Loss for Language Model Pretraining | personal_study</title>
+<meta name="description" content="배울 것이 있는 데이터를 골라 언어 모델 사전학습 단계 수를 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Sequence Reducible Holdout Loss for Language Model Pretraining</h1>
+    <p class="one">배울 것이 있는 데이터를 골라 언어 모델 사전학습 단계 수를 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>COLING 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">COLING 2024;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>학습 중에 데이터를 골라 쓰면 단계 수가 줄지만, 주로 분류에만 적용됐다. 사전학습은 시간이 매우 오래 걸린다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>reducible holdout loss(따로 떼어 둔 데이터로 학습한 모델과 비교해 줄일 여지가 큰 예시를 고르는 방법)를 언어 모델의 문장 단위 손실에 맞게 고쳤다. 자기회귀와 masked 방식 모두 실험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="545" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>자기회귀 모델에서 전체 단계가 4.3% 줄고, 중간 목표 perplexity까지는 평균 21.5% 줄었다. 분야 밖 데이터에서도 더 좋았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2024.emnlp-main.50/index.html">Integrating Plutchik’s Theory with Mixture of Experts for Enhancing Emotion Classification</a><br>Plutchik의 감정 바퀴 이론에 따른 라벨과 MoE로 감정 분류를 개선했다</li>
+<li><a href="../acl-2024.lrec-main.1072/index.html">NLoPT: N-gram Enhanced Low-Rank Task Adaptive Pre-training for Efficient Language Model Adaption</a><br>LoRA 사전학습에 n-gram 정보를 더해 언어 모델을 과제에 맞췄다</li>
+<li><a href="../acl-2024.lrec-main.31/index.html">A CURATEd CATalog: Rethinking the Extraction of Pretraining Corpora for Mid-Resourced Languages</a><br>가장 큰 카탈루냐어 말뭉치를 만들고 문서마다 품질 점수를 매겼다</li>
+<li><a href="../acl-2024.lrec-main.588/index.html">Event Representation Learning with Multi-Grained Contrastive Learning and Triple-Mixture of Experts</a><br>여러 크기의 가리기와 MoE를 결합한 대조 학습으로 사건 표현을 배웠다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

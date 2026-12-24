@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Planning-based Reasoning by Trajectories Collection and Process Reward Synthesizing | personal_study</title>
+<meta name="description" content="풀이 궤적에 합성 점수를 매겨 DPO로 계획형 추론을 가르쳤다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Learning Planning-based Reasoning by Trajectories Collection and Process Reward Synthesizing</h1>
+    <p class="one">풀이 궤적에 합성 점수를 매겨 DPO로 계획형 추론을 가르쳤다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Fangkai Jiao,</span> <span class="author">Chengwei Qin,</span> <span class="author">Zhengyuan Liu,</span> <span class="author">Nancy F. Chen,</span> <span class="author">Shafiq Joty</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2402.00658;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM의 추론에는 환각과 결함이 있다. 계획 탐색은 느리고, 과정마다 사람이 주석을 다는 것은 비싸서 늘리기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>여러 추론 궤적을 모은 뒤, 자동으로 합성한 과정 reward로 순위를 매긴다. 이 순위를 선호 데이터로 삼아 Direct Preference Optimization(DPO)으로 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="1151" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>어려운 논리 추론 벤치마크에서 효과를 보였고, 7B 모델이 GPT-3.5-Turbo 같은 강한 모델을 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2401.17256/index.html">Weak-to-Strong Jailbreaking on Large Language Models</a><br>작은 모델 두 개로 큰 정렬 모델의 생성 확률을 뒤틀어 뚫었다</li>
+<li><a href="../2402.00530/index.html">Superfiltering: Weak-to-Strong Data Filtering for Fast Instruction-Tuning</a><br>작은 모델로 고른 데이터로 큰 모델을 학습해도 더 좋았다</li>
+<li><a href="../2402.00782/index.html">Dense Reward for Free in Reinforcement Learning from Human Feedback</a><br>reward model의 attention으로 보상을 토큰마다 나눠 줬다</li>
+<li><a href="../2402.00856/index.html">Towards Efficient Exact Optimization of Language Model Alignment</a><br>RL의 복잡함 없이 정렬 목표를 정확히 최적화하는 EXO</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

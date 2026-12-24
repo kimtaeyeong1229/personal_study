@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TiC-LM: A Web-Scale Benchmark for Time-Continual LLM Pretraining | personal_study</title>
+<meta name="description" content="시간에 따라 새 웹 데이터로 LLM을 갱신하는 벤치마크를 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>TiC-LM: A Web-Scale Benchmark for Time-Continual LLM Pretraining</h1>
+    <p class="one">시간에 따라 새 웹 데이터로 LLM을 갱신하는 벤치마크를 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jeffrey Li,</span> <span class="author">Mohammadreza Armandpour,</span> <span class="author">Iman Mirzadeh,</span> <span class="author">Sachin Mehta,</span> <span class="author">Vaishaal Shankar,</span> <span class="author">Raviteja Vemulapalli,</span> <span class="author">Samy Bengio,</span> <span class="author">Oncel Tuzel</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2504.02107;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>과거 웹 데이터로 학습한 LLM은 점점 낡는다. 새 데이터로 갱신하면서 옛 지식을 지키는 방법을 큰 규모에서 평가할 자원이 부족했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Common Crawl 수집분 114개로 시간 순 연속 사전학습 데이터 TiC-LM을 만들었다. 일반 웹, Wikipedia, StackExchange, 코드 문서별로 시간 구간을 나눠 평가한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="834" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>일반 웹 데이터에서는 옛 데이터를 고정 비율로 다시 섞고 학습 일정을 이어 붙이면, 처음부터 재학습과 비슷한 손실을 2.6 배 적은 계산으로 얻었다. 다시 보여 주기의 필요성은 분야마다 달랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2503.24067/index.html">TransMamba: A Sequence-Level Hybrid Transformer-Mamba Language Model</a><br>길이와 층에 따라 attention과 SSM을 바꿔 쓰는 TransMamba를 만들었다</li>
+<li><a href="../2504.01337/index.html">Advancing MoE Efficiency: A Collaboration-Constrained Routing (C2R) Strategy for Better Expert Parallelism Design</a><br>전문가가 소수끼리 뭉치도록 유도해 MoE 통신 비용을 절감</li>
+<li><a href="../2504.04151/index.html">STEP: Staged Parameter-Efficient Pre-training for Large Language Models</a><br>모델을 키우며 일부만 학습해 사전학습 메모리를 줄였다</li>
+<li><a href="../2504.06792/index.html">Domain-Specific Pruning of Large Mixture-of-Experts Models with Few-shot Demonstrations</a><br>예시 몇 개로 분야에 필요한 전문가만 남겨 거대 MoE를 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

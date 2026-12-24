@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsupervised Pretraining for Fact Verification by Language Model Distillation | personal_study</title>
+<meta name="description" content="라벨 없이 언어 모델 지식을 증류해 사실 검증 특징을 학습했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Unsupervised Pretraining for Fact Verification by Language Model Distillation</h1>
+    <p class="one">라벨 없이 언어 모델 지식을 증류해 사실 검증 특징을 학습했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Adrián Bazaga,</span> <span class="author">Pietro Liò,</span> <span class="author">Gos Micklem</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2309.16540;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사실 검증은 주장을 믿을 만한 지식 저장소의 증거와 맞춰 보는 일이다. 기존 방법은 주장과 정답 라벨이 달린 데이터로 이 짝 맞추기를 배웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SFAVEL은 사전학습 언어 모델의 특징을 증류(distillation)해 주석 없이 주장과 사실의 짝을 맞춘다. 말뭉치 사이의 의미 관계를 지키면서 짝을 잘 맞추게 하는 새 contrastive 손실을 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="873" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>linear evaluation(특징 위에 선형 분류기만 얹는 평가)에서 FB15k-237의 Hits@1을 5.3%, FEVER 정확도를 8% 올려 최고 성능을 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2309.08520/index.html">Scaling Laws for Sparsely-Connected Foundation Models</a><br>가중치 sparsity와 데이터 양의 관계를 잇는 첫 scaling law를 찾았다</li>
+<li><a href="../2309.13850/index.html">Statistical Perspective of Top-K Sparse Softmax Gating Mixture of Experts</a><br>Top-K sparse softmax gating MoE의 수렴 속도를 이론으로 밝혔다</li>
+<li><a href="../2310.01082/index.html">Linear attention is (maybe) all you need (to understand Transformer optimization)</a><br>선형화한 얕은 Transformer로 실제 학습 현상 여러 가지를 재현했다</li>
+<li><a href="../2310.01777/index.html">SEA: Sparse Linear Attention with Estimated Attention Mask</a><br>attention map을 선형 비용으로 추정해 sparse attention을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interpreting CLIP with Hierarchical Sparse Autoencoders | personal_study</title>
+<meta name="description" content="여러 굵기의 표현을 함께 배우는 SAE로 CLIP을 해석">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Interpreting CLIP with Hierarchical Sparse Autoencoders</h1>
+    <p class="one">여러 굵기의 표현을 함께 배우는 SAE로 CLIP을 해석</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Vladimir Zaigrajew,</span> <span class="author">Hubert Baniecki,</span> <span class="author">Przemyslaw Biecek</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.20578;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>기존 SAE는 activation 억제나 딱딱한 희소성 제약에 기대어, 복원 품질과 희소성을 함께 높이는 데 한계가 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Matryoshka SAE(MSAE)는 인형 속 인형처럼 여러 세밀도의 계층 표현을 동시에 학습해, 두 지표를 타협 없이 직접 최적화한다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>CLIP에서 cosine 유사도 0.99, 설명 못 한 분산 0.1 미만, 희소성 약 80%로 최고 수준의 균형을 냈다. 개념 120개 이상을 뽑아 유사도 검색과 편향 분석에 썼다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.18147/index.html">Jacobian Sparse Autoencoders: Sparsify Computations, Not Just Activations</a><br>activation뿐 아니라 계산 자체도 희소하게 만드는 Jacobian SAE를 제안했다</li>
+<li><a href="../2502.20344/index.html">LinguaLens: Towards Interpreting Linguistic Mechanisms of Large Language Models via Sparse Auto-Encoder</a><br>SAE로 LLM이 언어학적 특징을 어떻게 담는지 폭넓게 분석</li>
+<li><a href="../2502.20914/index.html">Everything, Everywhere, All at Once: Is Mechanistic Interpretability Identifiable?</a><br>같은 행동에 대한 mechanistic 설명이 하나로 정해지지 않음을 보였다</li>
+<li><a href="../2503.01822/index.html">Projecting Assumptions: The Duality Between Sparse Autoencoders and Concept Geometry</a><br>SAE의 구조가 무엇을 볼 수 있는지까지 정한다는 것을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

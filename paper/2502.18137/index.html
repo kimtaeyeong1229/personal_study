@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpargeAttention: Accurate and Training-free Sparse Attention Accelerating Any Model Inference | personal_study</title>
+<meta name="description" content="학습 없이 어떤 모델에도 쓰는 희소, 양자화 attention을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>SpargeAttention: Accurate and Training-free Sparse Attention Accelerating Any Model Inference</h1>
+    <p class="one">학습 없이 어떤 모델에도 쓰는 희소, 양자화 attention을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jintao Zhang,</span> <span class="author">Chendong Xiang,</span> <span class="author">Haofeng Huang,</span> <span class="author">Jia Wei,</span> <span class="author">Haocheng Xi,</span> <span class="author">Jun Zhu,</span> <span class="author">Jianfei Chen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.18137;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>attention은 길이의 제곱만큼 계산한다. 값이 0에 가까운 부분은 건너뛸 수 있지만, 기존 방법은 특정 모델의 패턴에 맞춰져 있어 두루 쓰기 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SpargeAttn은 실행 중에 두 단계로 거른다. 먼저 attention 분포를 빠르고 정확하게 예측해 일부 행렬 곱을 건너뛰고, 이어 softmax 특성을 이용한 필터로 추가 비용 없이 더 건너뛴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="747" height="396" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>저자들은 언어, 이미지, 영상 생성 모델에서 최종 성능을 잃지 않고 속도를 크게 높였다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.17605/index.html">PICASO: Permutation-Invariant Context Composition with State Space Models</a><br>여러 문서의 SSM 상태를 순서에 무관하게 합쳐 문맥 처리를 빠르게 했다</li>
+<li><a href="../2502.17607/index.html">Synthetic Text Generation for Training Large Language Models via Gradient Matching</a><br>gradient를 맞추는 방식으로 읽을 수 있는 합성 학습 문장을 만들었다</li>
+<li><a href="../2502.19002/index.html">The Sharpness Disparity Principle in Transformers for Accelerating Language Model Pre-Training</a><br>Transformer 블록별 뾰족함에 맞춘 learning rate로 사전학습을 앞당겼다</li>
+<li><a href="../2502.19261/index.html">Drop-Upcycling: Training Sparse Mixture of Experts with Partial Re-initialization</a><br>upcycling할 때 가중치 일부를 다시 초기화해 MoE의 장기 성능을 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

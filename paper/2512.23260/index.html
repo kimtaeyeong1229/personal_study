@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interpretable Safety Alignment via SAE-Constructed Low-Rank Subspace Adaptation | personal_study</title>
+<meta name="description" content="SAE로 안전 방향을 골라 LoRA를 초기화해 안전성을 끌어올렸다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Interpretable Safety Alignment via SAE-Constructed Low-Rank Subspace Adaptation</h1>
+    <p class="one">SAE로 안전 방향을 골라 LoRA를 초기화해 안전성을 끌어올렸다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Dianyun Wang,</span> <span class="author">Qingsen Ma,</span> <span class="author">Yuhu Shang,</span> <span class="author">Zhifeng Lu,</span> <span class="author">Zhenbo Xu,</span> <span class="author">Lechen Ning,</span> <span class="author">Huijia Wu,</span> <span class="author">Zhaofeng He</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2512.23260;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>안전 행동은 낮은 차원 구조로 결정된다고 알려졌지만, 적은 파라미터만 고치는 LoRA는 전체 미세조정이나 강화학습보다 안전 성능이 낮았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 한 뉴런이 여러 뜻을 겸해 안전 방향이 다른 개념과 얽힌 탓이라고 본다. SAILS는 sparse autoencoder로 뜻이 하나인 특징으로 푼 뒤 안전 관련 방향을 모아 LoRA의 시작값으로 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="1088" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Gemma-2-9B에서 파라미터의 0.19%만 고치고 안전율이 최대 99.6%였다. 전체 미세조정보다 7.4점 높고 RLHF 기반 모델과 비슷했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2512.11263/index.html">Features Emerge as Discrete States: The First Application of SAEs to 3D Representations</a><br>3D 복원 모델에 SAE를 적용하니 특징이 켜고 끄는 상태처럼 움직였다</li>
+<li><a href="../2512.18634/index.html">From Shortcut to Induction Head: How Data Diversity Shapes Algorithm Selection in Transformers</a><br>학습 데이터가 다양할수록 위치 요령 대신 induction head가 생겼다</li>
+<li><a href="../2601.05679/index.html">Do Sparse Autoencoders Identify Reasoning Features in Language Models?</a><br>SAE의 reasoning feature 상당수는 몇몇 단어만으로도 켜졌다</li>
+<li><a href="../2601.19208/index.html">How Do Transformers Learn to Associate Tokens: Gradient Leading Terms Bring Mechanistic Interpretability</a><br>Transformer가 단어 연상을 배우는 과정을 닫힌 식으로 설명했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

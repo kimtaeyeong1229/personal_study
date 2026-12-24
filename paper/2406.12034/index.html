@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-MoE: Towards Compositional Large Language Models with Self-Specialized Experts | personal_study</title>
+<meta name="description" content="LLM 하나를 스스로 특화한 expert 묶음으로 바꿨다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Self-MoE: Towards Compositional Large Language Models with Self-Specialized Experts</h1>
+    <p class="one">LLM 하나를 스스로 특화한 expert 묶음으로 바꿨다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Junmo Kang,</span> <span class="author">Leonid Karlinsky,</span> <span class="author">Hongyin Luo,</span> <span class="author">Zhen Wang,</span> <span class="author">Jacob Hansen,</span> <span class="author">James Glass,</span> <span class="author">David Cox,</span> <span class="author">Rameswar Panda</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.12034;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM을 특정 분야에 특화하면 다른 과제 성능이 떨어지는 대가가 따를 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Self-MoE는 모델이 만든 합성 데이터로 분야별 expert 모듈을 만든다. 공유 base LLM에 붙이고 스스로 최적화한 routing으로 켜며, 사람 라벨과 파라미터를 거의 늘리지 않는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="598" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>지식, 추론, 수학, 코딩 벤치마크에서 base LLM보다 평균 6.5%p 높았다. 모델 병합 방법들보다도 꾸준히 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.11353/index.html">$\texttt{MoE-RBench}$: Towards Building Reliable Language Models with Sparse Mixture-of-Experts</a><br>sparse MoE의 신뢰성을 세 가지 면에서 dense 모델과 비교했다</li>
+<li><a href="../2406.11813/index.html">How Do Large Language Models Acquire Factual Knowledge During Pretraining?</a><br>LLM이 사전학습 중 사실 지식을 얻고 잊는 과정을 추적했다</li>
+<li><a href="../2406.12272/index.html">Slot State Space Models</a><br>상태를 여러 slot으로 나눠 따로 갱신하는 SSM을 만들었다</li>
+<li><a href="../2406.14115/index.html">Take the essence and discard the dross: A Rethinking on Data Selection for Fine-Tuning Large Language Models</a><br>fine-tuning 데이터 선별법을 세 단계 틀로 정리하고 비교했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mimic-video: Video-Action Models for Generalizable Robot Control Beyond VLAs | personal_study</title>
+<meta name="description" content="정지 이미지 대신 영상 모델을 바탕으로 로봇 동작을 냈다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>mimic-video: Video-Action Models for Generalizable Robot Control Beyond VLAs</h1>
+    <p class="one">정지 이미지 대신 영상 모델을 바탕으로 로봇 동작을 냈다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jonas Pai,</span> <span class="author">Liam Achenbach,</span> <span class="author">Victoriano Montesinos,</span> <span class="author">Benedek Forrai,</span> <span class="author">Oier Mees,</span> <span class="author">Elvis Nava</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>RSS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2512.15692;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>VLA의 바탕은 정지한 웹 데이터로 학습해, 물리와 시간 관계를 로봇 궤적만으로 배워야 해서 데이터가 끝없이 필요하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>mimic-video는 인터넷 규모로 사전학습한 영상 모델에 flow matching 동작 decoder를 붙인다. 영상 모델이 잠재 표현으로 계획을 세우면 decoder가 inverse dynamics처럼 저수준 동작을 낸다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="399" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>시뮬레이션과 실제 조작에서 최고 성능을 냈고, 기존 VLA보다 표본 효율이 10배, 수렴 속도가 2배였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2512.13100/index.html">OXE-AugE: A Large-Scale Robot Augmentation of OXE for Scaling Cross-Embodiment Policy Learning</a><br>기존 로봇 데이터를 9종의 로봇 형태로 바꿔 늘렸다</li>
+<li><a href="../2512.13636/index.html">MindDrive: A Vision-Language-Action Model for Autonomous Driving via Online Reinforcement Learning</a><br>말로 된 주행 결정 단위에서 탐색해 VLA를 온라인 강화학습했다</li>
+<li><a href="../2512.16811/index.html">GeoPredict: Leveraging Predictive Kinematics and 3D Gaussian Geometry for Precise VLA Manipulation</a><br>학습 때만 미래 궤적과 3D 형상을 예측하게 한 GeoPredict</li>
+<li><a href="../2512.16881/index.html">PolaRiS: Scalable Real-to-Sim Evaluations for Generalist Robot Policies</a><br>실제 장면을 짧게 스캔해 만든 시뮬레이션으로 정책을 평가했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

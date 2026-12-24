@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoftDedup: an Efficient Data Reweighting Method for Speeding Up Language Model Pre-training | personal_study</title>
+<meta name="description" content="중복 문서를 지우지 않고 덜 뽑아 사전학습을 빠르게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>SoftDedup: an Efficient Data Reweighting Method for Speeding Up Language Model Pre-training</h1>
+    <p class="one">중복 문서를 지우지 않고 덜 뽑아 사전학습을 빠르게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Nan He,</span> <span class="author">Weichen Xiong,</span> <span class="author">Hanwen Liu,</span> <span class="author">Yi Liao,</span> <span class="author">Lei Ding,</span> <span class="author">Kai Zhang,</span> <span class="author">Guohua Tang,</span> <span class="author">Xiao Han</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2407.06654;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사전학습 데이터의 중복은 모델을 해친다. 찾아서 지우는 방식은 쓸 정보를 잃고 중복 정도의 차이를 무시한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>n-gram 모델로 표본이 나올 확률을 재어 data commonness(흔한 정도)를 정하고, 흔한 데이터의 표본 추출 가중치를 낮췄다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="1077" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>비슷한 perplexity를 학습 step 26% 이상 적게 얻었다. 같은 시간 학습하면 few-shot 정확도가 평균 1.77% 올랐고, 이미 중복을 없앤 데이터에서도 효과가 있었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2407.02118/index.html">Breaking Language Barriers: Cross-Lingual Continual Pre-Training at Scale</a><br>새 언어 모델은 기존 모델에 이어 학습하는 편이 자원을 아낌을 보였다</li>
+<li><a href="../2407.02490/index.html">MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention</a><br>attention의 패턴을 이용해 긴 입력의 prefilling을 최대 10배 빠르게</li>
+<li><a href="../2407.09941/index.html">Hydra: Bidirectional State Space Models Through Generalized Matrix Mixers</a><br>행렬 mixer 관점으로 양방향 Mamba인 Hydra를 만들었다</li>
+<li><a href="../2407.10347/index.html">Enhancing Long-range Dependency with State Space Model and Kolmogorov-Arnold Networks for Aspect-based Sentiment Analysis</a><br>Mamba와 문법 graph를 합쳐 속성별 감성 분석을 개선했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

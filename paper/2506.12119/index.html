@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixture-of-Experts Can Surpass Dense LLMs Under Strictly Equal Resource | personal_study</title>
+<meta name="description" content="총 파라미터, 계산, 데이터가 같아도 MoE가 밀집 모델을 이길 수 있음을 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Mixture-of-Experts Can Surpass Dense LLMs Under Strictly Equal Resource</h1>
+    <p class="one">총 파라미터, 계산, 데이터가 같아도 MoE가 밀집 모델을 이길 수 있음을 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Houyi Li,</span> <span class="author">Ka Man Lo,</span> <span class="author">Shijie Xuyang,</span> <span class="author">Ziqi Wang,</span> <span class="author">Wenzhen Zheng,</span> <span class="author">Haocheng Zhang,</span> <span class="author">Zhao Li,</span> <span class="author">Shuigeng Zhou</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026 Oral</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.12119;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE는 token당 계산을 늘리지 않고 용량을 키운다. 하지만 모든 자원이 똑같을 때도 밀집 모델보다 나은지는 잘 검토되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MoE 구조를 최적화한 뒤 활성 비율을 바꿔 가며 비교했다. 20억 모델 약 200개와 70억 모델 50개 이상을 총 50조 token으로 학습했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="529" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>활성 비율이 최적 구간인 MoE는 밀집 모델을 앞섰고 이 구간은 모델 크기가 달라도 일정했다. 추가 데이터가 드는 문제는 데이터를 재사용해 풀었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.11389/index.html">Curriculum-Guided Layer Scaling for Language Model Pretraining</a><br>층을 늘리며 데이터 난도도 함께 높이는 사전학습 CGLS를 제안했다</li>
+<li><a href="../2506.11891/index.html">Understanding Input Selectivity in Mamba: Impact on Approximation Power, Memorization, and Associative Recall Capacity</a><br>Mamba의 입력 선택성이 근사력과 기억력에 주는 도움을 분석했다</li>
+<li><a href="../2506.12597/index.html">Automatic Expert Discovery in LLM Upcycling via Sparse Interpolated Mixture-of-Experts</a><br>instruction tuning 중에 분야별 희소 전문가를 자동으로 찾아 MoE를 만들었다</li>
+<li><a href="../2506.12932/index.html">Complexity Scaling Laws for Neural Models using Combinatorial Optimization</a><br>외판원 문제로 문제 복잡도에 관한 scaling law를 세웠다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sampling-Efficient Test-Time Scaling: Self-Estimating the Best-of-N Sampling in Early Decoding | personal_study</title>
+<meta name="description" content="생성 초반의 일관성으로 후보를 잘라 Best-of-N 비용을 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Sampling-Efficient Test-Time Scaling: Self-Estimating the Best-of-N Sampling in Early Decoding</h1>
+    <p class="one">생성 초반의 일관성으로 후보를 잘라 Best-of-N 비용을 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yiming Wang et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2503.01422;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>N개를 생성해 가장 좋은 답을 고르는 Best-of-N은 N개를 끝까지 만드느라 GPU 메모리를 많이 쓰고, reward model의 메모리와 지연, 학습 비용도 든다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ST-BoN은 생성 초반에 모델 내부 상태가 얼마나 일관된지 보고 가장 유망한 경로를 고른 뒤 나머지는 중간에 끊는다. reward model은 필요 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="745" height="347" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>동적 GPU 메모리를 80% 넘게, 지연을 50% 줄였다. Full-BoN과 같은 성능을 계산 비용 70%~80% 절감해 냈고, 같은 비용이면 정확도가 3~4점 높았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.18482/index.html">MixLLM: Dynamic Routing in Mixed Large Language Models</a><br>품질, 비용, 지연을 함께 따지며 계속 배우는 LLM router를 만들었다</li>
+<li><a href="../2502.19335/index.html">Gatekeeper: Improving Model Cascades Through Confidence Tuning</a><br>작은 모델이 언제 큰 모델에 넘길지 알도록 새 loss로 학습했다</li>
+<li><a href="../2503.03205/index.html">MA-LoT: Model-Collaboration Lean-based Long Chain-of-Thought Reasoning enhances Formal Theorem Proving</a><br>LLM의 긴 추론과 Lean4 검증기를 주고받게 해 정리를 증명한다</li>
+<li><a href="../2503.04412/index.html">Wider or Deeper? Scaling LLM Inference-Time Compute with Adaptive Branching Tree Search</a><br>새 답을 더 뽑을지 기존 답을 고칠지 정하는 tree search를 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

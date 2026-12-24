@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FloE: On-the-Fly MoE Inference on Memory-constrained GPU | personal_study</title>
+<meta name="description" content="전문가 파라미터를 압축해 작은 GPU에서 MoE를 빠르게 돌렸다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>FloE: On-the-Fly MoE Inference on Memory-constrained GPU</h1>
+    <p class="one">전문가 파라미터를 압축해 작은 GPU에서 MoE를 빠르게 돌렸다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuxin Zhou,</span> <span class="author">Zheng Li,</span> <span class="author">Jun Zhang,</span> <span class="author">Jue Wang,</span> <span class="author">Yiping Wang,</span> <span class="author">Zhongle Xie,</span> <span class="author">Ke Chen,</span> <span class="author">Lidan Shou</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.05950;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>메모리가 작은 GPU에서는 전문가를 CPU에 두고 필요할 때 옮긴다. 옮길 양이 커서 PCIe 대역폭이 병목이 됐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>FloE는 드물게 켜지는 전문가 안에 중복이 많다는 점을 이용한다. 내부 행렬을 압축해 옮기는 양을 줄이고, 값싼 희소 예측을 함께 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="357" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Mixtral-8x7B의 전문가를 9.3 배 압축해 11GB GPU에서 돌렸고, RTX 3090에서 DeepSpeed-MII보다 48.7 배 빨랐다. 평균 성능 저하는 4.4~7.6%였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.05753/index.html">Towards Embodiment Scaling Laws in Robot Locomotion</a><br>로봇 몸체를 많이 바꿔 학습할수록 처음 보는 로봇에 잘 통함을 보였다</li>
+<li><a href="../2505.05799/index.html">MxMoE: Mixed-precision Quantization for MoE with Accuracy and Performance Co-Design</a><br>MoE의 부분마다 다른 비트를 배정하는 혼합 정밀도 양자화를 만들었다</li>
+<li><a href="../2505.06699/index.html">Model Steering: Learning with a Reference Model Improves Generalization Bounds and Scaling Laws</a><br>참조 모델로 데이터를 가중해 학습하는 model steering의 이론을 세웠다</li>
+<li><a href="../2505.07796/index.html">Learning Dynamics in Continual Pre-Training for Large Language Models</a><br>이어서 사전학습할 때의 손실을 예측하는 scaling law를 세웠다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

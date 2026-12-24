@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism: Spectral-Aware Block-Sparse Attention | personal_study</title>
+<meta name="description" content="평균 pooling이 위치 정보를 지우는 원인을 밝히고 보정했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Prism: Spectral-Aware Block-Sparse Attention</h1>
+    <p class="one">평균 pooling이 위치 정보를 지우는 원인을 밝히고 보정했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xinghao Wang,</span> <span class="author">Pengyu Wang,</span> <span class="author">Xiaoran Liu,</span> <span class="author">Fangxu Liu,</span> <span class="author">Jason Chu,</span> <span class="author">Kai Song,</span> <span class="author">Xipeng Qiu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.08426;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>block-sparse attention은 긴 입력 처리를 빠르게 하지만 중요한 block을 고르는 비용이 크다. 평균을 내 대략 보는 방식은 부정확했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>평균 pooling이 RoPE와 만나 고주파 성분을 상쇄해 가까운 위치 정보를 놓치게 함을 증명했다. Prism은 고주파와 저주파를 나눠 다루고 에너지에 맞춰 temperature를 보정해, 학습 없이 block 연산만으로 고른다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="325" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>full attention과 같은 수준의 정확도를 유지하며 최대 5.1배 빨라졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.07488/index.html">Deriving Neural Scaling Laws from the Statistics of Natural Language</a><br>언어의 통계만으로 neural scaling 지수를 예측하는 이론을 만들었다</li>
+<li><a href="../2602.07616/index.html">SERE: Similarity-based Expert Re-routing for Efficient Batch Decoding in MoE Models</a><br>비슷한 expert로 token을 돌려 MoE의 batch 디코딩을 빠르게 했다</li>
+<li><a href="../2602.08621/index.html">Sparse Models, Sparse Safety: Unsafe Routes in Mixture-of-Experts LLMs</a><br>라우터 몇 개만 건드려도 MoE의 안전성이 무너짐</li>
+<li><a href="../2602.09001/index.html">DirMoE: Dirichlet-Routed Mixture of Experts</a><br>expert 선택과 비중 배분을 분리한 미분 가능한 MoE router를 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

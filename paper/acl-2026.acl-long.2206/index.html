@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Influence-based Online Experience Selection for Effective RLHF | personal_study</title>
+<meta name="description" content="학습 샘플의 영향력을 추정해 해로운 경험을 거르는 RLHF">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Influence-based Online Experience Selection for Effective RLHF</h1>
+    <p class="one">학습 샘플의 영향력을 추정해 해로운 경험을 거르는 RLHF</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">ACL 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>RLHF는 샘플 효율이 낮고 비용이 크며 수렴이 느리다. 기존 RL 데이터 선별은 경험적 지표에 기대어 최적화 목표와의 연결이 설명되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>InfOES는 data attribution(어느 데이터가 결과에 영향을 줬는지 추적하는 기법)을 policy gradient에 넣어 샘플별 영향력을 실시간으로 추정하고, 해로운 샘플을 바로 걸러낸다. PPO, GRPO 등과 함께 쓸 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="489" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>더 적은 최적화 단계로 더 나은 정렬 성능을 냈다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2026.acl-long.2057/index.html">AIPO: Adaptive Information Guided Token-Level Reinforcement Learning for Large Language Model Reasoning</a><br>추론에 결정적인 token만 골라 업데이트하는 RL, AIPO</li>
+<li><a href="../acl-2026.acl-long.2196/index.html">KARL: Reinforcement Learning for LLM Agents on Multi-Turn Knowledge-Intensive Agentic Tasks</a><br>필요한 지식을 스스로 찾아 쓰도록 RL로 학습한 에이전트 KARL</li>
+<li><a href="../acl-2026.acl-long.36/index.html">DecIF: Improving Instruction-Following through Decomposition</a><br>합성 과정을 잘게 쪼개 지시 따르기 데이터를 만드는 DecIF</li>
+<li><a href="../acl-2026.acl-long.505/index.html">Learning from Evolving Training Dynamics: An Entropy-Maximizing Data Curation Strategy for LLM Supervised Post-Training</a><br>모델 실력이 느는 것에 맞춰 학습 샘플을 다시 고르는 EVO-Curate</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

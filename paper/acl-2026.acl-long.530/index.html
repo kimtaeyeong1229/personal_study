@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolving Sparsity: Leveraging Token Importance Dynamics for Efficient LLM Decoding with Sparse Attention | personal_study</title>
+<meta name="description" content="토큰 중요도를 생성 단계와 층을 따라 이어받아 sparse attention을 빠르게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Evolving Sparsity: Leveraging Token Importance Dynamics for Efficient LLM Decoding with Sparse Attention</h1>
+    <p class="one">토큰 중요도를 생성 단계와 층을 따라 이어받아 sparse attention을 빠르게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">ACL 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>긴 문맥에서는 토큰을 생성할 때마다 attention 비용이 크다. 기존 sparse 방식은 고정된 중요도를 매번 전체 cache에서 다시 계산한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>과거 attention 점수를 감쇠시키며 누적해 장기 중요도를 유지한다. 또 검색을 잘하는 head가 현재 질문과 관련된 위치를 찾아 다른 층에 전달한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="969" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>대부분의 설정에서 전체 attention에 근접했다. attention 지연은 최대 5.36×, 전체 생성은 2.33× 빨라졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2026.acl-long.486/index.html">InstructDiff: Domain-Adaptive Data Selection via Contrastive Entropy for Efficient LLM Fine-Tuning</a><br>기본 모델과 살짝 튜닝한 모델의 entropy 차이로 학습 데이터를 골랐다</li>
+<li><a href="../acl-2026.acl-long.487/index.html">Jakiro: Boosting Speculative Decoding via Decoupled MoE</a><br>초안 모델에 MoE를 넣어 더 다양한 후보를 내게 해 추론을 빠르게 했다</li>
+<li><a href="../acl-2026.acl-long.561/index.html">Capability Decomposition for Unified Information Extraction via Hierarchical Mixture-of-Experts</a><br>정보 추출을 판단, 위치 찾기, 연결하기로 나눠 MoE adapter로 학습했다</li>
+<li><a href="../acl-2026.acl-long.973/index.html">SAME: Signer-Aware Mixture-of-Experts for Test-Time Adaptation in Sign Language Translation</a><br>수어하는 사람의 특징에 맞춰 시험 중에 적응하는 번역 모듈을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

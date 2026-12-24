@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poisoning Language Models During Instruction Tuning | personal_study</title>
+<meta name="description" content="오염 예시 100개로 instruction-tuned 모델을 조종할 수 있었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Poisoning Language Models During Instruction Tuning</h1>
+    <p class="one">오염 예시 100개로 instruction-tuned 모델을 조종할 수 있었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Alexander Wan,</span> <span class="author">Eric Wallace,</span> <span class="author">Sheng Shen,</span> <span class="author">Dan Klein</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2305.00944;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>instruction tuning 데이터에는 사용자가 낸 예시가 섞인다. 누군가 악의적인 예시를 넣으면 어떻게 되는지가 문제다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>특정 trigger 문구가 입력에 나오면 예측이 틀어지도록 오염 예시를 만들었다. LM을 bag-of-words로 근사해 예시의 입력과 출력을 최적화하고, 공개 모델에서 평가했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>100개만으로 수백 개의 처음 보는 과제에서 임의의 문구를 늘 부정적으로 판단하게 하거나 엉터리 출력을 내게 했다. 큰 모델일수록 더 취약했고, 방어책은 효과가 제한적이면서 정확도를 떨어뜨렸다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2304.11082/index.html">Fundamental Limitations of Alignment in Large Language Models</a><br>나쁜 행동을 완전히 없애지 않는 정렬은 프롬프트 공격에 뚫림을 이론으로 증명</li>
+<li><a href="../2305.00350/index.html">POUF: Prompt-Oriented Unsupervised Fine-tuning for Large Pre-trained Models</a><br>레이블 없는 목표 데이터만으로 큰 모델이나 prompt를 적응시켰다</li>
+<li><a href="../2305.03047/index.html">Principle-Driven Self-Alignment of Language Models from Scratch with Minimal Human Supervision</a><br>사람이 쓴 원칙 몇 개와 LLM 자체 생성으로 모델을 스스로 정렬</li>
+<li><a href="../2305.05940/index.html">Multilingual LLMs are Better Cross-lingual In-context Learners with Alignment</a><br>예시를 언어 간에 맞춰 골라 다른 언어에서의 in-context learning을 개선</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

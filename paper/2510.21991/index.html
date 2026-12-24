@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-Steps Diffusion Policy for Robotic Manipulation via Genetic Denoising | personal_study</title>
+<meta name="description" content="잡음 제거 궤적을 골라 확산 정책을 2단계로 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Two-Steps Diffusion Policy for Robotic Manipulation via Genetic Denoising</h1>
+    <p class="one">잡음 제거 궤적을 골라 확산 정책을 2단계로 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Mateo Clemente,</span> <span class="author">Leo Brunswic,</span> <span class="author">Rui Heng Yang,</span> <span class="author">Xuan Zhao,</span> <span class="author">Yasser Khalil,</span> <span class="author">Haoyu Lei,</span> <span class="author">Amir Rasouli,</span> <span class="author">Yinchuan Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.21991;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇용 확산 정책은 이미지 생성의 추론 방식을 그대로 가져와, 로봇 행동 분포의 특성을 살리지 못했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>행동 분포가 낮은 차원이고 구조가 뚜렷하므로 5번의 신경망 계산(NFE)으로도 충분함을 보였다. genetic denoising은 여러 후보 중 분포를 벗어날 위험이 낮은 궤적을 골라 이어 간다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="749" height="545" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>D4RL과 Robomimic 14개 과제에서 NFE 2번으로 성능을 유지하거나 높였고, 200만 번 넘는 평가에서 표준 확산 정책보다 최대 20% 좋았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.12276/index.html">Spatial Forcing: Implicit Spatial Representation Alignment for Vision-language-action Model</a><br>3D 기반 모델의 표현에 맞춰 VLA에 공간 감각을 심었다</li>
+<li><a href="../2510.17439/index.html">From Spatial to Actions: Grounding Vision-Language-Action Model in Spatial Foundation Priors</a><br>3D 공간 토큰을 동작 헤드에만 넣는 FALCON</li>
+<li><a href="../2511.01571/index.html">PixelVLA: Advancing Pixel-level Understanding in Vision-Language-Action Model</a><br>픽셀 수준 이해와 그림 지시를 지원하는 PixelVLA</li>
+<li><a href="../2511.02776/index.html">XR-1: Towards Versatile Vision-Language-Action Models via Learning Unified Vision-Motion Representations</a><br>시각 변화와 로봇 움직임을 함께 담은 코드로 VLA를 학습했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

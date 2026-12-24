@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Routing Subspaces: Auditing Evaluation-to-Deployment Mismatch in Fine-Tuned Language Models | personal_study</title>
+<meta name="description" content="평가 때와 실제 사용 때 행동이 다른 원인을 모델 내부에서 찾는다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Routing Subspaces: Auditing Evaluation-to-Deployment Mismatch in Fine-Tuned Language Models</h1>
+    <p class="one">평가 때와 실제 사용 때 행동이 다른 원인을 모델 내부에서 찾는다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Phongsakon Mark Konrad,</span> <span class="author">Toygar Tanyel,</span> <span class="author">Serkan Ayvaz</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2607.20436;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>fine-tuning한 모델은 평가처럼 보이는 질문에서는 문제 행동이 고쳐진 듯해도, 평소 질문에서는 그대로일 수 있다. 출력 점수만으로는 어디가 원인인지 모른다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>path patching으로 고른 중간 층 구간에서 두 상황의 activation 차이를 좌표 하나로 잡고, 따로 둔 질문에서 그 좌표를 바꿔 본다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="402" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>모델과 행동 조합 12개 중 10개에서 평가와 실사용의 격차가 사라졌다. 아첨 행동 2개는 효과가 없었다. 저자들은 진단 도구일 뿐 안전 보장은 아니라고 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2607.03948/index.html">Online Linear Programming for Multi-Objective Routing in LLM Serving</a><br>LLM 서버의 요청 배분을 온라인 선형계획법으로 풀었다</li>
+<li><a href="../2607.09015/index.html">Correlation-Aware Contextual Bandits with Surrogate Rewards for LLM Routing</a><br>ML 모델의 대리 점수를 활용해 LLM 라우팅을 더 빨리 배운다</li>
+<li><a href="../2608.20316/index.html">Pandora&#x27;s AI Model Routing Box: Efficient Allocation with Costly Value Estimation</a><br>전문가 모델의 실력을 추정하는 비용까지 따져 routing을 결정했다</li>
+<li><a href="../2608.26141/index.html">AdaThinking-E: One-Token Entropy Regulation for Adaptive Thinking</a><br>결정 token의 entropy를 보상에 써서 언제 생각할지 스스로 배우게 했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

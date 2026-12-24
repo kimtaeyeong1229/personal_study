@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reward Model Learning vs. Direct Policy Optimization: A Comparative Analysis of Learning from Human Preferences | personal_study</title>
+<meta name="description" content="RLHF와 DPO의 성능 한계를 이론으로 나란히 비교">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Reward Model Learning vs. Direct Policy Optimization: A Comparative Analysis of Learning from Human Preferences</h1>
+    <p class="one">RLHF와 DPO의 성능 한계를 이론으로 나란히 비교</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Andi Nika,</span> <span class="author">Debmalya Mandal,</span> <span class="author">Parameswaran Kamalaruban,</span> <span class="author">Georgios Tzannetos,</span> <span class="author">Goran Radanović,</span> <span class="author">Adish Singla</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2403.01857;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사람 선호로 배우는 두 방식인 RLHF와 DPO 중 어느 쪽이 언제 유리한지 체계적인 비교가 부족했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>정책은 log-linear, 보상은 선형인 경우로 좁혀 두 방식의 성능 차이 한계를 구한다. 표본 수, 차원, 정규화 온도를 함께 따지고 근사 최적화와 MDP(연속 의사결정) 상황까지 넓혔다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>참 보상을 모델이 표현할 수 없을 때 RLHF에는 일정한 오차가 남지만, DPO는 온도를 조절하면 오차가 계속 줄어드는 성질을 유지한다고 보였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2402.19446/index.html">ArCHer: Training Language Model Agents via Hierarchical Multi-Turn RL</a><br>발화 단위와 토큰 단위 두 층으로 LLM 에이전트를 강화학습</li>
+<li><a href="../2403.00409/index.html">Provably Robust DPO: Aligning Language Models with Noisy Feedback</a><br>선호 라벨이 일부 뒤바뀌어도 버티는 DPO 손실 함수</li>
+<li><a href="../2403.02884/index.html">MathScale: Scaling Instruction Tuning for Mathematical Reasoning</a><br>개념 그래프로 수학 문제를 대량 생성해 추론 능력을 올린 MathScale</li>
+<li><a href="../2403.03017/index.html">OPEx: A Component-Wise Analysis of LLM-Centric Agents in Embodied Instruction Following</a><br>지시를 따르는 가상 로봇에서 어느 부품이 성능을 좌우하는지 분해 분석</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decoding-Time Language Model Alignment with Multiple Objectives | personal_study</title>
+<meta name="description" content="목표별 모델의 예측을 생성 때 가중 합산하는 MOD">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Decoding-Time Language Model Alignment with Multiple Objectives</h1>
+    <p class="one">목표별 모델의 예측을 생성 때 가중 합산하는 MOD</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ruizhe Shi,</span> <span class="author">Yifang Chen,</span> <span class="author">Yushi Hu,</span> <span class="author">Alisa Liu,</span> <span class="author">Hannaneh Hajishirzi,</span> <span class="author">Noah A. Smith,</span> <span class="author">Simon S. Du</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.18853;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>정렬 방법은 대부분 보상 하나에 맞춰 최적화해, 사용자마다 다른 목표 비중에 대응하기 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>multi-objective decoding은 목표마다 따로 학습한 모델들의 다음 토큰 예측을 원하는 비중으로 선형 결합한다. PPO, DPO 같은 방법들이 공통 형태를 가진다는 점에서 수식으로 정확히 풀리는 해를 얻고, 최적성 보장도 증명했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="460" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>세 목표를 똑같이 둘 때 가중치를 합치는 기준보다 전체 보상이 12.8% 높았다. 세 LLM을 조합해 Toxigen 유해성을 거의 0%로 낮추고 다른 세 지표는 7.9~33.3% 개선했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.17692/index.html">From Distributional to Overton Pluralism: Investigating Large Language Model Alignment</a><br>정렬 후 줄어든 듯한 답의 다양성은 여러 답을 한데 모은 결과</li>
+<li><a href="../2406.18245/index.html">Weak Reward Model Transforms Generative Models into Robust Causal Event Extraction Systems</a><br>사람처럼 채점하는 평가 모델을 보상으로 써서 인과 사건 추출</li>
+<li><a href="../2407.01470/index.html">DogeRM: Equipping Reward Models with Domain Knowledge through Model Merging</a><br>분야 지식 모델을 병합해 보상 모델을 강화하는 DogeRM</li>
+<li><a href="../2407.02273/index.html">Language Model Alignment in Multilingual Trolley Problems</a><br>100개 넘는 언어의 트롤리 딜레마로 LLM의 도덕 판단을 비교</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segment-Level Attribution for Selective Learning of Long Reasoning Traces | personal_study</title>
+<meta name="description" content="긴 풀이에서 답에 중요한 구간만 골라 학습시켰다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Segment-Level Attribution for Selective Learning of Long Reasoning Traces</h1>
+    <p class="one">긴 풀이에서 답에 중요한 구간만 골라 학습시켰다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Siyuan Wang,</span> <span class="author">Yanchen Liu,</span> <span class="author">Xiang Ren</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.00425;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>긴 chain-of-thought 중 답에 기여하는 부분은 적고 반복되거나 잘린 내용이 많다. 그대로 지도학습하면 장황하기만 한 습관까지 배운다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>integrated gradient(각 토큰이 답에 준 영향을 재는 기법)로 구간별 영향의 크기와 방향 일관성을 잰다. 영향은 크지만 방향이 적당히 섞인 구간을 되돌아보는 추론으로 보고, 이 구간만 학습하고 나머지는 손실 계산에서 뺀다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="679" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 모델과 데이터셋에서 정확도와 출력 효율이 모두 좋아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2601.22318/index.html">Federate the Router: Learning Language Model Routers with Sparse and Decentralized Evaluations</a><br>평가 데이터를 모으지 않고 각자 지닌 채 LLM 라우터를 함께 학습</li>
+<li><a href="../2601.22446/index.html">Anytime Safe PAC Efficient Reasoning</a><br>성능 손실을 정한 선 아래로 지키며 thinking 모델 호출을 줄였다</li>
+<li><a href="../2602.01070/index.html">What If We Allocate Test-Time Compute Adaptively?</a><br>검증 모델 점수를 보며 문제마다 추론 계산을 다르게 배분했다</li>
+<li><a href="../2602.01198/index.html">A State-Transition Framework for Efficient LLM Reasoning</a><br>이전 추론을 상태 하나에 담아 긴 추론의 attention 비용을 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

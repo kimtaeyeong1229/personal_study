@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARM: Multi-Objective Test-Time Alignment via Preference-Aware Autoregressive Reward Model | personal_study</title>
+<meta name="description" content="선호 벡터를 입력받는 보상 모델 하나로 생성을 조절하는 PARM">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>PARM: Multi-Objective Test-Time Alignment via Preference-Aware Autoregressive Reward Model</h1>
+    <p class="one">선호 벡터를 입력받는 보상 모델 하나로 생성을 조절하는 PARM</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Baijiong Lin,</span> <span class="author">Weisen Jiang,</span> <span class="author">Yuancheng Xu,</span> <span class="author">Hao Chen,</span> <span class="author">Ying-Cong Chen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.06274;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM을 고정한 채 사용자 선호에 맞추는 기존 GenARM은 선호 차원마다 보상 모델을 따로 학습해 합친다. 추론 비용이 늘고 결과가 사용자 선호와 어긋난다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>PARM은 모든 선호 차원을 함께 학습한 단일 autoregressive reward model이다. 선호 벡터를 조건으로 주는 bilinear 형태의 LoRA(PBLoRA)를 써서 추론 때 목표 간 균형을 정밀하게 조절한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="688" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>기존 방법보다 추론 비용이 줄고 선호 벡터를 더 잘 따랐다. 작은 PARM으로 더 큰 LLM을 이끌 수도 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.05470/index.html">Flow-GRPO: Training Flow Matching Models via Online RL</a><br>flow matching 생성 모델에 online RL을 적용한 Flow-GRPO</li>
+<li><a href="../2505.06273/index.html">Policy-labeled Preference Learning: Is Preference Enough for RLHF?</a><br>선호를 regret으로 모델링해 RLHF의 가능도 오류를 줄였다</li>
+<li><a href="../2505.07271/index.html">On the Robustness of Reward Models for Language Model Alignment</a><br>batch별 보상 합을 0으로 묶어 reward model을 강건하게 했다</li>
+<li><a href="../2505.07274/index.html">Cache-Efficient Posterior Sampling for Reinforcement Learning with LLM-Derived Priors Across Discrete and Continuous Domains</a><br>LLM 사전 지식을 캐시해 RL의 LLM 호출 비용을 크게 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

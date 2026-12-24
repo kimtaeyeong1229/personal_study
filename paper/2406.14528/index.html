@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeciMamba: Exploring the Length Extrapolation Potential of Mamba | personal_study</title>
+<meta name="description" content="Mamba가 학습보다 긴 입력도 다루도록 늘리는 방법을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>DeciMamba: Exploring the Length Extrapolation Potential of Mamba</h1>
+    <p class="one">Mamba가 학습보다 긴 입력도 다루도록 늘리는 방법을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Assaf Ben-Kish,</span> <span class="author">Itamar Zimerman,</span> <span class="author">Shady Abu-Hussein,</span> <span class="author">Nadav Cohen,</span> <span class="author">Amir Globerson,</span> <span class="author">Lior Wolf,</span> <span class="author">Raja Giryes</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.14528;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Mamba는 적은 계산으로 Transformer급 성능을 내지만, 학습 길이를 넘는 입력으로의 일반화는 제한적이었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>시각화와 분석으로 유효 수용 범위(effective receptive field)가 학습 길이에 묶임을 찾았다. DeciMamba는 S6 층에 숨은 필터링 구조를 이용해 추가 학습 없이 문맥을 늘린다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="655" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>실제 긴 NLP 과제에서 학습 때보다 훨씬 긴 문맥을 다뤘고 추론도 더 빨랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.14115/index.html">Take the essence and discard the dross: A Rethinking on Data Selection for Fine-Tuning Large Language Models</a><br>fine-tuning 데이터 선별법을 세 단계 틀로 정리하고 비교했다</li>
+<li><a href="../2406.14491/index.html">Instruction Pre-Training: Language Models are Supervised Multitask Learners</a><br>말뭉치에 지시와 답 쌍을 섞어 사전학습 단계부터 지도했다</li>
+<li><a href="../2406.16437/index.html">Theory on Mixture-of-Experts in Continual Learning</a><br>MoE가 연속 학습의 망각을 줄이는 원리를 선형 회귀로 분석</li>
+<li><a href="../2406.16554/index.html">LLaMA-MoE: Building Mixture-of-Experts from LLaMA with Continual Pre-Training</a><br>LLaMA-2 7B의 FFN을 쪼개고 이어 학습해 MoE를 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

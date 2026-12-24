@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoNE: Replacing Redundant Experts with Lightweight Novices for Structured Pruning of MoE | personal_study</title>
+<meta name="description" content="중복된 전문가를 가벼운 대체품으로 바꿔 MoE 메모리를 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>MoNE: Replacing Redundant Experts with Lightweight Novices for Structured Pruning of MoE</h1>
+    <p class="one">중복된 전문가를 가벼운 대체품으로 바꿔 MoE 메모리를 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Geng Zhang,</span> <span class="author">Yuxuan Han,</span> <span class="author">Yuxuan Lou,</span> <span class="author">Yiqi Zhang,</span> <span class="author">Wangbo Zhao,</span> <span class="author">Yang You</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2507.00390;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE는 모든 전문가를 메모리에 둬야 한다. 기존 전문가 가지치기는 모델 구조나 보정 데이터에 따라 성능이 들쭉날쭉했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MoNE는 덜 쓰이고 출력 변화가 작은 전문가를 중복으로 본다. 이를 원래 출력을 치우침 없이 추정하는 아주 가벼운 novice로 바꾼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="636" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>25%를 가지치기할 때 9개 과제 평균 정확도가 기준선보다 최대 2.72 높았고, Qwen2-57B-A14B는 성능이 0.14만 떨어졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.22049/index.html">GPAS: Accelerating Convergence of LLM Pretraining via Gradient-Preserving Activation Scaling</a><br>gradient는 그대로 두고 activation만 줄여 LLM 학습 수렴을 도왔다</li>
+<li><a href="../2506.23266/index.html">Sub-MoE: Efficient Mixture-of-Expert LLMs Compression via Subspace Expert Merging</a><br>전문가를 공통 부분공간에서 합쳐 MoE를 압축</li>
+<li><a href="../2507.00449/index.html">Overcoming Long Context Limitations of State Space Models via Context Dependent Sparse Attention</a><br>SSM에 문맥 의존 희소 attention을 더해 긴 문맥 한계 극복</li>
+<li><a href="../2507.01004/index.html">ZeCO: Zero-Communication Overhead Sequence Parallelism for Linear Attention</a><br>통신 부담을 거의 없앤 linear attention의 순서 방향 병렬화</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

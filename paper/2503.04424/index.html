@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Determinant Estimation under Memory Constraints and Neural Scaling Laws | personal_study</title>
+<meta name="description" content="메모리에 안 들어가는 큰 행렬의 log-determinant를 추정했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Determinant Estimation under Memory Constraints and Neural Scaling Laws</h1>
+    <p class="one">메모리에 안 들어가는 큰 행렬의 log-determinant를 추정했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Siavash Ameli,</span> <span class="author">Chris van der Heide,</span> <span class="author">Liam Hodgkinson,</span> <span class="author">Fred Roosta,</span> <span class="author">Michael W. Mahoney</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2503.04424;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>큰 양의 정부호 행렬의 log-determinant는 여러 기계학습에 필요하지만 계산이 세제곱으로 늘고, 행렬 저장조차 어려울 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>행렬을 블록으로 나눠 LDL 분해를 하는 계층 알고리즘을 만들었다. 행렬 전체를 계산하기 어려우면, 신경망 scaling law를 가정하고 작은 부분의 결과에서 거듭제곱 법칙으로 확장해 추정한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="456" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>신경망의 NTK 행렬 실험에서 데이터의 아주 일부만 쓰고 다른 근사법보다 정확하면서 약 100,000 배 빨랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2503.03862/index.html">Not-Just-Scaling Laws: Towards a Better Understanding of the Downstream Impact of Language Model Design Decisions</a><br>크기와 token 수 외의 설계 선택이 성능에 주는 영향을 재 봤다</li>
+<li><a href="../2503.04398/index.html">Semantic Parallelism: Redefining Efficient MoE Inference via Model-Data Co-Scheduling</a><br>전문가 배치와 토큰 배정을 함께 정해 MoE 통신을 줄임</li>
+<li><a href="../2503.04725/index.html">L$^2$M: Mutual Information Scaling Law for Long-Context Language Modeling</a><br>상호정보량의 scaling law로 긴 문맥 모델에 필요한 기억 크기를 설명했다</li>
+<li><a href="../2503.05066/index.html">Capacity-Aware Inference: Mitigating the Straggler Effect in Mixture of Experts</a><br>전문가별 처리 한도를 둬 MoE 추론의 지연 쏠림을 완화</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

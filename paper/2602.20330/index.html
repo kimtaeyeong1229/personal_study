@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit Tracing in Vision-Language Models: Understanding the Internal Mechanisms of Multimodal Thinking | personal_study</title>
+<meta name="description" content="시각 언어 모델 안의 회로를 추적하는 틀을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Circuit Tracing in Vision-Language Models: Understanding the Internal Mechanisms of Multimodal Thinking</h1>
+    <p class="one">시각 언어 모델 안의 회로를 추적하는 틀을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jingcheng Yang,</span> <span class="author">Tianhu Xiong,</span> <span class="author">Shengyi Qian,</span> <span class="author">Klara Nahrstedt,</span> <span class="author">Mingyuan Wu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CVPR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.20330;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>이미지와 글을 함께 처리하는 VLM은 성능이 좋지만 속에서 어떻게 추론하는지 보이지 않는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>transcoder(층의 계산을 읽기 쉬운 특징으로 대신하는 모듈), 특징 사이의 기여 관계를 그린 attribution graph, attention 분석을 함께 썼다. 특징을 조향하고 회로를 바꿔 끼워 인과 관계를 확인했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="741" height="987" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>모델은 시각 개념과 의미 개념을 층층이 합쳤고, 특정 시각 특징 회로가 수학 추론과 글과 이미지의 연결을 맡았다. 이 회로는 조절도 가능했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.16740/index.html">Quantifying LLM Attention-Head Stability: Implications for Circuit Universality</a><br>다시 학습하면 같은 attention head가 나오는지 층별로 쟀다</li>
+<li><a href="../2602.16823/index.html">Formal Mechanistic Interpretability: Automated Circuit Discovery with Provable Guarantees</a><br>증명 가능한 보장이 붙는 회로 자동 발견 알고리즘을 만들었다</li>
+<li><a href="../2602.20904/index.html">Transcoder Adapters for Reasoning-Model Diffing</a><br>추론 학습 전후의 계산 차이만 배우는 transcoder adapter를 만들었다</li>
+<li><a href="../2602.21704/index.html">Dynamic Multimodal Activation Steering for Hallucination Mitigation in Large Vision-Language Models</a><br>입력에 맞는 조향 벡터를 골라 시각 언어 모델의 환각을 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

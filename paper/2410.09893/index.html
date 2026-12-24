@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RMB: Comprehensively benchmarking reward models in LLM alignment | personal_study</title>
+<meta name="description" content="49개가 넘는 실제 상황으로 reward model을 평가하는 RMB">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>RMB: Comprehensively benchmarking reward models in LLM alignment</h1>
+    <p class="one">49개가 넘는 실제 상황으로 reward model을 평가하는 RMB</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Enyu Zhou,</span> <span class="author">Guodong Zheng,</span> <span class="author">Binghai Wang,</span> <span class="author">Zhiheng Xi,</span> <span class="author">Shihan Dou,</span> <span class="author">Rong Bao,</span> <span class="author">Wei Shen,</span> <span class="author">Limao Xiong</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.09893;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>reward model 평가는 데이터 범위가 좁고 정렬 목표와 거리가 있는 방식이라, 실제 정렬 성능을 제대로 반영하지 못할 수 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>RMB는 49개가 넘는 현실 시나리오를 다룬다. 두 답 비교와 Best-of-N(여러 답 중 최고 고르기) 평가를 모두 넣었고, 최신 reward model과 생성형 reward model의 영향 요인을 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="900" height="348" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>벤치마크 점수는 실제 정렬 과제 성능과 양의 상관을 보였다. 기존 벤치마크가 못 찾은 일반화 결함이 드러났고, 생성형 reward model의 가능성도 확인했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.08193/index.html">GenARM: Reward Guided Generation with Autoregressive Reward Model for Test-Time Alignment</a><br>다음 토큰 보상을 예측하는 reward model로 재학습 없이 LLM을 정렬했다</li>
+<li><a href="../2410.09300/index.html">Nudging: Inference-time Alignment of LLMs via Guided Decoding</a><br>작은 정렬 모델이 거들어 큰 base model을 학습 없이 정렬한다</li>
+<li><a href="../2410.10093/index.html">How to Leverage Demonstration Data in Alignment for Large Language Model? A Self-Imitation Learning Perspective</a><br>시연 데이터를 자기 모방 학습으로 활용하는 정렬 틀 GSIL</li>
+<li><a href="../2410.10148/index.html">AlphaDPO: Adaptive Reward Margin for Direct Preference Optimization</a><br>보상 차이의 목표치를 상황에 맞게 바꾸는 alpha-DPO를 제안했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

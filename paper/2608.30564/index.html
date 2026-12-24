@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q-Strata: Hierarchical Bit Allocation for Mixed-Precision Quantization of Mixture-of-Experts LLMs | personal_study</title>
+<meta name="description" content="MoE 층별 bit 배분을 두 단계로 나눠 모델 전체 목표를 직접 최적화했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Q-Strata: Hierarchical Bit Allocation for Mixed-Precision Quantization of Mixture-of-Experts LLMs</h1>
+    <p class="one">MoE 층별 bit 배분을 두 단계로 나눠 모델 전체 목표를 직접 최적화했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Deokjae Lee,</span> <span class="author">Sihun Chu,</span> <span class="author">Hyun Oh Song</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2608.30564;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>층마다 bit 수를 달리하는 양자화는 MoE에서 경우의 수가 훨씬 크다. 기존 방법은 블록마다 예산을 똑같이 주거나 단순 합산 추정치에 기댔다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Q-Strata는 블록 안 배분은 싼 추정치로 후보를 미리 추려 두고, 블록 간 배분은 실제로 조립한 양자화 모델의 성능으로 정한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="581" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Mixtral-8x7B 등 MoE 세 개의 낮은 bit 구간에서 균일 GPTQ, MxMoE, GEMQ보다 WikiText2 perplexity가 꾸준히 낮았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2608.27658/index.html">When Tokenizers Fail: Byte-Level Chunking for Zero-Shot Transfer to Low-Resource Languages</a><br>subword 모델의 지식을 빌려 byte 단위 계층 모델을 싸게 적응시켰다</li>
+<li><a href="../2608.29790/index.html">HiVe: Beyond Static Prompts for Multitask Learning via Hierarchy-based Vertical Mixture-of-Experts</a><br>입력에 따라 특화 단계를 조절하는 계층형 prompt tuning을 만들었다</li>
+<li><a href="../2609.00575/index.html">Residual Sparsification via Output Importance for Compressing Mixture-of-Experts LLMs</a><br>행렬 오차가 아니라 전문가 출력 오차를 기준으로 MoE 압축</li>
+<li><a href="../2609.01024/index.html">PCoMoE: Shifting MoE Inference from Monolithic Expert Selection to Fine-Grained Path Composition</a><br>expert를 통째가 아니라 내부 경로 조합으로 실행해 MoE 추론을 빠르게 했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CONTRANS: Weak-to-Strong Alignment Engineering via Concept Transplantation | personal_study</title>
+<meta name="description" content="정렬된 작은 모델의 개념 벡터를 큰 모델에 이식하는 ConTrans">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>CONTRANS: Weak-to-Strong Alignment Engineering via Concept Transplantation</h1>
+    <p class="one">정렬된 작은 모델의 개념 벡터를 큰 모델에 이식하는 ConTrans</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Weilong Dong,</span> <span class="author">Xinwei Wu,</span> <span class="author">Renren Jin,</span> <span class="author">Shaoyang Xu,</span> <span class="author">Deyi Xiong</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>COLING 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2405.13578;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 정렬 학습은 모델이 클수록 비용이 크다. 이미 배운 가치 정렬을 다시 쓰고 싶었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>작지만 정렬된 모델에서 개념을 나타내는 방향 벡터를 뽑아 다듬는다. 이를 affine 변환으로 큰 기본 모델의 공간에 맞춘 뒤 residual stream(층 사이로 흐르는 내부 값)에 넣는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="590" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>7B 모델의 개념을 13B와 70B로, 계열이 다른 모델 사이로도 옮겼다. 진실성에서는 지시 학습 모델까지 넘었다고 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2405.09719/index.html">Spectral Editing of Activations for Large Language Model Alignment</a><br>추론 중 내부 활성값을 스펙트럼 기법으로 고쳐 환각과 편향을 줄이는 SEA</li>
+<li><a href="../2405.12933/index.html">Skin-in-the-Game: Decision Making via Multi-Stakeholder Alignment in LLMs</a><br>여러 이해관계자 입장에서 결과를 따져 도덕 판단을 돕는 SKIG</li>
+<li><a href="../2405.13967/index.html">Model Editing as a Robust and Denoised variant of DPO: A Case Study on Toxicity</a><br>학습 없이 유해 방향을 지워 독성을 줄이는 ProFS</li>
+<li><a href="../2405.14125/index.html">ALI-Agent: Assessing LLMs&#x27; Alignment with Human Values via Agent-based Evaluation</a><br>에이전트가 시험 상황을 만들고 다듬어 LLM의 가치 정렬을 점검</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

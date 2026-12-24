@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steering Vector Fields for Context-Aware Inference-Time Control in Large Language Models | personal_study</title>
+<meta name="description" content="위치마다 방향이 달라지는 조향 벡터장을 학습했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Steering Vector Fields for Context-Aware Inference-Time Control in Large Language Models</h1>
+    <p class="one">위치마다 방향이 달라지는 조향 벡터장을 학습했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jiaqian Li,</span> <span class="author">Yanshu Li,</span> <span class="author">Kuan-Hao Huang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.01654;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>조향 벡터는 LLM을 가볍게 제어하지만 믿기 어려울 때가 있다. 어떤 개념은 조향이 안 되고, 평균은 좋아도 일부 입력에서는 거꾸로 작용한다. 긴 글이나 여러 속성을 함께 다룰 때 더 나빠진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 고정 벡터 하나가 모든 문맥에서 같은 방향이 옳다고 가정하는 것이 원인이라고 본다. Steering Vector Fields는 개념 점수 함수를 학습해, 지금 활성값에서의 기울기를 조향 방향으로 쓴다. 여러 층을 함께 조절할 수도 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="521" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 LLM과 조향 과제에서 더 강하고 안정적으로 제어했고, 긴 글과 다중 속성 제어도 한 틀에서 처리했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.00510/index.html">PCBSchemaGen: Reward-Guided LLM Code Synthesis for Printed Circuit Boards (PCB) Schematic Design with Structured Verification</a><br>규칙 검증기를 보상 삼아 고정된 LLM이 PCB 회로도를 생성하고 고치게 했다</li>
+<li><a href="../2602.01322/index.html">PolySAE: Modeling Feature Interactions in Sparse Autoencoders via Polynomial Decoding</a><br>SAE decoder에 곱셈 항을 넣어 feature끼리의 상호작용을 담았다</li>
+<li><a href="../2602.03051/index.html">SAES-SVD: Self-Adaptive Suppression of Accumulated and Local Errors for SVD-based LLM Compression</a><br>layer마다 쌓이는 오차까지 보정하는 SVD 압축을 만들었다</li>
+<li><a href="../2602.03420/index.html">CoCoEmo: Composable and Controllable Human-Like Emotional TTS via Activation Steering</a><br>활성값 조향으로 음성 합성에서 섞인 감정을 표현했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

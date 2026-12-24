@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bootstrapping Language Models with DPO Implicit Rewards | personal_study</title>
+<meta name="description" content="DPO가 만든 암묵적 보상으로 다음 DPO를 반복하는 DICE">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Bootstrapping Language Models with DPO Implicit Rewards</h1>
+    <p class="one">DPO가 만든 암묵적 보상으로 다음 DPO를 반복하는 DICE</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Changyu Chen,</span> <span class="author">Zichen Liu,</span> <span class="author">Chao Du,</span> <span class="author">Tianyu Pang,</span> <span class="author">Qian Liu,</span> <span class="author">Arunesh Sinha,</span> <span class="author">Pradeep Varakantham,</span> <span class="author">Min Lin</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.09760;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>DPO는 보상 모델 학습을 생략하지만, 학습한 뒤에는 모델 안에 암묵적 보상 모델이 생긴다. 이를 다시 활용할 수 있는지가 착안점이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>현재 모델의 보상으로 선호 데이터를 새로 만들고 다시 DPO를 한다. 긴 답에 유리하지 않게 길이를 보정하고, 이전 데이터를 다시 쓰는 experience replay를 더한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="702" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>외부 피드백 없이, 시험한 모든 기본 모델에서 AlpacaEval 2 길이 보정 승률이 8% 넘게 올랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.08673/index.html">HelpSteer 2: Open-source dataset for training top-performing reward models</a><br>상업 이용이 가능하고 작지만 강한 선호 데이터셋 HelpSteer2</li>
+<li><a href="../2406.09136/index.html">Chain of Preference Optimization: Improving Chain-of-Thought Reasoning in LLMs</a><br>Tree-of-Thought의 탐색 결과로 Chain-of-Thought를 가르치는 CPO</li>
+<li><a href="../2406.10216/index.html">Regularizing Hidden States Enables Learning Generalizable Reward Model for LLMs</a><br>글 생성 능력을 유지시켜 보상 모델의 일반화를 높이기</li>
+<li><a href="../2406.10882/index.html">SCAR: Data Selection via Style Consistency-Aware Response Ranking for Efficient Instruction-Tuning of Large Language Models</a><br>답의 문체가 일관된 데이터만 골라 지시 학습하는 SCAR</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merging Multi-Task Models via Weight-Ensembling Mixture of Experts | personal_study</title>
+<meta name="description" content="MLP만 MoE로 키워 여러 작업 모델을 하나로 합쳤다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Merging Multi-Task Models via Weight-Ensembling Mixture of Experts</h1>
+    <p class="one">MLP만 MoE로 키워 여러 작업 모델을 하나로 합쳤다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Anke Tang,</span> <span class="author">Li Shen,</span> <span class="author">Yong Luo,</span> <span class="author">Nan Yin,</span> <span class="author">Lefei Zhang,</span> <span class="author">Dacheng Tao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2402.00433;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>작업별 Transformer를 하나로 합치는 기존 방법은 원래 파라미터 공간에서 고정된 해를 찾는다. 모델끼리 파라미터가 간섭하면 성능이 크게 떨어진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>대부분의 파라미터는 합치고 MLP는 가중치 ensemble MoE로 키운다. 공유 지식과 작업 고유 지식을 나눠 두었다가 입력에 따라 섞어 간섭을 줄인다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="491" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>일반적인 다중 작업 병합 실험과 일반화, 강건성 평가에서 효과를 확인했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2401.02151/index.html">Frequency-Adaptive Pan-Sharpening with Mixture of Experts</a><br>주파수를 나눠 처리하는 MoE로 위성 영상의 해상도를 높였다</li>
+<li><a href="../2401.13875/index.html">Is Temperature Sample Efficient for Softmax Gaussian Mixture of Experts?</a><br>온도로 희소해지는 MoE의 추정이 느린 이유와 해법</li>
+<li><a href="../2402.00795/index.html">LLMs learn governing principles of dynamical systems, revealing an in-context neural scaling law</a><br>LLM이 시계열만 보고 동역학 법칙을 익혀 이어 가는 것을 보였다</li>
+<li><a href="../2402.00893/index.html">MoDE: A Mixture-of-Experts Model with Mutual Distillation among the Experts</a><br>expert끼리 적당히 지식을 증류해 MoE의 일반화를 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Improving Gradient Trade-offs between Tasks in Multi-task Text Classification | personal_study</title>
+<meta name="description" content="태스크 간 충돌을 줄이는 gradient 절충 방법 GetMTL">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Improving Gradient Trade-offs between Tasks in Multi-task Text Classification</h1>
+    <p class="one">태스크 간 충돌을 줄이는 gradient 절충 방법 GetMTL</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">ACL 2023;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>여러 분류 태스크를 한 모델로 함께 학습하면 서로 충돌해 따로 학습할 때보다 성능이 떨어지곤 한다. 기존 방법은 태스크 사이의 절충점을 임의로 잡았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>아무 절충점이나 고르지 않고, 전체의 주 목표 근처에서 원하는 균형점에 닿도록 gradient(학습 때 가중치를 고치는 방향)를 조절한다. 이 방법이 GetMTL이며, 모든 태스크의 성능을 함께 올리는 것이 목표다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="720" height="555" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>두 벤치마크 데이터셋 실험이 이론 분석을 뒷받침하고 GetMTL의 우수함을 확인했다고 저자들은 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2612.25160/index.html">Calibrating Agentic LLMs for Clinical Prediction</a><br>임상 예측 LLM 에이전트의 위험 확률을 실제에 맞추는 C²Align</li>
+<li><a href="../2612.34382/index.html">The Ruler and the Judge: Benchmark-Conditional Evaluation of LLM-as-a-Judge</a><br>사람 평가라는 잣대부터 점검한 뒤 LLM 심판을 검증</li>
+<li><a href="../acl-2023.acl-long.207/index.html">Peer-Label Assisted Hierarchical Text Classification</a><br>같은 층 라벨끼리의 관련성까지 활용하는 계층 분류 PeerHTC</li>
+<li><a href="../acl-2023.acl-long.437/index.html">On the Evaluation of Neural Selective Prediction Methods for Natural Language Processing</a><br>NLP에서 모를 때 답을 미루는 분류 기법들을 정리하고 비교</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

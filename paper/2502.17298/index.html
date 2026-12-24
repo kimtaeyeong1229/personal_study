@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delta Decompression for MoE-based LLMs Compression | personal_study</title>
+<meta name="description" content="전문가 가중치를 공통 부분과 차이로 나눠 MoE LLM을 압축했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Delta Decompression for MoE-based LLMs Compression</h1>
+    <p class="one">전문가 가중치를 공통 부분과 차이로 나눠 MoE LLM을 압축했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hao Gu,</span> <span class="author">Wei Li,</span> <span class="author">Lujun Li,</span> <span class="author">Qiyuan Zhu,</span> <span class="author">Mark Lee,</span> <span class="author">Shengjie Sun,</span> <span class="author">Wei Xue,</span> <span class="author">Yike Guo</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.17298;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE LLM은 성능이 뛰어나지만 저장 공간과 메모리를 매우 많이 차지한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>D^2-MoE는 전문가들의 가중치를 Fisher 정보로 합쳐 공통 기반 가중치를 만들고, 각자의 차이만 SVD로 압축한다. 기반 가중치는 고정과 입력별 판단을 섞은 가지치기로 더 줄인다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="760" height="414" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>추가 학습 없이 Mixtral, Phi-3.5, DeepSeek, Qwen2 MoE를 40~60% 압축률로 줄였을 때 다른 압축기보다 성능이 13% 넘게 높았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.16894/index.html">Make LoRA Great Again: Boosting LoRA with Adaptive Singular Values and Mixture-of-Experts Optimization Alignment</a><br>LoRA의 MoE에 SVD 사전 정보와 배율 보정을 더해 전체 학습에 근접시켰다</li>
+<li><a href="../2502.16927/index.html">BigMac: A Communication-Efficient Mixture-of-Experts Model Structure for Fast Training and Inference</a><br>MoE 전문가 입출구에서 차원을 줄여 통신량을 낮춘 구조</li>
+<li><a href="../2502.17605/index.html">PICASO: Permutation-Invariant Context Composition with State Space Models</a><br>여러 문서의 SSM 상태를 순서에 무관하게 합쳐 문맥 처리를 빠르게 했다</li>
+<li><a href="../2502.17607/index.html">Synthetic Text Generation for Training Large Language Models via Gradient Matching</a><br>gradient를 맞추는 방식으로 읽을 수 있는 합성 학습 문장을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

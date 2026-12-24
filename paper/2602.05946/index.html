@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$f$-GRPO &amp; Beyond: Divergence-Based Reinforcement Learning Algorithms for General LLM Alignment | personal_study</title>
+<meta name="description" content="보상 점수만 있는 RL에도 f-divergence 기반 정렬 손실을 넓혀 적용">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>$f$-GRPO &amp; Beyond: Divergence-Based Reinforcement Learning Algorithms for General LLM Alignment</h1>
+    <p class="one">보상 점수만 있는 RL에도 f-divergence 기반 정렬 손실을 넓혀 적용</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Rajdeep Haldar,</span> <span class="author">Lantao Mei,</span> <span class="author">Guang Lin,</span> <span class="author">Yue Xing,</span> <span class="author">Qifan Song</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.05946;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>선호 정렬 손실을 좋은 응답과 나쁜 응답 분포의 거리 추정으로 보면 손실을 체계적으로 설계할 수 있다. 다만 이 관점은 선호 쌍이 있는 경우에 머물러 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>평균보다 높은 보상과 낮은 보상의 응답을 두 분포로 나눠 그 차이를 잰다. 현재 정책의 샘플로 학습하는 f-GRPO와, 여기에 미리 모은 선호 데이터 학습을 합친 f-HAL을 제안하고 기대 보상이 개선됨을 증명했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="577" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>f-GRPO는 수학 추론 RL에서 GRPO보다 나았다. f-HAL은 학습된 보상 모델을 써야 하는 안전 정렬에서 보상 편법(reward hacking)을 줄였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.05548/index.html">Unveiling Implicit Advantage Symmetry: Why GRPO Struggles with Exploration and Difficulty Adaptation</a><br>GRPO의 advantage 대칭성이 탐색을 막는 것을 밝히고 고쳤다</li>
+<li><a href="../2602.05933/index.html">Approximation of Log-Partition Function in Policy Mirror Descent Induces Implicit Regularization for LLM Post-Training</a><br>정규화 상수를 평균 보상으로 근사하면 생기는 암묵적 정규화 분석</li>
+<li><a href="../2602.06422/index.html">Alleviating Sparse Rewards by Modeling Step-Wise and Long-Term Sampling Effects in Flow-Based GRPO</a><br>단계별 보상과 전환점을 써서 flow 모델 GRPO의 희소 보상을 완화</li>
+<li><a href="../2602.06453/index.html">On the Plasticity and Stability for Post-Training Large Language Models</a><br>gradient 충돌을 확률적으로 중재해 GRPO를 안정시키는 PCR</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

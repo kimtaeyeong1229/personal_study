@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Groundhog Bit-Flip Attack: Seeding Infinite Generation Loops in Mixture-of-Experts LLMs through Bit Flips | personal_study</title>
+<meta name="description" content="MoE의 routing bit 몇 개를 뒤집어 생성이 끝없이 늘어나게 하는 공격을 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Groundhog Bit-Flip Attack: Seeding Infinite Generation Loops in Mixture-of-Experts LLMs through Bit Flips</h1>
+    <p class="one">MoE의 routing bit 몇 개를 뒤집어 생성이 끝없이 늘어나게 하는 공격을 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Huakang Lin,</span> <span class="author">Tiancheng Zheng,</span> <span class="author">Mingxuan Sun,</span> <span class="author">Tianhong Xu,</span> <span class="author">Fan Zhang,</span> <span class="author">Yunsi Fei,</span> <span class="author">Ruyi Ding</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2608.25276;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE에서는 특정 expert가 문장 끝 토큰 같은 것과 유난히 강하게 연결돼 새로운 공격 통로가 생긴다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>GBFA는 그런 expert의 활성과 관련된 routing 층의 bit를 찾아 뒤집는다. 내용은 대체로 유지한 채 토큰 사용량, 곧 비용을 늘리는 공격이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="693" height="435" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>실제 MoE LLM 네 개에서 평균 4개 미만의 expert를 끄면 출력이 평균 5912%로 불어났고, 대부분이 최대 토큰까지 갔다. 저자들은 MoE의 취약점이라고 경고한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2608.07964/index.html">EasyBalance: Cross-Layer Load Balancing in Distributed MoE Inference</a><br>층을 넘나들며 expert 작업을 섞어 분산 MoE 추론의 대기를 줄였다</li>
+<li><a href="../2608.12419/index.html">LoKiFormer: Locality-aware Attention with Decoupled Knowledge Memory for Efficient Large Language Model Pretraining</a><br>지역 패턴용 attention과 지식 저장 모듈을 더해 pretraining을 빠르게 했다</li>
+<li><a href="../2608.25904/index.html">One Form to Transfer Them All: Pretraining Multilingual Language Models Beyond Native Orthography</a><br>다국어 모델은 로마자로 바꿔 pretraining할 때 언어 간 전이가 가장 좋았다</li>
+<li><a href="../2608.27658/index.html">When Tokenizers Fail: Byte-Level Chunking for Zero-Shot Transfer to Low-Resource Languages</a><br>subword 모델의 지식을 빌려 byte 단위 계층 모델을 싸게 적응시켰다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

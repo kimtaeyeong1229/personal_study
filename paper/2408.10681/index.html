@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HMoE: Heterogeneous Mixture of Experts for Language Modeling | personal_study</title>
+<meta name="description" content="크기가 다른 expert를 섞은 MoE를 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>HMoE: Heterogeneous Mixture of Experts for Language Modeling</h1>
+    <p class="one">크기가 다른 expert를 섞은 MoE를 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">An Wang,</span> <span class="author">Xingwu Sun,</span> <span class="author">Ruobing Xie,</span> <span class="author">Shuaipeng Li,</span> <span class="author">Jiaqi Zhu,</span> <span class="author">Zhen Yang,</span> <span class="author">Pinxue Zhao,</span> <span class="author">J. N. Han</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2408.10681;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>보통 MoE는 expert 용량이 모두 같다. 입력의 난도는 다양한데 같은 expert만 두면 특화와 파라미터 활용이 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>HMoE는 크기가 다른 expert를 두어 token의 복잡도에 맞춰 처리하게 한다. 작은 expert가 자주 켜지도록 하는 학습 목표로 쏠림을 바로잡았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="747" height="406" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>켜는 파라미터를 더 적게 쓰면서 loss가 낮았고, 여러 사전학습 평가에서 크기가 같은 MoE를 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2408.08274/index.html">BAM! Just Like That: Simple and Efficient Parameter Upcycling for Mixture of Experts</a><br>dense 모델의 attention까지 재활용해 MoE를 만드는 BAM</li>
+<li><a href="../2408.08310/index.html">ScalingFilter: Assessing Data Quality through Inverse Utilization of Scaling Laws</a><br>두 모델의 perplexity 차이로 기준 데이터 없이 글 품질을 걸렀다</li>
+<li><a href="../2408.11029/index.html">Scaling Law with Learning Rate Annealing</a><br>학습률 감쇠까지 넣어 전체 loss 곡선을 예측하는 scaling law</li>
+<li><a href="../2408.11396/index.html">MoE-LPR: Multilingual Extension of Large Language Models Through Mixture-of-Experts with Language Priors Routing</a><br>원래 언어를 얼리고 새 전문가를 붙여 다국어를 확장했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

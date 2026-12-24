@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phases of Muon: When Muon Eclipses SignSGD | personal_study</title>
+<meta name="description" content="Muon과 SignSGD 중 어느 쪽이 유리한지 데이터 분포로 갈라 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Phases of Muon: When Muon Eclipses SignSGD</h1>
+    <p class="one">Muon과 SignSGD 중 어느 쪽이 유리한지 데이터 분포로 갈라 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Elliot Paquette,</span> <span class="author">Noah Marshall,</span> <span class="author">Lucas Benigni,</span> <span class="author">Guangyuan Wang,</span> <span class="author">Atish Agarwala,</span> <span class="author">Courtney Paquette</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.09552;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Muon 같은 spectral optimizer(행렬의 특이값 방향을 이용하는 방법)는 Adam보다 나은 경우가 많지만 왜 그런지 잘 모른다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>고차원 행렬 최소제곱 문제에서 학습 경로를 식으로 유도했다. Muon이 근사하는 SignSVD와, Adam 대신 놓은 SignSGD를 비교했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>batch가 크면 SignSVD는 데이터 공분산을 제곱근만큼 보정하고, 작으면 작은 고유 성분이 SGD처럼 느려진다. 데이터가 고르게 퍼져 있으면 둘은 상수배만 다르고, 치우친 분포에서는 SignSGD 우세, SignSVD 우세, 서로 장단이 있는 세 영역이 나뉜다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.08980/index.html">Muon Does Not Converge on Convex Lipschitz Functions</a><br>Muon이 convex Lipschitz 함수에서 수렴하지 않음을 보였다</li>
+<li><a href="../2605.09281/index.html">TileQ: Efficient Low-Rank Quantization of Mixture-of-Experts with 2D Tiling</a><br>MoE expert들이 저차원 인자를 2D 타일처럼 공유해 메모리를 아꼈다</li>
+<li><a href="../2605.09742/index.html">TIDES: Implicit Time-Awareness in Selective State Space Models</a><br>실제 시간 간격을 그대로 쓰는 선택형 SSM, TIDES</li>
+<li><a href="../2605.09887/index.html">The Geometric Wall: Manifold Structure Predicts Layerwise Sparse Autoencoder Scaling Laws</a><br>SAE 복원 오차의 층별 차이를 활성값의 기하 구조로 설명</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

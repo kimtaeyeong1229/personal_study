@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SemiReward: A General Reward Model for Semi-supervised Learning | personal_study</title>
+<meta name="description" content="보상 점수를 예측해 좋은 pseudo label만 고르는 SemiReward">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>SemiReward: A General Reward Model for Semi-supervised Learning</h1>
+    <p class="one">보상 점수를 예측해 좋은 pseudo label만 고르는 SemiReward</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Siyuan Li,</span> <span class="author">Weiyang Jin,</span> <span class="author">Zedong Wang,</span> <span class="author">Fang Wu,</span> <span class="author">Zicheng Liu,</span> <span class="author">Cheng Tan,</span> <span class="author">Stan Z. Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2310.03013;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>semi-supervised learning은 모델이 붙인 pseudo label을 다시 학습에 쓴다. 틀린 레이블을 믿고 굳어지는 confirmation bias가 문제였고, 기존 선별법은 분류에 맞춘 고정 규칙이었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>pseudo label마다 reward 점수를 예측해 걸러 낸다. 생성 모델과 부분 샘플링을 써서 두 단계로 online 학습하며, 주요 SSL 방법에 끼워 쓸 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig6.webp" width="519" height="630" loading="lazy" alt="Figure 6"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 6, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>세 가지 데이터 종류의 분류, 회귀 벤치마크 13개에서 Pseudo Label, FlexMatch, Free/SoftMatch의 성능과 수렴 속도를 크게 높였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2310.01352/index.html">RA-DIT: Retrieval-Augmented Dual Instruction Tuning</a><br>LLM과 검색기를 번갈아 fine-tuning해 검색 활용 능력을 붙였다</li>
+<li><a href="../2310.02743/index.html">Reward Model Ensembles Help Mitigate Overoptimization</a><br>보상 모델 여럿을 보수적으로 묶어 과최적화 억제</li>
+<li><a href="../2310.04373/index.html">Confronting Reward Model Overoptimization with Constrained RLHF</a><br>여러 reward model이 각자 믿을 만한 범위를 넘지 않게 제약했다</li>
+<li><a href="../2310.04799/index.html">Chat Vector: A Simple Approach to Equip LLMs with Instruction Following and Model Alignment in New Languages</a><br>chat 모델과 base 모델의 차이를 더해 새 언어의 대화 능력을 붙였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

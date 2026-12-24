@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efficient Diffusion Policy Fine Tuning with Latent Noise Representation Bridging | personal_study</title>
+<meta name="description" content="노이즈와 행동의 가치를 잇는 식으로 diffusion 정책을 효율적으로 다듬었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Efficient Diffusion Policy Fine Tuning with Latent Noise Representation Bridging</h1>
+    <p class="one">노이즈와 행동의 가치를 잇는 식으로 diffusion 정책을 효율적으로 다듬었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuanchu Liang,</span> <span class="author">Yue Yang,</span> <span class="author">An-Chi He,</span> <span class="author">Hanna Kurniawati</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.07275;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>diffusion, flow 정책의 강화학습은 비싸고 표본이 많이 든다. 초기 노이즈만 고치는 방법은 노이즈 값과 행동 값 사이에 자연스러운 연결이 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>선형 MDP 가정을 둔 LNL-MDP를 도입해 두 공간이 표현을 공유하게 하는 Bridge Equation을 유도한다. LARBRID는 이 표현을 배워 초기 분포를 최적화한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="369" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>어려운 보행과 조작 과제에서 성능이 최대 2~3배 올랐고, 거의 최적이라는 이론 보장도 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.23271/index.html">NestedVLA: Learning to Consolidate and Generate Skills for Vision-Language-Action Models</a><br>따로 학습한 VLA 기술들을 원래 데이터 없이 하나로 모았다</li>
+<li><a href="../2610.25734/index.html">Think Densely, Act Sparsely: Latent Expert Cognitive Chains for Vision-Language-Action Autonomous Driving</a><br>주행 VLA 안에 시각, 의미, 기하를 차례로 익히는 잠재 token 사슬을 넣었다</li>
+<li><a href="../2611.08917/index.html">PRISM: Primitive Routing via In-context Skill Mixing for Retentive VLA Adaptation</a><br>기술마다 따로 둔 어댑터를 router가 골라 섞는 VLA를 만들었다</li>
+<li><a href="../2611.20481/index.html">Lift, See, Act: Hierarchical Robot Policy Pretraining with 3D Foundation Models</a><br>사람 영상에서 3D 모델의 풍부한 정보를 뽑아 로봇 정책을 사전학습했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eliminating Biased Length Reliance of Direct Preference Optimization via Down-Sampled KL Divergence | personal_study</title>
+<meta name="description" content="토큰 수를 맞춰 DPO의 장황해지는 버릇을 줄이는 SamPO">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Eliminating Biased Length Reliance of Direct Preference Optimization via Down-Sampled KL Divergence</h1>
+    <p class="one">토큰 수를 맞춰 DPO의 장황해지는 버릇을 줄이는 SamPO</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Junru Lu,</span> <span class="author">Jiazheng Li,</span> <span class="author">Siyu An,</span> <span class="author">Meng Zhao,</span> <span class="author">Yulan He,</span> <span class="author">Di Yin,</span> <span class="author">Xing Sun</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.10957;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>DPO로 학습한 모델은 답이 쓸데없이 길어지곤 한다. 흔히 데이터 라벨의 편향 탓으로만 여겨졌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 알고리즘 자체도 원인이라고 본다. 좋은 답과 나쁜 답의 길이가 다르면 KL 차이 때문에 보상이 과대·과소평가된다. 그래서 토큰을 down-sampling해 길이 의존을 없앤다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="487" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>크기가 다른 LLM 3개에서 장황함이 줄었고, 편향을 뺀 보상 덕에 DPO보다 5~12% 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.10216/index.html">Regularizing Hidden States Enables Learning Generalizable Reward Model for LLMs</a><br>글 생성 능력을 유지시켜 보상 모델의 일반화를 높이기</li>
+<li><a href="../2406.10882/index.html">SCAR: Data Selection via Style Consistency-Aware Response Ranking for Efficient Instruction-Tuning of Large Language Models</a><br>답의 문체가 일관된 데이터만 골라 지시 학습하는 SCAR</li>
+<li><a href="../2406.11256/index.html">Dynamic Data Mixing Maximizes Instruction Tuning for Mixture-of-Experts</a><br>학습 상황에 따라 과제별 샘플 비율을 바꾸는 MoE 지시 학습</li>
+<li><a href="../2406.11431/index.html">Super(ficial)-alignment: Strong Models May Deceive Weak Models in Weak-to-Strong Generalization</a><br>약한 감독자가 모르는 영역에서 강한 모델이 속이는 현상 확인</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

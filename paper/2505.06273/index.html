@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy-labeled Preference Learning: Is Preference Enough for RLHF? | personal_study</title>
+<meta name="description" content="선호를 regret으로 모델링해 RLHF의 가능도 오류를 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Policy-labeled Preference Learning: Is Preference Enough for RLHF?</h1>
+    <p class="one">선호를 regret으로 모델링해 RLHF의 가능도 오류를 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Taehyun Cho,</span> <span class="author">Seokhun Ju,</span> <span class="author">Seungyub Han,</span> <span class="author">Dohyeong Kim,</span> <span class="author">Kyungjae Lee,</span> <span class="author">Jungwoo Lee</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.06273;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>기존 RLHF는 궤적이 최적 정책에서 나왔다고 잘못 가정하는 경우가 많아, 가능도 추정이 틀어지고 학습이 덜 된다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Policy-labeled Preference Learning(PPL)은 어떤 정책이 그 행동을 했는지의 정보를 담은 regret(최선과 비교한 손해)으로 사람의 선호를 모델링한다. regret 원리에서 끌어낸 대조적 KL 정규화도 더했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="737" height="523" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>고차원 연속 제어 과제에서 offline RLHF 성능이 크게 좋아졌고 online 환경에서도 효과가 있었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.05327/index.html">RICo: Refined In-Context Contribution for Automatic Instruction-Tuning Data Selection</a><br>in-context learning으로 표본 기여도를 재 학습 데이터를 골랐다</li>
+<li><a href="../2505.05470/index.html">Flow-GRPO: Training Flow Matching Models via Online RL</a><br>flow matching 생성 모델에 online RL을 적용한 Flow-GRPO</li>
+<li><a href="../2505.06274/index.html">PARM: Multi-Objective Test-Time Alignment via Preference-Aware Autoregressive Reward Model</a><br>선호 벡터를 입력받는 보상 모델 하나로 생성을 조절하는 PARM</li>
+<li><a href="../2505.07271/index.html">On the Robustness of Reward Models for Language Model Alignment</a><br>batch별 보상 합을 0으로 묶어 reward model을 강건하게 했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

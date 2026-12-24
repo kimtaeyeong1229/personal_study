@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parallel Tokenizers: Rethinking Vocabulary Design in Cross-Lingual Transfer of Low-Resource Languages | personal_study</title>
+<meta name="description" content="언어별 tokenizer의 어휘를 뜻에 맞춰 정렬해 저자원 언어 성능을 높였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Parallel Tokenizers: Rethinking Vocabulary Design in Cross-Lingual Transfer of Low-Resource Languages</h1>
+    <p class="one">언어별 tokenizer의 어휘를 뜻에 맞춰 정렬해 저자원 언어 성능을 높였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Muhammad Dehan Al Kautsar,</span> <span class="author">Fajri Koto</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.06128;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>기존 다국어 토큰화는 뜻이 같은 단어라도 언어가 다르면 다른 embedding에 연결한다. 그래서 언어 간 지식 전이가 막히고, 데이터가 적은 언어에서 특히 손해가 크다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>parallel tokenizer는 언어마다 tokenizer를 따로 학습한 뒤, 이중언어 사전이나 단어 대 단어 번역으로 어휘 전체를 서로 맞춘다. 열세 개 저자원 언어로 transformer encoder를 처음부터 사전학습했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="683" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>감성 분석, 혐오 발언 탐지, 감정 분류, 문장 유사도의 모든 과제에서 기존 다국어 방식의 기준 모델보다 성능이 높았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.05491/index.html">NorMuon: Making Muon more efficient and scalable</a><br>Muon에 뉴런별 적응 학습률을 더해 학습 효율 개선</li>
+<li><a href="../2510.06048/index.html">BLISS: A Lightweight Bilevel Influence Scoring Method for Data Selection in Language Model Pretraining</a><br>외부 모델 없이 영향 점수를 학습해 사전학습 데이터 선별</li>
+<li><a href="../2510.06627/index.html">POME: Post Optimization Model Edit via Muon-Style Projection</a><br>fine-tuning 결과의 가중치 변화만 다듬어 성능을 올리는 POME을 제안했다</li>
+<li><a href="../2510.08008/index.html">Beyond Sunk Costs: Boosting LLM Pre-training Efficiency via Orthogonal Growth of Mixture-of-Experts</a><br>이미 학습한 MoE의 층과 expert를 복제해 이어 학습하는 방법을 제안했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCAR: Data Selection via Style Consistency-Aware Response Ranking for Efficient Instruction-Tuning of Large Language Models | personal_study</title>
+<meta name="description" content="답의 문체가 일관된 데이터만 골라 지시 학습하는 SCAR">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>SCAR: Data Selection via Style Consistency-Aware Response Ranking for Efficient Instruction-Tuning of Large Language Models</h1>
+    <p class="one">답의 문체가 일관된 데이터만 골라 지시 학습하는 SCAR</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhuang Li,</span> <span class="author">Yuncheng Hua,</span> <span class="author">Thuy-Trang Vu,</span> <span class="author">Haolan Zhan,</span> <span class="author">Lizhen Qu,</span> <span class="author">Gholamreza Haffari</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.10882;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>문체가 일관되고 품질이 좋은 데이터면 적은 양으로도 학습이 잘된다고 한다. 하지만 문체가 무엇이고 성능과 어떤 관계인지는 불분명했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>답의 문체를 언어 형태와 instructional surprisal(지시에 비해 답이 얼마나 뜻밖인지) 두 요소로 본다. 이 둘이 일관된 순서로 학습 데이터의 우선순위를 매긴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="687" height="567" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>좋은 경우 전체의 0.7%만 써도 코딩과 질의응답에서 전체 데이터로 학습한 모델과 비슷하거나 더 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.09760/index.html">Bootstrapping Language Models with DPO Implicit Rewards</a><br>DPO가 만든 암묵적 보상으로 다음 DPO를 반복하는 DICE</li>
+<li><a href="../2406.10216/index.html">Regularizing Hidden States Enables Learning Generalizable Reward Model for LLMs</a><br>글 생성 능력을 유지시켜 보상 모델의 일반화를 높이기</li>
+<li><a href="../2406.10957/index.html">Eliminating Biased Length Reliance of Direct Preference Optimization via Down-Sampled KL Divergence</a><br>토큰 수를 맞춰 DPO의 장황해지는 버릇을 줄이는 SamPO</li>
+<li><a href="../2406.11256/index.html">Dynamic Data Mixing Maximizes Instruction Tuning for Mixture-of-Experts</a><br>학습 상황에 따라 과제별 샘플 비율을 바꾸는 MoE 지시 학습</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

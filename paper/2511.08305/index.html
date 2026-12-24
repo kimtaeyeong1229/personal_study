@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test-time Diverse Reasoning by Riemannian Activation Steering | personal_study</title>
+<meta name="description" content="여러 추론 경로가 서로 달라지도록 활성값을 조향한다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Test-time Diverse Reasoning by Riemannian Activation Steering</h1>
+    <p class="one">여러 추론 경로가 서로 달라지도록 활성값을 조향한다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ly Tran Ho Khanh,</span> <span class="author">Dongxuan Zhu,</span> <span class="author">Man-Chung Yue,</span> <span class="author">Viet Anh Nguyen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2511.08305;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>답을 여러 개 뽑아 가장 좋은 것을 고르는 Best-of-N 방식은, 무작위로 뽑아도 답이 비슷하게 나와 같은 실수를 반복하곤 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>생성 중 정해진 지점마다, 여러 경로의 활성값이 펼치는 부피가 가장 커지도록 각 경로의 조향 벡터를 함께 정한다. 이를 길이가 고정된 벡터들의 최적화 문제(Riemannian 최적화)로 풀고, 다음 지점까지 그 벡터를 적용한다. 따로 학습 데이터는 필요 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="381" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>널리 쓰는 수학 벤치마크에서 일반 샘플링보다 답이 다양했고 정확도도 높았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2511.05923/index.html">Causal Tracing of Object Representations in Large Vision Language Models: Mechanistic Interpretability and Hallucination Mitigation</a><br>시각 정보가 흐르는 위치를 추적해 그곳을 보강하고 환각을 줄였다</li>
+<li><a href="../2511.07896/index.html">SparseRM: A Lightweight Preference Modeling with Sparse Autoencoder</a><br>SAE로 선호 신호를 뽑아 아주 가벼운 reward model을 만들었다</li>
+<li><a href="../2511.10840/index.html">Tracing Multilingual Representations in LLMs with Cross-Layer Transcoders</a><br>다국어 LLM은 표현을 공유하고 뒤 layer에서 언어별로 나뉘었다</li>
+<li><a href="../2511.13653/index.html">Weight-sparse transformers have interpretable circuits</a><br>가중치 대부분을 0으로 묶어 학습해 읽을 수 있는 회로를 얻었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does Fine-Tuning Undo Activation Steering? Behavioural Recovery Without Weight-Edit Reversal | personal_study</title>
+<meta name="description" content="가중치에 심은 조향이 이후 미세조정에도 남는지 확인했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Does Fine-Tuning Undo Activation Steering? Behavioural Recovery Without Weight-Edit Reversal</h1>
+    <p class="one">가중치에 심은 조향이 이후 미세조정에도 남는지 확인했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Philipp E. Glass,</span> <span class="author">Allan Tucker,</span> <span class="author">Yongmin Li,</span> <span class="author">Alina Miron</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2608.24988;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>조향 효과를 가중치에 직접 넣어 배포할 수 있지만, 모델은 배포 뒤 흔히 다시 미세조정된다. 그때 효과가 남는지는 알 수 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>30억~140억 파라미터의 지시 모델 5개에 거절 제거와 간결함 강화를 심고, 악의 없는 지도 미세조정(SFT)과 강화학습(RLHF)을 했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="1019" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>거절 제거 효과는 SFT에서 평균 69%, RLHF에서는 2%만 사라졌다. 고친 가중치는 평균 0.4%만 되돌아왔는데도 행동이 돌아와, 저자들은 후속 학습 뒤 다시 검증해야 한다고 말한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2607.21620/index.html">From Profiles to Steering Vectors: Global Sparse Priors and Local Semantic Calibration for Personalized Text Generation</a><br>SAE로 뽑은 사용자 문체를 조향에 써서 추가 학습 없이 개인화했다</li>
+<li><a href="../2608.02957/index.html">Inverted Detection and Control in Steering Vectors</a><br>개념을 잘 구분하면서 조향하면 반대로 작동하는 벡터를 찾아냈다</li>
+<li><a href="../2608.28233/index.html">REINS: Refusal-Enhanced Inhibitory Steering with Sparse Autoencoder Features</a><br>위험한 이어쓰기는 누르고 거절 특징은 키우는 SAE 조향을 만들었다</li>
+<li><a href="../2608.29034/index.html">A Unifying Perspective on Language Model Representations: From Filler-Role Structure to Mechanistic Interpretability</a><br>여러 해석 방법을 Tensor Product Representation 하나로 설명했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

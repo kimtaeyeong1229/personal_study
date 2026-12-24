@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reinforcement Learning with Verifiable Rewards: GRPO&#x27;s Loss, Dynamics, and Success Amplification | personal_study</title>
+<meta name="description" content="GRPO가 정답 확률을 키우는 이유를 손실 형태와 반복 수식으로 분석">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Reinforcement Learning with Verifiable Rewards: GRPO&#x27;s Loss, Dynamics, and Success Amplification</h1>
+    <p class="one">GRPO가 정답 확률을 키우는 이유를 손실 형태와 반복 수식으로 분석</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Youssef Mroueh</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2503.06639;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>GRPO는 맞음/틀림으로 주는 보상으로 LLM의 추론을 키우는 데 쓰여 왔다. 저자들은 그 손실이 무엇이고 반복하면 어디로 가는지를 따져 본다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>보상을 평균과 분산으로 보정하면, 이전 정책이 만든 샘플을 대조군으로 쓰는 가중 대조 손실이 됨을 보인다. 정규화 방식과, 이전 모델이나 고정 기준 모델에서 벗어남을 벌하는 KL 항을 바꿔 가며 최적 정책을 식으로 구한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="422" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>반복하면 정답 확률이 간단한 점화식을 따라 고정점에 수렴한다. 이 값이 기준 모델보다 높아 GRPO가 성공 확률을 증폭함을 보였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2503.05079/index.html">On a Connection Between Imitation Learning and RLHF</a><br>RLHF가 사실상 모방 학습임을 보이고 DIL을 제안했다</li>
+<li><a href="../2503.05188/index.html">Fixing the Broken Compass: Diagnosing and Improving Inference-Time Reward Modeling</a><br>추론 중 reward model의 약점을 진단하고 묶음 채점으로 보완했다</li>
+<li><a href="../2503.06708/index.html">Alignment for Efficient Tool Calling of Large Language Models</a><br>모델이 자기 지식의 한계를 알고 필요할 때만 도구를 부른다</li>
+<li><a href="../2503.07539/index.html">XIFBench: Evaluating Large Language Models on Multilingual Instruction Following</a><br>6개 언어에서 제약을 늘려 가며 지시 따르기를 재는 XIFBench</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

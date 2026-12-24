@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transolver Is a Linear Transformer: Revisiting Physics-Attention Through the Lens of Linear Attention | personal_study</title>
+<meta name="description" content="Transolver의 Physics-Attention이 사실상 linear attention임을 보이고 단순화했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Transolver Is a Linear Transformer: Revisiting Physics-Attention Through the Lens of Linear Attention</h1>
+    <p class="one">Transolver의 Physics-Attention이 사실상 linear attention임을 보이고 단순화했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wenjie Hu,</span> <span class="author">Sidun Liu,</span> <span class="author">Peng Qiao,</span> <span class="author">Zhenglun Sun,</span> <span class="author">Yong Dou</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2511.06294;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>PDE를 푸는 Transformer 계열 모델은 attention 비용이 크다. Transolver는 격자점을 slice로 묶는 Physics-Attention으로 이를 줄였는데, 왜 효과가 있는지 따져 볼 여지가 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Physics-Attention이 linear attention의 특수한 경우이고 slice 사이 attention은 오히려 해가 될 수 있음을 보였다. 효과는 주로 slice와 deslice에서 온다고 보고 표준 linear attention 형태인 LinearNO로 바꿨다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="746" height="776" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>표준 PDE benchmark 6개에서 최고 성능을 내면서 parameter를 평균 40.0%, 계산 비용을 36.2% 줄였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2511.04805/index.html">PuzzleMoE: Efficient Compression of Large Mixture-of-Experts Models via Sparse Expert Merging and Bit-packed inference</a><br>expert를 원소 단위로 합치고 bit를 채워 저장해 MoE를 압축했다</li>
+<li><a href="../2511.04952/index.html">LoPT: Lossless Parallel Tokenization Acceleration for Long Context Inference of Large Language Model</a><br>결과가 달라지지 않는 병렬 토큰화로 긴 입력의 처리 시간을 줄였다</li>
+<li><a href="../2511.06756/index.html">Dual Mamba for Node-Specific Representation Learning: Tackling Over-Smoothing with Selective State Space Modeling</a><br>Mamba 두 개를 GNN에 넣어 깊게 쌓아도 노드가 뭉개지지 않게 했다</li>
+<li><a href="../2511.07033/index.html">Uncovering Pretraining Code in LLMs: A Syntax-Aware Attribution Approach</a><br>문법상 뻔한 token을 빼고 코드가 학습에 쓰였는지 판별했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

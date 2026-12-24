@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptive Generate-Rank-Verify: Inference-Time Search with Costly Verification | personal_study</title>
+<meta name="description" content="싼 점수로 후보를 추리고 비싼 검증은 상위에만 쓰는 ADAP">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Adaptive Generate-Rank-Verify: Inference-Time Search with Costly Verification</h1>
+    <p class="one">싼 점수로 후보를 추리고 비싼 검증은 상위에만 쓰는 ADAP</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Shaddin Dughmi et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.17609;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어모델 파이프라인은 값싼 보상 점수와 비싼 검증기(정답 확인, 숨은 테스트 실행)를 함께 쓴다. 후보를 얼마나 만들고 몇 개를 검증할지 정해야 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>통과하는 답을 처음 찾을 때까지의 비용을 줄이는 generative active search로 정식화했다. 분포를 알 때의 최적 정책을 구하고, 모를 때는 생성 수와 상위 검증 수를 점차 늘리는 ADAP을 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="609" height="630" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>점수가 높을수록 통과 가능성이 낮지 않다는 가정에서 최적 비용의 상수배 이내임을 증명했고, 수학과 경쟁 프로그래밍에서 고정 정책과 난이도 적응 기준보다 유리했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.08686/index.html">Iterative Critique-and-Routing Controller for Multi-Agent Systems with Heterogeneous LLMs</a><br>초안을 비평하며 다음에 맡길 모델을 반복해 고르는 컨트롤러</li>
+<li><a href="../2605.09183/index.html">Learning When to Stop: Selective Imitation Learning Under Arbitrary Dynamics Shift</a><br>환경이 달라져 확신할 수 없을 때 멈추는 모방 학습</li>
+<li><a href="../2605.18859/index.html">TwinRouterBench: Fast Static and Live Dynamic Evaluation for Realistic Agentic LLM Routing</a><br>agent의 호출별 모델 선택을 학습하고 평가하는 TwinRouterBench를 만들었다</li>
+<li><a href="../2605.25558/index.html">Beyond Query Memorization: Large Language Model Routing with Query Decomposition and Historical Matching</a><br>질문의 요구 능력을 뽑아 과거 비슷한 질문을 찾아 라우팅</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

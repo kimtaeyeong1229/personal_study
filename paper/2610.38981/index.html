@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Speculative Decoding Works Better Than Predicted on Sparse MoE Models | personal_study</title>
+<meta name="description" content="MoE에서 speculative decoding이 예상보다 잘 되는 이유를 분석했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Why Speculative Decoding Works Better Than Predicted on Sparse MoE Models</h1>
+    <p class="one">MoE에서 speculative decoding이 예상보다 잘 되는 이유를 분석했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ekagra Ranjan et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.38981;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>speculative decoding은 후보 토큰 여러 개를 한 번에 검증해 빨라진다. MoE에서는 중간 batch에서 이득이 가장 클 것으로 예측돼 왔다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>300억~1조 파라미터의 MoE 10개를 측정하고 GPU 실행을 분석했다. 후보 토큰들이 같은 expert를 겹쳐 쓰는 정도를 통계 모형으로 예측했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="734" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>최근의 잘게 나눈 모델은 예측과 달리 작은 batch에서 속도 향상이 더 컸다. 검증 때 켜지는 expert 수를 4% 미만의 오차로 예측했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.28500/index.html">BitMTP: When Multi-Token Prediction Meets Low-Bit Large Language Models</a><br>저비트 LLM에서 여러 토큰 예측이 실제로 빨라지게 설계</li>
+<li><a href="../2610.30206/index.html">MoEZip: Routing-Aware KV Cache Compression for Sparse Mixture-of-Experts LLMs</a><br>expert 선택이 바뀌지 않도록 KV cache를 골라 버렸다</li>
+<li><a href="../2611.01564/index.html">Meta-memorization and memorization scaling laws in transformers</a><br>큰 Transformer가 더 빨리 외우는 이유를 암기하는 법의 학습에서 찾았다</li>
+<li><a href="../2611.06057/index.html">vExpert: Virtualizing Expert Storage for Adaptive Load Balancing in Distributed MoE Inference</a><br>DRAM에 expert 전체를 두고 GPU에 실시간 배치해 부하를 맞췄다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

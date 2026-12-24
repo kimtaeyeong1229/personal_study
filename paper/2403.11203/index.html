@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRELM: Towards Robust and Efficient Pre-training for Knowledge-Enhanced Language Models | personal_study</title>
+<meta name="description" content="FFN의 필요한 뉴런만 고쳐 지식 강화 모델의 사전학습을 빠르게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>TRELM: Towards Robust and Efficient Pre-training for Knowledge-Enhanced Language Models</h1>
+    <p class="one">FFN의 필요한 뉴런만 고쳐 지식 강화 모델의 사전학습을 빠르게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Junbing Yan,</span> <span class="author">Chengyu Wang,</span> <span class="author">Taolin Zhang,</span> <span class="author">Xiaofeng He,</span> <span class="author">Jun Huang,</span> <span class="author">Longtao Huang,</span> <span class="author">Hui Xue,</span> <span class="author">Wei Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>COLING 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2403.11203;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>지식 graph를 쓰는 언어 모델(KEPLM)은 개체 token의 embedding을 소홀히 하고, 전체 파라미터를 갱신해 계산이 무겁다. 드문 개체는 표현도 잘 학습되지 않는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>TRELM은 지식 triple을 견고하게 주입하고 memory bank에 정보를 담는다. 사실 지식이 저장된 FFN 경로를 찾아 그 부분만 갱신한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="455" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>사전학습 시간을 최소 50% 줄였고 지식 탐침과 여러 지식 이해 과제에서 다른 KEPLM을 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2403.09471/index.html">MambaTalk: Efficient Holistic Gesture Synthesis with Selective State Space Models</a><br>Mamba로 길고 다양한 몸짓을 적은 지연으로 생성했다</li>
+<li><a href="../2403.09859/index.html">MAMBA: an Effective World Model Approach for Meta-Reinforcement Learning</a><br>world model을 쓰는 방식으로 meta 강화학습의 표본 효율을 높였다</li>
+<li><a href="../2403.12422/index.html">Jetfire: Efficient and Accurate Transformer Pretraining with INT8 Data Flow and Per-Block Quantization</a><br>데이터 흐름을 INT8로 유지해 transformer 사전학습을 빠르게 했다</li>
+<li><a href="../2403.13638/index.html">Pretraining Language Models Using Translationese</a><br>기계번역으로 만든 글로 저자원 언어 모델을 사전학습했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

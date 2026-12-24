@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approximated Variational Bayesian Inverse Reinforcement Learning for Large Language Model Alignment | personal_study</title>
+<meta name="description" content="중간 보상까지 모델링하는 Bayesian 역강화학습으로 정렬한다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Approximated Variational Bayesian Inverse Reinforcement Learning for Large Language Model Alignment</h1>
+    <p class="one">중간 보상까지 모델링하는 Bayesian 역강화학습으로 정렬한다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuang Cai,</span> <span class="author">Yuyu Yuan,</span> <span class="author">Jinsheng Shi,</span> <span class="author">Qinhong Lin</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2411.09341;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>기존 보상 학습은 고른 답과 버린 답의 점수 차이만 맞추고 보상이 문장 끝에만 있다고 봤다. 데이터의 신호를 덜 쓰고 reward hacking(점수 꼼수)이 생길 수 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>LLM 정렬을 Bayesian Inverse Reinforcement Learning 문제로 다시 세우고 새 목적 함수 AVA를 제안했다. 시연 하나하나의 보상과 중간 보상을 직접 모델링한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="563" height="680" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>보상 모델링, 강화학습 미세조정, 직접 최적화에서 기존 정렬 방법보다 성능이 좋았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2411.07037/index.html">LIFBench: Evaluating the Instruction Following Performance and Stability of Large Language Models in Long-Context Scenarios</a><br>긴 입력에서 지시를 얼마나 꾸준히 지키는지 재는 LIFBench</li>
+<li><a href="../2411.08733/index.html">Dynamic Rewarding with Prompt Optimization Enables Tuning-free Self-Alignment of Language Models</a><br>prompt만 반복 최적화해 학습 없이 모델을 정렬하는 DRPO</li>
+<li><a href="../2411.10272/index.html">P2 Law: Scaling Law for Post-Training After Model Pruning</a><br>가지치기한 LLM의 재학습 손실을 예측하는 scaling law</li>
+<li><a href="../2411.10914/index.html">BPO: Towards Balanced Preference Optimization between Knowledge Breadth and Depth in Alignment</a><br>지식의 폭과 깊이를 균형 있게 배우는 선호 최적화 BPO</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

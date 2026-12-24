@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptive Entropy-Sparing for Efficient Reasoning | personal_study</title>
+<meta name="description" content="중요한 불확실 토큰은 살리고 늘어지는 꼬리만 벌주는 학습">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Adaptive Entropy-Sparing for Efficient Reasoning</h1>
+    <p class="one">중요한 불확실 토큰은 살리고 늘어지는 꼬리만 벌주는 학습</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Cong Jiang,</span> <span class="author">Xiaofeng Zhang,</span> <span class="author">Tom Ko,</span> <span class="author">Zheng Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.11901;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>강화학습으로 장황함을 벌줄 때 긴 풀이 전체에 고르게 적용하면, 꼭 필요한 단계와 불필요한 단계가 구분되지 않는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>entropy가 높은 토큰은 다시 검증으로 들어가는 전환점과 자주 겹쳤다. AES는 같은 문제의 효율적인 풀이 길이 이전에 나온 이런 토큰은 봐주고, 그 뒤로 넘친 부분의 토큰에는 벌점을 준다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="607" height="600" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>추론 벤치마크 8개에서 원래 모델보다 길이를 최대 52.9% 줄이고 평균 정확도는 최대 3.8% 높였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.34181/index.html">Efficient Reasoning via Constrained Optimization in Latent Space</a><br>벗어난 내부 상태를 효율적 영역으로 당겨 추론을 줄였다</li>
+<li><a href="../2611.10822/index.html">Learning When to Think: Adaptive Internal Computation for Reinforcement Learning</a><br>결정마다 얼마나 더 계산할지 스스로 정하는 강화학습 정책</li>
+<li><a href="../2611.17241/index.html">Ballad: Bandit-Based LLM Routing for Automated Heuristic Discovery</a><br>bandit으로 여러 LLM을 골라 써서 heuristic 자동 탐색의 비용을 줄였다</li>
+<li><a href="../2611.21241/index.html">Anytime-Valid PAC-Bayes Certificates for Adaptive Test-Time Scaling</a><br>test-time scaling 설정을 여러 번 골라도 유효한 위험 상한을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

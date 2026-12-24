@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Modular Approach for Clinical SLMs Driven by Synthetic Data with Pre-Instruction Tuning, Model Merging, and Clinical-Tasks Alignment | personal_study</title>
+<meta name="description" content="3.8B 작은 모델을 병합과 합성 데이터로 임상용 MediPhi로 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>A Modular Approach for Clinical SLMs Driven by Synthetic Data with Pre-Instruction Tuning, Model Merging, and Clinical-Tasks Alignment</h1>
+    <p class="one">3.8B 작은 모델을 병합과 합성 데이터로 임상용 MediPhi로 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jean-Philippe Corbeil,</span> <span class="author">Amin Dada,</span> <span class="author">Jean-Michel Attendu,</span> <span class="author">Asma Ben Abacha,</span> <span class="author">Alessandro Sordoni,</span> <span class="author">Lucas Caccia,</span> <span class="author">François Beaulieu,</span> <span class="author">Thomas Lin</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.10717;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>큰 LLM은 비용과 지연 때문에 병원에서 쓰기 어렵다. 작은 모델은 의료 분야 적응이 필요한데 임상 데이터는 구하기 어렵고 민감하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>의료 말뭉치로 전문가 모델들을 따로 사전 지시 학습한 뒤 하나로 병합했다. 그다음 250만건 규모의 합성 지시 MediFlow로 지도 미세조정과 DPO를 했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="691" height="1203" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>전문가 모델은 기반 모델보다 의료 개체 인식 64.3%, 영상의학 보고서 49.5%, ICD-10 코딩 44% 향상됐고, 마지막 정렬로 평균 18.9%가 더 올랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.08507/index.html">InfoPO: On Mutual Information Maximization for Large Language Model Alignment</a><br>Bradley-Terry 가정 없이 선호를 학습하는 InfoPO</li>
+<li><a href="../2505.08735/index.html">Preference Optimization for Combinatorial Optimization Problems</a><br>보상 점수를 해들 사이의 선호 신호로 바꿔 조합 최적화를 풀었다</li>
+<li><a href="../2505.10775/index.html">A Systematic Analysis of Base Model Choice for Reward Modeling</a><br>어떤 기반 모델을 고르느냐가 보상 모델 성능에 주는 영향을 분석했다</li>
+<li><a href="../2505.10892/index.html">Multi-Objective Preference Optimization: Improving Human Alignment of Generative Models</a><br>주 목표를 키우며 다른 목표의 하한을 지키는 선호 최적화 MOPO</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

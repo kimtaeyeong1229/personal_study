@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avoiding exp(R) scaling in RLHF through Preference-based Exploration | personal_study</title>
+<meta name="description" content="온라인 RLHF에 필요한 샘플 수가 보상 크기에 지수적으로 늘던 문제를 풀었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Avoiding exp(R) scaling in RLHF through Preference-based Exploration</h1>
+    <p class="one">온라인 RLHF에 필요한 샘플 수가 보상 크기에 지수적으로 늘던 문제를 풀었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Mingyu Chen,</span> <span class="author">Yiding Chen,</span> <span class="author">Wen Sun,</span> <span class="author">Xuezhou Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.00666;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사람 피드백으로 학습하며 새 응답을 모으는 온라인 RLHF는, 기존 알고리즘 모두 필요한 샘플 수가 보상 함수의 크기에 지수적으로 늘었다. 정답이 하나뿐인 문제처럼 선호가 심하게 쏠리면 특히 불리하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>모델이 선호에 이끌려 스스로 탐색하는 SE-POPO 알고리즘을 제안한다. 이론으로 샘플 효율을 분석하고, RLHF의 두 가지 주요 응용과 공개 벤치마크에서 비교 실험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="459" height="317" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>샘플 수가 보상 크기의 다항식으로만 늘어남을 처음 보였고, 실험에서도 탐색형과 비탐색형 비교 방법보다 샘플을 덜 썼다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.00313/index.html">Distributive Fairness in Large Language Models: Evaluating Alignment with Human Values</a><br>LLM의 자원 분배 판단이 사람의 공정성 감각과 다름을 보였다</li>
+<li><a href="../2502.00657/index.html">LLM Safety Alignment is Divergence Estimation in Disguise</a><br>LLM 안전 정렬을 두 분포의 차이 추정으로 해석했다</li>
+<li><a href="../2502.01203/index.html">KL-Regularized RLHF with Multiple Reference Models: Exact Solutions and Sample Complexity</a><br>reference 모델이 여러 개인 RLHF의 정확한 해를 구했다</li>
+<li><a href="../2502.01472/index.html">FALCON: Fine-grained Activation Manipulation by Contrastive Orthogonal Unalignment for Large Language Model</a><br>내부 표현을 정밀하게 건드려 해로운 지식을 지우는 FALCON</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

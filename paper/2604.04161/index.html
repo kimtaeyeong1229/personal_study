@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptive Action Chunking at Inference-time for Vision-Language-Action Models | personal_study</title>
+<meta name="description" content="예측의 불확실성에 따라 동작 묶음 길이를 바꾸는 AAC">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Adaptive Action Chunking at Inference-time for Vision-Language-Action Models</h1>
+    <p class="one">예측의 불확실성에 따라 동작 묶음 길이를 바꾸는 AAC</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuanchang Liang,</span> <span class="author">Xiaobo Wang,</span> <span class="author">Kai Wang,</span> <span class="author">Shuo Wang,</span> <span class="author">Xiaojiang Peng,</span> <span class="author">Haoyu Chen,</span> <span class="author">David Kim Huat Chua,</span> <span class="author">Prahlad Vadakkepat</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CVPR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2604.04161;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>VLA는 동작을 묶음으로 실행한다. 길면 새 정보에 둔해지고 짧으면 동작이 끊겨 흔들리는데, 대부분 길이를 고정한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Adaptive Action Chunking은 지금 예측한 동작의 entropy(불확실한 정도)를 단서로, 추론 때마다 묶음 길이를 정한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="741" height="758" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>다양한 시뮬레이션과 실제 조작에서 최신 대안보다 성능이 뚜렷하게 좋아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.28301/index.html">LIBERO-Para: A Diagnostic Benchmark and Metrics for Paraphrase Robustness in VLA Models</a><br>지시를 바꿔 말하면 VLA 성능이 크게 떨어짐을 재는 LIBERO-Para</li>
+<li><a href="../2604.01570/index.html">Boosting Vision-Language-Action Finetuning with Feasible Action Neighborhood Prior</a><br>비슷하게 좋은 동작의 범위를 반영하는 규제로 VLA 미세조정을 개선했다</li>
+<li><a href="../2604.04834/index.html">E-VLA: Event-Augmented Vision-Language-Action Model for Dark and Blurred Scenes</a><br>event camera 신호를 더해 어둡거나 흔들린 장면에서도 VLA가 움직이게 했다</li>
+<li><a href="../2604.05595/index.html">Auditing Instruction Robustness in Vision-Language-Action Models via Diversity-Aware Red Teaming</a><br>다양성을 유지하는 red teaming으로 VLA가 취약한 지시문을 찾았다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

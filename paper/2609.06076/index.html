@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Retraining-Free MoE Compression: A Cost-Normalized Study of Post-Compression Adjustment | personal_study</title>
+<meta name="description" content="압축한 MoE를 아주 조금만 다시 학습해도 성능이 상당히 돌아옴을 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Beyond Retraining-Free MoE Compression: A Cost-Normalized Study of Post-Compression Adjustment</h1>
+    <p class="one">압축한 MoE를 아주 조금만 다시 학습해도 성능이 상당히 돌아옴을 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sieun Hyeon,</span> <span class="author">Jaeyoung Do</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.06076;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>재학습 없는 MoE 압축은 expert를 버리거나 합친 모델을 그대로 최종 결과로 쓰는 경우가 많다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>압축 모델을 출발점으로 보고, 적은 데이터로 하는 언어 모델 fine-tuning과 teacher 기반 distillation을 같은 GPU 비용 조건에서 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="692" height="728" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>C4 3,000개로 한 epoch만 전체 fine-tuning해도 압축으로 생긴 격차의 37.3%를 평균적으로 되찾았다. fine-tuning이 distillation보다 비용 대비 효율이 좋았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.04609/index.html">AdERA: Adaptive Exponent Reuse for Lossless Allgather in Sharded MoE Training</a><br>가중치의 지수부를 재사용해 sharded MoE 학습 통신을 손실 없이 줄였다</li>
+<li><a href="../2609.06072/index.html">ACE: Adapter Consolidation across Experts for Parameter-Efficient Fine-Tuning of MoE LLMs</a><br>비슷해진 expert별 LoRA를 묶어 MoE fine-tuning을 효율화했다</li>
+<li><a href="../2609.07681/index.html">On the Recall Scaling Laws in Mamba: A Theoretical and Mechanistic Study via Hashing</a><br>Mamba가 선형 hash 함수를 배워 기억을 떠올린다는 것을 밝혔다</li>
+<li><a href="../2609.07868/index.html">SGD in Multiclass Logistic Regression: Sequential Learning and Scaling Laws</a><br>class가 많은 logistic regression은 흔한 class부터 차례로 배움을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

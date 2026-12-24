@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not All Experts are Equal: Efficient Expert Pruning and Skipping for Mixture-of-Experts Large Language Models | personal_study</title>
+<meta name="description" content="학습이 끝난 MoE에서 expert를 빼거나 건너뛰어 가볍게 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Not All Experts are Equal: Efficient Expert Pruning and Skipping for Mixture-of-Experts Large Language Models</h1>
+    <p class="one">학습이 끝난 MoE에서 expert를 빼거나 건너뛰어 가볍게 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xudong Lu,</span> <span class="author">Qi Liu,</span> <span class="author">Yuhui Xu,</span> <span class="author">Aojun Zhou,</span> <span class="author">Siyuan Huang,</span> <span class="author">Bo Zhang,</span> <span class="author">Junchi Yan,</span> <span class="author">Hongsheng Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2402.14800;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE LLM은 적은 파라미터로 좋은 성능을 내지만 전체 크기가 커 배포가 어렵다. 기존 가지치기는 특수 하드웨어에 기대는 경우가 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>학습 뒤에 바로 붙일 수 있는 expert 단위 가지치기와 건너뛰기를 제안했다. 작업을 가리지 않는 방식과 작업별 방식을 모두 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="331" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>모델 크기를 줄이면서 추론 속도를 높였고 여러 과제에서 성능도 만족스럽게 유지했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2402.13991/index.html">Analysing The Impact of Sequence Composition on Language Model Pre-Training</a><br>문서를 이어 붙이는 방식이 사전학습 품질에 영향을 줌을 보였다</li>
+<li><a href="../2402.14652/index.html">Cleaner Pretraining Corpus Curation with Neural Web Scraping</a><br>신경망 scraper로 웹페이지에서 더 깨끗한 본문을 뽑았다</li>
+<li><a href="../2402.15343/index.html">NuNER: Entity Recognition Encoder Pre-training via LLM-Annotated Data</a><br>LLM이 단 라벨로 개체명 인식 전용 작은 encoder를 만들었다</li>
+<li><a href="../2402.17400/index.html">Investigating Continual Pretraining in Large Language Models: Insights and Implications</a><br>새 분야를 이어서 사전학습할 때의 학습과 망각을 측정했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

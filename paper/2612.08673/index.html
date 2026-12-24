@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisiting Activation Steering Through an Optimization Lens | personal_study</title>
+<meta name="description" content="조향 방향을 최적화의 기울기로 보고 momentum을 더했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Revisiting Activation Steering Through an Optimization Lens</h1>
+    <p class="one">조향 방향을 최적화의 기울기로 보고 momentum을 더했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ryan T. Z. Lee,</span> <span class="author">Hieu M. Vu,</span> <span class="author">Dung Viet Nguyen,</span> <span class="author">Noelle Y. L. Wong,</span> <span class="author">Lei Zhang,</span> <span class="author">Dipti Srinivasan,</span> <span class="author">Linh Duy Tran,</span> <span class="author">Tan Minh Nguyen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2612.08673;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>널리 쓰는 조향 기법은 층마다 대비 프롬프트의 평균 차이를 후보 방향으로 삼아 그중에서 고른다. 후보의 폭이 좁다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 이 차이를 최적화 문제의 기울기로 다시 해석했다. Momentum Steering은 층을 거치며 차이 신호를 momentum으로 쌓아 더 다양한 후보를 만든다. 앞에서 적용한 개입이 뒤 층 통계에 미치는 영향까지 반영하는 형태도 있다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 LLM 계열과 벤치마크에서 더 강하고 안정적인 행동 제어를 보였고 다른 조향법에도 붙일 수 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.26711/index.html">Parasite Features: Causal Abstraction Through Spurious Pathways</a><br>인과 추상화 검사를 속임수로 통과하는 가짜 특징이 있음을 보였다</li>
+<li><a href="../2611.36612/index.html">Local–Global Sparse Autoencoders for Multiscale Interpretability in Vision Models</a><br>이미지 부분 개념이 전체 개념을 어떻게 이루는지 SAE로 그려 냈다</li>
+<li><a href="../2612.12690/index.html">The PFAD Not Taken: Characterizing Polysemanticity via Feature Affine Decomposition</a><br>특징의 반응 전체를 여러 선형 모형으로 나눠 다중 의미를 살폈다</li>
+<li><a href="../acl-2025.acl-long.634/index.html">Activation Steering Decoding: Mitigating Hallucination in Large Vision-Language Models through Bidirectional Hidden State Intervention</a><br>환각 방향을 찾아 활성값에서 밀어내는 디코딩</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

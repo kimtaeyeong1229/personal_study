@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniMoE: An Efficient MoE by Orchestrating Atomic Experts at Scale | personal_study</title>
+<meta name="description" content="아주 잘게 나눈 expert를 빠르게 돌리는 MoE를 설계했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>OmniMoE: An Efficient MoE by Orchestrating Atomic Experts at Scale</h1>
+    <p class="one">아주 잘게 나눈 expert를 빠르게 돌리는 MoE를 설계했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jingze Shi,</span> <span class="author">Zhangyang Peng,</span> <span class="author">Yizhang Zhu,</span> <span class="author">Yifan Wu,</span> <span class="author">Guang Liu,</span> <span class="author">Yuyu Luo</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.05711;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE의 expert를 잘게 나눌수록 parameter 효율은 오르지만 hardware에서 느려진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>OmniMoE는 vector 단위의 atomic expert와 공유 dense MLP를 둔다. 색인 공간을 둘로 곱해 나누는 router로 routing 복잡도를 낮추고, expert 중심으로 순서를 뒤집어 흩어진 메모리 읽기를 행렬 연산으로 바꿨다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="735" height="924" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>7개 benchmark의 zero-shot 정확도 50.9%로 DeepSeekMoE, PEER 같은 기준 모델을 앞섰다. 추론 지연은 PEER의 73ms에서 6.7ms로 줄었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.04870/index.html">Multi-Head LatentMoE and Head Parallel: Communication-Efficient and Deterministic MoE Parallelism</a><br>expert 수가 늘어도 통신 비용이 일정한 MoE 병렬 학습 구조를 만들었다</li>
+<li><a href="../2602.05230/index.html">ZeroS: Zero‑Sum Linear Attention for Efficient Transformers</a><br>linear attention에 음수 가중치를 허용해 softmax에 맞먹는 성능을 냈다</li>
+<li><a href="../2602.05725/index.html">Muon in Associative Memory Learning: Training Dynamics and Scaling Laws</a><br>Muon이 경사하강보다 빈도가 낮은 지식을 빨리 배우는 이유를 분석했다</li>
+<li><a href="../2602.05846/index.html">Optimal scaling laws in learning hierarchical multi-index models</a><br>계층형 목표를 배우는 2층 신경망의 최적 scaling law를 구했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

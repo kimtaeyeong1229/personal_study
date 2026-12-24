@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colla-Q: Toward Collaborative Experts in MoE Quantization via Minimax Precision Balancing | personal_study</title>
+<meta name="description" content="expert들의 성능이 고르게 유지되도록 bit 수를 나누는 MoE 양자화를 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Colla-Q: Toward Collaborative Experts in MoE Quantization via Minimax Precision Balancing</h1>
+    <p class="one">expert들의 성능이 고르게 유지되도록 bit 수를 나누는 MoE 양자화를 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Eunju Shin,</span> <span class="author">Jongbin Ryu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.18131;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE의 expert는 파라미터가 적어 낮은 bit에 민감하다. 여러 expert가 함께 답을 만들기 때문에 하나만 크게 나빠져도 모델 전체가 흔들린다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Colla-Q는 activation entropy(값 분포의 다양함)를 기준으로 expert별 bit 폭을 배분해, 어느 하나가 유난히 뒤처지지 않게 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="986" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>MoE 성능이 좋아지고 calibration 데이터(양자화 기준을 잡는 표본)에 덜 좌우된다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.15037/index.html">MoARa: Module-Aware Rank Allocation and Structure-Preserving Decomposition for Low-Rank LLM Pre-training</a><br>모듈마다 rank를 다르게 주어 저랭크 pretraining을 더 빨리 수렴시켰다</li>
+<li><a href="../2609.16540/index.html">On the Importance of Gating: Memorization vs. In-Context Learning in State Space Models</a><br>SSM의 gating이 문맥에서 배우기보다 암기를 먼저 하게 만듦을 보였다</li>
+<li><a href="../2609.21672/index.html">Accelerating Dense LLMs via L0-regularized Mixture-of-Experts</a><br>L0 정규화로 dense LLM을 가벼운 MoE로 바꿔 빠르게 했다</li>
+<li><a href="../2609.25655/index.html">From Experts to Sub-experts: Fine-grained Parameter-Efficient Fine-Tuning for MoE LLMs</a><br>전문가보다 잘게, 채널 묶음만 골라 MoE를 미세조정</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

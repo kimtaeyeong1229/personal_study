@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RL on Incorrect Synthetic Data Scales the Efficiency of LLM Math Reasoning by Eight-Fold | personal_study</title>
+<meta name="description" content="틀린 풀이도 단계별로 가치를 매기면 수학 학습 데이터 효율이 8배">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>RL on Incorrect Synthetic Data Scales the Efficiency of LLM Math Reasoning by Eight-Fold</h1>
+    <p class="one">틀린 풀이도 단계별로 가치를 매기면 수학 학습 데이터 효율이 8배</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Amrith Setlur,</span> <span class="author">Saurabh Garg,</span> <span class="author">Xinyang Geng,</span> <span class="author">Naman Garg,</span> <span class="author">Virginia Smith,</span> <span class="author">Aviral Kumar</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.14532;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모델이 만든 합성 데이터로 미세조정하는 방식이 유망하지만 언제 득이 되고 해가 되는지 불분명했다. 맞은 풀이만 배우면 거짓 상관이 커져 데이터를 늘려도 정체하거나 나빠지기도 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>먼저 학습 중인 모델에서 맞은 풀이를 더 뽑아 다시 학습했다. 그리고 최종 답 검증기가 틀렸다고 한 풀이도 버리지 않고, 중간 단계마다 이득을 따져 학습에 넣었다. 이는 이점 가중 강화학습과 같다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="900" height="298" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>자체 생성 데이터는 같은 합성 문제의 효율을 두 배로 높였다. 단계별 오답까지 쓰면 맞은 풀이만 쓸 때보다 꾸준히 좋았고, 합성 데이터를 8배로 늘린 것과 비슷했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.13542/index.html">Self-play with Execution Feedback: Improving Instruction-following Capabilities of Large Language Models</a><br>코드 실행으로 지시 준수를 검사해 학습 데이터를 만드는 AutoIF</li>
+<li><a href="../2406.13925/index.html">GenderAlign: An Alignment Dataset for Mitigating Gender Bias in Large Language Models</a><br>성별 편향을 줄이기 위한 선호 데이터셋 GenderAlign</li>
+<li><a href="../2406.14868/index.html">Direct Multi-Turn Preference Optimization for Language Agents</a><br>여러 턴 에이전트 과제에 맞게 DPO를 고친 DMPO</li>
+<li><a href="../2406.15513/index.html">PKU-SafeRLHF: Towards Multi-Level Safety Alignment for LLMs with Human Preference</a><br>도움과 무해성을 따로 표시한 안전 선호 데이터 PKU-SafeRLHF</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

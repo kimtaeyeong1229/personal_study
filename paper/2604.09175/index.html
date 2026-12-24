@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generalization and Scaling Laws for Mixture-of-ExpertsTransformers | personal_study</title>
+<meta name="description" content="MoE Transformer의 일반화 한계와 scaling law를 이론으로 유도했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Generalization and Scaling Laws for Mixture-of-ExpertsTransformers</h1>
+    <p class="one">MoE Transformer의 일반화 한계와 scaling law를 이론으로 유도했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Mansour Zoubeirou a Mayaki</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2604.09175;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE의 scaling을 따지려면 입력마다 실제로 쓰는 용량과 routing 조합의 효과를 나눠 봐야 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>routing 패턴을 고정해 놓고 합치는 방식으로 covering number 한계를 구하고, 저차원 manifold 데이터 가정에서 일반화 한계와 근사 정리를 증명했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="448" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>활성 parameter를 제대로 세면 근사와 추정의 균형은 dense 망과 비슷했다. 병목에 따라 활성 용량이나 expert 수를 늘려 오차를 줄일 수 있고, 모델과 데이터의 scaling law를 얻었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2604.08133/index.html">Alloc-MoE: Budget-Aware Expert Activation Allocation for Efficient Mixture-of-Experts Inference</a><br>정해진 expert 사용 예산을 층과 token에 나눠 MoE 추론을 빠르게 했다</li>
+<li><a href="../2604.08826/index.html">HiFloat4 Format for Language Model Pre-training on Ascend NPUs</a><br>HiFloat4 형식은 안정화 기법 없이도 FP4 사전학습이 됨</li>
+<li><a href="../2604.09967/index.html">Muon2: Boosting Muon via Adaptive Second-Moment Preconditioning</a><br>직교화 전에 Adam식 보정을 넣어 Muon을 더 빠르고 좋게 만들었다</li>
+<li><a href="../2604.10496/index.html">CodeQuant: Unified Clustering and Quantization for Enhanced Outlier Smoothing in Low-Precision Mixture-of-Experts</a><br>튀는 값을 회전과 군집화로 흡수해 저정밀 MoE의 정확도를 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

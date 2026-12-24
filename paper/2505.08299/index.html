@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efficient Unstructured Pruning of Mamba State-Space Models for Resource-Constrained Environments | personal_study</title>
+<meta name="description" content="Mamba 파라미터를 70%까지 줄이고 성능 95% 이상을 지켰다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Efficient Unstructured Pruning of Mamba State-Space Models for Resource-Constrained Environments</h1>
+    <p class="one">Mamba 파라미터를 70%까지 줄이고 성능 95% 이상을 지켰다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ibne Farabi Shihab,</span> <span class="author">Sanjeda Akter,</span> <span class="author">Anuj Sharma</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.08299;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Mamba는 선형 시간에 처리하지만 파라미터가 많아 자원이 적은 환경에 올리기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>가중치 크기와 gradient를 함께 보고 덜 중요한 것을 고른다. 희소성은 조금씩 반복해서 높이고, 모델 전체를 기준으로 어디를 얼마나 자를지 정한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="856" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>WikiText-103, Long Range Arena, ETT 시계열에서 파라미터를 최대 70% 줄이고도 원래 성능의 95% 넘게 유지했다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.06699/index.html">Model Steering: Learning with a Reference Model Improves Generalization Bounds and Scaling Laws</a><br>참조 모델로 데이터를 가중해 학습하는 model steering의 이론을 세웠다</li>
+<li><a href="../2505.07796/index.html">Learning Dynamics in Continual Pre-Training for Large Language Models</a><br>이어서 사전학습할 때의 손실을 예측하는 scaling law를 세웠다</li>
+<li><a href="../2505.09022/index.html">Block-Biased Mamba for Long-Range Sequence Processing</a><br>블록별 선택과 채널 편향을 더해 Mamba의 긴 의존성 약점을 고쳤다</li>
+<li><a href="../2505.09519/index.html">PT-MoE: An Efficient Finetuning Framework for Integrating Mixture-of-Experts into Prompt Tuning</a><br>행렬 분해와 MoE를 prompt tuning에 결합한 PT-MoE를 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

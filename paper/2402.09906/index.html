@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generative Representational Instruction Tuning | personal_study</title>
+<meta name="description" content="지시 하나로 생성과 임베딩을 모두 하는 GRIT">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Generative Representational Instruction Tuning</h1>
+    <p class="one">지시 하나로 생성과 임베딩을 모두 하는 GRIT</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Niklas Muennighoff,</span> <span class="author">Hongjin Su,</span> <span class="author">Liang Wang,</span> <span class="author">Nan Yang,</span> <span class="author">Furu Wei,</span> <span class="author">Tao Yu,</span> <span class="author">Amanpreet Singh,</span> <span class="author">Douwe Kiela</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2402.09906;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>글 관련 문제는 생성 아니면 임베딩으로 풀 수 있는데, 기존 모델은 둘 중 하나만 잘했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>generative representational instruction tuning(GRIT)은 지시로 두 일을 구별하게 해 LLM 하나를 생성과 임베딩 모두에 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="901" height="501" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GritLM 7B는 MTEB에서 공개 모델 중 최고를 새로 세웠고, 성능 손실 없이 둘을 합칠 수 있었다. 긴 문서의 RAG는 60% 넘게 빨라졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2402.09497/index.html">Instruction Tuning for Secure Code Generation</a><br>보안 fine-tuning을 지시 학습에 섞어 안전한 코드를 늘렸다</li>
+<li><a href="../2402.09642/index.html">Answer is All You Need: Instruction-following Text Embedding via Answering the Question</a><br>지시를 질문으로 보고 예상 답을 인코딩해 임베딩을 만든다</li>
+<li><a href="../2402.10176/index.html">OpenMathInstruct-1: A 1.8 Million Math Instruction Tuning Dataset</a><br>공개 모델로 만든 수학 지시 데이터 180만개를 공개했다</li>
+<li><a href="../2402.10342/index.html">Exploration-Driven Policy Optimization in RLHF: Theoretical Insights on Efficient Data Utilization</a><br>policy 기반 RLHF가 적은 피드백으로 되는 이유를 분석했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

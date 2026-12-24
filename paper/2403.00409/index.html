@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Provably Robust DPO: Aligning Language Models with Noisy Feedback | personal_study</title>
+<meta name="description" content="선호 라벨이 일부 뒤바뀌어도 버티는 DPO 손실 함수">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Provably Robust DPO: Aligning Language Models with Noisy Feedback</h1>
+    <p class="one">선호 라벨이 일부 뒤바뀌어도 버티는 DPO 손실 함수</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sayak Ray Chowdhury,</span> <span class="author">Anush Kini,</span> <span class="author">Nagarajan Natarajan</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2403.00409;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>DPO 같은 선호 학습은 질 좋은 데이터가 필요하다. 틀리거나 애매한 선호 쌍이 섞이면 모델이 사람의 뜻을 정확히 배우지 못하는데, 대응책의 이론적 이해는 부족했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>라벨이 일정 확률로 뒤집힌다고 가정하고, 평균적으로 노이즈의 치우침을 상쇄하는 손실 함수를 설계한 rDPO를 제안했다. 이 정책이 최적 정책에서 얼마나 떨어지는지를 뒤집힘 비율, 매개변수 차원, 데이터 크기로 나타낸 상한도 증명했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="739" height="484" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>IMDb 감성 생성과 Anthropic의 유용성, 무해성 데이터에서 rDPO는 기본 DPO와 흔한 대응책보다 라벨 노이즈에 강했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2402.19085/index.html">Controllable Preference Optimization: Toward Controllable Multi-Objective Alignment</a><br>목표별 선호 점수를 지정해 정렬을 조절하는 CPO</li>
+<li><a href="../2402.19446/index.html">ArCHer: Training Language Model Agents via Hierarchical Multi-Turn RL</a><br>발화 단위와 토큰 단위 두 층으로 LLM 에이전트를 강화학습</li>
+<li><a href="../2403.01857/index.html">Reward Model Learning vs. Direct Policy Optimization: A Comparative Analysis of Learning from Human Preferences</a><br>RLHF와 DPO의 성능 한계를 이론으로 나란히 비교</li>
+<li><a href="../2403.02884/index.html">MathScale: Scaling Instruction Tuning for Mathematical Reasoning</a><br>개념 그래프로 수학 문제를 대량 생성해 추론 능력을 올린 MathScale</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

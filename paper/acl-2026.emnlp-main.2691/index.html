@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResCode: Accurate Expert Compression of Sparse MoE Models via Residual-code Restoration | personal_study</title>
+<meta name="description" content="잔차 코드로 원래 expert 출력을 복원하는 MoE 압축">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>ResCode: Accurate Expert Compression of Sparse MoE Models via Residual-code Restoration</h1>
+    <p class="one">잔차 코드로 원래 expert 출력을 복원하는 MoE 압축</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">EMNLP 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>sparse MoE는 일부 expert만 계산하지만 파라미터가 많아 메모리를 크게 차지한다. expert 수를 줄이는 압축은 원래 모델과 출력이 달라지고, 분해 방식에도 한계가 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ResCode는 expert를 작은 묶음으로 나누고 각 expert와 기준의 차이(잔차)를 묶음이 공유하는 low-rank 기저로 모은다. 그 위에서 작은 코드를 학습해 원래 routing된 출력을 복원한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="560" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 과제에서 가장 강한 baseline보다 평균 정확도가 최대 2.43 percentage point 높았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2026.emnlp-main.2049/index.html">Legible but Not Localized: Jailbreak Geometry in Mixture-of-Experts Language Models Is Attack-Specific</a><br>MoE의 jailbreak 흔적은 읽히지만 공격마다 위치가 다름을 보이기</li>
+<li><a href="../acl-2026.emnlp-main.2341/index.html">Chronos: Chronology-Grounded Continued Pre-training for Language Model Adaptation to Materials Science</a><br>논문의 인용과 시간 순서를 따라 재료과학 지식을 사전학습</li>
+<li><a href="../acl-2026.emnlp-main.360/index.html">Gradient Starvation in Low-Rank Language Model Pretraining</a><br>low-rank 사전학습이 뒤처지는 원인을 gradient 차원에서 찾기</li>
+<li><a href="../acl-2026.emnlp-main.62/index.html">The Evaluation Scaling Law: Toward More Reliable LLM Assessment via Multi-Prompt Diversity</a><br>여러 prompt template을 모아 LLM 평가의 흔들림 줄이기</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

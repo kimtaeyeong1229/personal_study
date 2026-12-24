@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BalancedBio: Mitigating the Alignment Tax in Biomedical LLMs via Gradient Orthogonality and GRPO | personal_study</title>
+<meta name="description" content="의학 지식과 지시 따르기가 충돌하는 문제를 GRPO와 혼합 보상으로 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>BalancedBio: Mitigating the Alignment Tax in Biomedical LLMs via Gradient Orthogonality and GRPO</h1>
+    <p class="one">의학 지식과 지시 따르기가 충돌하는 문제를 GRPO와 혼합 보상으로 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">EMNLP 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>전문 분야에 맞춰 LLM을 정렬하면 지식은 정확해도 뻣뻣해지거나, 말은 잘해도 지어내는 일이 생긴다. 기존 SFT나 RLHF는 둘의 균형을 잘 못 잡는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>BalancedBio는 별도의 가치 모델 없이 GRPO로 학습한다. 분야 정확성, 추론 타당성, 형식 준수의 보상 비중을 학습 중에 조절한다. 망각을 줄이는 원리는 이론으로 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="634" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>BIOMED-MMLU, MedQA, IFEval에서 7B 모델이 의학 과제에서 Med-PaLM 8B를 앞서면서 일반 지시 수행도 유지했다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2026.emnlp-main.2494/index.html">HSEARCH-R1: Learning Compact Value Models for LLM-guided Hierarchical Search via RL</a><br>최상위 LLM의 탐색 판단을 4B 모델에 증류해 계층 검색을 싸게 했다</li>
+<li><a href="../acl-2026.emnlp-main.254/index.html">Beyond Single-Policy: Evaluating Composed Organization-Specific Policy Alignment in LLM Chatbots</a><br>여러 정책이 한꺼번에 걸리는 질문으로 조직용 챗봇을 평가했다</li>
+<li><a href="../acl-2026.emnlp-main.2557/index.html">From Shallow Alignment to Source Correction: Robust Safety Alignment for LLMs</a><br>유해성이 감지되는 낮은 층까지 학습 기울기를 보내 jailbreak 방어를 강화했다</li>
+<li><a href="../acl-2026.emnlp-main.2566/index.html">Alignment or Formatting? Dissecting What On-Policy DPO Actually Learns</a><br>on-policy DPO의 judge 승률 상승은 주로 답변 구성 방식에서 온다고 분석했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

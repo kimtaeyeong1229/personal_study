@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLAT: Segment-Level Adaptive Trimming for Efficient CoT Reasoning | personal_study</title>
+<meta name="description" content="쓸모가 적은 구간만 골라 잘라 풀이 길이를 절반으로 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>SLAT: Segment-Level Adaptive Trimming for Efficient CoT Reasoning</h1>
+    <p class="one">쓸모가 적은 구간만 골라 잘라 풀이 길이를 절반으로 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jian Yao,</span> <span class="author">Xiongcai Luo,</span> <span class="author">Ran Cheng,</span> <span class="author">Kay Chen Tan</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.30832;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>강화학습한 추론 모델의 풀이에는 중복이 많다. 토큰마다 똑같이 길이 벌점을 주면 유용한 추론까지 눌린다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 비효율이 확률은 높지만 보태는 것이 적은 구간에 몰려 있음을 보였다. 정답과 길이를 함께 따질 때 어떤 구간이 손해인지 이론으로 정리하고, SLAT는 이 기준으로 해당 구간만 억제하는 강화학습을 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="375" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>압축하지 않은 기준 모델보다 추론 길이를 50% 줄이면서 정확도는 경쟁력 있게 유지했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.29319/index.html">Rethinking Stepwise Model Routing: A Cost-Efficient Table Reasoning Perspective</a><br>표 토큰과 글 토큰의 불확실성을 따로 재 단계별로 모델을 고른다</li>
+<li><a href="../2605.30651/index.html">LARK: Learnability-Grounded Trajectory Selection for Efficient Reasoning Distillation</a><br>학생 모델이 잘 배울 수 있는 풀이를 골라 증류한다</li>
+<li><a href="../2605.30898/index.html">UniScale: Adaptive Unified Inference Scaling via Online Joint Optimization of Model Routing and Test-Time Scaling</a><br>모델 선택과 계산량 조절을 한 문제로 묶어 온라인으로 최적화</li>
+<li><a href="../2606.00206/index.html">Quantized Reasoning Models Think They Need to Think Longer, but They Do Not</a><br>양자화 모델의 쓸데없는 되새김 단어에 벌점을 줘 풀이를 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

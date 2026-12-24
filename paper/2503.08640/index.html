@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efficient Many-Shot In-Context Learning with Dynamic Block-Sparse Attention | personal_study</title>
+<meta name="description" content="예시 수백 개를 넣는 in-context learning을 블록 희소 attention으로 빠르게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Efficient Many-Shot In-Context Learning with Dynamic Block-Sparse Attention</h1>
+    <p class="one">예시 수백 개를 넣는 in-context learning을 블록 희소 attention으로 빠르게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Emily Xiao,</span> <span class="author">Chin-Jou Li,</span> <span class="author">Yilin Zhang,</span> <span class="author">Graham Neubig,</span> <span class="author">Amanda Bertsch</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2503.08640;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>예시를 많이 넣는 방식은 fine-tuning 없이 한 모델로 여러 과제를 처리하지만 추론 비용이 크다. 입력마다 예시를 새로 검색하면 더 비싸다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Dynamic Block-Sparse Attention은 학습이 필요 없다. 예시 묶음을 미리 cache해 두고 입력에 맞는 것을 검색해, 블록 단위로 일부만 attention한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="734" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>예시당 지연 시간이 fine-tuning과 비슷하면서, 강한 ICL, fine-tuning 기준선 가운데 최고 방법 정확도의 평균 95% 이상을 유지했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2503.05920/index.html">On the Efficiency of Structured Pruning in Small Language Model Pretraining</a><br>크게 학습한 뒤 가지치기하는 과정을 하나로 묶어 작은 모델 성능을 높였다</li>
+<li><a href="../2503.07639/index.html">Mixture of Experts Made Intrinsically Interpretable</a><br>처음부터 해석하기 쉽게 설계한 MoE 언어 모델 MoE-X를 만들었다</li>
+<li><a href="../2503.09543/index.html">PolyPythias: Stability and Outliers across Fifty Language Model Pre-Training Runs</a><br>Pythia를 seed만 바꿔 다시 학습해 사전학습의 안정성을 조사했다</li>
+<li><a href="../2503.09799/index.html">Communication-Efficient Language Model Training Scales Reliably and Robustly: Scaling Laws for DiLoCo</a><br>통신을 덜 하는 분산 학습 DiLoCo가 모델 크기에 안정적으로 확장됨을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

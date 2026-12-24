@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swimba: Switch Mamba Model Scales State Space Models | personal_study</title>
+<meta name="description" content="expert를 parameter 공간에서 섞어 SSM에 MoE를 싸게 넣었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Swimba: Switch Mamba Model Scales State Space Models</h1>
+    <p class="one">expert를 parameter 공간에서 섞어 SSM에 MoE를 싸게 넣었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhixu Du,</span> <span class="author">Krishna Teja Chitty-Venkata,</span> <span class="author">Murali Emani,</span> <span class="author">Venkatram Vishwanath,</span> <span class="author">Hai Helen Li,</span> <span class="author">Yiran Chen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.06938;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>SSM의 token mixer에 MoE를 그대로 적용하면 순환 상태 갱신 비용이 expert 수만큼 늘 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SSM을 expert마다 따로 돌리는 설계와, parameter를 섞어 상태 하나를 한 번만 계산하는 설계를 구분했다. Swimba는 뒤의 방식을 따르며 그 안정성을 이론으로 보였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="498" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>같은 FLOPs에서 기준 모델보다 평균 성능이 약간 좋았고 실시간 지연과 처리량은 조금 느려졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.06274/index.html">Stem: Rethinking Causal Information Flow in Sparse Attention</a><br>앞쪽 token을 더 많이 남기는 sparse attention을 제안했다</li>
+<li><a href="../2603.06626/index.html">Grouter: Decoupling Routing from Representation for Accelerated MoE Training</a><br>학습이 끝난 MoE의 routing을 가져와 고정해 MoE 학습을 빠르게 했다</li>
+<li><a href="../2603.07006/index.html">Mozart: Modularized and Efficient MoE Training on 3.5D Wafer-Scale Chiplet Architectures</a><br>웨이퍼 크기 칩렛 구조에 맞춰 MoE 학습 알고리즘과 하드웨어를 함께 설계</li>
+<li><a href="../2603.09453/index.html">Variational Routing: A Scalable Bayesian Framework for Calibrated Mixture-of-Experts Transformers</a><br>expert 선택에만 Bayesian 추론을 써서 MoE의 불확실성을 추정했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

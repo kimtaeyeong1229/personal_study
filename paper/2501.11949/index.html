@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLAM: Global-Local Variation Awareness in Mamba-based World Model | personal_study</title>
+<meta name="description" content="상태 사이의 변화를 읽는 Mamba 기반 world model로 학습 효율을 높였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>GLAM: Global-Local Variation Awareness in Mamba-based World Model</h1>
+    <p class="one">상태 사이의 변화를 읽는 Mamba 기반 world model로 학습 효율을 높였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Qian He,</span> <span class="author">Wenqi Liang,</span> <span class="author">Chunhui Hao,</span> <span class="author">Gan Sun,</span> <span class="author">Jiandong Tian</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2501.11949;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>world model은 환경을 머릿속에서 흉내 내 강화학습의 데이터 효율을 높인다. 그런데 많은 방법이 상태 순서를 그대로 쓸 뿐, 상태 사이의 미묘한 변화는 잘 잡지 못했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>GLAM은 Mamba 두 개를 나란히 둔다. 하나는 입력 전체에서 변화의 패턴을 찾아 앞으로의 변화를 예측하고, 다른 하나는 바로 옆 상태 간 차이를 보고 보상, 종료 신호, 화면 표현을 추론한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="746" height="1038" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>저자들은 Atari 100k 벤치마크의 사람 기준 점수에서 기존 방법보다 나은 성능을 보였다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2501.04662/index.html">On The Origin of Cultural Biases in Language Models: From Pre-training Data to Linguistic Phenomena</a><br>언어 모델의 서구 문화 편향이 어디서 오는지 아랍어와 영어로 따져 봤다</li>
+<li><a href="../2501.08328/index.html">PokerBench: Training Large Language Models to Become Professional Poker Players</a><br>LLM의 포커 실력을 재는 11,000개 상황 벤치마크</li>
+<li><a href="../2501.12370/index.html">Parameters vs FLOPs: Scaling Laws for Optimal Sparsity for Mixture-of-Experts Language Models</a><br>MoE 모델에는 성능과 학습 효율이 가장 좋은 희소성 수준이 있음을 보였다</li>
+<li><a href="../2501.12486/index.html">The Journey Matters: Average Parameter Count over Pre-training Unifies Sparse and Dense Scaling Laws</a><br>학습 내내의 평균 파라미터 수로 희소, 밀집 모델의 scaling law를 통합했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

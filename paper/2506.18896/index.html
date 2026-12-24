@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReasonFlux-PRM: Trajectory-Aware PRMs for Long Chain-of-Thought Reasoning in LLMs | personal_study</title>
+<meta name="description" content="긴 사고 과정과 답을 함께 평가하는 process reward model">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>ReasonFlux-PRM: Trajectory-Aware PRMs for Long Chain-of-Thought Reasoning in LLMs</h1>
+    <p class="one">긴 사고 과정과 답을 함께 평가하는 process reward model</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jiaru Zou et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.18896;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>기존 PRM(추론 단계마다 점수를 매기는 모델)은 주로 최종 답변으로 학습되어, DeepSeek-R1 같은 모델의 긴 사고 과정은 안정적으로 평가하지 못했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ReasonFlux-PRM은 단계 수준과 전체 흐름 수준의 감독을 함께 써서 사고와 답으로 이뤄진 출력을 평가한다. 증류 데이터 선별, 강화학습의 촘촘한 보상, Best-of-N 선택에 모두 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="333" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>7B 모델이 Qwen2.5-Math-PRM-72B보다 좋은 데이터를 골랐고, 평균 향상은 SFT 12.1%, 강화학습 4.5%, test-time scaling 6.3%였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.17254/index.html">Near-Optimal Online Deployment and Routing for Streaming LLMs</a><br>동시에 띄울 LLM을 고르고 질문을 보내는 온라인 알고리즘을 만들었다</li>
+<li><a href="../2506.17670/index.html">Online Multi-LLM Selection via Contextual Bandits Under Unstructured Context Evolution</a><br>대화가 이어지며 프롬프트가 바뀌는 상황의 LLM 선택 bandit</li>
+<li><a href="../2506.22376/index.html">OptScale: Probabilistic Optimality for Inference-time Scaling</a><br>목표 성능에 필요한 최소 샘플 수를 확률로 정함</li>
+<li><a href="../2507.05362/index.html">On the Bias of Next-Token Predictors Toward Systematically Inefficient Reasoning: A Shortest-Path Case Study</a><br>비효율적인 긴 풀이로 학습한 모델이 새 문제를 더 잘 푼다는 것을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

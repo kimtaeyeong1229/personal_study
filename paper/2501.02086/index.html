@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instruction-Following Pruning for Large Language Models | personal_study</title>
+<meta name="description" content="지시에 따라 쓸 파라미터를 바꾸는 동적 pruning">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Instruction-Following Pruning for Large Language Models</h1>
+    <p class="one">지시에 따라 쓸 파라미터를 바꾸는 동적 pruning</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Bairu Hou,</span> <span class="author">Qibin Chen,</span> <span class="author">Jianyu Wang,</span> <span class="author">Guoli Yin,</span> <span class="author">Chong Wang,</span> <span class="author">Nan Du,</span> <span class="author">Ruoming Pang,</span> <span class="author">Shiyu Chang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2501.02086;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>structured pruning(모델 일부를 통째로 덜어내기)은 보통 한 번 정한 mask를 모든 입력에 똑같이 쓴다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>사용자 지시를 입력으로 받는 mask 예측기가 그 작업에 가장 관련 있는 파라미터를 골라 켠다. 지시 데이터와 사전학습 말뭉치로 예측기와 LLM을 함께 최적화한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="435" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>3B만 켠 모델이 3B 일반 모델보다 수학과 코딩에서 5~8점 높았고, 9B 모델과 견줄 만했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2501.01054/index.html">Dynamic Scaling of Unit Tests for Code Reward Modeling</a><br>unit test 수를 늘려 코드 보상 신호를 더 믿을 만하게 만들었다</li>
+<li><a href="../2501.01821/index.html">SDPO: Segment-Level Direct Preference Optimization for Social Agents</a><br>대화의 핵심 구간만 골라 DPO를 거는 SDPO</li>
+<li><a href="../2501.03124/index.html">PRMBench: A Fine-grained and Challenging Benchmark for Process-Level Reward Models</a><br>단계별 채점 모델의 세밀한 오류 탐지를 시험하는 PRMBench</li>
+<li><a href="../2501.03884/index.html">AlphaPO: Reward Shape Matters for LLM Alignment</a><br>보상 함수의 모양을 alpha 값으로 조절하는 AlphaPO</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

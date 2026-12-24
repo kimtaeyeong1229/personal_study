@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploiting Vocabulary Frequency Imbalance in Language Model Pre-training | personal_study</title>
+<meta name="description" content="어휘를 늘릴 때의 이득이 자주 나오는 단어에서 온다는 것을 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Exploiting Vocabulary Frequency Imbalance in Language Model Pre-training</h1>
+    <p class="one">어휘를 늘릴 때의 이득이 자주 나오는 단어에서 온다는 것을 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Woojin Chung,</span> <span class="author">Jeonghoon Kim</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2508.15390;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>최근 언어 모델은 어휘를 점점 키우는데, 그 이득이 어디서 오는지는 불분명했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>데이터, 계산, 최적화를 고정하고 어휘만 24K에서 196K로 늘려 비교했다. 단어별 손실과 글의 복잡도(Kolmogorov complexity)를 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="515" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>손실 감소는 거의 최빈 단어 2,500개의 불확실성이 줄어든 덕분이었고 드문 단어 손실은 올랐다. 이 단어들이 평가 token의 약 75%라 이득이 그대로 옮겨졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2508.15096/index.html">Nemotron-CC-Math: A 133 Billion-Token-Scale High Quality Math Pretraining Dataset</a><br>Common Crawl에서 수식을 살려 뽑은 대규모 수학 말뭉치</li>
+<li><a href="../2508.15338/index.html">HeartLLM: Discretized ECG Tokenization for LLM-Based Diagnostic Reasoning</a><br>심전도 신호를 token으로 바꿔 LLM이 읽고 진단 글을 쓰게 했다</li>
+<li><a href="../2508.16817/index.html">Predictability Enables Parallelization of Nonlinear State Space Models</a><br>예측 가능한 시스템일수록 비선형 SSM을 병렬로 풀 수 있음</li>
+<li><a href="../2508.18224/index.html">FSA: An Alternative Efficient Implementation of Native Sparse Attention Kernel</a><br>query head가 적은 모델에서도 빠른 NSA 커널</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

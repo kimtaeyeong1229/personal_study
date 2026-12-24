@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accelerating Transformer Pre-training with 2:4 Sparsity | personal_study</title>
+<meta name="description" content="2:4 sparsity를 써서 FFN 사전학습 속도를 높였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Accelerating Transformer Pre-training with 2:4 Sparsity</h1>
+    <p class="one">2:4 sparsity를 써서 FFN 사전학습 속도를 높였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuezhou Hu,</span> <span class="author">Kang Zhao,</span> <span class="author">Weiyu Huang,</span> <span class="author">Jianfei Chen,</span> <span class="author">Jun Zhu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2404.01847;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>큰 transformer 학습은 느리다. NVIDIA Ampere GPU는 2:4 sparse 행렬곱(4개 중 2개만 남김)을 dense의 두 배 속도로 하지만 학습에 쓰려면 정확도를 지켜야 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>mask가 얼마나 뒤집히는지 재는 flip rate로 안정성을 살피며, gradient의 감쇠 항, warm-up에서 정한 감쇠 계수, 막바지 dense 조정 세 기법을 썼다. mask 계산과 활성 함수도 가속했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="735" height="548" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 사전학습 과제에서 dense와 비슷하게 수렴했고 다양한 모양의 블록에서 실제 속도 향상이 관찰됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2403.13638/index.html">Pretraining Language Models Using Translationese</a><br>기계번역으로 만든 글로 저자원 언어 모델을 사전학습했다</li>
+<li><a href="../2403.16952/index.html">Data Mixing Laws: Optimizing Data Mixtures by Predicting Language Modeling Performance</a><br>데이터 섞는 비율에 따른 성능을 식으로 예측했다</li>
+<li><a href="../2404.02421/index.html">Revisiting subword tokenization: A case study on affixal negation in large language models</a><br>tokenizer가 형태소를 못 갈라도 LLM은 접사 부정을 대체로 알아듣는다</li>
+<li><a href="../2404.03862/index.html">Verifiable by Design: Aligning Language Models to Quote from Pre-Training Data</a><br>믿을 만한 원문을 그대로 인용하도록 모델을 맞췄다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

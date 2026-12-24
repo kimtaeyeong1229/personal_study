@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instruction Tuning With Loss Over Instructions | personal_study</title>
+<meta name="description" content="답뿐 아니라 지시문에도 손실을 거는 Instruction Modelling">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Instruction Tuning With Loss Over Instructions</h1>
+    <p class="one">답뿐 아니라 지시문에도 손실을 거는 Instruction Modelling</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhengyan Shi,</span> <span class="author">Adam X. Yang,</span> <span class="author">Bin Wu,</span> <span class="author">Laurence Aitchison,</span> <span class="author">Emine Yilmaz,</span> <span class="author">Aldo Lipani</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2405.14394;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>지시 미세조정은 보통 답 부분만 학습 신호로 쓰는데, 지시 데이터에 과적합하기 쉽다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>지시와 프롬프트 부분에도 손실 함수를 적용해 함께 학습한다. 21개 벤치마크에서 효과를 확인하고 어떤 조건에서 잘 듣는지 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="901" height="563" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>좋은 경우 AlpacaEval 1.0 성능이 100% 넘게 올랐다. 지시가 길고 답이 짧은 데이터나 학습 예시가 적을 때 특히 유리했고, 과적합이 줄어든 덕으로 보인다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2405.13967/index.html">Model Editing as a Robust and Denoised variant of DPO: A Case Study on Toxicity</a><br>학습 없이 유해 방향을 지워 독성을 줄이는 ProFS</li>
+<li><a href="../2405.14125/index.html">ALI-Agent: Assessing LLMs&#x27; Alignment with Human Values via Agent-based Evaluation</a><br>에이전트가 시험 상황을 만들고 다듬어 LLM의 가치 정렬을 점검</li>
+<li><a href="../2405.14751/index.html">AGILE: A Novel Reinforcement Learning Framework of LLM Agents</a><br>도구·기억·전문가 상담을 쓰는 LLM 에이전트를 PPO로 학습하는 AGILE</li>
+<li><a href="../2405.15025/index.html">OAC: Output-adaptive Calibration for Accurate Post-training Quantization</a><br>모델 출력이 덜 틀어지도록 보정하는 양자화 방법 OAC</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

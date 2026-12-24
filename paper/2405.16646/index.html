@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Provably Effective Method for Pruning Experts in Fine-tuned Sparse Mixture-of-Experts | personal_study</title>
+<meta name="description" content="router 변화가 작은 expert부터 빼면 정확도가 지켜짐을 증명했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>A Provably Effective Method for Pruning Experts in Fine-tuned Sparse Mixture-of-Experts</h1>
+    <p class="one">router 변화가 작은 expert부터 빼면 정확도가 지켜짐을 증명했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Mohammed Nowaz Rabbani Chowdhury,</span> <span class="author">Meng Wang,</span> <span class="author">Kaoutar El Maghraoui,</span> <span class="author">Naigang Wang,</span> <span class="author">Pin-Yu Chen,</span> <span class="author">Christopher Carothers</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2405.16646;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE는 학습 계산을 크게 줄이지만 뒤 과제에 배포하기에는 여전히 메모리와 계산이 많이 든다. MoE의 가지치기는 거의 연구되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>fine-tuning한 router의 l2 norm이 사전학습 때보다 적게 바뀐 expert를 먼저 잘라 낸다. 단순화한 MoE의 이진 분류에서 이론을 세웠다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="737" height="587" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>시험 정확도를 지키면서 크기와 계산이 크게 줄어듦을 증명했다. CIFAR10, CIFAR100, ImageNet으로 조정한 VMoE, E3MoE에서도 확인했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2405.16325/index.html">SLoPe: Double-Pruned Sparse Plus Lazy Low-Rank Adapter Pretraining of LLMs</a><br>low-rank adapter를 막판에 더해 sparse 사전학습의 정확도를 높였다</li>
+<li><a href="../2405.16486/index.html">Decomposing the Neurons: Activation Sparsity via Mixture of Experts for Continual Test Time Adaptation</a><br>강한 활성과 약한 활성을 다른 전문가가 처리하게 했다</li>
+<li><a href="../2405.17394/index.html">The Expressive Capacity of State Space Models: A Formal Language Perspective</a><br>상태 공간 모델과 transformer의 표현력 강점이 다름을 밝혔다</li>
+<li><a href="../2405.18392/index.html">Scaling Laws and Compute-Optimal Training Beyond Fixed Training Durations</a><br>cosine 대신 고정 학습률과 cooldown으로 scaling 실험 비용을 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

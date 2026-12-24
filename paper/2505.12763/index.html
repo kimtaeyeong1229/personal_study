@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rethinking Reward Model Evaluation Through the Lens of Reward Overoptimization | personal_study</title>
+<meta name="description" content="보상 과최적화 관점에서 좋은 보상 모델 벤치마크의 조건을 찾았다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Rethinking Reward Model Evaluation Through the Lens of Reward Overoptimization</h1>
+    <p class="one">보상 과최적화 관점에서 좋은 보상 모델 벤치마크의 조건을 찾았다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sunghwan Kim,</span> <span class="author">Dongjin Kang,</span> <span class="author">Taeyoon Kwon,</span> <span class="author">Hyungjoo Chae,</span> <span class="author">Dongha Lee,</span> <span class="author">Jinyoung Yeo</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.12763;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>기존 보상 모델 벤치마크 점수는 그 보상 모델로 최적화한 정책의 성능과 상관이 약하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>보상 모델이 사람 선호와 얼마나 맞고 정책에 어떤 학습 신호를 주는지 드러내는 reward overoptimization(보상만 과하게 좇는 현상)을 잣대로 여러 평가 설계를 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="723" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>정답 여부 말고 선택 답과 거절 답의 차이를 최소화하고, 다양한 답을 여러 번 비교하며, 여러 모델에서 답을 가져와야 했다. 다만 과최적화 정도는 목표 자체가 아니라 도구로 써야 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.12250/index.html">Not All Documents Are What You Need for Extracting Instruction Tuning Data</a><br>웹 문서에서 쓸모 있는 QA만 효율적으로 뽑아 학습 데이터를 만들었다</li>
+<li><a href="../2505.12762/index.html">IDEAL: Data Equilibrium Adaptation for Multi-Capability Language Model Alignment</a><br>여러 분야 SFT 데이터의 분량 비율을 gradient로 조절했다</li>
+<li><a href="../2505.12768/index.html">ReEx-SQL: Reasoning with Execution-Aware Reinforcement Learning for Text-to-SQL</a><br>SQL을 만드는 도중 실행해 보며 추론을 고치게 학습시켰다</li>
+<li><a href="../2505.12843/index.html">Bias Fitting to Mitigate Length Bias of Reward Model in RLHF</a><br>길이와 보상의 관계를 따로 학습해 reward model의 길이 편향을 뺐다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

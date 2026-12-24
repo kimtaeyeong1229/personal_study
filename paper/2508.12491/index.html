@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost-Aware Contrastive Routing for LLMs | personal_study</title>
+<meta name="description" content="질문에 맞춰 싸고 정확한 LLM을 k-NN 검색으로 고르는 라우터">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Cost-Aware Contrastive Routing for LLMs</h1>
+    <p class="one">질문에 맞춰 싸고 정확한 LLM을 k-NN 검색으로 고르는 라우터</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Reza Shirkavand,</span> <span class="author">Shangqian Gao,</span> <span class="author">Peiran Yu,</span> <span class="author">Heng Huang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2508.12491;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 라우터(질문을 어느 모델에 보낼지 정하는 장치)는 질문의 맥락을 놓치거나, 모델 분석에 비용이 많이 들거나, 모델 목록이 고정되어 있다고 가정했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>CSCR은 질문과 모델을 같은 벡터 공간에 올려놓고, 비용 구간 안에서 정답을 내는 가장 싼 모델이 가까워지도록 encoder를 학습한다. 실행할 때는 FAISS 인덱스로 k-NN 검색을 한 번만 하며, 모델 목록이 바뀌어도 다시 학습하지 않는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="333" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 벤치마크에서 기준 방법들보다 정확도와 비용의 균형이 최대 25% 좋았고, 처음 보는 LLM과 분포가 다른 질문에도 잘 통했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2508.10026/index.html">SABER: Switchable and Balanced Training for Efficient LLM Reasoning</a><br>생각할 토큰 양을 사용자가 고를 수 있게 학습하는 SABER</li>
+<li><a href="../2508.10293/index.html">Promoting Efficient Reasoning with Verifiable Stepwise Reward</a><br>중간 단계에도 검증 가능한 보상을 줘 추론을 짧게</li>
+<li><a href="../2508.13070/index.html">Reinforced Context Order Recovery for Adaptive Reasoning and Planning</a><br>글에서 토큰을 만드는 순서를 강화학습으로 스스로 찾게 했다</li>
+<li><a href="../2508.13141/index.html">OptimalThinkingBench: Evaluating Over and Underthinking in LLMs</a><br>과하게 생각하기와 덜 생각하기를 함께 재는 벤치마크를 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make LoRA Great Again: Boosting LoRA with Adaptive Singular Values and Mixture-of-Experts Optimization Alignment | personal_study</title>
+<meta name="description" content="LoRA의 MoE에 SVD 사전 정보와 배율 보정을 더해 전체 학습에 근접시켰다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Make LoRA Great Again: Boosting LoRA with Adaptive Singular Values and Mixture-of-Experts Optimization Alignment</h1>
+    <p class="one">LoRA의 MoE에 SVD 사전 정보와 배율 보정을 더해 전체 학습에 근접시켰다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chenghao Fan,</span> <span class="author">Zhenyi Lu,</span> <span class="author">Sichen Liu,</span> <span class="author">Chengfeng Gu,</span> <span class="author">Xiaoye Qu,</span> <span class="author">Wei Wei,</span> <span class="author">Yu Cheng</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.16894;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LoRA는 파라미터를 아끼지만 전체 fine-tuning보다 성능이 낮을 때가 많다. 특이값 분해(SVD)로 초기화하거나 MoE를 붙이는 방법은 함께 쓰기 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>GOAT는 SVD 구조를 가진 MoE로 사전학습 지식을 상황에 맞게 골라 쓴다. 또 전체 fine-tuning한 MoE와 최적화가 맞도록 배율 값을 이론으로 유도했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="737" height="650" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>저자들은 배율만 제대로 맞춰도 효율과 성능이 오르며, 25개 데이터셋에서 최고 수준을 내 전체 fine-tuning과의 격차를 좁혔다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.15950/index.html">Optimizing Pre-Training Data Mixtures with Mixtures of Data Expert Models</a><br>데이터 전문가 모델로 손실을 근사해 사전학습 데이터 혼합비를 정했다</li>
+<li><a href="../2502.16249/index.html">Linear Attention for Efficient Bidirectional Sequence Modeling</a><br>linear Transformer를 양방향 처리로 확장하는 틀 LION을 만들었다</li>
+<li><a href="../2502.16927/index.html">BigMac: A Communication-Efficient Mixture-of-Experts Model Structure for Fast Training and Inference</a><br>MoE 전문가 입출구에서 차원을 줄여 통신량을 낮춘 구조</li>
+<li><a href="../2502.17298/index.html">Delta Decompression for MoE-based LLMs Compression</a><br>전문가 가중치를 공통 부분과 차이로 나눠 MoE LLM을 압축했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

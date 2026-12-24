@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$\phi$-Balancing for Mixture-of-Experts Training | personal_study</title>
+<meta name="description" content="expert를 고르게 쓰도록 하는 부하 분산을 원리에서 다시 설계했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>$\phi$-Balancing for Mixture-of-Experts Training</h1>
+    <p class="one">expert를 고르게 쓰도록 하는 부하 분산을 원리에서 다시 설계했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Lizhang Chen,</span> <span class="author">Jonathan Li,</span> <span class="author">Qi Wang,</span> <span class="author">Runlong Liao,</span> <span class="author">Shuozhe Li,</span> <span class="author">Chen Liang,</span> <span class="author">Ni Lao,</span> <span class="author">Qiang Liu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.15403;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE는 expert가 고르게 쓰여야 확장 효과가 난다. 기존 분산 방법은 경험칙에 가깝고, 작은 batch의 배정 통계에 의존해 전체 분포와 어긋난다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>φ-balancing은 전체 데이터에서 예상되는 routing 분포가 고르도록 만드는 볼록 함수를 직접 최소화한다. 이를 수학적으로 변환해, routing 값을 지수이동평균으로 조금씩 조정하는 가벼운 알고리즘을 얻었다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>대규모 pretraining과 이후 fine-tuning에서 Switch 방식과 보조 loss 없는 기존 방법들보다 expert 활용이 안정적이고 성능이 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.14289/index.html">MetaMoE: Diversity-Aware Proxy Selection for Privacy-Preserving Mixture-of-Experts Unification</a><br>공개 데이터를 대신 써서 따로 학습한 expert들을 하나의 MoE로 합쳤다</li>
+<li><a href="../2605.14359/index.html">RQ-MoE: Residual Quantization via Mixture of Experts for Efficient Input-Dependent Vector Compression</a><br>입력마다 codebook을 바꾸면서 디코딩은 병렬로 하는 벡터 양자화를 만들었다</li>
+<li><a href="../2605.16508/index.html">The Scaling Laws of Skills in LLM Agent Systems</a><br>LLM agent의 skill 수가 늘 때 성능이 변하는 법칙을 찾았다</li>
+<li><a href="../2605.17234/index.html">Active Budget Allocation for Efficient Scaling Law Estimation via Surrogate-Guided Pruning</a><br>학습을 중간에 솎아 내 scaling law 추정 비용을 크게 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HYDRA: A Multi-Head Encoder-only Architecture for Hierarchical Text Classification | personal_study</title>
+<meta name="description" content="계층마다 head를 둔 encoder만으로 계층 분류, HYDRA">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>HYDRA: A Multi-Head Encoder-only Architecture for Hierarchical Text Classification</h1>
+    <p class="one">계층마다 head를 둔 encoder만으로 계층 분류, HYDRA</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">EMNLP 2025;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>최신 계층 텍스트 분류는 graph encoder, 라벨 의미, autoregressive decoder 같은 복잡한 부품에 기대어 쓰기와 재현이 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>HYDRA는 계층의 각 층을 자기 라벨 집합을 가진 별도 분류 태스크로 본다. encoder는 함께 쓰고 층마다 전용 파라미터를 두어, 단순한 모델도 계층을 고려하게 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="662" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>NYT, RCV1-V2, BGC, WOS 네 벤치마크에서 flat 모델보다 항상 좋았고, 복잡한 최신 방법과 같거나 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2025.coling-main.54/index.html">Pre-trained Semantic Interaction based Inductive Graph Neural Networks for Text Classification</a><br>사전학습 모델의 의미 정보를 넣어 새 글에도 쓰는 GNN 분류기 PaSIG</li>
+<li><a href="../acl-2025.emnlp-main.1100/index.html">RD-MCSA: A Multi-Class Sentiment Analysis Approach Integrating In-Context Classification Rationales and Demonstrations</a><br>분류 근거와 골라 넣은 예시로 세밀한 감정 분류를 높인 RD-MCSA</li>
+<li><a href="../acl-2025.emnlp-main.658/index.html">Calibrating Pseudo-Labeling with Class Distribution for Semi-supervised Text Classification</a><br>클래스 분포를 추정해 가짜 라벨의 다수 클래스 쏠림을 막았다</li>
+<li><a href="../acl-2025.emnlp-main.918/index.html">Ensembling Prompting Strategies for Zero-Shot Hierarchical Text Classification with Large Language Models</a><br>여러 prompt 전략을 경로 투표로 합쳐 zero-shot 계층 분류</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

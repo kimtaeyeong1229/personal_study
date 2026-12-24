@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q-Align: Query-Boundary Multilingual Alignment for LLM Safety Guardrails | personal_study</title>
+<meta name="description" content="질문이 끝나는 지점의 표현만 맞춰 다국어 안전 탐지를 개선했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Q-Align: Query-Boundary Multilingual Alignment for LLM Safety Guardrails</h1>
+    <p class="one">질문이 끝나는 지점의 표현만 맞춰 다국어 안전 탐지를 개선했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">EMNLP 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>다국어 안전 필터는 자원이 적은 언어에서 약하다. 마지막 토큰의 표현을 언어끼리 맞추면 질문 판별은 좋아지지만 질문과 응답을 함께 보는 판별은 나빠진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>질문 의도와 응답 평가를 분리한다. Q-Align은 질문 직후의 내부 상태만, 확신도가 높은 언어 쪽으로 기운 기준점에 맞춘다. 지리적으로 가까운 언어끼리 묶어 전이를 안정시켰다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="482" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Polyguard-Qwen에서 질문과 응답 판별의 평균 F1이 74.70%에서 80.79%로 올랐고, 영어 성능은 유지됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2026.emnlp-main.2317/index.html">PR-LoRA: Direction-Regularized Low-Rank Adaptation for Behavioral Alignment in Large Language Models</a><br>행동 방향 벡터로 LoRA를 초기화해 적은 데이터로 행동 교정</li>
+<li><a href="../acl-2026.emnlp-main.2323/index.html">Label-Free Post-hoc Alignment of Frozen Language Model Hidden States for Sentence-Similarity Retrieval</a><br>LLM의 내부 상태를 라벨 없이 선형 변환해 문장 검색에 쓸 수 있게 했다</li>
+<li><a href="../acl-2026.emnlp-main.2406/index.html">dwDPO: Training Multi-Turn LLM Agents via Divergence-Weighted Direct Preference Optimization</a><br>두 행동 기록이 처음 갈라지는 단계에 DPO 손실을 집중시켰다</li>
+<li><a href="../acl-2026.emnlp-main.2420/index.html">When Personas Become Harmful: Guiding LLM with Global Citizenship Values Alignment</a><br>가치관 persona를 따르되 해로움은 조절할 수 있는 정렬 모델</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

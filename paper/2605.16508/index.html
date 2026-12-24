@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Scaling Laws of Skills in LLM Agent Systems | personal_study</title>
+<meta name="description" content="LLM agent의 skill 수가 늘 때 성능이 변하는 법칙을 찾았다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>The Scaling Laws of Skills in LLM Agent Systems</h1>
+    <p class="one">LLM agent의 skill 수가 늘 때 성능이 변하는 법칙을 찾았다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Charles Chen,</span> <span class="author">Qiming Yu,</span> <span class="author">Yuhang Gu,</span> <span class="author">Zhuoye Huang,</span> <span class="author">Hanjing Li,</span> <span class="author">Hongyu Liu,</span> <span class="author">Simin Liu,</span> <span class="author">Jinhao Liu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.16508;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>agent 시스템이 커지면 재사용할 skill이 쌓이는데, 그 수가 늘 때 어떤 일이 생기는지 잘 몰랐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>최신 LLM 15개, 실제 skill 1,141개, 300만 번이 넘는 선택과 실행 결정을 분석했다. 알맞은 skill을 고르는 단계와 실행 단계를 나눠 보고, 법칙에 맞춰 skill 구성을 최적화했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="648" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>선택 정확도는 skill 수의 로그에 따라 떨어졌다. 최적화 후 처음 보는 선택 정확도는 71.3%에서 91.7%로 올랐고, ClawBench 평균 통과율은 49.3%에서 61.6%가 됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.14359/index.html">RQ-MoE: Residual Quantization via Mixture of Experts for Efficient Input-Dependent Vector Compression</a><br>입력마다 codebook을 바꾸면서 디코딩은 병렬로 하는 벡터 양자화를 만들었다</li>
+<li><a href="../2605.15403/index.html">$\phi$-Balancing for Mixture-of-Experts Training</a><br>expert를 고르게 쓰도록 하는 부하 분산을 원리에서 다시 설계했다</li>
+<li><a href="../2605.17234/index.html">Active Budget Allocation for Efficient Scaling Law Estimation via Surrogate-Guided Pruning</a><br>학습을 중간에 솎아 내 scaling law 추정 비용을 크게 줄였다</li>
+<li><a href="../2605.17787/index.html">Revisiting the Adam-SGD Gap in LLM Pre-Training: The Role of Large Effective Learning Rates</a><br>큰 학습률을 버티게 하면 SGD도 LLM pretraining에서 Adam에 가까워졌다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rethinking Reward Model Evaluation: Are We Barking up the Wrong Tree? | personal_study</title>
+<meta name="description" content="reward model의 정확도만으로는 정렬 성능을 알기 어렵다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Rethinking Reward Model Evaluation: Are We Barking up the Wrong Tree?</h1>
+    <p class="one">reward model의 정확도만으로는 정렬 성능을 알기 어렵다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xueru Wen,</span> <span class="author">Jie Lou,</span> <span class="author">Yaojie Lu,</span> <span class="author">Hongyu Lin,</span> <span class="author">Xing Yu,</span> <span class="author">Xinyu Lu,</span> <span class="author">Ben He,</span> <span class="author">Xianpei Han</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.05584;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>reward model(답의 좋고 나쁨에 점수를 주는 모델)은 주로 사람이 표시한 선호 데이터의 정확도로 평가한다. 이 정확도가 학습된 policy의 성능과 얼마나 이어지는지는 잘 연구되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>합성 환경에서 정확도가 다른 reward model로 policy를 최적화하고 성능 차이를 비교했다. 결과는 Regressional Goodhart 효과(대리 지표를 밀어붙이면 진짜 목표와 어긋남)로 해석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="507" height="359" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>정확도와 성능의 양의 상관은 약했다. 정확도가 비슷해도 성능이 꽤 달랐고, 정확도를 재는 방식에 따라 예측력이 크게 달라졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.05248/index.html">SFTMix: Elevating Language Model Instruction Tuning with Mixup Recipe</a><br>확신도가 다른 학습 예시를 섞어 instruction tuning을 개선했다</li>
+<li><a href="../2410.05269/index.html">Data Advisor: Dynamic Data Curation for Safety Alignment of Large Language Models</a><br>생성 중인 데이터의 약점을 점검하며 안전 학습 데이터를 만든다</li>
+<li><a href="../2410.06101/index.html">Coevolving with the Other You: Fine-Tuning LLM with Sequential Cooperative Multi-Agent Reinforcement Learning</a><br>LLM을 둘로 복제해 협력하며 강화학습하는 CORY를 제안했다</li>
+<li><a href="../2410.06554/index.html">The Accuracy Paradox in RLHF: When Better Reward Models Don’t Yield Better Language Models</a><br>더 정확한 reward model이 항상 더 좋은 언어 모델을 만들지는 않는다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

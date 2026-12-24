@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACE: Adapter Consolidation across Experts for Parameter-Efficient Fine-Tuning of MoE LLMs | personal_study</title>
+<meta name="description" content="비슷해진 expert별 LoRA를 묶어 MoE fine-tuning을 효율화했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>ACE: Adapter Consolidation across Experts for Parameter-Efficient Fine-Tuning of MoE LLMs</h1>
+    <p class="one">비슷해진 expert별 LoRA를 묶어 MoE fine-tuning을 효율화했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ahin Lee,</span> <span class="author">Sehyun Yun,</span> <span class="author">Joonha Park,</span> <span class="author">Taesik Gong</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.06072;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE를 fine-tuning할 때 expert마다 LoRA를 따로 달면 용량이 잘게 쪼개지고, 데이터가 드문 expert가 생기며, 작은 행렬 연산이 많아진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>fine-tuning 중 일부 LoRA들이 기능상 비슷해지는 것을 확인했다. ACE는 그런 expert를 묶어 같은 예산 안에서 rank가 더 큰 공유 LoRA로 바꾸고 연산도 합친다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="389" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>expert별 LoRA보다 학습이 1.31~1.48배 빠르고 최대 메모리는 늘지 않았다. 비교가 가능한 세 모델에서는 평균 정확도가 가장 높았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.01100/index.html">Beyond Magnitude: Contrastive Routing for Modular Mixture-of-Experts</a><br>토큰을 평균 상태와 비교해 expert를 고르는 routing을 제안했다</li>
+<li><a href="../2609.04609/index.html">AdERA: Adaptive Exponent Reuse for Lossless Allgather in Sharded MoE Training</a><br>가중치의 지수부를 재사용해 sharded MoE 학습 통신을 손실 없이 줄였다</li>
+<li><a href="../2609.06076/index.html">Beyond Retraining-Free MoE Compression: A Cost-Normalized Study of Post-Compression Adjustment</a><br>압축한 MoE를 아주 조금만 다시 학습해도 성능이 상당히 돌아옴을 보였다</li>
+<li><a href="../2609.07681/index.html">On the Recall Scaling Laws in Mamba: A Theoretical and Mechanistic Study via Hashing</a><br>Mamba가 선형 hash 함수를 배워 기억을 떠올린다는 것을 밝혔다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

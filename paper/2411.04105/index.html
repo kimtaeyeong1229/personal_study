@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Implies B: Circuit Analysis in LLMs for Propositional Logical Reasoning | personal_study</title>
+<meta name="description" content="명제 논리 문제를 푸는 LLM의 회로를 찾아냈다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>A Implies B: Circuit Analysis in LLMs for Propositional Logical Reasoning</h1>
+    <p class="one">명제 논리 문제를 푸는 LLM의 회로를 찾아냈다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Guan Zhe Hong,</span> <span class="author">Nishanth Dikkala,</span> <span class="author">Enming Luo,</span> <span class="author">Cyrus Rashtchian,</span> <span class="author">Xin Wang,</span> <span class="author">Rina Panigrahy</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2411.04105;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>큰 LLM이 추론 문제를 풀 때 특정 부분을 쓰는지, 단계를 나눠 처리하는지는 알기 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>여러 사실을 결합해야 하는 최소한의 명제 논리 문제를 골랐다. 최대 27B의 Mistral과 Gemma에서 causal mediation analysis로 정보 경로와 attention head의 역할을 추적했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="901" height="502" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>답을 계산하는 희소한 회로가 있었고, 쓰임이 뚜렷한 하위 회로 4개로 나뉘었다. Mistral-7B, Gemma-2-9B, Gemma-2-27B는 비슷하지만 똑같지는 않은 구조를 썼다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.21508/index.html">Group-SAE: Efficient Training of Sparse Autoencoders for Large Language Models via Layer Groups</a><br>비슷한 층끼리 묶어 SAE 하나를 함께 학습시켰다</li>
+<li><a href="../2410.22366/index.html">One-Step is Enough: Sparse Autoencoders for Text-to-Image Diffusion Models</a><br>이미지 생성 모델에 SAE를 걸어 특징을 켜고 끄며 편집</li>
+<li><a href="../2411.07618/index.html">Constrain Alignment with Sparse Autoencoders</a><br>SAE 특징에 제약을 걸어 선호 정렬을 싸고 안정되게 했다</li>
+<li><a href="../2411.08745/index.html">Separating Tongue from Thought: Activation Patching Reveals Language-Agnostic Concept Representations in Transformers</a><br>내부 값을 옮겨 심어 언어와 무관한 개념 표현을 확인</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

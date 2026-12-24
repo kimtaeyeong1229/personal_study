@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DecoupleSearch: Decouple Planning and Search via Hierarchical Reward Modeling | personal_study</title>
+<meta name="description" content="계획과 검색을 따로 평가하는 가치 모델로 agent형 RAG를 개선했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>DecoupleSearch: Decouple Planning and Search via Hierarchical Reward Modeling</h1>
+    <p class="one">계획과 검색을 따로 평가하는 가치 모델로 agent형 RAG를 개선했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hao Sun,</span> <span class="author">Zile Qiao,</span> <span class="author">Bo Wang,</span> <span class="author">Guoxin Chen,</span> <span class="author">Yingyan Hou,</span> <span class="author">Yong Jiang,</span> <span class="author">Pengjun Xie,</span> <span class="author">Fei Huang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.21712;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>agent형 RAG는 단계마다 좋은 계획과 정확한 검색이 다 필요하다. 중간 단계를 감독할 신호가 없고 후보도 너무 많다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DecoupleSearch는 계획용과 검색용 가치 모델을 따로 둔다. 추론 tree를 MCTS로 탐색해 각 단계의 질을 매기고, 추론할 때는 계층 beam search로 후보를 다듬는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="768" height="978" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>크기가 다른 여러 정책 모델에서 효과를 확인했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.20413/index.html">Why DPO is a Misspecified Estimator and How to Fix It</a><br>DPO가 선호 순서를 뒤집을 수 있는 이유를 밝히고 보조 변수로 고쳤다</li>
+<li><a href="../2510.20956/index.html">Self-Jailbreaking: Language Models Can Reason Themselves Out of Safety Alignment After Benign Reasoning Training</a><br>무해한 추론 학습 뒤 모델이 스스로 안전 장치를 빠져나감을 발견했다</li>
+<li><a href="../2510.22881/index.html">Offline Preference Optimization via Maximum Marginal Likelihood Estimation</a><br>보상 모델 없이 선호 답의 주변 likelihood를 높이는 정렬법을 냈다</li>
+<li><a href="../2510.23038/index.html">Incentivizing Agentic Reasoning in LLM Judges via Tool-Integrated Reinforcement Learning</a><br>코드를 실행해 확인하는 LLM 심판을 강화학습으로 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

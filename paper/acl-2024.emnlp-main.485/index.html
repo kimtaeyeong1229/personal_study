@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero-shot Cross-domain Dialogue State Tracking via Context-aware Auto-prompting and Instruction-following Contrastive Decoding | personal_study</title>
+<meta name="description" content="대화 맥락에 맞춘 slot 질문과 decoding으로 새 도메인 상태 추적">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Zero-shot Cross-domain Dialogue State Tracking via Context-aware Auto-prompting and Instruction-following Contrastive Decoding</h1>
+    <p class="one">대화 맥락에 맞춘 slot 질문과 decoding으로 새 도메인 상태 추적</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">EMNLP 2024;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>학습 때 못 본 도메인의 대화 상태 추적(사용자가 원하는 값 뽑기)은 도메인 차이가 커서, 본 slot은 잘못 옮겨 오고 못 본 slot은 전이가 잘 안 됐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>CAPID는 현재 대화 맥락에 맞춰 slot 질문을 그때그때 만든다. 또 지시에서 벗어난 출력을 벌하는 contrastive decoding으로 엉뚱한 slot에 관한 오류를 줄인다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="1098" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>60M부터 7B까지의 모델과 두 데이터셋 실험에서 더 나은 성능을 보였다. 코드도 공개했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2024.acl-long.89/index.html">Language Model Adaption for Reinforcement Learning with Natural Language Action Space</a><br>언어 모델의 사전 분포를 학습 중에 조정해 행동 공간 축소</li>
+<li><a href="../acl-2024.emnlp-main.1189/index.html">Enhancing Language Model Alignment: A Confidence-Based Approach to Label Smoothing</a><br>확신도에 맞춰 label smoothing 강도를 정하는 RLHF, CALS</li>
+<li><a href="../acl-2024.emnlp-main.497/index.html">Jellyfish: Instruction-Tuning Local Large Language Models for Data Preprocessing</a><br>GPU 한 장에서 도는 데이터 전처리용 로컬 LLM, Jellyfish</li>
+<li><a href="../acl-2024.emnlp-main.515/index.html">Enhancing Reinforcement Learning with Dense Rewards from Language Model Critic</a><br>LLM 비평가의 부분별 피드백을 RL의 촘촘한 보상으로 사용</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

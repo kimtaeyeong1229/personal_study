@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Stability of Singular Distribution: A Spectral Perspective on the Two-Phase Dynamics of Language Model Pre-training | personal_study</title>
+<meta name="description" content="pretraining의 느린 구간이 특이값 분포가 굳는 시점과 겹침을 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>The Stability of Singular Distribution: A Spectral Perspective on the Two-Phase Dynamics of Language Model Pre-training</h1>
+    <p class="one">pretraining의 느린 구간이 특이값 분포가 굳는 시점과 겹침을 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hongtao Zhang,</span> <span class="author">Wenjie Zhou,</span> <span class="author">Chenxi Jia,</span> <span class="author">Wei Chen,</span> <span class="author">Xueqi Cheng</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.26489;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM pretraining은 loss가 처음에 빠르게 떨어지고 그 뒤 오래 천천히 나아지는 두 단계를 보인다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>가중치 행렬의 특이값을 전체 합으로 나눈 분포를 추적했다. 행렬은 계속 바뀌어도 이 분포는 일찍 안정된다. 저자들은 이를 SoSD라 부르고, 단순화한 Transformer에서 이론으로 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="771" height="671" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GPT-2와 LLaMA의 여러 학습 설정에서 분포 안정과 느린 감소 구간이 함께 나타났다. 안정된 뒤에는 loss 감소 속도가 분포 변화량에 묶인다는 점을 증명했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.25698/index.html">How Should LLMs Consume High-Quality Data? Optimal Data Scheduling via Quality-Aware Functional Scaling Laws</a><br>좋은 데이터를 쓰는 시점에 batch 크기를 맞춰 조정하는 방법을 제안했다</li>
+<li><a href="../2605.26484/index.html">Extra-Merge: Tracing the Rank-1 Subspace of Model Merging in Language Model Pre-Training</a><br>병합한 checkpoint들이 거의 한 직선을 따른다는 점을 이용해 loss를 낮췄다</li>
+<li><a href="../2605.27081/index.html">ReMoE: Boosting Expert Reuse through Router Fine-Tuning in Memory-Constrained MoE LLM Inference</a><br>router가 최근 쓴 expert를 다시 고르게 해 메모리 부족 환경의 추론을 빠르게 했다</li>
+<li><a href="../2605.27358/index.html">MobileMoE: Scaling On-Device Mixture of Experts</a><br>휴대전화에서 돌리는 작은 MoE 언어 모델군을 설계하고 공개 데이터로 학습했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

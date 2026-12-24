@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XAttention: Block Sparse Attention with Antidiagonal Scoring | personal_study</title>
+<meta name="description" content="attention 행렬의 반대각선 합으로 중요한 블록만 골라 빠르게 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>XAttention: Block Sparse Attention with Antidiagonal Scoring</h1>
+    <p class="one">attention 행렬의 반대각선 합으로 중요한 블록만 골라 빠르게 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ruyi Xu,</span> <span class="author">Guangxuan Xiao,</span> <span class="author">Haofeng Huang,</span> <span class="author">Junxian Guo,</span> <span class="author">Song Han</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2503.16428;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>긴 문맥 Transformer는 attention 계산이 크다. 블록 단위로 건너뛰는 방법은 블록의 중요도를 재는 비용 때문에 정확도와 속도를 함께 얻기 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>XAttention은 attention 행렬에서 왼쪽 아래부터 오른쪽 위로 가는 반대각선 값의 합이 블록 중요도를 잘 알려 준다는 점을 이용한다. 덜 중요한 블록은 계산에서 뺀다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="630" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>RULER, LongBench, VideoMME, VBench에서 전체 attention과 비슷한 정확도를 내면서 attention 계산을 최대 13.5 배 가속했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2503.13858/index.html">MamBEV: Enabling State Space Models to Learn Birds-Eye-View Representations</a><br>Mamba 기반으로 여러 카메라의 조감도 표현을 효율적으로 만들었다</li>
+<li><a href="../2503.14376/index.html">Tiled Flash Linear Attention: More Efficient Linear RNN and xLSTM Kernels</a><br>chunk 안도 병렬화해 linear RNN의 GPU 커널을 가속</li>
+<li><a href="../2503.22996/index.html">Rethinking Sparse Mixture of Experts from a Unified Perspective</a><br>선형계획법 관점으로 MoE의 전문가 배정 방식을 통합했다</li>
+<li><a href="../2503.24067/index.html">TransMamba: A Sequence-Level Hybrid Transformer-Mamba Language Model</a><br>길이와 층에 따라 attention과 SSM을 바꿔 쓰는 TransMamba를 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

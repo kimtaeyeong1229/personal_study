@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixture of Experts Meets Prompt-Based Continual Learning | personal_study</title>
+<meta name="description" content="prompt를 새 expert 추가로 해석해 연속 학습을 개선했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Mixture of Experts Meets Prompt-Based Continual Learning</h1>
+    <p class="one">prompt를 새 expert 추가로 해석해 연속 학습을 개선했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Minh Le,</span> <span class="author">An Nguyen,</span> <span class="author">Huy Nguyen,</span> <span class="author">Trang Nguyen,</span> <span class="author">Trang Pham,</span> <span class="author">Linh Van Ngo,</span> <span class="author">Nhat Ho</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2405.14124;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>prompt 방식의 연속 학습은 망각을 잘 막지만 왜 효과가 있는지 이론 설명이 부족했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Vision Transformer의 attention 블록이 선형 expert와 2차 gating을 지닌 MoE임을 보였다. 이 관점에서 prefix tuning은 작업별 expert를 더하는 일이어서, 비선형 활성과 residual을 넣은 NoRGa gate를 설계했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="599" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>파라미터 효율을 지키면서 연속 학습 성능이 올랐고, 다양한 벤치마크와 사전학습 방식에서 확인했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2405.13975/index.html">HOPE for a Robust Parameterization of Long-memory State Space Models</a><br>Hankel 연산자에 기반한 새 파라미터화로 SSM을 안정되게 학습했다</li>
+<li><a href="../2405.13997/index.html">Sigmoid Gating is More Sample Efficient than Softmax Gating in Mixture of Experts</a><br>MoE에서 sigmoid gating이 softmax보다 표본을 덜 쓰는 것을 증명</li>
+<li><a href="../2405.14131/index.html">Statistical Advantages of Perturbing Cosine Router in Mixture of Experts</a><br>cosine router에 잡음을 더하면 추정 속도가 크게 빨라진다</li>
+<li><a href="../2405.14297/index.html">Dynamic Mixture of Experts: An Auto-Tuning Approach for Efficient Transformer Models</a><br>expert 수와 top-k를 학습 중 스스로 정하는 MoE를 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -17,7 +17,7 @@ window.REFS = {
   condmem: { title: 'Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models', authors: 'X. Cheng, W. Zeng, D. Dai, et al.', venue: 'ACL 2026', url: '' },
   muon: { title: 'Muon: An optimizer for hidden layers in neural networks', authors: 'K. Jordan, Y. Jin, V. Boza, et al.', venue: 'Blog post, 2024', url: 'https://kellerjordan.github.io/posts/muon/' },
   moonlight: { title: 'Muon is Scalable for LLM Training', authors: 'J. Liu, J. Su, X. Yao, et al.', venue: 'arXiv:2502.16982, 2025', url: '../../paper/2502.16982/index.html' },
-  polar: { title: 'The Polar Express: Optimal Matrix Sign Methods and Their Application to the Muon Algorithm', authors: 'N. Amsel, D. Persson, C. Musco, R. M. Gower', venue: 'arXiv:2505.16932, 2025', url: 'https://arxiv.org/abs/2505.16932' },
+  polar: { title: 'The Polar Express: Optimal Matrix Sign Methods and Their Application to the Muon Algorithm', authors: 'N. Amsel, D. Persson, C. Musco, R. M. Gower', venue: 'arXiv:2505.16932, 2025', url: '../../paper/2505.16932/index.html' },
   wortsman2023: { title: 'Small-scale proxies for large-scale Transformer training instabilities', authors: 'M. Wortsman, P. J. Liu, L. Xiao, et al.', venue: 'arXiv:2309.14322, 2023', url: 'https://arxiv.org/abs/2309.14322' },
   kaplan: { title: 'Scaling Laws for Neural Language Models', authors: 'J. Kaplan, S. McCandlish, T. Henighan, et al.', venue: 'arXiv:2001.08361, 2020', url: 'https://arxiv.org/abs/2001.08361' },
   critbatch: { title: 'An Empirical Model of Large-Batch Training', authors: 'S. McCandlish, J. Kaplan, D. Amodei, OpenAI Dota Team', venue: 'arXiv:1812.06162, 2018', url: 'https://arxiv.org/abs/1812.06162' },

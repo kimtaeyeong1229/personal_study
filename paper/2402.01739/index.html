@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenMoE: An Early Effort on Open Mixture-of-Experts Language Models | personal_study</title>
+<meta name="description" content="완전 공개 MoE LLM을 학습하고 routing의 문제점을 찾아냈다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>OpenMoE: An Early Effort on Open Mixture-of-Experts Language Models</h1>
+    <p class="one">완전 공개 MoE LLM을 학습하고 routing의 문제점을 찾아냈다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Fuzhao Xue,</span> <span class="author">Zian Zheng,</span> <span class="author">Yao Fu,</span> <span class="author">Jinjie Ni,</span> <span class="author">Zangwei Zheng,</span> <span class="author">Wangchunshu Zhou,</span> <span class="author">Yang You</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2402.01739;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE 기반 LLM을 공개 커뮤니티가 이해하기에는 재현 가능한 공개 모델과 routing 분석이 필요했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>650M~34B 크기의 decoder 전용 OpenMoE를 최대 1T 넘는 token으로 학습해 모두 공개했다. 그리고 routing이 token을 expert에 어떻게 배정하는지 깊이 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="617" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>MoE는 dense LLM보다 비용 대비 효과가 좋았다. 다만 routing은 주로 token ID로 정해지고 일찍 굳으며, 뒤쪽 token이 더 잘 버려져 긴 대화에서 손해를 본다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2402.01032/index.html">Repeat After Me: Transformers are Better than State Space Models at Copying</a><br>입력을 베끼는 일에서는 Transformer가 상태 공간 모델보다 낫다</li>
+<li><a href="../2402.01092/index.html">A Dynamical Model of Neural Scaling Laws</a><br>풀 수 있는 단순 모델로 scaling law의 여러 현상을 설명했다</li>
+<li><a href="../2402.02314/index.html">Selecting Large Language Model to Fine-tune via Rectified Scaling Law</a><br>fine-tuning 성능을 예측하는 법칙으로 모델을 싸게 골랐다</li>
+<li><a href="../2402.02933/index.html">Intrinsic User-Centric Interpretability through Global Mixture of Experts</a><br>사람이 이해하기 쉽게 적은 특징만 쓰는 MoE, InterpretCC</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guiding Pretraining in Reinforcement Learning with Large Language Models | personal_study</title>
+<meta name="description" content="LLM이 제안한 목표를 달성하면 보상을 줘 탐험을 이끌었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Guiding Pretraining in Reinforcement Learning with Large Language Models</h1>
+    <p class="one">LLM이 제안한 목표를 달성하면 보상을 줘 탐험을 이끌었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuqing Du,</span> <span class="author">Olivia Watkins,</span> <span class="author">Zihan Wang,</span> <span class="author">Cédric Colas,</span> <span class="author">Trevor Darrell,</span> <span class="author">Pieter Abbeel,</span> <span class="author">Abhishek Gupta,</span> <span class="author">Jacob Andreas</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2302.06692;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>강화학습은 보상이 드물면 잘 배우지 못한다. 새로운 상태에 보상을 주는 탐험법은 넓은 환경에서는 쓸모없는 새로움만 쫓기 쉽다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ELLM은 에이전트의 현재 상태를 글로 설명해 LLM에 주고, LLM이 제안한 목표를 이루면 보상을 준다. 사람의 개입 없이, 글에서 배운 배경지식으로 그럴듯하고 쓸 만한 행동 쪽으로 이끈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="639" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Crafter 게임과 Housekeep 로봇 시뮬레이터에서 상식적인 행동을 더 폭넓게 익혔고, 이후 과제에서도 대체로 비슷하거나 더 나은 성능을 냈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2302.02662/index.html">Grounding Large Language Models in Interactive Environments with Online Reinforcement Learning</a><br>LLM을 정책으로 두고 환경과 부딪치며 강화학습으로 적응시켰다</li>
+<li><a href="../2302.03202/index.html">Exploring the Benefits of Training Expert Language Models over Instruction Tuning</a><br>과제 하나만 학습한 전문가 모델이 300개 넘게 학습한 모델을 앞섰다</li>
+<li><a href="../2302.14691/index.html">Investigating the Effectiveness of Task-Agnostic Prefix Prompt for Instruction Following</a><br>입력 앞에 고정 문구를 붙이기만 해도 지시를 더 잘 따랐다</li>
+<li><a href="../2304.07327/index.html">OpenAssistant Conversations - Democratizing Large Language Model Alignment</a><br>누구나 쓸 수 있는 35개 언어의 사람 작성 대화 데이터를 공개했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

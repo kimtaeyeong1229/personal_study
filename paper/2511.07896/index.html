@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SparseRM: A Lightweight Preference Modeling with Sparse Autoencoder | personal_study</title>
+<meta name="description" content="SAE로 선호 신호를 뽑아 아주 가벼운 reward model을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>SparseRM: A Lightweight Preference Modeling with Sparse Autoencoder</h1>
+    <p class="one">SAE로 선호 신호를 뽑아 아주 가벼운 reward model을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Dengcan Liu,</span> <span class="author">Jiahao Li,</span> <span class="author">Zheren Fu,</span> <span class="author">Yi Tu,</span> <span class="author">Jiajun Li,</span> <span class="author">Zhendong Mao,</span> <span class="author">Yongdong Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2511.07896;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Reward model(답변이 사람 마음에 들지 점수를 매기는 모델)은 LLM 후학습에 필수다. 하지만 선호 데이터가 많이 필요하고 LLM을 미세조정하는 비용도 크다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SparseRM은 sparse autoencoder로 LLM 표현을 뜻 있는 방향들로 나누고, 그중 선호와 관련된 것을 고른다. 표현을 이 방향에 비춰 점수를 낸 뒤 작은 출력층이 합쳐 최종 점수를 낸다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="747" height="746" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>선호 모델링 과제 세 가지에서 학습 파라미터를 1% 미만만 쓰고도 대부분의 주류 reward model보다 성능이 좋았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2511.05541/index.html">Temporal Sparse Autoencoders: Leveraging the Sequential Nature of Language for Interpretability</a><br>이웃 토큰에서 특징이 이어지게 해 SAE가 의미 개념을 더 잘 찾게 했다</li>
+<li><a href="../2511.05923/index.html">Causal Tracing of Object Representations in Large Vision Language Models: Mechanistic Interpretability and Hallucination Mitigation</a><br>시각 정보가 흐르는 위치를 추적해 그곳을 보강하고 환각을 줄였다</li>
+<li><a href="../2511.08305/index.html">Test-time Diverse Reasoning by Riemannian Activation Steering</a><br>여러 추론 경로가 서로 달라지도록 활성값을 조향한다</li>
+<li><a href="../2511.10840/index.html">Tracing Multilingual Representations in LLMs with Cross-Layer Transcoders</a><br>다국어 LLM은 표현을 공유하고 뒤 layer에서 언어별로 나뉘었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

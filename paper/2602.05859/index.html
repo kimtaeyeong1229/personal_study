@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DLM-Scope: Mechanistic Interpretability of Diffusion Language Models via Sparse Autoencoders | personal_study</title>
+<meta name="description" content="확산 언어 모델용 SAE 해석 틀 DLM-Scope를 처음 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>DLM-Scope: Mechanistic Interpretability of Diffusion Language Models via Sparse Autoencoders</h1>
+    <p class="one">확산 언어 모델용 SAE 해석 틀 DLM-Scope를 처음 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xu Wang,</span> <span class="author">Bingqing Jiang,</span> <span class="author">Yu Wan,</span> <span class="author">Baosong Yang,</span> <span class="author">Lingpeng Kong,</span> <span class="author">Difan Zou</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.05859;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Sparse autoencoder(SAE)는 앞에서부터 차례로 쓰는 LLM 해석의 표준 도구다. 떠오르는 확산 언어 모델(DLM, 잡음에서 글을 다듬어 내는 방식)에 맞춘 도구는 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DLM에 Top-K SAE(상위 K개 특징만 켜는 SAE)를 학습해 특징을 뽑고, 끼워 넣거나 개입했을 때의 영향을 일반 LLM과 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="612" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LLM은 SAE를 끼우면 보통 손실이 늘지만, DLM은 앞쪽 층에서 오히려 줄기도 했다. 개입 효과는 LLM 조향을 자주 앞섰고, 특징은 생성 순서 단서로 쓸 수 있으며 후학습 뒤에도 안정적이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.04896/index.html">Steering Externalities: Benign Activation Steering Unintentionally Increases Jailbreak Risk for Large Language Models</a><br>무해한 목적의 조향도 jailbreak 위험을 키운다는 것을 보였다</li>
+<li><a href="../2602.05027/index.html">AudioSAE: Towards Understanding of Audio-Processing Models with Sparse AutoEncoders</a><br>음성 모델 Whisper와 HuBERT에 SAE를 학습해 내부 특징을 살폈다</li>
+<li><a href="../2602.06941/index.html">Endogenous Resistance to Activation Steering in Language Models</a><br>LLM이 조향을 받는 중에도 스스로 알아차리고 주제로 돌아오는 현상을 분석했다</li>
+<li><a href="../2602.09870/index.html">Steer2Edit: From Activation Steering to Component-Level Editing</a><br>steering vector를 진단 신호로 써서 가중치를 골라 편집했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

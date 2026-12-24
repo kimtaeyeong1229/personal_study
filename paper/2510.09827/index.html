@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An Exploration of Non-Euclidean Gradient Descent: Muon and its Many Variants | personal_study</title>
+<meta name="description" content="Muon을 비유클리드 경사하강으로 정리하고 더 둔감한 변형을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>An Exploration of Non-Euclidean Gradient Descent: Muon and its Many Variants</h1>
+    <p class="one">Muon을 비유클리드 경사하강으로 정리하고 더 둔감한 변형을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Michael Crawshaw,</span> <span class="author">Chirag Modi,</span> <span class="author">Mingrui Liu,</span> <span class="author">Robert M. Gower</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.09827;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>신경망에서 가장 가파른 방향을 정하려면 층별 norm, 층 사이의 합치는 법, 정규화 여부를 골라야 한다. 이 선택지들이 체계적으로 탐색되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Adam과 Muon의 기존 조합을 비유클리드 경사하강의 한 형태로 정리하고, 합치는 방식을 바꿔 새 Muon 변형을 만들었다. 또 모델 기반 momentum인 Momo와 결합하는 법을 보였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="417" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Muon은 learning rate에 민감했고 새 변형 MuonMax는 훨씬 견고했다. Momo를 붙이면 설정에 덜 민감하고 검증 점수도 자주 더 좋아, 저자들은 새 과제에 MuonMax와 Momo 조합을 권한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.08702/index.html">Scaling Laws for Code: A More Data-Hungry Regime</a><br>코드 LLM은 자연어보다 데이터를 훨씬 더 필요로 함을 scaling law로 보였다</li>
+<li><a href="../2510.09768/index.html">Scaling Laws and Symmetry, Evidence from Neural Force Fields</a><br>원자 간 potential 학습에서 대칭성을 넣은 구조가 더 잘 늘어남을 보였다</li>
+<li><a href="../2510.10681/index.html">RePro: Training Language Models to Faithfully Recycle the Web for Pretraining</a><br>작은 모델이 웹 데이터를 충실하게 고쳐 쓰게 해 사전학습 효율을 높였다</li>
+<li><a href="../2510.11370/index.html">Stabilizing MoE Reinforcement Learning by Aligning Training and Inference Routers</a><br>추론 때의 expert 선택을 학습에 그대로 재생해 MoE 강화학습을 안정시켰다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

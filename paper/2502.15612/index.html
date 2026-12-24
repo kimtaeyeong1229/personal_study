@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaTIM: Measuring Latent Token-to-Token Interactions in Mamba Models | personal_study</title>
+<meta name="description" content="Mamba에서 token끼리 주고받는 영향을 분해해 보는 방법을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>LaTIM: Measuring Latent Token-to-Token Interactions in Mamba Models</h1>
+    <p class="one">Mamba에서 token끼리 주고받는 영향을 분해해 보는 방법을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hugo Pitorro,</span> <span class="author">Marcos Treviso</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.15612;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>state space model은 긴 순서를 효율적으로 처리하지만, attention 모델처럼 내부를 해석하는 도구가 부족했다. 어느 token이 얼마나 기여했는지 나눠 보기 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Mamba-1과 Mamba-2에 모두 쓸 수 있는 token 단위 분해법 LaTIM을 제안했다. 기계 번역, 복사, 검색 기반 생성 과제에서 평가했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="692" height="737" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>저자들은 LaTIM이 Mamba의 token 간 상호작용 패턴을 효과적으로 드러낸다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.13252/index.html">Multilingual Language Model Pretraining using Machine-translated Data</a><br>기계 번역한 영어 고품질 데이터로 다국어 LLM을 잘 사전학습시켰다</li>
+<li><a href="../2502.15588/index.html">Improving the Scaling Laws of Synthetic Data with Deliberate Practice</a><br>어려운 합성 데이터를 골라 생성해 적은 표본으로 더 좋은 성능을 냈다</li>
+<li><a href="../2502.15950/index.html">Optimizing Pre-Training Data Mixtures with Mixtures of Data Expert Models</a><br>데이터 전문가 모델로 손실을 근사해 사전학습 데이터 혼합비를 정했다</li>
+<li><a href="../2502.16249/index.html">Linear Attention for Efficient Bidirectional Sequence Modeling</a><br>linear Transformer를 양방향 처리로 확장하는 틀 LION을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

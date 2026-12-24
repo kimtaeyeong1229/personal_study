@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holdout-Loss-Based Data Selection for LLM Finetuning via In-Context Learning | personal_study</title>
+<meta name="description" content="소수의 검증 예시를 문맥에 넣어 학습 데이터의 가치를 매겼다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Holdout-Loss-Based Data Selection for LLM Finetuning via In-Context Learning</h1>
+    <p class="one">소수의 검증 예시를 문맥에 넣어 학습 데이터의 가치를 매겼다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ling Zhang,</span> <span class="author">Xianliang Yang,</span> <span class="author">Juwon Yu,</span> <span class="author">Park Cheonyoung,</span> <span class="author">Miran Lee,</span> <span class="author">Lei Song,</span> <span class="author">Jiang Bian</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.14459;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>fine-tuning 데이터에 잡음이나 엉뚱한 예시가 섞이면 학습 효과가 흐려진다. 좋은 데이터를 고르는 방법은 어림 규칙이나 비싼 재학습에 기대는 경우가 많았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>작게 고른 holdout 세트를 문맥에 넣고, 후보 예시로 학습했을 때의 holdout 손실을 근사한다(ICA). 이 점수로 학습 중 예시별 가중치를 계속 조정한다. 참조 모델이나 추가 fine-tuning이 필요 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="422" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>SFT, DPO, SimPO와 여러 모델, 데이터에서 적은 추가 비용으로 alignment가 일관되게 좋아졌다. 상황이 빠르게 바뀌는 on-policy 설정에는 한계가 있다고 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.13602/index.html">NOSA: Native and Offloadable Sparse Attention</a><br>KV cache를 CPU에 두는 것을 전제로 sparse attention을 학습해 처리량을 높였다</li>
+<li><a href="../2510.13999/index.html">REAP the Experts: Why Pruning Prevails for One-Shot MoE compression</a><br>생성 과제에서는 MoE expert를 합치기보다 잘라내는 것이 낫다고 보였다</li>
+<li><a href="../2510.14751/index.html">Beyond Multi-Token Prediction: Pretraining LLMs with Future Summaries</a><br>먼 미래의 요약을 함께 예측하게 해 사전학습 성능을 높였다</li>
+<li><a href="../2510.14826/index.html">To Infinity and Beyond: Tool-Use Unlocks Length Generalization in State Space Models</a><br>SSM도 외부 도구를 쓰면 더 긴 문제까지 일반화할 수 있음을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

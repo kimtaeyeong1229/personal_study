@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mamba Can Learn Low-Dimensional Targets In-Context via Test-Time Feature Learning | personal_study</title>
+<meta name="description" content="Mamba가 문맥 예시에서 핵심 방향을 뽑아 효율적으로 배울 수 있음을 증명했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Mamba Can Learn Low-Dimensional Targets In-Context via Test-Time Feature Learning</h1>
+    <p class="one">Mamba가 문맥 예시에서 핵심 방향을 뽑아 효율적으로 배울 수 있음을 증명했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Junsoo Oh,</span> <span class="author">Wei Huang,</span> <span class="author">Taiji Suzuki</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.12026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Mamba는 효율과 성능이 좋지만 내부에서 어떻게 문맥 학습을 하는지는 이론적 이해가 부족했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>출력이 입력의 한 방향에만 달려 있는 single-index model 과제를 다뤘다. 경사 기반으로 사전학습한 Mamba가 시험 시점에 예시에서 그 방향(feature)을 직접 찾아내는지 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="302" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>필요한 예시 수가 kernel 방법처럼 동작하는 linear Transformer보다 적고 비선형 Transformer에 견줄 만했다. 비선형 gating이 feature를 뽑는 핵심 역할을 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.10681/index.html">RePro: Training Language Models to Faithfully Recycle the Web for Pretraining</a><br>작은 모델이 웹 데이터를 충실하게 고쳐 쓰게 해 사전학습 효율을 높였다</li>
+<li><a href="../2510.11370/index.html">Stabilizing MoE Reinforcement Learning by Aligning Training and Inference Routers</a><br>추론 때의 expert 선택을 학습에 그대로 재생해 MoE 강화학습을 안정시켰다</li>
+<li><a href="../2510.12111/index.html">Chimera: State Space Models Beyond Sequences</a><br>데이터의 연결 구조를 그대로 넣는 state space model</li>
+<li><a href="../2510.13068/index.html">NeuroRVQ: Multi-Scale Biosignal Tokenization for Generative Foundation Models</a><br>생체신호의 고주파까지 살리는 tokenizer NeuroRVQ</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

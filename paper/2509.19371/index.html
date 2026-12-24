@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to inject knowledge efficiently? Knowledge Infusion Scaling Law for Pre-training Large Language Models | personal_study</title>
+<meta name="description" content="작은 모델을 보고 큰 모델에 넣을 도메인 지식의 양을 예측한다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>How to inject knowledge efficiently? Knowledge Infusion Scaling Law for Pre-training Large Language Models</h1>
+    <p class="one">작은 모델을 보고 큰 모델에 넣을 도메인 지식의 양을 예측한다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Kangtao Lv,</span> <span class="author">Haibin Chen,</span> <span class="author">Yujin Yuan,</span> <span class="author">Langming Liu,</span> <span class="author">Shilei Liu,</span> <span class="author">Yongwei Wang,</span> <span class="author">Wenbo Su,</span> <span class="author">Bo Zheng</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.19371;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사전학습(pretraining) 때 전문 분야 데이터를 너무 적게 넣으면 전문성이 부족하고, 너무 많이 넣으면 이미 배운 지식을 잊는다. 얼마가 적당한지가 문제였다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 실험에서 모델마다 지식 유지 능력이 급격히 떨어지는 임계점이 있고, 이 지점이 모델 크기에 따라 일정하게 늘어난다는 것을 관찰했다. 이를 바탕으로 작은 모델을 분석해 큰 LLM의 최적 주입량을 예측하는 scaling law를 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="626" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 모델 크기와 사전학습 token 예산에서 실험해, 이 법칙이 잘 맞고 다른 조건에도 적용된다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.18542/index.html">Symphony-MoE: Harmonizing Disparate Pre-trained Models into a Coherent Mixture-of-Experts</a><br>서로 다른 사전학습 모델들을 전문가로 묶어 하나의 MoE 구성</li>
+<li><a href="../2509.19189/index.html">Functional Scaling Laws in Kernel Regression: Loss Dynamics and Learning Rate Schedules</a><br>손실 곡선 전체를 learning rate 일정과 함께 설명하는 법칙을 세웠다</li>
+<li><a href="../2509.20045/index.html">Tokenization and Representation Biases in Multilingual Models on Dialectal NLP Tasks</a><br>토큰화의 언어 간 불균형이 방언 과제 성능과 어떻게 연결되는지 분석했다</li>
+<li><a href="../2509.20789/index.html">Aligning Inductive Bias for Data-Efficient Generalization in State Space Models</a><br>SSM의 초기 성향을 과제의 주파수 특성에 맞춰 데이터 효율을 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

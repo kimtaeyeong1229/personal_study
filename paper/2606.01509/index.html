@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProbMoE: Differentiable Probabilistic Routing for Mixture-of-Experts | personal_study</title>
+<meta name="description" content="expert 선택을 확률 분포로 다뤄 MoE routing을 학습했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>ProbMoE: Differentiable Probabilistic Routing for Mixture-of-Experts</h1>
+    <p class="one">expert 선택을 확률 분포로 다뤄 MoE routing을 학습했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Heng Zhao,</span> <span class="author">Zilei Shao,</span> <span class="author">Guy Van den Broeck,</span> <span class="author">Zhe Zeng</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.01509;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>점수 상위 k개를 고르는 routing은 끊어지는 연산이라 미분이 안 돼 gradient를 어림해야 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ProbMoE는 정해진 개수의 expert 묶음에 대한 확률 분포를 둔다. 앞으로 계산할 때는 묶음을 뽑고, 거꾸로는 각 expert가 뽑힐 정확한 확률의 gradient를 대신 쓴다. 토큰마다 개수가 달라지는 방식으로도 확장했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="510" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 benchmark에서 비교 방법들에 견줄 만큼 좋았고 expert 활용과 다양성이 늘었다. 개수를 조절하는 방식은 더 적은 expert로 비슷한 성능을 냈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.01162/index.html">Deft Scheduling of Dynamic Cloud Workflows with Varying Deadlines via Mixture-of-Experts</a><br>마감 여유 정도별 expert를 두어 클라우드 작업 배치를 개선했다</li>
+<li><a href="../2606.01294/index.html">Don’t Read Everything: A Curvature-Conditioned Query for Linear Attention</a><br>linear attention이 기억을 읽을 때 query를 다듬어 검색 능력을 높였다</li>
+<li><a href="../2606.01666/index.html">DOT-MoE: Differentiable Optimal Transport for MoEfication</a><br>학습된 dense 모델의 뉴런을 optimal transport로 나눠 MoE로 바꿨다</li>
+<li><a href="../2606.02646/index.html">The Ringelmann Effect in Multi-Agent LLM Systems: A Scaling Law for Effective Team Size</a><br>에이전트를 늘려도 실질 팀 크기는 예측 가능한 법칙을 따름</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

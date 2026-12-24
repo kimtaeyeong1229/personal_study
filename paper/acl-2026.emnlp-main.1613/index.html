@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPIRE: Unifying Partial Rollouts, Replay, and Asynchrony in LLM Reinforcement Learning via Segment-wise Prefix Importance Sampling | personal_study</title>
+<meta name="description" content="서로 다른 정책이 만든 조각이 섞인 RL 데이터를 조각별 중요도 보정으로 다뤘다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>SPIRE: Unifying Partial Rollouts, Replay, and Asynchrony in LLM Reinforcement Learning via Segment-wise Prefix Importance Sampling</h1>
+    <p class="one">서로 다른 정책이 만든 조각이 섞인 RL 데이터를 조각별 중요도 보정으로 다뤘다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">EMNLP 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 강화학습은 중간에 끊긴 생성 이어쓰기, 과거 결과 재사용, 비동기 학습 때문에 현재 정책이 만들지 않은 데이터를 쓴다. 지금은 고정된 PPO clip 하나로 이 편향을 눌러 왔고 이론적 근거가 없다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>세 경우를 모두 &#x27;여러 정책이 조각조각 만든 하나의 생성&#x27;으로 본다. SPIRE는 조각마다 중요도 가중치를 계산하고 clip 값과 재사용 비율을 수식으로 정한다. GRPO 계열의 기울기 추정기만 갈아 끼우면 된다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="327" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>같은 연산량에서 AIME2024 점수가 3.6~6.8점, OlympiadBench가 2.1~4.4점 올랐다. 학습기와 생성기가 4배까지 어긋나도 안정적이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2026.emnlp-main.1521/index.html">One Instruction Is a Benchmark: End-to-End Instruction-Following Evaluation with FlexBench</a><br>실제 쓸 지시문 하나에 맞춰 평가 세트를 만드는 FlexBench</li>
+<li><a href="../acl-2026.emnlp-main.1522/index.html">TRACE-GRPO: Teacher-Refined Advantage Credit Estimation for Long-Horizon Agentic RL</a><br>교사 LLM의 평가를 턴과 토큰 단위 보상으로 나눠 긴 에이전트 작업의 학습을 개선했다</li>
+<li><a href="../acl-2026.emnlp-main.1682/index.html">DenseMixer: Improving MoE Post-Training via Precise Router Gradient</a><br>MoE의 router 기울기를 더 정확히 추정해 파인튜닝 성능을 높였다</li>
+<li><a href="../acl-2026.emnlp-main.1868/index.html">CuRLRank: Adaptive Curriculum Reinforcement Learning for Reasoning-Intensive Reranking</a><br>난이도 순 강화학습과 반복 걸러내기로 추론형 문서 재순위화</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

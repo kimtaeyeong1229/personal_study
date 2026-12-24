@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the Runway Cascade of Transformers for Language Modeling | personal_study</title>
+<meta name="description" content="토큰 사이 우회 경로가 정보를 흐리는 문제를 attention 재배선으로 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>On the Runway Cascade of Transformers for Language Modeling</h1>
+    <p class="one">토큰 사이 우회 경로가 정보를 흐리는 문제를 attention 재배선으로 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hunjae Lee,</span> <span class="author">Corey Clark</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2601.14522;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>causal transformer에서는 정보가 두 토큰 사이 직접 attention과, 중간 토큰을 거치는 간접 경로(runway)로 함께 흐른다. 둘이 어긋나면 attention을 잘 배워도 중복되고 무관한 정보가 표현에 쌓인다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 이 현상을 runway cascade로 정의했다. 각 토큰이 간접 경로의 상황을 요약해 보고 attention 모양을 다시 짜게 하는 방법을 제안했다. parameter를 늘리지 않고 표준 attention에 끼워 넣는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="306" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>표준 transformer보다 일반 언어 모델링 성능이 꾸준히 좋았고, 정보 검색과 외삽 능력은 눈에 띄게 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2601.06220/index.html">Breaking Model Lock-in: Cost-Efficient Zero-Shot LLM Routing via a Universal Latent Space</a><br>새 모델을 재학습 없이 바로 넣을 수 있는 LLM 라우터</li>
+<li><a href="../2601.08679/index.html">PersonaDual: Balancing Personalization and Objectivity via Adaptive Reasoning</a><br>맞춤형 답과 객관적 답을 상황에 따라 바꾸는 모델</li>
+<li><a href="../2601.18383/index.html">Dynamic Thinking-Token Selection for Efficient Reasoning in Large Reasoning Models</a><br>결정에 중요한 생각 토큰의 캐시만 남겨 추론을 가볍게 했다</li>
+<li><a href="../2601.19001/index.html">FROST: Filtering Reasoning Outliers with Attention for Efficient Reasoning</a><br>attention으로 튀는 문장을 골라내 추론을 짧고 정확하게 했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

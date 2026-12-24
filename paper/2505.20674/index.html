@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PonderLM: Pretraining Language Models to Ponder in Continuous Space | personal_study</title>
+<meta name="description" content="한 token을 내기 전에 여러 번 생각하도록 언어 모델을 사전학습했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>PonderLM: Pretraining Language Models to Ponder in Continuous Space</h1>
+    <p class="one">한 token을 내기 전에 여러 번 생각하도록 언어 모델을 사전학습했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Boyi Zeng,</span> <span class="author">Shixiang Song,</span> <span class="author">Siyuan Huang,</span> <span class="author">Yixuan Wang,</span> <span class="author">He Li,</span> <span class="author">Ziwei He,</span> <span class="author">Xinbing Wang,</span> <span class="author">Zhiyu Li</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.20674;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사람은 복잡한 표현을 말하기 전에 잠시 생각한다. 언어 모델은 token마다 한 번의 계산만 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>PonderLM은 실제 token을 뽑는 대신 예측 확률로 모든 token embedding을 가중 평균해 다시 입력으로 넣고 계산을 반복한다. 사람 표시 없이 자기지도학습으로 익힌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="353" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>9개 벤치마크에서 공식 Pythia를 크게 앞섰다. PonderPythia-2.8B는 Pythia-6.9B를 넘었고, 1B 모델은 데이터를 10 배 더 쓴 TinyLlama-1.1B와 비슷했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.19645/index.html">MoESD: Unveil Speculative Decoding&#x27;s Potential for Accelerating Sparse MoE</a><br>중간 배치 크기에서 MoE가 추측 디코딩 덕을 더 봄</li>
+<li><a href="../2505.20380/index.html">GRAPE: Optimize Data Mixture for Group Robust Multi-target Adaptive Pretraining</a><br>여러 목표 과제를 함께 잘하도록 데이터 비율을 조정</li>
+<li><a href="../2505.21265/index.html">Multilingual Pretraining for Pixel Language Models</a><br>글자를 그림으로 읽는 pixel 언어 모델을 4개 언어로 사전학습했다</li>
+<li><a href="../2505.21785/index.html">Born a Transformer -- Always a Transformer? On the Effect of Pretraining on Architectural Abilities</a><br>사전학습을 해도 Transformer의 길이 일반화 한계는 남음을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

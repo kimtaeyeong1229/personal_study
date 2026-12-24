@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Routing-Free Mixture of Experts | personal_study</title>
+<meta name="description" content="router 없이 expert가 스스로 켜질지 정하는 MoE를 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Routing-Free Mixture of Experts</h1>
+    <p class="one">router 없이 expert가 스스로 켜질지 정하는 MoE를 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yilun Liu,</span> <span class="author">Jinru Han,</span> <span class="author">Sikuan Yan,</span> <span class="author">Volker Tresp,</span> <span class="author">Yunpu Ma</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2604.00801;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>표준 MoE는 중앙의 router에 의존해 경직된 성향이 생긴다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>router, Softmax, Top-K 같은 중앙 장치를 모두 없애고 활성화 기능을 expert 안에 넣어 gradient로 직접 학습한다. expert 균형과 token 균형을 함께 조절하는 load balancing 틀도 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="323" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>기준 모델보다 꾸준히 성능이 좋았고 확장성과 견고성이 더 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.17945/index.html">ShapleyLaw: A Game-Theoretic Approach to Multilingual Scaling Laws</a><br>언어를 협력 게임의 참가자로 보고 다국어 혼합 비율을 정했다</li>
+<li><a href="../2603.21862/index.html">Holistic Scaling Laws for Optimal Mixture-of-Experts Architecture Optimization</a><br>계산 예산에 맞는 MoE 구조를 알려 주는 규모 법칙</li>
+<li><a href="../2604.01762/index.html">FourierMoE: Fourier Mixture-of-Experts Adaptation of Large Language Models</a><br>주파수 영역에서 전문가를 나눠 LLM을 미세조정</li>
+<li><a href="../2604.02178/index.html">The Expert Strikes Back: Interpreting Mixture-of-Experts Language Models at Expert Level</a><br>MoE는 expert 단위로 보면 해석하기 쉽다는 것을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

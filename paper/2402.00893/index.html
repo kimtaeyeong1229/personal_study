@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoDE: A Mixture-of-Experts Model with Mutual Distillation among the Experts | personal_study</title>
+<meta name="description" content="expert끼리 적당히 지식을 증류해 MoE의 일반화를 높였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>MoDE: A Mixture-of-Experts Model with Mutual Distillation among the Experts</h1>
+    <p class="one">expert끼리 적당히 지식을 증류해 MoE의 일반화를 높였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhitian Xie,</span> <span class="author">Yinger Zhang,</span> <span class="author">Chenyi Zhuang,</span> <span class="author">Qitao Shi,</span> <span class="author">Zhining Liu,</span> <span class="author">Jinjie Gu,</span> <span class="author">Guannan Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2402.00893;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE에서 gate가 입력을 나눠 주면 각 expert는 더 많은 표본을 볼 기회를 잃는다. 이런 좁은 시야가 일반화를 제한한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MoDE는 expert 사이에 적당한 mutual distillation(서로 가르치기)을 해 남이 배운 특징도 익히게 한다. expert probing이라는 실험으로 효과의 이유도 살폈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="755" height="744" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>표, 자연어, 영상 데이터에서 효과와 강건성을 보였다. 각 expert가 맡은 과제의 시험 성능이 오르면서 전체가 좋아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2402.00433/index.html">Merging Multi-Task Models via Weight-Ensembling Mixture of Experts</a><br>MLP만 MoE로 키워 여러 작업 모델을 하나로 합쳤다</li>
+<li><a href="../2402.00795/index.html">LLMs learn governing principles of dynamical systems, revealing an in-context neural scaling law</a><br>LLM이 시계열만 보고 동역학 법칙을 익혀 이어 가는 것을 보였다</li>
+<li><a href="../2402.01032/index.html">Repeat After Me: Transformers are Better than State Space Models at Copying</a><br>입력을 베끼는 일에서는 Transformer가 상태 공간 모델보다 낫다</li>
+<li><a href="../2402.01092/index.html">A Dynamical Model of Neural Scaling Laws</a><br>풀 수 있는 단순 모델로 scaling law의 여러 현상을 설명했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

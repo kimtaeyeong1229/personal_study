@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMPO: Active Multi Preference Optimization for Self-play Preference Selection | personal_study</title>
+<meta name="description" content="많은 후보 답에서 알짜만 골라 여러 선호를 학습하는 AMPO">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>AMPO: Active Multi Preference Optimization for Self-play Preference Selection</h1>
+    <p class="one">많은 후보 답에서 알짜만 골라 여러 선호를 학습하는 AMPO</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Taneesh Gupta,</span> <span class="author">Rahul Madhavan,</span> <span class="author">Xuchao Zhang,</span> <span class="author">Chetan Bansal,</span> <span class="author">Saravan Rajmohan</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.18293;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>self-play 정렬은 질문마다 후보 답이 많이 나오지만 모두 학습 목표에 넣기에는 계산이 너무 크다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>후보에 점수와 embedding을 매긴 뒤, 보상의 양 끝과 서로 다른 의미 군집을 아우르는 작은 부분집합을 고른다. 이 묶음에 group contrastive 손실을 건다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="746" height="429" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>능동 선택의 기대 보상 최대화를 이론으로 보장했고, Llama 8B와 Mistral 7B로 AlpacaEval 최고 수준 결과를 냈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.17927/index.html">Advantage-Guided Distillation for Preference Alignment in Small Language Models</a><br>잘 정렬한 큰 모델의 선호 지식을 작은 모델에 증류했다</li>
+<li><a href="../2502.18099/index.html">Stackelberg Self-Annotation: A Robust Approach to Data-Efficient LLM Alignment</a><br>사람 선호 2K개로 시작해 스스로 주석하며 정렬한다</li>
+<li><a href="../2502.18407/index.html">AgentRM: Enhancing Agent Generalization with Reward Modeling</a><br>에이전트를 직접 학습하기보다 채점 모델을 키워 안내한다</li>
+<li><a href="../2502.18449/index.html">SWE-RL: Advancing LLM Reasoning via Reinforcement Learning on Open Software Evolution</a><br>오픈소스 개발 기록으로 강화학습해 소프트웨어 공학 추론을 키웠다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

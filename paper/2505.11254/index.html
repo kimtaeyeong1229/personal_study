@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delta Attention: Fast and Accurate Sparse Attention Inference by Delta Correction | personal_study</title>
+<meta name="description" content="희소 attention의 출력 분포 어긋남을 보정해 정확도를 되찾았다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Delta Attention: Fast and Accurate Sparse Attention Inference by Delta Correction</h1>
+    <p class="one">희소 attention의 출력 분포 어긋남을 보정해 정확도를 되찾았다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jeffrey Willette,</span> <span class="author">Heejun Lee,</span> <span class="author">Sung Ju Hwang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.11254;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>attention 행렬은 대부분 작은 값이라 건너뛸 수 있지만, 그렇게 하면 성능이 떨어진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>원인 하나가 희소 계산 때문에 attention 출력 분포가 바뀌어, 생성 때의 query가 앞서 만든 key와 잘 맞지 않는 것임을 찾았다. 이 분포를 전체 attention에 가깝게 고치는 Delta Attention을 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="298" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>131K RULER에서 평균 36%p 올라 전체 attention 정확도의 88%를 회복했다. 희소율은 약 98.5%이고 100만 token 입력 처리가 Flash Attention 2보다 32 배 빨랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.09519/index.html">PT-MoE: An Efficient Finetuning Framework for Integrating Mixture-of-Experts into Prompt Tuning</a><br>행렬 분해와 MoE를 prompt tuning에 결합한 PT-MoE를 만들었다</li>
+<li><a href="../2505.10518/index.html">Multi-Token Prediction Needs Registers</a><br>register token을 끼워 여러 앞 token을 예측하는 MuToR를 제안했다</li>
+<li><a href="../2505.12082/index.html">Model Merging in Pre-training of Large Language Models</a><br>사전학습 중 checkpoint를 합쳐 성능을 높이고 비용을 줄였다</li>
+<li><a href="../2505.12212/index.html">Data Whisperer: Efficient Data Selection for Task-Specific LLM Fine-Tuning via Few-Shot In-Context Learning</a><br>학습 없이 attention으로 fine-tuning 데이터를 고르는 방법을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

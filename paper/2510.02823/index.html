@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Curious Case of In-Training Compression of State Space Models | personal_study</title>
+<meta name="description" content="SSM의 상태 크기를 학습 도중에 줄여 빠르고 성능 좋게 학습했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>The Curious Case of In-Training Compression of State Space Models</h1>
+    <p class="one">SSM의 상태 크기를 학습 도중에 줄여 빠르고 성능 좋게 학습했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Makram Chahine,</span> <span class="author">Philipp Nazari,</span> <span class="author">Daniela Rus,</span> <span class="author">T. Konstantin Rusch</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.02823;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>State Space Model(SSM)은 숨은 상태가 클수록 표현력이 좋지만 계산 부담이 커진다. 둘의 균형을 잡는 것이 설계의 과제였다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>제어 이론의 Hankel singular value로 상태 하나하나의 중요도를 잰다. CompreSSM은 학습 중에 영향이 큰 차원만 골라 남긴다. 선형 시불변 SSM에 적용하며 selective 모델로도 확장할 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="526" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>최적화가 크게 빨라지면서 표현력은 유지됐다. 처음부터 작은 차원으로 학습한 모델이 놓치는 구조를 압축한 모델은 지켰고 성능도 더 높았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.01631/index.html">Demystifying Synthetic Data in LLM Pre-training: A Systematic Study of Scaling Laws, Benefits, and Pitfalls</a><br>합성 데이터는 적절히 섞을 때 사전학습에 도움</li>
+<li><a href="../2510.02228/index.html">xLSTM Scaling Laws: Competitive Performance with Linear Time-Complexity</a><br>xLSTM의 scaling law를 재어 같은 계산량에서 Transformer보다 유리함을 보였다</li>
+<li><a href="../2510.03313/index.html">Scaling Laws Revisited: Modeling the Role of Data Quality in Language Model Pretraining</a><br>데이터 품질 변수 Q를 넣은 언어 모델 규모 법칙</li>
+<li><a href="../2510.04067/index.html">What Scales in Cross-Entropy Scaling Law?</a><br>cross-entropy 중 error-entropy만 규모 법칙을 따름</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

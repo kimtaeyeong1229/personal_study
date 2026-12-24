@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synergistic Intra- and Cross-Layer Regularization Losses for MoE Expert Specialization | personal_study</title>
+<meta name="description" content="손실 두 개만 더해 MoE expert의 중복을 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Synergistic Intra- and Cross-Layer Regularization Losses for MoE Expert Specialization</h1>
+    <p class="one">손실 두 개만 더해 MoE expert의 중복을 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Rizhen Hu,</span> <span class="author">Yuan Cao,</span> <span class="author">Boao Kong,</span> <span class="author">Mou Sun,</span> <span class="author">Kun Yuan</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.14159;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>sparse MoE는 expert들이 겹치고 routing이 모호해 용량을 낭비한다. 구조를 바꾸는 해법은 손이 많이 가고 층 안의 신호만 쓴다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>하나는 같은 token에 대한 expert들의 activation이 비슷하면 벌점을 준다. 다른 하나는 이웃한 층의 Top-k routing 확률이 함께 커지게 해 일관된 경로를 만든다. Megatron-LM 모듈로 구현했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="734" height="426" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>사전학습, fine-tuning, zero-shot 평가에서 성능과 전문화가 좋아지고 routing이 또렷해졌으며 추론도 빨라졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.12675/index.html">SLA2: Sparse-Linear Attention with Learnable Routing and Quantization-aware Training</a><br>sparse와 linear attention의 배분을 학습해 영상 diffusion을 빠르게 했다</li>
+<li><a href="../2602.13515/index.html">SpargeAttention2: Trainable Sparse Attention via Hybrid Top-k+Top-p Masking and Distillation Fine-Tuning</a><br>Top-k와 Top-p를 섞고 증류식 학습을 써서 sparse attention을 학습시켰다</li>
+<li><a href="../2602.14208/index.html">Fast Catch-Up, Late Switching: Optimal Batch Size Scheduling via Functional Scaling Laws</a><br>어려운 과제는 배치 크기를 늦게 키우는 것이 최적</li>
+<li><a href="../2602.15521/index.html">ExpertWeaver: Unlocking the Inherent MoE in Dense LLMs with GLU Activation Patterns</a><br>GLU 활성 패턴에서 dense LLM 속 MoE 구조를 꺼냄</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test-Time Training with KV Binding Is Secretly Linear Attention | personal_study</title>
+<meta name="description" content="KV binding을 쓰는 test-time training이 사실 linear attention임을 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Test-Time Training with KV Binding Is Secretly Linear Attention</h1>
+    <p class="one">KV binding을 쓰는 test-time training이 사실 linear attention임을 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Junchen Liu,</span> <span class="author">Sven Elflein,</span> <span class="author">Or Litany,</span> <span class="author">Zan Gojcic,</span> <span class="author">Ruilong Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.21204;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>test-time training(TTT) 층은 시험 시점에 key와 value 짝을 외우는 방식으로 흔히 해석됐지만, 이와 어긋나는 현상이 여럿 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>정식을 다시 살펴 넓은 범위의 TTT 구조가 학습된 linear attention 연산으로 표현됨을 보였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="735" height="539" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>이상했던 동작이 설명되고, 구조를 단순화하고 완전히 병렬로 계산해 성능을 지키면서 효율을 높일 수 있게 됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.19143/index.html">Incremental Learning of Sparse Attention Patterns in Transformers</a><br>Transformer가 sparse attention 패턴을 한 단계씩 배우는 과정을 분석했다</li>
+<li><a href="../2602.19241/index.html">Scaling Laws for Precision in High-Dimensional Linear Regression</a><br>저정밀 학습의 scaling law를 선형 회귀로 이론화했다</li>
+<li><a href="../2602.21340/index.html">HiPPO Zoo: Explicit Memory Mechanisms for Interpretable State Space Models</a><br>HiPPO의 다항식 기억을 확장해 SSM의 기억 작동을 드러냄</li>
+<li><a href="../2602.22575/index.html">S2O: Early Stopping for Sparse Attention via Online Permutation</a><br>토큰을 중요도 순으로 불러 읽다가 일찍 멈추는 attention</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instruction Pre-Training: Language Models are Supervised Multitask Learners | personal_study</title>
+<meta name="description" content="말뭉치에 지시와 답 쌍을 섞어 사전학습 단계부터 지도했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Instruction Pre-Training: Language Models are Supervised Multitask Learners</h1>
+    <p class="one">말뭉치에 지시와 답 쌍을 섞어 사전학습 단계부터 지도했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Daixuan Cheng,</span> <span class="author">Yuxian Gu,</span> <span class="author">Shaohan Huang,</span> <span class="author">Junyu Bi,</span> <span class="author">Minlie Huang,</span> <span class="author">Furu Wei</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.14491;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>지금의 언어 모델은 비지도 사전학습에 기대고, 지도 다중 작업 학습은 주로 post-training에서 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Instruction Pre-Training은 공개 모델로 만든 합성기가 원본 말뭉치에 지시와 답 쌍을 덧붙인다. 40개 넘는 작업의 20000만 쌍을 만들어 처음부터, 그리고 이어서 사전학습했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="725" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>base 모델이 꾸준히 좋아지고 이후 instruction tuning 효과도 컸다. 이어 학습한 Llama3-8B는 Llama3-70B에 맞먹거나 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.12272/index.html">Slot State Space Models</a><br>상태를 여러 slot으로 나눠 따로 갱신하는 SSM을 만들었다</li>
+<li><a href="../2406.14115/index.html">Take the essence and discard the dross: A Rethinking on Data Selection for Fine-Tuning Large Language Models</a><br>fine-tuning 데이터 선별법을 세 단계 틀로 정리하고 비교했다</li>
+<li><a href="../2406.14528/index.html">DeciMamba: Exploring the Length Extrapolation Potential of Mamba</a><br>Mamba가 학습보다 긴 입력도 다루도록 늘리는 방법을 만들었다</li>
+<li><a href="../2406.16437/index.html">Theory on Mixture-of-Experts in Continual Learning</a><br>MoE가 연속 학습의 망각을 줄이는 원리를 선형 회귀로 분석</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

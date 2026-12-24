@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single-Head Attention in High Dimensions: A Theory of Generalization, Weights Spectra, and Scaling Laws | personal_study</title>
+<meta name="description" content="single-head attention 층의 오차와 가중치 스펙트럼을 고차원에서 정확히 계산했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Single-Head Attention in High Dimensions: A Theory of Generalization, Weights Spectra, and Scaling Laws</h1>
+    <p class="one">single-head attention 층의 오차와 가중치 스펙트럼을 고차원에서 정확히 계산했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Fabrizio Boncoraglio,</span> <span class="author">Vittorio Erba,</span> <span class="author">Emanuele Troiani,</span> <span class="author">Yizhou Xu,</span> <span class="author">Florent Krzakala,</span> <span class="author">Lenka Zdeborová</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.24914;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>학습된 attention 층의 가중치에는 낮은 rank로 무너지거나 몇몇 값이 따로 튀는 구조가 반복해서 나타난다. 왜 생기고 일반화와 어떤 관계인지는 잘 몰랐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>key와 query가 묶인 single-head attention 층 하나를 인공 고차원 시퀀스 과제로 학습시키는 상황을 분석했다. random matrix 이론, spin-glass 이론, approximate message passing을 도구로 썼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="580" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>학습 및 시험 오차와 key, query 행렬의 스펙트럼을 정확히 구했고, 더 현실적인 Transformer의 관찰과 정성적으로 맞았다. 목표가 power-law 스펙트럼이면 성분을 차례로 복원하며 scaling law가 생긴다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.24745/index.html">ProxyAttn: Guided Sparse Attention via Representative Heads</a><br>대표 head의 점수로 모든 head의 중요 블록을 추정</li>
+<li><a href="../2509.24882/index.html">Scaling Laws and Spectra of Shallow Neural Networks in the Feature Learning Regime</a><br>얕은 신경망에서 feature를 배울 때의 scaling law를 이론으로 정리했다</li>
+<li><a href="../2509.25223/index.html">Enhancing linear attention with residual learning</a><br>linear attention에 오차를 누적해 고치는 장치를 더해 성능을 높였다</li>
+<li><a href="../2509.25531/index.html">MixtureVitae: Open Web-Scale Pretraining Dataset With High Quality Instruction and Reasoning Data Built from Permissive-First Text Sources</a><br>법적 위험이 낮은 글로 만든 공개 사전학습 말뭉치</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

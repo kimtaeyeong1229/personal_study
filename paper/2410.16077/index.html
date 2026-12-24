@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CartesianMoE: Boosting Knowledge Sharing among Experts via Cartesian Product Routing in Mixture-of-Experts | personal_study</title>
+<meta name="description" content="expert를 곱셈처럼 조합해 지식을 나누는 CartesianMoE를 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>CartesianMoE: Boosting Knowledge Sharing among Experts via Cartesian Product Routing in Mixture-of-Experts</h1>
+    <p class="one">expert를 곱셈처럼 조합해 지식을 나누는 CartesianMoE를 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhenpeng Su,</span> <span class="author">Xing Wu,</span> <span class="author">Zijia Lin,</span> <span class="author">Yizhe Xiong,</span> <span class="author">Minxuan Lv,</span> <span class="author">Guangyuan Ma,</span> <span class="author">Hui Chen,</span> <span class="author">Songlin Hu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NAACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.16077;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE는 expert끼리 지식 공유가 어려워 routing 정확도에 성능이 민감하다. 기존에는 shared expert의 출력을 더하는 식이었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>여러 행렬을 함께 분해해 공통 지식을 배우는 방법에서 착안해, Cartesian product routing으로 expert 사이에 더 효과적인 공유를 만든다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="397" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>perplexity와 뒤 과제 성능 모두 이전 MoE보다 나았고 routing에도 더 강건했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.15438/index.html">Unveiling and Consulting Core Experts in Retrieval-Augmented MoE-based LLMs</a><br>RAG 행동을 좌우하는 소수 core expert를 찾아 활용했다</li>
+<li><a href="../2410.16020/index.html">START: A Generalized State Space Model with Saliency-Driven Token-Aware Transformation</a><br>Mamba에서 분야 특유 특징을 눌러 일반화를 높인 START</li>
+<li><a href="../2410.16215/index.html">Pre-training Distillation for Large Language Models: A Design Space Exploration</a><br>지식 증류를 사전학습에 적용하고 설계 선택을 탐색했다</li>
+<li><a href="../2410.16377/index.html">A Simple Model of Inference Scaling Laws</a><br>여러 번 시도할 때 성공률이 오르는 모양을 단순 모델로 설명했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

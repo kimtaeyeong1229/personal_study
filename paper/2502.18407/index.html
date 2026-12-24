@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentRM: Enhancing Agent Generalization with Reward Modeling | personal_study</title>
+<meta name="description" content="에이전트를 직접 학습하기보다 채점 모델을 키워 안내한다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>AgentRM: Enhancing Agent Generalization with Reward Modeling</h1>
+    <p class="one">에이전트를 직접 학습하기보다 채점 모델을 키워 안내한다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yu Xia,</span> <span class="author">Jingru Fan,</span> <span class="author">Weize Chen,</span> <span class="author">Siyu Yan,</span> <span class="author">Xin Cong,</span> <span class="author">Zhong Zhang,</span> <span class="author">Yaxi Lu,</span> <span class="author">Yankai Lin</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.18407;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 에이전트는 학습한 과제에서는 잘하지만 처음 보는 과제로의 일반화가 약했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>reward model을 미세조정해 policy를 안내하는 편이 policy를 직접 학습하기보다 튼튼했다. AgentRM은 Best-of-N sampling과 단계별 beam search에서 답 생성을 이끈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="794" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>9개 에이전트 과제에서 base policy를 평균 8.8점 높여 최고 범용 에이전트를 4.0점 앞섰다. LLaMA-3-70B에는 12.6점 향상을 줬다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.18099/index.html">Stackelberg Self-Annotation: A Robust Approach to Data-Efficient LLM Alignment</a><br>사람 선호 2K개로 시작해 스스로 주석하며 정렬한다</li>
+<li><a href="../2502.18293/index.html">AMPO: Active Multi Preference Optimization for Self-play Preference Selection</a><br>많은 후보 답에서 알짜만 골라 여러 선호를 학습하는 AMPO</li>
+<li><a href="../2502.18449/index.html">SWE-RL: Advancing LLM Reasoning via Reinforcement Learning on Open Software Evolution</a><br>오픈소스 개발 기록으로 강화학습해 소프트웨어 공학 추론을 키웠다</li>
+<li><a href="../2502.18679/index.html">Discriminative Finetuning of Generative Large Language Models without Reward Models and Human Preference Data</a><br>정답 확률은 올리고 오답은 낮추는 판별식 fine-tuning을 제안했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

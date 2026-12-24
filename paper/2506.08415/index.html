@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Improved Scaling Laws in Linear Regression via Data Reuse | personal_study</title>
+<meta name="description" content="데이터를 여러 번 다시 쓰면 scaling law가 좋아짐을 선형 회귀에서 증명했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Improved Scaling Laws in Linear Regression via Data Reuse</h1>
+    <p class="one">데이터를 여러 번 다시 쓰면 scaling law가 좋아짐을 선형 회귀에서 증명했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Licong Lin,</span> <span class="author">Jingfeng Wu,</span> <span class="author">Peter L. Bartlett</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.08415;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>데이터와 모델을 키우면 오차가 줄지만, 새 데이터가 바닥나면 이 방식을 이어 가기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>특징을 압축한 선형 모델을 데이터를 여러 번 도는 multi-pass SGD로 학습할 때의 테스트 오차 상하한을 분석했다. 데이터와 정답 분포는 거듭제곱 꼴 스펙트럼을 가정했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>데이터가 제한된 상황에서 반복 횟수를 데이터 수보다 크게 하면 한 번만 도는 SGD보다 나은 scaling law를 얻었다. 수치 모의실험으로 확인했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.07491/index.html">SpatialLM: Training Large Language Models for Structured Indoor Modeling</a><br>3D 점 구름을 읽어 방의 구조를 출력하는 SpatialLM을 만들었다</li>
+<li><a href="../2506.08297/index.html">SEMA: a Scalable and Efficient Mamba like Attention via Token Localization and Averaging</a><br>token을 국소적으로 보고 평균을 더해 attention의 흐려짐을 막았다</li>
+<li><a href="../2506.09351/index.html">DIVE into MoE: Diversity-Enhanced Reconstruction of Large Language Models from Dense into Mixture-of-Experts</a><br>데이터별 가지치기로 서로 다른 전문가를 만들어 밀집 LLM을 MoE로 바꿨다</li>
+<li><a href="../2506.09613/index.html">SparseSSM: Efficient Selective Structured State Space Models Can Be Pruned in One-Shot</a><br>재학습 없이 Mamba의 SSM 가중치 절반을 잘라 냈다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chain-of-Instructions: Compositional Instruction Tuning on Large Language Models | personal_study</title>
+<meta name="description" content="앞 지시의 출력을 다음 입력으로 잇는 연쇄 지시 학습">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Chain-of-Instructions: Compositional Instruction Tuning on Large Language Models</h1>
+    <p class="one">앞 지시의 출력을 다음 입력으로 잇는 연쇄 지시 학습</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Shirley Anugrah Hayati,</span> <span class="author">Taehee Jung,</span> <span class="author">Tristan Bodding-Long,</span> <span class="author">Sudipta Kar,</span> <span class="author">Abhinav Sethy,</span> <span class="author">Joo-Kyung Kim,</span> <span class="author">Dongyeop Kang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2402.11532;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>지시 데이터는 대부분 지시 하나짜리라, 여러 하위 과제가 이어진 복잡한 지시는 잘 못 따랐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>chain-of-instructions(CoI)는 한 지시의 출력이 다음 지시의 입력이 되도록 묶은 데이터다. 모델이 하위 과제를 차례로 풀어 최종 답에 이르게 학습한다. 기존 지시 데이터를 엮어 만든다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="746" height="723" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 하위 과제 지시를 더 잘 처리했고, 다국어 요약 같은 처음 보는 복합 과제와 더 긴 연쇄에도 일반화했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2402.10176/index.html">OpenMathInstruct-1: A 1.8 Million Math Instruction Tuning Dataset</a><br>공개 모델로 만든 수학 지시 데이터 180만개를 공개했다</li>
+<li><a href="../2402.10342/index.html">Exploration-Driven Policy Optimization in RLHF: Theoretical Insights on Efficient Data Utilization</a><br>policy 기반 RLHF가 적은 피드백으로 되는 이유를 분석했다</li>
+<li><a href="../2402.11746/index.html">Language Models are Homer Simpson! Safety Re-Alignment of Fine-tuned Language Models through Task Arithmetic</a><br>안전 벡터를 더하는 산술로 fine-tuning 뒤 안전성을 되살렸다</li>
+<li><a href="../2402.11907/index.html">Direct Large Language Model Alignment Through Self-Rewarding Contrastive Prompt Distillation</a><br>대조 prompt로 선호를 스스로 매겨 정렬하는 DLMA</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

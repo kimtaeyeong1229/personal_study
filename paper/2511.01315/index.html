@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MVSMamba: Multi-View Stereo with State Space Model | personal_study</title>
+<meta name="description" content="Mamba를 처음으로 multi-view stereo에 써서 정확도와 효율을 함께 높였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>MVSMamba: Multi-View Stereo with State Space Model</h1>
+    <p class="one">Mamba를 처음으로 multi-view stereo에 써서 정확도와 효율을 함께 높였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jianfei Jiang,</span> <span class="author">Qiankun Liu,</span> <span class="author">Hongyuan Liu,</span> <span class="author">Haochen Yu,</span> <span class="author">Liyong Wang,</span> <span class="author">Jiansheng Chen,</span> <span class="author">Huimin Ma</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2511.01315;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>여러 시점 사진으로 3D를 복원하는 multi-view stereo는 특징 매칭이 중요하다. Transformer 방식은 계산이 길이의 제곱으로 늘어 성능과 효율을 맞추기 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>선형 복잡도의 Mamba로 전체 특징을 모으는 MVSMamba를 만들었다. 기준 시점을 중심으로 훑는 순서를 바꾸는 모듈이 시점 안팎의 정보를 여러 방향과 크기에서 섞는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="406" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>DTU와 Tanks-and-Temples에서 최신 방법들보다 성능과 효율이 모두 좋았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.25804/index.html">Beyond Length: Quantifying Long-Range Information for Long-Context LLM Pretraining Data</a><br>긴 문맥이 실제로 필요한 글을 골라내는 데이터 선별법을 만들었다</li>
+<li><a href="../2511.01197/index.html">CryptoMoE: Privacy-Preserving and Scalable Mixture of Experts Inference via Balanced Expert Routing</a><br>입력을 암호로 보호한 채 MoE 모델을 추론하는 첫 틀을 만들었다</li>
+<li><a href="../2511.02331/index.html">RoME: Domain-Robust Mixture-of-Experts for MILP Solution Prediction across Domains</a><br>여러 분야에 통하는 MILP 해 예측용 MoE</li>
+<li><a href="../2511.04805/index.html">PuzzleMoE: Efficient Compression of Large Mixture-of-Experts Models via Sparse Expert Merging and Bit-packed inference</a><br>expert를 원소 단위로 합치고 bit를 채워 저장해 MoE를 압축했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

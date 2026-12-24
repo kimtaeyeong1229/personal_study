@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLoPe: Double-Pruned Sparse Plus Lazy Low-Rank Adapter Pretraining of LLMs | personal_study</title>
+<meta name="description" content="low-rank adapter를 막판에 더해 sparse 사전학습의 정확도를 높였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>SLoPe: Double-Pruned Sparse Plus Lazy Low-Rank Adapter Pretraining of LLMs</h1>
+    <p class="one">low-rank adapter를 막판에 더해 sparse 사전학습의 정확도를 높였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Mohammad Mozaffari,</span> <span class="author">Amir Yazdanbakhsh,</span> <span class="author">Zhao Zhang,</span> <span class="author">Maryam Mehri Dehnavi</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2405.16325;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>sparse하게 사전학습하면 빠르지만 정확도가 떨어진다. 이전에는 fine-tuning 때 dense 모델을 써서 메웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SLoPe는 사전학습 마지막 1% 구간에 low-rank adapter를 더한다. backward에서는 전치한 가중치 행렬도 N:M 구조로 가지쳐 sparse 계산을 빠르게 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="632" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>OPT-33B, OPT-66B에서 학습과 추론이 각각 최대 1.25배, 1.54배 빨라졌다. 메모리 사용량은 학습과 추론에서 각각 최대 0.63×, 0.61×로 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2405.15699/index.html">Dimension-free deterministic equivalents and scaling laws for random feature regression</a><br>random feature 회귀의 시험 오차를 닫힌 식으로 근사했다</li>
+<li><a href="../2405.15731/index.html">Understanding the Differences in Foundation Models: Attention, State Space Models, and Recurrent Neural Networks</a><br>attention, SSM, RNN을 동역학계 하나의 틀로 비교했다</li>
+<li><a href="../2405.16486/index.html">Decomposing the Neurons: Activation Sparsity via Mixture of Experts for Continual Test Time Adaptation</a><br>강한 활성과 약한 활성을 다른 전문가가 처리하게 했다</li>
+<li><a href="../2405.16646/index.html">A Provably Effective Method for Pruning Experts in Fine-tuned Sparse Mixture-of-Experts</a><br>router 변화가 작은 expert부터 빼면 정확도가 지켜짐을 증명했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

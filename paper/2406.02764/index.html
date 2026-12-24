@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptive Preference Scaling for Reinforcement Learning with Human Feedback | personal_study</title>
+<meta name="description" content="선호의 세기에 맞춰 쌍마다 손실의 배율을 조절">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Adaptive Preference Scaling for Reinforcement Learning with Human Feedback</h1>
+    <p class="one">선호의 세기에 맞춰 쌍마다 손실의 배율을 조절</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ilgee Hong,</span> <span class="author">Zichong Li,</span> <span class="author">Alexander Bukharin,</span> <span class="author">Yixiao Li,</span> <span class="author">Haoming Jiang,</span> <span class="author">Tianbao Yang,</span> <span class="author">Tuo Zhao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.02764;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>RLHF의 선호 데이터는 둘 중 무엇이 나은지만 알려 주고, 얼마나 더 나은지는 쌍마다 다른데도 담지 못한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>분포 강건 최적화를 바탕으로 쌍마다 배율 값을 두는 선호 손실을 제안했다. 애매한 쌍에는 작은 값을 줘 보상이 비슷해지고, 분명한 쌍에는 큰 값을 줘 차이가 벌어진다. 배율은 간단한 2차 알고리즘으로 구하며 DPO에도 쓸 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="353" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>로봇 제어와 LLM 글 생성에서 정책 성능이 좋아졌고, 설정값 조정도 쉬워졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.01660/index.html">Self-Improving Robust Preference Optimization</a><br>답을 스스로 고치는 법까지 함께 배우는 SRPO</li>
+<li><a href="../2406.02301/index.html">mCoT: Multilingual Instruction Tuning for Reasoning Consistency in Language Models</a><br>11개 언어의 수학 추론 데이터로 언어 간 일관성을 높인 mCoT</li>
+<li><a href="../2406.02900/index.html">Scaling Laws for Reward Model Overoptimization in Direct Alignment Algorithms</a><br>DPO 계열도 보상 과최적화를 겪는다는 대규모 실험</li>
+<li><a href="../2406.03363/index.html">LLM-based Rewriting of Inappropriate Argumentation using Reinforcement Learning from Machine Feedback</a><br>온라인 토론의 부적절한 주장을 RL로 다시 쓰기</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

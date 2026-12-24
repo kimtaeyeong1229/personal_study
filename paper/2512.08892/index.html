@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toward Faithful Retrieval-Augmented Generation with Sparse Autoencoders | personal_study</title>
+<meta name="description" content="SAE 특징으로 RAG 답변의 환각을 가볍게 잡아낸다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Toward Faithful Retrieval-Augmented Generation with Sparse Autoencoders</h1>
+    <p class="one">SAE 특징으로 RAG 답변의 환각을 가볍게 잡아낸다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Guangzhi Xiong,</span> <span class="author">Zhenghao He,</span> <span class="author">Bohan Liu,</span> <span class="author">Sanchit Sinha,</span> <span class="author">Aidong Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2512.08892;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>RAG(검색한 자료를 근거로 답하기)를 써도 자료와 어긋나거나 없는 말을 덧붙인다. 탐지기를 크게 학습하려면 라벨이 많이 필요하고, 외부 LLM에게 판정시키면 비싸다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>sparse autoencoder로 내부 활성값을 나눠, RAG 환각 때 특별히 켜지는 특징을 찾았다. 정보량으로 특징을 고른 뒤 특징별 기여를 더하는 단순한 모델로 RAGLens라는 탐지기를 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="550" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>기존 방법보다 탐지 성능이 좋았고, 왜 그렇게 판정했는지도 설명할 수 있어 잘못된 답을 사후에 고치는 데 쓸 수 있었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2512.04748/index.html">Model Whisper: Steering Vectors Unlock Large Language Models’ Potential in Test-Time</a><br>입력 앞에 붙이는 벡터만 시험 중에 최적화해 추론 성능을 높였다</li>
+<li><a href="../2512.06655/index.html">Graph-Regularized Sparse Autoencoders for LLM Safety Steering</a><br>함께 켜지는 뉴런의 구조를 반영한 SAE로 안전 조향을 개선했다</li>
+<li><a href="../2512.10092/index.html">Interpretable Embeddings with Sparse Autoencoders: A Data Analysis Toolkit</a><br>SAE를 해석 가능한 embedding으로 써서 대량의 글을 분석했다</li>
+<li><a href="../2512.10805/index.html">Interpretable and Steerable Concept Bottleneck Sparse Autoencoders</a><br>쓸모없는 SAE 뉴런을 쳐내고 원하는 개념을 직접 넣었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

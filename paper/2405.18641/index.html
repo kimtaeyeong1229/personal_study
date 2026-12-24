@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lisa: Lazy Safety Alignment for Large Language Models against Harmful Fine-tuning Attack | personal_study</title>
+<meta name="description" content="유해 데이터가 섞인 미세조정에도 안전성을 지키는 Lisa">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Lisa: Lazy Safety Alignment for Large Language Models against Harmful Fine-tuning Attack</h1>
+    <p class="one">유해 데이터가 섞인 미세조정에도 안전성을 지키는 Lisa</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Tiansheng Huang,</span> <span class="author">Sihao Hu,</span> <span class="author">Fatih Ilhan,</span> <span class="author">Selim Furkan Tekin,</span> <span class="author">Ling Liu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2405.18641;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>안전 정렬한 LLM은 유해 데이터가 섞인 데이터로 미세조정하면 쉽게 탈옥된다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>정렬 데이터와 사용자 데이터를 번갈아 최적화하는 상태를 분리하면 완화되지만, 정렬 단계가 짧으면 불안정했다. 각 상태가 너무 멀리 흘러가지 않게 잡아 주는 근접 항을 더한 것이 Lisa다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>근접 항의 계수가 충분히 커야 수렴함을 분석했다. 4개 과제에서 사용자 과제 정확도는 유지하면서 정렬 성능을 크게 높였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2405.17382/index.html">ReMoDetect: Reward Models Recognize Aligned LLM&#x27;s Generations</a><br>정렬된 LLM의 글은 보상 점수가 높다는 점으로 기계 글 탐지</li>
+<li><a href="../2405.17888/index.html">Getting More Juice Out of the SFT Data: Reward Learning from Human Demonstration Improves SFT for LLM Alignment</a><br>시연 데이터에서 보상 모델도 함께 배워 지도 미세조정 개선</li>
+<li><a href="../2405.19262/index.html">Weak-to-Strong Search: Align Large Language Models via Searching over Small Language Models</a><br>작은 모델 두 개의 차이를 길잡이로 큰 모델을 정렬하는 weak-to-strong search</li>
+<li><a href="../2405.19320/index.html">Value-Incentivized Preference Optimization: A Unified Approach to Online and Offline RLHF</a><br>가치 함수로 낙관과 비관을 조절하는 온라인, 오프라인 RLHF</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

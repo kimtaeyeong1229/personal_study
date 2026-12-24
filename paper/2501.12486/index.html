@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Journey Matters: Average Parameter Count over Pre-training Unifies Sparse and Dense Scaling Laws | personal_study</title>
+<meta name="description" content="학습 내내의 평균 파라미터 수로 희소, 밀집 모델의 scaling law를 통합했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>The Journey Matters: Average Parameter Count over Pre-training Unifies Sparse and Dense Scaling Laws</h1>
+    <p class="one">학습 내내의 평균 파라미터 수로 희소, 밀집 모델의 scaling law를 통합했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Tian Jin,</span> <span class="author">Ahmed Imtiaz Humayun,</span> <span class="author">Utku Evci,</span> <span class="author">Suvinay Subramanian,</span> <span class="author">Amir Yazdanbakhsh,</span> <span class="author">Dan Alistarh,</span> <span class="author">Gintare Karolina Dziugaite</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2501.12486;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>가지치기는 불필요한 파라미터를 없애 LLM의 계산 부담을 줄인다. 사전학습과 동시에 가지치기하는 희소 사전학습은 어떤 일정이 좋은지 체계적으로 연구된 적이 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>희소성 수준과 학습 길이를 달리한 가지치기 일정 80가지를 비교했다. 그리고 Chinchilla scaling law의 파라미터 수를 사전학습 동안의 평균 파라미터 수로 바꾼 식을 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="698" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>총 학습 계산량의 25% 지점에서 가지치기를 시작해 75%에서 끝내면 손실이 거의 최적이었다. 같은 계산량이면 밀집 학습과 최종 품질이 같으면서 모델은 더 작아 추론 비용을 아낄 수 있다고 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2501.11949/index.html">GLAM: Global-Local Variation Awareness in Mamba-based World Model</a><br>상태 사이의 변화를 읽는 Mamba 기반 world model로 학습 효율을 높였다</li>
+<li><a href="../2501.12370/index.html">Parameters vs FLOPs: Scaling Laws for Optimal Sparsity for Mixture-of-Experts Language Models</a><br>MoE 모델에는 성능과 학습 효율이 가장 좋은 희소성 수준이 있음을 보였다</li>
+<li><a href="../2501.13484/index.html">MambaQuant: Quantizing the Mamba Family with Variance Aligned Rotation Methods</a><br>회전 변환으로 분산을 맞춰 Mamba를 8비트로 양자화</li>
+<li><a href="../2501.15316/index.html">ToMoE: Converting Dense Large Language Models to Mixture-of-Experts through Dynamic Structural Pruning</a><br>밀집 LLM을 파라미터 삭제 없이 MoE로 바꿔 실행 비용을 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

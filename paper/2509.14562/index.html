@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiMuon: Light and Fast Muon Optimizer for Large Models | personal_study</title>
+<meta name="description" content="분산 감소와 무작위 SVD로 메모리와 표본을 아끼는 LiMuon을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>LiMuon: Light and Fast Muon Optimizer for Large Models</h1>
+    <p class="one">분산 감소와 무작위 SVD로 메모리와 표본을 아끼는 LiMuon을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Feihu Huang,</span> <span class="author">Yuning Luo,</span> <span class="author">Songcan Chen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.14562;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Muon과 그 변형은 큰 모델에서 필요한 표본이 많거나 메모리를 많이 썼다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>momentum 기반 분산 감소 기법과 무작위 특이값 분해(SVD)를 결합한 LiMuon을 제안하고, 일반화된 smoothness 조건에서 수렴을 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="733" height="361" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Muon 계열보다 메모리와 표본 복잡도가 낮음을 증명했고, Mamba-130M, Qwen2.5-0.5B, ViT 사전학습 실험에서 효과를 보였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.09660/index.html">Steering MoE LLMs via Expert (De)Activation</a><br>행동과 연관된 MoE 전문가를 켜고 꺼 모델의 안전성을 조종했다</li>
+<li><a href="../2509.11348/index.html">On Linear Mode Connectivity of Mixture-of-Experts Architectures</a><br>독립 학습한 MoE들도 낮은 손실의 직선 경로로 이어짐</li>
+<li><a href="../2509.15020/index.html">Mind the Gap: A Closer Look at Tokenization for Multiple-Choice Question Answering with LLMs</a><br>객관식 평가의 공백 tokenization이 정확도와 순위를 바꿈을 보였다</li>
+<li><a href="../2509.15556/index.html">Exploring Polyglot Harmony: On Multilingual Data Allocation for Large Language Models Pretraining</a><br>언어 간 상호작용을 반영해 다국어 데이터 비율을 정하는 Climb을 냈다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

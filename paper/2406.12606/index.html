@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not Everything is All You Need: Toward Low-Redundant Optimization for Large Language Model Alignment | personal_study</title>
+<meta name="description" content="관련 있는 뉴런과 토큰에만 집중해 정렬하는 ALLO">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Not Everything is All You Need: Toward Low-Redundant Optimization for Large Language Model Alignment</h1>
+    <p class="one">관련 있는 뉴런과 토큰에만 집중해 정렬하는 ALLO</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhipeng Chen,</span> <span class="author">Kun Zhou,</span> <span class="author">Wayne Xin Zhao,</span> <span class="author">Jingyuan Wang,</span> <span class="author">Ji-Rong Wen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.12606;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM은 정렬 학습에서 데이터의 우연한 패턴이나 겉 문체에 과적합하기 쉽다. 많이 바뀌는 상위 10% 파라미터만 학습해도 오히려 나아졌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>기울기로 선호 데이터에 관련된 뉴런을 찾고, 보상 모델로 손실을 계산할 핵심 토큰을 고른다. 정렬에 어긋나는 지식을 먼저 잊고 올바른 지식을 배우는 두 단계로 나눠 뉴런 비율을 달리 갱신한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="852" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>10개 데이터셋에서 효과를 보였다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.11827/index.html">WPO: Enhancing RLHF with Weighted Preference Optimization</a><br>선호 쌍에 현재 정책 확률로 가중치를 주는 WPO</li>
+<li><a href="../2406.12168/index.html">BPO: Staying Close to the Behavior LLM Creates Better Online LLM Alignment</a><br>데이터를 모은 모델 근처에 머물게 하는 온라인 선호 정렬 BPO</li>
+<li><a href="../2406.12822/index.html">Is It Good Data for Multilingual Instruction Tuning or Just Bad Multilingual Evaluation for Large Language Models?</a><br>번역 데이터로 학습·평가하는 다국어 관행을 점검</li>
+<li><a href="../2406.13474/index.html">BoA: Attention-aware Post-training Quantization without Backpropagation</a><br>층 사이 상호작용까지 보는 역전파 없는 양자화 BoA</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

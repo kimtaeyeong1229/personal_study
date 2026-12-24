@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAPS: Preserving Vision-Language Representations via Module-Wise Proximity Scheduling for Better Vision-Language-Action Generalization | personal_study</title>
+<meta name="description" content="VLA 모듈마다 제약을 푸는 시점을 다르게 둔 MAPS">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>MAPS: Preserving Vision-Language Representations via Module-Wise Proximity Scheduling for Better Vision-Language-Action Generalization</h1>
+    <p class="one">VLA 모듈마다 제약을 푸는 시점을 다르게 둔 MAPS</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chengyue Huang,</span> <span class="author">Mellon M. Zhang,</span> <span class="author">Robert Azarcon,</span> <span class="author">Glen Chou,</span> <span class="author">Zsolt Kira</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CVPR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2511.19878;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>VLM을 그냥 미세조정하면 좋은 표현이 망가지고, 모듈을 얼리거나 똑같이 규제하면 적응이 막힌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>원래 가중치 가까이에 묶는 제약을 어떤 순서로 풀어야 하는지 분석해 선형 일정으로 만들었다. 시각 encoder는 가까이 두고 동작 쪽 언어 층은 자유롭게 바뀌게 한다. 추가 파라미터나 데이터는 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="469" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 VLA와 SimplerEnv, CALVIN, LIBERO, 실제 Franka에서 분포 안팎 성능이 꾸준히 올랐고 최대 30% 향상됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2511.18810/index.html">MergeVLA: Cross-Skill Model Merging Toward a Generalist Vision-Language-Action Agent</a><br>따로 학습한 VLA들을 합쳐도 무너지지 않게 구조를 설계했다</li>
+<li><a href="../2511.18960/index.html">AVA-VLA: Improving Vision-Language-Action models with Active Visual Attention</a><br>과거 기억 상태로 지금 볼 곳을 정하는 AVA-VLA</li>
+<li><a href="../2511.19914/index.html">CoC-VLA: Delving into Adversarial Domain Transfer for Explainable Autonomous Driving via Chain-of-Causality Visual-Language-Action Model</a><br>시뮬레이션의 희귀 상황 대처 능력을 실제 주행 모델로 옮겼다</li>
+<li><a href="../2511.21192/index.html">When Robots Obey the Patch: Universal Transferable Patch Attacks on Vision-Language-Action Models</a><br>모델이 달라도 통하는 패치 하나로 VLA를 공격했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

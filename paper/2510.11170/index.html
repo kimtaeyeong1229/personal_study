@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EAGer: Entropy-Aware GEneRation for Adaptive Inference-Time Scaling | personal_study</title>
+<meta name="description" content="모델이 헷갈리는 토큰에서만 풀이를 여러 갈래로 뻗게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>EAGer: Entropy-Aware GEneRation for Adaptive Inference-Time Scaling</h1>
+    <p class="one">모델이 헷갈리는 토큰에서만 풀이를 여러 갈래로 뻗게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Daniel Scalena,</span> <span class="author">Leonidas Zotos,</span> <span class="author">Elisabetta Fersini,</span> <span class="author">Malvina Nissim,</span> <span class="author">Ahmet Üstün</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.11170;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>한 질문에 답을 여러 개 생성하면 성능이 오르지만, 쉬운 질문과 어려운 질문에 똑같은 계산 예산이 들어간다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>EAGer는 토큰마다 entropy(모델이 얼마나 확신하지 못하는지)를 본다. entropy가 높은 토큰에서만 추론 경로를 나누고, 아낀 예산은 탐색이 더 필요한 문제에 돌린다. 추가 학습은 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="765" height="1416" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Full Parallel Sampling 대비, 정답을 알 수 있는 상황에서는 Pass@k가 최대 37% 오르고 토큰이 59% 줄었다. 테스트 상황에서도 Pass@k 12% 상승, 토큰 64% 감소를 보였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.10528/index.html">Merlin’s Whisper: Enabling Efficient Reasoning in Large Language Models via Black-box Persuasive Prompting</a><br>설득하는 프롬프트만으로 추론 모델의 답을 짧게 만들었다</li>
+<li><a href="../2510.10977/index.html">Revisiting Model Interpolation for Efficient Reasoning</a><br>두 모델의 가중치를 단순히 섞는 방법으로도 효율적 추론이 된다</li>
+<li><a href="../2510.12773/index.html">Dr.LLM: Dynamic Layer Routing in LLMs</a><br>층을 건너뛰거나 반복하는 작은 라우터를 LLM에 장착</li>
+<li><a href="../2510.12838/index.html">A$^2$FM: An Adaptive Agent Foundation Model for Tool-Aware Hybrid Reasoning</a><br>즉답, 추론, 도구 사용을 스스로 고르는 A²FM</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

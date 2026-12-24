@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LensLLM: Unveiling Fine-Tuning Dynamics for LLM Selection | personal_study</title>
+<meta name="description" content="미세조정 과정의 움직임을 모델링해 적합한 LLM을 고르는 LensLLM">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>LensLLM: Unveiling Fine-Tuning Dynamics for LLM Selection</h1>
+    <p class="one">미세조정 과정의 움직임을 모델링해 적합한 LLM을 고르는 LensLLM</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xinyue Zeng et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.03793;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>공개 LLM과 과제가 늘어나 후보를 모두 미세조정해 볼 수는 없다. 미세조정 중 모델이 어떻게 변하고 일반화하는지 설명하는 방법도 부족했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>먼저 LLM의 미세조정 동역학을 드러내는 PAC-Bayesian 일반화 상한을 유도했다. 이어서 Neural Tangent Kernel 기반의 Rectified Scaling Model인 LensLLM으로 과제별 성능을 적은 계산으로 예측한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="732" height="697" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>대규모 벤치마크 3개에서 LLM 선택 정확도가 최대 91.1%, 계산 비용은 최대 88.5% 줄어 최신 방법 5개를 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2504.21370/index.html">ShorterBetter: Guiding Reasoning Models to Find Optimal Inference Length for Efficient Reasoning</a><br>가장 짧은 정답 길이를 보상 신호로 삼아 간결하게 추론하게 했다</li>
+<li><a href="../2504.21659/index.html">Ada-R1: Hybrid-CoT via Bi-Level Adaptive Reasoning Optimization</a><br>긴 추론과 짧은 추론을 섞은 모델이 문제에 맞게 고르게 했다</li>
+<li><a href="../2505.04881/index.html">ConCISE: Confidence-guided Compression in Step-by-step Efficient Reasoning</a><br>확신을 기준으로 불필요한 재검토를 없앤 추론 데이터를 만들었다</li>
+<li><a href="../2505.11730/index.html">Rethinking Optimal Verification Granularity for Compute-Efficient Test-Time Scaling</a><br>검증기를 얼마나 자주 부를지 조절해 정확도와 계산 효율을 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

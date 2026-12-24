@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defending Against Alignment-Breaking Attacks via Robustly Aligned LLM | personal_study</title>
+<meta name="description" content="재학습 없이 jailbreak 성공률을 10% 안팎 이하로 낮췄다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Defending Against Alignment-Breaking Attacks via Robustly Aligned LLM</h1>
+    <p class="one">재학습 없이 jailbreak 성공률을 10% 안팎 이하로 낮췄다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Bochuan Cao,</span> <span class="author">Yuanpu Cao,</span> <span class="author">Lu Lin,</span> <span class="author">Jinghui Chen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2309.14348;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>정렬된 LLM도 최적화하거나 손으로 쓴 jailbreak prompt에 쉽게 뚫린다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>RA-LLM은 이미 정렬된 LLM 위에 강건한 정렬 확인 함수를 덧붙인다. 원래 모델을 다시 학습하지 않아도 되고, 방어 효과를 이론적으로도 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="372" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>공개 LLM 실험에서 최신 적대적 prompt와 널리 쓰는 수제 jailbreak의 성공률을 100% 가까이에서 약 10% 이하로 떨어뜨렸다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2309.11489/index.html">Text2Reward: Reward Shaping with Language Models for Reinforcement Learning</a><br>말로 적은 목표에서 LLM이 조밀한 보상 코드를 자동 작성</li>
+<li><a href="../2309.12342/index.html">Cultural Alignment in Large Language Models: An Explanatory Analysis Based on Hofstede’s Cultural Dimensions</a><br>Hofstede의 문화 차원으로 LLM의 문화 정렬 정도를 측정</li>
+<li><a href="../2309.16155/index.html">The Trickle-down Impact of Reward Inconsistency on RLHF</a><br>보상 모델의 일관성 부족이 RLHF 결과까지 나빠지게 함을 확인</li>
+<li><a href="../2309.16240/index.html">Beyond Reverse KL: Generalizing Direct Preference Optimization with Diverse Divergence Constraints</a><br>DPO의 제약을 여러 발산으로 넓힌 f-DPO</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

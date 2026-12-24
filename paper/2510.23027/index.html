@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Towards Stable and Effective Reinforcement Learning for Mixture-of-Experts | personal_study</title>
+<meta name="description" content="router 값으로 importance sampling 가중치를 조정해 MoE 강화학습을 안정시켰다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Towards Stable and Effective Reinforcement Learning for Mixture-of-Experts</h1>
+    <p class="one">router 값으로 importance sampling 가중치를 조정해 MoE 강화학습을 안정시켰다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Di Zhang,</span> <span class="author">Xun Wu,</span> <span class="author">Shaohan Huang,</span> <span class="author">Lingjie Jiang,</span> <span class="author">Yaru Hao,</span> <span class="author">Li Dong,</span> <span class="author">Zewen Chi,</span> <span class="author">Zhifang Sui</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.23027;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 강화학습 연구는 대부분 dense 모델 중심이고, MoE 모델은 학습이 불안정하기 쉬운데 덜 연구됐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>과거 정책이 만든 데이터를 쓰는 off-policy RL에서는 importance sampling(IS) 가중치로 분포 차이를 보정한다. 저자들은 router logit을 보고 이 가중치의 크기를 다시 맞추는 방법을 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="901" height="725" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>gradient 분산이 줄고 발산이 완화됐다. MoE 모델의 수렴 안정성과 최종 성능이 크게 좋아졌다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.22980/index.html">How Muon’s Spectral Design Benefits Generalization: A Study on Imbalanced Data</a><br>Muon류 optimizer는 모든 주성분을 같은 속도로 배움</li>
+<li><a href="../2510.23013/index.html">MoEMeta: Mixture-of-Experts Meta Learning for Few-Shot Relational Learning</a><br>공통 지식과 과제별 문맥을 나눠 지식 그래프의 few-shot 관계 학습을 개선했다</li>
+<li><a href="../2510.23127/index.html">Lost in Tokenization: Context as the Key to Unlocking Biomolecular Understanding in Scientific LLMs</a><br>원시 서열보다 도구가 뽑은 설명이 과학 LLM에 유용</li>
+<li><a href="../2510.24273/index.html">SALS: Sparse Attention in Latent Space for KV Cache Compression</a><br>KV cache를 저차원에 압축한 채 중요 토큰만 복원</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

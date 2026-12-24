@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling Laws for Linear Complexity Language Models | personal_study</title>
+<meta name="description" content="선형 복잡도 언어 모델도 transformer처럼 scaling함을 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Scaling Laws for Linear Complexity Language Models</h1>
+    <p class="one">선형 복잡도 언어 모델도 transformer처럼 scaling함을 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xuyang Shen,</span> <span class="author">Dong Li,</span> <span class="author">Ruitao Leng,</span> <span class="author">Zhen Qin,</span> <span class="author">Weigao Sun,</span> <span class="author">Yiran Zhong</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.16690;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>계산이 선형인 언어 모델이 관심을 받지만 크기를 키웠을 때의 성질은 불확실했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>TNL, HGRN2, cosFormer2를 LLaMA와 함께 70M~7B의 6가지 크기로 300B token에 학습하고, 중간 checkpoint 1376개를 여러 과제에서 평가했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="906" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>선형 모델은 transformer와 비슷한 scaling 능력을 보였고, 언어 능력과 지식 유지는 더 뛰어났다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.16437/index.html">Theory on Mixture-of-Experts in Continual Learning</a><br>MoE가 연속 학습의 망각을 줄이는 원리를 선형 회귀로 분석</li>
+<li><a href="../2406.16554/index.html">LLaMA-MoE: Building Mixture-of-Experts from LLaMA with Continual Pre-Training</a><br>LLaMA-2 7B의 FFN을 쪼개고 이어 학습해 MoE를 만들었다</li>
+<li><a href="../2406.19223/index.html">T-FREE: Subword Tokenizer-Free Generative LLMs via Sparse Representations for Memory-Efficient Embeddings</a><br>subword 사전 없이 글자 3개 묶음의 sparse 표현으로 단어를 담았다</li>
+<li><a href="../2406.20030/index.html">LEMoE: Advanced Mixture of Experts Adaptor for Lifelong Model Editing of Large Language Models</a><br>MoE adaptor로 LLM의 지식을 계속 고쳐 나가게 했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

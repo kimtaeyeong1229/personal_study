@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HS-SFT: Hybrid Sparse Supervised Fine-tuning for Offline LLM KV Cache Eviction | personal_study</title>
+<meta name="description" content="KV cache를 고정 규칙으로 버리되 파인튜닝으로 적응시켜 긴 문맥 성능을 높였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>HS-SFT: Hybrid Sparse Supervised Fine-tuning for Offline LLM KV Cache Eviction</h1>
+    <p class="one">KV cache를 고정 규칙으로 버리되 파인튜닝으로 적응시켜 긴 문맥 성능을 높였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">EMNLP 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>긴 문맥에서는 KV cache가 계속 커져 느리고 메모리를 먹는다. 주의 점수를 보고 버리는 방식은 여러 차례 대화에서 무너질 수 있고, 고정 패턴 방식은 정확도를 잃는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>복잡한 판별 지표를 설계하는 대신 모델을 고정 패턴에 맞게 지도 파인튜닝한다. HS-SFT는 층마다 지역 창을 얼마나 줄지도 학습해, 압축이 심할 때 예산을 유리하게 배분한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="400" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 LLM과 긴 문맥 과제에서 기존 cache 제거 기법보다 크게 나았다. 필요한 학습은 8 GPU 노드 하나에서 4시간 미만이다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2026.emnlp-main.1983/index.html">First-Stage Groundwork Shapes Downstream RL Outcomes: Two-Stage Post-Training for LLM Personality Acquisition</a><br>LLM에 성격을 심을 때 RL 전 준비 단계의 방식이 결과를 가른다</li>
+<li><a href="../acl-2026.emnlp-main.2195/index.html">Differentiable Geometric Alignment for LLM Spatial Reasoning: Training-Time Symbolic Constraints, Solver-Free Inference</a><br>기하 제약을 학습 때만 걸어 추론에는 solver 없이 공간 추론을 개선했다</li>
+<li><a href="../acl-2026.emnlp-main.2297/index.html">GRADFILTERING: Uncertainty-Aware Gradient Signal-to-Noise Data Selection for Instruction Tuning</a><br>작은 대리 모델의 기울기 신호로 instruction 데이터를 골라낸다</li>
+<li><a href="../acl-2026.emnlp-main.2317/index.html">PR-LoRA: Direction-Regularized Low-Rank Adaptation for Behavioral Alignment in Large Language Models</a><br>행동 방향 벡터로 LoRA를 초기화해 적은 데이터로 행동 교정</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rethinking Gating Mechanism in Sparse MoE: Handling Arbitrary Modality Inputs with Confidence-Guided Gate | personal_study</title>
+<meta name="description" content="빠진 modality가 있어도 견디는 신뢰도 기반 MoE gate를 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Rethinking Gating Mechanism in Sparse MoE: Handling Arbitrary Modality Inputs with Confidence-Guided Gate</h1>
+    <p class="one">빠진 modality가 있어도 견디는 신뢰도 기반 MoE gate를 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Liangwei Nathan Zheng,</span> <span class="author">Wei Emma Zhang,</span> <span class="author">Mingyu Guo,</span> <span class="author">Olaf Maennel,</span> <span class="author">Weitong Chen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.19525;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>여러 종류의 입력(modality)을 쓰는 학습에서는 센서 고장 등으로 일부가 자주 빠진다. 기존 희소 MoE는 이를 잘 처리하지 못했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ConfSMoE는 빠진 입력을 전문가 의견을 반영해 두 단계로 채운다. 또 routing 점수를 softmax 대신 정답에 비춘 과제 신뢰도 점수와 연결해, 몇몇 전문가로 쏠리는 붕괴를 줄인다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="272" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>부하 균형 손실을 따로 넣지 않고도 붕괴가 완화됐다. 저자들은 실제 데이터셋 4개와 세 가지 실험 설정에서 빠진 입력에 대한 견고함을 평가했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.19105/index.html">Latent Mamba Operator for Partial Differential Equations</a><br>SSM을 결합해 편미분방정식을 푸는 신경 연산자를 만들었다</li>
+<li><a href="../2505.19227/index.html">Scaling Laws for Gradient Descent and Sign Descent for Linear Bigram Models under Zipf’s Law</a><br>Zipf 분포 데이터에서 경사하강이 느린 이유를 규모 법칙으로 분석</li>
+<li><a href="../2505.19599/index.html">Inconsistent Tokenizations Cause Language Models to be Perplexed by Japanese Grammar</a><br>일본어 문법을 모델이 헷갈리는 원인이 tokenization일 수 있음을 보였다</li>
+<li><a href="../2505.19645/index.html">MoESD: Unveil Speculative Decoding&#x27;s Potential for Accelerating Sparse MoE</a><br>중간 배치 크기에서 MoE가 추측 디코딩 덕을 더 봄</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

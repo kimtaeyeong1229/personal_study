@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expert Merging in Sparse Mixture of Experts with Nash Bargaining | personal_study</title>
+<meta name="description" content="게임 이론의 Nash bargaining으로 MoE expert를 합치는 가중치를 정했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Expert Merging in Sparse Mixture of Experts with Nash Bargaining</h1>
+    <p class="one">게임 이론의 Nash bargaining으로 MoE expert를 합치는 가중치를 정했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Dung V. Nguyen,</span> <span class="author">Anh T. Nguyen,</span> <span class="author">Minh H. Nguyen,</span> <span class="author">Luc Q. Nguyen,</span> <span class="author">Shiqi Jiang,</span> <span class="author">Ethan Fetaya,</span> <span class="author">Linh Duy Tran,</span> <span class="author">Gal Chechik</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.16138;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>sparse MoE의 expert 병합은 보통 parameter를 평균내는데, 가중치를 어떻게 줄지 원칙이 부족했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>병합을 expert들이 협력하고 경쟁하는 게임으로 다시 보고, Nash bargaining으로 균형 잡힌 가중치를 정하는 NAMEx를 만들었다. 병합을 빠르게 하는 complex momentum을 더하고 수렴을 이론으로 보였다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>언어 모델링, 텍스트와 이미지 분류, 손상 데이터 견고성에서 경쟁 방법보다 꾸준히 나았다. 14B Qwen1.5-MoE와 16B DeepSeek-MoE에서도 효과가 있었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.14826/index.html">To Infinity and Beyond: Tool-Use Unlocks Length Generalization in State Space Models</a><br>SSM도 외부 도구를 쓰면 더 긴 문제까지 일반화할 수 있음을 보였다</li>
+<li><a href="../2510.16096/index.html">Facts in Stats: Impacts of Pretraining Diversity on Language Model Generalization</a><br>학습 문맥의 다양성이 사실 일반화에 주는 영향을 분해</li>
+<li><a href="../2510.16743/index.html">Zero-Shot Performance Prediction for Probabilistic Scaling Laws</a><br>Gaussian Process로 학습 곡선을 미리 예측해 scaling law를 싸게 만들었다</li>
+<li><a href="../2510.16981/index.html">MuonBP: Faster Muon via Block-Periodic Orthogonalization</a><br>Muon의 직교화를 장치별로 하고 가끔만 전체로 해 가속</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

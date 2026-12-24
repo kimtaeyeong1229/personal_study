@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PriorVLA: Prior-Preserving Adaptation for Vision-Language-Action Models | personal_study</title>
+<meta name="description" content="사전학습 지식은 얼려 두고 옆에서 새 과제를 배우는 PriorVLA">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>PriorVLA: Prior-Preserving Adaptation for Vision-Language-Action Models</h1>
+    <p class="one">사전학습 지식은 얼려 두고 옆에서 새 과제를 배우는 PriorVLA</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xinyu Guo,</span> <span class="author">Bin Xie,</span> <span class="author">Wei Chai,</span> <span class="author">Xianchi Deng,</span> <span class="author">Tiancai Wang,</span> <span class="author">Zhengxing Wu,</span> <span class="author">Xingyu Chen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.10925;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>VLA 모델을 새 과제에 맞출 때 전체를 미세조정하면, 사전학습에서 얻은 넓은 지식이 좁은 학습 데이터 패턴 쪽으로 밀릴 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>동결한 Prior Expert를 읽기 전용 지식원으로 두고 Adaptation Expert만 특화시킨다. Expert Queries가 장면 지식과 동작 지식을 뽑아 넣어 준다. 갱신하는 파라미터는 전체 미세조정의 25%다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="677" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>RoboTwin 2.0-Hard에서 pi0.5보다 11점 높고 LIBERO 평균 99.1%였다. 실제 과제에서 과제당 시범 10개만으로 분포 안 48%, 분포 밖 32%를 내 pi0.5를 24점, 22점 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.10426/index.html">CoWorld-VLA: Thinking in a Multi-Expert World Model for Autonomous Driving</a><br>여러 전문가 지식을 잠재 토큰에 담아 주행 계획에 쓰는 CoWorld-VLA</li>
+<li><a href="../2605.10819/index.html">ALAM: Algebraically Consistent Latent Action Model for Vision-Language-Action Models</a><br>영상의 시간 관계가 더하고 되돌릴 수 있게 맞아떨어지는 latent action을 배웠다</li>
+<li><a href="../2605.11564/index.html">RIO: Flexible Real-time Robot I/O for Cross-Embodiment Robot Learning</a><br>로봇이 달라도 같은 코드로 조작과 배포를 하는 RIO</li>
+<li><a href="../2605.11809/index.html">Beyond World-Frame Action Heads: Motion-Centric Action Frames for Vision-Language-Action Models</a><br>움직임에 맞춘 좌표계에서 행동을 예측하는 VLA action head</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

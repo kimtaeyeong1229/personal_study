@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Improving Robust Preference Optimization | personal_study</title>
+<meta name="description" content="답을 스스로 고치는 법까지 함께 배우는 SRPO">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Self-Improving Robust Preference Optimization</h1>
+    <p class="one">답을 스스로 고치는 법까지 함께 배우는 SRPO</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Eugene Choi,</span> <span class="author">Arash Ahmadian,</span> <span class="author">Matthieu Geist,</span> <span class="author">Oilvier Pietquin,</span> <span class="author">Mohammad Gheshlaghi Azar</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.01660;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>RLHF 모델은 학습 때는 실수에서 배우지만 추론 때 스스로 고치는 장치가 없고, 최적 해가 과제에 크게 좌우돼 새 과제로 일반화하기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>선호 학습을 자기 개선 과정으로 보고, 답을 고치는 정책과 답을 만드는 정책을 서로 맞서게 함께 최적화한다. 이 목표를 일반 지도 학습으로 풀 수 있는 오프라인 손실로 바꿨다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="544" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>XSum에서 5번 고치면 DPO를 15% 앞서 사람 글 상대 승률 90%였다. Arena-Hard에서는 DPO와 IPO를 앞서 Llama-3.1-8B-Instruct 상대 승률 56%에 이르렀다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.00800/index.html">MagR: Weight Magnitude Reduction for Enhancing Post-Training Quantization</a><br>가중치의 최대 크기를 미리 줄여 양자화를 돕는 MagR</li>
+<li><a href="../2406.00832/index.html">BoNBoN Alignment for Large Language Models and the Sweetness of Best-of-n Sampling</a><br>Best-of-n의 분포를 흉내 내도록 미세조정하는 BoNBoN</li>
+<li><a href="../2406.02301/index.html">mCoT: Multilingual Instruction Tuning for Reasoning Consistency in Language Models</a><br>11개 언어의 수학 추론 데이터로 언어 간 일관성을 높인 mCoT</li>
+<li><a href="../2406.02764/index.html">Adaptive Preference Scaling for Reinforcement Learning with Human Feedback</a><br>선호의 세기에 맞춰 쌍마다 손실의 배율을 조절</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

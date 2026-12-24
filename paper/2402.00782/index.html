@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dense Reward for Free in Reinforcement Learning from Human Feedback | personal_study</title>
+<meta name="description" content="reward model의 attention으로 보상을 토큰마다 나눠 줬다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Dense Reward for Free in Reinforcement Learning from Human Feedback</h1>
+    <p class="one">reward model의 attention으로 보상을 토큰마다 나눠 줬다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Alex J. Chan,</span> <span class="author">Hao Sun,</span> <span class="author">Samuel Holt,</span> <span class="author">Mihaela van der Schaar</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2402.00782;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM은 토큰을 수없이 고르는데 RLHF에서는 답이 끝난 뒤 점수 하나만 받는다. 이렇게 드문 보상은 최적화하기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>reward model 안에는 점수 외에도 토큰별 attention 정보가 있다. 이 가중치로 전체 보상을 답의 토큰에 나눠 준다. 추가 계산이나 모델이 필요 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="783" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>potential 기반 reward shaping과 같아 최적 정책이 변하지 않음을 보였다. 학습이 안정되고 빨라졌으며, 경우에 따라 더 좋은 해에 닿았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2402.00530/index.html">Superfiltering: Weak-to-Strong Data Filtering for Fast Instruction-Tuning</a><br>작은 모델로 고른 데이터로 큰 모델을 학습해도 더 좋았다</li>
+<li><a href="../2402.00658/index.html">Learning Planning-based Reasoning by Trajectories Collection and Process Reward Synthesizing</a><br>풀이 궤적에 합성 점수를 매겨 DPO로 계획형 추론을 가르쳤다</li>
+<li><a href="../2402.00856/index.html">Towards Efficient Exact Optimization of Language Model Alignment</a><br>RL의 복잡함 없이 정렬 목표를 정확히 최적화하는 EXO</li>
+<li><a href="../2402.01109/index.html">Vaccine: Perturbation-aware Alignment for Large Language Models against Harmful Fine-tuning Attack</a><br>정렬할 때 교란을 미리 넣어 유해 fine-tuning에 버티게 했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

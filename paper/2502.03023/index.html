@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parametric Scaling Law of Tuning Bias in Conformal Prediction | personal_study</title>
+<meta name="description" content="conformal prediction에서 튜닝 데이터 재사용이 만드는 편향을 분석했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Parametric Scaling Law of Tuning Bias in Conformal Prediction</h1>
+    <p class="one">conformal prediction에서 튜닝 데이터 재사용이 만드는 편향을 분석했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hao Zeng,</span> <span class="author">Kangdao Liu,</span> <span class="author">Bingyi Jing,</span> <span class="author">Hongxin Wei</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.03023;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>conformal prediction은 정답을 일정 확률로 포함하는 예측 집합을 만든다. 원칙대로면 파라미터 튜닝용 데이터를 따로 둬야 하는데, 이를 어기면 보장이 얼마나 깨지는지 분명하지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>같은 데이터를 튜닝과 보정에 함께 쓸 때 생기는 포함률 차이를 튜닝 편향이라 부르고 실험으로 측정했다. 이어 이 편향의 상한을 수학적으로 증명했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="739" height="772" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>단순한 파라미터 튜닝에서는 편향이 무시할 만했다. 편향은 튜닝할 파라미터 공간이 복잡할수록 커지고 보정 데이터가 많을수록 작아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.02631/index.html">ParetoQ: Improving Scaling Laws in Extremely Low-bit LLM Quantization</a><br>1~4 비트 양자화를 한 틀에서 비교해 저비트 LLM의 절충점을 찾았다</li>
+<li><a href="../2502.03009/index.html">Scaling Laws for Upcycling Mixture-of-Experts Language Models</a><br>작은 모델을 MoE로 키우는 upcycling의 scaling law를 찾았다</li>
+<li><a href="../2502.03044/index.html">RepLoRA: Reparameterizing Low-rank Adaptation via the Perspective of Mixture of Experts</a><br>LoRA 행렬을 작은 MLP로 다시 매개변수화해 데이터 효율을 높였다</li>
+<li><a href="../2502.04066/index.html">Beyond Scaling: Measuring and Predicting the Upper Bound of Knowledge Retention in Language Model Pre-Training</a><br>학습 전에 언어 모델이 지식을 얼마나 기억할지 예측하는 지표를 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

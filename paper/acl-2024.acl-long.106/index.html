@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoRAMoE: Alleviating World Knowledge Forgetting in Large Language Models via MoE-Style Plugin | personal_study</title>
+<meta name="description" content="LoRA 여러 개를 router로 묶어 파인튜닝 때 세상 지식을 잊는 문제를 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>LoRAMoE: Alleviating World Knowledge Forgetting in Large Language Models via MoE-Style Plugin</h1>
+    <p class="one">LoRA 여러 개를 router로 묶어 파인튜닝 때 세상 지식을 잊는 문제를 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">ACL 2024;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>지시 데이터를 크게 늘려 파인튜닝하면 과제 성능은 오르지만 LLM이 원래 갖고 있던 세상 지식이 훼손될 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>LoRAMoE는 본체를 얼리고 작은 LoRA adapter 여러 개를 MoE처럼 router로 섞는다. 그중 일부는 원래 지식을 활용해 과제를 풀도록 강제한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="693" height="764" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>지시 데이터가 늘수록 과제 성능은 크게 좋아지면서 저장된 세상 지식은 유지됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2023.emnlp-main.583/index.html">On the Benefits of Learning to Route in Mixture-of-Experts Models</a><br>MoE의 router가 똑똑하게 나눠 주는 것 자체가 이득임을 보였다</li>
+<li><a href="../acl-2023.emnlp-main.91/index.html">Transcending Scaling Laws with 0.1% Extra Compute</a><br>학습이 끝난 LLM을 다른 목표로 조금 더 학습해 확장 곡선을 끌어올렸다</li>
+<li><a href="../acl-2024.acl-long.385/index.html">Dialogue Summarization with Mixture of Experts based on Large Language Models</a><br>역할별로 전문가를 고르고 결과를 합치는 LLM 방식으로 대화를 요약했다</li>
+<li><a href="../acl-2024.acl-long.696/index.html">Harder Task Needs More Experts: Dynamic Routing in MoE Models</a><br>입력이 어려울수록 전문가를 더 많이 켜는 MoE routing을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

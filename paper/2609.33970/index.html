@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the Token Value Inequality in Efficient Reasoning | personal_study</title>
+<meta name="description" content="토큰의 log probability로 핵심 토큰을 가려 76%를 아꼈다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>On the Token Value Inequality in Efficient Reasoning</h1>
+    <p class="one">토큰의 log probability로 핵심 토큰을 가려 76%를 아꼈다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Runjia Zeng,</span> <span class="author">Hang Hua,</span> <span class="author">Yiyang Liu,</span> <span class="author">Zhiqiang Tao,</span> <span class="author">Ruixiang Tang,</span> <span class="author">Qifan Wang,</span> <span class="author">Cheng Han,</span> <span class="author">Dongfang Liu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.33970;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>chain-of-thought는 성능을 높이지만 토큰을 많이 쓴다. 풀이 속 모든 토큰이 똑같이 값진지는 분명하지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>정규화한 log probability(그 토큰에 모델이 준 확률)로 구조와 결정을 담은 핵심 토큰과 확신 낮은 군더더기를 구별할 수 있었다. TokenProbe는 이 신호를 써서 GRPO 강화학습으로 중복 토큰만 골라 압축한다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>추론 품질을 지키면서 기준 대비 토큰 사용을 76% 줄였고, 같은 길이 예산에서는 Gemini-3.1-Pro 같은 강한 모델을 앞서기도 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2608.26141/index.html">AdaThinking-E: One-Token Entropy Regulation for Adaptive Thinking</a><br>결정 token의 entropy를 보상에 써서 언제 생각할지 스스로 배우게 했다</li>
+<li><a href="../2608.29835/index.html">EVAR: Evidence-Validated Hypothesis Admission for Budget-Aware Narrative Reasoning</a><br>근거가 확인된 가설만 받아들이며 긴 이야기를 추론한다</li>
+<li><a href="../2609.34181/index.html">Efficient Reasoning via Constrained Optimization in Latent Space</a><br>벗어난 내부 상태를 효율적 영역으로 당겨 추론을 줄였다</li>
+<li><a href="../2611.10822/index.html">Learning When to Think: Adaptive Internal Computation for Reinforcement Learning</a><br>결정마다 얼마나 더 계산할지 스스로 정하는 강화학습 정책</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

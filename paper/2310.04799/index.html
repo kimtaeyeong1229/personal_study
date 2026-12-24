@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat Vector: A Simple Approach to Equip LLMs with Instruction Following and Model Alignment in New Languages | personal_study</title>
+<meta name="description" content="chat 모델과 base 모델의 차이를 더해 새 언어의 대화 능력을 붙였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Chat Vector: A Simple Approach to Equip LLMs with Instruction Following and Model Alignment in New Languages</h1>
+    <p class="one">chat 모델과 base 모델의 차이를 더해 새 언어의 대화 능력을 붙였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Shih-Cheng Huang,</span> <span class="author">Pin-Zu Li,</span> <span class="author">Yu-Chi Hsu,</span> <span class="author">Kuang-Ming Chen,</span> <span class="author">Yu Tung Lin,</span> <span class="author">Shih-Kai Hsiao,</span> <span class="author">Richard Tzong-Han Tsai,</span> <span class="author">Hung-yi Lee</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2310.04799;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>공개 LLM의 능력은 데이터 제약 때문에 대부분 영어에 쏠려 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>chat 모델(예: LLaMA2-chat)의 가중치에서 base 모델 가중치를 뺀 것을 chat vector라 한다. 새 언어로 추가 사전학습한 모델에 이 벡터를 더하기만 하면, 추가 학습 없이 대화 능력이 생긴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="712" height="921" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>지시 따르기, 유해성 줄이기, 여러 턴 대화에서 효과가 좋았고, 여러 언어와 base 모델로도 확장됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2310.03013/index.html">SemiReward: A General Reward Model for Semi-supervised Learning</a><br>보상 점수를 예측해 좋은 pseudo label만 고르는 SemiReward</li>
+<li><a href="../2310.04373/index.html">Confronting Reward Model Overoptimization with Constrained RLHF</a><br>여러 reward model이 각자 믿을 만한 범위를 넘지 않게 제약했다</li>
+<li><a href="../2310.05492/index.html">How Abilities in Large Language Models are Affected by Supervised Fine-tuning Data Composition</a><br>수학, 코드, 일반 능력 데이터를 섞어 미세조정할 때 생기는 일 분석</li>
+<li><a href="../2310.05910/index.html">SALMON: Self-Alignment with Instructable Reward Models</a><br>원칙을 바꾸면 채점 기준이 바뀌는 보상 모델로 LLM 정렬</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta-memorization and memorization scaling laws in transformers | personal_study</title>
+<meta name="description" content="큰 Transformer가 더 빨리 외우는 이유를 암기하는 법의 학습에서 찾았다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Meta-memorization and memorization scaling laws in transformers</h1>
+    <p class="one">큰 Transformer가 더 빨리 외우는 이유를 암기하는 법의 학습에서 찾았다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Alex Nguyen,</span> <span class="author">Kenneth A. Norman,</span> <span class="author">Gautam Reddy</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.01564;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>큰 모델은 더 많이 외울 뿐 아니라 더 적은 반복으로 외운다. 직관과 어긋나는 현상이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>의미가 전혀 없는 무작위 이진 서열로 Transformer를 학습해 두 암기 scaling law를 재현하고, 내부 attention head와 단순화한 연상 기억 모형으로 원인을 살폈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="772" height="579" loading="lazy" alt="Fig. 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Fig. 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>많은 서열을 외운 모델은 새 서열을 더 빨리 외우게 됐고(meta-memorization), 1층 모델도 100bit 서열을 몇 번 만에 외웠다. 위치와 무관한 정보를 MLP에 넘기는 attention 구조가 일부 원인이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.30206/index.html">MoEZip: Routing-Aware KV Cache Compression for Sparse Mixture-of-Experts LLMs</a><br>expert 선택이 바뀌지 않도록 KV cache를 골라 버렸다</li>
+<li><a href="../2610.38981/index.html">Why Speculative Decoding Works Better Than Predicted on Sparse MoE Models</a><br>MoE에서 speculative decoding이 예상보다 잘 되는 이유를 분석했다</li>
+<li><a href="../2611.06057/index.html">vExpert: Virtualizing Expert Storage for Adaptive Load Balancing in Distributed MoE Inference</a><br>DRAM에 expert 전체를 두고 GPU에 실시간 배치해 부하를 맞췄다</li>
+<li><a href="../2611.08303/index.html">First-Token Attraction in Mamba Dynamics</a><br>깊은 Mamba에서 첫 토큰이 다른 토큰을 끌어당김을 증명했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

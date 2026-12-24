@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Towards Steering without Sacrifice: Principled Training of Steering Vectors for Prompt-only Interventions | personal_study</title>
+<meta name="description" content="프롬프트 토큰 몇 개에만 적용하는 조향 벡터를 학습했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Towards Steering without Sacrifice: Principled Training of Steering Vectors for Prompt-only Interventions</h1>
+    <p class="one">프롬프트 토큰 몇 개에만 적용하는 조향 벡터를 학습했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuntai Bao,</span> <span class="author">Qinfeng Li,</span> <span class="author">Xinyan Yu,</span> <span class="author">Ge Su,</span> <span class="author">Wenqi Zhang,</span> <span class="author">Liu Yan,</span> <span class="author">Haiqin Weng,</span> <span class="author">Jianwei Yin</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.05983;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>미세조정한 조향 벡터는 효과가 좋지만 벡터마다 세기를 골라야 한다. 전체 문장에 적용하면 개입이 지나쳐 글 품질도 떨어지기 쉽다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>세기와 방향을 함께 학습해 나중에 고를 필요를 없앴고, 세기의 초기값과 학습률을 적당히 크게 잡아야 안정적임을 확인했다. PrOSV는 프롬프트의 일부 토큰에만 개입한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="310" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>함께 학습한 PrOSV는 AxBench에서 전체 문장 벡터를 앞섰고, 일반 성능과 공격에 대한 견고함의 균형도 더 좋았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.03907/index.html">Steer Like the LLM: Activation Steering that Mimics Prompting</a><br>프롬프트가 하는 개입을 흉내 내도록 조향 계수를 학습했다</li>
+<li><a href="../2605.05892/index.html">Beyond Steering Vector: Flow-based Activation Steering for Inference-Time Intervention</a><br>고정 벡터 대신 흐름을 학습해 활성값을 옮기는 FLAS를 제안했다</li>
+<li><a href="../2605.06342/index.html">Don&#x27;t Lose Focus: Activation Steering via Key-Orthogonal Projections</a><br>중요한 토큰에 가는 attention을 지키며 조향한다</li>
+<li><a href="../2605.06458/index.html">Invariant Features in Language Models: Geometric Characterization and Model Attribution</a><br>바꿔 말해도 변하지 않는 의미 표현의 기하 구조를 분석했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

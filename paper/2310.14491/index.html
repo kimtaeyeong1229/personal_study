@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Towards a Mechanistic Interpretation of Multi-Step Reasoning Capabilities of Language Models | personal_study</title>
+<meta name="description" content="모델의 attention에서 다단계 추론 트리를 되살려 봤다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Towards a Mechanistic Interpretation of Multi-Step Reasoning Capabilities of Language Models</h1>
+    <p class="one">모델의 attention에서 다단계 추론 트리를 되살려 봤다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yifan Hou,</span> <span class="author">Jiaoda Li,</span> <span class="author">Yu Fei,</span> <span class="author">Alessandro Stolfo,</span> <span class="author">Wangchunshu Zhou,</span> <span class="author">Guangtao Zeng,</span> <span class="author">Antoine Bosselut,</span> <span class="author">Mrinmaya Sachan</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2310.14491;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어모델이 여러 단계 추론을 잘하지만, 실제로 단계를 밟는지 사전학습 때 외운 답을 꺼내는지는 분명하지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>모델 안에 올바른 추론 과정을 닮은 트리가 들어 있다고 가정했다. MechanisticProbe는 attention 패턴에서 이 트리를 복원하는 probe(내부 정보를 읽는 도구)다. GPT-2는 k번째 작은 수 찾기로, LLaMA는 ProofWriter와 ARC로 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="459" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>대부분의 예에서 attention으로부터 추론 트리 정보를 읽어 냈다. 저자들은 많은 경우 모델이 실제로 다단계 추론을 한다고 해석했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2308.04428/index.html">Sample-Efficient Linear Representation Learning from Non-IID Non-Isotropic Data</a><br>편향을 없애고 feature를 정규화해 고르지 않은 데이터에서도 표현을 잘 배웠다</li>
+<li><a href="../2308.13198/index.html">Journey to the Center of the Knowledge Neurons: Discoveries of Language-Independent Knowledge Neurons and Degenerate Knowledge Neurons</a><br>다국어 모델에서 언어와 무관한 지식 neuron을 찾았다</li>
+<li><a href="../2311.17030/index.html">Is This the Subspace You Are Looking for? An Interpretability Illusion for Subspace Activation Patching</a><br>subspace activation patching이 해석을 착각하게 만들 수 있음을 보였다</li>
+<li><a href="../2401.02602/index.html">Neural Causal Abstractions</a><br>변수를 묶어 추상화한 인과 모델을 신경망으로 학습한다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

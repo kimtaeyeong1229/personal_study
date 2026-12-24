@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RQ-MoE: Residual Quantization via Mixture of Experts for Efficient Input-Dependent Vector Compression | personal_study</title>
+<meta name="description" content="입력마다 codebook을 바꾸면서 디코딩은 병렬로 하는 벡터 양자화를 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>RQ-MoE: Residual Quantization via Mixture of Experts for Efficient Input-Dependent Vector Compression</h1>
+    <p class="one">입력마다 codebook을 바꾸면서 디코딩은 병렬로 하는 벡터 양자화를 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhengjia Zhong,</span> <span class="author">Shuyan Ke,</span> <span class="author">Zaizhou Lin,</span> <span class="author">Jiaqi Song,</span> <span class="author">Hongyi Lan,</span> <span class="author">Hui Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.14359;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>벡터 양자화는 embedding을 codebook의 번호로 압축한다. 고정 codebook은 표현력이 부족하고, 입력에 맞춰 바꾸는 QINCo 같은 방법은 순서대로 풀어야 해서 디코딩이 느리다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>RQ-MoE는 두 단계 MoE로 입력에 맞는 codebook을 만든다. codebook을 정하는 흐름과 실제 양자화 흐름을 분리해 디코딩을 병렬로 할 수 있게 했다. 기존 residual quantization과 QINCo가 특수한 경우임도 보였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="735" height="693" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>복원과 검색에서 최고 수준이거나 비슷했고, 이전 벡터 양자화 방법보다 디코딩이 6~14배 빨랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.14200/index.html">How to Scale Mixture-of-Experts: From muP to the Maximally Scale-Stable Parameterization</a><br>MoE를 키워도 안정적인 학습률과 초기화 배율 규칙</li>
+<li><a href="../2605.14289/index.html">MetaMoE: Diversity-Aware Proxy Selection for Privacy-Preserving Mixture-of-Experts Unification</a><br>공개 데이터를 대신 써서 따로 학습한 expert들을 하나의 MoE로 합쳤다</li>
+<li><a href="../2605.15403/index.html">$\phi$-Balancing for Mixture-of-Experts Training</a><br>expert를 고르게 쓰도록 하는 부하 분산을 원리에서 다시 설계했다</li>
+<li><a href="../2605.16508/index.html">The Scaling Laws of Skills in LLM Agent Systems</a><br>LLM agent의 skill 수가 늘 때 성능이 변하는 법칙을 찾았다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drop-Upcycling: Training Sparse Mixture of Experts with Partial Re-initialization | personal_study</title>
+<meta name="description" content="upcycling할 때 가중치 일부를 다시 초기화해 MoE의 장기 성능을 높였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Drop-Upcycling: Training Sparse Mixture of Experts with Partial Re-initialization</h1>
+    <p class="one">upcycling할 때 가중치 일부를 다시 초기화해 MoE의 장기 성능을 높였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Taishi Nakamura,</span> <span class="author">Takuya Akiba,</span> <span class="author">Kazuki Fujii,</span> <span class="author">Yusuke Oda,</span> <span class="author">Rio Yokota,</span> <span class="author">Jun Suzuki</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.19261;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>학습된 밀집 모델로 MoE를 시작하는 upcycling은 초반에는 유리하다. 하지만 학습 속도가 처음부터 학습한 것보다 느려 길게 보면 성능이 떨어진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Drop-Upcycling은 밀집 모델의 지식을 물려받되, 일부 가중치는 통계에 맞춰 새로 초기화한다. 전문가들이 서로 다른 일을 맡도록 유도하는 것이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="401" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>수천억 token 이상 학습하면 기존 MoE 구성법을 크게 앞섰다. 활성 파라미터 59억 MoE가 학습 FLOPs 약 1/4로 130억 밀집 모델과 비슷한 성능을 냈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.18137/index.html">SpargeAttention: Accurate and Training-free Sparse Attention Accelerating Any Model Inference</a><br>학습 없이 어떤 모델에도 쓰는 희소, 양자화 attention을 만들었다</li>
+<li><a href="../2502.19002/index.html">The Sharpness Disparity Principle in Transformers for Accelerating Language Model Pre-Training</a><br>Transformer 블록별 뾰족함에 맞춘 learning rate로 사전학습을 앞당겼다</li>
+<li><a href="../2502.19363/index.html">DataMan: Data Manager for Pre-training Large Language Models</a><br>LLM이 정한 품질 기준으로 사전학습 데이터를 고르는 모델</li>
+<li><a href="../2502.20766/index.html">FlexPrefill: A Context-Aware Sparse Attention Mechanism for Efficient Long-Sequence Inference</a><br>입력과 head마다 희소 attention 패턴을 바꿔 긴 입력을 가속</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

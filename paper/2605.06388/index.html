@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reconstruction or Semantics? What Makes a Latent Space Useful for Robotic World Models | personal_study</title>
+<meta name="description" content="로봇 world model의 잠재 공간은 의미형 encoder가 유리했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Reconstruction or Semantics? What Makes a Latent Space Useful for Robotic World Models</h1>
+    <p class="one">로봇 world model의 잠재 공간은 의미형 encoder가 유리했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Nilaksh,</span> <span class="author">Saurav Jha,</span> <span class="author">Artem Zholus,</span> <span class="author">Sarath Chandar</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.06388;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>영상 확산 world model로 로봇 정책을 평가할 때 잠재 공간 선택이 중요하다. 보통은 화소 복원용으로 학습한 VAE를 쓴다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>복원형과 의미형 encoder 6종으로 BridgeV2에서 같은 절차로 world model을 학습했다. 화질, 계획과 정책 성능, 표현 품질의 세 축으로 평가했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="528" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>화질만으로는 모델을 고를 수 없었다. VAE와 Cosmos는 화소 점수가 높았지만, 나머지 축에서는 V-JEPA 2.1, Web-DINO, SigLIP 2가 대체로 앞섰고 정책에서는 V-JEPA 2.1이 가장 강했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.01194/index.html">VLA-ATTC: Adaptive Test-Time Compute for VLA Models with Relative Action Critic Model</a><br>어려울 때만 여러 후보를 비교해 고르는 VLA-ATTC</li>
+<li><a href="../2605.03821/index.html">RoboAlign-R1: Distilled Multimodal Reward Alignment for Robot Video World Models</a><br>로봇에 중요한 기준으로 채점하는 보상으로 영상 world model을 다듬었다</li>
+<li><a href="../2605.07308/index.html">AT-VLA: Adaptive Tactile Injection for Enhanced Feedback Reaction in Vision-Language-Action Models</a><br>필요한 순간에만 촉각을 넣고 빠른 촉각 경로를 둔 VLA를 만들었다</li>
+<li><a href="../2605.08434/index.html">Failing Forward: Adaptive Failure-Informed Learning for Vision-Language-Action Models</a><br>실패 궤적을 피해야 할 방향으로 쓰는 VLA 학습 AFIL</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

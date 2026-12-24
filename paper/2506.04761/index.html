@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log-Linear Attention | personal_study</title>
+<meta name="description" content="숨은 상태를 길이의 로그만큼 늘리는 log-linear attention을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Log-Linear Attention</h1>
+    <p class="one">숨은 상태를 길이의 로그만큼 늘리는 log-linear attention을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Han Guo,</span> <span class="author">Songlin Yang,</span> <span class="author">Tarushii Goel,</span> <span class="author">Eric P. Xing,</span> <span class="author">Tri Dao,</span> <span class="author">Yoon Kim</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.04761;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>attention은 계산과 메모리가 많이 든다. linear attention과 state space model은 빠르지만 결국 RNN이라 고정 크기 상태에 문맥을 담는 한계가 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>고정 상태 하나 대신 길이가 늘면 로그 속도로 늘어나는 여러 상태를 둔다. 특정 증가 방식에서는 행렬 곱 위주로 병렬 계산할 수 있다. Mamba-2와 Gated DeltaNet에 적용했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="544" height="644" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>저자들은 두 모델의 log-linear 변형이 원래의 선형 시간 버전과 비교해 좋은 성능을 보였다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.01863/index.html">Unified Scaling Laws for Compressed Representations</a><br>여러 압축 형식의 성능을 함께 예측하는 scaling law를 세웠다</li>
+<li><a href="../2506.04667/index.html">FlashMoE: Fast Distributed MoE in a Single Kernel</a><br>MoE의 계산과 GPU 간 통신을 커널 하나에 합쳐 가속</li>
+<li><a href="../2506.05065/index.html">UnHiPPO: Uncertainty-aware Initialization for State Space Models</a><br>측정 노이즈를 고려한 state space model 초기화를 만들었다</li>
+<li><a href="../2506.05289/index.html">Towards Sequence Modeling Alignment between Tokenizer and Autoregressive Model</a><br>생성 모델의 방향에 맞춘 이미지 tokenizer로 화질을 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

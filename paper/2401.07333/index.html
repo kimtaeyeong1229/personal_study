@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELLA-V: Stable Neural Codec Language Modeling with Alignment-Guided Sequence Reordering | personal_study</title>
+<meta name="description" content="음소 토큰을 음향 토큰 앞에 섞어 음성 합성을 안정시켰다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>ELLA-V: Stable Neural Codec Language Modeling with Alignment-Guided Sequence Reordering</h1>
+    <p class="one">음소 토큰을 음향 토큰 앞에 섞어 음성 합성을 안정시켰다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yakun Song,</span> <span class="author">Zhuo Chen,</span> <span class="author">Xiaofei Wang,</span> <span class="author">Ziyang Ma,</span> <span class="author">Xie Chen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2401.07333;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>VALL-E 같은 언어 모델 방식 음성 합성은 말을 반복하거나 순서를 바꾸거나 빠뜨렸고, 끝없이 침묵을 만들기도 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ELLA-V는 음향 토큰과 음소(말소리의 최소 단위) 토큰을 번갈아 배열하되, 음소 토큰이 해당 음향보다 먼저 나오게 한다. 음소 단위로 세밀하게 조절할 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="652" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>VALL-E보다 정확했고, greedy와 sampling 디코딩 모두에서 결과가 더 안정적이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2401.06838/index.html">MAPO: Advancing Multilingual Reasoning through Multilingual-Alignment-as-Preference Optimization</a><br>영어 추론과 답이 일치하는 쪽을 선호로 삼아 다국어 추론을 개선</li>
+<li><a href="../2401.07037/index.html">XCOT: Cross-lingual Instruction Tuning for Cross-lingual Chain-of-Thought Reasoning</a><br>자원 많은 언어의 추론을 적은 언어로 옮기는 xCoT</li>
+<li><a href="../2401.08417/index.html">Contrastive Preference Optimization: Pushing the Boundaries of LLM Performance in Machine Translation</a><br>그럭저럭한 번역을 피하도록 학습해 GPT-4 수준에 닿았다</li>
+<li><a href="../2401.12187/index.html">WARM: On the Benefits of Weight Averaged Reward Models</a><br>reward model 여러 개의 가중치를 평균 내 reward hacking을 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

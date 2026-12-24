@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infinity-MoE: Generalizing Mixture of Experts to Infinite Experts | personal_study</title>
+<meta name="description" content="전문가를 연속 공간에서 뽑아 사실상 무한한 전문가를 쓰는 MoE를 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Infinity-MoE: Generalizing Mixture of Experts to Infinite Experts</h1>
+    <p class="one">전문가를 연속 공간에서 뽑아 사실상 무한한 전문가를 쓰는 MoE를 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">EACL 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>기존 MoE는 전문가를 각각 독립으로 두기 때문에 수를 늘리면 하나하나를 제대로 학습시키기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Infinity-MoE는 큰 FFN 하나를 두고, 토큰마다 뽑은 연속 값에 따라 파라미터 일부를 골라 쓴다. 추론 때 뽑는 전문가 수를 바꿔 정확도와 속도를 조절한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="467" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>활성 129M, 전체 186M인 GPT-2 Small 기반 모델이 350M의 GPT-2 Medium과 비슷했다. 정확도는 기존 MoE보다 최대 2.5% 높았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2026.eacl-long.55/index.html">Lexical Popularity: Quantifying the Impact of Pre-training for LLM Performance</a><br>시험 문장이 사전학습 어휘와 겹치는 정도가 LLM 성능과 관련 있음을 봤다</li>
+<li><a href="../acl-2026.eacl-short.22/index.html">Morpheme Matters: Morpheme-Based Subword Tokenization for Korean Language Models</a><br>어절 안팎을 형태소에 맞춰 나누는 tokenizer로 한국어 모델을 학습했다</li>
+<li><a href="../acl-2026.emnlp-main.1099/index.html">Small Models, Fewer Heads, More Forgetting: Sparse Attention Fine-Tuning for SLM Continual Learning</a><br>중요하고 충돌이 적은 attention head만 갱신해 작은 모델의 망각을 줄였다</li>
+<li><a href="../acl-2026.emnlp-main.1206/index.html">Complexity-Aware Routing: Detecting and Allocating Dynamic Compute for Efficient Mixture-of-Experts Large Language Models</a><br>토큰의 복잡도를 추정해 MoE에서 켜는 전문가 수를 조절했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

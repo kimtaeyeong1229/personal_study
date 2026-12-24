@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracing Persona Vectors Through LLM Pretraining | personal_study</title>
+<meta name="description" content="persona vector가 pretraining 아주 초기에 생긴다는 것을 확인했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Tracing Persona Vectors Through LLM Pretraining</h1>
+    <p class="one">persona vector가 pretraining 아주 초기에 생긴다는 것을 확인했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Viktor Moskvoretskii,</span> <span class="author">Dominik Glandorf,</span> <span class="author">Jorge Medina Moreira,</span> <span class="author">Tanja Käser,</span> <span class="author">Robert West</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.13329;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사악함이나 아첨 같은 성향은 모델 내부의 한 방향(persona vector)으로 나타나 점검과 조종에 쓰인다. 하지만 이 표현이 학습 중 언제 어떻게 생기는지는 몰랐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>OLMo-3-7B의 pretraining 과정을 따라가며 persona vector를 뽑았다. 뽑는 방식도 여러 가지로 비교하고 Apertus-8B에서 다시 확인했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="718" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>pretraining의 0.22% 지점에 이미 벡터가 생겼고, 이는 post-training을 마친 모델을 조종하는 데도 통했다. 이후에도 모양과 의미는 계속 다듬어졌고, Apertus-8B에서도 비슷한 경향이 나타났다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.12049/index.html">Scaling Laws and Tradeoffs in Recurrent Networks of Expressive Neurons</a><br>뉴런 수, 뉴런 복잡도, 연결 수의 배분에는 최적점이 있음</li>
+<li><a href="../2605.12476/index.html">Routers Learn the Geometry of Their Experts: Geometric Coupling in Sparse Mixture-of-Experts</a><br>MoE 라우터는 자기 전문가의 방향을 닮아 감</li>
+<li><a href="../2605.14200/index.html">How to Scale Mixture-of-Experts: From muP to the Maximally Scale-Stable Parameterization</a><br>MoE를 키워도 안정적인 학습률과 초기화 배율 규칙</li>
+<li><a href="../2605.14289/index.html">MetaMoE: Diversity-Aware Proxy Selection for Privacy-Preserving Mixture-of-Experts Unification</a><br>공개 데이터를 대신 써서 따로 학습한 expert들을 하나의 MoE로 합쳤다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

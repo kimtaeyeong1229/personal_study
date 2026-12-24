@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compute Optimal Inference and Provable Amortisation Gap in Sparse Autoencoders | personal_study</title>
+<meta name="description" content="SAE의 단순한 encoder는 정확한 추론에 부족함을 증명">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Compute Optimal Inference and Provable Amortisation Gap in Sparse Autoencoders</h1>
+    <p class="one">SAE의 단순한 encoder는 정확한 추론에 부족함을 증명</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Charles O&#x27;Neill,</span> <span class="author">Alim Gumran,</span> <span class="author">David Klindt</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2411.13117;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>SAE는 해석 가능한 특징을 찾아 주지만, 선형 변환에 비선형 함수 하나를 더한 encoder로는 희소 코드를 정확히 구하기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>compressed sensing(적은 측정으로 희소 신호를 복원하는 이론)으로, 풀 수 있는 경우에도 SAE encoder는 본질적으로 부족함을 증명했다. 그리고 encoder와 decoder를 분리해 더 정교한 추론 방법을 실험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="429" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>계산을 조금 늘리고도 희소 코드를 훨씬 정확히 구했다. LLM에서도 표현력 높은 encoder가 더 해석하기 좋았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2411.07618/index.html">Constrain Alignment with Sparse Autoencoders</a><br>SAE 특징에 제약을 걸어 선호 정렬을 싸고 안정되게 했다</li>
+<li><a href="../2411.08745/index.html">Separating Tongue from Thought: Activation Patching Reveals Language-Agnostic Concept Representations in Transformers</a><br>내부 값을 옮겨 심어 언어와 무관한 개념 표현을 확인</li>
+<li><a href="../2411.19187/index.html">Beyond Logit Lens: Contextual Embeddings for Robust Hallucination Detection &amp; Grounding in VLMs</a><br>중간 층의 문맥 임베딩으로 VLM 환각을 잡고 위치를 짚는다</li>
+<li><a href="../2412.04139/index.html">Monet: Mixture of Monosemantic Experts for Transformers</a><br>expert를 층당 262144개로 늘려 뉴런의 뜻을 분리하는 Monet</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

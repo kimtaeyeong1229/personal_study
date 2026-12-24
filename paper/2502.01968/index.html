@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Cleaning: Fine-Grained Data Selection for LLM Supervised Fine-Tuning | personal_study</title>
+<meta name="description" content="학습 표본 안에서 쓸모없는 token만 골라 뺀다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Token Cleaning: Fine-Grained Data Selection for LLM Supervised Fine-Tuning</h1>
+    <p class="one">학습 표본 안에서 쓸모없는 token만 골라 뺀다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jinlong Pang,</span> <span class="author">Na Di,</span> <span class="author">Zhaowei Zhu,</span> <span class="author">Jiaheng Wei,</span> <span class="author">Hao Cheng,</span> <span class="author">Chen Qian,</span> <span class="author">Yang Liu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.01968;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>SFT 데이터 정리는 주로 표본을 통째로 거른다. 좋은 표본 안에도 중복되거나 해로운 표현이 섞여 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>token의 품질을 잡음 라벨 문제로 본다. 모델 갱신이 각 token에 미치는 영향을 재고 기준값으로 나눈다. 고정한 reference 모델이나 스스로 갱신되는 모델을 쓰고, 오류 상한으로 장단점을 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="418" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 실험에서 뒤이은 과제 성능이 꾸준히 좋아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.01694/index.html">Metastable Dynamics of Chain-of-Thought Reasoning: Provable Benefits of Search, RL and Distillation</a><br>추론 과정을 모델링해 탐색이 왜 도움이 되는지 증명했다</li>
+<li><a href="../2502.01930/index.html">Robust LLM Alignment via Distributionally Robust Direct Preference Optimization</a><br>선호 분포가 달라져도 버티는 DPO 두 가지를 만들었다</li>
+<li><a href="../2502.02508/index.html">Satori: Reinforcement Learning with Chain-of-Action-Thought Enhances LLM Reasoning via Autoregressive Search</a><br>LLM이 답을 쓰며 스스로 탐색하게 학습한 7B 모델 Satori</li>
+<li><a href="../2502.03492/index.html">Teaching Language Models to Critique via Reinforcement Learning</a><br>생성 모델이 잘 고치도록 돕는 비평가를 강화학습으로 키웠다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

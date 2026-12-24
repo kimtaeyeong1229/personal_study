@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arithmetic Control of LLMs for Diverse User Preferences: Directional Preference Alignment with Multi-Objective Rewards | personal_study</title>
+<meta name="description" content="사용자가 원하는 성향 비율을 벡터 방향으로 지정하는 DPA">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Arithmetic Control of LLMs for Diverse User Preferences: Directional Preference Alignment with Multi-Objective Rewards</h1>
+    <p class="one">사용자가 원하는 성향 비율을 벡터 방향으로 지정하는 DPA</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Haoxiang Wang,</span> <span class="author">Yong Lin,</span> <span class="author">Wei Xiong,</span> <span class="author">Rui Yang,</span> <span class="author">Shizhe Diao,</span> <span class="author">Shuang Qiu,</span> <span class="author">Han Zhao,</span> <span class="author">Tong Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2402.18571;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>RLHF는 점수 하나를 보상으로 써서 사용자마다 다른 취향을 담기 어렵고, LLM을 세밀하게 조절하기 힘들었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Directional Preference Alignment는 여러 항목을 따로 점수 매기는 보상 모델을 학습하고, 사용자의 선호를 그 공간의 방향(단위 벡터)으로 나타낸다. 이 방향을 조건으로 주어, Llama 2가 썼던 거절 표집 미세조정으로 LLM을 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="601" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>도움 되는 정도를 올리고 장황함을 줄이는 식으로 숫자로 조절할 수 있었다. 여러 보상의 균형이 더 좋았고 Mistral-7B에서 DPO 같은 강한 기준과 견줄 만했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2402.16472/index.html">mEdIT: Multilingual Text Editing via Instruction Tuning</a><br>여러 언어의 지시를 받아 글을 고쳐 주는 mEdIT</li>
+<li><a href="../2402.16705/index.html">SelectIT: Selective Instruction Tuning for LLMs via Uncertainty-Aware Self-Reflection</a><br>모델 자신의 불확실성으로 좋은 지시 데이터를 골랐다</li>
+<li><a href="../2402.19085/index.html">Controllable Preference Optimization: Toward Controllable Multi-Objective Alignment</a><br>목표별 선호 점수를 지정해 정렬을 조절하는 CPO</li>
+<li><a href="../2402.19446/index.html">ArCHer: Training Language Model Agents via Hierarchical Multi-Turn RL</a><br>발화 단위와 토큰 단위 두 층으로 LLM 에이전트를 강화학습</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

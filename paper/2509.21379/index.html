@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAEmnesia: Erasing Concepts in Diffusion Models with Supervised Sparse Autoencoders | personal_study</title>
+<meta name="description" content="개념 하나를 neuron 하나에 묶는 SAE로 깔끔하게 지운다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>SAEmnesia: Erasing Concepts in Diffusion Models with Supervised Sparse Autoencoders</h1>
+    <p class="one">개념 하나를 neuron 하나에 묶는 SAE로 깔끔하게 지운다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Enrico Cassano,</span> <span class="author">Riccardo Renzulli,</span> <span class="author">Marco Nurisso,</span> <span class="author">Mirko Zaffaroni,</span> <span class="author">Alan Perotti,</span> <span class="author">Marco Grangetto</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.21379;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>diffusion 모델에서 개념이 여러 SAE latent에 흩어지면(feature splitting) 지우기 어렵고 비용이 크다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SAEmnesia는 학습 중 개념에 라벨을 달아 개념과 neuron이 일대일로 대응하게 만드는 지도학습 SAE다. 지울 때는 해당 neuron만 겨냥한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="959" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>SAE 기반 최신 방법보다 hyperparameter 탐색이 96.67% 줄고 UnlearnCanvas 물체 항목에서 9.22% 좋았다. 9개를 차례로 지울 때는 정확도가 28.4% 높았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.05309/index.html">ProtSAE: Disentangling and Interpreting Protein Language Models via Semantically-Guided Sparse Autoencoders</a><br>생물학 지식으로 이끌어 단백질 모델의 SAE 특징을 정리</li>
+<li><a href="../2509.08184/index.html">Selective induction Heads: How Transformers Select Causal Structures in Context</a><br>맥락에 따라 인과 구조를 골라 복사하는 selective induction head를 발견했다</li>
+<li><a href="../2509.21607/index.html">Causal Abstraction Inference under Lossy Representations</a><br>정보가 뭉개지는 인과 추상화도 다룰 수 있게 정의를 넓혔다</li>
+<li><a href="../2509.21993/index.html">Bilinear representation mitigates reversal curse and enables consistent model editing</a><br>관계를 쌍선형 구조로 담은 모델은 역방향 추론과 지식 수정이 일관됐다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

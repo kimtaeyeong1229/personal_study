@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimal Transport for LLM Reward Modeling from Noisy Feedback | personal_study</title>
+<meta name="description" content="잘못 매겨진 선호 데이터를 스스로 걸러내는 보상 모델 학습법">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Optimal Transport for LLM Reward Modeling from Noisy Feedback</h1>
+    <p class="one">잘못 매겨진 선호 데이터를 스스로 걸러내는 보상 모델 학습법</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Licheng Pan,</span> <span class="author">Haochen Yang,</span> <span class="author">Haoxuan Li,</span> <span class="author">Yunsheng Lu,</span> <span class="author">Yongqi Tong,</span> <span class="author">Yinuo Wang,</span> <span class="author">Shijian Wang,</span> <span class="author">Zhixuan Chu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.06036;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>RLHF의 보상 모델은 실제 데이터에 섞인 틀린 선호까지 과하게 맞춘다. 기존 잡음 제거법은 잡음이 모두 비슷하다고 가정해 언어 선호의 복잡함을 담지 못한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SelectiveRM은 최적 수송(한 분포를 다른 분포로 가장 싸게 옮기는 문제)으로 모델 예측 분포를 선호 데이터에 맞춘다. 모든 샘플을 다 맞춰야 하는 제약을 풀어, 의미상 앞뒤가 안 맞는 잡음 샘플은 알아서 빼게 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="901" height="639" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>깨끗한 데이터에서의 위험에 더 촘촘한 상한을 최적화함을 보였고, 여러 벤치마크에서 기존 최고 방법들을 크게 앞섰다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.04831/index.html">StoryAlign: Evaluating and Training Reward Models for Story Generation</a><br>이야기 선호를 평가하는 벤치마크와 전용 reward model</li>
+<li><a href="../2605.05403/index.html">When Helpfulness Becomes Sycophancy: Sycophancy is a Boundary Failure Between Social Alignment and Epistemic Integrity in Large Language Models</a><br>아첨을 사회적 맞춤이 판단의 정직성을 밀어낸 실패로 정의</li>
+<li><a href="../2605.06076/index.html">Navigating by Old Maps: The Pitfalls of Static Mechanistic Localization in LLM Post-Training</a><br>중요 회로를 미리 찾아 고치는 방식은 낡은 지도를 쓰는 셈</li>
+<li><a href="../2605.06977/index.html">$f$-Divergence Regularized RLHF: Two Tales of Sampling and Unified Analyses</a><br>KL 말고 일반 f-divergence를 쓰는 online RLHF의 첫 성능 보장</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

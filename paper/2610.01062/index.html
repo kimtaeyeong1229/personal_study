@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kernelized Activation Steering | personal_study</title>
+<meta name="description" content="커널 공간에서 조향해 활성값마다 다른 방향으로 밀게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Kernelized Activation Steering</h1>
+    <p class="one">커널 공간에서 조향해 활성값마다 다른 방향으로 밀게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Laziz U. Abdullaev,</span> <span class="author">Minh-Hieu Pham,</span> <span class="author">Bach Do,</span> <span class="author">Khoat Than,</span> <span class="author">Tan M. Nguyen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.01062;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>평균 차이(DiM) 같은 표준 조향은 모든 입력에 같은 벡터 하나를 더해 표현력이 낮고 활성값 공간의 국소 구조를 무시한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>KAS는 조향을 커널(두 점의 유사도를 재는 함수)만으로 쓰는 최적화 문제로 세운다. 원래 쪽과 목표 쪽 참고 집합에 대한 위치에 따라 비선형 조향이 정해진다. 선형 커널을 쓰면 DiM이 된다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="477" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LLM jailbreak과 이미지 스타일 조절 같은 표준 과제에서 기존 방법보다 낫거나 비슷했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.32469/index.html">PULSE: Identifying Demonstration-Utility Features with Sparse Autoencoders</a><br>SAE feature로 어떤 예시가 실제로 도움 되는지 골랐다</li>
+<li><a href="../2609.39222/index.html">DC-SAE: Deep Compression Semantic Autoencoder for Faster Diffusion Convergence</a><br>의미 encoder와 pixel encoder를 나눠 32배 압축 tokenizer를 만들었다</li>
+<li><a href="../2610.01864/index.html">From Isolated feature to Orbits: Discovering Music Concepts via Multi-SAE Alignment</a><br>음높이를 옮긴 음원 쌍으로 음악 모델 속 화음과 조성 구조를 찾았다</li>
+<li><a href="../2610.10655/index.html">Nullify: Null-Space Activation Steering for Training-Free LLM Unlearning</a><br>남겨야 할 질문에는 영향 없이 개인정보만 피해 가게 조향했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

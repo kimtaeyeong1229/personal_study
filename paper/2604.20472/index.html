@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temporal Difference Calibration in Sequential Tasks: Application to Vision-Language-Action Models | personal_study</title>
+<meta name="description" content="가치 학습 방법으로 VLA의 성공 확신도를 보정했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Temporal Difference Calibration in Sequential Tasks: Application to Vision-Language-Action Models</h1>
+    <p class="one">가치 학습 방법으로 VLA의 성공 확신도를 보정했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Shelly Francis-Meretzki,</span> <span class="author">Mirco Mutti,</span> <span class="author">Yaniv Romano,</span> <span class="author">Aviv Tamar</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2604.20472;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>긴 작업 중에 VLA가 낸 성공 확신이 믿을 만해야 하는데, 궤적 일부만 본 상태의 보정은 거의 연구되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Brier 점수(확률 예측 오차)를 순차 과제로 넓히니, 이를 최소화하는 값이 정책의 가치 함수와 같음을 보였다. 그래서 temporal-difference 학습으로 시간에 따라 보정한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="462" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>시뮬레이션과 실제 로봇 데이터에서 최신 방법보다 좋았고, 이렇게 보정하면 한 단계 동작 확률만으로도 경쟁력 있는 불확실성 추정이 나왔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2604.09860/index.html">RoboLab: A High-Fidelity Simulation Benchmark for Analysis of Task Generalist Policies</a><br>처음 보는 장면과 과제로 로봇 정책을 시험하는 시뮬레이션 벤치마크를 만들었다</li>
+<li><a href="../2604.16391/index.html">Disentangled Robot Learning via Separate Forward and Inverse Dynamics Pretraining</a><br>영상 예측과 동작 추론을 따로 사전학습한 DeFI</li>
+<li><a href="../2604.21391/index.html">From Noise to Intent: Anchoring Generative VLA Policies with Residual Bridges</a><br>잡음 대신 의도에서 출발해 동작을 다듬는 ResVLA</li>
+<li><a href="../2604.22591/index.html">RedVLA: Physical Red Teaming for Vision-Language-Action Models</a><br>위험 요소를 장면에 배치해 VLA의 위험 행동을 찾아내는 RedVLA</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

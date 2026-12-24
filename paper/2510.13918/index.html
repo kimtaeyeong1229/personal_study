@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimal Aggregation of LLM and PRM Signals for Efficient Test-Time Scaling | personal_study</title>
+<meta name="description" content="LLM과 PRM의 신호를 가중치로 합쳐 적은 계산으로 더 잘 고른다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Optimal Aggregation of LLM and PRM Signals for Efficient Test-Time Scaling</h1>
+    <p class="one">LLM과 PRM의 신호를 가중치로 합쳐 적은 계산으로 더 잘 고른다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Peng Kuang,</span> <span class="author">Yanli Wang,</span> <span class="author">Xiaoyu Han,</span> <span class="author">Yaowenqi Liu,</span> <span class="author">Kaidi Xu,</span> <span class="author">Haohan Wang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.13918;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>PRM(풀이 과정에 점수를 매기는 모델)으로 좋은 답을 고르는데, PRM을 무시한 단순 다수결이 더 나을 때가 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>LLM의 답 분포와 PRM 점수를 최적으로 합치는 이론을 세웠고, 답에 가중치를 줘 모으는 방식이 최적임을 보였다. 가중치 함수는 모델 조합마다 크게 다르고 큰 음수가 되기도 해서, 미리 계산해 맞춰 두는 방법을 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="587" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LLM 5개와 PRM 7개 실험에서 계산을 21.3%만 쓰고도 일반 가중 다수결보다 성능이 좋았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.12773/index.html">Dr.LLM: Dynamic Layer Routing in LLMs</a><br>층을 건너뛰거나 반복하는 작은 라우터를 LLM에 장착</li>
+<li><a href="../2510.12838/index.html">A$^2$FM: An Adaptive Agent Foundation Model for Tool-Aware Hybrid Reasoning</a><br>즉답, 추론, 도구 사용을 스스로 고르는 A²FM</li>
+<li><a href="../2510.19208/index.html">DiSRouter: Distributed Self-Routing for LLM Selections</a><br>중앙 라우터 없이 각 LLM이 직접 답할지 넘길지 정한다</li>
+<li><a href="../2510.19506/index.html">Lookahead Routing for Large Language Models</a><br>모델이 낼 답을 미리 내다보고 어느 LLM에 보낼지 정한다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POUF: Prompt-Oriented Unsupervised Fine-tuning for Large Pre-trained Models | personal_study</title>
+<meta name="description" content="레이블 없는 목표 데이터만으로 큰 모델이나 prompt를 적응시켰다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>POUF: Prompt-Oriented Unsupervised Fine-tuning for Large Pre-trained Models</h1>
+    <p class="one">레이블 없는 목표 데이터만으로 큰 모델이나 prompt를 적응시켰다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Korawat Tanwisuth,</span> <span class="author">Shujian Zhang,</span> <span class="author">Huangjie Zheng,</span> <span class="author">Pengcheng He,</span> <span class="author">Mingyuan Zhou</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2305.00350;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>큰 사전학습 모델은 zero-shot으로도 쓸 수 있지만, 특정 과제에 맞추려면 보통 레이블 데이터가 필요하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>POUF는 prompt에서 뽑은 분포와 목표 데이터에서 뽑은 분포를 서로 맞추면서 모델이나 prompt를 직접 fine-tuning한다. 언어를 함께 쓰는 비전 모델과 masked language model 모두에 적용했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="372" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>이미지 분류, 감성 분석, 자연어 추론에서 시험했다. 이미지 관련 과제 13개와 언어 관련 과제 15개에서 기준 방법보다 꾸준히 좋아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2304.07327/index.html">OpenAssistant Conversations - Democratizing Large Language Model Alignment</a><br>누구나 쓸 수 있는 35개 언어의 사람 작성 대화 데이터를 공개했다</li>
+<li><a href="../2304.11082/index.html">Fundamental Limitations of Alignment in Large Language Models</a><br>나쁜 행동을 완전히 없애지 않는 정렬은 프롬프트 공격에 뚫림을 이론으로 증명</li>
+<li><a href="../2305.00944/index.html">Poisoning Language Models During Instruction Tuning</a><br>오염 예시 100개로 instruction-tuned 모델을 조종할 수 있었다</li>
+<li><a href="../2305.03047/index.html">Principle-Driven Self-Alignment of Language Models from Scratch with Minimal Human Supervision</a><br>사람이 쓴 원칙 몇 개와 LLM 자체 생성으로 모델을 스스로 정렬</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

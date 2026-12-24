@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNIQUE: Universal Top-k Sparse Attention for Training-free Inference and Sparsity-aware Training | personal_study</title>
+<meta name="description" content="KV cache의 중요한 부분만 읽는 top-k attention으로 긴 문맥 추론을 빠르게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>UNIQUE: Universal Top-k Sparse Attention for Training-free Inference and Sparsity-aware Training</h1>
+    <p class="one">KV cache의 중요한 부분만 읽는 top-k attention으로 긴 문맥 추론을 빠르게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Keqi Deng,</span> <span class="author">Shaoshi Ling,</span> <span class="author">Ruchao Fan,</span> <span class="author">Jinyu Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.27740;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>긴 문맥에서는 key-value cache가 길이에 비례해 커져 병목이 된다. 일부만 읽으려면 어느 부분이 중요한지 싸고 정확하게 알아야 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>UNIQUE는 cache를 page 단위로 나누고, page key의 평균과 표준편차로 중요도 점수를 낸다. 학습할 때는 top-k 경계 주위를 부드러운 mask로 바꿔 추론과의 차이를 줄인다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="526" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>긴 문맥 benchmark와 긴 음성 인식에서 성능을 유지했고, vLLM 기반 dense 모델보다 전체 디코딩이 최소 5.3배 빨랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.27081/index.html">ReMoE: Boosting Expert Reuse through Router Fine-Tuning in Memory-Constrained MoE LLM Inference</a><br>router가 최근 쓴 expert를 다시 고르게 해 메모리 부족 환경의 추론을 빠르게 했다</li>
+<li><a href="../2605.27358/index.html">MobileMoE: Scaling On-Device Mixture of Experts</a><br>휴대전화에서 돌리는 작은 MoE 언어 모델군을 설계하고 공개 데이터로 학습했다</li>
+<li><a href="../2605.28207/index.html">Pruning and Distilling Mixture-of-Experts into Dense Language Models</a><br>학습된 MoE를 expert 없는 dense 모델로 바꿔 배포 부담을 줄였다</li>
+<li><a href="../2605.29683/index.html">WF-Bench: A Benchmark for Neural-Network WaveFunction Expressivity and Scaling Laws</a><br>신경망 파동함수의 표현력을 비교하는 benchmark를 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

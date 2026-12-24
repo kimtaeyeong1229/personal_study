@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AsyncSpade: Efficient Test-Time Scaling with Asynchronous Sparse Decoding | personal_study</title>
+<meta name="description" content="KV cache 선별을 생성과 겹쳐 돌려 긴 추론을 빠르게 하는 AsyncSpade">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>AsyncSpade: Efficient Test-Time Scaling with Asynchronous Sparse Decoding</h1>
+    <p class="one">KV cache 선별을 생성과 겹쳐 돌려 긴 추론을 빠르게 하는 AsyncSpade</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Shuqing Luo et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.07486;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>긴 추론은 KV cache가 계속 커져 메모리가 병목이다. 질의를 보고 일부 page만 읽는 방식은 선별이 끝나야 다음 계산을 할 수 있고 고르는 단위도 거칠었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>다음 토큰의 query 상태를 최근 query 몇 개로 예측할 수 있음을 발견했다. 가벼운 예측 모듈을 쓰고, cache 선별을 생성 루프에서 떼어 순전파와 비동기로 겹쳐 실행한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="461" height="543" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen3-8B와 32B에서 토큰당 생성 시간이 최신 기준 Quest보다 20% 넘게, 전체 attention보다 적어도 50% 줄었고 정확도는 같거나 높았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.04474/index.html">DRPO: Efficient Reasoning via Decoupled Reward Policy Optimization</a><br>정답 풀이끼리만 비교해 길이 보상을 주는 DRPO</li>
+<li><a href="../2510.05445/index.html">AgentRouter: A Knowledge-Graph-Guided LLM Router for Collaborative Multi-Agent Question Answering</a><br>지식 그래프로 질문마다 맞는 에이전트를 섞는 라우터</li>
+<li><a href="../2510.07880/index.html">Do LLMs Really Need 10+ Thoughts for “Find the Time 1000 Days Later”? Towards Structural Understanding of LLM Overthinking</a><br>추론을 생각 조각의 그래프로 분석해 overthinking 원인 규명</li>
+<li><a href="../2510.08026/index.html">PEAR: Phase Entropy Aware Reward for Efficient Reasoning</a><br>추론 단계별 entropy를 보상에 반영하는 PEAR</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

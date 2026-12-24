@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trained Mamba Emulates Online Gradient Descent in In-Context Linear Regression | personal_study</title>
+<meta name="description" content="Mamba가 문맥 속 선형 회귀를 online gradient descent 방식으로 푼다는 것을 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Trained Mamba Emulates Online Gradient Descent in In-Context Linear Regression</h1>
+    <p class="one">Mamba가 문맥 속 선형 회귀를 online gradient descent 방식으로 푼다는 것을 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jiarui Jiang,</span> <span class="author">Wei Huang,</span> <span class="author">Miao Zhang,</span> <span class="author">Taiji Suzuki,</span> <span class="author">Liqiang Nie</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.23779;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Mamba는 예시를 보고 바로 푸는 in-context learning(ICL)을 Transformer만큼 해내지만, 왜 그런지는 이론적으로 거의 밝혀지지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>표준 시험대인 선형 회귀 ICL 과제에서 Mamba가 학습되는 과정을 수학적으로 분석했다. Mamba 구조에서 생기는 non-convex 최적화를 다루는 새 기법을 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="462" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>정답 쪽으로 지수적으로 빠르게 수렴하며 손실 한계가 Transformer와 비슷함을 증명했다. Mamba는 예시를 하나씩 받으며 고쳐 가는 online gradient descent의 변형을 수행하는데, 이는 Transformer의 방식과 다르다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.21790/index.html">LongScape: Advancing Long-Horizon Embodied World Models with Context-Aware MoE</a><br>행동 단위로 영상을 나눠 로봇 world model의 긴 영상 생성을 안정시켰다</li>
+<li><a href="../2509.23678/index.html">Towards a Comprehensive Scaling Law of Mixture-of-Experts</a><br>5가지 요인을 모두 담은 MoE 규모 법칙</li>
+<li><a href="../2509.24012/index.html">Pretraining Scaling Laws for Generative Evaluations of Language Models</a><br>pass@k 성능을 작은 모델들로 예측하는 세 가지 규모 법칙</li>
+<li><a href="../2509.24244/index.html">Model Merging Scaling Laws in Large Language Models</a><br>모델 병합의 성능이 전문가 수와 모델 크기의 거듭제곱 법칙을 따름을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

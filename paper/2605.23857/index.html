@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strong Teacher Not Needed? On Distillation in LLM Pretraining | personal_study</title>
+<meta name="description" content="작고 덜 학습한 teacher도 distillation으로 큰 student를 도왔다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Strong Teacher Not Needed? On Distillation in LLM Pretraining</h1>
+    <p class="one">작고 덜 학습한 teacher도 distillation으로 큰 student를 도왔다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Taiming Lu,</span> <span class="author">Zhuang Liu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.23857;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>knowledge distillation(큰 모델의 출력을 따라 배우기)은 teacher가 강할수록 좋다고 흔히 가정한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>LLM pretraining에서 모델 크기와 학습 토큰 수를 바꿔 teacher가 더 강한 경우, 비슷한 경우, 더 약한 경우를 만들었다. 각각에서 distillation의 효과를 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="433" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>언어 모델링 loss와 distillation loss를 잘 섞으면 약한 teacher도 student를 개선했다. 반대로 teacher를 더 키우면 이득이 멈추거나 뒤집히기도 했다. 학습 분야 안보다 분포 밖과 후속 과제에서 개선이 더 잘 나타났다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.23477/index.html">Semantically Structured Mixture-of-Experts for Compositional Robotic Manipulation</a><br>동작 단계의 의미에 맞춰 전문가를 나눈 로봇 정책</li>
+<li><a href="../2605.23591/index.html">Asymmetric Scaling Laws from Sparse Features</a><br>드물게 켜지는 특징이 scaling law의 모양을 바꾼다는 모형을 만들었다</li>
+<li><a href="../2605.23871/index.html">Move on Muon : A Hamiltonian probability gradient flow perspective of Muon optimizer</a><br>Muon을 확률분포 위의 감쇠 Hamiltonian 흐름으로 분석</li>
+<li><a href="../2605.23901/index.html">LLMs as Noisy Channels: A Shannon Perspective on Model Capacity and Scaling Laws</a><br>LLM 학습을 잡음 낀 통신로로 보고 성능이 다시 나빠지는 현상을 설명했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

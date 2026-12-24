@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLA2: Sparse-Linear Attention with Learnable Routing and Quantization-aware Training | personal_study</title>
+<meta name="description" content="sparse와 linear attention의 배분을 학습해 영상 diffusion을 빠르게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>SLA2: Sparse-Linear Attention with Learnable Routing and Quantization-aware Training</h1>
+    <p class="one">sparse와 linear attention의 배분을 학습해 영상 diffusion을 빠르게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jintao Zhang,</span> <span class="author">Haoxu Wang,</span> <span class="author">Kai Jiang,</span> <span class="author">Kaiwen Zheng,</span> <span class="author">Youhe Jiang,</span> <span class="author">Ion Stoica,</span> <span class="author">Jianfei Chen,</span> <span class="author">Jun Zhu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.12675;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>둘을 섞는 SLA는 attention 값의 크기라는 어림 규칙으로 계산을 나눴고, 직접 분해한 식과도 어긋났다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SLA2는 계산마다 sparse와 linear 중 무엇을 쓸지 정하는 학습형 router를 두고, 두 갈래를 학습되는 비율로 합친다. sparse 쪽에는 양자화를 고려한 fine-tuning으로 저비트 attention을 넣었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="554" height="384" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>video diffusion 모델에서 생성 품질을 지키며 attention의 97%를 건너뛰고 attention이 18.6배 빨라졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.12556/index.html">SD-MoE: Spectral Decomposition for Effective Expert Specialization</a><br>parameter와 gradient의 큰 공통 성분을 분리해 MoE expert를 차별화했다</li>
+<li><a href="../2602.12587/index.html">Multi-Head Attention as a Source of Catastrophic Forgetting in MoE Transformers</a><br>multi-head attention이 MoE의 망각을 부른다고 보고 head별로 routing했다</li>
+<li><a href="../2602.13515/index.html">SpargeAttention2: Trainable Sparse Attention via Hybrid Top-k+Top-p Masking and Distillation Fine-Tuning</a><br>Top-k와 Top-p를 섞고 증류식 학습을 써서 sparse attention을 학습시켰다</li>
+<li><a href="../2602.14159/index.html">Synergistic Intra- and Cross-Layer Regularization Losses for MoE Expert Specialization</a><br>손실 두 개만 더해 MoE expert의 중복을 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

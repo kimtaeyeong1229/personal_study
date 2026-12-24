@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anytime Safe PAC Efficient Reasoning | personal_study</title>
+<meta name="description" content="성능 손실을 정한 선 아래로 지키며 thinking 모델 호출을 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Anytime Safe PAC Efficient Reasoning</h1>
+    <p class="one">성능 손실을 정한 선 아래로 지키며 thinking 모델 호출을 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chengyao Yu,</span> <span class="author">Hao Zeng,</span> <span class="author">Youxin Zhu,</span> <span class="author">Jianguo Huang,</span> <span class="author">Huajun Zeng,</span> <span class="author">Bingyi Jing</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2601.22446;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>쉬운 질문을 non-thinking 모델에 보내면 빠르지만 오류를 통제하기 어렵다. 특히 실시간 상황에서는 손실을 일부만 관찰할 수 있고 데이터 분포도 바뀐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>B-PAC은 넘길 기준값 후보마다 지금까지의 관찰이 안전을 얼마나 뒷받침하는지 통계적 증거를 쌓는다. 증거에 따라 기준값을 그때그때 조절하며, 언제 멈춰 확인해도 손실이 통제됨을 이론으로 보였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="276" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>성능 손실을 사용자가 정한 수준 아래로 유지하면서 thinking 모델 사용을 최대 81.01% 줄였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2601.19001/index.html">FROST: Filtering Reasoning Outliers with Attention for Efficient Reasoning</a><br>attention으로 튀는 문장을 골라내 추론을 짧고 정확하게 했다</li>
+<li><a href="../2601.22318/index.html">Federate the Router: Learning Language Model Routers with Sparse and Decentralized Evaluations</a><br>평가 데이터를 모으지 않고 각자 지닌 채 LLM 라우터를 함께 학습</li>
+<li><a href="../2602.00425/index.html">Segment-Level Attribution for Selective Learning of Long Reasoning Traces</a><br>긴 풀이에서 답에 중요한 구간만 골라 학습시켰다</li>
+<li><a href="../2602.01070/index.html">What If We Allocate Test-Time Compute Adaptively?</a><br>검증 모델 점수를 보며 문제마다 추론 계산을 다르게 배분했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

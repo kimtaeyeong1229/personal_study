@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identifying and Transferring Reasoning-Critical Neurons: Improving LLM Inference Reliability via Activation Steering | personal_study</title>
+<meta name="description" content="추론 정답과 관련된 소수 뉴런을 조절해 정확도를 높였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Identifying and Transferring Reasoning-Critical Neurons: Improving LLM Inference Reliability via Activation Steering</h1>
+    <p class="one">추론 정답과 관련된 소수 뉴런을 조절해 정확도를 높였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Fangan Dong,</span> <span class="author">Zuming Yan,</span> <span class="author">Xuri Ge,</span> <span class="author">Zhiwei Xu,</span> <span class="author">Mengqi Zhang,</span> <span class="author">Xuanang Chen,</span> <span class="author">Ben He,</span> <span class="author">Xin Xin</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2601.19847;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM이 어려운 문제를 안정적으로 풀려면 추가 학습이나 여러 번 뽑기가 필요해 비용이 크다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>일부 뉴런의 활성이 추론의 맞고 틀림을 잘 예측한다는 것을 먼저 확인했다. AdaRAS는 맞은 경우와 틀린 경우의 평균 차이로 이런 뉴런을 골라, 추론 중에 상황에 맞게 조절한다. 틀릴 풀이는 고치고 이미 맞는 풀이는 해치지 않는 것이 목표다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="743" height="486" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>수학과 코딩 벤치마크 10개에서 꾸준히 올랐고 AIME-24와 AIME-25에서는 13% 넘게 올랐다. 추가 학습 없이 후학습 방식보다 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2601.05679/index.html">Do Sparse Autoencoders Identify Reasoning Features in Language Models?</a><br>SAE의 reasoning feature 상당수는 몇몇 단어만으로도 켜졌다</li>
+<li><a href="../2601.19208/index.html">How Do Transformers Learn to Associate Tokens: Gradient Leading Terms Bring Mechanistic Interpretability</a><br>Transformer가 단어 연상을 배우는 과정을 닫힌 식으로 설명했다</li>
+<li><a href="../2601.22010/index.html">Exploring Diverse Generation Paths via Inference-time Stiefel Activation Steering</a><br>동시에 생성하는 답들의 내부 값을 서로 벌려 다양성을 높였다</li>
+<li><a href="../2601.22447/index.html">What Does a Sparse Autoencoder Feature Do? A Weight-Based Account</a><br>activation 없이 가중치만 보고 SAE feature의 기능을 해석</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

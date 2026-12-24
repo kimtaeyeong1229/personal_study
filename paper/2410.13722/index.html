@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persistent Pre-training Poisoning of LLMs | personal_study</title>
+<meta name="description" content="사전학습 데이터 0.1%만 오염시켜도 공격이 남음을 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Persistent Pre-training Poisoning of LLMs</h1>
+    <p class="one">사전학습 데이터 0.1%만 오염시켜도 공격이 남음을 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yiming Zhang,</span> <span class="author">Javier Rando,</span> <span class="author">Ivan Evtimov,</span> <span class="author">Jianfeng Chi,</span> <span class="author">Eric Michael Smith,</span> <span class="author">Nicholas Carlini,</span> <span class="author">Florian Tramèr,</span> <span class="author">Daphne Ippolito</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.13722;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>웹에서 긁은 학습 데이터는 오염될 수 있다. 사전학습 때 심은 공격이 SFT, DPO 뒤에도 남는지는 평가된 적이 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>600M~7B 모델을 처음부터 사전학습하며 서비스 거부, 신념 조작, jailbreak, prompt 탈취의 네 목표로 오염 효과를 쟀다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="571" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>0.1% 오염만으로 네 공격 중 셋이 post-training 뒤에도 측정될 만큼 남았다. 서비스 거부는 0.001%로도 지속됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.11840/index.html">A Hitchhiker&#x27;s Guide to Scaling Law Estimation</a><br>공개 모델 485개로 scaling law를 잘 추정하는 요령을 정리했다</li>
+<li><a href="../2410.12881/index.html">MIND: Math Informed syNthetic Dialogues for Pretraining LLMs</a><br>수학 문서를 합성 대화로 바꿔 사전학습해 수학 추론을 높였다</li>
+<li><a href="../2410.14067/index.html">Provable Benefits of Complex Parameterizations for Structured State Space Models</a><br>SSM에서 복소수 파라미터가 실수보다 유리함을 증명했다</li>
+<li><a href="../2410.14574/index.html">MomentumSMoE: Integrating Momentum into Sparse Mixture of Experts</a><br>momentum을 넣어 희소 MoE의 불안정을 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

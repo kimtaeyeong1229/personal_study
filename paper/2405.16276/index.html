@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechanism Design for LLM Fine-tuning with Multiple Reward Models | personal_study</title>
+<meta name="description" content="선호를 거짓 보고할 유인을 없애는 LLM 미세조정의 지불 규칙 설계">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Mechanism Design for LLM Fine-tuning with Multiple Reward Models</h1>
+    <p class="one">선호를 거짓 보고할 유인을 없애는 LLM 미세조정의 지불 규칙 설계</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Haoran Sun et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2405.16276;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>서로 다른 선호를 가진 여러 주체에게 미세조정 서비스를 제공하면, 각자 유리하도록 선호를 부풀리거나 속일 수 있고 그러면 종합 결과가 나빠진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>제공자가 학습 규칙과 지불 규칙을 정하는 mechanism design 문제로 보고, 사회 전체 후생을 최대화하는 학습 규칙(SW-Max)을 다룬다. 대부분은 이 규칙만으로는 정직이 최선이 아님을 보인 뒤, VCG 지불 방식을 확장해 정직한 보고가 항상 최선이 되게 했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="484" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>입력에 오차가 있어도 이 성질이 근사적으로 유지됨을 보였고, 실제 LLM 학습 실험으로 실용성을 확인했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2405.14751/index.html">AGILE: A Novel Reinforcement Learning Framework of LLM Agents</a><br>도구·기억·전문가 상담을 쓰는 LLM 에이전트를 PPO로 학습하는 AGILE</li>
+<li><a href="../2405.15025/index.html">OAC: Output-adaptive Calibration for Accurate Post-training Quantization</a><br>모델 출력이 덜 틀어지도록 보정하는 양자화 방법 OAC</li>
+<li><a href="../2405.16388/index.html">Multi-Reference Preference Optimization for Large Language Models</a><br>기준 모델 여러 개를 함께 쓰는 DPO 확장 MRPO</li>
+<li><a href="../2405.16436/index.html">Provably Mitigating Overoptimization in RLHF: Your SFT Loss is Implicitly an Adversarial Regularizer</a><br>DPO에 지도 학습 손실을 더해 과최적화를 막는 RPO</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

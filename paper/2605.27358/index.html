@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MobileMoE: Scaling On-Device Mixture of Experts | personal_study</title>
+<meta name="description" content="휴대전화에서 돌리는 작은 MoE 언어 모델군을 설계하고 공개 데이터로 학습했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>MobileMoE: Scaling On-Device Mixture of Experts</h1>
+    <p class="one">휴대전화에서 돌리는 작은 MoE 언어 모델군을 설계하고 공개 데이터로 학습했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yanbei Chen,</span> <span class="author">Hanxian Huang,</span> <span class="author">Ernie Chang,</span> <span class="author">Jacob Szwejbka,</span> <span class="author">Digant Desai,</span> <span class="author">Zechun Liu,</span> <span class="author">Vikas Chandra,</span> <span class="author">Raghuraman Krishnamoorthi</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.27358;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE는 초대형 모델의 기본 구조가 됐지만, 활성 파라미터가 10억 미만인 기기용 모델에서도 이득이 있는지는 잘 몰랐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>모바일 메모리와 계산 제약 아래에서 구조를 고르는 scaling law를 세워, 적당한 sparsity에 잘게 나눈 expert와 공유 expert를 둔 구성을 골랐다. pretraining부터 양자화를 고려한 학습까지 네 단계로 MobileMoE를 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="435" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>14개 benchmark에서 비슷한 dense 모델보다 2~4배 적은 연산으로 같거나 나았다. 스마트폰에서는 MobileLLM-Pro보다 디코딩이 2.2~3.4배 빨랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.26489/index.html">The Stability of Singular Distribution: A Spectral Perspective on the Two-Phase Dynamics of Language Model Pre-training</a><br>pretraining의 느린 구간이 특이값 분포가 굳는 시점과 겹침을 보였다</li>
+<li><a href="../2605.27081/index.html">ReMoE: Boosting Expert Reuse through Router Fine-Tuning in Memory-Constrained MoE LLM Inference</a><br>router가 최근 쓴 expert를 다시 고르게 해 메모리 부족 환경의 추론을 빠르게 했다</li>
+<li><a href="../2605.27740/index.html">UNIQUE: Universal Top-k Sparse Attention for Training-free Inference and Sparsity-aware Training</a><br>KV cache의 중요한 부분만 읽는 top-k attention으로 긴 문맥 추론을 빠르게 했다</li>
+<li><a href="../2605.28207/index.html">Pruning and Distilling Mixture-of-Experts into Dense Language Models</a><br>학습된 MoE를 expert 없는 dense 모델로 바꿔 배포 부담을 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

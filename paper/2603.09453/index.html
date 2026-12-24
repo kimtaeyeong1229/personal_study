@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variational Routing: A Scalable Bayesian Framework for Calibrated Mixture-of-Experts Transformers | personal_study</title>
+<meta name="description" content="expert 선택에만 Bayesian 추론을 써서 MoE의 불확실성을 추정했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Variational Routing: A Scalable Bayesian Framework for Calibrated Mixture-of-Experts Transformers</h1>
+    <p class="one">expert 선택에만 Bayesian 추론을 써서 MoE의 불확실성을 추정했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Albus Yizhuo Li,</span> <span class="author">Matthew Wicker</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.09453;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>출력의 불확실성을 아는 것이 중요하지만 Bayesian 방법은 foundation model 규모에서 너무 비싸다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>VMoER은 MoE의 expert 선택 단계에만 Bayesian 추론을 적용한다. routing logit의 분포를 근사하는 방식과 선택의 temperature를 추론하는 방식을 썼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="749" height="482" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>추가 FLOPs 1% 미만으로 잡음에서 routing 안정성이 38% 좋아지고 calibration 오차가 94% 줄었으며 분포 밖 탐지 AUROC가 12% 올랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.06938/index.html">Swimba: Switch Mamba Model Scales State Space Models</a><br>expert를 parameter 공간에서 섞어 SSM에 MoE를 싸게 넣었다</li>
+<li><a href="../2603.07006/index.html">Mozart: Modularized and Efficient MoE Training on 3.5D Wafer-Scale Chiplet Architectures</a><br>웨이퍼 크기 칩렛 구조에 맞춰 MoE 학습 알고리즘과 하드웨어를 함께 설계</li>
+<li><a href="../2603.09983/index.html">MoE-SpAc: Efficient MoE Inference Based on Speculative Activation Utility in Heterogeneous Edge Scenarios</a><br>speculative decoding으로 필요한 expert를 미리 내다봐 MoE 추론을 빠르게 했다</li>
+<li><a href="../2603.12645/index.html">LightMoE: Reducing Mixture-of-Experts Redundancy through Expert Replacing</a><br>중복 expert를 가벼운 모듈로 바꿔 MoE를 압축했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

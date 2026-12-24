@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muon Dynamics as a Spectral Wasserstein Flow | personal_study</title>
+<meta name="description" content="Muon식 정규화 학습을 새로운 Wasserstein 거리의 흐름으로 해석했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Muon Dynamics as a Spectral Wasserstein Flow</h1>
+    <p class="one">Muon식 정규화 학습을 새로운 Wasserstein 거리의 흐름으로 해석했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Gabriel Peyré</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2604.04891;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>행렬 parameter에는 spectral norm 정규화가 자연스럽지만, 넓은 모델 학습에서 이것이 어떤 구조를 따르는지 이론적 틀이 필요했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>이상화한 연속 시간 Muon을 mean-field 극한에서 다뤘다. 행렬 norm마다 정의되는 Spectral Wasserstein 거리를 도입해, trace norm이면 기존 W2, operator norm이면 Muon의 기하가 되게 했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="901" height="229" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>단조 norm에서 두 정식이 같음을 증명해 정규화 학습을 gradient flow로 해석했고, 2층 ReLU와 얕은 attention 등에서 수치로 보였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2604.01762/index.html">FourierMoE: Fourier Mixture-of-Experts Adaptation of Large Language Models</a><br>주파수 영역에서 전문가를 나눠 LLM을 미세조정</li>
+<li><a href="../2604.02178/index.html">The Expert Strikes Back: Interpreting Mixture-of-Experts Language Models at Expert Level</a><br>MoE는 expert 단위로 보면 해석하기 쉽다는 것을 보였다</li>
+<li><a href="../2604.06155/index.html">Toward Consistent World Models with Multi-Token Prediction and Latent Semantic Enhancement</a><br>multi-token 예측을 실제 hidden state에 묶어 헛된 지름길을 줄였다</li>
+<li><a href="../2604.06515/index.html">Efficient Quantization of Mixture-of-Experts with Theoretical Generalization Guarantees</a><br>expert마다 중요도에 따라 bit 수를 다르게 줘 MoE를 양자화했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

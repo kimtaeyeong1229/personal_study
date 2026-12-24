@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Steering Vector: Flow-based Activation Steering for Inference-Time Intervention | personal_study</title>
+<meta name="description" content="고정 벡터 대신 흐름을 학습해 활성값을 옮기는 FLAS를 제안했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Beyond Steering Vector: Flow-based Activation Steering for Inference-Time Intervention</h1>
+    <p class="one">고정 벡터 대신 흐름을 학습해 활성값을 옮기는 FLAS를 제안했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zehao Jin,</span> <span class="author">Ruixuan Deng,</span> <span class="author">Junran Wang,</span> <span class="author">Xinjie Shen,</span> <span class="author">Chao Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.05892;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>AxBench 같은 대규모 평가에서 조향법은 단순한 예시 프롬프트에 자주 지고, 처음 보는 개념에는 잘 통하지 않는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 개입을 한 번에, 모든 위치에 똑같이 하는 가정이 문제라고 본다. FLAS는 개념을 조건으로 속도장(각 지점에서 어느 쪽으로 옮길지)을 학습해, 원래 활성값을 여러 단계에 걸쳐 조향된 값으로 옮긴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="632" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>AxBench에서 개념별 조정 없이 프롬프트를 꾸준히 앞선 첫 학습 방법이라고 보고했다. 처음 보는 개념의 조화 평균이 Gemma-2-2B-IT 1.015, 9B-IT 1.113이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.00473/index.html">Near-Optimal and Efficient First-Order Algorithm for Multi-Task Learning with Shared Linear Representation</a><br>공유 선형 표현을 배우는 다중 과제 학습을 빠르고 정확하게 푸는 알고리즘을 냈다</li>
+<li><a href="../2605.03907/index.html">Steer Like the LLM: Activation Steering that Mimics Prompting</a><br>프롬프트가 하는 개입을 흉내 내도록 조향 계수를 학습했다</li>
+<li><a href="../2605.05983/index.html">Towards Steering without Sacrifice: Principled Training of Steering Vectors for Prompt-only Interventions</a><br>프롬프트 토큰 몇 개에만 적용하는 조향 벡터를 학습했다</li>
+<li><a href="../2605.06342/index.html">Don&#x27;t Lose Focus: Activation Steering via Key-Orthogonal Projections</a><br>중요한 토큰에 가는 attention을 지키며 조향한다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

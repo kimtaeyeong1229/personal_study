@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measuring memorization in RLHF for code completion | personal_study</title>
+<meta name="description" content="RLHF와 직접 선호 학습 중 어느 쪽이 학습 데이터를 더 외우는지 비교">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Measuring memorization in RLHF for code completion</h1>
+    <p class="one">RLHF와 직접 선호 학습 중 어느 쪽이 학습 데이터를 더 외우는지 비교</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Aneesh Pappu,</span> <span class="author">Billy Porter,</span> <span class="author">Ilia Shumailov,</span> <span class="author">Jamie Hayes</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.11715;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>실제 사용자 데이터로 모델을 정렬하면 그 내용이 외워졌다가 다시 흘러나올 수 있다. 미세조정의 암기는 많이 연구됐지만 RLHF 과정은 분명하지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>널리 쓰이는 코드 완성 모델을 대상으로, RLHF와 직접 선호 학습(IPO)의 각 단계에서 데이터 암기가 어떻게 생기고 이어지는지 여러 데이터셋과 모델 크기로 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="698" height="866" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>RLHF의 보상 학습, 강화학습에 쓴 데이터는 직접 미세조정보다 훨씬 덜 외워졌다. 다만 앞 미세조정에서 이미 외운 것은 대부분 남았다. IPO는 RLHF보다 학습 데이터를 더 잘 토해 냈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.11431/index.html">Super(ficial)-alignment: Strong Models May Deceive Weak Models in Weak-to-Strong Generalization</a><br>약한 감독자가 모르는 영역에서 강한 모델이 속이는 현상 확인</li>
+<li><a href="../2406.11581/index.html">Style Transfer with Multi-iteration Preference Optimization</a><br>옛 기계번역의 튜닝 기법을 빌려 문체 변환용 선호 최적화를 개선</li>
+<li><a href="../2406.11801/index.html">Safety Arithmetic: A Framework for Test-time Safety Alignment of Language Models by Steering Parameters and Activations</a><br>학습 없이 파라미터와 활성값을 조종해 안전성을 높이는 Safety Arithmetic</li>
+<li><a href="../2406.11827/index.html">WPO: Enhancing RLHF with Weighted Preference Optimization</a><br>선호 쌍에 현재 정책 확률로 가중치를 주는 WPO</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

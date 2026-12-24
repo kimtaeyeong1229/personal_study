@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Makes Good Data for Alignment? A Comprehensive Study of Automatic Data Selection in Instruction Tuning | personal_study</title>
+<meta name="description" content="복잡도, 품질, 다양성으로 지시 학습 데이터를 골라 10배 이상 절약">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>What Makes Good Data for Alignment? A Comprehensive Study of Automatic Data Selection in Instruction Tuning</h1>
+    <p class="one">복잡도, 품질, 다양성으로 지시 학습 데이터를 골라 10배 이상 절약</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wei Liu,</span> <span class="author">Weihao Zeng,</span> <span class="author">Keqing He,</span> <span class="author">Yong Jiang,</span> <span class="author">Junxian He</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2312.15685;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>데이터를 잘 고르면 적은 양으로도 정렬이 잘 되지만, 무엇이 좋은 데이터이고 어떻게 자동으로 고를지는 원칙이 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>통제 실험으로 데이터를 복잡도, 품질, 다양성 세 축에서 재는 방법들을 비교하고 새 측정법도 만들었다. 이 값으로 샘플을 고르는 간단한 전략을 써서 LLaMA와 Mistral을 미세조정한 deita 모델을 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="594" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>SFT 샘플 6K만으로, 10배 넘게 더 쓴 공개 정렬 모델과 비슷하거나 나았다. DPO 10K를 더한 deita-Mistral-7B는 MT-Bench 7.55, AlpacaEval 90.06%였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2312.11456/index.html">Iterative Preference Learning from Human Feedback: Bridging Theory and Practice for RLHF under KL-constraint</a><br>RLHF를 이론으로 분석해 반복 DPO 등 새 알고리즘을 냈다</li>
+<li><a href="../2312.14187/index.html">WaveCoder: Widespread And Versatile Enhancement For Code Large Language Models By Instruction Tuning</a><br>여러 코드 과제를 두루 잘하도록 지시 튜닝한 WaveCoder</li>
+<li><a href="../2401.01967/index.html">A Mechanistic Understanding of Alignment Algorithms: A Case Study on DPO and Toxicity</a><br>DPO는 유해한 능력을 지우지 않고 우회할 뿐이었다</li>
+<li><a href="../2401.02731/index.html">Parameter-Efficient Sparsity Crafting from Dense to Mixture-of-Experts for Instruction Tuning on General Tasks</a><br>dense 모델을 적은 파라미터 추가로 MoE로 바꿔 지시 튜닝했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

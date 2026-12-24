@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>\textlangle /think \textrangle Doesn’t Stop Reasoning: Analysis of Spurious CoT Termination | personal_study</title>
+<meta name="description" content="생각 종료 토큰을 넣어도 추론이 계속되는 현상 분석">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>\textlangle /think \textrangle Doesn’t Stop Reasoning: Analysis of Spurious CoT Termination</h1>
+    <p class="one">생각 종료 토큰을 넣어도 추론이 계속되는 현상 분석</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">EMNLP 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론 모델의 CoT를 학습 없이 줄이려고 중간에 종료 토큰(&lt;/think&gt;)을 넣는 방법이 있다. 그런데 넣은 뒤에도 답변 구간에서 추론이 이어질 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>이를 spurious CoT termination이라 부르고, 넣은 토큰에 attention이 덜 가는 것이 원인이라는 가설을 세웠다. 그 토큰의 attention을 높이는 EAB로 시험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="693" height="863" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>추론 모델 4개, benchmark 5개, 조기 종료 방법 2개에서 attention을 높이자 이 현상과 답변 길이가 줄었다. 토큰 삽입만으로는 전환이 보장되지 않았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2026.emnlp-main.1928/index.html">GR2: Mitigating Granularity Collapse via Adaptive Query Routing in Generative Retrieval</a><br>DocID의 세밀도에 맞는 expert로 질문을 보내는 생성 검색</li>
+<li><a href="../acl-2026.emnlp-main.203/index.html">Share More, Search Less: Collaborative Parallel Thinking for Efficient Test-Time Scaling</a><br>병렬 추론 가지끼리 발견을 나눠 중복 탐색 줄이기</li>
+<li><a href="../acl-2026.emnlp-main.2071/index.html">Generation-Gated Cascaded Routing for Large Language Models</a><br>로컬 모델이 답해 볼지부터 스스로 정하는 routing</li>
+<li><a href="../acl-2026.emnlp-main.2224/index.html">Adaptive Reasoning for Efficient Generative Retrieval</a><br>필요한 질문에만 추론을 쓰는 생성 검색 GEAR</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

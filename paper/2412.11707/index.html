@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context Filtering with Reward Modeling in Question Answering | personal_study</title>
+<meta name="description" content="reward modeling으로 검색 문맥의 군더더기를 걸러낸다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Context Filtering with Reward Modeling in Question Answering</h1>
+    <p class="one">reward modeling으로 검색 문맥의 군더더기를 걸러낸다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sangryul Kim,</span> <span class="author">James Thorne</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>COLING 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2412.11707;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>질의응답에서 검색해 온 문맥에는 관련 있는 정보와 없는 정보가 섞여 성능 향상을 방해한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>reward modeling으로 요약 모델을 학습해 핵심은 남기고 불필요한 부분은 뺀다. 데이터 쌍에서 유용한 정보를 가려내므로 비싼 사람 평가가 필요 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="800" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>token 하나당 정답 일치를 재는 새 지표 EPT가 baseline의 6.8배가 됐다. 자원이 적은 환경에서 token 효율이 크게 높아짐을 보였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2412.11120/index.html">Latent Reward: LLM-Empowered Credit Assignment in Episodic Reinforcement Learning</a><br>LLM이 만든 코드로 다면 보상을 뽑아 강화학습의 공 배분을 개선했다</li>
+<li><a href="../2412.11605/index.html">SPaR: Self-Play with Tree-Search Refinement to Improve Instruction-Following in Large Language Models</a><br>이전 답을 조금씩만 고쳐 비교 쌍을 만드는 self-play SPaR</li>
+<li><a href="../2412.11803/index.html">UAlign: Leveraging Uncertainty Estimations for Factuality Alignment on Large Language Models</a><br>불확실성 값을 입력에 넣어 LLM이 모르는 것은 거절하게 했다</li>
+<li><a href="../2412.12497/index.html">NLSR: Neuron-Level Safety Realignment of Large Language Models Against Harmful Fine-Tuning</a><br>손상된 안전 neuron만 옮겨 심어 학습 없이 안전성을 되살렸다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

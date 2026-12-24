@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inverted Detection and Control in Steering Vectors | personal_study</title>
+<meta name="description" content="개념을 잘 구분하면서 조향하면 반대로 작동하는 벡터를 찾아냈다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Inverted Detection and Control in Steering Vectors</h1>
+    <p class="one">개념을 잘 구분하면서 조향하면 반대로 작동하는 벡터를 찾아냈다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Max Torop,</span> <span class="author">Aria Masoomi,</span> <span class="author">Jennifer Dy</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2608.02957;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>조향 벡터는 개념이 있는 글과 없는 글을 잘 가르면, 그 방향으로 밀 때 개념이 강해진다고 가정한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>잘 구분하는데도 반대 행동을 늘리는 벡터를 ISV라 부르고, 뒤 층의 attention head에 어떤 영향을 주는지 분석했다. 글을 생성해 보지 않고 가려내는 방법을 만들어 해당 벡터의 부호를 뒤집었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="381" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Gemma 3 12B, Qwen 2.5 14B, Olmo 3 7B의 개념 5개에서, 조향 기법 ITI에 적용하니 실험 30개 중 27개가 0.9~138% 좋아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2607.20596/index.html">Are Single-Token Sparse Autoencoder Features Causally Necessary? Layer-Depth and SAE-Family Effects</a><br>단어 하나짜리 SAE 특징을 지워 인과 역할이 SAE 종류마다 다름을 보였다</li>
+<li><a href="../2607.21620/index.html">From Profiles to Steering Vectors: Global Sparse Priors and Local Semantic Calibration for Personalized Text Generation</a><br>SAE로 뽑은 사용자 문체를 조향에 써서 추가 학습 없이 개인화했다</li>
+<li><a href="../2608.24988/index.html">Does Fine-Tuning Undo Activation Steering? Behavioural Recovery Without Weight-Edit Reversal</a><br>가중치에 심은 조향이 이후 미세조정에도 남는지 확인했다</li>
+<li><a href="../2608.28233/index.html">REINS: Refusal-Enhanced Inhibitory Steering with Sparse Autoencoder Features</a><br>위험한 이어쓰기는 누르고 거절 특징은 키우는 SAE 조향을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

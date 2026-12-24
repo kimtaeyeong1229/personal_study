@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Do VLMs NOTICE? A Mechanistic Interpretability Pipeline for Gaussian-Noise-free Text-Image Corruption and Evaluation | personal_study</title>
+<meta name="description" content="잡음 대신 뜻있는 짝 입력으로 VLM 내부를 분석하는 도구">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>What Do VLMs NOTICE? A Mechanistic Interpretability Pipeline for Gaussian-Noise-free Text-Image Corruption and Evaluation</h1>
+    <p class="one">잡음 대신 뜻있는 짝 입력으로 VLM 내부를 분석하는 도구</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Michal Golovanevsky,</span> <span class="author">William Rudman,</span> <span class="author">Vedant Palit,</span> <span class="author">Ritambhara Singh,</span> <span class="author">Carsten Eickhoff</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NAACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.16320;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>이미지와 글을 함께 다루는 VLM은 판단 과정이 불투명해 중요한 분야에 쓰기 부담스럽다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>NOTICE는 가우시안 잡음으로 입력을 망치지 않는다. 그림은 뜻만 살짝 다른 짝 이미지로, 글은 대칭 토큰 교체로 바꿔 causal mediation analysis(중간 값을 바꿔 영향을 재는 분석)를 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="351" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>BLIP 같은 모델에서 중간 층 cross-attention head가 중요했다. 여러 과제와 입력 종류에 두루 기여하며 이미지 분할, 물체 억제 같은 일을 맡는 공통 head들도 찾았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.11779/index.html">Compact Proofs of Model Performance via Mechanistic Interpretability</a><br>모델 내부를 해석해 성능 하한을 짧게 증명하는 방법을 시험</li>
+<li><a href="../2406.16033/index.html">Unlocking the Future: Exploring Look-Ahead Planning Mechanistic Interpretability in Large Language Models</a><br>LLM이 계획할 때 미래 행동을 미리 품는지 들여다봤다</li>
+<li><a href="../2406.16778/index.html">Finding Transformer Circuits With Edge Pruning</a><br>component 사이의 edge를 gradient로 가지치기해 circuit을 찾았다</li>
+<li><a href="../2406.17969/index.html">Encourage or Inhibit Monosemanticity? Revisit Monosemanticity from a Feature Decorrelation Perspective</a><br>neuron이 한 개념만 맡는 성질을 높이면 선호 정렬이 좋아졌다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

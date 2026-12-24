@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLUG: Leveraging Pivot Language in Cross-Lingual Instruction Tuning | personal_study</title>
+<meta name="description" content="영어로 지시를 먼저 처리한 뒤 목표 언어로 답하게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>PLUG: Leveraging Pivot Language in Cross-Lingual Instruction Tuning</h1>
+    <p class="one">영어로 지시를 먼저 처리한 뒤 목표 언어로 답하게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhihan Zhang,</span> <span class="author">Dong-Ho Lee,</span> <span class="author">Yuwei Fang,</span> <span class="author">Wenhao Yu,</span> <span class="author">Mengzhao Jia,</span> <span class="author">Meng Jiang,</span> <span class="author">Francesco Barbieri</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2311.08711;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM은 사전학습 데이터의 언어 분포가 고르지 않아, 자원이 적은 언어에서는 지시를 잘 따르지 못한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>PLUG는 영어 같은 자원 많은 언어를 징검다리(pivot)로 쓴다. 모델이 pivot 언어로 지시를 먼저 다룬 다음 목표 언어로 답하도록 학습한다. 중국어, 한국어, 이탈리아어, 스페인어의 X-AlpacaEval도 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="899" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>목표 언어로 바로 답하는 것보다 지시 수행 능력이 평균 29% 좋아졌다. 영어가 아닌 pivot 언어도 효과가 있었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2311.08089/index.html">Improving In-context Learning of Multilingual Generative Language Models with Cross-lingual Alignment</a><br>번역 문장 쌍으로 언어 사이를 맞춰 다국어 능력을 높였다</li>
+<li><a href="../2311.08380/index.html">Direct Preference Optimization for Neural Machine Translation with Minimum Bayes Risk Decoding</a><br>DPO로 튜닝해 추가 계산 없이 MBR decoding의 번역 품질을 얻었다</li>
+<li><a href="../2311.08788/index.html">X-Eval: Generalizable Multi-aspect Text Evaluation via Augmented Instruction Tuning with Auxiliary Evaluation Aspects</a><br>학습 때 없던 평가 항목까지 채점하는 글 평가 모델 X-Eval</li>
+<li><a href="../2311.09502/index.html">SQATIN: Supervised Instruction Tuning Meets Question Answering for Improved Dialogue NLU</a><br>대화 의도와 값 추출을 질문 답하기로 바꿔 지시 튜닝했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

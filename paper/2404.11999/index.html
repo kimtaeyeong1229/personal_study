@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token-level Direct Preference Optimization | personal_study</title>
+<meta name="description" content="답 전체가 아니라 토큰마다 선호를 최적화하는 TDPO">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Token-level Direct Preference Optimization</h1>
+    <p class="one">답 전체가 아니라 토큰마다 선호를 최적화하는 TDPO</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yongcheng Zeng,</span> <span class="author">Guoqing Liu,</span> <span class="author">Weiyu Ma,</span> <span class="author">Ning Yang,</span> <span class="author">Haifeng Zhang,</span> <span class="author">Jun Wang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2404.11999;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>기존 정렬은 완성된 답 전체를 비교하지만, 생성은 토큰 하나씩 이루어진다. 기준 모델과의 거리 조절도 효율적이지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Bradley-Terry 모델을 토큰 단위 보상에 적용하고, 토큰마다 forward KL(기준 모델의 분포를 폭넓게 덮게 하는 거리) 제약을 건다. 보상 모델을 따로 만들 필요는 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="289" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>감정 조절 생성과 단일 턴 대화에서 DPO보다 정렬과 다양성의 균형이 좋았고, 답 품질은 DPO와 PPO 기반 RLHF보다 크게 나았다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2404.10719/index.html">Is DPO Superior to PPO for LLM Alignment? A Comprehensive Study</a><br>DPO와 PPO를 이론과 실험으로 비교해 PPO의 우세를 주장</li>
+<li><a href="../2404.11049/index.html">Stepwise Alignment for Constrained Language Model Policy Optimization</a><br>보상과 안전을 한 단계씩 차례로 정렬하는 SACPO</li>
+<li><a href="../2404.12318/index.html">Reuse Your Rewards: Reward Model Transfer for Zero-Shot Cross-Lingual Alignment</a><br>한 언어의 보상 모델을 다른 언어 정렬에 그대로 재사용</li>
+<li><a href="../2404.13846/index.html">Filtered Direct Preference Optimization</a><br>DPO 학습 중 품질 낮은 선호 데이터를 걸러내는 fDPO</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>
