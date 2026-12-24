@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectral DPO: Mitigating Validation Collapse via Heavy-Tailed Regularization | personal_study</title>
+<meta name="description" content="가중치 spectrum을 규제해 DPO의 성능 붕괴를 늦춘 Spectral DPO">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Spectral DPO: Mitigating Validation Collapse via Heavy-Tailed Regularization</h1>
+    <p class="one">가중치 spectrum을 규제해 DPO의 성능 붕괴를 늦춘 Spectral DPO</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">EMNLP 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>DPO에서도 선호 대리 지표는 계속 오르는데 추론, 사실성, 안전성은 나빠지는 일이 생긴다. 저자들은 이를 validation collapse라 부른다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Random Matrix Theory를 바탕으로 이 현상이 가중치의 기하에 드러나는지 물었다. 조정된 층의 상위 특이값들을 Lanczos 방법으로 근사해, spectrum이 heavy tail 형태를 유지하고 최대 방향이 과하게 커지지 않게 벌점을 더한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="830" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>가장 강한 기준 방법보다 2.33~2.42점 높았고, 일반 DPO가 나빠지는 10 epoch 동안 정확도를 지켰다. 실험은 모두 rank-64 LoRA에서 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2026.emnlp-main.535/index.html">Expanding the Solvable Frontier: Policy-Adaptive Curriculum Learning for Reasoning RL</a><br>현재 모델이 풀 수 있는 경계를 추적해 문제를 배치하는 curriculum</li>
+<li><a href="../acl-2026.emnlp-main.65/index.html">CoPRM: A Collaborative Process Reward Model for Guiding Search Agent Reasoning</a><br>두 가지 평가를 교차 검증한 데이터로 검색 agent용 PRM 학습</li>
+<li><a href="../acl-2026.emnlp-main.797/index.html">SCRIBE: Learning Reusable Skill Rubrics for Process Reward Models</a><br>추론을 하위 목표로 나눠 재사용 가능한 채점 기준을 만드는 SCRIBE</li>
+<li><a href="../acl-2026.emnlp-main.851/index.html">Architecture-Conditioned Reinforcement Learning Makes Sliding-Window Attention Competitive in Math Reasoning</a><br>sliding-window attention 모델의 수학 추론 격차를 RL로 좁혔다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

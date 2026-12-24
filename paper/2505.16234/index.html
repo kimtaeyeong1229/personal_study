@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIFEBENCH: Evaluating Length Instruction Following in Large Language Models | personal_study</title>
+<meta name="description" content="LLM이 요청한 길이를 지키는지 재는 LIFEBench를 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>LIFEBENCH: Evaluating Length Instruction Following in Large Language Models</h1>
+    <p class="one">LLM이 요청한 길이를 지키는지 재는 LIFEBench를 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wei Zhang,</span> <span class="author">Zhenhong Zhou,</span> <span class="author">Kun Wang,</span> <span class="author">Junfeng Fang,</span> <span class="author">Yuanhe Zhang,</span> <span class="author">Rui Wang,</span> <span class="author">Ge Zhang,</span> <span class="author">Xavier Li</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.16234;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM은 어려운 추론을 하면서도 1만 단어 소설처럼 길이를 지정하면 잘 못 지킨다. 기존 benchmark는 주로 품질만 봤다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>영어와 중국어, 과제 4종류에 16~8192 단어의 길이 조건을 건 10,800개 문항을 만들고 LLM 26개를 평가했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>대부분 짧은 길이는 지키지만 어느 지점을 넘으면 급격히 나빠졌고, 거의 모두 업체가 밝힌 최대 출력 길이에 못 미쳤으며, 출력 창이 긴 모델도 나을 것이 없었다. 추론 모델이 긴 글 전용 모델보다 잘 지켰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.15293/index.html">LLM-Explorer: A Plug-in Reinforcement Learning Policy Exploration Enhancement Driven by Large Language Models</a><br>LLM이 학습 상황을 읽고 RL의 탐색 방식을 조절하게 했다</li>
+<li><a href="../2505.16142/index.html">RLKD: Distilling LLMs’ Reasoning via Reinforcement Learning</a><br>teacher의 여러 갈래 추론 구조를 RL로 student에게 옮겼다</li>
+<li><a href="../2505.16265/index.html">Think-RM: Enabling Long-Horizon Reasoning in Generative Reward Models</a><br>길게 생각한 뒤 채점하는 생성형 reward model Think-RM을 만들었다</li>
+<li><a href="../2505.16368/index.html">SATURN: SAT-based Reinforcement Learning to Unleash LLMs Reasoning</a><br>SAT 문제로 난이도를 조절하며 추론을 강화학습했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

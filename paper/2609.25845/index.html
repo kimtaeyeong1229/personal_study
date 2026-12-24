@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Jev: Accurate and Efficient Decisions from Shared Visual Context | personal_study</title>
+<meta name="description" content="사진 한 장에 대한 여러 객관식 질문을 한 번에 싸게 답한다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Visual Jev: Accurate and Efficient Decisions from Shared Visual Context</h1>
+    <p class="one">사진 한 장에 대한 여러 객관식 질문을 한 번에 싸게 답한다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Guanxu Yu,</span> <span class="author">Yuhang Yao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.25845;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>서비스에 쓰는 그림 모델은 글을 길게 쓰기보다 고르는 일을 많이 한다. &quot;이 사진에 상표가 있나?&quot; 같은 질문이다. 답과 함께 믿을 만한 확률도 있어야 확실한 것은 자동으로 넘기고 애매한 것은 사람에게 보낼 수 있다. 질문마다 사진을 다시 읽으면 낭비도 크다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>시험 감독이 사진을 한 번 보여 주고 문제지만 바꿔 주는 것과 같다. Visual Jev는 사진을 한 번만 읽어 두고, 여러 객관식 질문이 그 결과를 함께 쓰게 한다. 질문끼리는 서로 보지 못한다. 답은 글로 쓰지 않고, 보기마다 모델이 매긴 확률을 바로 읽는다.</p>
+<p>공개된 4B 그림 언어 모델을 정답 고르기로 추가 학습하고, 확률이 실제 정답률과 맞도록 temperature scaling이라는 보정을 했다. 그런 다음 확률이 기준을 넘으면 받아들이고 아니면 검토로 넘기는 방식이 잘 되는지 살폈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="416" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 사진은 한 번만 읽고, 질문들은 서로 분리된 채 그 결과를 함께 쓴다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>네 시험의 평균 정확도가 83.4%에서 88.5%로 올랐다. 유료 서비스인 Jev보다 2.77%포인트, OpenAI Decisions보다 5.06%포인트 높았다. 사진 한 장에 질문 32개를 물을 때 질문당 시간은 20.5ms에서 5.6ms로 줄었다. 다만 보기 순서만 바꿔도 SNLI-VE에서 받아들일지 검토할지가 17% 바뀌었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table4.webp" width="740" height="463" loading="lazy" alt="Table 4"></div>
+    <figcaption><b>Figure 2:</b> 같은 질문으로 비교한 정확도와 확률의 질이다.</figcaption>
+    <div class="src">Table 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>정답 표시가 있는 사진으로 기준을 정해도 실제 오류율이 목표를 넘는 경우가 있었다. 그래서 기준값은 안전 보장이 아니다. 보기 안에 정답이 없는 경우를 알아채지도 못한다. 비교한 유료 서비스가 무엇으로 학습했는지는 알 수 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="734" height="612" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 3:</b> 보기 순서만 바꿨는데 받아들일지 검토할지가 달라지는 예다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.23362/index.html">Instance-Optimal Estimation with Multiple LLM Judges on a Budget</a><br>예산이 정해져 있을 때 어떤 채점 모델에게 어떤 문제를 몇 번 물을지 정하는 최적에 가까운 방법을 증명했다.</li>
+<li><a href="../2606.26429/index.html">DualEval: Joint Model-Item Calibration for Unified LLM Evaluation</a><br>정답이 있는 시험과 사람 선호 대결을 한 눈금에 합쳐, 모델 순위와 문제 품질을 함께 추정했다.</li>
+<li><a href="../2609.26550/index.html">JEV-as-a-Judge: Accept When Confident, Escalate When Unsure</a><br>이유 없이 답만 고르는 모델이 싼 채점자로 쓸 만한지 쟀다.</li>
+<li><a href="../2609.28587/index.html">NumericJev: Jev-like LLM Numerical Decoding with Multiway Decision Trees</a><br>고르기만 하는 모델에게 스무고개처럼 물어 숫자를 얻는다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

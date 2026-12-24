@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Stages of Folding: Convergent Mechanisms in AI Protein Folding Trunks | personal_study</title>
+<meta name="description" content="단백질 구조를 예측하는 AI 세 종류가 모두 두 단계로 접힘을 계산한다는 것을 밝혔다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Two Stages of Folding: Convergent Mechanisms in AI Protein Folding Trunks</h1>
+    <p class="one">단백질 구조를 예측하는 AI 세 종류가 모두 두 단계로 접힘을 계산한다는 것을 밝혔다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Kevin Lu et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.06020;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>ESMFold나 OpenFold 같은 AI는 아미노산 서열만 보고 단백질의 입체 모양을 예측한다. 하지만 안에서 어떻게 계산하는지는 거의 알려지지 않았다. 구조가 다른 모델들이 같은 원리를 배우는지도 궁금한 점이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>이 모델들은 두 가지 메모를 번갈아 고쳐 쓴다. 하나는 아미노산 하나하나에 대한 서열 메모, 다른 하나는 아미노산 두 개 사이의 관계를 적은 쌍 메모다. 저자들은 머리핀 모양으로 접히는 단백질의 메모를, 나선 모양으로 접히는 단백질의 계산 중간에 옮겨 심었다. 그리고 결과가 머리핀으로 바뀌는지를 층마다 확인했다.</p>
+<p>또 전하나 거리 같은 특징의 방향을 찾아 일부러 밀어 보았다. 예를 들어 양쪽에 반대 전하를 주면 서로 끌려 머리핀이 생기는지 본다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1218" height="555" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> 옮겨 심기 실험의 방법. 머리핀 단백질의 내부 값을 나선 단백질에 넣는다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>ESMFold, OpenFold, Boltz-1에서 모두 같은 순서가 나왔다. 앞쪽 층에서는 서열 메모를 옮길 때 효과가 있었고, 이때 전하 같은 화학 정보가 쌍 메모로 넘어갔다. 뒤쪽 층에서는 쌍 메모를 옮길 때 효과가 있었고, 여기에는 거리와 접촉 정보가 담겨 있었다. 한 모델의 마지막 쌍 메모를 다른 모델에 넣어도 500개 사례 중 65~78%에서 머리핀이 유지됐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1220" height="619" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 층별로 메모를 옮긴 효과. 서열 메모는 앞쪽, 쌍 메모는 뒤쪽 층에서 모양을 바꾼다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>나선, 머리핀, 네 가닥 판 등 일부 모양과 길이 1,000 이하의 단백질에서 확인했다. 억지로 바꾼 구조에는 원자가 부딪치거나 사슬이 끊기는 경우가 있었다. 실제로 그 모양으로 안정하게 접히는지 실험으로 확인한 것은 아니다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.26784/index.html">LLMs Process Lists With General Filter Heads</a><br>&quot;과일만 골라라&quot; 같은 조건을 담아 두는 어텐션 헤드를 찾고, 다른 목록에 옮겨도 작동함을 보였다.</li>
+<li><a href="../2512.07730/index.html">SAVE: Sparse Autoencoder-Driven Visual Information Enhancement for Mitigating Object Hallucination</a><br>이미지를 제대로 볼 때 켜지는 내부 특징을 키워, 없는 물체를 말하는 실수를 줄였다.</li>
+<li><a href="../2603.00029/index.html">Embracing Anisotropy: Turning Massive Activations into Interpretable Control Knobs for Large Language Models</a><br>값이 유난히 큰 소수의 내부 차원이 분야별 지식을 담는다고 보고, 그 차원만 밀어 모델을 조종했다.</li>
+<li><a href="../2603.02919/index.html">Interpretable Motion-Attentive Maps: Spatio-Temporally Localizing Concepts in Video Diffusion Transformers</a><br>영상 생성 모델 안에서 &quot;달린다&quot; 같은 움직임이 언제 어디서 일어나는지 보여 주는 지도를 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

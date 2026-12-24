@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generative Curation Yields Bigger and Better Data for Pretraining LLMs | personal_study</title>
+<meta name="description" content="규칙과 분류기 대신 LLM이 글로 쓴 기준을 읽고 웹 문서를 추출하고 거르게 해, 더 많고 좋은 데이터를 얻었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Generative Curation Yields Bigger and Better Data for Pretraining LLMs</h1>
+    <p class="one">규칙과 분류기 대신 LLM이 글로 쓴 기준을 읽고 웹 문서를 추출하고 거르게 해, 더 많고 좋은 데이터를 얻었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Michael J. Ryan,</span> <span class="author">William Held,</span> <span class="author">Suhas Kotha,</span> <span class="author">Yejin Choi,</span> <span class="author">Diyi Yang,</span> <span class="author">Percy Liang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2612.02061;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 사전학습 데이터는 대부분 Common Crawl 웹 페이지에서 나온다. 웹이 너무 커서 HTML에서 글을 뽑는 규칙 기반 추출기, 언어 판별, 규칙 필터, 품질 분류기를 차례로 거치는 값싼 방법만 썼다. 그런데 이 단계들은 부정확하고 오류가 쌓인다. 예를 들어 수식이나 코드가 많은 좋은 페이지가 추출 중에 망가지거나 규칙에 걸려 버려진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>GC-LLM(Generative Curation with LLMs)은 이 단계들을 LLM 하나와 자연어로 쓴 데이터 기준서(spec)로 바꿨다. LLM은 기준서를 읽고 원래 HTML을 학습용 글로 옮겨 적거나, 맞지 않는 문서는 버린다. 규칙이 코드와 분류기 가중치에 흩어지지 않고 읽을 수 있는 문서 하나에 모인다.</p>
+<p>웹 전체에 쓰기에는 LLM이 너무 비싸서, Qwen3-8B 큐레이터의 판단을 FastText, 26M 파라미터 transformer, 68M 파라미터 BERT로 된 단계별 분류기(GC-Cascade)에 증류했다. 앞 단계에서 확실한 것을 싸게 거르고 애매한 것만 다음 단계로 넘긴다. 이 cascade로 Common Crawl 전체를 처리해 17.1T 토큰 데이터셋 Atlantic-CC를 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1218" height="635" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 기존 웹 데이터 처리 단계(위)와 LLM과 기준서로 추출과 거르기를 함께 하는 GC-LLM, 이를 증류한 cascade(아래).</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>같은 Common Crawl 원본에서 GC-LLM은 DCLM보다 13.5배, Nemotron-CC보다 1.3배 많은 학습 토큰을 남겼다. 157M, 1B, 2.9B 모델에서 이 데이터로 학습하면 bits per byte(bpb, 낮을수록 좋음)가 두 기준보다 최대 12.9% 낮았다. GC-Cascade는 LLM 큐레이터와 거르기 판단이 94.6% 일치했고, 1B와 2.9B 모델에서 최고 bpb를 5.3~9.1% 더 낮췄다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1220" height="708" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 1B 등 여러 규모에서 데이터셋별 평가 bpb. 생성형 큐레이션 데이터가 가장 낮다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>LLM이 페이지에 없는 내용을 지어내는 문제가 있다. 페이지 1,000개를 조사했을 때 증류한 Qwen3-8B는 사실을 바꾸는 심각한 환각이 1.6%였고, 규칙 기반 추출기 Trafilatura는 0.0%였다. 모델이 기준서와 상관없이 판단하는 지시 불이행 위험도 저자들이 함께 다뤘다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.36205/index.html">Grouped Mixture-of-Experts</a><br>은닉 상태를 여러 그룹으로 나눠 그룹마다 전문가를 고르게 해 MoE 성능을 높였다.</li>
+<li><a href="../2611.37471/index.html">Scaling Laws for LLM Memory Sparsity</a><br>희소 메모리 층의 스케일링 법칙을 세워, 어떤 예산에서 PKM이 MoE보다 나은지 보였다.</li>
+<li><a href="../2612.07395/index.html">MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale</a><br>GPU 하드웨어 제약에 맞춰 설계한 희소 어텐션으로 KV 캐시를 4배 줄이고 커널을 빠르게 했다.</li>
+<li><a href="../2612.19608/index.html">Nex N3-266B-Base Technical Report: Scaling Human Supervision to the Full Pre-training Corpus</a><br>데이터 파이프라인마다 사람의 품질 기준과 에이전트 검증을 넣어 266B 기본 모델을 학습했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

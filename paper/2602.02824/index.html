@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CALIBURN: Self-Calibrated LLM Unlearning Alignment | personal_study</title>
+<meta name="description" content="모델의 확신도에 맞춰 잊히는 강도를 조절하는 언러닝">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>CALIBURN: Self-Calibrated LLM Unlearning Alignment</h1>
+    <p class="one">모델의 확신도에 맞춰 잊히는 강도를 조절하는 언러닝</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhengbang Yang,</span> <span class="author">Yisheng Zhong,</span> <span class="author">Junyuan Hong,</span> <span class="author">Zhuangdi Zhu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.02824;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>원치 않는 지식을 지우는 언러닝은 Gradient Ascent처럼 다른 지식까지 잊기 쉽다. 정렬 기반 방식은 참조 모델에 좌우되고, 둘 다 지식 보존용 데이터가 많이 필요했다. 안전과 개인정보 문제에서 필요한 기술이지만 부작용이 컸다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>지울 지식에 대해 모델이 얼마나 확신하는지 재고, 그 값으로 언러닝의 기울기 갱신을 더 정밀하게 조절한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="692" height="668" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>MUSE, WMDP 등에서 최신 방법보다 지식 제거와 성능 보존의 균형이 좋았고, 보존 데이터에 덜 의존했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2601.22588/index.html">Rethinking LLM-as-a-Judge: Representation-as-a-Judge with Small Language Models via Semantic Capacity Asymmetry</a><br>작은 모델의 내부 표현을 읽어 큰 LLM 심판을 대신하기</li>
+<li><a href="../2602.00521/index.html">Diagnosing the Reliability of LLM-as-a-Judge via Item Response Theory</a><br>문항반응이론으로 LLM 심판이 믿을 만한 측정 도구인지 진단했다</li>
+<li><a href="../2602.03402/index.html">Risk Awareness Injection: Calibrating Vision-Language Models for Safety without Compromising Utility</a><br>흐려진 위험 신호를 증폭해 VLM의 jailbreak를 막았다</li>
+<li><a href="../2602.06625/index.html">FairJudge : An Adaptive, Debiased, and Consistent LLM-as-a-Judge</a><br>채점 행동 자체를 학습시켜 편향이 적고 일관된 심판을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

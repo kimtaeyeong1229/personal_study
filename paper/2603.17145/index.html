@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REAL: Regression-Aware Reinforcement Learning for LLM-as-a-Judge | personal_study</title>
+<meta name="description" content="채점 모델이 정답에서 얼마나 벗어났는지를 보상으로 줘, 점수가 사람 평가와 더 잘 맞게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>REAL: Regression-Aware Reinforcement Learning for LLM-as-a-Judge</h1>
+    <p class="one">채점 모델이 정답에서 얼마나 벗어났는지를 보상으로 줘, 점수가 사람 평가와 더 잘 맞게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yasi Zhang,</span> <span class="author">Tianyu Chen,</span> <span class="author">Mingyuan Zhou,</span> <span class="author">Oscar Leong,</span> <span class="author">Ying Nian Wu,</span> <span class="author">Michal Lukasik</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.17145;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM에게 다른 모델의 답을 1점에서 5점처럼 채점하게 하는 방식을 LLM-as-a-Judge라고 한다. 이런 채점 모델을 강화학습으로 훈련할 때는 보통 맞으면 1, 틀리면 0인 보상을 준다. 그러면 정답이 5점일 때 4점을 준 것과 1점을 준 것이 똑같이 틀린 것으로 처리된다. 점수의 순서를 살린 기존 방법은 정해진 풀이를 따라 배우는 지도학습에 머물러, 모델이 더 나은 채점 이유를 스스로 찾지 못했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>핵심은 정답과의 거리가 멀수록 벌점을 크게 주는 것이다. 정답이 5점이면 4점은 조금만, 1점은 크게 깎는다. 여기서 모델의 점수는 뽑힌 숫자 하나가 아니라, 각 점수에 준 확률로 계산한 기댓값이다.</p>
+<p>그런데 이 보상은 학습 중인 모델의 확률로 계산되기 때문에 모델이 바뀌면 보상도 바뀐다. 보통의 강화학습 공식은 이런 경우에 맞지 않는다. REAL은 보상이 모델에 의존하는 경우까지 다루는 일반화된 정책 기울기를 쓴다. 식을 풀면 학습이 두 부분으로 나뉜다. 하나는 여러 채점 이유(추론 과정)를 시도해 좋은 것을 늘리는 탐색이고, 다른 하나는 마지막 점수를 정답 쪽으로 직접 당기는 교정이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="711" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> REAL의 전체 구조. 정답과의 거리를 반영한 보상으로 추론 과정 탐색과 점수 교정을 함께 학습한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>네 개 벤치마크 평균에서 Mistral2-7B 기반 REAL의 사람 점수와의 Pearson 상관(100을 곱한 값)은 67.9였다. 출발점인 지도학습 모델 TRACT는 63.2, 맞고 틀림만 보상한 강화학습은 64.1이었다. Qwen3-32B에서는 지도학습 기준 모델보다 Pearson이 8.40, Spearman이 7.20 높았다. 이득은 학습 분포 밖 벤치마크에서 주로 나왔고, 분포가 가까운 FB Bench에서는 Mistral2-7B 기준 93.2로 TRACT의 93.9보다 조금 낮았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1401" height="941" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 네 벤치마크에서 잰 사람 점수와의 상관. 맨 아래 REAL 행을 같은 묶음의 TRACT, RAFT와 비교하면 된다.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 학습에 쓰는 점수 라벨에 잡음이나 편향이 있으면 모델도 그 방향으로 맞춰진다고 밝혔다. 채점 이유를 모델이 스스로 쓰므로 바탕 모델의 편향도 이어받을 수 있다. Qwen3-32B는 계산 비용 때문에 기준 모델을 하나(RAFT)만 돌렸다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2601.13735/index.html">Reasoning or Fluency? Dissecting Probabilistic Confidence in Best-of-N Selection</a><br>모델의 확신 점수는 추론이 옳은지보다 글이 매끄러운지를 주로 본다.</li>
+<li><a href="../2603.03417/index.html">Parallel Test-Time Scaling with Multi-Sequence Verifiers</a><br>여러 풀이를 따로따로가 아니라 한꺼번에 견주어 보며 맞는 답을 고른다.</li>
+<li><a href="../2605.12517/index.html">Bridging the Missing-Modality Gap: Improving Text-Only Calibration of Vision Language Models</a><br>이미지 없이 글만 받을 때 흔들리는 시각 언어 모델에, 상상한 이미지 신호를 넣어 정확도와 확신을 바로잡았다.</li>
+<li><a href="../2605.23362/index.html">Instance-Optimal Estimation with Multiple LLM Judges on a Budget</a><br>예산이 정해져 있을 때 어떤 채점 모델에게 어떤 문제를 몇 번 물을지 정하는 최적에 가까운 방법을 증명했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

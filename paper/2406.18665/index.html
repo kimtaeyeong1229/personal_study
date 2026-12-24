@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteLLM: Learning to Route LLMs with Preference Data | personal_study</title>
+<meta name="description" content="사람들의 모델 비교 투표로 라우터를 학습시켜 비싼 모델 호출을 줄였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>RouteLLM: Learning to Route LLMs with Preference Data</h1>
+    <p class="one">사람들의 모델 비교 투표로 라우터를 학습시켜 비싼 모델 호출을 줄였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Isaac Ong,</span> <span class="author">Amjad Almahairi,</span> <span class="author">Vincent Wu,</span> <span class="author">Wei-Lin Chiang,</span> <span class="author">Tianhao Wu,</span> <span class="author">Joseph E. Gonzalez,</span> <span class="author">M Waleed Kadous,</span> <span class="author">Ion Stoica</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.18665;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>좋은 모델은 비싸고 싼 모델은 어려운 질문에 약하다. 질문을 보고 둘 중 어디로 보낼지 정하는 라우터가 있으면 좋지만, 어떤 질문이 싼 모델로도 충분한지 알려 주는 학습 데이터가 필요하다. 새로운 종류의 질문과 다른 모델에도 통해야 쓸모가 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 Chatbot Arena의 투표를 학습 데이터로 썼다. 사용자가 이름을 가린 두 모델의 답을 보고 더 나은 쪽을 고르는 사이트로, 80k개의 대결 기록이 있다. 이 기록에서 이 질문이라면 강한 모델이 이길 확률이 얼마인지 배운다. 확률이 기준을 넘으면 강한 모델로, 아니면 약한 모델로 보낸다.</p>
+<p>라우터는 네 종류를 만들었다. 비슷한 질문의 투표에 무게를 더 두는 방식, 영화 추천에 쓰는 것과 같은 행렬 분해, BERT 분류기, 작은 LLM 분류기다. 투표만으로 모자란 분야는 GPT-4가 채점한 데이터나 정답이 있는 문제를 조금 더해 보강했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GPT-4와 Mixtral 8x7B를 섞어 썼다. 대화 시험 MT Bench에서 GPT-4 점수의 95%에 이르는 데, 무작위로 보내면 질문의 약 49.03%를 GPT-4에 보내야 했다. 보강 데이터로 배운 행렬 분해 라우터는 13.40%면 됐다. 저자들은 이를 3.66배 비용 절감으로 계산했다. MMLU와 GSM8K에서는 절감이 1.41배와 1.49배로 작다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1227" height="580" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> GPT-4 호출 비율과 성능의 관계. 점선인 무작위보다 위에 있을수록 좋은 라우터다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1218" height="539" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> MT Bench 결과. CPT(50%)는 목표 성능에 이르는 데 필요한 GPT-4 호출 비율로, 낮을수록 좋다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>투표 데이터만으로 배운 라우터는 MMLU 같은 시험 문제에서 무작위와 비슷했다. 저자들은 실제 서비스의 질문이 평가 데이터와 다를 수 있고, 모델 두 개 사이의 선택만 다뤘다고 밝혔다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/model-routing/index.html">Model Routing: 이 질문을 어느 모델에게 맡길 것인가</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2403.14403/index.html">Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity</a><br>질문의 난이도를 먼저 판별해 검색을 안 할지, 한 번 할지, 여러 번 할지 정한다.</li>
+<li><a href="../2404.14618/index.html">Hybrid LLM: Cost-Efficient and Quality-Aware Query Routing</a><br>질문 난이도를 미리 짐작해 쉬운 질문은 작은 모델로 보내 비용을 줄인다.</li>
+<li><a href="../2408.03314/index.html">Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters</a><br>문제 난이도에 맞춰 답하는 방식을 바꾸면 모델을 키우는 것보다 나을 때가 있다.</li>
+<li><a href="../2410.03834/index.html">GraphRouter: A Graph-based Router for LLM Selections</a><br>작업, 질문, LLM을 노드로 둔 그래프에서 간선을 예측해, 질문마다 성능과 비용이 맞는 LLM을 고른다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

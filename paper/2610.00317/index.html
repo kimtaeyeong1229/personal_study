@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DriftOPD: Sequence-Level Reverse-KL Distillation for One-Step VLA Policies | personal_study</title>
+<meta name="description" content="교사 모델 없이 시범 데이터만으로, 한 번에 행동을 만드는 VLA를 학습했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>DriftOPD: Sequence-Level Reverse-KL Distillation for One-Step VLA Policies</h1>
+    <p class="one">교사 모델 없이 시범 데이터만으로, 한 번에 행동을 만드는 VLA를 학습했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Youngjun Jun,</span> <span class="author">Kyumin Choi,</span> <span class="author">Youngmin Kim,</span> <span class="author">Seonghyun Jin,</span> <span class="author">Sunwoo Park,</span> <span class="author">Jangho Park,</span> <span class="author">Jong Chul Ye</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.00317;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>확산이나 흐름 정합 방식의 VLA는 행동을 만들 때 여러 번(예: 10단계) 계산해야 해서 느리다. 한 단계로 줄이는 증류는 보통 큰 교사 모델이나 로봇을 직접 돌려 본 결과가 필요하다. 또 지금 행동 묶음만 맞추면, 그 뒤 작업이 성공할지는 고려하지 않는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>시험 문제 하나만 맞히는 것이 아니라 시험 전체 점수를 생각하며 답을 고르는 것과 같다. 저자들은 전체 행동 순서에 대한 역 KL 목표를 두 부분으로 나눴다.</p>
+<p>첫째 묶음 항은 drifting 목표로, 한 단계 생성 결과가 시범 데이터의 분포와 맞도록 한다. 둘째 미래 항은 시범 데이터로 학습한 비평가(Q 함수)가 이 행동이 앞으로 성공으로 이어질지 점수를 매기게 한다. 교사 모델이나 추가 실행 없이 10k 단계만 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1218" height="675" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> VLA 학습 방식 비교. 시범 지도 학습, 교사 증류, 그리고 순서 전체를 보는 방식.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>RoboCasa365에서 π0.5 전체 미세 조정의 atomic seen 성공률은 10단계 교사가 39.6, 교사를 1단계로 돌리면 31.30, Drift만 쓰면 32.22, DriftOPD는 38.33이었다. GR00T N1.6에서도 교사 51.1, 1단계 교사 44.81, DriftOPD 49.44였다. 성공 하나에 드는 GPU 시간은 10단계 교사보다 2.60× 짧았다. 실제 로봇 양팔 작업에서는 76.7로 교사 80.0에 가까웠다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1219" height="472" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> RoboCasa365에서 교사, 1단계 교사, 증류 방법들의 성공률.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 비평가가 시범 데이터가 다루는 범위만큼만 배울 수 있다고 밝혔다. LIBERO 계열에서는 추가 이득이 작았고, 어려운 실제 작업에서는 13.3으로 교사 46.7에 크게 못 미쳤다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.34911/index.html">Don&#x27;t Throw Away the Tail: Action Upcycling for Policy Acceleration</a><br>버리던 행동 묶음의 뒷부분을 움직임이 매끄러울 때 계속 실행해 정책 호출 수를 줄였다.</li>
+<li><a href="../2609.36416/index.html">FineART: Fine-Grained Annotated Robotic Trajectory Dataset and Vision-Language-Action Model for Bimanual Manipulation</a><br>하위 작업 설명을 촘촘히 단 양팔 로봇 데이터와, 이를 배우는 VLA를 공개했다.</li>
+<li><a href="../2610.02832/index.html">FastOPD: On-Policy Distillation for Lightweight VLA Deployment</a><br>큰 VLA 교사를 한 지점에서만 불러, 작은 SmolVLA를 적은 단계로 빠르게 증류했다.</li>
+<li><a href="../2610.05273/index.html">When and What to Prune? Stage-Aware Visual Token Pruning for Efficient VLA</a><br>로봇 모델이 볼 곳을 정한 뒤에 이미지 토큰을 버려, 87.5%를 줄이고도 성공률을 거의 지켰다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

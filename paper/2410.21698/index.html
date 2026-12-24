@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the Role of Depth and Looping for In-Context Learning with Task Diversity | personal_study</title>
+<meta name="description" content="다양한 과제의 문맥 내 학습에 필요한 층 수를 밝히고, 루프 트랜스포머가 더 강건함을 증명했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>On the Role of Depth and Looping for In-Context Learning with Task Diversity</h1>
+    <p class="one">다양한 과제의 문맥 내 학습에 필요한 층 수를 밝히고, 루프 트랜스포머가 더 강건함을 증명했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Khashayar Gatmiry,</span> <span class="author">Nikunj Saunshi,</span> <span class="author">Sashank J. Reddi,</span> <span class="author">Stefanie Jegelka,</span> <span class="author">Sanjiv Kumar</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.21698;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>트랜스포머가 예시 몇 개만 보고 새 문제를 푸는 문맥 내 학습(ICL)은, 경사 하강 같은 학습 알고리즘을 흉내 내는 것으로 설명되어 왔다. 하지만 기존 이론은 한 종류의 가우스 데이터만 다뤄서, 층이 몇 개만 있어도 충분했다. 실제 모델은 매우 다양한 과제를 다루므로, 이때 깊이가 어떤 역할을 하는지는 알 수 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>문제 난이도의 폭이 넓을수록 풀이 단계가 더 필요한 것과 같다. 저자들은 입력 공분산의 고유값이 1에서 κ까지 퍼진 &#x27;다양한 과제 선형 회귀&#x27;를 정의하고, κ가 클수록 과제가 다양하다고 보았다.</p>
+<p>선형 주의 층으로 이 문제를 풀려면 log κ개 층(제한된 주의 형태에서는 √κ개)이 필요하다는 하한을 증명하고, 그만큼의 층으로 실제로 풀 수 있음도 보였다. 이어서 층마다 가중치를 공유하는 루프 트랜스포머도 같은 표현력을 가지는지, 분포가 바뀔 때 얼마나 버티는지 분석했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 층 트랜스포머는 이 표현력을 얻는 대신, 깊이가 깊어질수록 지수적으로 작은 분포 변화에도 강건하지 않음을 증명했다. 반면 루프 트랜스포머는 같은 log κ 하한을 맞추면서도 완만한 가정 아래 강건했다. 실험에서 κ를 2, 4, 8로 바꾸면 과제가 다양할수록 층이나 루프가 더 필요했다. 시험 분포를 학습 분포에서 벗어나게 하면 모든 설정에서 루프 모델이 여러 층 모델보다 강건했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="582" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 층 수 또는 루프 수에 따른 시험 손실. 과제가 다양할수록 더 많이 필요하다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="557" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 시험 분포가 학습 분포에서 멀어질 때 루프 모델과 여러 층 모델의 강건성.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>결과는 선형 회귀와 선형 주의라는 단순한 설정에서 얻은 것이다. 실험도 작은 규모의 합성 데이터로만 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.08292/index.html">Can Looped Transformers Learn to Implement Multi-step Gradient Descent for In-context Learning?</a><br>반복 Transformer가 여러 단계 경사하강법을 스스로 배운다는 것을 증명했다</li>
+<li><a href="../2410.20672/index.html">Relaxed Recursive Transformers: Effective Parameter Sharing with Layer-wise LoRA</a><br>이미 학습된 모델의 층을 묶어 공유시키고 작은 차이만 덧붙여 크기를 줄였다</li>
+<li><a href="../2412.06769/index.html">Training Large Language Models to Reason in a Continuous Latent Space</a><br>생각을 글 대신 내부 벡터로 이어 가게 하니 탐색이 필요한 문제에 강해졌다</li>
+<li><a href="../2502.05171/index.html">Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach</a><br>같은 층 묶음을 원하는 만큼 더 돌려 답을 개선하는 3.5B 모델을 학습했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WizardLM: Empowering large pre-trained language models to follow complex instructions | personal_study</title>
+<meta name="description" content="쉬운 지시문을 모델이 점점 어렵게 고쳐 쓰게 해 복잡한 지시에 강하게 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>WizardLM: Empowering large pre-trained language models to follow complex instructions</h1>
+    <p class="one">쉬운 지시문을 모델이 점점 어렵게 고쳐 쓰게 해 복잡한 지시에 강하게 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Can Xu,</span> <span class="author">Qingfeng Sun,</span> <span class="author">Kai Zheng,</span> <span class="author">Xiubo Geng,</span> <span class="author">Pu Zhao,</span> <span class="author">Jiazhan Feng,</span> <span class="author">Chongyang Tao,</span> <span class="author">Qingwei Lin</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2304.12244;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>지시를 따르는 모델을 만들려면 다양한 난이도의 지시문이 필요하다. 사람이 쓰면 시간이 많이 들고, 지치기 쉬워 어려운 문제를 꾸준히 만들지 못한다. 실제 사용자 대화를 모아도 쉬운 질문에 쏠려 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Evol-Instruct는 지시문을 진화시킨다. 예를 들어 &quot;1+1은?&quot;에서 출발해 조건을 붙이거나, 더 깊게 묻거나, 여러 단계를 거쳐야 풀리게 바꾼다. 깊이 쪽 진화는 조건 추가, 심화, 구체화, 추론 단계 늘리기, 입력 복잡하게 하기 다섯 가지다. 넓이 쪽 진화는 비슷하지만 완전히 새로운 지시문을 만든다.</p>
+<p>이 일은 모두 ChatGPT에게 시키고, 진화에 실패한 지시문은 걸러 낸다. Alpaca 데이터 52k개에서 시작해 네 차례 진화시켜 250k개를 얻었다. 비교 조건을 맞추려고 그중 70k개만 뽑아 LLaMA 13B를 학습했다. 이 모델이 WizardLM이다. 난이도를 고르게 맞춘 시험 문제 218개(WizardEval)도 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="960" height="948" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> &quot;1+1=?&quot;에서 시작해 깊이와 넓이 방향으로 지시문이 바뀌어 가는 예.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>아홉 가지 시험 평균에서 WizardLM-13b는 58.96으로 Vicuna-13b의 54.60, Alpaca-13b의 43.44보다 높았다. 수학 GSM8k는 37.15 대 24.34, 코드 HumanEval은 24.0 대 12.5로 Vicuna와 차이가 컸다. ChatGPT-3.5의 평균 76.15에는 못 미쳤다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1186" height="285" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 아홉 시험에서 ChatGPT-3.5, 공개 모델들과의 점수 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1245" height="515" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 3:</b> ShareGPT, Alpaca, 네 차례 진화한 지시문의 난이도 비교. 진화할수록 어려워진다.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>지시문과 답을 ChatGPT가 만들었으므로 그 모델에 기댄다. 일부 시험은 GPT-4가 채점했고, 사람 평가는 평가자 10명이 했다. 저자들은 이런 평가 방법이 규모와 신뢰성에 한계가 있고, 시험 문제가 모든 쓰임새를 대표하지 못한다고 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2212.10560/index.html">Self-Instruct: Aligning Language Models with Self-Generated Instructions</a><br>사람 대신 언어 모델이 직접 만든 지시문 데이터로 GPT-3를 가르쳤다</li>
+<li><a href="../2305.11206/index.html">LIMA: Less Is More for Alignment</a><br>잘 고른 예시 1,000개만으로 65B 모델을 쓸 만한 비서로 만들었다</li>
+<li><a href="../2305.14314/index.html">QLoRA: Efficient Finetuning of Quantized LLMs</a><br>모델을 4비트로 줄여 둔 채 작은 부품만 학습해, 65B 모델을 GPU 한 장으로 미세조정했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

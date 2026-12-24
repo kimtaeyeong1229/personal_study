@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>h1: Bootstrapping LLMs to Reason over Longer Horizons via Reinforcement Learning | personal_study</title>
+<meta name="description" content="쉬운 문제를 이어 붙인 사슬로 긴 추론 능력을 RL했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>h1: Bootstrapping LLMs to Reason over Longer Horizons via Reinforcement Learning</h1>
+    <p class="one">쉬운 문제를 이어 붙인 사슬로 긴 추론 능력을 RL했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sumeet Ramesh Motwani,</span> <span class="author">Alesia Ivanova,</span> <span class="author">Ziyang Cai,</span> <span class="author">Philip Torr,</span> <span class="author">Riashat Islam,</span> <span class="author">Shital Shah,</span> <span class="author">Christian Schroeder de Witt,</span> <span class="author">Charles London</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.07312;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM은 풀이 단계가 길어질수록 성능이 떨어지는데, 추론 때 보조 장치나 단계별 감독은 확장하기 어렵다. 그렇다고 새 데이터를 만들기에도 비용이 든다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>h1은 흔한 짧은 문제를 임의 길이의 다단계 의존 사슬로 합성한다. 최종 결과만 보상하며 복잡도를 점차 올려 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="353" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>초등 6학년 수준의 GSM8K 합성 문제로 학습해, MATH-500, AIME 등 더 긴 benchmark의 정확도가 최대 2.06배 올랐다. 이론상 긴 문제를 바로 학습할 때보다 샘플이 지수적으로 덜 든다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.06096/index.html">The Alignment Auditor: A Bayesian Framework for Verifying and Refining LLM Objectives</a><br>Bayesian 역강화학습으로 LLM이 무엇을 최적화하는지 감사했다</li>
+<li><a href="../2510.06214/index.html">Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning of LLM Search Agents</a><br>검색 행동이 비슷한 경로끼리 비교하는 Stratified GRPO를 만들었다</li>
+<li><a href="../2510.07794/index.html">HiPRAG: Hierarchical Process Rewards for Efficient Agentic Retrieval Augmented Generation</a><br>검색 결정 하나하나에 보상을 주어 agentic RAG의 낭비를 줄였다</li>
+<li><a href="../2510.08141/index.html">SCOPE-RL: Stable and Quantitative Control of Policy Entropy in RL Post-Training</a><br>높은 temperature의 정답 샘플로 정책 entropy 붕괴를 막았다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

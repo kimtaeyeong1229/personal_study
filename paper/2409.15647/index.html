@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Looped Transformers for Length Generalization | personal_study</title>
+<meta name="description" content="문제 길이에 맞춰 반복 횟수를 늘리면 배운 것보다 긴 문제도 풀 수 있었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Looped Transformers for Length Generalization</h1>
+    <p class="one">문제 길이에 맞춰 반복 횟수를 늘리면 배운 것보다 긴 문제도 풀 수 있었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ying Fan,</span> <span class="author">Yilun Du,</span> <span class="author">Kannan Ramchandran,</span> <span class="author">Kangwook Lee</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2409.15647;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Transformer는 20자리 덧셈을 배워도 30자리 덧셈은 틀리곤 한다. 이를 길이 일반화 실패라 한다. 문제가 길면 필요한 계산 단계도 늘어야 하는데 보통 Transformer는 층 수가 고정되어 있다. 풀이를 글로 쓰게 하는 방법도 이런 단순한 문제에서조차 완벽하지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>긴 덧셈을 손으로 할 때는 같은 동작(한 자리 더하고 올림)을 자릿수만큼 되풀이한다. 모델도 그렇게 하도록 같은 Transformer 블록을 문제 길이만큼 반복시킨다. 저자들은 이렇게 한 가지 단순 연산을 n번 되풀이해 풀 수 있는 문제를 n-RASP-L로 정의했다.</p>
+<p>학습할 때는 문제마다 몇 번 돌려야 하는지를 알려 주고, 딱 그 횟수를 돌린 뒤의 출력만 정답과 비교한다. 중간 과정의 정답은 필요 없다. 매 반복마다 원래 입력을 다시 더해 정보가 사라지지 않게 하고, 답은 한 글자씩이 아니라 한꺼번에 낸다. 추론할 때는 더 많이 돌리거나, 출력의 확신이 가장 높은 순간에 멈춘다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="564" height="746" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 정해진 횟수만큼 같은 decoder 블록을 돌린 뒤의 출력만 정답과 맞춘다. 추론 때는 횟수를 늘리거나 확신으로 멈춘다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>홀짝 판별(Parity)은 20자리까지만 배우고도 40자리 넘게 거의 완벽히 풀었다. 덧셈과 복사 문제에서 한 글자씩 예측하는 보통 방식은 학습 최대 길이보다 10만큼 길어지면 실패했지만, 이 방법은 여전히 거의 완벽했다. 곱셈, 이진 합, 중복 제거까지 모든 과제에서 비교 방법보다 멀리 일반화했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1225" height="740" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 시험 길이에 따른 정확도. 세로 점선이 학습 최대 길이이고, 그 오른쪽에서도 이 방법은 정확도를 유지한다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>학습 데이터에 필요한 반복 횟수 정보가 있어야 한다. 반복 구간이 여러 개 이어지는 문제는 다루지 못한다. 반복이 많아지면 학습 비용도 커진다. 작은 모델과 인공 문제에서만 실험했고, 자원 부족으로 길이와 횟수도 제한했다고 밝혔다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/looped-transformer/index.html">Looped Transformer: 같은 층을 여러 번 돌려 깊이를 만드는 법</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2404.02258/index.html">Mixture-of-Depths: Dynamically allocating compute in transformer-based language models</a><br>중요한 토큰만 층을 통과시키고 나머지는 건너뛰게 해 계산을 아꼈다</li>
+<li><a href="../2405.16039/index.html">MoEUT: Mixture-of-Experts Universal Transformers</a><br>층을 공유하면서도 언어 모델 성능이 보통 Transformer에 뒤지지 않게 만들었다</li>
+<li><a href="../2410.08292/index.html">Can Looped Transformers Learn to Implement Multi-step Gradient Descent for In-context Learning?</a><br>반복 Transformer가 여러 단계 경사하강법을 스스로 배운다는 것을 증명했다</li>
+<li><a href="../2410.20672/index.html">Relaxed Recursive Transformers: Effective Parameter Sharing with Layer-wise LoRA</a><br>이미 학습된 모델의 층을 묶어 공유시키고 작은 차이만 덧붙여 크기를 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

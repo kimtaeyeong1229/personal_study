@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTRouter: Cost-Aware Multi-Turn LLM Routing with History-Model Joint Embeddings | personal_study</title>
+<meta name="description" content="대화 차례마다 어떤 모델을 부를지 골라, GPT-5만 쓸 때보다 적은 비용으로 더 높은 점수를 냈다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>MTRouter: Cost-Aware Multi-Turn LLM Routing with History-Model Joint Embeddings</h1>
+    <p class="one">대화 차례마다 어떤 모델을 부를지 골라, GPT-5만 쓸 때보다 적은 비용으로 더 높은 점수를 냈다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yiqun Zhang,</span> <span class="author">Hao Li,</span> <span class="author">Zihan Wang,</span> <span class="author">Shi Feng,</span> <span class="author">Xiaocui Yang,</span> <span class="author">Daling Wang,</span> <span class="author">Bo Zhang,</span> <span class="author">Lei Bai</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2604.23530;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM이 도구를 쓰며 긴 작업을 풀면 한 문제에 모델을 수십 번 부른다. 매번 비싼 모델을 쓰면 비용이 크고, 싼 모델만 쓰면 중요한 순간에 실패한다. 시작할 때 모델 하나를 고르고 끝까지 쓰는 방식은 단계마다 난이도가 다르다는 점을 살리지 못한다. 지금 고른 모델이 수십 차례 뒤의 결과에 어떤 영향을 줄지 예측하기 어렵다는 것도 문제다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>긴 출장에서 구간마다 택시와 버스를 바꿔 타는 것과 비슷하다. MTRouter는 매 차례 지금까지의 대화 기록과 후보 모델을 각각 벡터로 바꾸고, 이 둘을 합쳐 &quot;이 모델에게 맡기면 최종 점수가 얼마나 될지&quot;를 예측한다. 예측 점수와 비용을 함께 보고 모델을 고른다.</p>
+<p>예측기는 미리 모아 둔 작업 기록으로 학습한다. 실제 작업을 하면서 배우는 방식이 아니라서 학습 비용이 적다. 후보는 GPT-5, DeepSeek-V3.2, MiniMax-M2, Kimi-K2, Gemini-2.5-Flash-Lite, GPT-OSS-120B의 6개 모델이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1394" height="523" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> MTRouter의 전체 구조. 대화 기록과 모델을 함께 벡터로 바꿔 최종 결과를 예측한다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>과학 실험 환경 ScienceWorld에서 평균 점수 53.8을 얻어 GPT-5만 쓴 48.4보다 높았고, 총비용은 58.7% 적었다. 어려운 지식 문제 모음인 HLE에서는 정답률 26.0%로 GPT-5의 25.1%와 비슷했고 비용은 43.4% 적었다. 오류가 난 뒤에도 같은 모델을 유지하는 비율이 ScienceWorld에서 약 90.2%로, 앞선 방법인 Router-R1의 38.3%보다 훨씬 높았다. 모델을 자주 바꾸지 않는 것이 비용 절감과 관련 있다고 저자들은 본다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1393" height="803" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> ScienceWorld와 HLE의 점수와 총비용. 학습에 없던 과제(OOD)에서도 GPT-5보다 점수가 높고 비용이 적다.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>작업 길이는 ScienceWorld 50단계, HLE 30단계까지만 실험했다. 미리 모은 기록으로만 학습하므로 새 환경에 실시간으로 적응하지 못한다. 모델을 바꾸면 앞서 계산해 둔 캐시를 잃어 지연과 비용이 늘 수 있다는 점도 저자들이 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.04445/index.html">Dynamic Model Routing and Cascading for Efficient LLM Inference: A Survey</a><br>질문마다 알맞은 LLM을 고르는 연구를 여섯 갈래와 세 가지 기준으로 정리했다.</li>
+<li><a href="../2603.23971/index.html">The Price Reversal Phenomenon: When Cheaper Reasoning Models Cost More</a><br>API 단가가 더 싼 추론 모델이 실제 총비용은 더 비싼 가격 역전 현상을 8개 모델, 12개 과제에서 측정했다.</li>
+<li><a href="../2604.23626/index.html">GraphPlanner: Graph Memory-Augmented Agentic Routing for Multi-Agent LLMs</a><br>질문마다 어떤 역할에 어떤 모델을 쓸지 차례로 정하는 작은 라우터를 강화학습으로 만들었다.</li>
+<li><a href="../2605.00180/index.html">RouteProfile: Graph-Based Profiling for Cold-Start LLM Routing</a><br>새로 나온 모델을 공개 정보만으로 소개하는 프로필을 만들어, 학습 없이도 라우팅에 쓸 수 있게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

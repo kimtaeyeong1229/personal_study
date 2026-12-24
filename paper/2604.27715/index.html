@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Improving Calibration in Test-Time Prompt Tuning for Vision-Language Models via Data-Free Flatness-Aware Prompt Pretraining | personal_study</title>
+<meta name="description" content="평평한 곳에서 시작하는 프롬프트 사전학습으로 VLM을 보정했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Improving Calibration in Test-Time Prompt Tuning for Vision-Language Models via Data-Free Flatness-Aware Prompt Pretraining</h1>
+    <p class="one">평평한 곳에서 시작하는 프롬프트 사전학습으로 VLM을 보정했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hyeonseo Jang,</span> <span class="author">Jaebyeong Jeon,</span> <span class="author">Joong-Won Hwang,</span> <span class="author">Kibok Lee</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CVPR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2604.27715;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>시험 시점 프롬프트 튜닝은 확신도가 어긋나기 쉽다. 규제를 더하는 방법은 보정은 되지만 성능이 떨어지곤 했다. 원인이 무엇인지를 더 들여다볼 필요가 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>손실 지형(매개변수에 따른 손실의 모양)이 뾰족한 정도가 보정 품질을 좌우한다고 봤다. FPP는 적응 전에 프롬프트를 평평한 영역에 초기화하도록 미리 학습한다. 구조는 간단하다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>기존 방법의 초기값만 바꿔도 보정과 성능이 함께 좋아졌고, 라벨도 시험 때의 추가 계산도 필요 없다. 코드는 공개돼 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2604.18963/index.html">Distillation Traps and Guards: A Calibration Knob for LLM Distillability</a><br>스승 모델이 증류되기 쉬운 정도를 조절하는 보정법</li>
+<li><a href="../2604.25855/index.html">SIEVES: Selective Prediction Generalizes through Visual Evidence Scoring</a><br>답의 근거로 잘라 낸 이미지 조각을 채점해 답변 거절을 결정</li>
+<li><a href="../2604.27914/index.html">Geometry-Calibrated Conformal Abstention for Language Models</a><br>모를 때 답을 보류하게 하는 conformal 방식의 틀</li>
+<li><a href="../2605.03609/index.html">Where Paths Split: Localized, Calibrated Control of Moral Reasoning in Large Language Models</a><br>윤리 판단 경로가 갈라지는 지점만 손대 LLM의 도덕 추론을 조절했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

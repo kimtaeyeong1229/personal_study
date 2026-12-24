@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Does a Small VLA Pay Off? A Controlled Study of SmolVLA, Diffusion Policy and ACT on PushT and ALOHA | personal_study</title>
+<meta name="description" content="작은 로봇 모델 SmolVLA가 전용 모델보다 나은 조건을, 예산을 맞춘 비교로 따졌다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>When Does a Small VLA Pay Off? A Controlled Study of SmolVLA, Diffusion Policy and ACT on PushT and ALOHA</h1>
+    <p class="one">작은 로봇 모델 SmolVLA가 전용 모델보다 나은 조건을, 예산을 맞춘 비교로 따졌다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Aniello Raffaele Patrone</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2612.05650;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>VLA는 인터넷 규모로 미리 학습한 시각 언어 모델에 로봇 동작을 붙인 것이다. 보통 큰 GPU와 많은 과제로 평가한다. 하지만 과제 하나, 시범 수백 개, 개인용 GPU 한 장만 가진 사람도 많다. 이런 상황에서 작은 VLA가 처음부터 학습한 전용 모델보다 나은지가 궁금했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>파라미터 450M인 SmolVLA와, 처음부터 학습하는 Diffusion Policy를 비교했다. 과제는 T자 블록을 밀어 자리에 맞추는 PushT다. 비교가 공정하려면 무엇을 같게 둘지가 중요하다. 그래서 학습 횟수가 같을 때, 계산 비용이 같을 때, 데이터가 적을 때를 따로 봤다. 주요 설정은 세 번씩 학습하고 같은 시작 위치 100개에서 평가했다.</p>
+<p>SmolVLA의 기본 설정은 이미지를 읽는 부분을 고정해 둔다. 저자는 어느 부분을 함께 학습시켜야 좋은지도 하나씩 풀어 가며 확인했다. 두 번째 과제로는 두 팔로 물건을 넘기는 ALOHA를 써서 결론이 유지되는지 봤다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>학습 횟수가 같으면 SmolVLA가 42%, Diffusion Policy가 10%로 SmolVLA가 크게 앞섰다. 그러나 계산 비용을 맞추면 기본 설정의 SmolVLA는 45%, Diffusion Policy는 60%였다. 이미지를 읽는 부분까지 함께 학습시키면 68%로 가장 높았고, 화면을 어둡게 하거나 잡음을 넣어도 54~61%를 지켰다. ALOHA에서는 기본 설정도 74%로 전용 모델 ACT의 75%와 비슷했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1394" height="477" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 1:</b> SmolVLA에서 어느 부분을 학습할지 바꾼 결과. 이미지를 읽는 부분을 풀면 정확하고 흔들림에도 강해진다.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1394" height="874" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 2:</b> 학습 비용을 맞춰 비교한 성공률 곡선이다.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>지시문이 하나뿐인 시뮬레이션 과제 두 개만 봤다. 여러 과제를 말로 시키는 VLA 본래의 쓰임을 평가한 것은 아니라고 저자가 밝혔다. 계산 비용을 맞춘 비교의 차이는 통계적으로 뚜렷하지 않았고, 실제 로봇 실험은 없다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/small-vla/index.html">작은 VLA: 로봇 안에서 제시간에 움직이기</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.36064/index.html">TrailBlazer-R: Speculative Decoding for Autoregressive Vision-Language-Action Models in Robotics</a><br>작은 모델이 로봇 동작을 미리 짐작하고 큰 모델이 한 번에 검사해, 과제를 1.42배 넘게 빨리 끝냈다.</li>
+<li><a href="../2611.41603/index.html">Two Bits per Weight, One Demo per Task: Data-Efficient W2A4 Quantization of VLA Models</a><br>과제마다 시범 하나만 써서, 2비트로 줄여 망가진 로봇 모델의 성공률을 74.67%까지 되살렸다.</li>
+<li><a href="../2612.12066/index.html">Fully On-Board: Real-Time Multimodal VLA Navigation on Embedded Hardware</a><br>로봇 길 찾기 모델을 통째로 소형 컴퓨터에 올려, 한 번 판단에 261ms가 걸리게 했다.</li>
+<li><a href="../2612.13120/index.html">vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics</a><br>AMD 내장 GPU에서 로봇 모델 11개를 빠르게 돌리는 실행 엔진을 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

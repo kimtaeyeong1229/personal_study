@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity | personal_study</title>
+<meta name="description" content="질문의 난이도를 먼저 판별해 검색을 안 할지, 한 번 할지, 여러 번 할지 정한다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity</h1>
+    <p class="one">질문의 난이도를 먼저 판별해 검색을 안 할지, 한 번 할지, 여러 번 할지 정한다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Soyeong Jeong,</span> <span class="author">Jinheon Baek,</span> <span class="author">Sukmin Cho,</span> <span class="author">Sung Ju Hwang,</span> <span class="author">Jong C. Park</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NAACL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2403.14403;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>검색 증강 생성(RAG)은 LLM이 외부 문서를 찾아 읽고 답하게 하는 방법이다. 모델이 이미 아는 질문에도 검색을 하면 시간이 낭비된다. 반대로 여러 문서를 이어야 풀리는 질문에는 검색 한 번으로 모자란다. 한 가지 방식만 쓰면 어느 쪽이든 손해를 본다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Adaptive-RAG는 작은 언어 모델을 분류기로 두고 질문을 A, B, C로 나눈다. A는 검색 없이 바로 답하고, B는 한 번 검색하고, C는 검색과 답변을 여러 번 되풀이한다. 예를 들어 어떤 사람의 생일은 한 번 검색하면 되지만, 어떤 사람이 태어난 곳의 화폐는 태어난 곳을 먼저 찾아야 하므로 여러 번이 필요하다.</p>
+<p>난이도 정답이 붙은 데이터가 없어서 라벨을 자동으로 만들었다. 세 방식으로 실제로 풀어 보고, 맞힌 방식 중 가장 간단한 것을 라벨로 삼는다. 셋 다 틀리면 데이터의 성격을 따른다. 한 문서로 풀리는 데이터면 B, 여러 문서가 필요한 데이터면 C다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1389" height="476" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 한 번 검색, 여러 번 검색, 난이도에 따라 고르는 방식을 비교한 그림.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>6개 질문 답변 데이터의 평균이다. GPT-3.5를 쓸 때 F1은 50.91로, 항상 여러 번 검색하는 방식의 50.87과 비슷했다. 검색 단계 수는 1.03 대 2.81로 훨씬 적었다. FLAN-T5-XL에서는 F1 46.94로 한 번 검색(44.31)보다 높고 여러 번 검색(48.85)보다 낮았으며, 단계 수는 2.17로 4.69의 절반보다 적었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1394" height="407" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 세 모델에서 방법별 정확도와 검색 단계 수, 걸린 시간.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>자동 라벨이 틀릴 수 있고 분류기도 아직 부정확하다. 분류기 정확도는 54.52% 정도다. 난이도를 완벽히 맞힌다고 가정하면 GPT-3.5의 F1이 62.80까지 올라, 개선할 여지가 크다고 저자들은 적었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2310.12963/index.html">AutoMix: Automatically Mixing Language Models</a><br>작은 모델이 자기 답을 검사하게 하고 못 믿을 때만 큰 모델로 넘긴다.</li>
+<li><a href="../2403.12031/index.html">RouterBench: A Benchmark for Multi-LLM Routing System</a><br>질문을 어느 LLM에 보낼지 고르는 방법들을 같은 자로 재는 벤치마크다.</li>
+<li><a href="../2404.14618/index.html">Hybrid LLM: Cost-Efficient and Quality-Aware Query Routing</a><br>질문 난이도를 미리 짐작해 쉬운 질문은 작은 모델로 보내 비용을 줄인다.</li>
+<li><a href="../2406.18665/index.html">RouteLLM: Learning to Route LLMs with Preference Data</a><br>사람들의 모델 비교 투표로 라우터를 학습시켜 비싼 모델 호출을 줄였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

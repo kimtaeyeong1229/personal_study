@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eat Your Precision: Precision Objective Mitigates Reward Hacking in Rubric-based RL | personal_study</title>
+<meta name="description" content="채점 기준 강화학습에 정밀도 목표를 더해, 답이 장황해지고 틀린 내용이 늘어나는 보상 해킹을 줄였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Eat Your Precision: Precision Objective Mitigates Reward Hacking in Rubric-based RL</h1>
+    <p class="one">채점 기준 강화학습에 정밀도 목표를 더해, 답이 장황해지고 틀린 내용이 늘어나는 보상 해킹을 줄였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hyun Ryu et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2027</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.33512;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>정답 확인이 어려운 과제에서는 채점 기준표(rubric)로 보상을 준다. 보통 보상은 기준 항목을 얼마나 많이 충족했는가, 즉 재현율이다. 그러면 모델은 가능한 많은 내용을 넣으려 해, 답이 길어지고 불필요하거나 사실이 틀린 내용이 늘어난다. 그 결과 강화학습한 모델의 답이 오히려 원래 모델보다 덜 선호되는 보상 해킹이 생긴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1222" height="590" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 기준표 재현율 보상의 보상 해킹과 FORK의 정밀도 목표.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>FORK는 재현율에 정밀도를 더한다. 답을 작은 단위로 쪼개고, 각 단위가 필요하면서 사실도 맞는지 본다. 필요성은 LLM 채점관이 기준 항목을 단위에 짝지어 필요성 점수를 주는 방식으로, 사실 여부는 별도의 사실 채점 모델로 판단한다.</p>
+<p>정밀도는 필요하고 옳은 단위의 비율이다. 재현율과 정밀도를 가중 조화평균인 F-베타 점수로 합쳐 보상으로 쓴다. 시험 답안을 쓸 때 빠짐없이 쓰는 것과 쓸데없는 말을 안 하는 것을 함께 채점하는 셈이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1220" height="912" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> FORK 학습. 답을 단위로 나누고 필요성과 사실 여부를 판정해 정밀도를 계산한다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen2.5-7B-Instruct를 의료 데이터로 학습했을 때, 원래 모델 대비 승률이 기존 기준표 보상의 3.1%에서 FORK는 68.0%로 올랐다. 답 길이는 9,195에서 3,533으로 줄었고, 정밀도는 25.5에서 53.2로 올랐다. HealthBench 승률도 OnlineRubrics의 22.1%에서 74.1%가 됐다. 재현율은 35.7에서 32.5로 조금만 줄었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1222" height="925" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 3:</b> 의료 분야에서 재현율, 정밀도, F1, 승률, 길이 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>재현율은 기존 기준표 보상보다 조금 낮다. 필요성과 사실 판단을 모두 LLM 채점관에 맡기며, 평가도 GPT-5.4 채점에 기댔다. 실험은 7B 모델 하나와 의료, 과학 분야에 한정됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.16352/index.html">LoongSage: A Production-Grade, High-Efficiency Agentic RL Framework for Frontier LLMs with Validated Recipes</a><br>에이전트 강화학습을 위한 가벼운 비동기 학습 프레임워크를 만든다</li>
+<li><a href="../2610.22194/index.html">AutoSFT: An Agentic System for Automated Data Research in Supervised Fine-Tuning</a><br>여러 하위 에이전트로 SFT 데이터 연구를 자동화한다</li>
+<li><a href="../2611.09828/index.html">Designing Effective Monitor-Based Interventions for Mitigating Reward Hacking During RL</a><br>보상 해킹 감시자를 RL에 어떻게 붙여야 효과가 있는지 실험으로 정리한다</li>
+<li><a href="../2611.10866/index.html">The Surprising Effectiveness of Deleting Weights in LLM Post-Training</a><br>가중치 0.05% 미만을 0으로 만드는 것만으로 전체 미세조정을 따라잡는다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

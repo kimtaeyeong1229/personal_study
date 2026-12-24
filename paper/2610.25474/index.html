@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P(Yes): 15$\times$ Improvements via Test-Time Scaling of Decision Models | personal_study</title>
+<meta name="description" content="판단 모델에게 완성된 답을 보여 주고 &quot;맞나?&quot;를 되물으며 고쳐, 퍼즐 정답을 크게 늘렸다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>P(Yes): 15$\times$ Improvements via Test-Time Scaling of Decision Models</h1>
+    <p class="one">판단 모델에게 완성된 답을 보여 주고 &quot;맞나?&quot;를 되물으며 고쳐, 퍼즐 정답을 크게 늘렸다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Lev Stambler</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.25474;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>판단 모델은 선택지마다 확률을 준다. 그런데 좌석 배치처럼 여러 칸이 서로 얽힌 문제에서는 칸마다 따로 답하면 모순이 생긴다. 두 손님을 같은 자리에 앉히는 식이다. 각 칸의 답은 그럴듯해도 전체로는 틀린 답이 된다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>모델이 답을 만들 때는 틀려도, 완성된 답을 보고 맞는지 판단하는 일은 할 수 있을 때가 있다. 그래서 전체 답을 하나 만들어 모델에게 보여 주고 &quot;이 답이 맞나?&quot;에 Yes라고 할 확률을 점수로 쓴다. 답을 조금 바꾸고 다시 점수를 재서, 가장 높은 답을 남긴다. 모델은 전혀 학습시키지 않는다.</p>
+<p>한 칸씩만 바꾸면 막힐 때가 많다. 손님 둘을 동시에 옮겨야 모순이 풀리는 경우가 그렇다. 그래서 두 칸을 함께 바꿀 때 점수가 어떻게 변하는지 추정해 여러 칸을 한꺼번에 바꾸는 방법도 쓴다. 저자들은 이를 판단 모델이 시간을 더 들여 생각하는 방법으로 본다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1374" height="477" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 좌석 퍼즐 예. 처음 답은 Yes 확률이 0.14였고, 두 손님을 함께 옮긴 정답은 0.80이다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>논리 퍼즐 128개에서 Qwen3.8-27B가 완전히 맞힌 퍼즐은 2개에서 30개로 늘었다. 칸별 정확도는 27.8%에서 48.5%로 올랐다. 다른 퍼즐 47개에서는 Jev가 9개에서 평균 31.7개로, StartLux Instant가 10개에서 35개로 늘었다. 아무 칸이나 바꾸는 방식으로는 Jev가 16.7개에 그쳤다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1401" height="760" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 2:</b> 같은 퍼즐 47개에서 원래 판단과 탐색을 더한 결과를 모델별로 비교했다.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>시험마다 과제가 47~128개로 적고 대부분 한 번만 돌렸다. 점수가 더 높은 답이 실제로는 더 나쁜 답일 수도 있고, Yes 확률이 정답일 확률을 뜻하지도 않는다고 저자들이 밝혔다. 점수를 재느라 모델을 여러 번 불러야 하고, 칸이 많아지면 비용이 빠르게 커진다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.21244/index.html">System1-Arena: Which Decisions Can Be Left to System 1?</a><br>빠른 결정 모델에 맡겨도 되는 판단과 추론이 필요한 판단을 105개 과제로 갈라 봤다.</li>
+<li><a href="../2610.24929/index.html">What Can&#x27;t Jev Decide? Probing the Limits of One-Pass Decision Models</a><br>한 번에 답하는 판단 모델은 중간 계산을 적어 가며 풀어야 하는 결정을 못 한다는 한계를 짚었다.</li>
+<li><a href="../2610.29217/index.html">When Multiple Choices Are Correct: Asymmetric Probability Allocation in Jev and Other Decision Models</a><br>정답이 여러 개일 때 판단 모델의 확률이 한 답에 쏠려, 기준값으로 거르기 어렵다는 것을 보였다.</li>
+<li><a href="../2611.07736/index.html">Extending Reasoning in Typed Decision Models via Looping</a><br>판단 모델의 가운데 층을 여러 번 되풀이하게 가르쳐, 긴 추론 문제의 정확도를 높였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

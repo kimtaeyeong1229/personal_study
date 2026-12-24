@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DoG: Sniffing Out Overconfidence in LLM Agents via Post-hoc Trajectory Restructuring | personal_study</title>
+<meta name="description" content="에이전트의 실행 기록을 근거 그래프로 바꿔 과신 잡아내기">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>DoG: Sniffing Out Overconfidence in LLM Agents via Post-hoc Trajectory Restructuring</h1>
+    <p class="one">에이전트의 실행 기록을 근거 그래프로 바꿔 과신 잡아내기</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hyunjun Jeon,</span> <span class="author">Dongha Lim,</span> <span class="author">Kunwoong Kim,</span> <span class="author">Daewon Choi,</span> <span class="author">Jinwoo Shin</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2612.03206;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 에이전트는 과신한다. 기존 확신도 추정은 실행을 시간 순 한 줄로 봐서, 논리 의존, 갈래, 오류 전파, 도구 사용을 놓쳤다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DAG of Grounds는 실행이 끝난 뒤 기록을 방향 비순환 그래프로 다시 짜, 최종 답이 어느 추론 단계와 도구 결과에 기대는지 드러낸다. GAIA, GPQA, HLE에서 평가했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="594" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>일반 LLM용 보정법보다 낫고 에이전트 전용 방법과 같거나 나았다. 모델과 도구 설정마다 보정기를 맞추면 보정이 잘 유지됐고, 순위 매기기는 다시 맞추지 않아도 옮겨 갔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.36021/index.html">Error-Guided Bellman Calibration for Semi-Offline Value Estimation</a><br>오차를 예측하는 모델을 축으로 가치 추정을 보정하는 GBC</li>
+<li><a href="../2612.02065/index.html">Not All Evidence Is Equal: Source-Sensitive Calibration in Large Language Models</a><br>출처의 믿음직함을 LLM이 사람처럼 반영하는지 시험해 약함을 확인</li>
+<li><a href="../2612.25160/index.html">Calibrating Agentic LLMs for Clinical Prediction</a><br>임상 예측 LLM 에이전트의 위험 확률을 실제에 맞추는 C²Align</li>
+<li><a href="../2612.34382/index.html">The Ruler and the Judge: Benchmark-Conditional Evaluation of LLM-as-a-Judge</a><br>사람 평가라는 잣대부터 점검한 뒤 LLM 심판을 검증</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

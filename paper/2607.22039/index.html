@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enough is as good as a feast: A Comprehensive Analysis of How Reinforcement Learning Mitigates Task Conflicts in LLMs | personal_study</title>
+<meta name="description" content="RL로 학습한 모델이 SFT 모델보다 병합에 강한 이유를 분석했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Enough is as good as a feast: A Comprehensive Analysis of How Reinforcement Learning Mitigates Task Conflicts in LLMs</h1>
+    <p class="one">RL로 학습한 모델이 SFT 모델보다 병합에 강한 이유를 분석했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zixuan Ren,</span> <span class="author">Jinliang Lu,</span> <span class="author">Junhong Wu,</span> <span class="author">Yang Zhao,</span> <span class="author">Dai Dai,</span> <span class="author">Hua Wu,</span> <span class="author">Haifeng Wang,</span> <span class="author">Chengqing Zong</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2607.22039;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>전문 모델 여럿을 하나로 합치는 연구는 합치는 방법에 치중했다. SFT냐 RL이냐 하는 학습 방식의 영향은 덜 살폈다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>대표 과제 5개에서 두 방식으로 학습한 모델을 병합해 비교하고, 실험과 이론으로 원인을 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="374" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>RL 모델은 과제 충돌이 훨씬 적고 병합 뒤 성능 저하도 작았다. 원인은 작은 gradient 업데이트, 수렴할수록 줄어드는 충돌, 좋은 예와 나쁜 예의 동시 학습이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2607.16240/index.html">Normalized Rewards for Preference Optimization</a><br>선택 답과 거절 답의 확률 합을 지키는 정규화를 DPO에 더했다</li>
+<li><a href="../2607.18258/index.html">S2T-RLHF: Hierarchical Credit Assignment for Stable Preference-Based RLHF</a><br>보상을 문장에 먼저 나누고 token으로 쪼개는 S2T-RLHF</li>
+<li><a href="../2607.26515/index.html">HiFloat4 Format for End-To-End Reinforcement Learning Post-Training of Large Language Models</a><br>생성과 학습을 모두 4비트로 하는 RL 후학습을 구현했다</li>
+<li><a href="../2608.09907/index.html">DistMoE: Private-data Rehearsal-free Routing in Mixture-of-Experts for Distributed Instruction Tuning</a><br>private 데이터를 모으지 않고 전문가 층을 합치는 DistMoE</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LINGO-Space: Language-Conditioned Incremental Grounding for Space | personal_study</title>
+<meta name="description" content="왼쪽, 가까이 같은 말이 가리키는 빈 공간을 확률 분포로 찾고 말이 이어질 때마다 좁혀 간다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>LINGO-Space: Language-Conditioned Incremental Grounding for Space</h1>
+    <p class="one">왼쪽, 가까이 같은 말이 가리키는 빈 공간을 확률 분포로 찾고 말이 이어질 때마다 좁혀 간다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Dohyun Kim et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2402.01183;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>컵을 접시 가까이, 상자 오른쪽에 놓아 달라는 말을 따르려면 물건이 아니라 빈 공간을 찾아야 한다. 오른쪽이 정확히 몇 센티미터인지 말에 나오지 않고, 비슷한 상자가 여러 개일 수도 있다. 여러 표현이 이어지는 긴 지시를 한꺼번에 처리하면 더 헷갈린다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>LINGO-Space는 지시를 표현 하나씩으로 쪼개 순서대로 반영한다. 먼저 언어 모델이 긴 문장을 상자 오른쪽, 접시 가까이 같은 조각으로 나눈다. 장면은 물체와 물체 사이의 관계를 적은 그래프로 바꾼다.</p>
+<p>각 조각은 물체를 중심으로 한 극좌표 분포로 나타낸다. 어느 방향으로 얼마나 떨어진 곳이 그럴듯한지를 부채꼴처럼 그린 것이라 생각하면 된다. 방향과 거리의 퍼진 정도는 신경망이 배운다. 어느 물체를 말하는지 확실하지 않으면 여러 물체의 분포를 가중치를 두고 섞는다. 다음 조각이 오면 앞의 분포를 갱신해 범위를 좁힌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="603" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 긴 지시를 언어 모델이 나누고, 장면 그래프를 바탕으로 공간의 확률 분포를 하나씩 갱신하는 구조.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>표현이 하나인 시험 12개 중 11개에서 비교한 세 방법보다 점수가 높았다. 여러 표현이 섞인 시험에서 차이가 더 컸다. 물건과 표현이 많은 composite 시험에서 79.1점으로 PARAGON의 56.0점, CLIPORT의 54.4점을 앞섰다. PARAGON의 자체 시험에서도 90.5점을 얻었다. 네발 로봇 Spot에 붙여 상자 앞, 나무 가까이로 가라는 명령을 따르는 시연도 했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="746" height="504" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> 여러 표현이 섞인 지시에서의 점수. LINGO-Space가 네 시험 모두에서 가장 높다.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>가까이라는 표현만 따로 본 시험에서는 SREM이 91.0점으로 86.0점인 이 방법보다 높았다. 수치 비교는 탁상 시뮬레이션에서 했고, 실제 로봇은 시연 수준이다. 장면 그래프와 물체 검출이 제대로 되어 있어야 동작한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2311.17842/index.html">Look Before You Leap: Unveiling the Power of GPT-4V in Robotic Vision-Language Planning</a><br>GPT-4V가 장면을 직접 보며 다음 할 일을 정해, 글만 읽는 계획법을 크게 앞섰다.</li>
+<li><a href="../2401.12963/index.html">AutoRT: Embodied Foundation Models for Large Scale Orchestration of Robotic Agents</a><br>LLM이 로봇 20여 대에 할 일을 내주어 실제 건물에서 7만 7천 건을 모았다.</li>
+<li><a href="../2402.07872/index.html">PIVOT: Iterative Visual Prompting Elicits Actionable Knowledge for VLMs</a><br>그림 위에 번호 달린 화살표를 그려 고르게 하는 일을 되풀이해 로봇 동작을 찾는다.</li>
+<li><a href="../2402.08178/index.html">LoTa-Bench: Benchmarking Language-oriented Task Planners for Embodied Agents</a><br>언어 모델이 집안일 계획을 얼마나 잘 세우는지 시뮬레이터로 자동 채점하는 시험을 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

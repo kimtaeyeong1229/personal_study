@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models | personal_study</title>
+<meta name="description" content="JSON처럼 형식을 강제하면 LLM의 추론 정답률이 떨어질 수 있다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models</h1>
+    <p class="one">JSON처럼 형식을 강제하면 LLM의 추론 정답률이 떨어질 수 있다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhi Rui Tam,</span> <span class="author">Cheng-Kuang Wu,</span> <span class="author">Yi-Lin Tsai,</span> <span class="author">Chieh-Yen Lin,</span> <span class="author">Hung-yi Lee,</span> <span class="author">Yun-Nung Chen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2408.02442;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM을 프로그램에 붙일 때는 답을 JSON이나 XML로 받는 일이 많다. 기계가 읽기 쉽기 때문이다. 그런데 형식을 지키느라 생각을 덜 하게 되는 것은 아닌지는 잘 알려지지 않았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="993" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 같은 수학 문제를 자유롭게 풀면 맞지만 형식을 강제하면 틀린 예다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>같은 문제를 형식의 엄격함만 바꿔 가며 풀게 했다. 가장 엄격한 것은 JSON-mode로, 형식에 맞지 않는 토큰을 아예 못 쓰게 막는다. 다음은 “JSON으로 답하라”고 말로만 지시하는 방식이다. 가장 느슨한 것은 자유롭게 답한 뒤 따로 형식을 바꾸게 하는 두 단계 방식이다. 형식 제한이 전혀 없는 답과도 비교했다.</p>
+<p>과제는 두 종류다. 추론에는 초등 수학 문제 GSM8K, 단어의 마지막 글자 잇기, 물건 자리 바꾸기 추적을 썼다. 분류에는 증상을 보고 49개 질병 중 고르기 등 네 가지를 썼다. GPT-3.5-Turbo, Claude 3 Haiku, Gemini 1.5 Flash, LLaMA 3 8B 등을 시험했다. 형식 오류와 실력을 구분하려고 답은 다른 LLM이 읽어 뽑았다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>추론에서는 형식이 엄격할수록 대체로 정답률이 낮았다. LLaMA-3-8B는 GSM8K에서 자유로운 글일 때 75.13%, JSON 지시에서 64.67%, 항목 구조까지 정해 주면 48.90%였다. 한 원인은 순서였다. 글자 잇기에서 GPT-3.5-Turbo의 JSON-mode 답은 모두 이유보다 정답을 먼저 적어, 생각하는 과정이 사라졌다. 반대로 고르기만 하면 되는 분류에서는 JSON-mode가 오히려 도움이 되기도 했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="688" height="1109" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 추론 과제 세 가지의 결과. 제한이 느슨할수록 대체로 정답률이 높다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1394" height="506" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 3:</b> 분류 과제 네 가지의 결과. 추론과 달리 JSON-mode가 뒤지지 않는 경우가 많다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>비용 때문에 LLaMA 70B나 GPT-4o 같은 더 강한 모델은 시험하지 못했다. 모델마다 차이도 커서 Gemini 1.5 Flash는 GSM8K에서 세 조건이 89.21~89.66%로 거의 같았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2405.01535/index.html">Prometheus 2: An Open Source Language Model Specialized in Evaluating Other Language Models</a><br>점수 매기기와 둘 중 고르기를 모두 하는 공개 심판 모델이다.</li>
+<li><a href="../2406.05761/index.html">The BiGGen Bench: A Principled Benchmark for Fine-grained Evaluation of Language Models with Language Models</a><br>문제마다 채점 기준을 따로 붙여 언어 모델의 9가지 능력을 잰다.</li>
+<li><a href="../2410.14872/index.html">How to Evaluate Reward Models for RLHF</a><br>보상 모델 시험 점수가 실제로 좋은 챗봇으로 이어지는지 끝까지 확인했다.</li>
+<li><a href="../2410.20774/index.html">Are LLM-Judges Robust to Expressions of Uncertainty? Investigating the effect of Epistemic Markers on LLM-based Evaluation</a><br>잘 모르겠다는 말 한마디가 붙으면 AI 채점자는 맞는 답도 틀렸다고 한다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

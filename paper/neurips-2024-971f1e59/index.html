@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QT-ViT: Improving Linear Attention in ViT with Quadratic Taylor Expansion | personal_study</title>
+<meta name="description" content="softmax를 2차로 근사해 빠르면서 정확한 ViT attention을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>QT-ViT: Improving Linear Attention in ViT with Quadratic Taylor Expansion</h1>
+    <p class="one">softmax를 2차로 근사해 빠르면서 정확한 ViT attention을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yixing Xu et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">NeurIPS 2024;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>ViT의 attention은 조각 수의 제곱으로 비싸다. 기존 linear attention은 비용을 줄이는 대신 성능을 잃었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>QT-ViT는 softmax attention을 2차 Taylor 전개로 바꾸고, 2차 항은 빠른 근사 알고리즘으로 계산한다. distillation 같은 학습 보조 장치 없이 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="700" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 모델 크기에서 이전 최고인 EfficientViT보다 꾸준히 나았고 정확도와 속도의 새 균형선을 만들었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../neurips-2024-89b89c04/index.html">MambaTree: Tree Topology is All You Need in State Space Model</a><br>state space model의 정보 전달을 일렬이 아닌 tree로 바꿨다</li>
+<li><a href="../neurips-2024-89c61fce/index.html">Structural Inference of Dynamical Systems with Conjoined State Space Models</a><br>불규칙하게 관측된 시계열에서 구성 요소 간 연결 구조를 추론했다</li>
+<li><a href="../neurips-2024-98bf3b85/index.html">Toward Efficient Inference for Mixture of Experts</a><br>MoE 추론의 병목을 분석해 처리량과 메모리를 개선했다</li>
+<li><a href="../neurips-2024-9c7eeda2/index.html">On Feature Learning in Structured State Space Models</a><br>SSM이 아주 넓어져도 특징을 배우게 하는 초기화와 학습률 규칙을 찾았다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

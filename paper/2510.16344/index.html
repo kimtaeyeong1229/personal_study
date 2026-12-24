@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual2Skill++: Connector-Aware General Robotic Assembly from Instruction Manuals via Vision-Language Models | personal_study</title>
+<meta name="description" content="조립 설명서에서 나사, 못, 장부 같은 연결 부품까지 읽어 밀리미터 수준으로 맞추게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>Manual2Skill++: Connector-Aware General Robotic Assembly from Instruction Manuals via Vision-Language Models</h1>
+    <p class="one">조립 설명서에서 나사, 못, 장부 같은 연결 부품까지 읽어 밀리미터 수준으로 맞추게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chenrui Tie,</span> <span class="author">Shengxiang Sun,</span> <span class="author">Yudi Lin,</span> <span class="author">Yanbo Wang,</span> <span class="author">Zhongrui Li,</span> <span class="author">Zhouhan Zhong,</span> <span class="author">Jinxuan Zhu,</span> <span class="author">Yiman Pang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICRA 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.16344;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>가구를 조립할 때 부품을 제자리에 두는 것만으로는 부족하다. 어떤 구멍에 나사를 몇 개 끼울지 알아야 튼튼하게 붙는다. 기존 로봇 조립 연구는 부품의 위치와 순서에 집중하고 연결 부품은 이미 정해진 것으로 여겼다. 앞선 연구 Manual2Skill도 연결 부품을 읽지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Manual2Skill++는 조립을 그래프로 나타내되, 부품을 잇는 선에 연결 정보를 적는다. 다리와 상판은 나사 두 개로 이 구멍과 저 구멍을 잇는다는 식이다. 시각언어 모델이 설명서의 그림과 기호를 읽어 연결 방식의 종류, 개수, 위치를 찾아 그래프를 채운다.</p>
+<p>이 정보가 있으면 위치 맞추기도 쉬워진다. 전체 모양을 보고 각도를 짐작하는 대신, 짝이 되는 구멍의 위치가 맞도록 계산하면 된다. 마지막으로 살짝 움직여 가며 힘과 위치를 함께 조절하는 제어로 끼운다. 가구, 장난감, 산업 부품 등 21개 조립 과제에 부품 모델과 연결 지점을 표시한 데이터도 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="926" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 설명서에서 부품과 연결 정보를 읽어 그래프를 만들고, 위치를 맞추고, 끼우는 전체 과정.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>85개 조립 단계에서 어느 구멍끼리 짝인지 맞힌 성공률은 Gemini를 썼을 때 49.41%로, 무작위의 2.35%보다 높았다. 어느 구멍들을 쓰는지만 맞히면 되는 쉬운 기준으로는 69.41%였다. 위치 맞추기에서는 부품 정확도 0.944로 Manual2Skill의 0.254를 크게 넘었다. 시뮬레이션에서 연결 동작의 성공률은 73.7~81.6%였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="742" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 21개 조립 과제와 시뮬레이션 평가 환경. 과제마다 부품 모델과 연결 지점이 표시돼 있다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>전체 과정은 시뮬레이션의 네 가지 과제에서 평가했다. 짝 맞추기는 절반가량 틀리고, 추론형 모델은 조립 단계마다 2~3분이 걸린다. 연결 동작의 성공률은 처음 위치를 3mm 범위에서 흔든 조건의 값이다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.08222/index.html">Exploratory Retrieval-Augmented Planning For Continual Embodied Instruction Following</a><br>조건이 붙은 여러 지시를 계속 수행하는 로봇이 필요한 곳만 다시 살피게 했다.</li>
+<li><a href="../2510.03342/index.html">Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer</a><br>생각하며 움직이는 VLA와 계획을 맡는 ER 모델을 묶어 긴 로봇 작업을 해낸다.</li>
+<li><a href="../2510.21302/index.html">Towards Reliable Code-as-Policies: A Neuro-Symbolic Framework for Embodied Task Planning</a><br>로봇 코드를 실행하기 전에 논리로 검사하고, 모르는 것은 직접 확인하게 해 성공률을 높였다.</li>
+<li><a href="../2511.00917/index.html">MAESTRO: Orchestrating Robotics Modules with Coding Agents for Zero-Shot Generalist Robots</a><br>코딩하는 시각언어 모델에 로봇 도구 모음과 관리 틀을 줘, 추가 학습 없이 다양한 조작을 해냈다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

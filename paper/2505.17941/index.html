@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeriThinker: Learning to Verify Makes Reasoning Model Efficient | personal_study</title>
+<meta name="description" content="추론 과제 대신 풀이가 맞는지 판정하는 과제로만 미세조정해, 추론 모델의 불필요한 자기 검토를 줄였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>VeriThinker: Learning to Verify Makes Reasoning Model Efficient</h1>
+    <p class="one">추론 과제 대신 풀이가 맞는지 판정하는 과제로만 미세조정해, 추론 모델의 불필요한 자기 검토를 줄였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zigeng Chen,</span> <span class="author">Xinyin Ma,</span> <span class="author">Gongfan Fang,</span> <span class="author">Ruonan Yu,</span> <span class="author">Xinchao Wang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.17941;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>대형 추론 모델은 이미 맞는 답에 도달한 뒤에도 &#x27;잠깐, 다시 확인해 보자&#x27;며 자기 검토를 반복하는 과잉 사고 경향이 있어 추론 비용이 크게 늘어난다. 기존 압축 방법은 짧은 CoT 데이터를 합성해 원래 추론 과제로 미세조정하는데, 그런 데이터를 얻기 어렵고 정확도가 떨어지기 쉽다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>VeriThinker는 보조 과제인 검증으로만 미세조정한다(SVFT). 문제와 자기 검토 단계가 없는 풀이를 함께 주고, 그 풀이가 완전히 맞는지 아닌지를 맞히게 하는 이진 분류 데이터셋을 만든다. 학습 손실은 판정 답 토큰에만 건다.</p>
+<p>저자들의 설명은 이렇다. 맞는 풀이와 틀린 풀이를 정확히 구분하게 되면, 모델은 자기 검토가 정말 필요한 때를 더 잘 판단한다. 그래서 맞는 풀이에서는 자기 검토가 줄고, 틀린 풀이에서는 유지된다. 같은 원리로, 작은 모델이 먼저 짧은 풀이를 쓰고 추론 모델이 이를 검증해 틀렸을 때만 긴 추론을 하는 추측 추론에도 그대로 쓸 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="877" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> VeriThinker와 기존 SFT, 강화학습 압축 방법의 차이. 추론 과제가 아니라 검증 과제로 학습한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>DeepSeek-R1-Distill-Qwen-7B에서 MATH500 토큰이 3791에서 2125로 줄고 정확도는 94.0%에서 94.8%로 올랐다. AIME 2025에서는 토큰이 14321에서 10287로 줄고 정확도는 38.7%에서 40.8%로 올랐다. 짧은 CoT로 직접 SFT한 방법은 세 벤치마크 평균 정확도가 57.5%로 원래 모델(62.3%)보다 떨어졌지만, VeriThinker는 64.0%였다. 추측 추론에서는 Qwen-2.5-Math-7B-Instruct를 초안 모델로 써서 GSM8K 정확도 96.1%에 처리량 7.1배를 냈고, 긴 추론은 5.0%의 문제에서만 켜졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1218" height="803" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 세 추론 모델에서 MATH500, AIME 2024, AIME 2025의 토큰 수와 정확도를 기존 압축 방법과 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>논문에 별도 한계 절은 없다. 평가는 주로 수학 추론 벤치마크에서 했고, 검증 데이터셋을 만들려면 정답을 판정할 수 있는 문제가 필요하다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.13417/index.html">AdaptThink: Reasoning Models Can Learn When to Think</a><br>정확도를 지키는 한 생각을 건너뛰면 점수를 더 주어 추론 비용을 줄였다.</li>
+<li><a href="../2505.14631/index.html">Think Only When You Need with Large Hybrid-Reasoning Models</a><br>수학부터 일상 대화까지 질문에 따라 생각할지 말지를 고르는 모델을 만들었다.</li>
+<li><a href="../2505.18512/index.html">AcuRank: Uncertainty-Aware Adaptive Computation for Listwise Reranking</a><br>문서 관련도의 불확실성을 TrueSkill로 추적해, 순위가 애매한 문서만 LLM으로 다시 순위를 매긴다.</li>
+<li><a href="../2505.23059/index.html">From Token to Action: State Machine Reasoning to Mitigate Overthinking in Information Retrieval</a><br>검색용 추론을 긴 CoT 대신 질의 고치기, 재정렬, 멈춤 세 행동의 상태 전이로 바꿔 토큰을 74.4% 줄였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

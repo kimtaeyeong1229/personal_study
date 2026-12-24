@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RePace: Reasoning about Demonstration Speedup for Faster Vision-Language-Action Policies | personal_study</title>
+<meta name="description" content="시범 데이터의 구간마다 얼마나 빨리 돌릴지 LLM이 정하게 해 로봇 정책을 빠르게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>RePace: Reasoning about Demonstration Speedup for Faster Vision-Language-Action Policies</h1>
+    <p class="one">시범 데이터의 구간마다 얼마나 빨리 돌릴지 LLM이 정하게 해 로봇 정책을 빠르게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Insup Lee,</span> <span class="author">Hojin Jeon,</span> <span class="author">Sunguk Shin,</span> <span class="author">Seoungbin Bae,</span> <span class="author">Taekwan Kim,</span> <span class="author">Jinwoo Shin,</span> <span class="author">Dongsu Han</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.34864;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사람 시범은 느린 편이라 그대로 배운 로봇도 느리다. 시범 전체를 똑같이 빠르게 하면 물건을 맞추는 정밀한 구간에서 실패가 늘고, 구간마다 다르게 하려면 어디를 얼마나 빠르게 할지 판단이 필요하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>영상 편집자가 지루한 이동 장면은 빨리 감고 중요한 장면은 원래 속도로 두는 것과 같다. RePace는 미세 조정 전에 시범을 창 단위로 나누고, 후보 배속마다 몇 단계가 줄어드는지와 관측과 명령이 어떻게 바뀌는지 계산한다.</p>
+<p>그다음 LLM(Qwen3.8-27B)이 장면 설명(Qwen3-VL-32B가 작성)과 움직임 정보를 읽고 에피소드 전체의 속도 계획을 고른다. 이렇게 다시 만든 시범으로 정책을 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="657" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> RePace 구조. 창별 배속 효과를 계산하고 LLM이 속도 계획을 고른다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LIBERO에서 GR00T N1.6에 적용하면 성공한 에피소드의 단계 수가 151.0에서 96.0으로 36.4% 줄었고, 성공률은 원래 97.45%에서 92.45%가 되었다. 다른 방법 VOLT는 87.3단계로 더 짧았지만 성공률이 78.95%로 낮았다. Franka 실제 로봇의 Stack Cup 작업은 41.6초에서 21.4초로 48.6% 빨라졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1401" height="314" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> LIBERO 네 묶음에서 성공률과 단계 수.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>성공률은 원래보다 떨어지며, RoboCasa의 집어 옮기기는 48.0%에서 41.2%가 되었다. 저자들은 창 경계가 고정되어 한 배속이 이동과 정렬 구간을 함께 덮는 문제가 있어, 경계도 함께 정하는 방법을 앞으로 연구하겠다고 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.30178/index.html">Quantizing in the Loop: Drift-Aware Ultra-Low-Bit Vision-Language-Action Models</a><br>압축한 로봇 모델이 직접 겪은 상황으로 보정해, 숫자 2비트에서도 원본에 가까운 성공률을 냈다.</li>
+<li><a href="../2611.30534/index.html">DelayOPSD: On-Policy Self-Distillation from a Synchronous Teacher for Real-time Asynchronous Policies</a><br>로봇이 움직이는 동안 다음 행동을 계산할 때 생기는 지연을 자기 증류로 보정했다.</li>
+<li><a href="../2611.36064/index.html">TrailBlazer-R: Speculative Decoding for Autoregressive Vision-Language-Action Models in Robotics</a><br>작은 모델이 로봇 동작을 미리 짐작하고 큰 모델이 한 번에 검사해, 과제를 1.42배 넘게 빨리 끝냈다.</li>
+<li><a href="../2611.41603/index.html">Two Bits per Weight, One Demo per Task: Data-Efficient W2A4 Quantization of VLA Models</a><br>과제마다 시범 하나만 써서, 2비트로 줄여 망가진 로봇 모델의 성공률을 74.67%까지 되살렸다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

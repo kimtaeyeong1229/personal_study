@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-Model Circuit Discovery | personal_study</title>
+<meta name="description" content="서로 다른 이미지 모델이 같은 것을 알아볼 때 비슷한 내부 회로를 쓰는지 직접 맞대어 확인했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Cross-Model Circuit Discovery</h1>
+    <p class="one">서로 다른 이미지 모델이 같은 것을 알아볼 때 비슷한 내부 회로를 쓰는지 직접 맞대어 확인했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Harrish Thasarathan,</span> <span class="author">Matthew Kowal,</span> <span class="author">Thomas Fel,</span> <span class="author">Konstantinos G. Derpanis</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2612.06811;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모델 하나의 회로(판단에 쓰는 내부 부품들의 연결)를 밝히는 연구는 많다. 하지만 그 회로가 그 모델만의 것인지, 다른 모델에도 공통인지는 잘 몰랐다. 공통이라면 한 모델에서 얻은 이해를 다른 모델에도 쓸 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>두 나라 말로 된 요리책에서 공통 조리법을 찾으려면 같은 용어집이 먼저 필요하다. 저자들은 두 모델이 함께 쓰는 특징 사전을 학습했다. 두 모델의 층을 가로질러 계산을 대신하는 크로스 레이어 트랜스코더라는 도구를 두 모델용으로 넓힌 것이다.</p>
+<p>이 사전으로 이미지 분류 회로를 그린 뒤, 두 모델에 모두 있는 특징만 남겨도 답을 맞히는지 봤다. 비교한 쌍은 세 가지다. 같은 종류인 ViT끼리, 학습 방식이 다른 DinoV1과 ViT, 글과 이미지를 함께 배운 SigLIP과 ViT다. ImageNet-100의 마지막 여섯 블록을 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1223" height="690" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 서로 다른 모델 사이에서 같은 역할을 하는 회로를 찾는 방법의 전체 모습.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>공통 특징만으로 전체 회로 정확도의 78~99%를 되찾았다. 두 모델이 다를수록 공통 부분은 줄었다. 분류 대상마다 공통 특징이 ViT끼리는 485개였지만 SigLIP과 ViT 사이에서는 136개였다. 한 모델의 공통 특징으로 배운 판별기는 다른 모델에 추가 학습 없이 옮겨도 AUROC(1이면 완벽) 0.97~0.99를 냈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1218" height="401" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 모델 쌍마다 회로의 연결과 경로가 얼마나 겹치는지 나타낸 표.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>이미지 분류를 하는 ViT 계열만 다뤘고, 비슷함의 단계마다 모델 쌍이 하나뿐이다. 회로에는 MLP 부분만 들어 있고 어텐션은 빠져 있다. 대신 쓴 도구가 원래 계산을 완벽히 재현하지 못한다는 점도 있다. SigLIP 쪽에서는 공통 특징만으로 정확도의 31%만 되찾아 예외로 남았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.08438/index.html">Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety</a><br>AI 안전을 위한 기계적 해석 가능성 연구를 기초부터 응용, 한계까지 넓게 정리한 서베이다.</li>
+<li><a href="../2611.09233/index.html">Cross-Layer TopK: Dynamically Allocating Sparsity Across Layers in Transcoders</a><br>Cross-Layer Transcoder의 희소성 예산을 층 사이에 동적으로 나누는 Cross-Layer TopK를 제안했다.</li>
+<li><a href="../2612.21282/index.html">Matryoshka Transcoders and Hierarchy Misalignment: When SAE Absorption Protection Does Not Transfer</a><br>SAE에서 흡수를 줄이던 Matryoshka 학습이 transcoder에서는 효과가 없음을 보이고 원인을 밝혔다.</li>
+<li><a href="../2504.02922/index.html">Overcoming Sparsity Artifacts in Crosscoders to Interpret Chat-Tuning</a><br>crosscoder가 대화 학습의 새 개념을 잘못 짚는 문제를 고쳤다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

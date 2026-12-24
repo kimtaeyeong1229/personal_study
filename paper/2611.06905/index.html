@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement | personal_study</title>
+<meta name="description" content="여러 과제를 함께 강화학습하면 로봇 범용 정책이 처음 보는 과제에서도 좋아짐을 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement</h1>
+    <p class="one">여러 과제를 함께 강화학습하면 로봇 범용 정책이 처음 보는 과제에서도 좋아짐을 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Michal Korniak,</span> <span class="author">Marco Bagatella,</span> <span class="author">Ralf Römer,</span> <span class="author">Michal Nauman,</span> <span class="author">Yarden As,</span> <span class="author">Pranav Vignesh,</span> <span class="author">Manan Agarwal,</span> <span class="author">Leander Diaz-Bone</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.06905;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>범용 로봇 정책은 큰 사전학습 데이터로 여러 과제를 하지만, 실제 배치 전에는 보통 적응 단계가 필요하다. 강화학습(RL)으로 스스로 개선하는 방법은 주로 과제 하나를 잘하게 만드는 데만 연구됐다. 여러 과제를 동시에 개선할 수 있는지, 그리고 그때 어떤 알고리즘 선택이 중요한지는 알려져 있지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 범용 개선 능력을 시험하는 구조화된 평가를 만들었다. MolmoSpaces 시뮬레이터에서 학습 과제를 1개에서 144개까지 늘리고, 처음 보는 장면과 처음 보는 물체에서 성공률을 쟀다. LIBERO-90에서도 시험했다. 기본 정책은 π0.5다.</p>
+<p>세 가지 방법 계열을 비교했다. 성공한 시도로만 지도학습하는 FSFT, 정책은 두고 학습한 가치 함수(critic)로 여러 행동 후보 중 고르는 BoN, critic으로 정책을 갱신하는 OGPO다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1218" height="806" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 범용 개선과 평가 흐름. 여러 학습 과제의 시도를 모아 정책이나 critic을 갱신하고, 처음 보는 과제에서 평가한다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>학습 과제가 적을 때는 처음 보는 과제에서 성능이 떨어지는 망각이 나타났다. 과제 수가 늘자 critic을 쓰는 OGPO와 BoN은 망각에서 일반화로 바뀌었다. 같은 물체의 새 장면에서는 기본 정책보다 최대 58퍼센트포인트, 다른 물체에서는 최대 39퍼센트포인트 높았다. FSFT는 처음 보는 과제에서 크게 망각했다. 과제 16개를 한 번에 학습하면 과제별 16번 학습보다 기울기 단계가 2.9배 적게 들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1222" height="618" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 학습 과제 수에 따른 학습 과제, 새 장면, 새 물체에서의 성공률. 가치 기반 방법이 더 잘 일반화한다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>실험은 조작 환경, 그것도 시뮬레이션에만 한정된다. 기본 정책이 처음부터 어느 정도 진척을 보이는 과제만 골랐다고 저자들이 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.04166/index.html">Say the Same, Act Differently: Diagnosing and Steering Text-Action Divergence in Reasoning VLAs</a><br>추론형 VLA에서 설명 문장은 그대로 두고 행동만 바꾸는 영상 공격이 가능함을 보였다.</li>
+<li><a href="../2611.04391/index.html">Human-to-Robot Transfer via Bridging Representation and Action Space in VLAs</a><br>사람이 손으로 보여 준 시범을, 로봇 시범이 없는 새 과제에도 옮겨 쓸 수 있게 했다.</li>
+<li><a href="../2611.08577/index.html">Meituan-Robotics-0: A Vision-Language-Action Foundation Model for Desktop Manipulation</a><br>로봇이 실패한 순간으로 되돌아가 사람이 고쳐 준 데이터를 써서 탁상 작업 정책을 개선했다.</li>
+<li><a href="../2611.18372/index.html">Vision-Language-Action Models: A Life-Cycle Survey of Design, Training and Deployment</a><br>VLA 연구 89편을 설계, 학습, 배치의 일곱 가지 기준으로 정리한 조사 논문이다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

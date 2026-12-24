@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Open 2 Technical Report | personal_study</title>
+<meta name="description" content="선형 주의를 섞은 250B MoE로 100만 토큰 문맥을 지원하고, 한국어 벤치마크 평균 1위를 기록했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Solar Open 2 Technical Report</h1>
+    <p class="one">선형 주의를 섞은 250B MoE로 100만 토큰 문맥을 지원하고, 한국어 벤치마크 평균 1위를 기록했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sungrae Park et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2607.20062;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>오래 걸리는 에이전트 작업은 계획과 실행 기록 전체를 한 문맥에 담아야 한다. 이전 Solar Open 1은 문맥이 128K였고 에이전트 능력도 약했다. 한국형 소버린 AI를 목표로, 정해진 계산 예산 안에서 더 크고 긴 문맥을 다루는 모델을 만들어야 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Solar Open 2는 전체 250B 중 토큰마다 15B를 쓰는 MoE다. 48층을 softmax 주의 1층과 선형 주의 3층의 반복으로 쌓았다. 선형 주의는 KV 캐시 대신 크기가 고정된 상태 하나만 유지해서, 문맥이 길어져도 메모리가 늘지 않는다. 위치 인코딩 없이 문맥을 100만 토큰까지 늘렸다.</p>
+<p>구조가 달라졌지만 Solar Open 1에서 그대로 쓸 수 있는 5.69B 파라미터(전체의 2.3%)는 옮겨 오고 나머지는 새로 학습했다. 데이터는 품질과 희소성을 따져 20T 토큰에서 10T 토큰 구성으로 다듬었다. 사후 학습은 SFT와 강화학습 뒤 코딩, 사무 업무 등 분야별 전문 모델 12개를 만들고, 이들을 교사로 삼아 한 모델로 합치는 MOPD(여러 교사 on-policy 증류)로 마쳤다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="1038" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> Solar Open 2 구조. 48층이 softmax 1층과 선형 주의 3층의 4층 묶음을 12번 반복한다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>10B 규모 시험 모델에서 이 구조는 MMLU 0.55에 210B 토큰으로 도달해 이전 구조(671B)보다 3.2배 빨랐다. 가중치를 옮겨 오자 학습 손실 1.8에 12.6B 토큰으로 도달해 무작위 초기화(21.5B)보다 빨랐다. 영어 MMLU-Pro는 86.2로 비교 모델 중 가장 높았다. 한국어 9개 벤치마크 평균은 85.4로 DeepSeek-V4-Flash(84.9), GPT-5.4 mini(80.8)보다 높았고 Solar Open 1(67.0)보다 크게 올랐다. 한국어 사무 업무 에이전트 평가 Ko-GDPval은 3.4에서 86.8이 됐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig7.webp" width="1401" height="689" loading="lazy" alt="Figure 7"></div>
+    <figcaption><b>Figure 2:</b> 10B MoE에서 같은 300B 토큰으로 Solar Open 1과 2의 데이터 구성을 비교. 새 구성이 모든 분야에서 앞선다.</figcaption>
+    <div class="src">Figure 7, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>모든 점수는 저자들의 내부 평가 환경에서 쟀고, Ko-AIME, KBank-MMLU, Ko-GDPval은 자체 벤치마크다. 실제 저장소 단위 코드 수정(SWE-Bench Verified 70.4 대 73.8)과 터미널 작업(Terminal Bench Hard 28.3 대 41.7)에서는 가장 강한 모델에 뒤졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.23057/index.html">Affine-Scaled Attention: Towards Flexible and Stable Transformer Attention</a><br>softmax 주의 가중치에 입력에 따라 변하는 배율과 보정값을 더해 합이 꼭 1이 아니어도 되게 했다.</li>
+<li><a href="../2603.15031/index.html">Attention Residuals</a><br>이전 층 출력을 똑같이 더하던 잔차 연결을 깊이 방향 주의로 바꿔, 1.25배 계산을 쓴 것과 같은 손실을 냈다.</li>
+<li><a href="../2608.04505/index.html">K-EXAONE 2.0 Technical Report</a><br>K-EXAONE을 깊이와 전문가 수 양쪽으로 키워 750B MoE로 만들고 Apache 2.0으로 공개했다.</li>
+<li><a href="../2608.09119/index.html">Motif 3: Technical Report</a><br>GDA와 MLA를 합친 주의를 쓴 314B MoE를 만들고, 전문 교사 7개를 증류해 에이전트 과제에서 강한 모델을 얻었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

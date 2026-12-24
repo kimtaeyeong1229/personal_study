@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factored One-sided Adam-Moment for Practical and Scalable SOAP | personal_study</title>
+<meta name="description" content="SOAP 옵티마이저의 한쪽 행렬을 버리고 2차 모멘트를 행과 열 통계로 근사해, 메모리를 절반으로 줄였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Factored One-sided Adam-Moment for Practical and Scalable SOAP</h1>
+    <p class="one">SOAP 옵티마이저의 한쪽 행렬을 버리고 2차 모멘트를 행과 열 통계로 근사해, 메모리를 절반으로 줄였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jaemyung Yu et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.16905;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Shampoo나 SOAP 같은 2차 옵티마이저는 손실 곡면의 휘어짐 정보를 써서 한 단계마다 AdamW보다 더 많이 나아간다. 하지만 SOAP는 AdamW의 약 4.5배 상태 메모리가 필요하고 한 단계가 훨씬 느리다. 그래서 실무에서는 여전히 AdamW나 Muon을 쓴다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SOAP는 가중치 행렬마다 입력 쪽과 출력 쪽 두 개의 큰 행렬을 저장하고, 각각 고유값 분해로 회전 좌표를 만든 뒤 그 좌표에서 Adam을 돌린다. FOAM(Factored One-sided Adam-Moment)은 두 가지를 줄였다. 첫째, 출력 쪽 행렬을 버리고 입력 쪽만 쓴다. 저자들은 출력 쪽 휘어짐이 대각선에 가까우면 이것이 거의 손실 없는 근사라고 이론으로 보였고, 실제로도 그렇다고 측정했다.</p>
+<p>둘째, 회전 좌표에서 원소마다 따로 저장하던 2차 모멘트를 행별 통계와 열별 통계의 곱으로 근사했다. 행렬 전체 대신 행 길이와 열 길이만큼의 벡터 두 개만 저장하면 된다. 저자들은 이 근사의 전제가 15~20% 정도 어긋날 뿐이고 업데이트에는 거의 영향이 없다고 보고했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>FineWeb으로 GPT-2 large(760M)를 학습했을 때 검증 손실은 FOAM 2.796, SOAP 2.791, Muon 2.806, AdamW 2.847이었다. 옵티마이저 상태는 SOAP 23.73 GiB, FOAM 11.87 GiB로 절반이었고, 한 단계 시간은 SOAP 3343ms, FOAM 1692ms로 Muon(1668ms)과 비슷했다. AdamW의 최종 손실에 도달하는 시간은 FOAM 10.53시간, SOAP 22.66시간이었다. 학습률을 3배 범위에서 바꿔도 성능이 안정적이었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1220" height="693" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> GPT-2 large에서 단계별, 실제 시간별 검증 손실. FOAM은 SOAP에 가까운 손실을 Muon 수준 시간에 낸다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1220" height="436" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 세 규모에서 옵티마이저별 검증 손실, 상태 메모리, 단계 시간, AdamW 손실 도달 시간 비교.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>실험은 GPT-2 규모, 최대 1.56B 파라미터까지만 했고, 최신 대형 모델 규모에서도 이점이 유지되는지는 열린 문제라고 저자들이 밝혔다. RoPE와 softmax를 지나는 key 투영에서 근사가 가장 부정확하고, 임베딩과 출력층은 여전히 AdamW를 쓴다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.16560/index.html">When and How SignSGD Outperforms SGD: A Functional Scaling Law Perspective</a><br>SignSGD가 SGD보다 나은 조건을 기울기 잡음의 역할로 이론적으로 설명했다.</li>
+<li><a href="../2611.16882/index.html">Pretraining Data Statistics Shape the Phases of Learning Entity Comparison in Language Models</a><br>개체 비교를 배우는 세 단계가 사전학습 데이터 통계로 정해진다는 것을 보였다.</li>
+<li><a href="../2611.18956/index.html">Supercharging Olmo-core for Efficient and Scalable MoE Training</a><br>Olmo-core 학습 시스템을 MoE에 맞게 다시 짜서 1.2T 모델까지 학습할 수 있게 했다.</li>
+<li><a href="../2611.36205/index.html">Grouped Mixture-of-Experts</a><br>은닉 상태를 여러 그룹으로 나눠 그룹마다 전문가를 고르게 해 MoE 성능을 높였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

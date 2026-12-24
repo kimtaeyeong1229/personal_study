@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thinking-Based Non-Thinking: Solving the Reward Hacking Problem in Training Hybrid Reasoning Models via Reinforcement Learning | personal_study</title>
+<meta name="description" content="생각 모드의 풀이를 참고해 비생각 답의 길이 상한을 정했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Thinking-Based Non-Thinking: Solving the Reward Hacking Problem in Training Hybrid Reasoning Models via Reinforcement Learning</h1>
+    <p class="one">생각 모드의 풀이를 참고해 비생각 답의 길이 상한을 정했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Siyuan Gan,</span> <span class="author">Jiaheng Liu,</span> <span class="author">Boyan Wang,</span> <span class="author">Tianpei Yang,</span> <span class="author">Runqing Miao,</span> <span class="author">Yuyao Zhang,</span> <span class="author">Fanyu Meng,</span> <span class="author">Junlan Feng</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2601.04805;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>생각할지 말지를 스스로 정하는 추론 모델을 RL로 학습하면, 실제로는 길게 생각해 놓고 생각 안 한 것으로 판정받는 reward hacking이 생긴다. 지도학습은 비싸고 일괄 토큰 제한은 효과가 작았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>TNT는 지도학습 없이, 생각 모드로 낸 답의 풀이 부분 정보를 이용해 질문마다 다른 최대 토큰 수를 비생각 답에 건다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>수학 벤치마크 5개에서 DeepSeek-R1-Distill-Qwen 등 기준 모델보다 토큰을 약 50% 줄이면서 정확도를 크게 높였다. 비생각으로 분류된 답의 reward hacking 확률은 모든 데이터에서 10% 아래였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2512.25023/index.html">ResponseRank: Data-Efficient Reward Modeling through Preference Strength Learning</a><br>응답 시간 같은 단서로 선호의 강도까지 배우는 ResponseRank</li>
+<li><a href="../2601.03589/index.html">OLA: Output Language Alignment in Code-Switched LLM Interactions</a><br>언어를 섞어 쓴 질문에 LLM이 엉뚱한 언어로 답하는지 측정했다</li>
+<li><a href="../2601.07349/index.html">Reward Modeling from Natural Language Human Feedback</a><br>사람의 비평문과 닮은 정도를 보상으로 써 생성형 reward model을 학습했다</li>
+<li><a href="../2601.11374/index.html">Reward Modeling for Scientific Writing Evaluation</a><br>과학 글쓰기 평가에 특화한 저비용 오픈 reward model을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

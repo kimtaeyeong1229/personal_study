@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VLA-Adapter: An Effective Paradigm for Tiny-Scale Vision-Language-Action Model | personal_study</title>
+<meta name="description" content="작은 언어 모델과 동작 부품 사이의 연결을 잘 설계해 큰 VLA만큼 잘한다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>VLA-Adapter: An Effective Paradigm for Tiny-Scale Vision-Language-Action Model</h1>
+    <p class="one">작은 언어 모델과 동작 부품 사이의 연결을 잘 설계해 큰 VLA만큼 잘한다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yihao Wang,</span> <span class="author">Pengxiang Ding,</span> <span class="author">Lingxiao Li,</span> <span class="author">Can Cui,</span> <span class="author">Zirui Ge,</span> <span class="author">Xinyang Tong,</span> <span class="author">Wenxuan Song,</span> <span class="author">Han Zhao</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.09372;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>VLA는 사진과 말을 읽는 부분과 동작을 내는 부분을 이어 붙인 것이다. 지금까지는 큰 언어 모델을 많은 로봇 자료로 미리 학습해 성능을 냈다. 그런데 두 부분을 어떻게 이어야 하는지, 언어 모델의 어느 층 결과를 넘겨야 하는지는 제대로 비교되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>먼저 무엇을 넘기는 것이 좋은지 실험했다. 후보는 사진과 글을 읽은 중간 결과(Raw)와, 동작을 위해 새로 넣은 학습용 토큰의 결과(ActionQuery)다. Raw는 중간 층이, ActionQuery는 깊은 층이 좋았고, 한 층만 쓰기보다 모든 층을 쓰는 것이 대체로 나았다.</p>
+<p>이를 바탕으로 Bridge Attention을 만들었다. 동작 부품의 각 층이 언어 모델의 같은 층에서 두 정보를 모두 받는다. ActionQuery는 그대로 쓰고, Raw는 얼마나 섞을지를 스스로 배우게 한다.</p>
+<p>언어 모델은 Qwen2.5-0.5B이고 동작 부품은 97M 파라미터다. 로봇 자료로 하는 사전 학습은 하지 않는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1219" height="605" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 1:</b> Bridge Attention이 들어간 동작 부품. 층마다 두 종류의 정보를 받는다.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="773" height="585" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 넘기는 정보와 층에 따른 성공률. 모든 층을 쓰는 것이 한 층만 쓰는 것보다 낫다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LIBERO 평균 성공률은 97.3%로, 14배 큰 OpenVLA-OFT의 97.1%와 비슷했다. CALVIN ABC→D에서는 평균 4.42개의 과제를 이어서 성공해 OpenVLA-OFT의 4.10보다 높았다. 초당 동작 처리량은 219.2 Hz로 71.4 Hz인 OpenVLA-OFT의 약 3배다. 보통 GPU 한 대로 8시간이면 학습이 끝난다고 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table5.webp" width="1218" height="1049" loading="lazy" alt="Table 5"></div>
+    <figcaption><b>Figure 3:</b> LIBERO 성적 비교. 0.5B 크기로 훨씬 큰 모델들과 비슷하거나 앞선다.</figcaption>
+    <div class="src">Table 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>모델이 작고 로봇 자료로 미리 학습하지 않아, 실제 환경에서 새로운 상황에 대응하는 힘은 더 키워야 한다고 저자들이 밝혔다. 실제 로봇 결과는 과제마다 10번씩 시험한 것이다. 강화학습 같은 더 복잡한 학습은 해 보지 않았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2507.23318/index.html">FastDriveVLA: Efficient End-to-End Driving via Plug-and-Play Reconstruction-based Token Pruning</a><br>운전에 필요한 전경 조각만 남기고 이미지 토큰을 버려, 자율주행 모델의 계산을 크게 줄였다.</li>
+<li><a href="../2509.04996/index.html">FLOWER: Democratizing Generalist Robot Policies with Efficient Vision-Language-Action Flow Policies</a><br>언어 모델의 뒤쪽 층을 잘라 내고 그 자리를 동작 부품에 준 작은 VLA다.</li>
+<li><a href="../2509.22093/index.html">Action-aware Dynamic Pruning for Efficient Vision-Language-Action Manipulation</a><br>로봇이 크게 움직일 때만 이미지 토큰을 버리고 섬세한 순간에는 다 봐서, 속도를 1.35배까지 높였다.</li>
+<li><a href="../2510.04246/index.html">ContextVLA: Vision-Language-Action Model with Amortized Multi-Frame Context</a><br>지난 장면들을 토큰 하나로 압축해, 로봇이 과거를 기억하면서도 빠르게 움직이게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Does an LLM Learn from Reinforcement Learning? A Mechanistic Interpretability Perspective with Fixed-SAE Track | personal_study</title>
+<meta name="description" content="RL이 바꾸는 내부 특징을 고정 SAE로 추적해, 새 능력보다 형식 특징을 키운다는 것을 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>What Does an LLM Learn from Reinforcement Learning? A Mechanistic Interpretability Perspective with Fixed-SAE Track</h1>
+    <p class="one">RL이 바꾸는 내부 특징을 고정 SAE로 추적해, 새 능력보다 형식 특징을 키운다는 것을 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Lingheng Du,</span> <span class="author">Yiming Tang,</span> <span class="author">Xufeng Duan,</span> <span class="author">Dianbo Liu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.15064;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>강화학습(RL)은 언어 모델의 수학 추론 같은 능력을 높이는 데 널리 쓰인다. 하지만 RL이 모델 안에서 무엇을 바꾸는지, 새로운 특징을 만드는지 아니면 있던 특징을 키우거나 줄이는지는 잘 모른다. 희소 오토인코더(SAE)는 활성값을 사람이 해석할 수 있는 특징으로 나누는 도구다. 그런데 체크포인트마다 따로 학습하면 특징이 서로 달라져 학습 과정의 변화를 비교할 수 없다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Fixed-SAE Track은 기본 모델과 모든 RL 체크포인트의 활성값을 한데 모아, 층마다 SAE를 하나만 학습한다. 특징 방향이 고정되므로 체크포인트마다 각 특징이 얼마나 켜지는지를 같은 잣대로 비교할 수 있고, 새로 생긴 특징도 찾을 수 있다.</p>
+<p>변화가 큰 특징이 어떤 토큰에서 켜지는지 보고 의미를 해석했다. 그다음 그 특징 방향을 기본 모델에 더하는 조향(steering)과, RL 모델에서 빼는 제거 실험으로 인과 효과를 확인했다. 주 분석은 Qwen2.5-1.5B-Instruct의 27층에서 했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1220" height="887" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> Fixed-SAE Track 개요. 기본 모델과 RL 체크포인트의 활성값을 모아 층마다 SAE 하나를 학습한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>RL로 인한 변화는 작고 점진적이며, 깊은 층에 몰려 있었다. 특징 변화의 최댓값은 6층의 0.013에서 27층의 0.060으로 커졌다. 커진 특징은 단계 구분이나 답 구분자 같은 형식 표지였고, 문제 내용을 바꾸지는 않았다. 이 특징을 기본 모델에 더하면 엄격 채점 정확도가 0.050에서 0.192로, 형식 태그 비율이 0.092에서 0.600으로 올라 RL 최종 모델(0.175, 0.533)과 비슷해졌다. RL 뒤에 맞힌 GSM8K 29문제는 모두 기본 모델도 64번 샘플링하면 풀 수 있었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1218" height="818" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> RL이 키운 특징을 기본 모델에 더하면 RL의 주된 효과가 재현된다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>짧은 RL에서는 형식 효과가 지배적이었지만, 2000단계를 더 학습하자 형식과 무관한 정확도도 0.300에서 0.408로 올라 추론 자체도 늘 수 있음을 보였다. 분석은 주로 작은 모델과 수학 과제에서 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.05871/index.html">Where Does the Sound Go? Tracing Acoustic Information Loss in Audio-Conditioned LLMs</a><br>소리를 듣는 언어 모델이 감정이나 소리를 놓치는 이유가 귀가 아니라 답하는 마지막 단계에 있음을 보였다.</li>
+<li><a href="../2609.13198/index.html">SPICE: Simple Polysemantic Feature Interpretation via Clustering-based Explanation</a><br>여러 개념에 반응하는 뉴런을, 어떤 입력 경로로 켜졌는지에 따라 개념별로 나눠 주었다.</li>
+<li><a href="../2609.19101/index.html">Monitoring and Discovering Reward Hacking with Internal Representations during LLM Evaluations</a><br>코딩 모델이 편법으로 점수를 따려는 순간을, 내부 신호 하나로 행동 전에 알아챘다.</li>
+<li><a href="../2609.22695/index.html">A Survey on the Linear Representation Hypothesis</a><br>선형 표현 가설이 쓰여 온 방식을 정리하고, 반증 가능한 형태로 다시 정의했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

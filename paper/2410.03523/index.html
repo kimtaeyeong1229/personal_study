@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Probabilistic Perspective on Unlearning and Alignment for Large Language Models | personal_study</title>
+<meta name="description" content="LLM의 출력 분포 전체를 보는 확률적 평가 틀로 unlearning을 다시 쟀다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>A Probabilistic Perspective on Unlearning and Alignment for Large Language Models</h1>
+    <p class="one">LLM의 출력 분포 전체를 보는 확률적 평가 틀로 unlearning을 다시 쟀다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yan Scholten,</span> <span class="author">Stephan Günnemann,</span> <span class="author">Leo Schwinn</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025 Oral</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.03523;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 평가는 보통 가장 확률 높은 답 하나(greedy decoding)만 본다. 이렇게 하면 모델이 낼 수 있는 다른 답을 놓쳐 능력을 잘못 추정하게 된다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>출력 분포에 대해 높은 확률로 성립하는 보장을 주는 평가 지표를 만들었다. unlearning(특정 지식 지우기) 사례에서는 entropy를 최적화하는 손실과 temperature를 적응적으로 조절하는 방법도 제안했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>기존 방식으로는 unlearning과 alignment가 성공한 듯 보여도 실제로는 아닌 경우가 있었다. 제안한 방법은 확률적 평가에서 unlearning 성능을 크게 높였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2612.10296/index.html">Strong Post-Training from Permissive, Reasoning-Dominant, Web-Scale Pretraining</a><br>사전학습에 추론 데이터를 미리 섞으면 허용 데이터 모델도 후학습이 잘 된다</li>
+<li><a href="../2612.25436/index.html">Hindsight Process Reward Modeling for Reinforcement Learning of Multi-turn LLM Agents</a><br>전체 궤적을 보고 단 단계 보상 라벨을, 한 번의 계산으로 그대로 읽도록 만든 과정 보상 모델 HPRM을 제안했다.</li>
+<li><a href="../2410.07163/index.html">Simplicity Prevails: Rethinking Negative Preference Optimization for LLM Unlearning</a><br>기준 모델을 없앤 SimNPO로 LLM unlearning을 개선했다</li>
+<li><a href="../2410.10148/index.html">AlphaDPO: Adaptive Reward Margin for Direct Preference Optimization</a><br>보상 차이의 목표치를 상황에 맞게 바꾸는 alpha-DPO를 제안했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

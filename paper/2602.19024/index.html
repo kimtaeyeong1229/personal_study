@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Towards Calibrating Prompt Tuning of Vision- Language Models | personal_study</title>
+<meta name="description" content="CLIP 임베딩 구조를 지키며 프롬프트 튜닝의 확신도를 바로잡았다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Towards Calibrating Prompt Tuning of Vision- Language Models</h1>
+    <p class="one">CLIP 임베딩 구조를 지키며 프롬프트 튜닝의 확신도를 바로잡았다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ashshak Sharifdeen,</span> <span class="author">Fahad Shamshad,</span> <span class="author">Muhammad Akhtar Munir,</span> <span class="author">Abhishek Basu,</span> <span class="author">Mohamed Insaf Ismithdeen,</span> <span class="author">Jeyapriyan Jeyamohan,</span> <span class="author">Chathurika Sewwandi Silva,</span> <span class="author">Karthik Nandakumar</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CVPR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.19024;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>CLIP의 프롬프트 튜닝은 가중치를 바꾸지 않고 과제에 적응하지만, 확신도가 실제와 어긋나는 일이 많았다. 사전학습 때의 임베딩 구조를 흐트러뜨리면 일반화도 약해진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>교차 엔트로피 손실에 규제 두 가지를 더했다. 클래스 간 점수 차이의 평균은 키우고 편차는 줄이는 항, 그리고 튜닝한 글 임베딩의 평균과 분산을 원래 CLIP에 맞추는 항이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="901" height="525" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>프롬프트 튜닝 방법 7가지와 데이터셋 11개에서 기존 보정 기법보다 보정 오차(ECE)를 크게 줄였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.06625/index.html">FairJudge : An Adaptive, Debiased, and Consistent LLM-as-a-Judge</a><br>채점 행동 자체를 학습시켜 편향이 적고 일관된 심판을 만들었다</li>
+<li><a href="../2602.10953/index.html">Search or Accelerate: Confidence-Switched Position Beam Search for Diffusion Language Models</a><br>확신이 낮을 때만 탐색을 넓히는 확산 언어 모델 디코딩 SOAR</li>
+<li><a href="../2603.03305/index.html">The Hidden Cost of Structured Generation in LLMs: Draft-Conditioned Constrained Decoding</a><br>초안을 먼저 자유롭게 쓰고 제약을 거는 디코딩 DCCD</li>
+<li><a href="../2603.05881/index.html">Confidence Before Answering: A Paradigm Shift for Efficient LLM Uncertainty Estimation</a><br>답하기 전에 확신도를 먼저 말하게 하는 강화학습 CoCA</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

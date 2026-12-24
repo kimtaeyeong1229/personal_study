@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PD-VLA: Accelerating Vision-Language-Action Model Integrated with Action Chunking via Parallel Decoding | personal_study</title>
+<meta name="description" content="로봇 동작의 숫자들을 한 개씩이 아니라 한꺼번에 추측하고 고쳐 나간다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>PD-VLA: Accelerating Vision-Language-Action Model Integrated with Action Chunking via Parallel Decoding</h1>
+    <p class="one">로봇 동작의 숫자들을 한 개씩이 아니라 한꺼번에 추측하고 고쳐 나간다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wenxuan Song,</span> <span class="author">Jiayi Chen,</span> <span class="author">Pengxiang Ding,</span> <span class="author">Han Zhao,</span> <span class="author">Wei Zhao,</span> <span class="author">Zhide Zhong,</span> <span class="author">Zongyuan Ge,</span> <span class="author">Zhijun Li</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>IROS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2503.02310;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>많은 VLA 모델은 동작을 글자처럼 숫자 하나씩 순서대로 낸다. 팔을 한 번 움직이는 데 숫자 7개가 필요하고, 부드럽게 움직이려고 여러 걸음을 한꺼번에 예측하면(액션 청킹) 숫자가 몇 배로 늘어난다. 그만큼 기다리는 시간도 길어진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>PD-VLA는 순서대로 푸는 대신 한꺼번에 푼다. 먼저 모든 자리에 아무 숫자나 넣어 둔다. 모델은 이 임시 답을 보고 모든 자리를 동시에 다시 예측한다. 이를 되풀이하다 답이 더 바뀌지 않으면 멈춘다. 빈칸이 여러 개인 문제를 일단 다 채우고 서로 맞을 때까지 고치는 것과 같다.</p>
+<p>이 방법은 수학에서 연립방정식을 푸는 야코비 반복법에서 왔다. 바뀌지 않는 답에 이르면 원래 방식의 답과 같아진다. 모델을 다시 학습하거나 구조를 바꿀 필요가 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="548" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 왼쪽은 한꺼번에 예측하고 고치는 방식, 오른쪽은 하나씩 순서대로 내는 방식이다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>CALVIN 시뮬레이션에서 바탕 모델 LLaVA-VLA는 초당 1.81번 동작을 냈는데, PD-VLA는 4.56번으로 2.52배가 됐다. 청킹 덕분에 이어서 성공한 과제 수의 평균도 1.20에서 3.54로 올랐다. 청킹만 쓰고 순서대로 풀면 3.61로 성공은 비슷하지만 초당 3.60번에 그쳤다. 실제 로봇에서 물 따르기 성공률은 10%에서 60%가 됐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="775" height="389" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 두 방식의 속도 비교. 한 번에 푸는 숫자 개수에 따라 최소, 평균, 최대 속도가 달라진다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>성공률이 오른 것은 주로 여러 걸음을 예측한 효과다. 한꺼번에 푸는 것만으로 얻은 속도 증가는 더 작다. 답이 굳어질 때까지 불필요한 반복이 남아 있어, 저자들은 이를 줄이는 일을 다음 과제로 꼽았다. 실제 로봇 실험은 과제 3개다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2412.15576/index.html">QUART-Online: Latency-Free Large Multimodal Language Model for Quadruped Robot Learning</a><br>행동 여러 개를 짧은 코드로 묶어 내게 해, 네발 로봇용 대형 모델을 2Hz에서 50Hz로 끌어올렸다.</li>
+<li><a href="../2502.02175/index.html">VLA-Cache: Efficient Vision-Language-Action Manipulation via Adaptive Token Caching</a><br>로봇 화면에서 안 변한 부분의 계산 결과를 다음 순간에 다시 쓴다.</li>
+<li><a href="../2503.20384/index.html">MoLe-VLA: Dynamic Layer-skipping Vision Language Action Model via Mixture-of-Layers for Efficient Robot Manipulation</a><br>로봇의 상황에 따라 언어 모델 층의 절반만 골라 계산하면서 성공률을 유지하거나 높였다.</li>
+<li><a href="../2504.19854/index.html">NORA: A Small Open-Sourced Generalist Vision Language Action Model for Embodied Tasks</a><br>30억 파라미터짜리 작은 VLA로 실제 로봇에서 OpenVLA를 앞섰다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

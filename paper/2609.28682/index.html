@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thinking Leakage: A Causal Audit of NoThink Post-Training in Hybrid Reasoning Models | personal_study</title>
+<meta name="description" content="NoThink 사후학습의 성능 향상 절반 이상이 원래 있던 Think 능력을 끌어온 것임을 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Thinking Leakage: A Causal Audit of NoThink Post-Training in Hybrid Reasoning Models</h1>
+    <p class="one">NoThink 사후학습의 성능 향상 절반 이상이 원래 있던 Think 능력을 끌어온 것임을 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zehao Liu,</span> <span class="author">Vasant G. Honavar</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.28682;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Qwen3 같은 하이브리드 추론 모델은 같은 가중치로 생각을 길게 쓰는 Think 모드와 바로 답하는 NoThink 모드를 함께 지원한다. 최근 NoThink 모드를 따로 사후학습해 빠른 답의 정확도를 높이는 연구가 늘었다. 그런데 이 향상이 새 능력을 배운 결과인지, 이미 Think 모드에 있던 추론을 NoThink로 슬며시 끌어온 결과인지는 구분되지 않았다. 저자들은 후자를 thinking leakage라 불렀다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 기본 모델의 같은 층에서 Think 모드 활성값 평균과 NoThink 모드 활성값 평균의 차이를 구했다. 이 차이 벡터가 leakage 방향이다. 사후학습 뒤 NoThink 상태가 이 방향으로 얼마나 움직였는지 쟀다.</p>
+<p>인과 효과는 양쪽으로 개입해 확인했다. 학습하지 않은 기본 모델의 NoThink 활성값을 이 방향으로 밀어 정확도가 얼마나 오르는지 보고(steering), 사후학습한 모델은 반대로 되돌려 향상이 얼마나 사라지는지 봤다. 세 모델(Qwen3-8B, Qwen3-4B, MiniCPM4.1-8B)과 세 학습법(GRPO, SFT, 자기 증류)을 AIME와 HMMT의 수학 120문제로 평가했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1218" height="452" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> NoThink 순전파의 인과 구조. 가중치가 정확도에 직접 주는 효과와 Think 관여도를 거쳐 주는 효과를 나눈다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>사후학습이 NoThink 정확도를 올릴수록 표현과 행동이 Think 쪽으로 이동했다. 기본 모델을 이 방향으로 밀기만 해도 가장 좋은 체크포인트가 얻은 향상의 92~110%를 되찾았다. 향상이 있었던 체크포인트 아홉 개에서, 향상 가운데 이 방향에 의존하는 비율은 42~79%였다. GRPO는 0.5 근처, SFT는 0.6 근처였다. 저자들은 학습법의 우위가 Think로 더 많이 기운 결과일 수 있다고 봤다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1218" height="662" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 기본 모델을 leakage 방향으로 밀었을 때의 정확도와 추론 표지 밀도. 학습 없이 Think 성능 쪽으로 다가간다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>세 모델, 세 학습법, 수학 경시 문제로만 실험했다. 방향 하나로 모든 형태의 leakage를 잡는다고 볼 수 없어, 나머지 향상을 새로 배운 능력이라고 단정할 수 없다고 저자들이 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2608.06867/index.html">LLMRouter: Unified Infrastructure for Developing, Evaluating, and Deploying LLM Routers</a><br>제각각이던 LLM 라우터 16종 이상을 한 틀로 묶어 같은 조건에서 비교할 수 있게 했다.</li>
+<li><a href="../2608.15065/index.html">Funnel of Thoughts: Efficient Test-Time Scaling via Early Voting and Rollout Pruning</a><br>헤매는 말버릇이 반복되는 풀이를 중간에 끊어, 다수결 정답률은 지키고 계산은 크게 줄였다.</li>
+<li><a href="../2609.34327/index.html">Knowing When Thinking Is Not Enough: Teaching Small Reasoning Models to Reason Beyond Their Parametric Knowledge</a><br>작은 모델이 스스로 모르는 부분을 알아채고, 꼭 필요할 때만 큰 모델에게 물어보게 했다.</li>
+<li><a href="../2609.34712/index.html">RSI-Router: Evolving Subtask-Level LLM Routing and Skills for Cost-Efficient Agents</a><br>작업을 하위 단계로 나눠 쉬운 단계는 작은 모델에게 맡기고, 실패에서 배운 요령을 계속 쌓았다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

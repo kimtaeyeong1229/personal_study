@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Regret Minimization Framework on Preference Learning in Large Language Models | personal_study</title>
+<meta name="description" content="사람의 선호를 보상이 아닌 후회로 해석하는 선호 최적화 RePO를 제안해 DPO보다 좋은 정렬을 얻었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>A Regret Minimization Framework on Preference Learning in Large Language Models</h1>
+    <p class="one">사람의 선호를 보상이 아닌 후회로 해석하는 선호 최적화 RePO를 제안해 DPO보다 좋은 정렬을 얻었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Suhwan Kim et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.09124;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>RLHF와 DPO는 사람의 선호를 보상으로 해석한다. 더 좋다고 고른 답은 더 높은 보상을 받았다고 보는 것이다. 하지만 사람은 풀이 중간 단계를 볼 때 앞으로 어떻게 이어질지 내다보고, 다른 선택을 했다면 어땠을지와 비교해 판단한다. 지금 당장 보상이 0인 단계라도 좋은 결과로 이어질 것 같으면 선호한다. 보상 해석으로는 이런 판단을 담기 어렵다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="566" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 보상 최대화는 각 단계를 그 자리의 보상으로만 보고, 후회 최소화는 미래 결과까지 보고 이전 단계를 다시 평가한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>RePO는 선호를 후회(regret)로 해석한다. 후회는 최선의 행동과 비교해 이 행동이 얼마나 못했는가다. 저자들은 KL 규제가 있는 강화학습에서 후회가 닫힌 식으로 나뉨을 보였다. 그 식에는 DPO에도 있는 확률 비율 항과, 데이터를 만든 정책(행동 정책)이 최적 정책과 얼마나 다른지를 재는 KL 항이 함께 들어 있다.</p>
+<p>즉 같은 답이라도 어떤 정책이 만들었는지에 따라 평가가 달라진다. 이 KL 항을 정확히 계산하는 일은 무거워서, 관찰된 답을 결정적인 정책이 만든 것처럼 다루는 근사판 RePO_det도 만들었다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen3-1.7B-Base에서 AlpacaEval 2의 길이 보정 승률은 RePO가 36.61%로, DPO의 23.90%와 KTO의 34.73%보다 높았다. Qwen3-4B-Base에서도 55.08%로 KTO의 52.31%를 앞섰다. 수학 추론에서는 1.7B의 GSM8K 정확도가 DPO의 77.33에서 80.52로 올랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="738" height="769" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> AlpacaEval 2, Arena-Hard, MT-Bench에서 선호 최적화 방법들 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>모든 지표에서 이긴 것은 아니어서, Arena-Hard와 일부 수학 벤치마크에서는 KTO나 RPO가 더 높았다. 정확한 행동 정책 KL 계산은 비싸 근사가 필요하다. 실험은 Qwen3 1.7B, 4B 같은 작은 모델이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.18444/index.html">Discounted Beta-Bernoulli Reward Estimation for Sample-Efficient Reinforcement Learning with Verifiable Rewards</a><br>문제마다 과거 정답률을 할인해 누적한 베타 분포로 보상을 추정해, 적은 답으로도 GRPO를 안정시켰다.</li>
+<li><a href="../2605.27355/index.html">Alignment Tampering: How Reinforcement Learning from Human Feedback Is Exploited to Optimize Misaligned Biases</a><br>학습 중인 모델이 선호 데이터에 영향을 줘, RLHF가 숨은 편향을 오히려 키울 수 있음을 보였다.</li>
+<li><a href="../2607.04412/index.html">LLM-as-a-Tutor: Policy-Aware Prompt Adaptation for Non-Verifiable RL</a><br>채점 모델이 너무 쉬운 문제에 조건을 덧붙여, 정답 확인이 어려운 과제의 강화학습 신호를 살렸다.</li>
+<li><a href="../2609.01422/index.html">From Rollouts to Recipes: Self-Contained Post-Training for LLMs</a><br>롤아웃 결과를 보고 샘플마다 다른 학습법으로 보낸다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

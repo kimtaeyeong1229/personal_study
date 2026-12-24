@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matryoshka Transcoders and Hierarchy Misalignment: When SAE Absorption Protection Does Not Transfer | personal_study</title>
+<meta name="description" content="SAE에서 흡수를 줄이던 Matryoshka 학습이 transcoder에서는 효과가 없음을 보이고 원인을 밝혔다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Matryoshka Transcoders and Hierarchy Misalignment: When SAE Absorption Protection Does Not Transfer</h1>
+    <p class="one">SAE에서 흡수를 줄이던 Matryoshka 학습이 transcoder에서는 효과가 없음을 보이고 원인을 밝혔다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Quoc Dat Ngo,</span> <span class="author">Hung Nguyen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2612.21282;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>SAE의 특징 흡수(absorption)는 넓은 개념의 부모 특징이 켜지지 않고 좁은 자식 특징들이 그 역할을 가져가는 문제다. 예를 들어 S로 시작한다는 특징이 특정 단어 특징들에 흡수된다. Matryoshka SAE는 사전을 앞에서부터 겹겹이 잘라 각 앞부분만으로도 재구성하게 학습해, 넓은 특징이 앞쪽에 자리 잡도록 해 흡수를 줄인다. MLP 입력에서 출력을 예측하는 transcoder에서도 이 효과가 유지되는지는 열린 질문이었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Gemma-2-2B의 MLP transcoder를 폭 16k로, 같은 학습 조건에서 Matryoshka, BatchTopK, TopK, ReLU, JumpReLU로 학습해 비교했다. 첫 글자 판별 벤치마크로 흡수를 쟀다.</p>
+<p>원인을 찾으려고 입력을 그대로 재구성하는 경우와 비교하는 대조 실험을 했다. 그리고 손실에 입력 공간 재구성 항을 더하는 수정도 시험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1218" height="680" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 계층 불일치 진단. Matryoshka 앞부분 계층은 형성되지만 넓은 글자 특징을 앞에 두지는 않는다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Matryoshka transcoder도 앞부분 계층은 제대로 생겼지만 흡수 이점은 없었다. 다섯 층 평균으로 BatchTopK가 FVU(0.2373 대 0.2533), 완전 흡수(0.1184 대 0.1358), 첫 글자 F1@1(0.5002 대 0.4455) 모두 앞섰다. 저자들은 원인을 계층 불일치로 설명한다. 앞부분 손실은 출력 예측에 유용한 방향을 앞에 두게 하는데, 넓은 의미 특징은 입력 공간에 있기 때문이다. 입력 공간 항을 더하면 두 구조 모두에서 완전 흡수가 5~17배 줄었지만, Matryoshka가 일관되게 앞서지는 않았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1218" height="813" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 다섯 층 평균 결과. BatchTopK가 재구성, 완전 흡수, 첫 글자 F1에서 Matryoshka보다 낫다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>결과는 모델 하나(Gemma-2-2B), 사전 폭 하나(16k), 학습 설정 하나에 한정된다. 폭 32k에서는 일부 시드에서 순서가 뒤집혀, 폭에 따른 변화는 열린 문제로 남겼다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.09233/index.html">Cross-Layer TopK: Dynamically Allocating Sparsity Across Layers in Transcoders</a><br>Cross-Layer Transcoder의 희소성 예산을 층 사이에 동적으로 나누는 Cross-Layer TopK를 제안했다.</li>
+<li><a href="../2612.06811/index.html">Cross-Model Circuit Discovery</a><br>서로 다른 이미지 모델이 같은 것을 알아볼 때 비슷한 내부 회로를 쓰는지 직접 맞대어 확인했다.</li>
+<li><a href="../2504.02922/index.html">Overcoming Sparsity Artifacts in Crosscoders to Interpret Chat-Tuning</a><br>crosscoder가 대화 학습의 새 개념을 잘못 짚는 문제를 고쳤다</li>
+<li><a href="../eccv-2026-5239/index.html">SPICE: Simple Polysemantic feature Interpretation via Clustering-based Explanations</a><br>개념 묶음 수를 자동으로 정해 뉴런의 다중 의미를 분석하는 SPICE</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

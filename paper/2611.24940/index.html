@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$Z$-sight: Unifying Vision-Language-Action and Latent World Modeling | personal_study</title>
+<meta name="description" content="로봇 모델이 자기 시각 표현 안에서 미래를 함께 그리며 움직이게 해 휴머노이드 작업 성공률을 높였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>$Z$-sight: Unifying Vision-Language-Action and Latent World Modeling</h1>
+    <p class="one">로봇 모델이 자기 시각 표현 안에서 미래를 함께 그리며 움직이게 해 휴머노이드 작업 성공률을 높였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Junjie Ye,</span> <span class="author">Yiqi Zhao,</span> <span class="author">Muchen Xu,</span> <span class="author">Celina Shiyu Wang,</span> <span class="author">Hao Dong,</span> <span class="author">Ruohai Ge,</span> <span class="author">Rong Xue,</span> <span class="author">Benjamin J Kolligs</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.24940;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇이 앞으로 벌어질 장면을 예상하면서 움직이면 더 잘한다는 연구가 많다. 이런 월드 액션 모델은 보통 미래 영상을 통째로 생성하므로 계산이 무겁다. 영상 대신 압축된 특징만 예측하는 방법도 있지만, 고정된 외부 인코더의 특징을 쓰면 로봇 모델이 현재를 보는 방식과 어긋난다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Z-sight는 현재를 보는 눈과 미래를 그리는 도화지를 같은 것으로 맞춘다. 시각언어 모델이 카메라 영상을 토큰으로 바꾸면, 예측 전문가가 같은 종류의 토큰으로 조금 뒤의 장면을 예측한다. 정답은 같은 시각 인코더를 천천히 따라가게 만든 복사본(EMA 교사)에서 얻는다. 화면을 픽셀로 복원하지 않아 가볍다.</p>
+<p>시각언어 모델, 예측 전문가, 동작 전문가가 한 트랜스포머 안에서 연결된다. 실행할 때는 잡음에서 시작해 미래 토큰과 동작을 동시에 다듬고, 동작 전문가는 만들어지는 중인 예측을 들여다본다. 학습에는 1인칭 사람 영상 1,977시간을 포함해 모두 4,731시간의 데이터를 썼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="851" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> Z-sight의 구조와 학습 세 단계. 시각언어 모델, 미래 예측, 동작 생성이 한 트랜스포머로 묶인다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>휴머노이드 시뮬레이션 평가 SIMPLE에서 성공률 81.9%로 가장 강한 비교 모델보다 9.6%포인트 높았다. 실제 Unitree G1 로봇의 여섯 작업에서는 평균 73.3%(60회 중 44회)로, 다음으로 좋은 Fast-WAM의 53.3%보다 높았다. 동작 묶음 하나를 내는 데 110ms가 걸린다. 예측 부분을 빼면 RoboTwin 무작위 환경 성공률이 40.1%에서 22.0%로 떨어졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig7.webp" width="1401" height="554" loading="lazy" alt="Figure 7"></div>
+    <figcaption><b>Figure 2:</b> 실제 Unitree G1에서 여섯 작업의 성공률과 진행 점수. 작업당 10회 시험했다.</figcaption>
+    <div class="src">Figure 7, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>RoboTwin의 무작위 환경에서는 39.00%로 π0.5의 46.00%보다 낮았다. 실제 로봇 평가는 작업당 10회다. 저자들은 지금의 예측이 현재 관찰에만 근거하고 후보 동작에 따라 달라지지 않아, 여러 동작의 결과를 비교하는 계획에는 아직 쓸 수 없다고 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.08577/index.html">Meituan-Robotics-0: A Vision-Language-Action Foundation Model for Desktop Manipulation</a><br>로봇이 실패한 순간으로 되돌아가 사람이 고쳐 준 데이터를 써서 탁상 작업 정책을 개선했다.</li>
+<li><a href="../2611.18372/index.html">Vision-Language-Action Models: A Life-Cycle Survey of Design, Training and Deployment</a><br>VLA 연구 89편을 설계, 학습, 배치의 일곱 가지 기준으로 정리한 조사 논문이다.</li>
+<li><a href="../2611.37509/index.html">How Much Has Embodied AI Progressed? A Meta-Analysis on Robot Manipulation Benchmarks vs. VLA, WAM, and LLM Agents</a><br>서로 다른 로봇 시험의 점수를 하나의 Elo 눈금으로 이어 발전 속도를 쟀다.</li>
+<li><a href="../2611.37948/index.html">CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation</a><br>단순한 2.4B 모델도 정지 사진에서 만든 동작 연습 문제로 사전학습하면 큰 모델과 겨룬다는 것을 보였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

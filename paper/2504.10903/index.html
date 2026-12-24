@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efficient Reasoning Models: A Survey | personal_study</title>
+<meta name="description" content="추론 모델을 효율적으로 만드는 연구를 더 짧게, 더 작게, 더 빠르게 세 방향으로 정리한 서베이다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Efficient Reasoning Models: A Survey</h1>
+    <p class="one">추론 모델을 효율적으로 만드는 연구를 더 짧게, 더 작게, 더 빠르게 세 방향으로 정리한 서베이다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sicheng Feng,</span> <span class="author">Gongfan Fang,</span> <span class="author">Xinyin Ma,</span> <span class="author">Xinchao Wang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>TMLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2504.10903;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론 모델은 답 전에 긴 chain-of-thought를 생성해 어려운 문제를 푼다. 그런데 토큰을 하나씩 순서대로 많이 만들어야 하므로 계산 부담이 크다. DeepSeek R1-685B는 &#x27;1 더하기 2는?&#x27;에도 619 토큰을 쓴다. 저자들은 이런 비효율을 줄이려는 연구가 급히 늘었지만 정리가 부족하다고 보았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>서베이는 기존 연구를 세 방향으로 나눴다. 더 짧게(shorter)는 긴 CoT를 짧지만 효과적인 추론으로 압축하는 방법으로, 강화학습 보상에 길이를 넣거나 짧은 풀이로 SFT를 하거나 프롬프트로 유도한다. 더 작게(smaller)는 지식 증류, 양자화와 가지치기 같은 압축, 강화학습으로 작은 모델에 강한 추론 능력을 주는 방법이다.</p>
+<p>더 빠르게(faster)는 디코딩 자체를 효율화하는 방법으로, 효율적인 self-consistency, 표본 추출 전략, 추측 디코딩 등을 다룬다. 각 방향의 대표 방법을 표로 정리하고, 정리한 논문 목록을 GitHub 저장소로 공개했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="1089" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 효율적 추론 연구의 분류 체계. 더 짧게, 더 작게, 더 빠르게 세 갈래로 나뉜다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>저자들이 AIME 24에서 DeepSeek R1 네 가지 크기를 평가하자 1.5B는 15513, 7B는 12377 토큰을 써서 토큰 수가 일관되게 컸다. 대표 방법을 AIME 24로 비교한 표에서 원래 DeepSeek-R1-32B는 70.67%를 10024 토큰으로 냈고, 짧게 만드는 TOPS는 46.00%를 6427 토큰으로 냈다. 다만 각 방법의 기본 모델이 서로 달라 같은 조건의 비교는 아니다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="434" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> AIME 24에서 효율적 추론 방법들의 정확도와 토큰 수. 기본 모델은 방법마다 다르다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>새 실험을 제안한 연구가 아니라 정리 논문이다. 저자들은 추론을 짧게 하면 안전 점검 단계를 건너뛸 수 있어 안전과 효율 사이에 긴장이 있다고 짚었고, 이를 앞으로의 과제로 남겼다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2504.05047/index.html">Debate Only When Necessary: Adaptive Multiagent Collaboration for Efficient LLM Reasoning</a><br>첫 답의 자신감이 낮을 때만 여러 에이전트 토론을 열어, 계산을 최대 6배 줄이면서 성능을 유지했다.</li>
+<li><a href="../2504.09858/index.html">Reasoning Models Can Be Effective Without Thinking</a><br>추론 모델에게 생각을 건너뛰게 해도 같은 토큰 수에서는 더 잘 풀었다.</li>
+<li><a href="../2505.10185/index.html">The CoT Encyclopedia: Analyzing, Predicting, and Controlling how a Reasoning Model will Think</a><br>모델이 만든 CoT에서 추론 전략을 아래에서 위로 뽑아 분류하고, 더 나은 전략을 쓰도록 유도했다.</li>
+<li><a href="../2505.10832/index.html">Learning When to Think: Shaping Adaptive Reasoning in R1-Style Models via Multi-Stage RL</a><br>말줄임표 하나로 생각이 켜졌다 꺼졌다 하는 성질을 이용해 스스로 고르게 가르쳤다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

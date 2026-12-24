@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaST0: Latent Spatio-Temporal Chain-of-Thought for Robotic Vision-Language-Action Model | personal_study</title>
+<meta name="description" content="로봇이 글로 길게 생각하는 대신, 앞으로의 장면과 자세를 짧은 숫자 묶음으로 떠올리고 움직이게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>LaST0: Latent Spatio-Temporal Chain-of-Thought for Robotic Vision-Language-Action Model</h1>
+    <p class="one">로봇이 글로 길게 생각하는 대신, 앞으로의 장면과 자세를 짧은 숫자 묶음으로 떠올리고 움직이게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhuoyang Liu,</span> <span class="author">Jiaming Liu,</span> <span class="author">Hao Chen,</span> <span class="author">Jiale Yu,</span> <span class="author">Ziyu Guo,</span> <span class="author">Chengkai Hou,</span> <span class="author">Chenyang Gu,</span> <span class="author">Xiangju Mi</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2601.05248;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇 모델이 움직이기 전에 &quot;컵을 먼저 잡는다&quot;처럼 글로 추론하면(CoT) 더 잘하는 경우가 있다. 하지만 글을 쓰는 동안 로봇이 멈칫하고, 힘이나 거리처럼 말로 표현하기 어려운 정보는 담지 못한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>운동선수가 말로 설명하지 않고 동작을 머릿속에 그리는 것과 비슷하다. LaST0는 미래의 화면, 물체의 3D 모양, 로봇의 자세를 글이 아닌 숫자 벡터로 짧게 예측한다. 몇 걸음 뒤의 순간들까지 이어서 예측해 동작이 끊기지 않게 한다.</p>
+<p>모델은 두 전문가로 나뉜다. 생각하는 쪽은 가끔 천천히 앞일을 그리고, 움직이는 쪽은 그 결과를 받아 자주 빠르게 동작을 낸다. 두 쪽의 속도 비율을 여러 가지로 섞어 학습해 실행할 때 비율을 바꿔도 잘 작동한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="712" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> LaST0의 구조. 천천히 생각하는 전문가와 빠르게 움직이는 전문가로 나뉜다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>시뮬레이션 RLBench 10개 과제에서 평균 82%를 성공했다. HybridVLA는 74%, π0.5는 65%였다. 속도는 15.4 Hz로, 생각을 드러내 만드는 CoT-VLA의 1.1 Hz보다 훨씬 빨랐다. 실제 Franka 로봇의 여섯 과제에서도 평균 0.72로 π0.5의 0.59보다 높았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1401" height="308" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> 한 팔, 두 팔, 이동 로봇, 손가락 로봇에서의 실제 성공률.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>여러 단계를 이어서 하는 실제 과제에서는 단계가 지날수록 성공률이 0.66, 0.47, 0.33으로 떨어졌다. 이동하는 로봇과 손가락 로봇의 학습 자료가 적고, 복잡한 물체 상호작용은 아직 어렵다고 저자들이 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2511.17366/index.html">METIS: Multi-Source Egocentric Training for Integrated Dexterous Vision-Language-Action Model</a><br>사람과 로봇의 1인칭 영상을 한 가지 형식으로 모아, 손가락을 쓰는 로봇을 가르쳤다.</li>
+<li><a href="../2512.10675/index.html">Evaluating Gemini Robotics Policies in a Veo World Simulator</a><br>로봇을 직접 돌리지 않고, 영상 생성 모델이 만든 가상 장면에서 로봇 모델의 실력과 위험을 평가했다.</li>
+<li><a href="../2602.01166/index.html">Latent Reasoning VLA: Latent Thinking and Prediction for Vision-Language-Action Models</a><br>로봇이 글로 쓰던 추론을 학습 중에 조금씩 숨은 벡터로 바꿔, 빠르면서도 잘 움직이게 했다.</li>
+<li><a href="../2602.04208/index.html">SCALE: Self-uncertainty Conditioned Adaptive Looking and Execution for Vision-Language-Action Models</a><br>로봇이 스스로 헷갈린다고 느끼면 더 넓게 보고 다양하게 시도하고, 확신하면 집중하게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

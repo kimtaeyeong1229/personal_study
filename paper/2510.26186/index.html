@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConceptScope: Characterizing Dataset Bias via Disentangled Visual Concepts | personal_study</title>
+<meta name="description" content="이미지 데이터셋에서 특정 클래스에 붙어 다니는 배경이나 물체를 사람 표시 없이 찾아냈다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>ConceptScope: Characterizing Dataset Bias via Disentangled Visual Concepts</h1>
+    <p class="one">이미지 데이터셋에서 특정 클래스에 붙어 다니는 배경이나 물체를 사람 표시 없이 찾아냈다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jinho Choi et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.26186;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>이미지 데이터에는 치우침이 흔하다. 물새 사진이 대부분 바다 배경이면 모델은 새가 아니라 바다를 보고 물새라고 답할 수 있다. 이런 치우침을 찾으려면 사진마다 배경과 속성을 일일이 표시해야 해서 비용이 크다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ConceptScope는 CLIP 같은 큰 시각 모델의 내부 값을 SAE(희소 오토인코더)로 풀어, 물체, 질감, 배경, 표정 같은 개념 사전을 만든다. 개념의 이름은 이미지와 글을 함께 다루는 모델이 붙인다. 그다음 클래스마다 어떤 개념이 얼마나 자주, 강하게 나오는지 센다.</p>
+<p>개념은 세 가지로 나눈다. 목표 개념은 클래스를 알아보는 데 꼭 필요한 것으로, 바다거북의 등딱지가 예다. 맥락 개념은 자주 함께 나오지만 꼭 필요하지는 않은 것이다. 그중 특정 클래스와 유난히 강하게 묶인 것이 치우침 개념이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1220" height="624" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> SAE로 개념 사전을 만들고 클래스마다 목표, 맥락, 치우침 개념으로 나누는 과정.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>개념이 있는지 맞히는 시험에서 F1 0.72로, 이미지 설명문을 이용한 비교 방법들보다 높았다. 이미 알려진 치우침을 찾는 시험에서는 Waterbirds와 CelebA에서 100.0%를 찾았다. 더 어려운 NICO++에서는 72.9%, 73.1%, 74.0%로 앞선 방법 ViG-Bias의 60.0%, 66.7%, 65.0%보다 높았다. ImageNet의 목걸이 사진이 마네킹 상반신에 치우쳐 있다는 것처럼 알려지지 않았던 치우침도 찾았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1218" height="492" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 찾아낸 치우침의 예. 왼쪽은 이미 알려진 것, 오른쪽은 새로 발견한 것이다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>CLIP이 모르는 개념은 찾을 수 없다. 감정이나 질감처럼 특수한 데이터에서는 점수가 낮았다. 개념의 위치도 이미지 조각 단위라 거칠다. 의료 영상처럼 ImageNet과 많이 다른 데이터에는 SAE를 다시 학습해야 한다고 저자들은 말한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.17401/index.html">Interpreting vision transformers via residual replacement model</a><br>비전 트랜스포머의 모든 층에서 특징 6.6K개를 사람이 살펴보고, 이해하기 쉬운 회로로 바꿔 보였다.</li>
+<li><a href="../2509.17588/index.html">Interpreting Attention Heads for Image-to-Text Information Flow in Large Vision-Language Models</a><br>이미지 정보가 글로 넘어갈 때 어떤 어텐션 헤드가 일하는지 헤드별 기여도로 추적했다.</li>
+<li><a href="../2510.26784/index.html">LLMs Process Lists With General Filter Heads</a><br>&quot;과일만 골라라&quot; 같은 조건을 담아 두는 어텐션 헤드를 찾고, 다른 목록에 옮겨도 작동함을 보였다.</li>
+<li><a href="../2512.07730/index.html">SAVE: Sparse Autoencoder-Driven Visual Information Enhancement for Mitigating Object Hallucination</a><br>이미지를 제대로 볼 때 켜지는 내부 특징을 키워, 없는 물체를 말하는 실수를 줄였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

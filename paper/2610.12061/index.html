@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Should Agents Think? Adaptive Reasoning via Cross-Turn Estimation | personal_study</title>
+<meta name="description" content="에이전트가 매 차례 생각할 필요가 없는 순간을 배우게 해 추론 토큰을 줄였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>When Should Agents Think? Adaptive Reasoning via Cross-Turn Estimation</h1>
+    <p class="one">에이전트가 매 차례 생각할 필요가 없는 순간을 배우게 해 추론 토큰을 줄였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yiruo Cheng,</span> <span class="author">Shen Huang,</span> <span class="author">Xiaoshuai Song,</span> <span class="author">Jiejun Tan,</span> <span class="author">Guanting Dong,</span> <span class="author">Pengjun Xie,</span> <span class="author">Ji-Rong Wen,</span> <span class="author">Zhicheng Dou</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.12061;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 에이전트는 보통 행동하기 전에 매번 추론을 쓴다. 하지만 앞에서 세운 계획이 다음 몇 차례 행동까지 이끌 수 있어서, 모든 차례에 새 추론이 필요하지는 않다. 문제는 기존 추론으로 충분한지 아닌지를 알아내는 것이다. 행동을 여러 번 생성해 확인하면 정확하지만 비용이 너무 크다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 성공한 궤적에서 어떤 차례의 추론을 지웠을 때 이후 정답 행동이 나올 확률이 얼마나 떨어지는지를 쟀다. 이 확률 감소가 실제로 행동을 여러 번 생성해 본 회복률과 잘 맞았다. 그래서 생성 없이 가벼운 신호로 쓸 수 있다.</p>
+<p>RACE는 이 신호로 LoGiC라는 절차를 돌린다. 추론을 하나씩 지워 보며, 지워도 현재와 이후 행동의 확률이 별로 떨어지지 않는 차례를 점진적으로 찾는다. 이렇게 만든 지울 수 있다는 표시를 SFT 데이터에 넣고, 강화학습에도 반영해 모델이 언제 생각하고 언제 바로 행동할지 배우게 했다. 모델은 Qwen3.5-9B를 썼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1218" height="689" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 차례 사이 추론 지원 분석. 뒤쪽 추론을 지운 뒤의 정답 행동 회복률과 확률 감소가 함께 움직인다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1218" height="500" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> RACE의 학습 과정. LoGiC로 지울 수 있는 추론을 찾아 SFT와 강화학습에 반영한다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>ScienceWorld, WebShop, AppWorld, DeepSearch에서 RACE의 성공률은 73.28, 53.40, 65.13, 35.00이었다. 원래 Qwen3.5-9B보다 성공률이 각각 54.76, 37.80, 18.98, 5.75점 높았고 추론 토큰은 36.5%, 80.3%, 39.4%, 35.8% 적었다. 일반 SFT와 GRPO를 거친 모델과 비교하면 성공률 차이는 1.40점 이내였고 추론 토큰은 32.3~80.2% 적었다.</p>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>네 가지 에이전트 벤치마크와 Qwen3.5 계열 모델로만 실험했다. 지울 수 있는 추론을 찾는 신호는 성공한 궤적의 정답 행동을 기준으로 계산한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.02762/index.html">Dynamic LLM Routers are Often Misguided</a><br>상용 LLM 라우터 여섯 개가 두 모델을 무작위로 고르는 방식보다 못함을 보였다.</li>
+<li><a href="../2610.07803/index.html">ThinkFuse: Trajectory-Aware Test-Time Fusion for Small Reasoning Models</a><br>작은 추론 모델이 흔들리는 순간에만 다른 모델의 풀이를 끼워 넣어 정답률을 높였다.</li>
+<li><a href="../2610.12242/index.html">TokenRouter: Efficient Serving System for Token-Level LLM Routing</a><br>토큰마다 모델을 바꾸는 라우팅을 빠르게 서빙하는 시스템을 만들어 처리량을 크게 높였다.</li>
+<li><a href="../2610.17767/index.html">Efficiently Learning To Reason or Not to Reason: Root-token Policy Optimization for Adaptive Thinking</a><br>첫 토큰 하나만 학습해, 추론 모델이 언제 생각할지 스스로 고르게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

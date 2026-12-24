@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRECISE: SDE-Consistent Stochastic Sampling for RL Post-Training of Flow-Matching Models | personal_study</title>
+<meta name="description" content="RL용 확률적 sampler를 새로 설계해 flow matching 학습을 빠르게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>PRECISE: SDE-Consistent Stochastic Sampling for RL Post-Training of Flow-Matching Models</h1>
+    <p class="one">RL용 확률적 sampler를 새로 설계해 flow matching 학습을 빠르게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jade Zou,</span> <span class="author">Tao Huang,</span> <span class="author">Weijie Kong,</span> <span class="author">Junzhe Li,</span> <span class="author">Yue Wu,</span> <span class="author">Qi Tian,</span> <span class="author">Jiangfeng Xiong,</span> <span class="author">Jianwei Zhang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.23522;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>이미지 생성 모델에 온라인 RL을 하려면 결정적인 생성 과정을 확률적 SDE로 바꿔야 한다. 기존 sampler는 적은 단계에서 잡음이 과해지거나 수렴을 보장하지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Precise는 탐색과 안정이 균형 잡히는 잡음 일정을 유도한다. 또 깨끗한 latent의 사후 평균을 고정하는 근사로, 적은 단계에서도 SDE를 충실히 따른다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="366" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>보상 최적화가 더 빠르고 안정적이었고, 기존 sampler의 최고 성능에 도달하는 학습 시간이 13.1~53.2% 줄었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.18822/index.html">Hybrid-LoRA: Bridging Full Fine-Tuning and Low-Rank Adaptation for Post-Training</a><br>LoRA에 안 맞는 일부 모듈만 전체 미세조정하는 Hybrid-LoRA</li>
+<li><a href="../2605.21602/index.html">Benchmarking and Improving Monitors for Out-Of-Distribution Alignment Failure in LLMs</a><br>처음 보는 유형의 정렬 실패를 감시 장치가 잡는지 쟀다</li>
+<li><a href="../2605.25342/index.html">MATO: Multi-objective Personalized Alignment with Test-time Optimization for Large Language Models</a><br>추가 학습 없이 생성 중에 목표별 비중을 조절하는 MATO</li>
+<li><a href="../2605.27115/index.html">Counteraction-Aware Multi-Teacher On-Policy Distillation for General Capability Recovery with Domain Preservation</a><br>범용 능력 회복과 전문 분야 유지를 번갈아 학습하는 CaMOPD</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

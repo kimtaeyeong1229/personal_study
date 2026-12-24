@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latent Reasoning VLA: Latent Thinking and Prediction for Vision-Language-Action Models | personal_study</title>
+<meta name="description" content="로봇이 글로 쓰던 추론을 학습 중에 조금씩 숨은 벡터로 바꿔, 빠르면서도 잘 움직이게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Latent Reasoning VLA: Latent Thinking and Prediction for Vision-Language-Action Models</h1>
+    <p class="one">로봇이 글로 쓰던 추론을 학습 중에 조금씩 숨은 벡터로 바꿔, 빠르면서도 잘 움직이게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Shuanghao Bai,</span> <span class="author">Jing Lyu,</span> <span class="author">Wanqi Zhou,</span> <span class="author">Zhe Li,</span> <span class="author">Dakai Wang,</span> <span class="author">Lei Xing,</span> <span class="author">Xiaoguang Zhao,</span> <span class="author">Pengwei Wang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.01166;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇 모델이 할 일을 글로 추론하면 긴 작업을 더 잘하지만, 글을 한 단어씩 쓰느라 느리다. 또 글은 뚝뚝 끊긴 기호라서 이어지는 화면과 움직임을 나타내기에 잘 맞지 않는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>처음에는 소리 내어 계산하던 아이가 익숙해지면 속으로 계산하는 것과 비슷하다. LaRA-VLA는 세 단계로 배운다. 처음에는 글로 된 추론과 미래 화면을 드러내 놓고 배운다. 다음에는 글의 단계를 하나씩 숨은 벡터로 바꾼다. 마지막에는 이 숨은 생각을 바탕으로 동작을 만들게 한다.</p>
+<p>가르칠 자료도 새로 만들었다. 시범 영상을 로봇 손이 열리고 닫히는 순간으로 나누고, 이미지 언어 모델로 각 단계의 설명과 목표 물체의 위치를 자동으로 달았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="802" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 세 단계 학습. 드러낸 추론을 숨은 벡터로 바꾸고 동작에 잇는다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>시뮬레이션 LIBERO에서 평균 97.9%를 성공했다. SimplerEnv에서는 68.8%였다. 같은 모델에서 추론을 가르치지 않으면 55.2%, 글로 추론하면 58.3%였으므로 숨은 추론의 이득이 더 컸다. 실행 한 번에 걸리는 시간은 135 ms로, 글로 추론하는 ECoT-7B의 4434 ms보다 훨씬 짧았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table5.webp" width="738" height="371" loading="lazy" alt="Table 5"></div>
+    <figcaption><b>Figure 2:</b> 추론 방식별 성공률. 글과 화면의 숨은 추론을 함께 쓸 때 가장 높다.</figcaption>
+    <div class="src">Table 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig8.webp" width="903" height="464" loading="lazy" alt="Figure 8"></div>
+    <figcaption><b>Figure 3:</b> 실행 한 번에 걸리는 시간의 비교.</figcaption>
+    <div class="src">Figure 8, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>숨은 벡터가 많아지면 모두 비슷해져 뜻을 잃을 수 있다. 그래서 단계마다 벡터 하나만 쓰는데, 이것이 표현력을 제한할 수 있다. 단계별로 바꿔 가며 배우느라 학습 비용도 더 든다고 저자들이 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2512.10675/index.html">Evaluating Gemini Robotics Policies in a Veo World Simulator</a><br>로봇을 직접 돌리지 않고, 영상 생성 모델이 만든 가상 장면에서 로봇 모델의 실력과 위험을 평가했다.</li>
+<li><a href="../2601.05248/index.html">LaST0: Latent Spatio-Temporal Chain-of-Thought for Robotic Vision-Language-Action Model</a><br>로봇이 글로 길게 생각하는 대신, 앞으로의 장면과 자세를 짧은 숫자 묶음으로 떠올리고 움직이게 했다.</li>
+<li><a href="../2602.04208/index.html">SCALE: Self-uncertainty Conditioned Adaptive Looking and Execution for Vision-Language-Action Models</a><br>로봇이 스스로 헷갈린다고 느끼면 더 넓게 보고 다양하게 시도하고, 확신하면 집중하게 했다.</li>
+<li><a href="../2602.12063/index.html">VLAW: Iterative Co-Improvement of Vision-Language-Action Policy and World Model</a><br>로봇이 실제로 해 본 기록으로 가상 세계를 고치고, 그 가상 세계에서 연습해 실력을 키웠다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

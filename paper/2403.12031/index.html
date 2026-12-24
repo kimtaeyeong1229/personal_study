@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouterBench: A Benchmark for Multi-LLM Routing System | personal_study</title>
+<meta name="description" content="질문을 어느 LLM에 보낼지 고르는 방법들을 같은 자로 재는 벤치마크다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>RouterBench: A Benchmark for Multi-LLM Routing System</h1>
+    <p class="one">질문을 어느 LLM에 보낼지 고르는 방법들을 같은 자로 재는 벤치마크다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Qitian Jason Hu,</span> <span class="author">Jacob Bieker,</span> <span class="author">Xiuyu Li,</span> <span class="author">Nan Jiang,</span> <span class="author">Benjamin Keigwin,</span> <span class="author">Gaurav Ranganath,</span> <span class="author">Kurt Keutzer,</span> <span class="author">Shriyash Kaustubh Upadhyay</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2403.12031;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>질문마다 알맞은 LLM을 골라 보내는 라우터가 많이 나왔지만, 서로 다른 데이터와 모델로 평가해 비교가 어려웠다. 라우터는 정확도만이 아니라 비용까지 함께 봐야 한다는 점도 평가를 까다롭게 만든다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 8개 데이터의 질문을 11개 모델에 미리 다 물어보고 답, 점수, 비용을 저장했다. 모두 405k개가 넘는 결과다. 라우터를 시험할 때 모델을 새로 돌릴 필요 없이 표에서 결과를 찾아보면 된다.</p>
+<p>비교 기준도 정했다. 라우터의 설정을 바꿔 가며 비용과 성능을 점으로 찍고, 점들을 잇는 바깥 선을 그린다. 이 선 아래 넓이를 비용 구간으로 나눈 평균 성능이 AIQ다. 질문을 보지 않고 모델들을 확률로 섞기만 하는 Zero router를 최소 기준선으로 두었다. 이것보다 못하면 라우터로서 의미가 없다는 뜻이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="586" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 왼쪽은 질문과 모델 결과를 모아 표를 만드는 과정, 오른쪽은 라우터가 모델을 고르는 과정.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>질문을 보고 미리 고르는 KNN과 MLP 라우터는 Zero router와 거의 같았다. MMLU에서 AIQ가 각각 0.773, 0.769이고 Zero router가 0.763이다. MBPP에서는 0.644와 0.642로 Zero router의 0.660보다 낮았다. 답을 보고 다음 모델로 넘기는 cascade는 채점이 완벽하다고 가정하면 MMLU 0.901까지 올랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1401" height="894" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 데이터별 비용과 성능. KNN, MLP 라우터의 선이 기준선인 Zero router와 거의 겹친다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>cascade의 높은 점수는 정답을 아는 채점자를 가정한 상한선이다. 채점 오류율이 0.2를 넘으면 성능이 빠르게 떨어진다. 저자들은 응답 시간과 처리량은 재지 않았고, 다룬 모델과 과제도 제한적이라고 밝혔다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/model-routing/index.html">Model Routing: 이 질문을 어느 모델에게 맡길 것인가</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2306.02561/index.html">LLM-Blender: Ensembling Large Language Models with Pairwise Ranking and Generative Fusion</a><br>여러 모델의 답을 둘씩 비교해 고르고 합쳐서 단일 모델보다 나은 답을 만들었다.</li>
+<li><a href="../2310.12963/index.html">AutoMix: Automatically Mixing Language Models</a><br>작은 모델이 자기 답을 검사하게 하고 못 믿을 때만 큰 모델로 넘긴다.</li>
+<li><a href="../2403.14403/index.html">Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity</a><br>질문의 난이도를 먼저 판별해 검색을 안 할지, 한 번 할지, 여러 번 할지 정한다.</li>
+<li><a href="../2404.14618/index.html">Hybrid LLM: Cost-Efficient and Quality-Aware Query Routing</a><br>질문 난이도를 미리 짐작해 쉬운 질문은 작은 모델로 보내 비용을 줄인다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

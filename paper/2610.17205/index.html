@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Releasing the Inner Jev: A Simple Recipe for Open Decision Models | personal_study</title>
+<meta name="description" content="공개 언어 모델에서 보기 글자의 확률만 읽어도 Jev와 비슷했고, 가볍게 학습하면 앞섰다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Releasing the Inner Jev: A Simple Recipe for Open Decision Models</h1>
+    <p class="one">공개 언어 모델에서 보기 글자의 확률만 읽어도 Jev와 비슷했고, 가볍게 학습하면 앞섰다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jonathan Geuter,</span> <span class="author">Andrew Cheng,</span> <span class="author">David Alvarez-Melis</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.17205;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Jev는 선택지마다 믿을 만한 확률을 한 번의 계산으로 돌려주는 상용 판단 모델이다. 회사는 특수한 구조와 전용 강화학습을 썼다고 설명하지만 가중치와 학습법은 공개하지 않았다. 정말 그런 특별한 장치가 필요한지, 공개 모델로도 되는지가 이 논문의 질문이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>방법은 객관식 시험과 같다. 선택지에 A, B, C를 붙여 보여 주고, 모델이 다음에 쓸 글자로 A, B, C에 준 점수를 읽어 확률로 바꾼다. 글은 한 글자도 쓰지 않는다. 모델이 지나치게 확신하는 경향이 있어서, 확률을 전체적으로 누그러뜨리는 온도 보정을 더한다.</p>
+<p>성능을 더 올릴 때는 LoRA를 쓴다. LoRA는 원래 모델은 고정하고 작은 추가 행렬만 학습하는 방법이다. 학습에는 261,561문항을 모은 DecisionBank를 썼다. 평가용으로는 2,352문항의 OpenDecisions를 새로 만들었고, 정확도와 확률의 정직함을 합친 Capability 점수를 매겼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="547" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 선택지에 글자를 붙여 한 번 읽히고, 마지막 위치에서 글자별 확률을 꺼내는 과정이다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>학습하지 않은 Gemma 4 31B는 OpenDecisions에서 79.6점으로 Jev의 80.1점과 거의 같았다. 학습한 뒤에는 89.0점이 되었다. 가장 작은 Qwen3.5-4B는 63.6점에서 79.3점으로 올랐다. 학습에 쓰지 않은 공개 데이터 7개에서는 평균 정확도가 88.2%로 Jev의 88.0%와 비슷했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="739" height="743" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 네 공개 모델의 학습 전후 점수를 Jev와 비교했다. 큰 모델은 학습 전에도 비슷하고 학습 후 앞선다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>OpenDecisions는 저자들이 만들었고 학습 방법을 고를 때도 이 점수를 기준으로 썼다. 그래서 따로 둔 공개 데이터도 함께 봐야 하는데, 거기서는 Jev와의 차이가 작다. 온도 보정이 없으면 Gemma 4 31B의 점수는 72.9점에 그쳤다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.11978/index.html">Specialized Decision Models vs. General-Purpose LLMs: Benchmarking Jev Across Knowledge, Reasoning, and Multilingual Tasks</a><br>판단 전용 모델 Jev를 언어 모델 19개와 비교해, 지식은 강하고 여러 단계 계산은 약함을 보였다.</li>
+<li><a href="../2610.13092/index.html">When Faster Decisions Do Not Make Better Agents: An Empirical Study of Jev in Agent Workflows</a><br>결정을 빠르고 싸게 만들어도 에이전트의 일이 그만큼 잘 끝나지는 않는다는 것을 4,500번 실행으로 확인했다.</li>
+<li><a href="../2610.18773/index.html">Jeva: System One Models from First Principles</a><br>질문과 선택지를 따로 읽는 구조로, 선택지 순서에 흔들리지 않고 답 없음도 구분하는 결정 모델을 만들었다.</li>
+<li><a href="../2610.21244/index.html">System1-Arena: Which Decisions Can Be Left to System 1?</a><br>빠른 결정 모델에 맡겨도 되는 판단과 추론이 필요한 판단을 105개 과제로 갈라 봤다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamics-Predictive Sampling for Active RL Finetuning of Large Reasoning Models | personal_study</title>
+<meta name="description" content="문제별 풀이 진척을 예측해 RL 학습 문제를 싸게 골랐다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Dynamics-Predictive Sampling for Active RL Finetuning of Large Reasoning Models</h1>
+    <p class="one">문제별 풀이 진척을 예측해 RL 학습 문제를 싸게 골랐다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yixiu Mao,</span> <span class="author">Yun Qu,</span> <span class="author">Qi Wang,</span> <span class="author">Heming Zou,</span> <span class="author">Xiangyang Ji</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.10887;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론 RL은 적당히 어려운 문제를 골라 학습하면 빨라진다. 그런데 고르려고 큰 후보 묶음에 답을 생성해 보는 비용이 학습 자체보다 클 수 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DPS는 문제마다 얼마나 풀리게 됐는지를 상태로 두고 hidden Markov model로 변화를 모델링한다. 지난 생성 결과의 보상으로 베이즈 추론을 해, 생성해 보기 전에 유익한 문제를 예측한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="451" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>수학, 계획, 시각 기하 과제에서 불필요한 생성이 크게 줄고 학습이 빨라졌으며 추론 성능도 더 좋았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.06957/index.html">Post-Training with Policy Gradients: Optimality and the Base Model Barrier</a><br>policy gradient 후학습이 기반 모델의 한계를 넘기 어려운 이유</li>
+<li><a href="../2603.08640/index.html">PostTrainBench: Can LLM Agents Automate LLM Post-Training?</a><br>LLM agent가 후학습을 혼자 해낼 수 있는지 재는 벤치마크</li>
+<li><a href="../2603.13201/index.html">Neuron-Aware Data Selection in Instruction Tuning for Large Language Models</a><br>뉴런 활성 패턴이 닮은 지시 데이터를 골라 학습하는 NAIT</li>
+<li><a href="../2603.25284/index.html">SliderQuant: Accurate Post-Training Quantization for LLMs</a><br>층마다 다른 민감도를 반영한 sliding window 양자화</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

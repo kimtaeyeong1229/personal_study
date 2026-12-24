@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sophia: A Scalable Stochastic Second-order Optimizer for Language Model Pre-training | personal_study</title>
+<meta name="description" content="가벼운 대각 헤시안 추정과 클리핑을 쓰는 2차 최적화기 Sophia로, 사전학습을 AdamW보다 2배 빠르게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Sophia: A Scalable Stochastic Second-order Optimizer for Language Model Pre-training</h1>
+    <p class="one">가벼운 대각 헤시안 추정과 클리핑을 쓰는 2차 최적화기 Sophia로, 사전학습을 AdamW보다 2배 빠르게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hong Liu,</span> <span class="author">Zhiyuan Li,</span> <span class="author">David Hall,</span> <span class="author">Percy Liang,</span> <span class="author">Tengyu Ma</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2305.14342;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델 사전학습은 매우 비싸서 최적화 알고리즘이 조금만 좋아져도 큰 비용이 준다. 몇 년째 Adam 계열이 표준이다. 곡률(헤시안, 손실이 얼마나 가파르게 휘는지)을 쓰는 2차 방법은 이론상 더 빠르지만, 매 단계 계산이 너무 무거워 실제로는 잘 쓰이지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>손실 지형은 방향마다 휘는 정도가 다르다. 가파른 방향에서는 조금만, 완만한 방향에서는 크게 움직이는 것이 좋다. Sophia는 기울기의 이동 평균을 헤시안 대각 원소 추정치의 이동 평균으로 나눠, 방향마다 걸음 크기를 맞춘다.</p>
+<p>헤시안 추정은 무거우니 10단계마다 한 번만, 작은 배치로 대충 한다. 추정이 틀리거나 곡률이 음수인 곳에서 걸음이 폭발하지 않도록, 원소마다 업데이트 크기를 잘라 내는 클리핑을 더했다. 이 안전장치 덕분에 드물고 거친 추정으로도 학습이 안정적이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="693" height="927" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 가파른 방향과 완만한 방향이 섞인 장난감 손실에서 GD, Adam, Sophia의 이동 비교.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GPT-2(125M~770M)와 GPT NeoX(1.5B, 6.6B) 사전학습에서 Sophia는 AdamW와 같은 검증 손실에 50% 적은 단계로 도달했고, 총 계산량과 실제 시간으로도 2배 빨랐다. 770M 모델에서 단계당 시간은 AdamW 3.25초, Sophia 3.40초로 큰 차이가 없었다. 540M 모델에 Sophia를 쓰면 770M 모델에 Adam을 쓴 것과 같은 손실을 얻었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="920" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> GPT-2와 GPT NeoX 사전학습에서 Sophia가 AdamW보다 2배 빠르게 같은 손실에 도달한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 자원 한계 때문에 6.6B보다 큰 모델에서는 AdamW, Lion과 비교하지 못했다고 밝혔다. 하위 과제 평가는 SuperGLUE 일부에 그쳤고, 컴퓨터 비전이나 강화학습 같은 다른 분야에서도 시험하지 않았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2305.13048/index.html">RWKV: Reinventing RNNs for the Transformer Era</a><br>Transformer처럼 학습하고 RNN처럼 가볍게 실행하는 모델을 14B까지 키웠다</li>
+<li><a href="../2305.13245/index.html">GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints</a><br>여러 질의 머리가 키와 값을 나눠 쓰게 해, 품질을 거의 지키며 빠르게 만들었다</li>
+<li><a href="../2305.16264/index.html">Scaling Data-Constrained Language Models</a><br>새 글이 모자랄 때는 같은 데이터를 네 번까지 되풀이해도 거의 손해가 없다</li>
+<li><a href="../2306.01116/index.html">The RefinedWeb Dataset for Falcon LLM: Outperforming Curated Corpora with Web Data, and Web Data Only</a><br>잘 거르고 중복을 지운 웹 글만으로 정성껏 고른 데이터를 앞섰다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

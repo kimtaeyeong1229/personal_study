@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Byte Latent Transformer: Patches Scale Better Than Tokens | personal_study</title>
+<meta name="description" content="토큰 사전 없이, 예측하기 어려운 곳에 계산을 더 쓰는 바이트 모델이다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Byte Latent Transformer: Patches Scale Better Than Tokens</h1>
+    <p class="one">토큰 사전 없이, 예측하기 어려운 곳에 계산을 더 쓰는 바이트 모델이다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Artidoro Pagnoni,</span> <span class="author">Ram Pasunuru,</span> <span class="author">Pedro Rodriguez,</span> <span class="author">John Nguyen,</span> <span class="author">Benjamin Muller,</span> <span class="author">Margaret Li,</span> <span class="author">Chunting Zhou,</span> <span class="author">Lili Yu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2412.09871;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델은 글을 토큰이라는 조각으로 먼저 자른다. 조각 사전은 미리 정해져 있어 오타나 드문 언어에 약하고, 단어 속 글자를 잘 모른다. 글자 단위인 바이트를 바로 읽으면 이 문제가 없지만, 글이 훨씬 길어져 계산이 너무 많아진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>BLT는 바이트를 상황에 맞게 묶는다. 묶음을 패치라 부른다. 작은 모델이 다음 바이트를 얼마나 맞히기 어려운지(엔트로피)를 재고, 어려워지는 곳에서 새 패치를 시작한다. 단어의 첫 글자는 맞히기 어렵고 뒤는 쉽다. 그러니 쉬운 부분은 길게 묶어 한 번에 처리하고 어려운 곳에 계산을 쓴다.</p>
+<p>구조는 세 부분이다. 작은 인코더가 바이트를 패치로 바꾸고, 큰 Transformer가 패치 단위로 생각하고, 작은 디코더가 다시 바이트로 푼다. 최대 8B 크기까지, 토큰을 쓰는 Llama 3 구조와 학습 계산량을 맞춰 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="1033" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 바이트를 패치로 묶는 인코더, 패치를 처리하는 큰 Transformer, 바이트로 되돌리는 디코더.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1401" height="421" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 글자마다 잰 예측 난이도. 기준선을 넘는 곳에서 새 패치가 시작된다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>같은 데이터와 계산량으로 학습한 8B 모델의 일곱 시험 평균은 BLT 61.1, Llama 3 방식 60.0이었다. 글자를 다루는 능력을 보는 CUTE 시험에서는 54.1 대 27.5로 차이가 컸다. 평가 점수를 조금 내주면 실행 계산량을 최대 50%까지 줄일 수 있다고 보고했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="619" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 3:</b> 계산량을 맞춘 8B 모델의 시험 점수. 토큰 모델과 두 가지 BLT를 비교했다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>학습량은 토큰 모델에 맞춰진 기준을 그대로 써서 BLT에는 최적이 아닐 수 있다. 비교는 이론 계산량 기준이다. 실제 실행 시간은 아직 토큰 모델에 못 미칠 수 있다. 패치를 나누는 작은 모델을 따로 학습해야 하는 점도 남아 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2409.07787/index.html">Stable Language Model Pre-training by Reducing Embedding Variability</a><br>임베딩 값의 흩어진 정도로 학습 안정성을 싸게 재고, 주의 행렬을 둘로 쪼개 깊은 모델을 안정시켰다.</li>
+<li><a href="../2412.06464/index.html">Gated Delta Networks: Improving Mamba2 with Delta Rule</a><br>통째로 잊기와 골라 고치기를 합쳐 가벼운 모델의 기억력을 높였다</li>
+<li><a href="../2412.19437/index.html">DeepSeek-V3 Technical Report</a><br>새 설계와 저정밀 학습으로 적은 비용에 최고 수준의 공개 모델을 만들었다</li>
+<li><a href="../2501.11873/index.html">Demons in the Detail: On Implementing Load Balancing Loss for Training Specialized Mixture-of-Expert Models</a><br>MoE 부하 균형 손실을 작은 배치가 아닌 전체 배치 기준으로 계산해 성능과 전문가 분화를 함께 높였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

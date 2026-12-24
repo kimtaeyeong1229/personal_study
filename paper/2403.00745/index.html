@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AtP*: An efficient and scalable method for localizing LLM behaviour to components | personal_study</title>
+<meta name="description" content="모델 부품의 중요도를 빠르게 어림하는 방법의 약점을 찾아 고쳤다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>AtP*: An efficient and scalable method for localizing LLM behaviour to components</h1>
+    <p class="one">모델 부품의 중요도를 빠르게 어림하는 방법의 약점을 찾아 고쳤다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">János Kramár,</span> <span class="author">Tom Lieberum,</span> <span class="author">Rohin Shah,</span> <span class="author">Neel Nanda</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2403.00745;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모델의 어느 부품이 어떤 답에 중요한지 알려면 부품을 하나씩 바꿔 끼워 보면 된다. 하지만 큰 모델에는 부품이 너무 많아 다 해 볼 수 없다. 기울기로 한 번에 어림하는 Attribution Patching(AtP)이 있지만, 중요한 부품을 놓치는 일이 얼마나 되는지는 제대로 조사되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 AtP가 중요한 부품을 놓치는 두 가지 경우를 찾았다. 첫째는 attention이 한 단어에 거의 완전히 쏠린 경우다. 이미 꽉 찬 컵처럼 조금 바꿔서는 변화가 없어 기울기가 0에 가깝다. 그래서 이 부분만은 어림하지 않고 다시 계산한다.</p>
+<p>둘째는 좋은 효과와 나쁜 효과가 서로 지워져 0처럼 보이는 경우다. 이때는 층을 하나씩 빼고 기울기를 여러 번 구해, 지워졌던 효과를 드러낸다. 두 가지를 고친 방법이 AtP*다. 놓친 부품이 남아 있을 확률이 얼마나 되는지 재는 점검법도 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="846" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> attention이 한쪽에 쏠려 있을 때 기울기로 어림한 값이 실제와 크게 어긋나는 모습.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>비교한 빠른 방법들 가운데 AtP가 가장 적은 계산으로 중요한 부품을 찾았고, AtP*는 놓치는 부품을 더 줄였다. AtP는 모델을 앞으로 두 번, 뒤로 한 번만 돌려 모든 부품의 점수를 낸다. attention을 다시 계산하는 수정도 앞으로 두 번 돌리는 것보다 적은 비용이 든다. Pythia-12B 같은 모델에서 확인했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="1022" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> Pythia-12B에서 중요한 부품을 찾는 데 드는 계산량을 방법별로 비교한 것.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>시험한 입력의 종류가 적고, 입력 한 쌍만 쓴 경우도 많다. 층을 빼는 수정은 계산이 눈에 띄게 늘어 상황에 따라서는 쓰지 않는 편이 낫다. 뉴런을 기본 단위로 썼는데, 뉴런이 뜻을 가진 단위인지는 따로 따져야 한다고 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2311.03658/index.html">The Linear Representation Hypothesis and the Geometry of Large Language Models</a><br>개념이 모델 안에서 방향으로 나타난다는 말의 뜻을 수학으로 정리했다.</li>
+<li><a href="../2312.17285/index.html">Understanding Distributed Representations of Concepts in Deep Neural Networks without Supervision</a><br>이미지 분류 모델에서 함께 켜지고 꺼지는 뉴런 묶음을 찾아, 사람의 표시 없이 개념을 찾아냈다.</li>
+<li><a href="../2403.19647/index.html">Sparse Feature Circuits: Discovering and Editing Interpretable Causal Graphs in Language Models</a><br>모델의 행동을 사람이 읽을 수 있는 특징들의 회로로 그리고 직접 고쳤다.</li>
+<li><a href="../2404.16014/index.html">Improving Dictionary Learning with Gated Sparse Autoencoders</a><br>특징을 고르는 일과 크기를 재는 일을 나눠 SAE가 값을 작게 재는 문제를 고쳤다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

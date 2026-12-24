@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olmo 3 | personal_study</title>
+<meta name="description" content="개발 전 단계를 공개한 7B·32B 모델로, 32B 추론 모델이 완전 공개 모델 중 가장 강하다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Olmo 3</h1>
+    <p class="one">개발 전 단계를 공개한 7B·32B 모델로, 32B 추론 모델이 완전 공개 모델 중 가장 강하다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Team Olmo</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2512.13961;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>가중치만 공개한 모델로는 어떤 데이터가 어떤 능력을 만들었는지 추적할 수 없다. 특히 강화학습 연구는 사전학습 데이터를 모르는 모델 위에서 이뤄져, 평가 문제가 이미 학습 데이터에 들어 있어도 알 수 없다. 데이터와 코드까지 다 공개한 완전 공개 모델은 성능이 가중치 공개 모델보다 뒤처져 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Olmo 3는 개발의 모든 단계(모델 흐름)를 공개한다. 기본 모델은 7B와 32B 일반 Transformer로, 웹 페이지와 논문 PDF, 코드 등 5.9T 토큰의 Dolma 3 Mix로 사전학습했다. 이어 수학, 코드, 질의응답 과제를 섞은 100B 토큰으로 중간 학습을 하고, 긴 문서로 문맥 길이를 늘렸다. 4층 중 3층은 앞 4096 토큰만 보는 sliding window attention을 써서 긴 문맥의 비용을 줄였다.</p>
+<p>사후 학습은 세 갈래다. Think는 SFT, 좋은 답과 더 나쁜 답의 차이로 배우는 DPO, 정답 확인이 가능한 문제로 하는 강화학습(OlmoRL)을 차례로 거친다. Instruct는 생각 과정 없이 짧고 도움 되는 답과 함수 호출에 맞춘다. RL-Zero는 오염을 제거한 데이터로 기본 모델에 바로 강화학습을 해 연구용 기준을 제공한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="506" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> Olmo 3의 모델 흐름. 왼쪽은 기본 모델 학습, 오른쪽은 Think, Instruct, RL-Zero로 갈라지는 사후 학습이다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Olmo 3.1 Think 32B는 AIME 2025 78.1로 Qwen 3 32B의 70.9보다 높았고, MATH 96.2, IFEval 93.8을 얻었다. 저자들은 학습 토큰이 약 6배 적은데도 Qwen 3 32B에 근접했다고 보고했다. 기본 모델 32B는 GSM8k 80.6으로 다른 완전 공개 모델 Marin 32B(69.1)보다 높았다. 32B Think 모델까지 1,024개의 H100으로 약 56일이 걸렸고, 시간당 2달러로 치면 275만 달러다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="823" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> Olmo 3.1 Think 32B와 다른 모델의 사후 학습 평가 비교. 완전 공개 모델 중 가장 높다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>지식 문제에서는 여전히 뒤져, MMLU 86.4와 GPQA 57.5로 Qwen 3 32B의 88.8, 67.3보다 낮았다. Olmo 3.1 Think 32B의 강화학습은 계산 자원 때문에 멈췄고 성능이 아직 포화되지 않았다고 저자들이 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2511.07464/index.html">Motif 2 12.7B technical report</a><br>2.6B 모델을 복제해 12.7B로 키우고 GDA와 학습 최적화로 더 큰 모델과 겨루는 성능을 냈다.</li>
+<li><a href="../2512.02556/index.html">DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models</a><br>필요한 토큰만 골라 보는 attention과 큰 규모의 강화학습으로 GPT-5에 가까워졌다.</li>
+<li><a href="../2512.24880/index.html">mHC: Manifold-Constrained Hyper-Connections</a><br>층 사이 연결을 넓히면서도 신호가 폭발하지 않게 묶어 큰 모델까지 학습했다.</li>
+<li><a href="../2601.01739/index.html">K-EXAONE Technical Report</a><br>LG AI연구원이 활성 23B인 236B MoE 모델로 6개 언어와 256K 문맥을 지원하는 K-EXAONE을 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

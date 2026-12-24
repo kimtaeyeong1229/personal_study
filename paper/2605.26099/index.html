@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do Language Models Need Sleep? Offline Recurrence for Improved Online Inference | personal_study</title>
+<meta name="description" content="문맥 창이 차면 &#x27;잠&#x27;을 자듯 여러 번 되새겨 기억을 가중치에 옮기게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Do Language Models Need Sleep? Offline Recurrence for Improved Online Inference</h1>
+    <p class="one">문맥 창이 차면 &#x27;잠&#x27;을 자듯 여러 번 되새겨 기억을 가중치에 옮기게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sangyun Lee et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.26099;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Transformer는 지난 토큰을 KV 캐시(어텐션이 다시 볼 수 있게 저장한 값)에 두기 때문에 문맥이 길수록 계산과 메모리가 늘어난다. 그래서 최근 모델들은 SSM이라는 고정 크기 메모리를 어텐션과 섞어 쓴다. SSM은 오래된 내용을 압축해 &#x27;빠른 가중치(fast weight)&#x27;에 담는다. 저자들은 담을 정보량이 같아도, 사라진 문맥을 깊게 추론해야 하는 문제에서 이런 혼합 모델의 성능이 떨어진다는 것을 보였다. 병목은 메모리 크기가 아니라 압축할 때 쓰는 계산량이라는 것이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>동물이 잠자는 동안 낮의 기억을 되새겨 장기 기억으로 옮기는 것에서 착안했다. 모델은 문맥 창이 가득 차면 외부 입력 없이 지금까지의 문맥을 N번 반복해서 다시 읽는다. 읽을 때마다 SSM 블록의 빠른 가중치를 학습된 규칙으로 고친다. 그다음 KV 캐시를 비우고 다음 토큰을 받는다.</p>
+<p>추가 계산은 잠자는 동안에만 들고, 깨어 있는 동안의 예측은 한 번의 순전파로 끝나 응답 속도가 그대로다. N=1이면 평범한 SSM-어텐션 혼합 모델과 같다. 학습은 잠의 전 과정을 거꾸로 따라가며 기울기를 흘려 끝에서 끝까지 한다. 셀룰러 오토마톤 Rule 110, 여러 단계를 건너는 그래프 검색 Depo, 수학 문제 GSM-Infinite로 실험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1217" height="747" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 캐시를 비우기 직전에 SSM-어텐션 혼합 모델이 현재 문맥을 N번 다시 읽어 빠른 가중치를 고친다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Ouro 1.4B를 GSM-Infinite로 학습한 결과, 연산 6개가 필요한 문제의 정확도는 N=1에서 0.281, N=4에서 0.530이었다. 연산 8개 문제는 0.124에서 0.230이 됐다. 깊은 추론이 필요한 문제일수록 잠을 길게 잘 때의 이득이 컸다. 최근 토큰을 남겨 두는 슬라이딩 윈도 방식에서도 N이 커질수록 정확도가 올랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1247" height="744" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> GSM-Infinite 정확도. 색은 잠 동안의 반복 횟수 N이고, 연산이 많은 어려운 문제에서 차이가 크다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>학습 때 N번 더 깊게 순전파와 역전파를 해야 해서 학습이 느리고 불안정할 수 있다고 저자들이 밝혔다. 실험은 통제된 합성 과제와 중간 규모의 사전학습 모델에서만 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2604.21106/index.html">How Much Is One Recurrence Worth? Iso-Depth Scaling Laws for Looped Language Models</a><br>루프 한 번이 고유 파라미터 몇 개 분량의 가치인지 스케일링 법칙으로 쟀다.</li>
+<li><a href="../2605.19376/index.html">Generative Recursive Reasoning</a><br>재귀 추론 모델에 확률적인 잠재 경로를 넣어 여러 답을 탐색하고 병렬로 샘플링하게 했다.</li>
+<li><a href="../2605.26106/index.html">Looped Diffusion Language Models</a><br>확산 언어 모델의 앞쪽 중간 층 몇 개만 반복해, 학습 계산을 줄이고 추론 성능을 높였다.</li>
+<li><a href="../2606.18206/index.html">Fixed-Point Reasoners: Stable and Adaptive Deep Looped Transformers</a><br>신호가 깊이에 따라 망가지지 않게 고치고, 내부 상태가 멈추면 계산을 끝내는 루프 모델을 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

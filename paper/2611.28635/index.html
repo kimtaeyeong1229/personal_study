@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoopSeek: Decoupling System One Search from System Two Answering for Long Video Understanding | personal_study</title>
+<meta name="description" content="긴 영상에서 장면 찾기는 글을 쓰지 않는 작은 모델에, 답하기는 큰 모델에 맡겨 시간을 줄였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>LoopSeek: Decoupling System One Search from System Two Answering for Long Video Understanding</h1>
+    <p class="one">긴 영상에서 장면 찾기는 글을 쓰지 않는 작은 모델에, 답하기는 큰 모델에 맡겨 시간을 줄였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chengzhong Wang et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.28635;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>한 시간이 넘는 영상에 대한 질문은 대개 몇십 초짜리 장면 하나에 답이 있다. 요즘 방법은 큰 생성 모델이 장면을 보고, 다음에 어디를 볼지 글로 추론하고, 마지막에 답까지 한다. 찾는 단계마다 긴 글을 쓰므로 오래 찾을수록 비싸진다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="665" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 같은 질문을 생성 모델 하나가 찾고 답하는 방식(왼쪽)과 LoopSeek(오른쪽)의 비교. LoopSeek은 틀린 구간에서 빠져나와 단서를 찾는다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>장면 찾기는 여기에 단서가 있는가, 다음은 어디를 볼까 같은 간단한 고르기의 반복이다. 반면 답하기는 한 번이지만 깊은 추론이 필요할 수 있다. 그래서 LoopSeek은 찾기를 System I에, 답하기를 System II에 나눠 맡긴다. System I은 선택지별 확률만 내는 4B 모델이다.</p>
+<p>System I은 네 역할로 영상을 큰 구간에서 작은 구간으로 좁혀 간다. 후보 구간을 고르는 역할, 프레임을 고르는 역할, 단서가 맞는지 확인하는 역할, 그 판단을 보고 더 좁힐지 다른 곳으로 옮길지 정하는 역할이다. 서로 글이 아니라 확률로 소통한다. 학습에는 단서 구간이 표시된 질문을 썼다. 마지막에 고른 32프레임을 따로 학습하지 않은 System II가 보고 한 번 답한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="586" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 전체 구조. System I의 네 역할이 구간을 좁혀 프레임을 고르고, System II는 마지막에 한 번 답한다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>긴 영상 벤치마크 5개에서 답하는 모델 5개 모두 평균 정확도가 비교 방법 중 가장 높았다. 프레임을 고르게 뽑는 방법보다 최대 10.4%포인트, 가장 강한 비교 방법보다 최대 3.5%포인트 높다. 장면 찾기는 질문당 평균 16.7번의 판단으로 끝났고, 글로 추론하는 VTS와 Conan보다 GPU 시간이 최대 80%와 79% 적었다. 16프레임만 써도 평균이 128프레임을 고르게 뽑은 것보다 2.2점 높았다.</p>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>영상 전체를 이해해야 하는 질문이 섞인 Video-MME에서는 이득이 최대 5.6점으로 작았고, 영상 전체 요약 질문에서는 고르게 뽑는 방법과 비슷했다. GPU 시간에는 CPU에서 영상을 푸는 시간이 빠져 있다. 단서가 넓게 퍼진 질문은 찾은 프레임의 비율을 늘려야 더 잘 맞았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.15777/index.html">SO-Arena: Benchmarking the Capability Spectrum and Reliability of System One Models</a><br>System One 모델 21개를 능력과 신뢰성으로 나눠 재 보니, 가장 잘하는 모델이 가장 믿을 만하지는 않았다.</li>
+<li><a href="../2611.24738/index.html">Jeveration: System One Models Now Generate</a><br>선택지를 고르는 빠른 결정 모델 방식으로 512픽셀 이미지를 78ms 만에 한 번에 만들었다.</li>
+<li><a href="../2611.29773/index.html">S1Arena-MM: Which Multimodal Decisions Can Be Left to System 1?</a><br>이미지, 영상, 소리로 하는 판단 94개 과제에서 빠른 결정 모델과 멀티모달 LLM을 비교했다.</li>
+<li><a href="../2611.33065/index.html">Auditing the Judge: Human-Derived Bias Discovery, Quantification, and Mitigation in LLM Judges</a><br>사람과 LLM 채점이 갈린 사례에서 편향을 찾아내고, 얼마나 센지 재서 채점 결과에서 빼냈다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

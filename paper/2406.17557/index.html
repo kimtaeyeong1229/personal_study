@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale | personal_study</title>
+<meta name="description" content="웹 글을 다듬는 단계마다 실험으로 확인해 15조 토큰의 공개 데이터를 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale</h1>
+    <p class="one">웹 글을 다듬는 단계마다 실험으로 확인해 15조 토큰의 공개 데이터를 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Guilherme Penedo,</span> <span class="author">Hynek Kydlíček,</span> <span class="author">Loubna Ben allal,</span> <span class="author">Anton Lozhkov,</span> <span class="author">Margaret Mitchell,</span> <span class="author">Colin Raffel,</span> <span class="author">Leandro Von Werra,</span> <span class="author">Thomas Wolf</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.17557;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Llama 3 같은 모델은 가중치를 공개해도 학습 데이터가 무엇이고 어떻게 다듬었는지는 거의 밝히지 않는다. 웹 글은 광고, 반복, 깨진 글이 많아 손질이 필수다. 하지만 어떤 손질이 정말 도움이 되는지에 대한 공개된 지식이 부족했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 손질 방법을 감으로 정하지 않았다. 방법 하나를 바꿀 때마다 작은 모델을 새로 학습해 점수가 오르는지 확인했다. 요리법에서 재료를 하나씩 바꿔 가며 맛을 보는 식이다. 본문 추출, 기본 거르기, 중복 제거, 추가 규칙을 차례로 정했다.</p>
+<p>이렇게 웹 수집본 96개에서 FineWeb을 얻었다. 여기서 교육적인 글만 고른 것이 FineWeb-Edu다. Llama-3-70B-Instruct가 웹 페이지 460,000개에 0~5점의 교육 점수를 매기고, 이를 배운 작은 분류기가 전체에서 3점 이상을 골라 1.3조 토큰을 남겼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig9.webp" width="629" height="722" loading="lazy" alt="Figure 9"></div>
+    <figcaption><b>Figure 1:</b> 손질 단계를 하나씩 더할 때마다 점수가 오르는 모습.</figcaption>
+    <div class="src">Figure 9, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="604" height="595" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 전체를 한꺼번에 중복 제거했을 때의 결과. 이득이 작았다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>같은 조건으로 3500억 토큰을 학습했을 때 FineWeb은 다른 공개 웹 데이터 대부분보다 좋았고, FineWeb-Edu는 비교한 모든 공개 데이터를 앞섰다. FineWeb-Edu를 쓰면 MMLU가 33%에서 37%로, ARC가 46%에서 57%로 올랐다. 중복은 전체를 한꺼번에 지우기보다 수집본마다 따로 지우는 편이 나았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig10.webp" width="597" height="599" loading="lazy" alt="Figure 10"></div>
+    <figcaption><b>Figure 3:</b> 다른 공개 데이터와의 비교. FineWeb-Edu가 가장 높다.</figcaption>
+    <div class="src">Figure 10, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>웹 글만 담고 있어 책이나 음성을 받아 적은 글을 더하면 나아질 수 있다. 실험은 대부분 작은 규모였다. 평가도 학술 시험에 한정했고, 지시 따르기를 가르친 뒤의 성능은 재지 않았다. 교육 글을 골라내면 HellaSwag 같은 다른 시험에서는 손해를 볼 수 있다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/pretraining-data/index.html">Pre-Training 데이터: 무엇을 읽힐 것인가</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.02657/index.html">Block Transformer: Global-to-Local Language Modeling for Fast Inference</a><br>아래층은 토큰 묶음 단위로, 위층은 묶음 안에서만 주의를 계산해 생성 처리량을 크게 높였다.</li>
+<li><a href="../2406.11794/index.html">DataComp-LM: In search of the next generation of training sets for language models</a><br>모델은 고정하고 데이터만 바꿔 겨루는 시험장을 만들고 좋은 거르기 방법을 찾았다</li>
+<li><a href="../2407.21783/index.html">The Llama 3 Herd of Models</a><br>단순한 구조에 좋은 데이터와 큰 규모를 더해 GPT-4에 견줄 공개 모델을 냈다</li>
+<li><a href="../2408.03541/index.html">EXAONE 3.0 7.8B Instruction Tuned Language Model</a><br>LG AI연구원이 한국어와 영어를 함께 잘하는 7.8B 지시 학습 모델을 처음으로 공개했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

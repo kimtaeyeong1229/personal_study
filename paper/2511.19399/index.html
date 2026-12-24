@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DR Tulu: Reinforcement Learning with Evolving Rubrics for Deep Research | personal_study</title>
+<meta name="description" content="학습과 함께 진화하는 채점 기준으로 강화학습해, 긴 보고서를 쓰는 공개 딥리서치 모델 DR Tulu-8B를 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>DR Tulu: Reinforcement Learning with Evolving Rubrics for Deep Research</h1>
+    <p class="one">학습과 함께 진화하는 채점 기준으로 강화학습해, 긴 보고서를 쓰는 공개 딥리서치 모델 DR Tulu-8B를 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Rulin Shao,</span> <span class="author">Akari Asai,</span> <span class="author">Shannon Zejiang Shen,</span> <span class="author">Hamish Ivison,</span> <span class="author">Varsha Kishore,</span> <span class="author">Jingming Zhuo,</span> <span class="author">Xinran Zhao,</span> <span class="author">Molly Park</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2511.19399;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>딥리서치 에이전트는 여러 번 검색하고 자료를 종합해, 출처를 단 긴 보고서를 쓴다. 공개 모델 대부분은 정답 확인이 쉬운 짧은 질문 답변으로 강화학습해서, 실제 긴 보고서 과제에는 잘 맞지 않는다. 긴 보고서는 무엇이 좋은 답인지 미리 정하기 어렵고, 정확히 평가하려면 모델이 모르는 최신 외부 정보도 필요하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>RLER은 채점 기준(rubric)을 고정하지 않는다. 학습 단계마다 모델이 쓴 여러 답과 검색 기록을 보고, 채점 모델이 새 기준을 만든다. 답들 사이의 장단점을 대비하는 기준, 검색으로 새로 알게 된 사실을 담은 기준, 그리고 검색 결과를 그대로 베끼는 식의 꼼수를 깎는 부정적 기준이 생긴다.</p>
+<p>기준이 너무 많아지지 않게, 답들의 점수를 가장 잘 갈라 주는 기준만 버퍼에 남긴다. 모델은 먼저 실제 사용자 데이터로 미세조정한 뒤 이 방식으로 강화학습했다. 바탕은 8B 모델이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="588" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> RLER 학습. 정책 모델이 검색하며 답을 쓰고, 채점 모델이 그 답들에서 새 기준을 만들어 보상에 쓴다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>과학, 의료, 일반 분야의 긴 보고서 벤치마크 네 개에서 DR Tulu-8B의 평균 점수는 65.6으로, 가장 좋았던 공개 모델 Tongyi Deep Research-30B보다 15.6점 높았다. OpenAI Deep Research 같은 상용 시스템과도 비슷하거나 앞섰다. 질문 하나당 비용은 약 0.0019달러로, OpenAI Deep Research의 약 1.8달러보다 훨씬 쌌다. RLER은 미세조정만 한 모델보다 6.4~16.0점을 더 올렸다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="626" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 딥리서치 모델들의 평균 성능과 질문당 비용. DR Tulu-8B가 싸면서 성능이 높다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>상용 시스템 점수는 비용 때문에 다시 돌리지 않고 기존 순위표 값을 썼다. 저자들은 학습 보상과 실제 평가 사이의 정렬을 더 높이는 일, 채점 모델에 줄 정보를 늘리는 일을 앞으로의 과제로 꼽았다. 채점에는 다른 언어 모델이 쓰였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.03259/index.html">Verifying Meta-Awareness via Predictive Rewards in Reasoning Models</a><br>추론 모델이 자기 풀이의 길이와 정답률을 미리 맞히도록 보상해, 정확도와 학습 효율을 함께 올렸다.</li>
+<li><a href="../2510.15982/index.html">AMiD: Knowledge Distillation for LLMs with $α$-mixture Assistant Distribution</a><br>교사와 학생 분포를 섞는 보조 분포를 α로 일반화해, 언어 모델 증류를 더 안정적으로 만들었다.</li>
+<li><a href="../2512.01775/index.html">How Does RL Post-training Induce Skill Composition? A Case Study on Countdown</a><br>Countdown 문제의 풀이를 식 나무로 분석해, 강화학습이 어떤 기술 조합을 어떤 순서로 배우는지 보였다.</li>
+<li><a href="../2512.03759/index.html">Principled RL for Diffusion LLMs Emerges from a Sequence-Level Perspective</a><br>확산 언어 모델의 강화학습을 토큰 단위가 아닌 문장 전체 단위로 다시 짜서 큰 성능 향상을 얻었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

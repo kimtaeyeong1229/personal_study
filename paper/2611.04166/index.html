@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Say the Same, Act Differently: Diagnosing and Steering Text-Action Divergence in Reasoning VLAs | personal_study</title>
+<meta name="description" content="추론형 VLA에서 설명 문장은 그대로 두고 행동만 바꾸는 영상 공격이 가능함을 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>Say the Same, Act Differently: Diagnosing and Steering Text-Action Divergence in Reasoning VLAs</h1>
+    <p class="one">추론형 VLA에서 설명 문장은 그대로 두고 행동만 바꾸는 영상 공격이 가능함을 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zihao Feng,</span> <span class="author">Qingzhao Zhang,</span> <span class="author">Chunyu Xia,</span> <span class="author">Bo Yu,</span> <span class="author">Z. Morley Mao,</span> <span class="author">Ramesh Govindan</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.04166;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론형 VLA는 행동과 함께 자연어 설명(rationale)을 내므로, 감독자가 그 글을 읽어 안전을 감시할 수 있다고 여겨진다. 기존 공격은 설명 자체를 오염시켜 글에 흔적이 남는다. 저자들은 영상에 작은 변화를 줘서 설명은 한 글자도 바꾸지 않고 실제 행동만 바꿀 수 있는지 물었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1224" height="702" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 설명은 그대로인 채 행동만 달라지는 현상. 깨끗한 입력과 교란 입력에서 설명은 같지만 계획 궤적이 다르다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>TNAS(text-neutral action subspace) 진단은 텍스트와 행동이 공유하는 은닉 상태에서, 행동을 가장 크게 바꾸는 방향을 구한 뒤 텍스트 손실 기울기 방향 성분을 빼서 텍스트에 영향이 적은 행동 방향을 얻는다.</p>
+<p>자율주행 VLA Alpamayo와 조작 VLA InstructVLA에서 이 방향의 효과를 쟀다. 그다음 영상 교란을 이 방향으로 이끌어, 설명은 유지하고 행동만 바꾸는 공격을 만들었다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>행동에 가장 민감한 방향은 텍스트 기울기와 거의 직교해, 겹치는 비율이 1.87%와 5.28%였다. 같은 크기로 교란할 때 이 방향은 텍스트 기울기 방향보다 행동을 4.64배~47.8배 더 바꿨다. 장애물이 표시된 154개 주행 장면에서 TNAS 유도 공격은 설명이 그대로인 채로 새 충돌을 만들었다. 비율은 전체 영상 교란에서 52.6%, 전방 카메라 패치에서 35.1%로, 유도 없는 공격의 4.55%보다 훨씬 높았다. 저자들은 설명이 그대로라고 행동이 안전하다고 보증할 수 없으므로, 감시는 행동 출력을 직접 확인해야 한다고 결론짓는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1218" height="746" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> Alpamayo 입력 공격 결과. TNAS 유도가 설명 보존과 충돌 유발을 함께 높인다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>충돌 평가는 기록된 교통 주체와의 기하학적 충돌로 판정한 개루프 평가다. 실험은 두 모델, 각 200개 예시에서 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.21211/index.html">An Agentic Framework for Proactive Robots with Procedural Assistance Memory</a><br>사용자의 습관을 매일 기억해, 부탁하기 전에 알맞은 도움을 주는 로봇을 만들었다.</li>
+<li><a href="../2611.03815/index.html">AIRoA-0: Long-Horizon, Precise, Cross-Embodiment Manipulation from Handheld Data</a><br>로봇 없이 손에 드는 그리퍼로 모은 16,151시간 시연만으로 양팔 조작 시스템을 학습했다.</li>
+<li><a href="../2611.04391/index.html">Human-to-Robot Transfer via Bridging Representation and Action Space in VLAs</a><br>사람이 손으로 보여 준 시범을, 로봇 시범이 없는 새 과제에도 옮겨 쓸 수 있게 했다.</li>
+<li><a href="../2611.06905/index.html">Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement</a><br>여러 과제를 함께 강화학습하면 로봇 범용 정책이 처음 보는 과제에서도 좋아짐을 보였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

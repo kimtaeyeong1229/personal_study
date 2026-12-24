@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thinkless: LLM Learns When to Think | personal_study</title>
+<meta name="description" content="짧게 답할지 길게 생각할지를 첫 토큰 하나로 정하도록 모델을 학습시켰다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Thinkless: LLM Learns When to Think</h1>
+    <p class="one">짧게 답할지 길게 생각할지를 첫 토큰 하나로 정하도록 모델을 학습시켰다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Gongfan Fang,</span> <span class="author">Xinyin Ma,</span> <span class="author">Xinchao Wang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.13379;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>단계별로 길게 추론하는 모델은 어려운 문제에 강하지만 쉬운 문제에는 낭비다. 예산을 고정하거나 프롬프트로 켜고 끄는 방법은 사람이 미리 정해야 해서 문제마다 맞지 않을 수 있다. 모델이 문제의 난이도와 자기 실력을 보고 스스로 정하게 하는 것이 목표다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>먼저 한 모델이 두 말투를 다 하게 만든다. 추론 모델의 긴 풀이와 일반 모델의 짧은 풀이를 함께 가르치고, 앞에 각각 think와 short라는 표시 토큰을 붙인다. 모델은 답하기 전에 이 표시 토큰 중 하나를 고른다.</p>
+<p>그다음 강화학습으로 고르는 법을 가르친다. 짧게 맞히면 1점, 길게 맞히면 그보다 조금 낮은 점수, 틀리면 -1점이다. 그런데 표시 토큰은 하나뿐이고 답은 수천 토큰이라, 보통 방법(GRPO)으로는 표시 토큰이 받는 학습 신호가 약하고 한쪽으로 쏠린다. 저자들은 표시 토큰의 손실과 답의 손실을 나눠 계산하는 DeGRPO로 이를 풀었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1218" height="549" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 두 말투를 섞어 배우는 준비 단계와, 표시 토큰과 답을 나눠 학습하는 강화학습 단계.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>DeepSeek-R1-1.5B를 바탕으로 만들었다. MATH-500에서 긴 생각을 51.56%의 문제에만 썼고, 평균 토큰은 5675개에서 2555개로 줄었다. 정답률은 0.8608에서 0.8184로 조금 낮아졌다. 쉬운 GSM8K에서는 긴 생각을 13.31%만 쓰고 정답률이 0.8347에서 0.8418로 비슷했다. 어려운 AIME 2024에서는 모든 문제에 긴 생각을 골랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1218" height="419" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 데이터별 정답률, 토큰 수, 긴 생각을 쓴 비율.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 두 말투를 함께 가르치는 첫 단계에서 성능이 조금 떨어진다고 밝혔다. 수학 문제 40K개로만 검증해서 다른 분야에서는 확인이 필요하다. 모델 크기도 1.5B 하나다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/adaptive-thinking/index.html">Adaptive Thinking: 바로 답할지, 얼마나 생각할지 정하는 법</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.10185/index.html">The CoT Encyclopedia: Analyzing, Predicting, and Controlling how a Reasoning Model will Think</a><br>모델이 만든 CoT에서 추론 전략을 아래에서 위로 뽑아 분류하고, 더 나은 전략을 쓰도록 유도했다.</li>
+<li><a href="../2505.10832/index.html">Learning When to Think: Shaping Adaptive Reasoning in R1-Style Models via Multi-Stage RL</a><br>말줄임표 하나로 생각이 켜졌다 꺼졌다 하는 성질을 이용해 스스로 고르게 가르쳤다.</li>
+<li><a href="../2505.13417/index.html">AdaptThink: Reasoning Models Can Learn When to Think</a><br>정확도를 지키는 한 생각을 건너뛰면 점수를 더 주어 추론 비용을 줄였다.</li>
+<li><a href="../2505.14631/index.html">Think Only When You Need with Large Hybrid-Reasoning Models</a><br>수학부터 일상 대화까지 질문에 따라 생각할지 말지를 고르는 모델을 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

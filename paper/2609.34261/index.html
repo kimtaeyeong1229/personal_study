@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoboICL: Embodied In-Context Learning with GPT-6 Astra | personal_study</title>
+<meta name="description" content="시범과 자기 행동을 같은 형식으로 보여 줘 로봇 점수를 크게 올렸다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>RoboICL: Embodied In-Context Learning with GPT-6 Astra</h1>
+    <p class="one">시범과 자기 행동을 같은 형식으로 보여 줘 로봇 점수를 크게 올렸다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Fangcheng Liu,</span> <span class="author">Yeqing Shen,</span> <span class="author">Anda Cheng,</span> <span class="author">Weishi Mi,</span> <span class="author">Chao Tang,</span> <span class="author">Chenyuan Liu,</span> <span class="author">Yushun Xiang,</span> <span class="author">Tingguang Li</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.34261;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>GPT-6 Astra 같은 모델은 추가 학습 없이 로봇을 움직일 수 있다. 하지만 시범을 어떤 형식으로 보여 줄지, 긴 작업에서 지난 행동을 얼마나 기억하게 할지는 정해진 답이 없었다. 다 넣으면 비싸고, 줄이면 중요한 내용을 잊는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>RoboICL은 시범과 자기 경험을 같은 양식의 일지로 적는다. 한 칸에는 본 장면, 한 행동, 실행 결과 확인, 그다음 장면이 순서대로 들어간다. 양식이 같으니 모델은 &quot;시범에서는 이 장면에 이렇게 했고, 나는 이렇게 했더니 이렇게 됐다&quot;를 바로 견줄 수 있다.</p>
+<p>기억은 처음의 중요한 기록을 고정해 두고 가장 최근 행동을 덧붙이는 식으로 관리한다. 앞부분이 바뀌지 않으니 이미 계산한 내용을 다시 쓸 수 있어 비용이 준다. 모델의 가중치는 바꾸지 않는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1220" height="917" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 시범과 자기 행동을 장면, 행동, 결과 확인, 다음 장면이라는 같은 순서로 적는다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>RoboDojo 시뮬레이션의 30가지 작업에서 네 분야 모두 기본 GPT-6 Astra보다 20~27점 높았다. 1,810번의 호출에서 입력의 92.4%는 이미 계산한 것을 다시 썼다. 실제 로봇의 세 작업에서는 시범이 없을 때 평균 14.45점이었지만 시범 하나로 63.33점, 셋으로 78.89점이 됐다. 전체 점수는 50.64점으로 가장 강한 비교 대상의 33.68점보다 높았다. 다만 긴 작업인 Long-Horizon에서는 44.11점으로 1위가 아니었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1302" height="878" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 네 분야의 점수. 숫자는 기본 GPT-6 Astra보다 오른 점수다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig7.webp" width="1218" height="540" loading="lazy" alt="Figure 7"></div>
+    <figcaption><b>Figure 3:</b> 시범 수를 늘릴 때의 점수. 오른쪽이 실제 로봇이다.</figcaption>
+    <div class="src">Figure 7, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>모델은 GPT-6 Astra 하나, 시뮬레이션은 RoboDojo 하나만 썼고 실제 로봇 작업은 세 가지다. 작업마다 시도한 배치 수가 적고, 순위표의 다른 점수와는 시도 횟수 같은 조건이 다르다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.24170/index.html">An Unexpected Robot Policy: Early Evaluations of GPT-6 Astra on RoboDojo and Beyond</a><br>범용 언어 모델이 로봇 전용 정책 40개보다 평균 점수가 높았다.</li>
+<li><a href="../2609.31770/index.html">Robot Manipulation with GPT-6-Astra: Body Knowledge, Experience Reuse, Emergent Skills, and Sim2Real Transfer</a><br>로봇 몸의 정보와 지난 경험을 주면 같은 모델이 훨씬 빨리 일을 끝낸다.</li>
+<li><a href="../2609.39018/index.html">Make Code as Policy Great Again: Frontier Agents Write, Call, and Evolve Robot Tools</a><br>AI가 로봇용 도구를 미리 만들고, 실행할 때 골라 쓰게 했다.</li>
+<li><a href="../2610.01939/index.html">Fewer Tokens, Better Action: GPT-6 Astra Robot Agents with 14% Higher Success Rate but 65% Fewer Tokens</a><br>로봇 기능을 코드로 묶어 쓰게 하니 더 잘하고 비용도 줄었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

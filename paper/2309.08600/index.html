@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparse Autoencoders Find Highly Interpretable Features in Language Models | personal_study</title>
+<meta name="description" content="여러 뜻이 섞인 뉴런 대신 뜻이 하나인 특징을 sparse autoencoder로 찾았다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Sparse Autoencoders Find Highly Interpretable Features in Language Models</h1>
+    <p class="one">여러 뜻이 섞인 뉴런 대신 뜻이 하나인 특징을 sparse autoencoder로 찾았다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hoagy Cunningham,</span> <span class="author">Aidan Ewart,</span> <span class="author">Logan Riggs,</span> <span class="author">Robert Huben,</span> <span class="author">Lee Sharkey</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2309.08600;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델의 뉴런 하나는 서로 상관없는 여러 상황에서 켜지는 일이 많다. 그래서 뉴런을 봐도 모델이 무엇을 하는지 알기 어렵다. 한 가지 설명은 모델이 뉴런 수보다 많은 개념을 겹쳐서 저장한다는 것이다. 이를 superposition이라 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>겹친 개념을 풀기 위해 sparse autoencoder(SAE)를 썼다. SAE는 모델 내부의 값을 입력받아 더 많은 칸으로 펼쳤다가 다시 원래 값으로 복원하는 작은 신경망이다. 이때 한 번에 켜지는 칸이 몇 개뿐이도록 벌점을 준다. 섞인 주스를 맛보고 어떤 과일 몇 개가 들어갔는지 알아맞히는 일과 비슷하다. 이렇게 얻은 각 칸을 특징이라고 부른다.</p>
+<p>주로 Pythia-70M과 Pythia-410M의 내부 값으로 학습했다. 특징이 사람이 알아볼 만한지는 다른 언어 모델에게 설명을 쓰게 하고, 그 설명으로 특징이 언제 켜질지 맞혀 보는 방식으로 채점했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1220" height="488" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 모델 내부 값을 모으고, SAE로 특징을 찾고, 언어 모델로 해석 점수를 매기는 과정.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>찾은 특징은 PCA나 ICA 같은 기존 방법으로 찾은 방향보다 해석 점수가 높았다. 예를 들어 거의 아포스트로피에서만 켜지는 특징이 있었고, 이것을 지우면 바로 뒤에 s가 올 확률이 가장 크게 떨어졌다. 이름 고르기 과제에서도 PCA보다 적은 수의 특징을 바꿔 모델의 답을 바꿀 수 있었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1218" height="810" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 여러 방법으로 찾은 방향의 해석 점수. 특히 앞쪽 층에서 SAE 특징이 높다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>복원이 완전하지 않아 일부 정보가 사라진다. Pythia-70M의 2층 값을 복원한 값으로 바꾸면 perplexity가 25에서 40으로 올랐다. 해석 점수의 이점은 뒤쪽 층으로 갈수록 줄었다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/sparse-autoencoders/index.html">Superposition에서 Sparse Autoencoder까지: Dictionary Learning으로 Feature 찾기</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2303.08112/index.html">Eliciting Latent Predictions from Transformers with the Tuned Lens</a><br>층마다 작은 변환기를 붙여 모델이 중간에 무엇을 예측하는지 더 정확히 읽었다.</li>
+<li><a href="../2304.14997/index.html">Towards Automated Circuit Discovery for Mechanistic Interpretability</a><br>모델에서 특정 행동을 맡은 회로를 찾는 지루한 작업을 자동으로 하게 만들었다.</li>
+<li><a href="../2309.16042/index.html">Towards Best Practices of Activation Patching in Language Models: Metrics and Methods</a><br>모델 부품의 역할을 찾는 실험이 설정에 따라 다른 답을 낸다는 것을 보였다.</li>
+<li><a href="../2310.01405/index.html">Representation Engineering: A Top-Down Approach to AI Transparency</a><br>뉴런이 아니라 전체 내부 상태에서 정직함 같은 개념을 읽고 조절했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

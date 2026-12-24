@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMOS: Embodiment-aware Heterogeneous Multi-robot Operating System with LLM Agents | personal_study</title>
+<meta name="description" content="로봇마다 자기 몸의 이력서를 쓰게 해, 서로 다른 로봇들이 일을 알맞게 나누게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>EMOS: Embodiment-aware Heterogeneous Multi-robot Operating System with LLM Agents</h1>
+    <p class="one">로봇마다 자기 몸의 이력서를 쓰게 해, 서로 다른 로봇들이 일을 알맞게 나누게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Junting Chen,</span> <span class="author">Checheng Yu,</span> <span class="author">Xunzhe Zhou,</span> <span class="author">Tianqi Xu,</span> <span class="author">Yao Mu,</span> <span class="author">Mengkang Hu,</span> <span class="author">Wenqi Shao,</span> <span class="author">Yikai Wang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.22662;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>드론, 네발 로봇, 바퀴 달린 팔 로봇은 할 수 있는 일이 다르다. 드론은 높은 곳을 보지만 물건을 못 들고, 바퀴 로봇은 계단을 못 오른다. 언어 모델 여러 개를 팀으로 쓰는 기존 방식은 사람이 역할을 정해 주는데, 로봇의 능력은 역할이 아니라 실제 몸의 구조에서 나온다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>EMOS에서 각 로봇의 언어 모델은 먼저 자기 이력서를 쓴다. 로봇의 관절과 크기를 적은 설계 파일(URDF)을 읽고, 팔이 닿는 범위나 카메라가 보는 범위는 계산 도구로 구한다. 사람이 너는 정찰 담당이라고 정해 주는 대신 스스로 몸을 보고 할 수 있는 일을 정리하는 것이다.</p>
+<p>그다음 대표 에이전트가 작업을 나누고 각 로봇이 이력서를 근거로 그 일을 할 수 있는지 토론한다. 배정이 끝나면 각자 실행한다. 평가를 위해 여러 층짜리 집에서 물건을 찾고 옮기는 Habitat-MAS 시험도 만들었다. 조작, 관찰, 이동, 여러 층 물건 정리의 네 종류다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1221" height="754" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> 로봇의 설계 파일에서 글 요약과 계산 결과를 합쳐 이력서를 만드는 과정.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>네 작업의 평균 성공률은 37.82%였다. 이력서를 빼면 15.63%, 토론을 빼면 15.23%, 계산 도구를 빼면 23.56%로 떨어졌다. 이동 작업만 보면 이력서가 없을 때 37.37%에서 14.14%로 낮아졌다. 특히 한 층 물건 정리는 계산 도구가 없으면 28.35%에서 9.20%로 떨어져, 언어 모델이 설계 파일만 읽고 팔이 닿는지 판단하기는 어렵다는 것을 보여 준다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1185" height="254" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 전체 시스템과 부품을 뺀 경우의 성공률, 토큰 사용량, 걸음 수 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>전체 시스템의 성공률도 37.82%로 낮고, 여러 층 정리는 13.46%에 그쳤다. 시뮬레이션 실험이며, 물건 잡기는 집게를 직접 제어하지 않고 닿으면 붙는 방식으로 단순화했다. 저자들은 훨씬 많은 로봇과 예상 못 한 방해가 있는 환경을 앞으로의 과제로 남겼다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2409.01652/index.html">ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation</a><br>물체 위 점들의 관계를 Python 함수로 적고 초당 약 10번 풀어 로봇을 움직인다.</li>
+<li><a href="../2410.07166/index.html">Embodied Agent Interface: Benchmarking LLMs for Embodied Decision Making</a><br>언어 모델의 로봇 계획 능력을 네 가지로 쪼개 어디서 틀리는지까지 채점하는 시험을 만들었다.</li>
+<li><a href="../2502.09560/index.html">EmbodiedBench: Comprehensive Benchmarking Multi-modal Large Language Models for Vision-Driven Embodied Agents</a><br>멀티모달 모델 24개를 로봇 과제 1,128개로 시험하니 세밀한 조작이 특히 약했다.</li>
+<li><a href="../2502.10090/index.html">Manual2Skill: Learning to Read Manuals and Acquire Robotic Skills for Furniture Assembly Using Vision-Language Models</a><br>그림으로 된 가구 조립 설명서를 읽고 두 로봇 팔이 IKEA 가구를 맞추게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

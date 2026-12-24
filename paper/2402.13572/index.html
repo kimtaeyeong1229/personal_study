@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlgoFormer: An Efficient Transformer Framework with Algorithmic Structures | personal_study</title>
+<meta name="description" content="준비, 반복, 마무리 세 부분으로 나눈 Transformer로 알고리즘을 흉내 냈다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>AlgoFormer: An Efficient Transformer Framework with Algorithmic Structures</h1>
+    <p class="one">준비, 반복, 마무리 세 부분으로 나눈 Transformer로 알고리즘을 흉내 냈다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yihang Gao,</span> <span class="author">Chuanyang Zheng,</span> <span class="author">Enze Xie,</span> <span class="author">Han Shi,</span> <span class="author">Tianyang Hu,</span> <span class="author">Yu Li,</span> <span class="author">Michael K. Ng,</span> <span class="author">Zhenguo Li</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>TMLR</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2402.13572;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>층을 반복하는 looped Transformer는 되풀이해 답을 다듬는 알고리즘을 흉내 내기에 좋다. 하지만 사람이 만든 알고리즘은 반복만으로 되어 있지 않다. 입력을 다듬는 준비 단계가 있고, 끝난 뒤 답을 정리하는 단계도 있다. 전부를 하나의 반복 블록에 맡기면 비효율적일 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>AlgoFormer는 알고리즘의 모양을 그대로 구조에 옮긴다. 앞쪽 Transformer가 데이터를 다루기 좋게 바꾸고, 가운데 Transformer가 여러 번 돌며 답을 다듬고, 뒤쪽 Transformer가 결과를 내놓는다. 예를 들어 데이터가 어떤 함수를 거친 뒤 선형 관계를 이룬다면, 앞쪽이 그 함수를 맡고 가운데가 선형 회귀를 푼다.</p>
+<p>저자들은 이런 구조가 표현이 섞인 회귀, 시계열 예측, 여러 단계 추론 문제를 풀 수 있음을 수식으로 증명했다. 경사하강법뿐 아니라 더 빨리 수렴하는 Newton 방법도 흉내 낼 수 있음을 보였다. 그다음 같은 세 가지 인공 문제로 보통 Transformer, 단순 반복 Transformer와 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="489" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> AlgoFormer의 구조. 준비 Transformer, 반복 Transformer, 마무리 Transformer가 차례로 놓인다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>세 가지 인공 문제에서 AlgoFormer의 검증 오차가 두 비교 모델보다 뚜렷이 낮았다. 작은 번역 실험에서는 BLEU 14.72로 보통 Transformer 9.30, 단순 반복 10.56보다 높았다. 텍스트 분류는 섞여 있다. AG News는 97.92%로 92.07%를 앞섰지만, Yelp Review는 57.50%로 보통 Transformer의 66.25%보다 낮았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="531" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 세 가지 인공 문제에서 예시 개수에 따른 오차. AlgoFormer가 가장 낮다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>구조를 정하려면 문제와 알고리즘의 모양을 미리 알아야 한다. 저자들은 과학 계산에는 장점이지만 일반 언어 과제에서는 그런 지식을 얻기 어렵다고 밝혔다. 언어 실험은 아주 작은 모델로 한 예비 결과다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1242" height="306" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 3:</b> 다섯 가지 텍스트 분류 정확도. 데이터에 따라 보통 Transformer가 더 나은 경우도 있다.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2310.10845/index.html">CoTFormer: A Chain-of-Thought Driven Architecture with Budget-Adaptive Computation Cost at Inference</a><br>같은 층을 반복하되 이전 반복의 결과까지 보게 해 절반 층으로 같은 성능을 냈다</li>
+<li><a href="../2311.12424/index.html">Looped Transformers are Better at Learning Learning Algorithms</a><br>층을 반복하는 Transformer가 훨씬 적은 파라미터로 학습 알고리즘을 익혔다</li>
+<li><a href="../2403.09629/index.html">Quiet-STaR: Language Models Can Teach Themselves to Think Before Speaking</a><br>아무 글이나 읽으면서 토큰마다 속으로 생각하는 법을 스스로 배웠다</li>
+<li><a href="../2404.02258/index.html">Mixture-of-Depths: Dynamically allocating compute in transformer-based language models</a><br>중요한 토큰만 층을 통과시키고 나머지는 건너뛰게 해 계산을 아꼈다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

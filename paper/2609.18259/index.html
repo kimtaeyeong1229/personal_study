@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M2Tok: Multi-head Multi-codebook Discrete Action Tokenization for Vision-Language-Action Models | personal_study</title>
+<meta name="description" content="여러 헤드와 코드북으로 행동을 토큰화해 재구성 오차를 줄인 M2Tok을 제안했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>M2Tok: Multi-head Multi-codebook Discrete Action Tokenization for Vision-Language-Action Models</h1>
+    <p class="one">여러 헤드와 코드북으로 행동을 토큰화해 재구성 오차를 줄인 M2Tok을 제안했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chunpu Xu,</span> <span class="author">Zhixuan Liang,</span> <span class="author">Yuhao Zhang,</span> <span class="author">Chi-Min Chan,</span> <span class="author">Jessie Wang,</span> <span class="author">Yang Xiao,</span> <span class="author">Mengkang Hu,</span> <span class="author">Xiaokang Yang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ECCV 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.18259;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>자기회귀 언어 모델로 로봇을 제어하려면 연속적인 행동 신호를 이산 토큰으로 바꿔야 한다. 그런데 기존 행동 토크나이저는 재구성 손실이 커서 정밀한 제어에 필요한 세밀한 움직임을 잃는다. 저자들은 이를 이산화 병목이라 부르며, 이것이 VLA 성능의 상한을 낮춘다고 본다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>M2Tok은 행동 특징을 여러 헤드로 나누고, 헤드마다 독립된 코드북으로 양자화한다. 헤드가 서로 다른 행동 차원을 맡도록 자연스럽게 정렬되고, 코드북 조합의 수가 늘어나 같은 전체 어휘 크기로 더 다양한 행동을 표현할 수 있다. 실험에서는 256개 항목짜리 코드북 8개를 썼다.</p>
+<p>VLA가 이렇게 나뉜 토큰을 잘 읽도록 가벼운 변환 모듈도 붙였다. Qwen2.5-0.5B를 백본으로, 다른 토크나이저들과 같은 VLA 구조에서 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1068" height="776" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> M2Tok 행동 토크나이저(위)와 이를 쓰는 VLA 모델(아래).</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>RoboTwin 12개 과제의 평균 성공률은 0.51로, 가장 강한 기준선 VQ-VLA의 0.45보다 높았다. Simpler-Env 4개 과제에서는 0.28로 VQ-VLA의 0.21보다 높았다. 특히 가지 집어 바구니에 넣기에서 다른 방법은 모두 실패했지만 M2Tok은 0.33을 기록했다. 다중 헤드를 빼면 RoboTwin 평균이 0.22로 떨어져, 이 구조가 성능의 핵심이었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table4.webp" width="1041" height="584" loading="lazy" alt="Table 4"></div>
+    <figcaption><b>Figure 2:</b> RoboTwin 12개 과제에서 토크나이저별 VLA 성공률.</figcaption>
+    <div class="src">Table 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>별도 한계 절은 없다. 기본 구현의 지연 시간은 121.6 ms로 VQ-VLA(81.2 ms)보다 길었고, vLLM을 써야 17.8 ms로 줄었다. 실제 로봇 실험은 세 과제의 제로샷 평가다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2607.11498/index.html">See like a Robot: Robot-Centric Pointmaps for VLA Models</a><br>로봇 눈에 보이는 점마다 손끝에서 얼마나 떨어졌는지를 알려 주어 정확히 잡게 했다.</li>
+<li><a href="../2609.13053/index.html">Dynin-Robotics: Omnimodal Unified Diffusion Vision-Language-Action Model</a><br>하나의 마스크 확산 모델로 행동, 미래 장면, 목표 상태를 함께 예측하는 VLA를 만들었다.</li>
+<li><a href="../2609.25558/index.html">HABILIS Brain 0: Geometry-Change Supervision for Vision-Language-Action and Residual Flow Recovery</a><br>지금 모습이 아니라 잠시 뒤 공간이 어떻게 달라질지를 맞히게 해서 로봇 모델을 가르쳤다.</li>
+<li><a href="../2609.37165/index.html">Disentangling Spurious Correlations in Vision-Language-Action Models via Predicting Domain-Invariant Latent Lookahead</a><br>로봇이 배경이나 카메라 각도 같은 겉모습에 기대지 않도록, 겉모습을 뺀 미래를 맞히게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

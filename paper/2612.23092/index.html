@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BitVLA on an Edge FPGA: Ternary Vision-Language-Action Inference End to End | personal_study</title>
+<meta name="description" content="가중치가 세 값뿐인 로봇 모델을 300달러짜리 소형 칩 보드에서 처음부터 끝까지 돌렸다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>BitVLA on an Edge FPGA: Ternary Vision-Language-Action Inference End to End</h1>
+    <p class="one">가중치가 세 값뿐인 로봇 모델을 300달러짜리 소형 칩 보드에서 처음부터 끝까지 돌렸다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sangram Rout</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2612.23092;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>VLA는 보통 비싼 GPU에서 돈다. BitVLA는 모든 가중치를 -1, 0, 1 세 값으로만 표현해 파라미터가 2.82B개인데도 메모리 4GB 보드에 들어간다. 이런 모델을 FPGA(회로를 용도에 맞게 바꿔 쓰는 칩)에 올리면 싸게 쓸 수 있을지 모른다. 다만 속도를 높이려고 계산을 바꾸다 보면 결과가 몰래 달라질 위험이 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>AMD Kria KV260 보드에서 곱셈의 95%를 차지하는 세 값짜리 행렬은 칩에 만든 엔진 네 개가 메모리에서 가중치를 흘려받으며 계산한다. 글과 이미지를 처리하는 어텐션도 정수로만 계산하는 전용 회로를 만들어 맡겼다. 나머지는 보드의 일반 CPU가 처리한다.</p>
+<p>속도를 높일 때마다 규칙을 지켰다. 새 버전의 출력은 기준 버전과 바이트까지 똑같아야 한다. 계산 방식을 바꿔 출력이 달라지면, GPU에서 보드의 계산을 똑같이 흉내 내어 과제 성공률을 다시 확인하고 새 기준으로 삼는다. 보드에서 돌리기 전에는 속도를 미리 예측해 적어 두고 맞았는지 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="783" height="333" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 어떤 계산을 칩의 전용 회로에, 어떤 계산을 CPU에 맡겼는지 보여 준다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>동작 8개 묶음 하나를 만드는 데 처음 버전은 139.57초가 걸렸고 마지막 버전은 15.24초로 줄었다. 보드의 CPU만 쓸 때보다 51배 빠르고, 한 번에 96J을 쓴다. 보드의 계산을 흉내 낸 시험에서 LIBERO-Spatial 500번 중 488번 성공했다. 원래의 부동소수점 모델은 483번이었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="254" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 보드의 출력에서 과제 성공률까지 이어지는 확인 과정. 성공률은 GPU에서 흉내 내어 쟀다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>로봇 제어에는 초당 10번 이상의 동작이 필요하다고 저자들이 적었는데, 15초는 아직 실시간과 멀다. 같은 모델이 데스크톱 GPU에서는 0.68초 걸린다. 과제 성공률은 보드를 로봇에 연결해 잰 것이 아니라 GPU에서 흉내 낸 결과다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2612.13120/index.html">vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics</a><br>AMD 내장 GPU에서 로봇 모델 11개를 빠르게 돌리는 실행 엔진을 만들었다.</li>
+<li><a href="../2612.17132/index.html">Real-Time VLAs with World Model Foresight</a><br>로봇이 움직일 때쯤의 장면을 미리 그려 보고 계획해, 계산 지연으로 생기는 어긋남을 줄였다.</li>
+<li><a href="../2612.23995/index.html">STAR: Stratified Invariance and Action Refinement Empower Tiny Policies to Rival Billion-Parameter VLAs</a><br>파라미터 59만개짜리 작은 로봇 모델이 수십억 개짜리 모델만큼 화면 변화에 버티게 했다.</li>
+<li><a href="../acl-2026.emnlp-main.1782/index.html">Does VLA Even Know the Basics? Limitations in Commonsense and World Knowledge of VLA Models</a><br>VLA 모델이 상식을 얼마나 간직하는지 행동으로 묻는 Act2Answer</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

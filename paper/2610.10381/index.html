@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResidualQuant: KV Cache Quantization for Looped Transformers with 2-Bit Residuals | personal_study</title>
+<meta name="description" content="루프마다 쌓이는 KV 캐시를 마지막 루프 값과의 차이만 2비트로 저장해 크게 줄였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>ResidualQuant: KV Cache Quantization for Looped Transformers with 2-Bit Residuals</h1>
+    <p class="one">루프마다 쌓이는 KV 캐시를 마지막 루프 값과의 차이만 2비트로 저장해 크게 줄였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Heejun Kim,</span> <span class="author">Junyoung Lee,</span> <span class="author">SangLyul Cho,</span> <span class="author">Dongsu Han,</span> <span class="author">Insu Han,</span> <span class="author">Sehoon Kim</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.10381;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>루프 Transformer는 같은 블록을 반복해 파라미터를 아끼지만, 루프마다 키와 값이 따로 생겨 KV 캐시(어텐션이 다시 쓰려고 저장하는 값) 메모리는 루프 수에 비례해 늘어난다. 이 메모리가 배치 크기와 처리량을 막는다. KV 값을 적은 비트로 줄이는 양자화가 해법이지만, 기존 방법은 4비트 아래로 내리면 정확도가 크게 떨어진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>같은 블록을 반복해 만든 값이라 루프끼리 KV가 매우 비슷하다는 점을 이용한다. 비슷한 사진 여러 장을 저장할 때 한 장만 온전히 두고 나머지는 그 사진과 다른 부분만 적는 것과 같다. ResidualQuant는 마지막 루프의 KV를 기준으로 두고, 다른 루프는 기준과의 차이(잔차)만 저비트로 저장한다.</p>
+<p>차이를 더 작게 만들려고 기준에 곱할 배율을 최소제곱으로 맞춘다. 잔차에 회전 변환을 걸어 튀는 값을 고르게 펴고, 루프마다 비트 수를 달리 주는 혼합 정밀도도 썼다. 마지막 루프 값이 나오기 전까지 앞 루프의 KV는 CPU 메모리에 잠시 옮겨 둔다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="580" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> Ouro-1.4B에서 루프 1과 루프 2의 키 크기, 그리고 배율을 맞춘 뒤의 잔차. 잔차가 훨씬 작다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Ouro-1.4B의 MATH500에서 KV를 그냥 2비트로 줄이면 정확도가 27.8%였지만, ResidualQuant는 76.0%로 BF16 원본의 75.0%와 비슷했다. 이때 KV 저장량은 80.7% 줄었다. 같은 메모리에서 회전 기반 양자화보다 정확도가 최대 13.0% 높았다. RTX 5090에서 같은 배치의 디코딩이 최대 3.66배 빨라졌고, 배치를 최대 8배 키워 최대 처리량이 5.38배가 됐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="614" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 직접 2비트 양자화에서 시작해 잔차, 배율, 회전, 혼합 정밀도를 차례로 더할 때 정확도가 BF16 수준으로 회복된다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>앞 루프의 KV를 마지막 루프 값이 나올 때까지 BF16으로 들고 있어야 해서, 프리필 단계에 CPU로 옮기는 부담이 생긴다. 옮기기와 계산을 겹치지 않으면 2K 입력의 프리필 시간이 1.40배로 늘었다. 평가는 수학과 코드 벤치마크에 한정됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.02741/index.html">On the Chain-of-Thought Monitorability of Looped Language Models</a><br>루프를 깊게 돌리면 일부 과제에서 CoT 감시가 어려워진다</li>
+<li><a href="../2610.06833/index.html">Towards Looped Models Done Right, Part II: Rethinking at Fixed Points</a><br>고정점에 가까운 루프 모델은 끝 상태만으로 훈련과 추론을 줄인다</li>
+<li><a href="../2610.23036/index.html">Towards Looped Models Done Right, Part I: Topology, Input Injection, Recurrent-State Design</a><br>루프는 전체 층보다 가운데 묶음만 돌리는 편이 낫다</li>
+<li><a href="../2610.42149/index.html">Latent Reasoning in Continuous Space for Unified Multimodal Models</a><br>통합 멀티모달 모델이 글자 대신 연속 벡터로 생각한 뒤 그림을 그리게 해 생성 품질을 높였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

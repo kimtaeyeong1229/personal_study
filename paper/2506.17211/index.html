@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BREAD: Branched Rollouts from Expert Anchors Bridge SFT &amp; RL for Reasoning | personal_study</title>
+<meta name="description" content="막힐 때 전문가 풀이 앞부분을 끼워 넣어 SFT와 RL을 합쳤다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>BREAD: Branched Rollouts from Expert Anchors Bridge SFT &amp; RL for Reasoning</h1>
+    <p class="one">막힐 때 전문가 풀이 앞부분을 끼워 넣어 SFT와 RL을 합쳤다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xuechen Zhang,</span> <span class="author">Zijian Huang,</span> <span class="author">Yingcong Li,</span> <span class="author">Chenshun Ni,</span> <span class="author">Jiasi Chen,</span> <span class="author">Samet Oymak</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.17211;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>작은 모델은 SFT 뒤 RL을 하는 방식으로 추론을 배우기 어렵고, 전문가 풀이가 너무 어렵거나 처음 성공 확률이 극히 낮으면 완전히 실패할 수 있다. 보통은 SFT로 큰 모델을 증류한 뒤 GRPO를 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>BREAD는 모델이 스스로 만든 풀이가 실패하면 전문가 풀이의 짧은 앞부분이나 힌트를 주고 나머지를 잇게 한다. 갱신마다 성공 사례가 하나는 들어간다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>정답 풀이의 40% 미만만 쓰고 GRPO보다 꾸준히 나으며 학습이 약 3배 빨랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.15498/index.html">SPARE: Single-Pass Annotation with Reference-Guided Evaluation for Automatic Process Supervision and Reward Modelling</a><br>참고 풀이와 맞춰 보며 한 번의 생성으로 단계별 정오를 표시했다</li>
+<li><a href="../2506.16507/index.html">Robust Reward Modeling via Causal Rubrics</a><br>품질의 원인이 되는 속성만 바꾼 데이터로 reward model을 강건하게 했다</li>
+<li><a href="../2506.24119/index.html">SPIRAL: Self-Play on Zero-Sum Games Incentivizes Reasoning via Multi-Agent Multi-Turn Reinforcement Learning</a><br>모델이 자기 자신과 게임을 겨루며 추론 능력을 길렀다</li>
+<li><a href="../2507.02834/index.html">ExPO: Unlocking Hard Reasoning with Self-Explanation-Guided Reinforcement Learning</a><br>정답을 보고 만든 자기 설명을 좋은 예시로 써서 RL을 도왔다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

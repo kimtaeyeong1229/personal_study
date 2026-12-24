@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DART: Draft-Agreement Routing for Training-Free Adaptive Thinking Budgets in Hybrid Reasoning Models | personal_study</title>
+<meta name="description" content="생각 없이 쓴 초안 두 개가 같은 답이면 바로 답하고, 다르면 그때만 깊게 생각하게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>DART: Draft-Agreement Routing for Training-Free Adaptive Thinking Budgets in Hybrid Reasoning Models</h1>
+    <p class="one">생각 없이 쓴 초안 두 개가 같은 답이면 바로 답하고, 다르면 그때만 깊게 생각하게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jungseob Lee,</span> <span class="author">Seongtae Hong,</span> <span class="author">Seungjun Lee,</span> <span class="author">Jaehyung Seo,</span> <span class="author">Junyoung Son,</span> <span class="author">Sugyeong Eo,</span> <span class="author">Chanjun Park,</span> <span class="author">Hyeongju Park</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>Findings of EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.23181;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>요즘 모델은 바로 답하는 모드와 오래 생각하는 모드를 함께 갖고 있다. 쉬운 문제까지 오래 생각하면 토큰이 낭비되고, 때로는 정답률이 오히려 떨어진다. 질문마다 모드를 고르는 라우터가 있지만, 대개 정답 표시가 붙은 데이터로 따로 학습해야 하고 모델이 바뀌면 다시 해야 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>같은 문제를 가볍게 두 번 풀어 보고 답이 같으면 쉬운 문제라고 보는 것이다. DART는 먼저 생각 없이 답하는 모드로 초안 두 개를 만든다. 두 답이 일치하면 그 답을 그대로 낸다.</p>
+<p>답이 다르면 생각 모드로 넘어간다. 이때 초안의 엔트로피(모델이 얼마나 헷갈렸는지를 나타내는 값)로 생각에 쓸 토큰 양을 정한다. 추론 과정과 최종 답을 따로 생성해, 생각하다가 토큰이 떨어져 답을 못 내는 일도 막는다. 추가 학습이 필요 없어 API로만 쓸 수 있는 모델에도 적용된다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1394" height="614" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> DART의 두 단계. 초안이 일치하면 바로 답하고, 다르면 헷갈린 정도에 따라 생각할 양을 정한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>항상 생각하는 방식과 비교해, 모델과 벤치마크 조합 14개 중 13개에서 정답률이 같거나 높았고 생각 토큰은 32~73% 줄었다. 수학은 최대 9.0점, 코드는 최대 22.5점 올랐다. Qwen3-8B로 MATH-500을 풀 때 평균 시간은 67.6초에서 29.5초로 줄었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1392" height="878" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 모델 네 개에서 잰 정답률과 생각 토큰 절약량.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>두 초안이 똑같이 틀리면 걸러 내지 못하며, MATH-500에서는 이것이 남은 오류의 주된 원인이었다. 보기 수가 적은 객관식 문제는 우연히 답이 같을 수 있어 대상에서 뺐다. 답이 같은지 판단하는 규칙도 분야마다 따로 필요하다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.00180/index.html">RouteProfile: Graph-Based Profiling for Cold-Start LLM Routing</a><br>새로 나온 모델을 공개 정보만으로 소개하는 프로필을 만들어, 학습 없이도 라우팅에 쓸 수 있게 했다.</li>
+<li><a href="../2606.22716/index.html">Beyond Penalizing Mistakes: Stabilizing Efficiency Training in Large Reasoning Models via Adaptive Correct-Only Rewards</a><br>맞힌 답에만 짧을수록 점수를 주어, 추론 모델이 무너지지 않고 토큰을 절반 넘게 줄이게 했다.</li>
+<li><a href="../2608.06867/index.html">LLMRouter: Unified Infrastructure for Developing, Evaluating, and Deploying LLM Routers</a><br>제각각이던 LLM 라우터 16종 이상을 한 틀로 묶어 같은 조건에서 비교할 수 있게 했다.</li>
+<li><a href="../2608.15065/index.html">Funnel of Thoughts: Efficient Test-Time Scaling via Early Voting and Rollout Pruning</a><br>헤매는 말버릇이 반복되는 풀이를 중간에 끊어, 다수결 정답률은 지키고 계산은 크게 줄였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

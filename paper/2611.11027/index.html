@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoTo: Mixture of Tokenizers Towards Fair Multilingual Language Modeling | personal_study</title>
+<meta name="description" content="언어별 토크나이저를 합친 어휘로, 영어 성능을 지키며 21개 중 18개 언어를 개선했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>MoTo: Mixture of Tokenizers Towards Fair Multilingual Language Modeling</h1>
+    <p class="one">언어별 토크나이저를 합친 어휘로, 영어 성능을 지키며 21개 중 18개 언어를 개선했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Gül Sena Altıntaş,</span> <span class="author">Colin Raffel</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.11027;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>토크나이저는 글을 모델이 읽는 조각(토큰)으로 자르는 도구다. 대부분 영어 위주 데이터로 만들어져, 터키어처럼 형태가 복잡한 언어나 라틴 문자가 아닌 언어는 잘게 쪼개진다. 같은 내용이 더 많은 토큰이 되어 학습 효율과 성능이 떨어진다. 여러 언어를 한꺼번에 넣어 만든 토크나이저도 모든 언어를 공평하게 다루기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MoTo(Mixture of Tokenizers)는 언어마다 작은 BPE 토크나이저를 따로 만들고 이들을 하나의 큰 어휘로 합친다. 여러 언어에 같이 나오는 토큰은 번호 하나로 합치므로 어휘가 언어 수만큼 커지지 않는다. 21개 언어의 8K 어휘를 합치면 약 120K가 된다. 언어마다 정규화와 미리 자르는 규칙도 따로 정할 수 있다.</p>
+<p>입력 문장의 언어를 판별해 그 언어의 토크나이저로 자르고, 모델 구조는 그대로 둔다. 저자들은 비임베딩 파라미터 약 10억 개의 모델을 영어 40B, 20개 언어 60B, 합계 100B 토큰으로 처음부터 학습해 Llama-3 토크나이저 모델과 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1220" height="919" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 왼쪽은 언어별 토크나이저를 합쳐 하나의 어휘를 만드는 과정, 오른쪽은 언어 판별 후 해당 토크나이저로 처리하는 흐름이다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>MoTo는 영어에 배정한 어휘가 훨씬 적은데도 영어 성능을 유지했고, 21개 언어 중 18개에서 성능을 높였다. 이득은 페르시아어, 중국어, 일본어 같은 비라틴 문자 언어와 터키어, 베트남어처럼 데이터 비중이 작은 언어에서 가장 컸다. 이탈리아어, 독일어, 스페인어, 프랑스어 같은 데이터가 많은 라틴 문자 언어에서는 향상이 작았다. 언어별 어휘를 16K로 늘리면 8K보다 더 좋아졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1218" height="810" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 언어별 정확도를 Llama-3 토크나이저 모델과의 차이(퍼센트포인트)로 나타냈다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>설정마다 모델을 하나씩만 학습했다. 문장 단위로 언어를 판별해 토크나이저를 고르므로, 한 문장에 여러 언어가 섞이거나 처음 보는 언어에는 맞지 않을 수 있다고 저자들이 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.21025/index.html">Learning to Read Out: Unembedding Dynamics in Language Model Pretraining</a><br>출력층이 늦게 자라서, 모델이 아는 것이 출력에는 늦게 드러남을 보였다.</li>
+<li><a href="../2611.02270/index.html">Hinted Scaling Laws</a><br>정답 일부를 힌트로 보여 줘 작은 모델도 0점을 넘게 만들고, 그 추세로 큰 모델의 정확도를 예측한다.</li>
+<li><a href="../2611.16560/index.html">When and How SignSGD Outperforms SGD: A Functional Scaling Law Perspective</a><br>SignSGD가 SGD보다 나은 조건을 기울기 잡음의 역할로 이론적으로 설명했다.</li>
+<li><a href="../2611.16882/index.html">Pretraining Data Statistics Shape the Phases of Learning Entity Comparison in Language Models</a><br>개체 비교를 배우는 세 단계가 사전학습 데이터 통계로 정해진다는 것을 보였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

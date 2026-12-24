@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoSFT: An Agentic System for Automated Data Research in Supervised Fine-Tuning | personal_study</title>
+<meta name="description" content="여러 하위 에이전트로 SFT 데이터 연구를 자동화한다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>AutoSFT: An Agentic System for Automated Data Research in Supervised Fine-Tuning</h1>
+    <p class="one">여러 하위 에이전트로 SFT 데이터 연구를 자동화한다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Bingxiang He,</span> <span class="author">Pengqi Sun,</span> <span class="author">Shihao Peng,</span> <span class="author">Shaoxuan Li,</span> <span class="author">Huiyu Xiao,</span> <span class="author">Hongjian Shi,</span> <span class="author">Zixuan Fu,</span> <span class="author">Ziqing Qiao</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.22194;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 에이전트에게 후학습 전체를 맡기면 대부분 SFT 데이터를 고치는 쪽으로 간다. 그런데 에이전트 하나가 이 일을 하면 같은 종류의 조정만 반복하고, 맥락이 길어져 앞 정보를 자주 잃는다. 이 논문은 이 실패를 진단하고, 데이터 연구를 더 넓게 하는 다중 에이전트 구조를 제안한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>먼저 Qwen3-1.7B-Base를 IFEval과 IFBench 기준으로 훈련하는 루프를 단일 에이전트(GPT-5.5 기반 Codex)에게 맡겼다. 매 라운드 base 모델에서 다시 훈련하므로 각 변경의 효과를 따로 볼 수 있다. 저자들은 데이터 조정을 섞기 비율 바꾸기, 가지치기, 고치기, 다시 감독하기 등 여섯 계열로 나누어 에이전트의 행동을 분류했다.</p>
+<p>AutoSFT에서는 meta agent가 라운드를 맡고 일을 나눠 준다. executor는 훈련과 평가를 따로 실행해 meta agent의 맥락을 아낀다. 네 개의 분석 하위 에이전트는 서로 다른 관점에서 변경을 제안한다. 합성 하위 에이전트는 데이터 풀에 부족한 능력의 예제를 새로 만들고, 검증기를 통과한 것만 넣는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="978" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> meta agent, executor, 분석 및 합성 하위 에이전트로 이루어진 AutoSFT</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>단일 에이전트는 33라운드 중 모든 라운드에서 비율만 바꿨고, 라운드 9 이후 23라운드 동안 더 나은 결과를 내지 못했다. 구성 요소를 하나씩 더하자 executor는 맥락 손실을 절반으로 줄였다. 분석 하위 에이전트는 최고 IFEval을 6.5 올렸다. 합성을 더하면 최고 IFEval이 81.58로 기본(78.15)보다, 최고 IFBench가 51.95로 기본(49.02)보다 높았다. 코딩에서도 분석 하위 에이전트가 MBPP+를 3.7 올렸다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig9.webp" width="1401" height="641" loading="lazy" alt="Figure 9"></div>
+    <figcaption><b>Figure 2:</b> 합성 하위 에이전트 유무와 코딩 영역에서 라운드별 점수</figcaption>
+    <div class="src">Figure 9, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>모든 결과는 Qwen3-1.7B-Base 한 모델에서 나왔고, 설정마다 탐색을 한 번만 돌렸다. 합성은 모델이 배울 수 있는 일부 능력만 올리며, 코딩으로의 일반화는 짧은 실행 하나뿐이다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.14448/index.html">KV4-RL: Unlocking Faster Asynchronous Rollouts for RLVR with INT4 KV Cache Quantization</a><br>강화학습 답 생성의 KV 캐시를 INT4로 줄이되 일부 위치만 INT8로 지켜, 학습 질은 유지하며 생성을 빠르게 했다.</li>
+<li><a href="../2610.16352/index.html">LoongSage: A Production-Grade, High-Efficiency Agentic RL Framework for Frontier LLMs with Validated Recipes</a><br>에이전트 강화학습을 위한 가벼운 비동기 학습 프레임워크를 만든다</li>
+<li><a href="../2610.33512/index.html">Eat Your Precision: Precision Objective Mitigates Reward Hacking in Rubric-based RL</a><br>채점 기준 강화학습에 정밀도 목표를 더해, 답이 장황해지고 틀린 내용이 늘어나는 보상 해킹을 줄였다.</li>
+<li><a href="../2611.09828/index.html">Designing Effective Monitor-Based Interventions for Mitigating Reward Hacking During RL</a><br>보상 해킹 감시자를 RL에 어떻게 붙여야 효과가 있는지 실험으로 정리한다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

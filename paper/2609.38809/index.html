@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StateTree: Enhancing Long-term Dialogue Reasoning via Reinforcement Learning | personal_study</title>
+<meta name="description" content="대화 속에 트리 추적 과제를 심어 장기 기억 추론을 RL로 길렀다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>StateTree: Enhancing Long-term Dialogue Reasoning via Reinforcement Learning</h1>
+    <p class="one">대화 속에 트리 추적 과제를 심어 장기 기억 추론을 RL로 길렀다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Naen Xu,</span> <span class="author">Wanqing Cui,</span> <span class="author">Yibo Hu,</span> <span class="author">Shixin Hong,</span> <span class="author">Hengyu An,</span> <span class="author">Meiguang Jin,</span> <span class="author">Junfeng Ma,</span> <span class="author">Tianyu Du</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.38809;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>긴 대화 기록에서는 근거가 여러 세션에 흩어지고 선호도 바뀐다. 학습 데이터는 부족하고 긴 문맥 학습은 비쌌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>StateTree는 세션들에 키와 값 기록을 숨겨 이진 트리를 만든다. 모델은 기록을 찾아 시각을 비교하며 뿌리에서 잎까지 따라가야 한다. 트리 깊이를 점점 늘리며 RL로 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="412" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>10K 토큰으로 학습해 128K까지 일반화했다. LongMemEval에서 14B 모델이 59.00%로 QwenLong-L1-32B(45.20%)를 넘었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.12651/index.html">Distortion of AI Alignment Revisited: RLHF is a Decent Utilitarian Aligner</a><br>RLHF의 평균 효용 손실은 분포 불일치 탓임을 분석했다</li>
+<li><a href="../2609.32717/index.html">LLM Alignment--Utility Asymmetry under Semantic-Preserving Transformations</a><br>뜻을 보존한 입력 변환에서 유용성은 남고 안전성만 무너졌다</li>
+<li><a href="../2610.09554/index.html">Reliability of LLM Judges for Evaluating Entity Alignment</a><br>LLM 심판은 시스템의 판정 라벨이 보이면 그대로 끌려갔다</li>
+<li><a href="../2610.40998/index.html">Steering Vectors as a Training Signal in LLM Post-Training</a><br>steering vector를 추론 때가 아니라 학습 신호로 썼다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

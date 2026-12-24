@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Towards Best Practices of Activation Patching in Language Models: Metrics and Methods | personal_study</title>
+<meta name="description" content="모델 부품의 역할을 찾는 실험이 설정에 따라 다른 답을 낸다는 것을 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Towards Best Practices of Activation Patching in Language Models: Metrics and Methods</h1>
+    <p class="one">모델 부품의 역할을 찾는 실험이 설정에 따라 다른 답을 낸다는 것을 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Fred Zhang,</span> <span class="author">Neel Nanda</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2309.16042;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모델의 어느 부품이 중요한지 찾을 때 activation patching을 많이 쓴다. 입력을 망가뜨려 답을 틀리게 만든 뒤, 부품 하나의 값만 원래대로 돌려놓고 답이 돌아오는지 보는 실험이다. 그런데 입력을 망가뜨리는 방법과 점수를 재는 방법이 연구마다 달랐고, 무엇이 좋은지 정리된 적이 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 망가뜨리는 방법 두 가지를 비교했다. 하나는 단어의 임베딩에 큰 잡음을 섞는 것이다. 다른 하나는 에펠탑을 콜로세움으로 바꾸듯 비슷한 종류의 다른 단어로 바꾸는 것이다. 뒤의 것을 STR이라 한다.</p>
+<p>재는 방법도 비교했다. 정답 단어의 확률을 볼 수도 있고, 정답과 오답의 점수 차(logit 차이)를 볼 수도 있다. 여러 층을 한꺼번에 되돌리는 방식도 따로 시험했다. 대상은 GPT-2 XL의 사실 기억과 GPT-2 small의 이름 고르기 같은 과제다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1218" height="437" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 부품을 하나씩 되돌려 보며 중요한 위치를 찾는 activation patching의 과정.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>같은 과제에서도 설정에 따라 중요하다고 나오는 부품이 달랐다. 이름 고르기에서 STR과 확률을 함께 쓰면 답을 방해하는 부품 2개 중 1개만 찾았지만, logit 차이를 쓰면 2개를 다 찾았다. 여러 층을 함께 되돌리면 층별 효과를 더한 것보다 최대 1.75배 큰 값이 나와 중요도가 부풀 수 있었다. 저자들은 STR과 logit 차이를 권한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1218" height="515" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> GPT-2 XL의 같은 층을 재도 망가뜨리는 방법과 재는 방법에 따라 결과가 다르다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>6B 이하의 디코더 전용 언어 모델에서만 실험했다. 망가진 값을 정상 입력에 넣는 반대 방향의 실험은 다루지 않았다. 잡음이 모델을 평소와 다르게 만든다는 근거도 아직 잠정적이라고 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2304.14997/index.html">Towards Automated Circuit Discovery for Mechanistic Interpretability</a><br>모델에서 특정 행동을 맡은 회로를 찾는 지루한 작업을 자동으로 하게 만들었다.</li>
+<li><a href="../2309.08600/index.html">Sparse Autoencoders Find Highly Interpretable Features in Language Models</a><br>여러 뜻이 섞인 뉴런 대신 뜻이 하나인 특징을 sparse autoencoder로 찾았다.</li>
+<li><a href="../2310.01405/index.html">Representation Engineering: A Top-Down Approach to AI Transparency</a><br>뉴런이 아니라 전체 내부 상태에서 정직함 같은 개념을 읽고 조절했다.</li>
+<li><a href="../2310.06824/index.html">The Geometry of Truth: Emergent Linear Structure in Large Language Model Representations of True/False Datasets</a><br>LLM 안에서 참인 문장과 거짓인 문장이 한 방향으로 나뉘어 있음을 보였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

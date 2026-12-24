@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anchored Supervised Fine-Tuning | personal_study</title>
+<meta name="description" content="토큰 확률 가중 SFT의 표류를 KL 규제로 붙잡는 ASFT를 냈다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Anchored Supervised Fine-Tuning</h1>
+    <p class="one">토큰 확률 가중 SFT의 표류를 KL 규제로 붙잡는 ASFT를 냈다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">He Zhu,</span> <span class="author">Junyou Su,</span> <span class="author">Peng Lai,</span> <span class="author">Ren Ma,</span> <span class="author">Wenjia Zhang,</span> <span class="author">Linyi Yang,</span> <span class="author">Guanhua Chen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.23753;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>SFT는 외우기 쉽고 RL은 비싸 둘 사이의 절충이 필요했다. 토큰 확률로 SFT 손실에 가중치를 주는 DFT는 일부 과제에서 불안정했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DFT를 reward-weighted regression 틀로 분석해 분포를 붙잡아 줄 기준이 없어 점점 표류함을 밝혔다. ASFT는 여기에 가벼운 KL 규제를 더한다. DFT의 촘촘한 bound는 유지하면서 안정성을 얻는 것이 목표다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="402" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>수학 추론, 의료 지식, 코드 생성에서 SFT와 DFT를 꾸준히 앞섰고 추가 계산은 거의 없었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.21128/index.html">RL Squeezes, SFT Expands: A Comparative Study of Reasoning LLMs</a><br>RL은 틀린 경로를 압축하고 SFT는 맞는 경로를 넓힘을 보였다</li>
+<li><a href="../2509.23102/index.html">Multiplayer Nash Preference Optimization</a><br>두 명이 겨루는 Nash 정렬을 여러 명의 게임으로 넓혔다</li>
+<li><a href="../2509.23863/index.html">SPELL: Self-Play Reinforcement Learning for Evolving Long-Context Language Models</a><br>한 모델이 출제, 풀이, 채점을 맡는 긴 문맥 self-play RL을 만들었다</li>
+<li><a href="../2509.24159/index.html">RE-PO: Robust Enhanced Policy Optimization as a General Framework for LLM Alignment</a><br>라벨이 맞을 확률을 추정해 가중치를 주는 강건한 정렬 틀을 냈다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

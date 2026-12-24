@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sketch-of-Thought: Efficient LLM Reasoning with Adaptive Cognitive-Inspired Sketching | personal_study</title>
+<meta name="description" content="사람의 메모 방식에서 따온 세 가지 짧은 추론 형식을 문제마다 골라 써, CoT 토큰을 최대 84% 줄였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Sketch-of-Thought: Efficient LLM Reasoning with Adaptive Cognitive-Inspired Sketching</h1>
+    <p class="one">사람의 메모 방식에서 따온 세 가지 짧은 추론 형식을 문제마다 골라 써, CoT 토큰을 최대 84% 줄였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Simon A. Aytes et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2503.05179;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>chain-of-thought 프롬프트는 단계별로 풀게 해서 정확도를 높이지만, 중간 설명이 너무 장황해 계산이 많이 든다. 사람은 전문가일수록 모든 단계를 문장으로 쓰지 않고 기호나 짧은 메모로 생각한다. 저자들은 언어 모델도 이렇게 압축된 형식으로 추론하게 할 수 있는지 물었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Sketch-of-Thought(SoT)는 인지과학에서 착안한 세 가지 형식을 쓴다. Conceptual Chaining은 핵심 개념을 화살표로 잇는다. 예를 들어 &#x27;서울에서 쓰는 화폐는?&#x27;에 &#x27;#서울 → #한국 → 원&#x27;처럼 답한다. Chunked Symbolism은 수학 문제를 변수와 식 덩어리로 압축하고, Expert Lexicons는 분야 전문가의 약어와 기호를 쓴다.</p>
+<p>질문마다 어떤 형식이 맞는지는 가벼운 라우터 모델이 고른다. GPT-4o가 형식을 붙인 14,200개 예시로 DistilBERT를 학습했고, 고른 형식의 설명과 예시를 프롬프트에 넣어 답하게 한다. 수학, 상식, 논리, 다단계, 과학, 의료 등 18개 데이터셋과 다국어, 이미지 입력 과제로 평가했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1394" height="851" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> SoT 작동 흐름. 라우터가 질문에 맞는 형식을 고르고, 그 형식으로 짧은 추론을 만든다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen-2.5-32B에서 SoT는 정확도 82.30%로 CoT의 82.24%와 비슷하면서 출력 토큰을 74.36% 줄였다. GPT-4o에서는 84.55%로 CoT보다 0.09% 낮았고 토큰은 76% 줄었다. Claude Sonnet 3.5는 84.50% 대 85.01%로 토큰이 68% 줄었다. 저자들은 수학과 다단계 추론에서는 출력을 줄이면서 정확도가 오히려 오르기도 했다고 보고했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1395" height="1316" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 여러 모델과 과제에서 SoT와 CoT의 정확도와 토큰 사용량 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>형식마다 고정된 예시를 써서, 같은 유형 안의 미묘한 차이에 맞추는 능력이 제한될 수 있다고 저자들이 밝혔다. LLaMA-3.1과 3.2에서는 압축은 더 컸지만 정확도 차이도 최대 3%로 더 벌어졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.20122/index.html">Self-Training Elicits Concise Reasoning in Large Language Models</a><br>모델이 스스로 만든 짧은 정답 풀이로 다시 학습시켜, 정확도를 유지하며 출력 토큰을 평균 30% 줄였다.</li>
+<li><a href="../2503.04697/index.html">L1: Controlling How Long A Reasoning Model Thinks With Reinforcement Learning</a><br>프롬프트에 적은 길이만큼만 생각하도록 강화학습으로 가르쳤다.</li>
+<li><a href="../2503.16419/index.html">Stop Overthinking: A Survey on Efficient Reasoning for Large Language Models</a><br>추론 모델의 지나치게 긴 생각을 줄이는 연구들을 세 갈래로 정리한 조사 논문이다.</li>
+<li><a href="../2504.05047/index.html">Debate Only When Necessary: Adaptive Multiagent Collaboration for Efficient LLM Reasoning</a><br>첫 답의 자신감이 낮을 때만 여러 에이전트 토론을 열어, 계산을 최대 6배 줄이면서 성능을 유지했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

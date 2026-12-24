@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics | personal_study</title>
+<meta name="description" content="작은 로봇 모델을 커뮤니티 자료로 학습해 GPU 한 대로 다룰 수 있게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics</h1>
+    <p class="one">작은 로봇 모델을 커뮤니티 자료로 학습해 GPU 한 대로 다룰 수 있게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Mustafa Shukor,</span> <span class="author">Dana Aubakirova,</span> <span class="author">Francesco Capuano,</span> <span class="author">Pepijn Kooijmans,</span> <span class="author">Steven Palma,</span> <span class="author">Adil Zouitine,</span> <span class="author">Michel Aractingi,</span> <span class="author">Caroline Pascal</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.01844;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>VLA 모델은 보통 수십억 파라미터라서 학습도 실행도 비싸다. 학습 자료도 연구 기관이 만든 큰 데이터에 기댄다. 취미로 싼 로봇 팔을 쓰는 사람들이 올린 자료가 많지만, 형식이 제각각이라 잘 쓰이지 못했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SmolVLA는 작은 시각 언어 모델의 앞쪽 16개 층만 쓰고, 여기에 동작을 내는 작은 부품을 붙인다. 동작 부품은 무작위 값에서 시작해 진짜 동작 쪽으로 다듬는 흐름 맞추기(flow matching) 방식이다. 모두 합쳐 4억 5천만 파라미터이고 그중 동작 부품은 약 1억이다.</p>
+<p>학습 자료는 싼 로봇 팔 SO100 사용자들이 공개한 시연 약 23k개다. 설명이 엉성한 자료는 다른 모델로 지시문을 다시 쓰게 해 다듬었다.</p>
+<p>실행할 때는 생각과 움직임을 나눈다. 로봇이 받아 둔 동작을 하는 동안 다음 동작을 미리 계산해, 멈춰서 기다리는 시간을 줄인다(비동기 실행).</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1400" height="838" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> SmolVLA의 구조. 뒤쪽 층을 잘라 낸 시각 언어 모델에 동작 부품을 연결한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>실제 SO100 로봇의 과제 3개에서 평균 성공률은 SmolVLA가 78.3%, 훨씬 큰 π0가 61.7%, 작은 정책 ACT가 48.3%였다. 커뮤니티 자료로 미리 학습하지 않으면 51.7%로 떨어졌다. LIBERO에서는 87.3%로 π0의 86.0%와 비슷했다. 비동기로 움직이면 과제 하나를 마치는 평균 시간이 13.75초에서 9.70초로 줄었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1401" height="375" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 2:</b> 멈췄다 움직이는 방식과 비동기 방식의 비교. 성공률은 비슷하고 시간은 비동기가 짧다.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>사전 학습 자료가 로봇 한 종류뿐이고, 약 100만 개를 쓴 OpenVLA보다 훨씬 적다. 비동기로 바꾸면 빨라지는 대신 평균 성공률이 73.3%로 조금 낮아졌다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/small-vla/index.html">작은 VLA: 로봇 안에서 제시간에 움직이기</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2504.19854/index.html">NORA: A Small Open-Sourced Generalist Vision Language Action Model for Embodied Tasks</a><br>30억 파라미터짜리 작은 VLA로 실제 로봇에서 OpenVLA를 앞섰다.</li>
+<li><a href="../2505.15304/index.html">Saliency-Aware Quantized Imitation Learning for Efficient Robotic Control</a><br>로봇이 실수하면 안 되는 순간을 찾아 더 세게 학습시켜, 4비트로 줄인 모델의 성공률을 되살렸다.</li>
+<li><a href="../2506.01953/index.html">Fast-in-Slow: A Dual-System Foundation Model Unifying Fast Manipulation within Slow Reasoning</a><br>큰 모델의 마지막 몇 층을 빠른 행동 모듈로 겸용해, 생각과 빠른 움직임을 한 모델에 담았다.</li>
+<li><a href="../2506.07339/index.html">Real-Time Execution of Action Chunking Flow Policies</a><br>로봇이 움직이는 동안 다음 동작을 앞 동작에 이어지게 미리 만든다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

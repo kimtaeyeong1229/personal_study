@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAST: Efficient Action Tokenization for Vision-Language-Action Models | personal_study</title>
+<meta name="description" content="동작을 JPEG처럼 압축해 글자로 바꾸니 로봇 모델이 빠르게 배웠다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>FAST: Efficient Action Tokenization for Vision-Language-Action Models</h1>
+    <p class="one">동작을 JPEG처럼 압축해 글자로 바꾸니 로봇 모델이 빠르게 배웠다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Karl Pertsch,</span> <span class="author">Kyle Stachowicz,</span> <span class="author">Brian Ichter,</span> <span class="author">Danny Driess,</span> <span class="author">Suraj Nair,</span> <span class="author">Quan Vuong,</span> <span class="author">Oier Mees,</span> <span class="author">Chelsea Finn</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>RSS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2501.09747;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델 방식의 로봇 모델은 동작을 글자(토큰)로 바꿔 하나씩 맞힌다. 기존에는 매 순간 매 관절 값을 구간 번호로 적었다. 그런데 1초에 50번 움직이는 로봇에서는 바로 앞 값과 다음 값이 거의 같다. 모델은 앞 토큰을 베끼기만 해도 거의 맞으니 제대로 배우지 못했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>해결책은 학습 전에 동작을 압축하는 것이다. 사진을 줄이는 JPEG는 이미지를 느린 변화와 빠른 변화로 나누고 중요한 것만 남긴다. FAST도 같은 수학(이산 코사인 변환)을 로봇 동작에 쓴다. 팔의 움직임은 대체로 매끄러우니, 느린 변화 몇 개만 적어도 원래 궤적이 거의 살아난다.</p>
+<p>남은 숫자는 언어 모델이 단어를 묶을 때 쓰는 BPE로 한 번 더 줄인다. 저자들은 실제 로봇 동작 100만 개로 배운 공용 변환기 FAST+도 공개했다. 그리고 FAST를 π0 모델에 붙여 π0-FAST를 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1401" height="649" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 1:</b> FAST의 과정. 동작을 주파수로 바꾸고, 작은 값을 버리고, 남은 값을 짧은 토큰으로 묶는다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>50Hz로 셔츠를 개는 데이터에서 1초 분량의 동작이 토큰 700개에서 53개로 줄었다. 기존 방식으로는 배우지 못하던 빠르고 섬세한 작업도 배웠다. 다양한 장소에서 모은 DROID 데이터로 배운 모델은 처음 보는 환경에서 말로 지시만 해도 움직였다. 대규모 데이터에서 π0-FAST는 diffusion 방식의 π0와 비슷한 성능을 냈고 학습은 최대 5배 빨랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig6.webp" width="1401" height="550" loading="lazy" alt="Figure 6"></div>
+    <figcaption><b>Figure 2:</b> 토큰으로 바꾸는 방법별 성능 비교. 압축하는 방법이 단순한 구간 방식보다 낫다.</figcaption>
+    <div class="src">Figure 6, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig11.webp" width="787" height="695" loading="lazy" alt="Figure 11"></div>
+    <figcaption><b>Figure 3:</b> π0-FAST와 diffusion π0의 비교. 성능은 비슷하고 학습 계산량은 적다.</figcaption>
+    <div class="src">Figure 11, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>실행은 오히려 느리다. 동작 묶음 하나를 내는 데 약 750ms가 걸린다. 토큰을 30~60개 차례로 내야 하고 큰 언어 모델 전체를 쓰기 때문이다. 시험한 작업은 정지한 상태의 조작이라 성능에 문제가 없었지만, 움직임이 빠른 작업은 앞으로의 과제다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/vla-rt2-to-pi0/index.html">RT-2에서 π0까지: 로봇의 행동을 무엇으로 표현할 것인가</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2411.19650/index.html">CogACT: A Foundational Vision-Language-Action Model for Synergizing Cognition and Action in Robotic Manipulation</a><br>이해는 큰 언어 모델이, 동작은 따로 둔 전문 모듈이 맡게 해 성공률을 높였다.</li>
+<li><a href="../2412.14058/index.html">What Matters in Building Vision-Language-Action Models for Generalist Robots</a><br>로봇용 VLA를 만들 때 무엇이 중요한지 600번 넘는 실험으로 정리했다.</li>
+<li><a href="../2501.15830/index.html">SpatialVLA: Exploring Spatial Representations for Visual-Language-Action Model</a><br>화면에 깊이 정보를 더하고 동작을 공간 격자로 적어 3D 감각을 갖췄다.</li>
+<li><a href="../2502.19645/index.html">Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success</a><br>동작을 한꺼번에 내도록 고쳐, OpenVLA를 26배 빠르고 더 정확하게 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoMix: Automatically Mixing Language Models | personal_study</title>
+<meta name="description" content="작은 모델이 자기 답을 검사하게 하고 못 믿을 때만 큰 모델로 넘긴다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>AutoMix: Automatically Mixing Language Models</h1>
+    <p class="one">작은 모델이 자기 답을 검사하게 하고 못 믿을 때만 큰 모델로 넘긴다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Pranjal Aggarwal,</span> <span class="author">Aman Madaan,</span> <span class="author">Ankit Anand,</span> <span class="author">Srividya Pranavi Potharaju,</span> <span class="author">Swaroop Mishra,</span> <span class="author">Pei Zhou,</span> <span class="author">Aditya Gupta,</span> <span class="author">Dheeraj Rajagopal</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2310.12963;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>쉬운 질문까지 큰 모델에 보내면 돈이 아깝다. 어떤 질문을 넘길지 정하려면 보통 많은 데이터로 별도 분류기를 학습시켜야 한다. 게다가 API로만 쓰는 모델은 내부를 볼 수도 고칠 수도 없다. 저자들은 적은 예시와 API 호출만으로 넘길 질문을 가려내려 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>AutoMix는 세 단계로 움직인다. 작은 모델이 먼저 답한다. 같은 모델이 주어진 지문과 답을 견줘 맞는지 스스로 검사한다. 예를 들어 지문에 없는 연도를 답했다면 근거가 없다고 표시한다. 검사를 여러 번 해서 맞다고 한 비율을 믿음 점수로 쓴다.</p>
+<p>자기 검사는 자주 틀리므로 점수만 믿을 수 없다. 그래서 POMDP라는 결정 방법을 쓴다. 진짜 상태(질문 난이도)를 직접 볼 수 없고 흐릿한 신호(믿음 점수)만 있을 때, 비용과 이득을 따져 행동을 고르는 틀이다. 50개 정도의 예시로도 배울 수 있다. 큰 모델도 못 풀 질문이면 굳이 넘기지 않는 판단도 여기서 나온다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1218" height="657" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 작은 모델의 답, 자기 검사, 큰 모델로 넘길지 정하는 라우터로 이어지는 흐름.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>지문을 읽고 답하는 데이터 5개에서 작은 모델 3종과 GPT-4를 섞어 실험했다. 비용 대비 성능 이득을 나타내는 지표에서 AutoMix는 FrugalGPT와 HybridLLM보다 거의 모든 경우에 높았다. 예를 들어 Mistral-7B를 쓴 DIPLOMAT 데이터에서 156.8로, FrugalGPT 16.8과 HybridLLM 67.1을 앞섰다. 저자들은 비슷한 성능에서 비용이 50% 넘게 줄었다고 보고했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1320" height="954" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> Mistral-7B와 GPT-4를 섞었을 때 비용(가로)과 성능(세로). 위쪽에 있을수록 좋다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>답을 견줄 지문이 있는 과제를 염두에 둔 방법이다. 저자들은 지문 없이 사실이나 상식을 묻는 과제는 다루지 않는다고 밝혔다. 비용은 모델 사이의 API 가격 비율로 계산한 값이다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/model-routing/index.html">Model Routing: 이 질문을 어느 모델에게 맡길 것인가</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2305.05176/index.html">FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance</a><br>싼 모델부터 차례로 물어 비용을 최대 98% 줄이고 정확도를 지켰다.</li>
+<li><a href="../2306.02561/index.html">LLM-Blender: Ensembling Large Language Models with Pairwise Ranking and Generative Fusion</a><br>여러 모델의 답을 둘씩 비교해 고르고 합쳐서 단일 모델보다 나은 답을 만들었다.</li>
+<li><a href="../2403.12031/index.html">RouterBench: A Benchmark for Multi-LLM Routing System</a><br>질문을 어느 LLM에 보낼지 고르는 방법들을 같은 자로 재는 벤치마크다.</li>
+<li><a href="../2403.14403/index.html">Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity</a><br>질문의 난이도를 먼저 판별해 검색을 안 할지, 한 번 할지, 여러 번 할지 정한다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

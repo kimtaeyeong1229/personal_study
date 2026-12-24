@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robota-Embed: Unified VLA Embeddings for Robot In-Context Learning and Evolution | personal_study</title>
+<meta name="description" content="로봇의 지난 경험에서 지금 상황에 맞는 장면을 찾아 주는 검색기를 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Robota-Embed: Unified VLA Embeddings for Robot In-Context Learning and Evolution</h1>
+    <p class="one">로봇의 지난 경험에서 지금 상황에 맞는 장면을 찾아 주는 검색기를 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yunze Liu,</span> <span class="author">Jing Wang,</span> <span class="author">Shenrui Wu,</span> <span class="author">Wenkun He,</span> <span class="author">Guanqi Zhan,</span> <span class="author">Xianzheng Ma,</span> <span class="author">Junyu Chen,</span> <span class="author">Wenhang Ge</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.19495;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇이 새 일을 할 때 비슷한 경험을 보여 주면 도움이 된다. 그런데 비슷한 장면만 찾으면 안 된다. 그릇에 다가가는 순간과 놓고 물러나는 순간은 화면이 비슷해도 다음 할 일이 다르다. 과제, 진행 단계, 다음 동작까지 맞는 경험을 찾아야 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>요리 영상에서 지금 내 냄비 상태와 같은 순간을 찾아 그다음을 보는 것과 같다. Robota-Embed는 지시문, 화면, 로봇의 동작을 함께 벡터 하나로 만든다. 지금 상황의 벡터가 &quot;이 상황 다음에 실제로 이어진 기록&quot;의 벡터와 가까워지도록 학습한다. 사람, 시뮬레이션, 실제 로봇 자료에서 만든 1,695,684개 예시를 썼다.</p>
+<p>찾은 경험은 두 곳에 쓴다. 하나는 로봇 모델에 참고 영상이나 추가 정보로 넣는 것이다. 다른 하나는 GPT-6 Astra처럼 고치지 않는 모델 옆에 기억 창고를 두고, 시도한 결과를 쌓으며 쓰는 방법을 다듬는 것이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="632" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 지금 상황과 이어질 기록을 같은 공간의 벡터로 만드는 구조.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>8,000개 기록 가운데 정확한 장면을 첫 번째로 찾은 비율은 47.33%였다. 동작을 쓰지 않는 Gemini Embedding 2보다 22.09포인트 높다. 찾은 경험을 참고로 주자 DROID 시뮬레이션의 성공률이 47.0%에서 56.3%로 올랐다. 무작위 경험을 주면 36.0%로 오히려 떨어졌다. 기억 창고 방식은 다섯 과제에서 68%로, GPT-6 Astra만 쓸 때의 24%보다 높았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="635" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 경험 검색 성능의 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1401" height="534" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 3:</b> 찾은 경험을 참고로 줬을 때 DROID 시뮬레이션의 성공률.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>같은 경험 묶음을 찾는 비율은 81.77%인데 정확한 순간은 47.33%라, 진행 단계를 맞히는 일은 아직 어렵다. 참고 경험의 선택, 내용, 넣는 방법이 각각 얼마나 기여했는지는 나누어 보지 않았다고 저자들이 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.10846/index.html">Cross-Embodiment Robot Foundation World Models with Latent Actions</a><br>여러 로봇이 공유하는 잠재 행동 공간에서 학습한 세계 모델이 새 로봇에 더 잘 적응함을 보였다.</li>
+<li><a href="../2610.11248/index.html">SimVLA: Zero-Shot Sim-to-Real VLA Learning for Mobile Manipulation</a><br>실제 시범 없이 시뮬레이션 자료만으로 가르친 이동 로봇이 진짜 부엌에서 일하게 했다.</li>
+<li><a href="../2610.20750/index.html">Causal Analysis of Robot Foundation Models Enables Efficiency Gains</a><br>VLA에서 행동 생성을 좌우하는 좁은 층 구간을 찾아 계산량을 33% 줄였다.</li>
+<li><a href="../2610.21211/index.html">An Agentic Framework for Proactive Robots with Procedural Assistance Memory</a><br>사용자의 습관을 매일 기억해, 부탁하기 전에 알맞은 도움을 주는 로봇을 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

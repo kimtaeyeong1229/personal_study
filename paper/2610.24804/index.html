@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SARAM: Sparse Adapter Allocation with Reuse and Merging for Lifelong Robot Learning | personal_study</title>
+<meta name="description" content="작업이 늘어도 저장 공간과 실행 비용이 크게 늘지 않는 로봇 평생 학습법을 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>SARAM: Sparse Adapter Allocation with Reuse and Merging for Lifelong Robot Learning</h1>
+    <p class="one">작업이 늘어도 저장 공간과 실행 비용이 크게 늘지 않는 로봇 평생 학습법을 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">SeongJun Jeong et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.24804;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇이 작업을 하나씩 계속 배우면 앞에서 배운 것을 잊는 문제가 생긴다. 작업마다 LoRA 어댑터를 따로 두면 잊지는 않지만 저장 공간이 늘고, 실행할 때 어떤 어댑터를 쓸지 고르는 모듈까지 돌려야 해서 느려진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>새 요리를 배울 때 이미 아는 기술을 섞어 쓰고, 정말 새로운 부분만 따로 메모하는 것과 같다. SARAM은 새 작업이 오면 먼저 과거 작업의 고정된 어댑터를 선형으로 섞어 본다. 그다음 희소성 벌점으로 고른 몇 개 층에만 새 어댑터를 붙이고, 기존 어댑터와 겹치지 않도록 중복 벌점을 준다.</p>
+<p>실행할 때는 백본의 활성값으로 만든 작업 서명으로 에피소드 시작에 한 번 작업을 알아내고, 해당 업데이트를 백본에 합친다. 이 과정은 에피소드당 한 번, 약 140 ms가 든다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="1038" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> SARAM 개요. 과거 어댑터 재사용, 희소 층 선택, 중복 벌점, 실행 때 병합.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LIBERO 네 묶음(묶음마다 10개 작업)에서 최종 성공률과 AUC가 모두 가장 높았고, 작업당 디스크 저장량은 최대 4.5× 적었다. 열 작업을 배운 뒤에도 15.2 Hz, GPU 메모리 748 MB로 백본만 쓸 때와 같았다. 비교 방법 CLARE는 922 MB, 10.1 Hz, DMPEL은 829 MB, 5.0 Hz였다. 실제 UR5 일곱 작업에서 최종 성공률은 94.3으로, 순차 LoRA의 14.3보다 훨씬 높았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="798" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 배운 작업 수에 따른 GPU 메모리, 실행 속도, 저장량.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>논문에 따로 한계 절은 없다. 실험한 작업 흐름은 시뮬레이션 10개, 실제 7개로 길지 않고, 디스크 사용량은 덜 늘 뿐 여전히 늘어난다. 작업은 에피소드 시작에서만 판별한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.12936/index.html">Evo-World: A Lightweight Vision-Language-Action Model with Future Motion Prediction via Optical-Flow Supervision</a><br>미래 이미지 대신 미래 움직임을 잠재 공간에서 예측하도록 작은 VLA를 학습했다.</li>
+<li><a href="../2610.15675/index.html">Recovering Low-Bit Failures in Vision-Language-Action Policies via Quantization-Conditioned Reinforcement Learning</a><br>양자화로 작아진 VLA를 오프라인 강화학습으로 다듬어, 원래 정밀도 성능에 가깝게 되돌렸다.</li>
+<li><a href="../2610.25927/index.html">CondenseVLA: Learnable History Condensation for Efficient Multi-Frame VLA</a><br>지난 여러 프레임 정보를 몇 개의 슬롯 토큰으로 압축해 확산 VLA에 과거 기억을 넣었다.</li>
+<li><a href="../2610.25961/index.html">PaceVLA: Adaptive Temporal Action Quantization in Vision-Language-Action Models</a><br>구간마다 행동을 묶어 빠르게 할지 촘촘히 할지 골라 로봇 작업 시간을 줄였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

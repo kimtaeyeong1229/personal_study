@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing in the Loop: Drift-Aware Ultra-Low-Bit Vision-Language-Action Models | personal_study</title>
+<meta name="description" content="압축한 로봇 모델이 직접 겪은 상황으로 보정해, 숫자 2비트에서도 원본에 가까운 성공률을 냈다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>Quantizing in the Loop: Drift-Aware Ultra-Low-Bit Vision-Language-Action Models</h1>
+    <p class="one">압축한 로봇 모델이 직접 겪은 상황으로 보정해, 숫자 2비트에서도 원본에 가까운 성공률을 냈다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yanlong Chen,</span> <span class="author">Thongthornpatch Chamadol,</span> <span class="author">Yichen Guo,</span> <span class="author">Yunfei Gao,</span> <span class="author">Mohan Liu,</span> <span class="author">Addison Lin Wang,</span> <span class="author">Yawei Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.30178;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇에 VLA를 올리려면 모델을 크게 줄여야 한다. 가중치를 4비트까지 줄이는 방법은 있지만 2비트 이하로 내리면 로봇이 과제를 자주 실패한다. 언어 모델에서는 2비트도 꽤 통하는데 로봇에서는 왜 무너지는지가 문제였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="1053" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 원본은 서랍을 열지만 2비트 모델은 경로가 틀어져 실패하고, LoopQ로 고치면 다시 성공한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 원인을 둘로 봤다. 첫째, 로봇의 동작은 다음에 볼 장면을 바꾼다. 압축으로 동작이 조금 틀어지면 사람 시범에는 없던 상황에 들어가고, 거기서 오차가 더 커진다. 둘째, 압축은 가중치를 원본에 가깝게 맞추려 하지만 정작 중요한 것은 동작을 만드는 부분이 읽어 가는 정보다.</p>
+<p>LoopQ는 그래서 압축된 모델이 직접 과제를 수행하게 하고, 그때 만난 장면으로 압축을 다시 맞춘다. 그다음 압축된 숫자 자체는 고정하고, 숫자를 실제 값으로 바꿔 주는 작은 표와 배율만 학습한다. 목표는 동작 부분이 읽는 정보가 원본 모델과 같아지게 하는 것이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="665" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 압축된 모델의 실행 장면으로 보정한 뒤, 작은 표와 배율만 학습하는 과정이다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>장면을 흔든 시험 LIBERO-Plus에서 모든 선형 층을 2비트로 줄인 GR00T N1.7의 성공률은 60.4%로 원본의 61.8%에 가까웠다. 가장 좋은 기존 방법인 QTIP은 55.9%였다. π0.5를 1비트로 줄여도 LIBERO 과제의 80.0%를 성공했다. 실제 로봇 팔에서는 75번 중 58번 성공해 원본의 59번과 비슷했고, 모델 파일은 6.47GB에서 1.58GB로 줄었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1400" height="759" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 3:</b> 모든 선형 층을 2비트로 줄였을 때 LIBERO-Plus 성공률을 다른 압축 방법과 비교했다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>1비트에서는 원본(LIBERO 96.4%)과의 차이가 여전히 크고, 장면을 흔든 시험에서는 49.8%에 그쳤다. 실제 로봇 실험은 한 종류의 팔에서 세 과제를 했다. 압축된 모델로 과제를 직접 돌려 장면을 모아야 하는 수고가 든다. 이름이 같은 LoopQ라는 평가 논문이 따로 있으니 헷갈리지 않게 봐야 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.11854/index.html">Decoupled Asynchronous System for Humanoids (DASH): Latency-Agnostic Scaling of Vision-Language-Action Models for Humanoid Manipulation</a><br>느린 시각 언어 모델과 빠른 동작 모델을 따로 돌려, 모델이 커져도 로봇 제어 속도를 지켰다.</li>
+<li><a href="../2611.14969/index.html">Scaling VLA Serving Under Robotic Execution Constraints</a><br>GPU 한 장이 제때 응답하며 맡을 수 있는 로봇 수를 늘린 VLA 서버 시스템이다.</li>
+<li><a href="../2611.30534/index.html">DelayOPSD: On-Policy Self-Distillation from a Synchronous Teacher for Real-time Asynchronous Policies</a><br>로봇이 움직이는 동안 다음 행동을 계산할 때 생기는 지연을 자기 증류로 보정했다.</li>
+<li><a href="../2611.34864/index.html">RePace: Reasoning about Demonstration Speedup for Faster Vision-Language-Action Policies</a><br>시범 데이터의 구간마다 얼마나 빨리 돌릴지 LLM이 정하게 해 로봇 정책을 빠르게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

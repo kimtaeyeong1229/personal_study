@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make Code as Policy Great Again: Frontier Agents Write, Call, and Evolve Robot Tools | personal_study</title>
+<meta name="description" content="AI가 로봇용 도구를 미리 만들고, 실행할 때 골라 쓰게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>Make Code as Policy Great Again: Frontier Agents Write, Call, and Evolve Robot Tools</h1>
+    <p class="one">AI가 로봇용 도구를 미리 만들고, 실행할 때 골라 쓰게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Shijia Ge,</span> <span class="author">Alex Zhou,</span> <span class="author">Jianshu Zeng,</span> <span class="author">Yexing Wan,</span> <span class="author">Di Wu,</span> <span class="author">Zelin Zheng,</span> <span class="author">Yazhe Wang,</span> <span class="author">Zhiqi Jia</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.39018;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>범용 모델이 로봇 손끝 위치를 하나하나 정하면 느리고 토큰도 많이 든다. 반대로 전체 프로그램을 미리 짜 두면 빠르지만, 물건이 미끄러지는 것 같은 뜻밖의 일에 대처하지 못한다. 둘의 장점을 합칠 방법이 필요했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>목수는 톱과 망치를 미리 준비해 두고, 일하면서 나무 상태를 보고 무엇을 쓸지 정한다. URAI도 역할을 나눈다. 프로그래밍을 맡은 AI가 &quot;물건 집기&quot;, &quot;공 붓기&quot; 같은 도구를 코드로 만들고 시험해서 다듬는다.</p>
+<p>실행을 맡은 AI는 장면을 보고 도구 하나와 설정값을 고른다. 도구는 한 번 부르면 하나의 완결된 동작을 스스로 끝낸다. 그 결과를 보고 다음 도구를 고르거나 실패를 바로잡는다. 다섯 가지 RoboDojo 작업에서 실행 AI 네 종류로 시험했고, 실제 양팔 로봇으로 일곱 작업도 해 봤다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="816" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 도구를 만드는 AI와 골라 쓰는 AI로 역할을 나눈 전체 구조다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>네 AI의 성공률을 합치면 손끝을 직접 조종할 때 18.0%였던 것이 URAI에서는 53.0%가 됐다. 같은 도구를 쓰더라도 미리 짠 프로그램은 24%, 매번 보고 정하는 방식은 56%였다. 넷 중 셋은 시간도 1.3~1.5배 빨랐고 출력 토큰은 1.5~1.7배 적었다. 모델별로 보면 GPT-6 Astra는 16.0%에서 52.0%로, Claude Opus 5.5는 32.0%에서 60.0%로 올랐다. DeepSeek-V4-Flash는 성공률은 올랐지만 비용은 거의 그대로였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="805" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> RoboDojo 다섯 작업의 성공률, 시간, 토큰 사용량이다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="797" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 3:</b> 실제 양팔 로봇이 일곱 작업을 하는 장면이다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>시뮬레이션 다섯 작업과 실제 작업 일곱 가지를 적은 횟수로 시험했다. 실제 로봇에는 같은 로봇으로 돌린 비교 대상이 없다. 도구를 만드는 데 든 비용은 재지 않았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.31770/index.html">Robot Manipulation with GPT-6-Astra: Body Knowledge, Experience Reuse, Emergent Skills, and Sim2Real Transfer</a><br>로봇 몸의 정보와 지난 경험을 주면 같은 모델이 훨씬 빨리 일을 끝낸다.</li>
+<li><a href="../2609.34261/index.html">RoboICL: Embodied In-Context Learning with GPT-6 Astra</a><br>시범과 자기 행동을 같은 형식으로 보여 줘 로봇 점수를 크게 올렸다.</li>
+<li><a href="../2610.01939/index.html">Fewer Tokens, Better Action: GPT-6 Astra Robot Agents with 14% Higher Success Rate but 65% Fewer Tokens</a><br>로봇 기능을 코드로 묶어 쓰게 하니 더 잘하고 비용도 줄었다.</li>
+<li><a href="../2610.05025/index.html">Triggering Generalist Reasoning via Predictive Uncertainty for Dual-System VLA</a><br>로봇이 다음 동작을 확신하지 못할 때만 크고 느린 모델을 부른다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context Blindness in DPO: Mitigating Object Hallucination in MLLMs via Context-Calibrated Preference Optimization | personal_study</title>
+<meta name="description" content="DPO가 문맥을 더 활용하게 해 멀티모달 모델의 환각을 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Context Blindness in DPO: Mitigating Object Hallucination in MLLMs via Context-Calibrated Preference Optimization</h1>
+    <p class="one">DPO가 문맥을 더 활용하게 해 멀티모달 모델의 환각을 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Byungoh Ko,</span> <span class="author">Jinyoung Park,</span> <span class="author">Jongha Kim,</span> <span class="author">Jeehye Na,</span> <span class="author">Jaewon Cho,</span> <span class="author">Hyunwoo J. Kim</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ECCV 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2608.12158;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>멀티모달 LLM은 이미지에 없는 물체를 있다고 한다. 문맥을 더한 DPO가 그 문맥을 실제로 쓰는지는 불분명했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>문맥을 줄 때 선호가 얼마나 강해지는지를 CPG 지표로 쟀다. 기존 DPO는 CPG가 낮아, 선호 순서를 지키며 CPG를 직접 키우는 C2-DPO를 만들었다. 여러 벤치마크에서 효과를 확인했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="430" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>추론 능력을 해치지 않고 환각을 크게 줄였고, Qwen2-VL-Instruct-2B의 Object HalBench 환각률은 상대적으로 36% 낮아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2607.14107/index.html">Polestar: Drift-Aware Cache Calibration and Token Commitment for Efficient Inference of Diffusion LLMs</a><br>토큰 표현의 변화를 신호로 확산 LLM을 빠르게 한 Polestar</li>
+<li><a href="../2607.18254/index.html">Cross-Dialect Generalization Without Retraining: Benchmarks and Evaluation of Schema-Derived Constrained Decoding for MLIR</a><br>공식 연산 정의에서 뽑은 제약으로 작은 모델이 MLIR 코드 작성</li>
+<li><a href="../2608.17150/index.html">KnowSim: Evaluating Information Calibration in LLM Assistants with User Simulators that Learn</a><br>배우는 사용자 시뮬레이터로 LLM의 설명 눈높이를 평가했다</li>
+<li><a href="../2609.01604/index.html">Beyond Scores: Understanding LLM-as-a-Judge Mechanisms in Summarization Evaluation</a><br>LLM 심판이 요약 점수를 매기는 내부 회로를 추적</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

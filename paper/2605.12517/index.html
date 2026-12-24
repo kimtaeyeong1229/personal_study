@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bridging the Missing-Modality Gap: Improving Text-Only Calibration of Vision Language Models | personal_study</title>
+<meta name="description" content="이미지 없이 글만 받을 때 흔들리는 시각 언어 모델에, 상상한 이미지 신호를 넣어 정확도와 확신을 바로잡았다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Bridging the Missing-Modality Gap: Improving Text-Only Calibration of Vision Language Models</h1>
+    <p class="one">이미지 없이 글만 받을 때 흔들리는 시각 언어 모델에, 상상한 이미지 신호를 넣어 정확도와 확신을 바로잡았다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Mingyeong Kim,</span> <span class="author">Jungwon Choi,</span> <span class="author">Chaeyun Jang,</span> <span class="author">Juho Lee</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.12517;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>시각 언어 모델(VLM)은 이미지와 글을 함께 다루도록 학습하지만, 실제로는 글만 받는 일도 많다. 저자들은 이때 정확도가 떨어질 뿐 아니라 틀린 답에도 지나치게 확신한다는 점을 찾았다. 같은 언어 모델에서 출발한 Vicuna는 객관식 시험에서 53.87%를 맞혔는데 LLaVA는 글만 받으면 39.77%였다. 그림 내용을 글로 자세히 풀어 줘도 과신은 사라지지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>관찰에서 실마리를 얻었다. 글만 있는 문제에 생성한 이미지를 붙여 주면 정확도와 확신이 일부 회복된다. 모델에 필요한 것은 정보 자체보다 이미지가 들어올 자리에 들어오는 신호라는 뜻이다. 하지만 매번 이미지를 그리면 느리다.</p>
+<p>LIM(Latent Imagination Module)은 그림을 그리는 대신 이미지가 모델 안에서 바뀌었을 숫자 벡터를 글에서 바로 예측한다. 글을 보고 필요한 부분을 골라 읽는 교차 어텐션으로 된 작은 모듈이다. 만든 벡터를 이미지 자리에 넣고, 원래 VLM은 고정한 채 LIM만 2,000개 예시로 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1222" height="765" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 위는 이미지와 글을 함께 받는 보통의 VLM, 아래는 글에서 예측한 벡터를 이미지 자리에 넣는 LIM 방식이다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>학습에 쓴 것과 같은 종류의 시험(MMLU+ARC)에서 LLaVA-1.5-7B의 정확도가 39.77%에서 62.23%로 올랐다. 확신과 실제 정답률의 차이를 재는 ECE는 0.4202에서 0.0374로 줄었다. 처음 보는 여덟 개 글 과제 평균에서도 정확도는 48.81%에서 66.00%로, ECE는 0.3838에서 0.1251로 좋아졌다. 이미지를 직접 생성해 붙이는 방법은 문제당 2.52초인데 LIM은 0.205초였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1218" height="541" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> 학습한 시험과 처음 보는 여덟 과제에서 잰 정확도(ACC)와 확신 오차(ECE). ECE는 낮을수록 좋다.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>주요 실험은 LLaVA-1.5-7B 한 모델에서 했다. 글만 받는 질문을 별도 언어 모델로 보내는 방법도 있는데, 저자들은 모델 하나로 단순하게 유지하는 쪽을 택했다고 설명한다. SST-2처럼 이미 잘하던 과제에서는 이득이 없었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.03417/index.html">Parallel Test-Time Scaling with Multi-Sequence Verifiers</a><br>여러 풀이를 따로따로가 아니라 한꺼번에 견주어 보며 맞는 답을 고른다.</li>
+<li><a href="../2603.17145/index.html">REAL: Regression-Aware Reinforcement Learning for LLM-as-a-Judge</a><br>채점 모델이 정답에서 얼마나 벗어났는지를 보상으로 줘, 점수가 사람 평가와 더 잘 맞게 했다.</li>
+<li><a href="../2605.23362/index.html">Instance-Optimal Estimation with Multiple LLM Judges on a Budget</a><br>예산이 정해져 있을 때 어떤 채점 모델에게 어떤 문제를 몇 번 물을지 정하는 최적에 가까운 방법을 증명했다.</li>
+<li><a href="../2606.26429/index.html">DualEval: Joint Model-Item Calibration for Unified LLM Evaluation</a><br>정답이 있는 시험과 사람 선호 대결을 한 눈금에 합쳐, 모델 순위와 문제 품질을 함께 추정했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EfficientVLA: Training-Free Acceleration and Compression for Vision-Language-Action Models | personal_study</title>
+<meta name="description" content="학습 없이 층, 사진 조각, 반복 계산을 한꺼번에 줄여 VLA를 빠르게 한다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>EfficientVLA: Training-Free Acceleration and Compression for Vision-Language-Action Models</h1>
+    <p class="one">학습 없이 층, 사진 조각, 반복 계산을 한꺼번에 줄여 VLA를 빠르게 한다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yantai Yang,</span> <span class="author">Yuhao Wang,</span> <span class="author">Zichen Wen,</span> <span class="author">Luo Zhongwei,</span> <span class="author">Chang Zou,</span> <span class="author">Zhipeng Zhang,</span> <span class="author">Chuan Wen,</span> <span class="author">Linfeng Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.10100;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>디퓨전 방식의 VLA는 세 부분이 차례로 돈다. 사진을 읽고, 큰 언어 모델이 생각하고, 동작 부품이 여러 번 다듬어 답을 낸다. 지금까지는 이 가운데 하나만 줄이는 방법이 많았다. 사진 조각만 줄이면 어느 순간부터는 메모리에서 층을 불러오는 시간이 남아 더 빨라지지 않는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>EfficientVLA는 세 군데를 함께 줄인다. 첫째, 언어 모델에서 앞뒤 결과가 거의 같은 층은 하는 일이 적다고 보고 뺀다.</p>
+<p>둘째, 사진 조각을 256개에서 56개로 줄인다. 과제와 관련이 큰 조각을 먼저 남기고, 서로 다른 정보를 담은 조각을 조금 더해 장면 전체를 놓치지 않게 한다.</p>
+<p>셋째, 동작을 다듬는 10단계에서는 이웃한 단계의 중간 결과가 거의 같다. 그래서 몇 단계마다 한 번만 새로 계산하고 나머지는 저장해 둔 값을 쓴다. 세 가지 모두 다시 학습할 필요가 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1221" height="561" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 세 부분을 함께 줄이는 전체 구조. 층 빼기, 사진 조각 고르기, 중간 결과 다시 쓰기로 이뤄진다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>CogACT 모델에 적용해 SIMPLER 시뮬레이션에서 시험했다. 1.93배 빨라지고 계산량은 원래의 28.9%가 됐다. 평균 성공률은 74.8%에서 74.2%로 0.6%포인트만 낮아졌다. 언어 부분은 134.5 ms에서 58.9 ms로, 동작 부분은 51.5 ms에서 26.2 ms로 줄었다. 사진 조각만 줄이면 1.25배에 그쳤다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1218" height="577" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> SIMPLER에서의 성공률, 계산량, 속도. 남긴 층과 조각 수를 바꾼 네 설정을 비교한다.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>CogACT 한 종류로만 시험했고 실험은 시뮬레이션이다. 추가 학습을 하는 방법만큼 많이 줄이지는 못할 수 있다. 저장한 값을 다시 쓰는 간격이 고정돼 있어, 길게 잡으면 빨라지는 대신 동작이 부정확해질 수 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.07339/index.html">Real-Time Execution of Action Chunking Flow Policies</a><br>로봇이 움직이는 동안 다음 동작을 앞 동작에 이어지게 미리 만든다.</li>
+<li><a href="../2506.07530/index.html">BitVLA: 1-bit Vision-Language-Action Models for Robotics Manipulation</a><br>숫자를 -1, 0, 1 세 가지로만 저장해 로봇 모델을 1.4 GB로 줄였다.</li>
+<li><a href="../2506.12723/index.html">SP-VLA: A Joint Model Scheduling and Token Pruning Approach for VLA Model Acceleration</a><br>빠르게 이동할 때는 가벼운 계산으로, 집을 때는 큰 모델로 움직인다.</li>
+<li><a href="../2506.13725/index.html">CEED-VLA: Consistency Vision-Language-Action Model with Early-Exit Decoding</a><br>한꺼번에 동작을 추측하도록 학습시키고, 덜 끝나도 일찍 멈춘다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

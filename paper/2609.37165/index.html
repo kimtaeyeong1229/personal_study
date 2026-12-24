@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disentangling Spurious Correlations in Vision-Language-Action Models via Predicting Domain-Invariant Latent Lookahead | personal_study</title>
+<meta name="description" content="로봇이 배경이나 카메라 각도 같은 겉모습에 기대지 않도록, 겉모습을 뺀 미래를 맞히게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Disentangling Spurious Correlations in Vision-Language-Action Models via Predicting Domain-Invariant Latent Lookahead</h1>
+    <p class="one">로봇이 배경이나 카메라 각도 같은 겉모습에 기대지 않도록, 겉모습을 뺀 미래를 맞히게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Junghyun Kim,</span> <span class="author">Ngseo Kim,</span> <span class="author">ChungWoo Lee,</span> <span class="author">Seoyeon Lee,</span> <span class="author">Woo-Jeong Baek,</span> <span class="author">Adam Zhou,</span> <span class="author">Chip Huyen,</span> <span class="author">Jun-Ki Lee</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CoRL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.37165;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>학습 자료에서 빨간 컵 과제를 늘 같은 각도로 찍었다면, 로봇은 컵이 아니라 각도를 보고 행동을 정할 수 있다. 이것을 지름길 학습이라고 한다. 각도나 조명이 바뀌면 바로 실패한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1218" height="374" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 지름길 학습. 과제와 각도가 함께 다니면 로봇이 각도를 보고 행동을 고른다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>같은 연극을 무대 장치만 바꿔 여러 번 보여 주면 줄거리에 집중하게 된다. DILL은 같은 시범의 배경, 각도, 카메라 설정, 화질을 바꾼 영상을 만든다. 그리고 &quot;무슨 일을 하고 있는가&quot;와 &quot;겉모습이 어떤가&quot;를 서로 다른 벡터로 나누는 인코더를 학습한다.</p>
+<p>그다음 로봇 모델을 가르칠 때, 겉모습이 빠진 &quot;몇 걸음 뒤의 일&quot; 벡터를 맞히게 한다. 지금 화면을 나타내는 벡터에서도 겉모습 정보를 덜어 낸다. 동작은 이 두 벡터를 보고 정한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1220" height="770" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> DILL의 구조. 하는 일과 겉모습을 나누고, 겉모습을 뺀 미래를 맞힌다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>과제와 카메라 각도의 짝을 일부러 바꾼 시험에서 바탕 모델은 한 번도 지시를 따르지 못했다. 대신 0.73의 비율로 각도에 맞는 엉뚱한 과제를 했다. DILL은 성공률이 0.58이 되고 엉뚱한 과제는 0.05로 줄었다. 겉모습을 바꾼 LIBERO-Plus에서는 평균 69.1%로, 가장 좋은 비교 모델 OpenVLA-OFT보다 11.4포인트 높았다. 실제 로봇에서 화면을 흔들었을 때도 48.3%에서 83.8%로 올랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1227" height="651" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 3:</b> 겉모습을 바꾼 LIBERO-Plus의 성공률.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>눈에 보이는 겉모습의 지름길만 막는다. 물건의 처음 위치, 지시문의 말투, 시범을 보인 사람의 버릇 같은 지름길은 다루지 않는다고 저자들이 밝혔다. 바꾸지 않은 원래 LIBERO에서는 OpenVLA-OFT와 UniVLA가 더 높았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.18259/index.html">M2Tok: Multi-head Multi-codebook Discrete Action Tokenization for Vision-Language-Action Models</a><br>여러 헤드와 코드북으로 행동을 토큰화해 재구성 오차를 줄인 M2Tok을 제안했다.</li>
+<li><a href="../2609.25558/index.html">HABILIS Brain 0: Geometry-Change Supervision for Vision-Language-Action and Residual Flow Recovery</a><br>지금 모습이 아니라 잠시 뒤 공간이 어떻게 달라질지를 맞히게 해서 로봇 모델을 가르쳤다.</li>
+<li><a href="../2610.00575/index.html">Token-World: World Modeling in Vision-Language Model Token Space for Robot Manipulation</a><br>로봇 모델이 연습할 가상 세계를 그림이 아니라 모델이 읽는 숫자 토큰으로 직접 예측했다.</li>
+<li><a href="../2610.10846/index.html">Cross-Embodiment Robot Foundation World Models with Latent Actions</a><br>여러 로봇이 공유하는 잠재 행동 공간에서 학습한 세계 모델이 새 로봇에 더 잘 적응함을 보였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartThinker: Progressive Chain-of-Thought Length Calibration for Efficient Large Language Model Reasoning | personal_study</title>
+<meta name="description" content="난이도에 맞춰 추론 길이를 점점 조절하는 SmartThinker">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>SmartThinker: Progressive Chain-of-Thought Length Calibration for Efficient Large Language Model Reasoning</h1>
+    <p class="one">난이도에 맞춰 추론 길이를 점점 조절하는 SmartThinker</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chenzhi Hu,</span> <span class="author">Qinzhe Hu,</span> <span class="author">Yuhang Xu,</span> <span class="author">Junyi Chen,</span> <span class="author">Ruijie Wang,</span> <span class="author">Shengzhong Liu,</span> <span class="author">Jianxin Li,</span> <span class="author">Fan Wu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.08000;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론 모델의 긴 사고 과정에는 군더더기가 많다. GRPO로 길이를 줄이던 기존 방법은 보상이 고정돼 너무 압축하고 정확도를 잃었다. 문제 난이도와 답 길이 분포를 반영하지 못했기 때문이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>학습 중에 정확도가 가장 높은 길이를 추정해 지나치게 긴 답을 그쪽으로 유도한다. 또 맞는 추론이 부당하게 감점되지 않도록 길이 보상의 세기를 바꾼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="735" height="606" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>평균 길이를 최대 52.5% 줄이면서 정확도를 높였고, AIME25 같은 벤치마크에서 정확도가 최대 16.6% 올랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.05881/index.html">Confidence Before Answering: A Paradigm Shift for Efficient LLM Uncertainty Estimation</a><br>답하기 전에 확신도를 먼저 말하게 하는 강화학습 CoCA</li>
+<li><a href="../2603.06616/index.html">RACER: Risk-Aware Calibrated Efficient Routing for Large Language Models</a><br>위험을 통제하며 모델 여러 개를 골라 쓰는 라우팅 RACER</li>
+<li><a href="../2603.08145/index.html">DARC: Disagreement-Aware Alignment via Risk-Constrained Decoding</a><br>사람들의 의견 차이를 위험으로 보고 답을 다시 고르는 DARC</li>
+<li><a href="../2603.10351/index.html">Mitigating Translationese Bias in Multilingual LLM-as-a-Judge via Disentangled Information Bottleneck</a><br>기계번역 투의 글을 편드는 다국어 LLM 심판의 편향을 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

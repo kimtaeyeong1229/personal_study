@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robots That Ask For Help: Uncertainty Alignment for Large Language Model Planners | personal_study</title>
+<meta name="description" content="LLM 로봇이 확신이 없을 때만 사람에게 묻도록 통계적으로 기준을 정한다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Robots That Ask For Help: Uncertainty Alignment for Large Language Model Planners</h1>
+    <p class="one">LLM 로봇이 확신이 없을 때만 사람에게 묻도록 통계적으로 기준을 정한다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Allen Z. Ren,</span> <span class="author">Anushri Dixit,</span> <span class="author">Alexandra Bodrova,</span> <span class="author">Sumeet Singh,</span> <span class="author">Stephen Tu,</span> <span class="author">Noah Brown,</span> <span class="author">Peng Xu,</span> <span class="author">Leila Takayama</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CoRL 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2307.01928;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>“그릇을 전자레인지에 넣어 줘”라고 했는데 금속 그릇과 플라스틱 그릇이 있으면, 로봇은 물어봐야 한다. 하지만 LLM은 틀린 답도 자신 있게 내놓는다. 매번 물으면 귀찮고 안 물으면 위험하므로, 언제 물어야 하는지 정하는 기준이 필요하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>먼저 LLM에게 가능한 다음 행동을 객관식 보기로 만들게 한다. 그리고 각 보기를 고를 확률을 읽는다. 앞의 예에서는 ‘플라스틱 그릇 넣기’ 0.44, ‘금속 그릇 넣기’ 0.41처럼 비슷한 값이 나온다.</p>
+<p>이 확률은 그대로 믿기 어렵다. 그래서 conformal prediction이라는 통계 방법을 쓴다. 정답을 아는 연습 문제들로 문턱값을 정해, 문턱을 넘는 보기만 남긴 집합에 정답이 들어 있을 확률이 원하는 수준(예: 0.85) 이상이 되게 한다. 집합에 보기가 하나만 남으면 바로 실행하고, 둘 이상이면 사람에게 묻는다. LLM은 다시 학습하지 않는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1257" height="858" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 전자레인지 예시. 문턱값 0.21을 넘은 행동이 둘이라 로봇이 어느 그릇인지 묻는다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>시뮬레이션에서 목표 성공률 0.85를 꾸준히 맞췄고, 기준 방법보다 사람의 도움을 10~24% 줄였다. 실제 주방의 이동 로봇 실험에서는 계획 성공률을 0.87로 맞췄을 때 도움 요청 비율이 KnowNo 0.67, 확률을 차례로 더해 집합을 만드는 Simple Set 0.81이었다. 전혀 묻지 않으면 계획 성공률은 0.62였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="823" height="569" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 성공률과 도움 요청 비율의 관계. 같은 성공률에서 KnowNo가 사람을 덜 부른다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>보장이 성립하려면 물체 정보가 글로 정확히 주어지고 저수준 동작이 성공해야 한다. 카메라 인식 오류는 계산에 넣지 않았다. 사람이 물음에 올바르게 답한다는 가정도 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2306.10376/index.html">CLARA: Classifying and Disambiguating User Commands for Reliable Interactive Robotic Agents</a><br>로봇이 받은 명령이 분명한지, 애매한지, 불가능한지 가려내고 애매하면 되묻게 했다.</li>
+<li><a href="../2306.17582/index.html">ChatGPT for Robotics: Design Principles and Model Abilities</a><br>ChatGPT에 로봇 함수 목록을 주고 대화로 코드를 쓰게 하는 요령을 정리했다.</li>
+<li><a href="../2307.05973/index.html">VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models</a><br>LLM이 쓴 코드로 3D 가치 지도를 그려 학습 데이터 없이 로봇 팔을 움직인다.</li>
+<li><a href="../2307.06135/index.html">SayPlan: Grounding Large Language Models using 3D Scene Graphs for Scalable Robot Task Planning</a><br>건물 전체를 층, 방, 물건의 그래프로 접어 두고 LLM이 필요한 방만 펼쳐 계획한다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

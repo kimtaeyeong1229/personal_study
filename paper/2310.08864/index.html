@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open X-Embodiment: Robotic Learning Datasets and RT-X Models | personal_study</title>
+<meta name="description" content="로봇 22종의 데이터를 한데 모으니 서로의 경험이 도움이 됐다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Open X-Embodiment: Robotic Learning Datasets and RT-X Models</h1>
+    <p class="one">로봇 22종의 데이터를 한데 모으니 서로의 경험이 도움이 됐다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Embodiment Collaboration,</span> <span class="author">Abby O&#x27;Neill,</span> <span class="author">Abdul Rehman,</span> <span class="author">Abhinav Gupta,</span> <span class="author">Abhiram Maddukuri,</span> <span class="author">Abhishek Gupta,</span> <span class="author">Abhishek Padalkar,</span> <span class="author">Abraham Lee</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2310.08864;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어나 그림 모델은 큰 데이터로 범용 모델을 만든 뒤 필요한 곳에 맞춰 쓴다. 로봇은 달랐다. 로봇마다, 작업마다, 심지어 환경마다 모델을 따로 가르쳤다. 연구실 하나가 모은 데이터는 너무 좁고 작기 때문이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 21개 기관이 힘을 합쳐 데이터를 한 형식으로 맞췄다. 이렇게 만든 Open X-Embodiment 데이터에는 로봇 22종과 527가지 기술이 들어 있다. 핵심 질문은 &quot;다른 로봇의 경험이 우리 로봇에 도움이 되나&quot;이다.</p>
+<p>답을 찾으려고 이미 있던 두 모델 RT-1과 RT-2를 섞인 데이터로 다시 학습해 RT-1-X와 RT-2-X라고 이름 붙였다. 입력은 카메라 화면과 말로 된 지시, 출력은 로봇 손끝의 움직임이다. 로봇마다 다른 동작을 7개 숫자로 된 공통 형식에 대략 맞췄다. 실험에는 9종 로봇 팔의 데이터를 썼고, 로봇 6대로 3600번 평가했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="506" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> Open X-Embodiment 데이터의 개요. 여러 로봇과 환경, 작업을 한데 모았다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="417" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> RT-1-X와 RT-2-X의 구조. 둘 다 화면과 지시를 받아 손끝 동작을 내놓는다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>데이터가 적은 연구실에서는 RT-1-X의 평균 성공률이 원래 그곳에서 쓰던 방법이나 RT-1보다 50% 높았다. 데이터가 많은 곳에서는 작은 RT-1-X가 오히려 부족했고 큰 RT-2-X가 필요했다. 다른 로봇의 데이터에만 있던 기술을 Google 로봇에게 시켰을 때 RT-2-X는 75.8%, RT-2는 27.3% 성공해 약 3배 차이가 났다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1401" height="370" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 3:</b> 데이터가 적은 연구실들에서의 비교. RT-1-X가 원래 방법과 RT-1보다 평균적으로 높다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>감각이나 구동 방식이 크게 다른 로봇은 다루지 않았다. 완전히 새로운 로봇에 바로 통하는지도 확인하지 않았고, 언제 도움이 되고 언제 안 되는지 판단하는 기준도 아직 없다고 저자들은 밝혔다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/vla-rt2-to-pi0/index.html">RT-2에서 π0까지: 로봇의 행동을 무엇으로 표현할 것인가</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2307.15818/index.html">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control</a><br>로봇 동작을 글자처럼 다뤄, 웹에서 배운 지식을 로봇 제어로 옮겼다.</li>
+<li><a href="../2308.12952/index.html">BridgeData V2: A Dataset for Robot Learning at Scale</a><br>싼 로봇 팔로 24개 환경에서 6만 개 동작을 모아 공개했다.</li>
+<li><a href="../2403.03954/index.html">3D Diffusion Policy: Generalizable Visuomotor Policy Learning via Simple 3D Representations</a><br>카메라 사진 대신 3D 점 구름을 써서 시범 10개로도 로봇이 일을 배우게 했다.</li>
+<li><a href="../2403.12945/index.html">DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset</a><br>연구실 밖 564개 장면에서 7만 6천 개의 로봇 시범을 모았다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

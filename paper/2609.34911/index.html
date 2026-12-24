@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don&#x27;t Throw Away the Tail: Action Upcycling for Policy Acceleration | personal_study</title>
+<meta name="description" content="버리던 행동 묶음의 뒷부분을 움직임이 매끄러울 때 계속 실행해 정책 호출 수를 줄였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>Don&#x27;t Throw Away the Tail: Action Upcycling for Policy Acceleration</h1>
+    <p class="one">버리던 행동 묶음의 뒷부분을 움직임이 매끄러울 때 계속 실행해 정책 호출 수를 줄였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Taesung Kwon et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.34911;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>많은 로봇 정책은 한 번에 여러 단계의 행동 묶음(chunk)을 예측하고 앞부분만 실행한 뒤 나머지는 버린다. 그리고 다시 모델을 불러 새 묶음을 만든다. 모델 호출은 시간이 오래 걸리는데, 버린 뒷부분이 정말 쓸모없는지는 따져 보지 않았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1222" height="824" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 버린 행동과 다시 계획한 행동 비교. 움직임이 매끄러울 때 둘이 거의 같다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>내비게이션이 경로를 다시 계산해도 곧은 길에서는 거의 같은 길을 알려 주는 것과 비슷하다. 저자들은 버린 행동과 다시 계획한 행동의 상관이 네 정책에서 0.89~0.98로 높다는 것을 확인했다. 특히 속도가 매끄럽게 변하는 구간에서 그랬다.</p>
+<p>Action Upcycling은 버리던 뒷부분을 속도가 크게 흔들리기 전까지 계속 실행하고, 흔들림이 보이면 그때 모델을 다시 부른다. 추가 학습도, 모델 내부 접근도, 추가 샘플도 필요 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1222" height="939" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> Action Upcycling 개요. 속도가 흔들리기 전까지 뒷부분을 이어서 실행한다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>SmolVLA, π0.5, GR00T N1.7, FastWAM 네 정책과 LIBERO, LIBERO-Plus, RoboTwin 2.0에서 성공률을 잃지 않고 정책 호출을 1.2~1.7× 줄였다. π0.5는 LIBERO에서 96.9에서 97.9, LIBERO-Plus에서 83.7에서 86.5로 성공률이 오히려 올랐다. 실제 YAM 팔에서는 π0.5의 성공이 80번 중 72번에서 77번으로 늘고, 에피소드당 호출은 48.3에서 34.0, 시간은 24.9초에서 21.5초로 줄었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1218" height="593" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 3:</b> 네 정책, 세 벤치마크에서 성공률과 에피소드당 호출 수.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>논문에 따로 한계 절은 없다. 호출 한 번의 지연 시간 자체는 그대로이고, 판단 기준값은 미리 모은 행동 묶음으로 정해야 한다. 실제 로봇은 작업마다 10번씩만 시험했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.07999/index.html">Efficient Skill Grounding via Code Refactoring with Small Language Models</a><br>로봇이 바뀌면 기술 코드를 새로 쓰지 않고 실행 부분만 고쳐, 작은 언어 모델로도 적응하게 했다.</li>
+<li><a href="../2606.31382/index.html">Revisiting Parameter Redundancy in Vision-Language-Action Models: Insights from VLM-to-VLA Adaptation</a><br>VLA 가지치기는 미세 조정 없이 평가해야 정말 쓸모없는 파라미터를 가려낼 수 있음을 보였다.</li>
+<li><a href="../2609.36416/index.html">FineART: Fine-Grained Annotated Robotic Trajectory Dataset and Vision-Language-Action Model for Bimanual Manipulation</a><br>하위 작업 설명을 촘촘히 단 양팔 로봇 데이터와, 이를 배우는 VLA를 공개했다.</li>
+<li><a href="../2610.00317/index.html">DriftOPD: Sequence-Level Reverse-KL Distillation for One-Step VLA Policies</a><br>교사 모델 없이 시범 데이터만으로, 한 번에 행동을 만드는 VLA를 학습했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On Feature Learning in Structured State Space Models | personal_study</title>
+<meta name="description" content="SSM이 아주 넓어져도 특징을 배우게 하는 초기화와 학습률 규칙을 찾았다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>On Feature Learning in Structured State Space Models</h1>
+    <p class="one">SSM이 아주 넓어져도 특징을 배우게 하는 초기화와 학습률 규칙을 찾았다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Leena Chennuru Vankadara et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">NeurIPS 2024;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Mamba 같은 state space model의 너비를 무한히 키울 때, 기존의 Maximal Update Parameterization은 특징 학습을 보장하지 못한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SSM은 Tensor Program 형태로 쓸 수 없고 spectral scaling 조건도 같은 뜻을 갖지 않음을 보였다. 신호가 앞뒤로 전달되는 크기를 분석해 알맞은 scaling을 정했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="501" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>제안한 scaling은 안정성과 일반화가 좋아지고, 작은 모델에서 찾은 설정값을 큰 모델에 옮겨 쓸 수 있었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../neurips-2024-971f1e59/index.html">QT-ViT: Improving Linear Attention in ViT with Quadratic Taylor Expansion</a><br>softmax를 2차로 근사해 빠르면서 정확한 ViT attention을 만들었다</li>
+<li><a href="../neurips-2024-98bf3b85/index.html">Toward Efficient Inference for Mixture of Experts</a><br>MoE 추론의 병목을 분석해 처리량과 메모리를 개선했다</li>
+<li><a href="../neurips-2024-a1f12d8d/index.html">Once Read is Enough: Domain-specific Pretraining-free Language Models with Cluster-guided Sparse Experts for Long-tail Domain Knowledge</a><br>드문 전문 지식을 전담 expert에 맡겨 분야별 pretraining을 없앴다</li>
+<li><a href="../neurips-2024-d298cf34/index.html">$\textit{Read-ME}$: Refactorizing LLMs as Router-Decoupled Mixture of Experts with System Co-Design</a><br>dense LLM을 router가 따로 떨어진 작은 MoE로 바꿨다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

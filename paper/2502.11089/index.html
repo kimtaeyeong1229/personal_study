@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention | personal_study</title>
+<meta name="description" content="긴 글에서 볼 곳만 골라 보는 attention을 처음부터 학습시켜 빠르게 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention</h1>
+    <p class="one">긴 글에서 볼 곳만 골라 보는 attention을 처음부터 학습시켜 빠르게 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jingyang Yuan,</span> <span class="author">Huazuo Gao,</span> <span class="author">Damai Dai,</span> <span class="author">Junyu Luo,</span> <span class="author">Liang Zhao,</span> <span class="author">Zhengyan Zhang,</span> <span class="author">Zhenda Xie,</span> <span class="author">Y. X. Wei</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.11089;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>attention은 모든 단어를 서로 비교해서 글이 길어지면 시간이 크게 는다. 일부만 보는 sparse attention이 여럿 나왔지만, 이론만큼 빨라지지 않는 것이 많았다. 드문드문 흩어진 메모리를 읽느라 GPU를 잘 못 쓰기 때문이다. 다 배운 모델에만 적용할 수 있어 학습 비용을 못 줄이는 것도 많았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>NSA는 두꺼운 책을 읽는 방법과 닮았다. 전체는 요약본으로 훑고, 중요한 쪽만 펴서 자세히 읽고, 방금 읽은 몇 쪽은 그대로 기억한다. 세 갈래가 각각 압축, 선택, 최근 창을 맡고, 모델이 갈래마다 비중을 정해 합친다.</p>
+<p>압축은 32토큰 묶음을 벡터 하나로 줄인다. 선택은 이 요약 점수로 중요한 덩어리 16개를 골라 원래 토큰을 본다. 흩어진 단어가 아니라 붙어 있는 덩어리를 읽으므로 GPU에 잘 맞는다. 27B 파라미터 MoE 모델에 넣어 사전학습부터 이 방식으로 했고, 모든 단어를 보는 Full Attention 모델과 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1395" height="687" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 압축, 선택, 최근 창의 세 갈래로 나눠 보는 NSA의 구조.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>일반 시험 점수는 Full Attention과 비슷했다. 긴 글 시험 LongBench의 평균은 0.469로 0.437보다 높았다. 수학 문제 AIME를 8천 토큰 안에 풀게 했을 때는 0.121 대 0.046이었다. 64k 길이에서 학습의 순방향 계산은 9.0배, 역방향 계산은 6.0배 빨라졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1395" height="828" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 왼쪽은 평가 점수, 오른쪽은 64k 길이에서의 속도 향상.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1392" height="496" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 3:</b> 긴 글 시험 LongBench 점수. 다른 sparse attention 방법도 함께 비교했다.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>글을 쓸 때의 11.6배 속도 향상은 읽어야 할 메모리 양으로 계산한 기대치다. 속도는 저자들이 만든 구현끼리 비교했다. 모델 크기와 구조가 한 가지인 실험이 중심이어서 다른 모델에서도 같을지는 따로 확인해야 한다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/linear-attention/index.html">Attention의 비용을 줄이는 두 길: Mamba와 Linear Attention, 그리고 Sparse Attention</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2501.11873/index.html">Demons in the Detail: On Implementing Load Balancing Loss for Training Specialized Mixture-of-Expert Models</a><br>MoE 부하 균형 손실을 작은 배치가 아닌 전체 배치 기준으로 계산해 성능과 전문가 분화를 함께 높였다.</li>
+<li><a href="../2502.02732/index.html">Peri-LN: Revisiting Normalization Layer in the Transformer Architecture</a><br>부분 층의 입력과 출력 양쪽을 정규화하는 Peri-LN이 Pre-LN보다 안정적이고 성능도 높음을 보였다.</li>
+<li><a href="../2502.16982/index.html">Muon is Scalable for LLM Training</a><br>새 최적화 방법 Muon을 큰 모델에 맞게 고쳐 학습 계산을 절반쯤으로 줄였다</li>
+<li><a href="../2505.06708/index.html">Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free</a><br>주의 출력 뒤에 헤드별 시그모이드 게이트 하나를 붙여 성능과 안정성을 높이고 attention sink를 없앴다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

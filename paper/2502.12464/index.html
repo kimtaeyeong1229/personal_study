@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeRoute: Adaptive Model Selection for Efficient and Accurate Safety Guardrails in Large Language Models | personal_study</title>
+<meta name="description" content="어려운 입력만 큰 안전 가드 모델로 보내는 라우터로, 작은 모델의 속도와 큰 모델의 정확도를 함께 노렸다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>SafeRoute: Adaptive Model Selection for Efficient and Accurate Safety Guardrails in Large Language Models</h1>
+    <p class="one">어려운 입력만 큰 안전 가드 모델로 보내는 라우터로, 작은 모델의 속도와 큰 모델의 정확도를 함께 노렸다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Seanie Lee et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>Findings of ACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.12464;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 서비스는 해로운 요청과 답을 막기 위해 safety guard 모델을 쓴다. 큰 가드 모델은 정확하지만 비싸고, 작은 증류 모델은 빠르지만 어려운 예에서 틀린다. 저자들이 WildGuardMix로 확인해 보니, 대부분의 입력은 작은 모델로 충분하고 큰 모델이 필요한 경우는 일부뿐이었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>먼저 이상적 조합(Oracle)을 계산했다. 큰 모델은 맞고 작은 모델은 틀리는 예에만 큰 모델을 쓰면, 큰 모델을 5.27%의 예에만 쓰고도 F1이 0.8148로 작은 모델(0.6703)과 큰 모델(0.7085)보다 높았다.</p>
+<p>SafeRoute는 이 Oracle을 흉내 내는 이진 분류기다. 학습 데이터의 각 예에 &#x27;작은 모델은 틀리고 큰 모델은 맞으면 어려움, 아니면 쉬움&#x27;이라는 표를 붙이고, 작은 모델(Llama-Guard-3-1B)의 마지막 층 출력을 입력으로 받아 이를 예측하게 학습했다. 어려운 예는 드물어서, 예마다 다른 말로 바꾼 문장 7개를 만들어 데이터를 늘렸다. 어렵다고 판단한 입력만 큰 모델(Llama-Guard-3-8B)로 보낸다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1391" height="671" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> SafeRoute 개요. 어려운 예는 큰 안전 가드 모델로, 쉬운 예는 작은 모델로 보낸다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>SafeRoute는 6개 벤치마크 모두에서 작은 모델의 불확실성(엔트로피)이나 보정 기법으로 고르는 방법보다 라우팅 F1이 크게 높았다. 지연 시간과 안전 F1의 균형도 모든 비교 방법보다 좋았다. 저자들은 작은 모델만 쓸 때보다 F1이 크게 오르고, 큰 모델과 비슷한 성능을 더 적은 지연 시간 증가로 냈다고 보고했다. 큰 모델로 Granite-Guardian-3-8B를 써도 비슷한 경향이었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1391" height="901" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> Llama-Guard-3-1B와 8B 조합에서 지연 시간 대비 안전 F1. SafeRoute가 가장 좋은 균형을 보인다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>라우터는 작은 모델의 표현만 보므로 큰 모델이 무엇을 아는지는 담지 못해 일반화에 한계가 있다고 저자들이 밝혔다. 큰 모델의 표현을 넣으면 그 모델을 항상 돌려야 해 효율 이점이 사라진다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.08235/index.html">The Danger of Overthinking: Examining the Reasoning-Action Dilemma in Agentic Tasks</a><br>추론 모델이 에이전트 작업에서 환경을 확인하지 않고 머릿속으로만 생각하는 과잉 사고를 분석했다.</li>
+<li><a href="../2502.08773/index.html">Universal Model Routing for Efficient LLM Inference</a><br>처음 보는 LLM도 다시 학습하지 않고 바로 쓸 수 있는 라우터를 만들었다.</li>
+<li><a href="../2502.18080/index.html">Towards Thinking-Optimal Scaling of Test-Time Compute for LLM Reasoning</a><br>CoT를 무조건 길게 늘리면 오히려 성능이 떨어질 수 있음을 보이고, 문제마다 가장 짧은 정답으로 스스로 학습시켰다.</li>
+<li><a href="../2502.20122/index.html">Self-Training Elicits Concise Reasoning in Large Language Models</a><br>모델이 스스로 만든 짧은 정답 풀이로 다시 학습시켜, 정확도를 유지하며 출력 토큰을 평균 30% 줄였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

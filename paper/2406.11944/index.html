@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transcoders Find Interpretable LLM Feature Circuits | personal_study</title>
+<meta name="description" content="MLP 층을 읽기 쉬운 층으로 바꿔 끼워 모델의 회로를 특징 단위로 추적했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Transcoders Find Interpretable LLM Feature Circuits</h1>
+    <p class="one">MLP 층을 읽기 쉬운 층으로 바꿔 끼워 모델의 회로를 특징 단위로 추적했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jacob Dunefsky,</span> <span class="author">Philippe Chlenski,</span> <span class="author">Neel Nanda</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.11944;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모델의 계산 과정을 따라가려면 MLP 층을 지나야 한다. 그런데 MLP에서는 아주 많은 뉴런이 한꺼번에 켜지고, 뉴런 하나가 여러 뜻을 갖는다. 기존의 sparse autoencoder(SAE)는 어떤 지점의 값을 특징으로 풀어 주지만, MLP가 입력을 출력으로 바꾸는 과정 자체는 보여 주지 못한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>transcoder는 MLP를 흉내 내는 대역이다. SAE가 값을 받아 같은 값을 복원한다면, transcoder는 MLP의 입력을 받아 MLP의 출력을 맞힌다. 층은 원래보다 훨씬 넓지만 한 번에 몇 개의 특징만 켜지게 학습시켜, 어떤 특징이 일했는지 읽기 쉽다.</p>
+<p>이렇게 하면 특징끼리의 연결을 둘로 나눌 수 있다. 하나는 어떤 입력에서도 변하지 않는 가중치이고, 다른 하나는 지금 입력에서 특징이 얼마나 켜졌는지다. 그래서 한 문장에서 일어난 일과 모델이 늘 하는 일을 구분해 회로를 그릴 수 있다. GPT2-small, Pythia-410M, Pythia-1.4B에서 시험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1223" height="414" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> SAE, transcoder, 원래 MLP의 차이. transcoder는 MLP의 입력으로 출력을 맞힌다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>켜지는 특징 수가 같을 때 transcoder의 정확도는 SAE와 비슷하거나 더 좋았다. Pythia-410M에서 특징을 50개씩 골라 출처를 가리고 살펴보니 뜻을 알 수 있는 것이 transcoder는 41개, SAE는 38개였다. 1737년보다 뒤의 연도를 답하는 회로를 분석하자, 특정 연도 뒤의 숫자를 밀어 올리는 특징들이 드러났다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1221" height="443" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 세 모델에서 켜지는 특징 수와 정확도의 관계를 SAE와 비교한 것.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>transcoder도 원래 모델의 근사라서 놓치는 정보가 있다. attention이 어디를 볼지 정하는 과정은 다루지 않고 주어진 것으로 뒀다. 회로 분석은 몇 가지 사례에 그쳤다고 저자들은 밝혔다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/attribution-graphs/index.html">Transcoder와 Attribution Graph: Circuit Tracing으로 한 번의 답을 추적하기</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.04093/index.html">Scaling and evaluating sparse autoencoders</a><br>SAE를 GPT-4에 쓸 만큼 크게 키우는 학습법과 크기에 따른 법칙을 찾았다.</li>
+<li><a href="../2406.11717/index.html">Refusal in Language Models Is Mediated by a Single Direction</a><br>챗봇이 위험한 요청을 거절하는 행동이 내부의 한 방향에 달려 있음을 보였다.</li>
+<li><a href="../2407.14435/index.html">Jumping Ahead: Improving Reconstruction Fidelity with JumpReLU Sparse Autoencoders</a><br>문턱을 넘는 값만 그대로 통과시켜 SAE의 복원 품질을 높였다.</li>
+<li><a href="../2408.05147/index.html">Gemma Scope: Open Sparse Autoencoders Everywhere All At Once on Gemma 2</a><br>Gemma 2의 모든 층을 들여다볼 수 있는 SAE 400개 이상을 무료로 공개했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

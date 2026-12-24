@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteProfile: Graph-Based Profiling for Cold-Start LLM Routing | personal_study</title>
+<meta name="description" content="새로 나온 모델을 공개 정보만으로 소개하는 프로필을 만들어, 학습 없이도 라우팅에 쓸 수 있게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>RouteProfile: Graph-Based Profiling for Cold-Start LLM Routing</h1>
+    <p class="one">새로 나온 모델을 공개 정보만으로 소개하는 프로필을 만들어, 학습 없이도 라우팅에 쓸 수 있게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jingjun Xu,</span> <span class="author">Hongji Pu,</span> <span class="author">Tao Feng,</span> <span class="author">Haozhen Zhang,</span> <span class="author">Jiaxuan You,</span> <span class="author">Ge Liu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.00180;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>라우터는 질문에 맞는 모델을 고르려면 각 모델이 무엇을 잘하는지 알아야 한다. 새 모델이 나오면 보통 많은 질문을 풀려 보고 채점한 뒤 라우터를 다시 학습한다. 모델이 자주 나오는 요즘에는 이 과정이 비싸고 느리다. 이렇게 자료가 없는 상태에서 시작하는 상황을 콜드 스타트라고 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>새 직원의 업무 기록이 없을 때 이력서와 출신 팀을 보고 일을 맡기는 것과 비슷하다. RouteProfile은 기술 보고서나 모델 카드에 있는 네 가지 정보, 즉 모델 계열, 설명, 공개된 벤치마크 점수, 벤치마크의 분야를 모은다. 이것들을 점과 선으로 이은 그래프로 만들고, 이웃 정보를 모아 각 모델의 프로필을 만든다.</p>
+<p>저자들은 프로필을 만드는 방식을 네 축으로 나눠 비교했다. 글로 나열할지 그래프로 엮을지, 글로 표현할지 벡터로 표현할지, 이웃을 몇 단계까지 모을지, 학습을 할지 말지다. 후보 모델은 8개다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1395" height="930" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> RouteProfile의 구조. 모델 계열, 설명, 점수, 분야를 그래프로 엮어 프로필을 만든다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>학습 없이 라우팅했을 때 정보를 그냥 이어 붙인 프로필은 평균 성능 0.532로, 가장 좋은 모델 하나만 쓰는 0.547보다 낮았다. 그래프로 4단계까지 모은 글 프로필은 0.580으로 이를 넘었다. 프로필 만들기를 학습하면 0.613까지 올랐다. 모델 계열 정보는 어떤 방식에서도 도움이 됐지만, 벤치마크 분야 정보는 효과가 들쭉날쭉했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1389" height="738" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 프로필 방식별 라우팅 성능. 그래프 구조가 단순 나열보다 높다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>공개 점수는 모델마다 평가 방식과 범위가 달라 프로필이 치우칠 수 있다. 새 모델을 제대로 골라 쓰는 정도는 프로필과 라우터의 조합에 크게 좌우됐고, 글 프로필은 거의 0에 머물렀다. 모든 라우터와 모델 계열을 시험한 것은 아니다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2604.23530/index.html">MTRouter: Cost-Aware Multi-Turn LLM Routing with History-Model Joint Embeddings</a><br>대화 차례마다 어떤 모델을 부를지 골라, GPT-5만 쓸 때보다 적은 비용으로 더 높은 점수를 냈다.</li>
+<li><a href="../2604.23626/index.html">GraphPlanner: Graph Memory-Augmented Agentic Routing for Multi-Agent LLMs</a><br>질문마다 어떤 역할에 어떤 모델을 쓸지 차례로 정하는 작은 라우터를 강화학습으로 만들었다.</li>
+<li><a href="../2606.22716/index.html">Beyond Penalizing Mistakes: Stabilizing Efficiency Training in Large Reasoning Models via Adaptive Correct-Only Rewards</a><br>맞힌 답에만 짧을수록 점수를 주어, 추론 모델이 무너지지 않고 토큰을 절반 넘게 줄이게 했다.</li>
+<li><a href="../2606.23181/index.html">DART: Draft-Agreement Routing for Training-Free Adaptive Thinking Budgets in Hybrid Reasoning Models</a><br>생각 없이 쓴 초안 두 개가 같은 답이면 바로 답하고, 다르면 그때만 깊게 생각하게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

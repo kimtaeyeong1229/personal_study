@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Textbooks Are All You Need | personal_study</title>
+<meta name="description" content="교과서 같은 데이터로 가르쳐 1.3B 작은 모델이 큰 코드 모델들을 앞섰다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Textbooks Are All You Need</h1>
+    <p class="one">교과서 같은 데이터로 가르쳐 1.3B 작은 모델이 큰 코드 모델들을 앞섰다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Suriya Gunasekar,</span> <span class="author">Yi Zhang,</span> <span class="author">Jyoti Aneja,</span> <span class="author">Caio César Teodoro Mendes,</span> <span class="author">Allie Del Giorno,</span> <span class="author">Sivakanth Gopi,</span> <span class="author">Mojan Javaheripi,</span> <span class="author">Piero Kauffmann</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2306.11644;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델은 크기와 데이터를 늘릴수록 좋아진다고 알려져 있다. 그런데 인터넷의 코드에는 설명이 없거나, 설정값만 늘어놓았거나, 다른 파일이 있어야 이해되는 것이 많다. 이런 코드로는 논리를 배우기 어렵다. 데이터의 질을 크게 높이면 규모를 줄여도 되는지가 질문이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>뒤죽박죽인 코드 더미 대신 좋은 교과서와 연습문제로 가르친다. 먼저 GPT-4에게 코드 표본의 교육적 가치를 매기게 하고, 그 판단을 흉내 내는 분류기로 웹 코드에서 좋은 것만 골랐다. 여기에 GPT-3.5가 쓴 교과서풍 글을 더해 약 70억 토큰을 만들었다. 이 데이터로 사전학습한 것이 phi-1-base다.</p>
+<p>그다음 GPT-3.5가 만든 작은 연습문제 모음 CodeExercises로 미세 조정해 phi-1을 얻었다. 연습문제는 함수 설명을 읽고 코드를 완성하는 형식이며 2억 토큰이 안 된다. 사전학습은 A100 GPU 8개로 4일 걸렸다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>설명에 맞는 Python 함수를 쓰는 HumanEval에서 정답률 50.6%, MBPP에서 55.5%를 얻었다. 훨씬 큰 StarCoder 15.5B는 각각 33.6%와 52.7%였다. 350M짜리 phi-1-small도 HumanEval에서 45%를 얻었다. 시험과 비슷한 연습문제를 지우고 다시 학습해도 StarCoder보다 높았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2-1.webp" width="1401" height="1040" loading="lazy" alt="Figure 2.1"></div>
+    <figcaption><b>Figure 1:</b> 데이터 종류별 HumanEval 정답률. 교과서 데이터와 연습문제를 쓸 때마다 크게 오른다.</figcaption>
+    <div class="src">Figure 2.1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="943" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 코드 모델들의 크기, 데이터 양, 점수 비교. phi-1은 크기와 데이터가 훨씬 작다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>Python에만 특화되어 있고, 특정 API나 덜 쓰이는 패키지는 잘 모른다. 질문의 말투가 달라지거나 문법이 틀리면 성능이 크게 떨어진다. 합성 데이터를 쓴 GPT-3.5의 글에는 오류가 많아서, GPT-4로 만들면 더 좋아질 것이라고 저자들은 보았다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/pretraining-data/index.html">Pre-Training 데이터: 무엇을 읽힐 것인가</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2305.16264/index.html">Scaling Data-Constrained Language Models</a><br>새 글이 모자랄 때는 같은 데이터를 네 번까지 되풀이해도 거의 손해가 없다</li>
+<li><a href="../2306.01116/index.html">The RefinedWeb Dataset for Falcon LLM: Outperforming Curated Corpora with Web Data, and Web Data Only</a><br>잘 거르고 중복을 지운 웹 글만으로 정성껏 고른 데이터를 앞섰다</li>
+<li><a href="../2307.08621/index.html">Retentive Network: A Successor to Transformer for Large Language Models</a><br>한 식을 세 가지로 계산해 학습은 병렬로, 실행은 가볍게 만들었다</li>
+<li><a href="../2307.09288/index.html">Llama 2: Open Foundation and Fine-Tuned Chat Models</a><br>공개 대화 모델을 사람 선호로 다듬어 ChatGPT와 겨룰 수준까지 올렸다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

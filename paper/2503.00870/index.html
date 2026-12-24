@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeSyC: A Neuro-symbolic Continual Learner For Complex Embodied Tasks In Open Domains | personal_study</title>
+<meta name="description" content="로봇이 겪은 성공과 실패에서 규칙을 세우고 검증하며 낯선 환경에 맞춰 지식을 고쳐 간다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>NeSyC: A Neuro-symbolic Continual Learner For Complex Embodied Tasks In Open Domains</h1>
+    <p class="one">로봇이 겪은 성공과 실패에서 규칙을 세우고 검증하며 낯선 환경에 맞춰 지식을 고쳐 간다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wonje Choi et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2503.00870;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇의 계획을 규칙(기호)으로 세우면 정확하지만, 처음 보는 환경에서는 규칙이 틀리거나 모자라 같은 실수를 반복한다. 예를 들어 물건은 위에서 집는다는 규칙은 너무 큰 서랍에는 통하지 않는다. 언어 모델만 쓰면 유연하지만 논리적으로 확실하지 않다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>NeSyC는 과학자가 가설을 세우고 실험으로 반증하는 방식을 따른다. 로봇의 성공 경험과 실패 경험을 모아 언어 모델이 규칙 후보를 만든다. 큰 물건은 집지 말고 밀어라 같은 것이다. 그 뒤 논리 프로그램 도구가 이 규칙이 성공한 경험은 허용하고 실패한 경험은 막는지 대조해 검사한다. 맞지 않으면 다시 고친다.</p>
+<p>실행 중에는 기억을 보며 행동이 규칙과 어긋나거나 실패했는지 살핀다. 오류가 생기면 새 경험으로 삼아 규칙을 다시 다듬는다. 환경이 바뀌어도 이 과정을 계속 돌리므로 지식이 조금씩 일반적인 형태가 된다. 처음 주는 경험은 평가 작업 수의 약 7%에 불과하다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1239" height="741" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 규칙을 다시 세우는 단계와 적용하는 단계가 번갈아 도는 구조.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>환경이 많이 바뀌는 ALFWorld 조건에서 성공률은 70.7%로, 여러 언어 모델을 대화시키는 AutoGen의 30.9%보다 높았다. 전문가 지식을 미리 넣은 CLMASP는 변화가 없을 때 88.5%로 더 높았지만 변화가 크면 23.8%로 무너졌다. AutoGen과 비교한 성공률 향상은 ALFWorld 33.6%, VirtualHome 43.9%, Minecraft 53.7%, RLBench 52.6%로 보고됐다. 실제 로봇의 책상 정리에서도 실패 뒤 규칙을 고치는 모습을 보였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1218" height="985" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 환경 변화가 없는 경우부터 큰 경우까지의 성능. 변화가 클수록 NeSyC와 다른 방법의 차이가 커진다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>환경이 바뀌지 않으면 전문가가 규칙을 미리 써 준 방법보다 낮았다. Llama-3-8B 같은 작은 모델에서는 규칙끼리 계속 충돌해 효과가 거의 없었다고 저자들이 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.10090/index.html">Manual2Skill: Learning to Read Manuals and Acquire Robotic Skills for Furniture Assembly Using Vision-Language Models</a><br>그림으로 된 가구 조립 설명서를 읽고 두 로봇 팔이 IKEA 가구를 맞추게 했다.</li>
+<li><a href="../2502.19417/index.html">Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models</a><br>위층 VLM이 복잡한 말을 쉬운 명령으로 바꾸고 아래층 VLA가 실행한다.</li>
+<li><a href="../2503.20020/index.html">Gemini Robotics: Bringing AI into the Physical World</a><br>Gemini 2.0에 공간 이해와 로봇 동작을 가르쳐 섬세한 양손 작업까지 하게 했다.</li>
+<li><a href="../2505.16348/index.html">Embodied Agents Meet Personalization: Investigating Challenges and Solutions Through the Lens of Memory Utilization</a><br>내가 좋아하는 컵, 내 아침 습관처럼 개인적인 기억을 로봇이 잘 쓰는지 시험하고 개선했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

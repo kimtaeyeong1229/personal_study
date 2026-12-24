@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Absolute Zero: Reinforced Self-play Reasoning with Zero Data | personal_study</title>
+<meta name="description" content="사람이 만든 문제 없이, 모델이 직접 문제를 내고 풀면서 추론 실력을 키웠다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Absolute Zero: Reinforced Self-play Reasoning with Zero Data</h1>
+    <p class="one">사람이 만든 문제 없이, 모델이 직접 문제를 내고 풀면서 추론 실력을 키웠다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Andrew Zhao,</span> <span class="author">Yiran Wu,</span> <span class="author">Yang Yue,</span> <span class="author">Tong Wu,</span> <span class="author">Quentin Xu,</span> <span class="author">Yang Yue,</span> <span class="author">Matthieu Lin,</span> <span class="author">Shenzhi Wang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.03335;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>정답 여부로 보상을 주는 강화학습은 풀이 예시가 없어도 되지만, 문제와 정답은 여전히 사람이 준비해야 한다. 모델이 좋아질수록 더 많고 더 어려운 문제가 필요해 한계에 부딪힌다. 저자들은 외부 데이터를 전혀 쓰지 않고도 실력이 느는지 알아봤다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>한 모델이 출제자와 풀이자를 번갈아 맡는다. 문제는 짧은 파이썬 프로그램과 그 입력, 출력으로 이뤄진다. 셋 중 하나를 가리고 맞히게 하면 세 종류의 문제가 된다. 출력을 맞히는 연역, 입력을 거꾸로 찾는 귀추, 입력과 출력의 예를 보고 프로그램을 짜는 귀납이다. 프로그램을 실제로 실행해 문제가 올바른지와 답이 맞는지를 확인하므로 사람이 채점할 필요가 없다.</p>
+<p>출제자는 적당히 어려운 문제를 낼 때 보상을 받는다. 풀이자가 매번 맞히거나 한 번도 못 맞히는 문제는 배울 것이 없어 0점이다. 풀이자는 답이 맞으면 보상을 받는다. 처음에 준 예시는 입력을 그대로 돌려주는 가장 단순한 함수 하나뿐이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1401" height="777" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 1:</b> 문제를 내고, 파이썬으로 확인하고, 풀고, 두 보상으로 함께 학습하는 과정이다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen2.5-Coder-7B에서 출발한 모델은 코딩 시험 평균이 61.6%로 5.0%포인트, 수학 시험 평균이 39.1%로 15.2%포인트 올랐다. 둘의 평균은 50.4%다. 사람이 만든 수학 데이터 5만 7천 개로 학습한 ORZ의 48.6%보다 높다. 다만 수학만 보면 ORZ가 41.6%로 더 높았다. 모델이 클수록 향상 폭도 컸다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="809" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 코딩과 수학 시험 점수. 아래쪽 AZR이 외부 데이터 없이 학습한 모델이다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>주된 비교는 7B 모델에서 했고, 스스로 내는 문제는 실행 결과가 정해진 코드 문제에 한정된다. Llama3.1-8b로 학습할 때는 우려되는 생각 과정이 가끔 나와, 안전을 고려한 학습이 필요하다고 저자들이 밝혔다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/reasoning-rl/index.html">추론을 가르치는 RL: Process Reward에서 GRPO 이후까지</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2504.13837/index.html">Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?</a><br>강화학습은 새 추론 능력을 주기보다 원래 있던 능력을 더 잘 꺼내게 한다는 증거를 냈다.</li>
+<li><a href="../2504.16084/index.html">TTRL: Test-Time Reinforcement Learning</a><br>정답 없는 시험 문제에서 다수결 답을 보상으로 삼아 강화학습을 했더니 성능이 크게 올랐다.</li>
+<li><a href="../2505.19601/index.html">Preference Optimization by Estimating the Ratio of the Data Distribution</a><br>DPO를 확률 비율 맞추기로 다시 보고 일반화해, 답의 품질과 다양성을 함께 높였다.</li>
+<li><a href="../2505.20065/index.html">SafeDPO: A Simple Approach to Direct Preference Optimization with Enhanced Safety</a><br>안전 제약이 있는 정렬 문제의 최적해를 닫힌 식으로 풀어, DPO에 한 줄 바꾼 SafeDPO를 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

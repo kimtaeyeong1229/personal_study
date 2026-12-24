@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Improving Adversarial Robustness of Deep Equilibrium Models with Explicit Regulations Along the Neural Dynamics | personal_study</title>
+<meta name="description" content="DEQ의 중간 상태까지 다듬어 적대적 공격에 강하게 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Improving Adversarial Robustness of Deep Equilibrium Models with Explicit Regulations Along the Neural Dynamics</h1>
+    <p class="one">DEQ의 중간 상태까지 다듬어 적대적 공격에 강하게 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zonghan Yang et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">ICML 2023;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>DEQ는 층 하나를 고정점이 될 때까지 반복하는 모델이다. 강건성을 높이려고 흔히 adversarial training을 썼지만 DEQ의 구조적 특징은 활용하지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DEQ를 시간에 따라 변하는 동역학으로 보니 adversarial training이 중간 상태를 제대로 잡아 주지 못했고, 중간 상태의 예측은 entropy가 높았다. 반복 도중 입력을 조금씩 고쳐 entropy를 낮추고, 임의의 중간 상태로도 손실을 계산했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="768" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>DEQ의 강건성이 크게 올랐고, 강한 일반 심층망 기준 모델보다도 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../neurips-2025-84c6c765/index.html">Recursive Transformer: Boosting Reasoning Ability with State Stack</a><br>Transformer 층 사이에 stack을 달아 중첩 구조를 더 잘 풀게 했다</li>
+<li><a href="../pmlr-v202-jabri23a/index.html">Scalable Adaptive Computation for Iterative Generation</a><br>데이터 크기와 계산을 분리한 RIN으로 큰 이미지를 효율적으로 생성</li>
+<li><a href="../pmlr-v305-gurumurthy25a/index.html">DEQ-MPC : Deep Equilibrium Model Predictive Control</a><br>MPC 최적화와 신경망 계산을 하나의 고정점 문제로 묶었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

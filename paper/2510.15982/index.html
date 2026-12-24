@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMiD: Knowledge Distillation for LLMs with $α$-mixture Assistant Distribution | personal_study</title>
+<meta name="description" content="교사와 학생 분포를 섞는 보조 분포를 α로 일반화해, 언어 모델 증류를 더 안정적으로 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>AMiD: Knowledge Distillation for LLMs with $α$-mixture Assistant Distribution</h1>
+    <p class="one">교사와 학생 분포를 섞는 보조 분포를 α로 일반화해, 언어 모델 증류를 더 안정적으로 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Donghyeok Shin et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.15982;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>지식 증류에서 학생 모델은 교사의 출력 분포를 따라 한다. 그런데 둘의 크기 차이가 크고, 어휘가 커서 확률이 거의 0인 토큰이 많아 학습이 불안정하다. 그래서 교사와 학생 분포를 섞은 중간 분포(보조 분포)를 목표로 삼는 방법들이 나왔다. 다만 섞는 방식과 그때 쓰는 발산이 연구마다 따로 정해져 체계적으로 비교되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>두 분포를 섞는 방법은 여러 가지다. 산술 평균처럼 섞을 수도 있고, 기하 평균처럼 섞을 수도 있다. 저자들은 기존 방법들이 이 두 경우에 해당함을 보이고, 일반화한 평균으로 둘을 잇는 α-혼합 보조 분포를 만들었다. α는 섞는 경로의 모양을, λ는 교사 쪽으로 얼마나 기울일지를 정한다.</p>
+<p>AMiD는 이 보조 분포를 써서 증류하는 틀이다. 어떤 발산을 써도 최적해가 교사 분포와 같아진다는 조건을 정리해, 쓸 수 있는 발산의 범위도 넓혔다. α를 바꾸면 한 답에 집중하는 성향과 여러 답을 고루 덮는 성향 사이를 조절할 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1220" height="734" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> AMiD의 특성. α는 섞는 경로의 모양을, λ는 교사와 학생 사이의 비율을 정한다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GPT-2 XL(1.5B)을 GPT-2(0.1B)로 증류할 때 다섯 지시 따르기 데이터의 평균 ROUGE-L은 AMiD가 23.40으로 ABKD의 21.76, TAID의 21.24보다 높았고 교사의 23.29와 비슷했다. GPT-2 Medium(0.3B) 학생에서는 24.50으로 역시 가장 높았다. 학습 곡선도 더 안정적이었다고 저자들은 보고했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1219" height="892" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 세 학생 크기에서 증류 방법별 ROUGE-L 점수.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>이론상 최적성이 보장되지만, reverse KL과 α=1을 함께 쓰면 학습 초기에 손실과 기울기가 크게 흔들려 성능이 매우 나빴다. 저자들은 실제 최적화가 완벽하지 않으니 알맞은 발산과 α를 골라야 한다고 밝혔다. 주요 실험은 GPT-2 같은 작은 모델이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.25837/index.html">Distillation of Large Language Models via Concrete Score Matching</a><br>확률이 아니라 로짓 사이의 상대적 차이를 맞추는 증류 손실로, 교사 지식을 더 잘 옮겼다.</li>
+<li><a href="../2510.03259/index.html">Verifying Meta-Awareness via Predictive Rewards in Reasoning Models</a><br>추론 모델이 자기 풀이의 길이와 정답률을 미리 맞히도록 보상해, 정확도와 학습 효율을 함께 올렸다.</li>
+<li><a href="../2511.19399/index.html">DR Tulu: Reinforcement Learning with Evolving Rubrics for Deep Research</a><br>학습과 함께 진화하는 채점 기준으로 강화학습해, 긴 보고서를 쓰는 공개 딥리서치 모델 DR Tulu-8B를 만들었다.</li>
+<li><a href="../2512.01775/index.html">How Does RL Post-training Induce Skill Composition? A Case Study on Countdown</a><br>Countdown 문제의 풀이를 식 나무로 분석해, 강화학습이 어떤 기술 조합을 어떤 순서로 배우는지 보였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Action-aware Dynamic Pruning for Efficient Vision-Language-Action Manipulation | personal_study</title>
+<meta name="description" content="로봇이 크게 움직일 때만 이미지 토큰을 버리고 섬세한 순간에는 다 봐서, 속도를 1.35배까지 높였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Action-aware Dynamic Pruning for Efficient Vision-Language-Action Manipulation</h1>
+    <p class="one">로봇이 크게 움직일 때만 이미지 토큰을 버리고 섬세한 순간에는 다 봐서, 속도를 1.35배까지 높였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xiaohuan Pei,</span> <span class="author">Yuxing Chen,</span> <span class="author">Siyu Xu,</span> <span class="author">Yunke Wang,</span> <span class="author">Yuheng Shi,</span> <span class="author">Chang Xu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.22093;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>VLA 모델은 카메라 이미지를 많은 토큰으로 바꿔 읽느라 느리다. 토큰을 줄이면 빨라지지만, 항상 같은 비율로 줄이면 문제가 생긴다. 물체 쪽으로 팔을 크게 옮길 때는 대충 봐도 되지만, 물체를 잡거나 놓을 때는 작은 부분까지 봐야 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ADP는 두 가지를 묻는다. 어떤 조각을 남길까, 그리고 지금 버려도 될까. 첫째는 지시문으로 정한다. 언어 모델 첫 층의 가중치를 이용해 지시문의 단어와 관련이 큰 이미지 조각을 고른다.</p>
+<p>둘째는 로봇 손의 움직임으로 정한다. 최근 움직임이 평소보다 크면 이동 중이라고 보고 토큰을 버린다. 움직임이 작으면 섬세한 작업 중이라고 보고 전체 이미지를 쓴다. 추가 학습 없이 기존 모델에 붙일 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1233" height="716" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 움직임이 큰 구간(p1, p3, p5)에서는 토큰을 버리고, 섬세한 구간(p2, p4)에서는 전체 이미지를 쓴다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LIBERO 시뮬레이션에서 토큰을 50%만 남겨도 OpenVLA-OFT의 평균 성공률은 97.1%에서 96.3%로 조금만 줄고 언어 모델 부분은 1.23배 빨라졌다. 30%만 남기면 94.4%에 1.35배였다. 실제 로봇 네 과제에서는 평균 성공률이 85.8%에서 88.3%로 오르고, 한 번 계산하는 시간은 76.9에서 51.8로 줄어 1.49배 빨라졌다. 움직임을 보는 부분을 빼면 시뮬레이션 성공률이 93.45%로 떨어졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1221" height="896" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> LIBERO 네 묶음의 성공률, 계산량, 속도. 남긴 비율(Ratio)별 VLA-ADP를 OpenVLA-OFT와 비교하면 된다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>많이 버리면 여러 단계를 이어 하는 LIBERO-Long에서 손해가 크다. 원래 94.8%이던 성공률이 30%만 남기면 84.2%가 된다. 속도 향상은 언어 모델 부분을 기준으로 잰 값이다. 실제 로봇 실험은 네 과제로 규모가 작고, 논문에 한계를 따로 정리한 부분은 없다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.04996/index.html">FLOWER: Democratizing Generalist Robot Policies with Efficient Vision-Language-Action Flow Policies</a><br>언어 모델의 뒤쪽 층을 잘라 내고 그 자리를 동작 부품에 준 작은 VLA다.</li>
+<li><a href="../2509.09372/index.html">VLA-Adapter: An Effective Paradigm for Tiny-Scale Vision-Language-Action Model</a><br>작은 언어 모델과 동작 부품 사이의 연결을 잘 설계해 큰 VLA만큼 잘한다.</li>
+<li><a href="../2510.04246/index.html">ContextVLA: Vision-Language-Action Model with Amortized Multi-Frame Context</a><br>지난 장면들을 토큰 하나로 압축해, 로봇이 과거를 기억하면서도 빠르게 움직이게 했다.</li>
+<li><a href="../2510.10274/index.html">X-VLA: Soft-Prompted Transformer as Scalable Cross-Embodiment Vision-Language-Action Model</a><br>로봇 종류마다 작은 학습용 토큰을 붙여 서로 다른 자료를 함께 배운다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

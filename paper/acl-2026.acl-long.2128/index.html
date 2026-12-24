@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When High Accuracy Hides Poor Calibration: Rethinking Confidence Evaluation in Transformer-Based Text Classification with Balanced Brier Score | personal_study</title>
+<meta name="description" content="정확도가 높으면 보정 지표가 과신을 가린다는 점을 보이고 새 지표 제안">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>When High Accuracy Hides Poor Calibration: Rethinking Confidence Evaluation in Transformer-Based Text Classification with Balanced Brier Score</h1>
+    <p class="one">정확도가 높으면 보정 지표가 과신을 가린다는 점을 보이고 새 지표 제안</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">ACL 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>많이 쓰는 ECE와 Brier Score는 정답이 대부분일 때 오답의 심한 과신을 묻어 버린다. 잘 보정된 고전 방법보다 낫게 나오기도 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>미세조정한 소형·대형 Transformer 모델의 보정을 로지스틱 회귀와 비교했다. 확신도 구간마다 맞은 예측과 틀린 예측의 비중을 맞추는 Balanced Brier Score(BBS)를 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="484" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Transformer는 분류 성능이 좋아도 뚜렷이 과신했다. BBS로 재면 보정이 훨씬 나쁘게 드러났고, 이는 보정 곡선의 모습과도 맞았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2026.acl-long.1322/index.html">LGSA: Label Geometry Structuring and Aligning for Hierarchical Text Classification</a><br>라벨 계층을 기하 구조로 직접 만들어 계층 분류를 개선</li>
+<li><a href="../acl-2026.acl-long.1786/index.html">Beyond Single Representations: Multi-Model Embedding Fusion for Stable Text Classification</a><br>여러 모델의 임베딩을 섞으면 분류가 더 안정되는지 실험</li>
+<li><a href="../acl-2026.acl-long.259/index.html">Demystifying Uncertainty in LLMs: Active Calibration between Concepts and Human Evaluations</a><br>모호한 입력에서 보정 오차를 기준으로 되물을 질문을 고르기</li>
+<li><a href="../acl-2026.acl-long.290/index.html">SCOUT: Selective Coupling via Optimal Unbalanced Transport for Interpretable Text Classification</a><br>결정적인 문장 조각만 prototype에 짝지어 분류 근거를 보여 준다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

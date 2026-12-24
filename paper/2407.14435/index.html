@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jumping Ahead: Improving Reconstruction Fidelity with JumpReLU Sparse Autoencoders | personal_study</title>
+<meta name="description" content="문턱을 넘는 값만 그대로 통과시켜 SAE의 복원 품질을 높였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Jumping Ahead: Improving Reconstruction Fidelity with JumpReLU Sparse Autoencoders</h1>
+    <p class="one">문턱을 넘는 값만 그대로 통과시켜 SAE의 복원 품질을 높였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Senthooran Rajamanoharan,</span> <span class="author">Tom Lieberum,</span> <span class="author">Nicolas Sonnerat,</span> <span class="author">Arthur Conmy,</span> <span class="author">Vikrant Varma,</span> <span class="author">János Kramár,</span> <span class="author">Neel Nanda</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2407.14435;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>sparse autoencoder(SAE)는 모델의 내부 값을 특징 몇 개로 풀어 준다. 특징을 적게 쓰면 읽기 쉽지만 원래 값을 잘 복원하지 못하고, 많이 쓰면 반대가 된다. 보통 쓰는 ReLU는 작은 잡음도 통과시키고, 특징을 줄이려고 준 벌점은 특징의 크기까지 실제보다 작게 만든다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>JumpReLU SAE는 특징마다 문턱을 둔다. 값이 문턱보다 작으면 0으로 만들고, 넘으면 원래 크기 그대로 내보낸다. 작은 소리는 무시하고 큰 소리는 줄이지 않고 전하는 장치와 같다. 벌점도 크기가 아니라 켜진 특징의 개수에 바로 준다.</p>
+<p>문제는 학습이다. 문턱과 개수는 계단처럼 뚝 끊어지는 함수라 기울기로 배울 수 없다. 저자들은 문턱 근처에서만 가짜 기울기를 쓰는 방법(straight-through estimator)을 적용하고, 이것이 실제로 줄이려는 평균 손실의 기울기를 어림한다는 것을 보였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="720" height="621" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> 문턱 아래는 0으로, 위는 그대로 내보내는 JumpReLU 함수의 모양.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Gemma 2 9B의 여러 층에서 켜진 특징 수가 같을 때, JumpReLU는 Gated SAE보다 복원을 잘했고 TopK SAE와는 같거나 조금 나았다. 사람 5명이 특징 405개를 평가했을 때 해석하기 쉬운 정도는 세 방식이 비슷했다. 정렬이 필요 없어 TopK보다 학습 계산도 가볍다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="628" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 켜진 특징 수에 따른 복원 품질을 JumpReLU, Gated, TopK로 비교한 것.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>Gated SAE보다 토큰의 10% 넘게 켜지는 특징이 많고, 이런 특징은 해석하기 어려운 편이다. 다만 131k 크기 SAE에서 0.06%보다 적었다. 문턱의 시작값 같은 새 설정값도 정해야 한다. 실험은 주로 Gemma 2 9B 하나로 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.11717/index.html">Refusal in Language Models Is Mediated by a Single Direction</a><br>챗봇이 위험한 요청을 거절하는 행동이 내부의 한 방향에 달려 있음을 보였다.</li>
+<li><a href="../2406.11944/index.html">Transcoders Find Interpretable LLM Feature Circuits</a><br>MLP 층을 읽기 쉬운 층으로 바꿔 끼워 모델의 회로를 특징 단위로 추적했다.</li>
+<li><a href="../2408.05147/index.html">Gemma Scope: Open Sparse Autoencoders Everywhere All At Once on Gemma 2</a><br>Gemma 2의 모든 층을 들여다볼 수 있는 SAE 400개 이상을 무료로 공개했다.</li>
+<li><a href="../2411.00066/index.html">Interpretable Next-token Prediction via the Generalized Induction Head</a><br>LLM 속 유도 헤드의 원리를 따로 떼어, 근거를 짚을 수 있는 다음 단어 예측기를 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

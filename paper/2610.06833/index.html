@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Towards Looped Models Done Right, Part II: Rethinking at Fixed Points | personal_study</title>
+<meta name="description" content="고정점에 가까운 루프 모델은 끝 상태만으로 훈련과 추론을 줄인다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Towards Looped Models Done Right, Part II: Rethinking at Fixed Points</h1>
+    <p class="one">고정점에 가까운 루프 모델은 끝 상태만으로 훈련과 추론을 줄인다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Benhao Huang,</span> <span class="author">Chufan Shi,</span> <span class="author">Junlin Chen,</span> <span class="author">Shicheng Wen,</span> <span class="author">Zhengzhong Liu,</span> <span class="author">Eric Xing,</span> <span class="author">Xuezhe Ma</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.06833;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>루프 모델은 같은 블록을 반복해 상태를 다듬는데, 반복할수록 학습, KV cache, 강화학습 비용이 같이 늘어난다. 상태가 더 이상 거의 변하지 않는 지점을 고정점이라 한다. 이 논문은 고정점에 잘 도달하는 모델이라면 중간 과정을 건너뛰고 끝 상태만 써도 되는지, 그런 고정점을 어떻게 만들지 묻는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>고정점 근처에서는 반복 과정 전체 대신 끝 상태가 그 역할을 한다. 그래서 학습은 마지막 몇 단계만 역전파하고, 디코딩은 마지막 반복의 KV만 저장하며(terminal KV sharing), prefill은 증류한 학생 모델이 대신하고, 강화학습은 저장한 rollout 상태에서 바로 기울기를 계산한다.</p>
+<p>고정점을 잘 만들기 위해 두 가지를 고친다. 훈련 때 반복 깊이를 뽑는 분포(depth prior)를 예측 결과를 보고 학습하되, 엔트로피 항으로 너무 좁아지지 않게 한다. 또 입력을 다시 넣을 때 상태 중 입력과 같은 방향 성분을 지워(orthogonal injection, OrthoInj) 주입이 커지거나 상쇄되지 않게 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="636" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 고정점을 만드는 요인과 고정점이 가능하게 하는 비용 절감</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>증류한 prefill은 최대 1.79배 빨랐고, 강화학습 갱신은 2배 빨라져 GSM8K 갱신 시간이 2.77초에서 1.39초가 되었다. 이때 Pass@1은 전체 역전파 63.20 대 재사용 61.65였다. 100M~1.6B 모델에서 학습한 prior는 Huginn 방식보다 perplexity를 낮췄다. 1.6B에서는 KV cache를 3배 줄이고도 고정 깊이 훈련과 전체 cache를 쓴 경우의 평균 성능과 맞먹었다. 엔트로피 항이 없으면 GSM8K가 47.92에서 36.47로 떨어졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1401" height="1204" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 규모별로 depth prior 방식에 따른 perplexity와 하위 과제 성능</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 1.6B까지만 실험했고 설정마다 seed를 하나만 썼으며, 증류 prefill은 정확도를 일부 잃고 그 차이가 규모가 커질수록 커진다고 밝힌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.40316/index.html">Scaling Laws for Looped Mixture of Experts</a><br>MoE 루프 모델의 반복 이득은 포화되며 전문가가 많을수록 커진다</li>
+<li><a href="../2610.02741/index.html">On the Chain-of-Thought Monitorability of Looped Language Models</a><br>루프를 깊게 돌리면 일부 과제에서 CoT 감시가 어려워진다</li>
+<li><a href="../2610.10381/index.html">ResidualQuant: KV Cache Quantization for Looped Transformers with 2-Bit Residuals</a><br>루프마다 쌓이는 KV 캐시를 마지막 루프 값과의 차이만 2비트로 저장해 크게 줄였다.</li>
+<li><a href="../2610.23036/index.html">Towards Looped Models Done Right, Part I: Topology, Input Injection, Recurrent-State Design</a><br>루프는 전체 층보다 가운데 묶음만 돌리는 편이 낫다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

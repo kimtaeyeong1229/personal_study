@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temporal Island Sparse Autoencoders for Interpreting Clinical Time-Series Models | personal_study</title>
+<meta name="description" content="병원 기록으로 예측하는 AI가 언제, 어떤 검사 값을 보고 판단했는지 묶음으로 설명해 준다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Temporal Island Sparse Autoencoders for Interpreting Clinical Time-Series Models</h1>
+    <p class="one">병원 기록으로 예측하는 AI가 언제, 어떤 검사 값을 보고 판단했는지 묶음으로 설명해 준다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Muhan Yeo,</span> <span class="author">Bong Gyun Kang,</span> <span class="author">HyunGi Kim,</span> <span class="author">Sungroh Yoon</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.03420;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>중환자실 기록은 시간마다 혈압, 검사 결과 등이 쌓인 자료다. AI가 이 자료로 사망 위험을 예측해도, 기존 설명은 칸 하나하나에 점수를 뿌려 보여 준다. 의사는 &quot;이 시간대에 신장 수치가 나빠졌다&quot;처럼 묶인 설명이 필요하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 이미 학습된 예측 모델에 SAE(희소 오토인코더)를 붙인다. 이때 개념마다 시간축 위에 둥근 섬 모양을 그리게 한다. 섬의 위치와 폭이 &quot;언제&quot;를 나타낸다. 그리고 각 섬이 관련된 검사 항목 몇 개만 고르게 해서 &quot;무엇을&quot;을 나타낸다.</p>
+<p>마지막으로 고르는 장치가 이번 환자의 예측에 실제로 쓰인 개념만 남긴다. 결과는 &quot;입원 후 이 시간대, 이 항목들&quot; 같은 몇 개의 개념 카드가 된다. 공개 중환자실 자료 MIMIC-III와 MIMIC-IV로 시험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1220" height="701" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 환자 기록에서 시간 섬과 관련 항목으로 이루어진 개념을 뽑는 흐름.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>설명이 짚은 부분을 지웠을 때 예측이 얼마나 바뀌는지로 충실도를 쟀다. 다섯 예측 모델 중 네 개에서 가장 높은 점수를 받았다. 한 모델의 예로는 .086으로, 널리 쓰이는 IG의 .060보다 높았다. 임상의 네 명과 함께 IG의 설명과 비교했을 때는 50건 중 39건에서 개념이 더 분명하다는 평을 받았다. 섬과 항목 묶기를 빼면 한 개념 안의 항목이 같은 분야인 비율이 91.9%에서 36.9%로 떨어졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1221" height="494" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 다섯 예측 모델에서 잰 충실도와 임상적 타당성.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>STraTS라는 모델에서는 IG 같은 기존 방법보다 충실도가 낮았다. 48시간을 고정된 칸으로 나눠 다루고, 찾은 개념이 임상적으로 맞는지는 나중에 따로 확인해야 한다. 말로 푼 설명의 장점은 상당 부분 개념에 붙인 이름 덕분이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.00420/index.html">Circuit Oracle: Automating Attribution Graph Analysis via Natural-Language Queries</a><br>LLM 에이전트가 attribution graph를 읽고 질문에 답하게 한 Circuit Oracle을 만들고 시험했다.</li>
+<li><a href="../2611.00606/index.html">Sparse Autoencoder Attribution Graphs Are Decided at the Margin</a><br>TopK SAE의 attribution graph가 특징 선택 변화를 놓친다는 점을 고친 margin graph를 제안했다.</li>
+<li><a href="../2611.04903/index.html">Heads That Write, Not Just Point: Image Retrieval Heads in Vision-Language Models</a><br>여러 이미지를 받은 모델에서, 맞는 이미지를 바라보는 헤드와 그 내용을 전달하는 헤드가 다름을 보였다.</li>
+<li><a href="../2611.07756/index.html">Scaling Laws for SAE Training Data</a><br>SAE 학습에 필요한 고유 활성값 수가 일정 수준에서 포화한다는 데이터 스케일링 법칙을 세웠다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

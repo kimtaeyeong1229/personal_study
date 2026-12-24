@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hinted Scaling Laws | personal_study</title>
+<meta name="description" content="정답 일부를 힌트로 보여 줘 작은 모델도 0점을 넘게 만들고, 그 추세로 큰 모델의 정확도를 예측한다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Hinted Scaling Laws</h1>
+    <p class="one">정답 일부를 힌트로 보여 줘 작은 모델도 0점을 넘게 만들고, 그 추세로 큰 모델의 정확도를 예측한다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Suze van Adrichem,</span> <span class="author">Luke Bailey,</span> <span class="author">Rohith Kuditipudi,</span> <span class="author">Christine Ye,</span> <span class="author">Neil Band,</span> <span class="author">Ahmed Ahmed,</span> <span class="author">John Duchi,</span> <span class="author">Percy Liang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.02270;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>스케일링 법칙은 작고 싼 학습 결과에서 추세를 뽑아 크고 비싼 학습의 결과를 미리 예측하는 방법이다. 손실은 규모에 따라 매끄럽게 줄지만, GSM8K 같은 어려운 벤치마크의 정확도는 그렇지 않다. 작은 모델은 거의 0점이라 늘려 갈 추세 자체가 없고, 그래서 정확도에 직접 맞춘 법칙은 자주 틀린다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 벤치마크를 쉬운 버전들의 연속으로 바꾸는 benchmark hinting을 제안했다. 힌트 수준 H가 0이면 원래 벤치마크이고, H가 커질수록 정답 풀이의 앞부분을 더 많이 보여 주거나(truncation), 풀이의 일부 단어만 무작위로 남겨 보여 주거나(masking), 더 강한 교사 모델의 출력 확률을 섞어 답을 만들게 한다(logit mixing).</p>
+<p>그러면 작은 모델도 힌트를 받으면 점수가 0보다 커진다. 저자들은 정확도가 힌트 수준과 모델 규모 양쪽에 대해 매끄럽게 변하고, 힌트를 늘리는 것이 모델을 키우는 것과 비슷하게 작용함을 관찰했다. 이 두 변수를 함께 넣은 법칙을 맞춘 뒤 H를 0으로 두면 원래 벤치마크의 정확도가 나온다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1311" height="1191" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 벤치마크 힌팅의 세 방식과, 힌트 수준과 학습 계산량에 따라 정확도가 매끄럽게 오르는 모습.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Delphi 모델 사다리에서 10의 20제곱 FLOPs 이하로 학습한 모델만으로 맞춘 힌트 법칙은, 10의 23제곱 FLOPs 모델의 GSM8K 정확도(25.9%)를 3퍼센트포인트 안으로 맞혔다. 같은 모델로 맞춘 일반 법칙은 13퍼센트포인트 낮게 예측했다. GSM8K, AIME, HLE 전체에서 예측 오차의 중앙값은 21에서 4.3퍼센트포인트로 줄었다. 힌트를 주면 모델 간 점수 차가 벌어져, 문제당 힌트 시도 한 번으로 힌트 없는 시도 다섯 번만큼 정확하게 순위를 매겼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig6.webp" width="1308" height="999" loading="lazy" alt="Figure 6"></div>
+    <figcaption><b>Figure 2:</b> 작은 모델로 맞춘 법칙의 외삽 오차. 힌트 법칙이 큰 모델의 정확도를 더 가깝게 예측한다.</figcaption>
+    <div class="src">Figure 6, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 공개된 스케일링 사다리가 부족한 것을 가장 큰 한계로 꼽았다. 다섯 모델 계열 중 한 가지 데이터 방식으로 학습한 사다리는 Delphi뿐이어서, 예측 오차가 방법 탓인지 계열의 특성 탓인지 가리기 어렵다. 힌트에는 정답 풀이나 교사 모델 같은 추가 정보가 필요하다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.32484/index.html">Towards Scalable Data Diversification for Language Model Pretraining via Leverage Score Sampling</a><br>레버리지 점수로 다양한 사전학습 데이터를 기존보다 72배 빠르게 골랐다.</li>
+<li><a href="../2610.21025/index.html">Learning to Read Out: Unembedding Dynamics in Language Model Pretraining</a><br>출력층이 늦게 자라서, 모델이 아는 것이 출력에는 늦게 드러남을 보였다.</li>
+<li><a href="../2611.11027/index.html">MoTo: Mixture of Tokenizers Towards Fair Multilingual Language Modeling</a><br>언어별 토크나이저를 합친 어휘로, 영어 성능을 지키며 21개 중 18개 언어를 개선했다.</li>
+<li><a href="../2611.16560/index.html">When and How SignSGD Outperforms SGD: A Functional Scaling Law Perspective</a><br>SignSGD가 SGD보다 나은 조건을 기울기 잡음의 역할로 이론적으로 설명했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

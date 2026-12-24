@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Never Stop Learning: Test-Time Reinforcement Learning for Vision-Language-Action Models | personal_study</title>
+<meta name="description" content="로봇 모델이 시험 중에도 시뮬레이터에서 여러 동작을 해 보고 점수로 스스로 고치게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Never Stop Learning: Test-Time Reinforcement Learning for Vision-Language-Action Models</h1>
+    <p class="one">로봇 모델이 시험 중에도 시뮬레이터에서 여러 동작을 해 보고 점수로 스스로 고치게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xinying Yi,</span> <span class="author">Jingjing Jiang,</span> <span class="author">Chao Ma</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2612.12304;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델은 시험할 때 계산을 더 써서 답을 여러 개 만들고 고르면 성능이 오른다. 로봇 VLA 모델에 이를 옮기기는 어렵다. 모델이 내는 동작 후보들이 서로 거의 같아서 고를 것이 없고, 성공이냐 실패냐는 작업이 다 끝나야 알 수 있어 어느 동작이 좋았는지 모른다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>EXPLORE는 게임의 저장과 불러오기처럼 동작한다. 지금 시뮬레이터 상태를 저장해 두고 동작 후보를 하나씩 실행해 본 뒤, 다시 불러와 가장 좋은 후보로 진행한다.</p>
+<p>후보는 두 무리로 만든다. 한 무리는 모델이 자신 있어 하는 동작이고, 다른 무리는 일부러 넓게 퍼뜨린 동작이다. 그래야 원래 실력을 지키면서 새로운 선택지도 본다. 점수는 성공 여부만 보지 않고 물체와의 거리, 접촉, 진행 정도 같은 물리적 신호를 매 단계 모아 매긴다. 이 점수로 후보를 비교해 강화학습(GRPO)으로 모델을 그 자리에서 조금씩 고친다. 토큰을 차례로 내는 모델과 확산 방식 모델에 모두 쓸 수 있게 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1223" height="663" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 전체 흐름. 다양한 후보를 만들고, 시뮬레이터에서 점수를 매기고, 가장 좋은 동작을 실행하며 모델을 고친다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>SimplerEnv-WidowX에서 UniVLA의 성공률이 69.8%에서 81.3%로 올랐다. 양손 작업 DexMG에서는 ACG가 36.27%에서 46.19%로 올랐다. 모델을 고치지 않고 확신이나 엔트로피로 후보만 고르거나 조정하는 방법들은 SimplerEnv에서 오히려 성능이 떨어지기도 했다. 보상을 다른 방식으로 바꾸면 개선 폭이 1.04~3.39%포인트에 그쳤다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1220" height="320" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 시험 중 적응 방법 비교. 후보만 고르는 방법과 달리 EXPLORE는 두 평가에서 모두 크게 올랐다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>시험 중에 상태를 저장하고 되돌릴 수 있는 시뮬레이터가 있어야 하며, 실험도 모두 시뮬레이션이다. 저자들은 당근처럼 길고 불규칙한 물체를 안정적으로 잡지 못하거나, 고리를 든 팔이 미세하게 흔들려 실을 못 끼우는 실패를 소개했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.37948/index.html">CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation</a><br>단순한 2.4B 모델도 정지 사진에서 만든 동작 연습 문제로 사전학습하면 큰 모델과 겨룬다는 것을 보였다.</li>
+<li><a href="../2612.03534/index.html">LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning</a><br>로봇이 지난 화면 수백 장을 기억하고, 그것을 되짚어 생각한 뒤 움직이게 했다.</li>
+<li><a href="../2612.14355/index.html">Bind-and-Reconstruct Post-Training for VLA In-Context Learning</a><br>로봇이 보여 준 시범을 제대로 읽고 따라 하도록, 시범 속 장면과 동작을 묶어 가르쳤다.</li>
+<li><a href="../2612.16143/index.html">Visual State-Attention Stagnation for Detecting and Escaping VLA Failures</a><br>로봇이 같은 헛동작을 되풀이하는 순간을 내부 신호로 알아채고, 작은 변화를 키워 빠져나오게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

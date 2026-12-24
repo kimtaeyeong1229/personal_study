@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the 80/20 Rule: High-Entropy Minority Tokens Drive Effective Reinforcement Learning for LLM Reasoning | personal_study</title>
+<meta name="description" content="entropy가 높은 토큰 20%만 갱신해도 RL 효과가 유지되거나 커졌다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Beyond the 80/20 Rule: High-Entropy Minority Tokens Drive Effective Reinforcement Learning for LLM Reasoning</h1>
+    <p class="one">entropy가 높은 토큰 20%만 갱신해도 RL 효과가 유지되거나 커졌다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Shenzhi Wang,</span> <span class="author">Le Yu,</span> <span class="author">Chang Gao,</span> <span class="author">Chujie Zheng,</span> <span class="author">Shixuan Liu,</span> <span class="author">Rui Lu,</span> <span class="author">Kai Dang,</span> <span class="author">Xionghui Chen</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.01939;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>정답 검증 보상의 RL(RLVR)이 추론을 높이는 원리는 잘 이해되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>chain-of-thought의 토큰별 entropy(불확실성)를 분석했다. 값이 높은 소수 토큰은 추론 방향이 갈리는 지점이었고, policy gradient 갱신을 이 토큰에만 적용해 봤다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen3-8B에서는 전체 갱신과 비슷했고 Qwen3-32B에서는 AIME&#x27;25가 11.04 더 높았다. entropy가 낮은 80%만 학습하면 성능이 크게 떨어졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.01317/index.html">T-SHIRT: Token-Selective Hierarchical Data Selection for Instruction Tuning</a><br>정보가 많은 토큰만 보고 주변과 일관된 데이터를 골랐다</li>
+<li><a href="../2506.01413/index.html">Incentivizing Reasoning for Advanced Instruction-Following of Large Language Models</a><br>강화학습으로 복잡한 지시를 따져 보는 추론을 길렀다</li>
+<li><a href="../2506.04723/index.html">Beyond Accuracy: Dissecting Mathematical Reasoning for LLMs Under Reinforcement Learning</a><br>RL이 수학 추론의 어떤 능력을 키우는지 세 갈래로 뜯어봤다</li>
+<li><a href="../2506.06522/index.html">Fixing It in Post: A Comparative Study of LLM Post-Training Data Quality and Model Performance</a><br>공개 post-training 데이터 둘을 비교해 더 작은 혼합 데이터를 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

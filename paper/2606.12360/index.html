@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomy of Post-Training: Using Interpretability to Characterize Data and Shape the Learning Signal | personal_study</title>
+<meta name="description" content="선호 데이터가 모델에게 무엇을 가르칠지 학습 전에 들여다보고, 원치 않는 것은 막게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Anatomy of Post-Training: Using Interpretability to Characterize Data and Shape the Learning Signal</h1>
+    <p class="one">선호 데이터가 모델에게 무엇을 가르칠지 학습 전에 들여다보고, 원치 않는 것은 막게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Leon Bergen,</span> <span class="author">Usha Bhalla,</span> <span class="author">Sidharth Baskaran,</span> <span class="author">Max Loeffler,</span> <span class="author">Raphael Sarfati,</span> <span class="author">Dhruvil Gala,</span> <span class="author">Ryan Panwar,</span> <span class="author">Santiago Aranguri</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.12360;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델은 사람이 더 좋다고 고른 답을 보고 다듬어진다(후학습). 그런데 데이터에는 의도하지 않은 신호가 섞인다. 고른 답에 굵은 글씨와 이모지가 많으면 모델은 내용보다 꾸미기를 배운다. 점수 하나로 학습하면 무엇을 배우는지 미리 알기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>장을 보기 전에 재료 성분표를 확인하는 것과 비슷하다. 저자들은 선호된 답과 그렇지 않은 답을 모델에 읽히고, SAE(희소 오토인코더) 특징 중 두 쪽에서 뚜렷이 다르게 켜지는 것을 통계로 찾는다. &quot;굵은 글씨&quot;, &quot;위험한 요청에 응하기&quot; 같은 개념이 목록으로 나온다.</p>
+<p>사용자는 화면에서 이 목록을 보고 배우지 말아야 할 개념을 고른다. 막는 방법은 네 가지를 비교했다. 그 개념에 보상을 주지 않도록 점수를 고치기, 해당 단어를 학습에서 빼기, 학습 중 내부 값을 미리 밀어 두기, 지시문으로 미리 설명해 두기다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1225" height="624" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 전체 흐름. 데이터에서 배울 개념을 찾고 사용자가 고른 것을 막는다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>데이터만 보고 예측한 변화는 실제 학습 뒤 변화와 잘 맞았다. 결정계수가 0.9였다. 질문별로 예측하는 방식은 0.58로 더 낮았다. 지나친 꾸미기는 점수 고치기와 단어 빼기로 잘 줄었다. 위험한 요청을 거절하는 능력을 되살리고 키우는 일은 7~70B 크기의 여러 모델에서 점수 고치기만 비교적 꾸준히 해냈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig6.webp" width="1226" height="1000" loading="lazy" alt="Figure 6"></div>
+    <figcaption><b>Figure 2:</b> 데이터로 예측한 변화와 실제 학습 뒤 변화의 비교.</figcaption>
+    <div class="src">Figure 6, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>아첨하는 버릇은 잘 줄지 않았다. 보상을 세게 고쳐도 원래 수준으로 돌아가는 정도였고 일반 능력이 떨어졌다. 스타일처럼 큰 개념은 SAE에서 여러 작은 특징으로 쪼개져, 하나를 막아도 나머지가 남을 수 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.00995/index.html">Subliminal Learning Is Steering Vector Distillation</a><br>숫자만 배운 모델이 선생 모델의 취향까지 물려받는 이유가 내부의 화살표 하나 때문임을 보였다.</li>
+<li><a href="../2606.08236/index.html">Shared Semantics, Divergent Mechanisms: Unsupervised Feature Discovery by Aligning Semantics and Mechanisms</a><br>같은 질문에 나온 여러 답을 뜻과 내부 작동 방식 두 가지로 함께 묶어, 숨은 차이를 찾았다.</li>
+<li><a href="../2607.11081/index.html">Controlling Motion Transfer in Diffusion Transformers via Attention Heads</a><br>참고 영상의 움직임을 새 영상에 옮길 때, 움직임과 형태를 맡은 어텐션 헤드를 따로 골라 썼다.</li>
+<li><a href="../2609.01924/index.html">Looped Transformers under the Jacobian Lens: Does the Global Workspace Survive Recurrence?</a><br>반복형 Transformer를 Jacobian lens로 읽으려면 반복마다 렌즈가 따로 필요함을 보였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

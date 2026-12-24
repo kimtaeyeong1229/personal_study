@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Heuristic Tuning: Power-Calibrated LLM Watermarking | personal_study</title>
+<meta name="description" content="LLM 워터마크의 설정값을 검출력과 왜곡의 관계식으로 골랐다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Beyond Heuristic Tuning: Power-Calibrated LLM Watermarking</h1>
+    <p class="one">LLM 워터마크의 설정값을 검출력과 왜곡의 관계식으로 골랐다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xiaopu Wang,</span> <span class="author">Zelin He,</span> <span class="author">Chengyuan Liu,</span> <span class="author">Runze Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2607.05694;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로짓을 살짝 바꿔 생성물을 표시하는 워터마크는 검출 잘 됨과 뜻 왜곡이 맞바뀐다. 설정값은 주로 감으로 정했다. 기존 분석은 설정값을 원칙적으로 고르는 데 별 도움이 안 됐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>설정값, 검출력, 왜곡 사이의 관계를 통계적으로 명시해 설계를 최적화 문제로 바꾸고, 제약 아래 가장 좋은 값을 고르는 절차를 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="901" height="771" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 언어 모델과 데이터셋에서 이론을 확인했고, 어느 한쪽을 잃지 않고는 더 나아질 수 없는 설정을 꾸준히 찾았다. 실제 배포에서 시행착오를 줄이는 것이 목적이다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.30814/index.html">When Calibration Rankings Reverse: Accuracy-Controlled Evaluation for Fair Comparison of LLMs</a><br>정확도 차이를 통제하면 LLM의 보정 순위가 자주 뒤집혔다</li>
+<li><a href="../2607.03528/index.html">Aligning Language Models with Selective Prediction</a><br>답할지 고르는 성능 자체를 목표로 LLM을 정렬하는 RLSR</li>
+<li><a href="../2607.07026/index.html">Constrained Decoding for Diffusion Language Models via Efficient Inference over Finite Automata</a><br>확산 언어 모델도 형식을 정확히 지키며 표집하는 알고리즘</li>
+<li><a href="../2607.14107/index.html">Polestar: Drift-Aware Cache Calibration and Token Commitment for Efficient Inference of Diffusion LLMs</a><br>토큰 표현의 변화를 신호로 확산 LLM을 빠르게 한 Polestar</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

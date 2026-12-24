@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distillation of Large Language Models via Concrete Score Matching | personal_study</title>
+<meta name="description" content="확률이 아니라 로짓 사이의 상대적 차이를 맞추는 증류 손실로, 교사 지식을 더 잘 옮겼다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Distillation of Large Language Models via Concrete Score Matching</h1>
+    <p class="one">확률이 아니라 로짓 사이의 상대적 차이를 맞추는 증류 손실로, 교사 지식을 더 잘 옮겼다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yeongmin Kim et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.25837;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>지식 증류는 큰 교사 모델의 다음 토큰 확률 분포를 작은 학생 모델이 따라 하게 한다. 그런데 확률은 소프트맥스를 거친 값이라, 로짓(소프트맥스 전 점수)이 크게 달라도 확률은 거의 같을 수 있다. 어휘가 큰 언어 모델에서는 대부분 토큰의 확률이 거의 0이라 정보가 더 묻힌다. 로짓을 직접 맞추는 방법도 있지만, 모든 로짓에 같은 수를 더해도 확률은 같다는 성질을 무시해 학생이 가질 수 있는 해를 불필요하게 좁힌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>CSD는 로짓 값 자체가 아니라 두 토큰 사이의 로짓 차이를 맞춘다. 교사가 고양이를 개보다 3만큼 더 높게 본다면 학생도 3만큼 높게 보게 하는 식이다. 차이만 보므로 전체에 같은 수를 더하는 것은 문제가 되지 않고, 소프트맥스가 정보를 뭉개는 일도 피한다.</p>
+<p>이것은 이산 데이터의 score matching이라는 방법에서 나왔다. 모든 토큰 쌍을 비교하면 어휘 크기의 제곱만큼 계산이 들고 학습이 불안정해지는데, 저자들은 이를 피하는 식을 유도했다. 어떤 토큰 쌍을 더 중시할지 가중치를 바꿔 한 답에 집중하는 변형과 여러 답을 고루 덮는 변형을 모두 만들 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="513" height="300" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> CSD 손실 개념도. 학생과 교사의 로짓 차이를 모든 토큰 쌍에서 맞춘다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GPT-2-1.5B를 GPT-2-0.1B로 증류할 때 다섯 지시 따르기 데이터의 평균 ROUGE-L은 CSD가 20.65로, 비교한 아홉 손실 중 가장 높았다. 기본 KL은 16.68이었다. 학생이 생성한 답을 함께 쓰면 GPT-2-0.3B 학생이 23.12로 교사의 22.99를 넘었다. Qwen2.5-7B를 1.5B로 증류한 대화 실험에서는 MT-Bench 점수가 7.69로 DistiLLM-2의 7.28보다 높았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1220" height="1028" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> GPT-2-1.5B를 0.1B로 증류할 때 손실 함수별 ROUGE-L 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>교사는 최대 9B, 학생은 대체로 작은 모델이었다. 평가는 주로 ROUGE-L과 GPT-4 채점에 기댔다. 저자들은 가중치 설계 공간에 더 좋은 변형이 있을 수 있다고 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2508.21107/index.html">Learning to Generate Unit Test via Adversarial Reinforcement Learning</a><br>테스트 생성 모델과 코드 생성 모델을 서로 겨루게 강화학습해, 정답 테스트 없이 좋은 단위 테스트를 쓰게 했다.</li>
+<li><a href="../2509.21880/index.html">No Prompt Left Behind: Exploiting Zero-Variance Prompts in LLM Reinforcement Learning via Entropy-Guided Advantage Shaping</a><br>모든 답이 다 맞거나 다 틀린 문제도 버리지 않고, 토큰 엔트로피로 조절한 학습 신호를 뽑아냈다.</li>
+<li><a href="../2510.03259/index.html">Verifying Meta-Awareness via Predictive Rewards in Reasoning Models</a><br>추론 모델이 자기 풀이의 길이와 정답률을 미리 맞히도록 보상해, 정확도와 학습 효율을 함께 올렸다.</li>
+<li><a href="../2510.15982/index.html">AMiD: Knowledge Distillation for LLMs with $α$-mixture Assistant Distribution</a><br>교사와 학생 분포를 섞는 보조 분포를 α로 일반화해, 언어 모델 증류를 더 안정적으로 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

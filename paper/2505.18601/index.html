@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flex-Judge: Text-Only Reasoning Unleashes Zero-Shot Multimodal Evaluators | personal_study</title>
+<meta name="description" content="글로 된 채점 풀이 1K개만 배운 모델이 이미지, 영상, 소리까지 채점한다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Flex-Judge: Text-Only Reasoning Unleashes Zero-Shot Multimodal Evaluators</h1>
+    <p class="one">글로 된 채점 풀이 1K개만 배운 모델이 이미지, 영상, 소리까지 채점한다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jongwoo Ko et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.18601;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>AI가 만든 그림이나 음성을 사람 대신 채점할 모델이 필요하다. 보통은 분야마다 많은 채점 데이터를 새로 모아 학습시킨다. 기존의 이미지 채점 모델은 113K쌍이나 150K쌍을 썼다. 분자처럼 채점 데이터가 드문 분야에는 이런 방법을 쓰기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>핵심 생각은 채점하는 요령은 분야가 달라도 비슷하다는 것이다. 글짓기를 꼼꼼히 비교할 줄 아는 사람은 그림을 볼 때도 기준을 세워 따질 수 있다. 그래서 FLEX-Judge는 글로만 된 채점 예시로 요령을 가르친다.</p>
+<p>예시는 답을 말하기 전에 왜 그런지 먼저 따지는 풀이가 붙은 것으로, 질이 좋은 1K개만 골랐다. 이걸로 이미지나 소리를 이미 이해하는 모델의 언어 부분만 학습시킨다. 눈과 귀에 해당하는 부분은 건드리지 않는다. 채점할 때도 먼저 생각을 쓰고 점수를 낸다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1218" height="797" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 글로 된 풀이로 학습한 뒤 이미지, 영상, 소리, 분자를 채점하는 흐름.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>이미지 채점 시험 VL-RewardBench에서 7B 크기의 FLEX-VL-7B는 전체 48.60점이었다. 바탕이 된 Qwen2.5-VL-7B의 36.3점, 이미지 데이터로 학습한 LLaVA-Critic-7B의 43.7점보다 높다. GenAI-Bench에서는 여러 번 채점해 다수결로 정하면 49.29점으로 GPT-4o의 49.20점과 비슷했다. 분자 성질 문제에서는 답 16개 중 점수가 가장 높은 것을 고르자 정확도가 77.49%까지 올랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1218" height="403" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 이미지 채점 시험에서 상용 모델, 공개 모델과 비교한 점수.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="630" height="469" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 3:</b> 이미지 생성, 편집, 영상 생성 채점에서의 비교.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>바탕 모델의 언어 부분이 조리 있게 추론할 수 있어야 한다. 3차원 모델 3D-LLM은 짧은 글만 다룰 수 있고 추론이 약해 이 방법을 쓰지 못했다. VL-RewardBench 전체 점수는 GPT-4o의 65.8점에 아직 못 미친다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.15249/index.html">Fooling the LVLM Judges: Visual Biases in LVLM-Based Evaluation</a><br>사진에 글자를 얹거나 밝기만 바꿔도 AI 심사위원의 점수가 올라간다.</li>
+<li><a href="../2505.16222/index.html">Don&#x27;t Judge Code by Its Cover: Exploring Biases in LLM Judges for Code Evaluation</a><br>전문가가 썼다는 주석 한 줄에 AI가 틀린 코드를 맞다고 채점한다.</li>
+<li><a href="../2506.03723/index.html">Verbalized Confidence Triggers Self-Verification: Emergent Behavior Without Explicit Reasoning Supervision</a><br>확신 숫자만 가르쳤는데, 모델이 자신 없을 때 스스로 검산하기 시작했다.</li>
+<li><a href="../2506.17251/index.html">Training-free LLM Verification via Recycling Few-shot Examples</a><br>문제를 풀 때 보여 준 예시를 다시 써서 여러 답 중 좋은 답을 고른다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

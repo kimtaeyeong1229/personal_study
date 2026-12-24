@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAR: Stratified Invariance and Action Refinement Empower Tiny Policies to Rival Billion-Parameter VLAs | personal_study</title>
+<meta name="description" content="파라미터 59만개짜리 작은 로봇 모델이 수십억 개짜리 모델만큼 화면 변화에 버티게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>STAR: Stratified Invariance and Action Refinement Empower Tiny Policies to Rival Billion-Parameter VLAs</h1>
+    <p class="one">파라미터 59만개짜리 작은 로봇 모델이 수십억 개짜리 모델만큼 화면 변화에 버티게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yukun Zuo,</span> <span class="author">Xinyuan Yuan,</span> <span class="author">Wandong Zhang,</span> <span class="author">Kailun Yang,</span> <span class="author">Zhao Chen,</span> <span class="author">Jie Fu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2612.23995;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>큰 VLA는 서버용 GPU가 필요한데도 조명이나 카메라 위치가 바뀌면 성능이 떨어진다. 아주 작은 로봇 모델은 빠르고 깨끗한 화면에서는 잘하지만, 화면 모습이 달라지면 무너진다. 화면을 일부러 망가뜨려 학습시키는 방법도 있지만 그것만으로는 부족했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>STAR는 같은 장면의 깨끗한 화면이 망가진 화면을 가르치게 한다. 학습할 때마다 화면에 조명 변화나 잡음을 넣은 복사본을 만들고, 모델이 두 화면에서 같은 특징을 뽑도록 맞춘다. 이때 모든 특징이 하나로 뭉개지는 문제가 생길 수 있다. 과제와 카메라별로 나눠서 특징이 충분히 퍼져 있도록 벌점을 준다.</p>
+<p>동작도 두 번에 걸쳐 만든다. 먼저 대략의 동작을 내고, 위치 정보가 살아 있는 이미지 특징을 다시 들여다보며 고친다. 망가진 화면에서 낸 동작은 고치기 전과 후 모두 깨끗한 화면에서 낸 동작을 따라가게 한다. 큰 선생 모델이나 사전학습은 쓰지 않는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="862" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 깨끗한 화면이 망가진 화면을 특징과 동작 두 곳에서 가르치는 구조다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>0.59M 크기의 STAR-0.5M은 LIBERO에서 96.45%를, 화면과 배치를 흔든 LIBERO-Plus에서 65.95%를 성공했다. 비슷한 크기의 기존 모델 MINERVA-0.5M은 LIBERO-Plus에서 36.45%였다. 과제 전체를 한 모델로 푸는 7B급 OpenVLA-OFT의 65.57%와 비슷한 수준이다. 한 번 계산에 4.28ms가 걸린다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="1003" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> LIBERO(Std.)와 LIBERO-Plus(Plus) 성공률을 큰 VLA와 작은 모델들과 비교했다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>모두 시뮬레이션 결과이고, 비교한 큰 모델의 점수는 다른 논문에서 가져왔다. 배경이 바뀌면 성공률이 29.55%로 낮고, OpenVLA-OFT는 같은 항목에서 91.00%였다. 저자들도 다양한 배경과 카메라 시점 변화에 대한 대응을 앞으로 할 일로 꼽았다. LIBERO 과제에 맞춘 모델이라 큰 VLA처럼 새로운 과제를 다루는 능력은 따로 봐야 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2612.17132/index.html">Real-Time VLAs with World Model Foresight</a><br>로봇이 움직일 때쯤의 장면을 미리 그려 보고 계획해, 계산 지연으로 생기는 어긋남을 줄였다.</li>
+<li><a href="../2612.23092/index.html">BitVLA on an Edge FPGA: Ternary Vision-Language-Action Inference End to End</a><br>가중치가 세 값뿐인 로봇 모델을 300달러짜리 소형 칩 보드에서 처음부터 끝까지 돌렸다.</li>
+<li><a href="../acl-2026.emnlp-main.1782/index.html">Does VLA Even Know the Basics? Limitations in Commonsense and World Knowledge of VLA Models</a><br>VLA 모델이 상식을 얼마나 간직하는지 행동으로 묻는 Act2Answer</li>
+<li><a href="../cvf-2026-Xu_MoEActok_A_MoE-based_Action_Tokenizer_for_Vision-Language/index.html">MoEActok: A MoE-based Action Tokenizer for Vision-Language-Action Models</a><br>기술별 전문가를 둔 action tokenizer로 VLA 성능을 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

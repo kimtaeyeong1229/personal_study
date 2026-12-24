@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual State-Attention Stagnation for Detecting and Escaping VLA Failures | personal_study</title>
+<meta name="description" content="로봇이 같은 헛동작을 되풀이하는 순간을 내부 신호로 알아채고, 작은 변화를 키워 빠져나오게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Visual State-Attention Stagnation for Detecting and Escaping VLA Failures</h1>
+    <p class="one">로봇이 같은 헛동작을 되풀이하는 순간을 내부 신호로 알아채고, 작은 변화를 키워 빠져나오게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hyeonbeom Choi,</span> <span class="author">Daechul Ahn,</span> <span class="author">Taewook Kang,</span> <span class="author">Jonghyun Choi</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2612.16143;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇 모델은 무언가에 막히면 같은 동작을 시간이 다 될 때까지 되풀이하곤 한다. 이것을 알아채려면 보통 따로 학습한 감시 모델이나 실패 자료가 필요하거나, 계산을 여러 번 해야 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="972" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 헛동작의 고리. 화면이 그대로라 시선과 동작도 그대로 되풀이된다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>헛바퀴가 도는 차 안에서는 창밖 풍경도, 운전자의 시선도 바뀌지 않는다. 저자들은 로봇 모델 안에서 같은 현상을 찾았다. 헛동작을 할 때는 화면을 읽은 값과 화면에서 주목하는 곳이 함께 거의 멈춘다. 이것을 VSAS라고 부른다. 두 값이 오래 멈춰 있으면 실패 경보를 울린다.</p>
+<p>빠져나오는 방법은 AVS다. 멈춘 것처럼 보여도 팔이 조금 움직인 작은 차이는 남아 있다. 이 차이를 멈춘 정도만큼 키워 모델에 넣으면, 모델이 자기 시도의 결과를 알아보고 다른 곳을 보며 다른 동작을 한다. 둘 다 추가 학습이 필요 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="681" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 멈춤 점수를 쌓아 경보를 울리고, 작은 차이를 키워 빠져나오게 한다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LIBERO에서 π0.5의 실패를 가려내는 AUROC(100이면 완벽)는 99.4였다. 실패 자료로 학습한 SAFE-LSTM은 93.3이었다. AVS를 쓰면 실제 로봇에서 GR00T N1.7의 평균 성공률이 49.0%에서 65.6%로 올랐다. 시뮬레이션에서는 π0.5가 96.7%에서 98.4%로 올라, 추가 학습이 필요한 방법과 비슷했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="648" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 3:</b> 네 로봇 모델에서 실패를 알아채는 성능.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>멈춤으로 나타나는 실패를 겨냥한 방법이다. 활발히 움직이면서 엉뚱한 일을 하는 실패는 이 신호의 원래 대상이 아니다. 경보 기준을 정하려면 성공한 기록 50개가 필요하다. 이미 잘하는 시뮬레이션 과제에서는 성공률 이득이 작았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2612.12304/index.html">Never Stop Learning: Test-Time Reinforcement Learning for Vision-Language-Action Models</a><br>로봇 모델이 시험 중에도 시뮬레이터에서 여러 동작을 해 보고 점수로 스스로 고치게 했다.</li>
+<li><a href="../2612.14355/index.html">Bind-and-Reconstruct Post-Training for VLA In-Context Learning</a><br>로봇이 보여 준 시범을 제대로 읽고 따라 하도록, 시범 속 장면과 동작을 묶어 가르쳤다.</li>
+<li><a href="../2612.24933/index.html">HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling</a><br>사람, 로봇, 시뮬레이션 경험 10만 시간을 한 모델로 배워 이해, 예측, 동작을 함께 하게 했다.</li>
+<li><a href="../cvf-2023-Aoshima_Deep_Curvilinear_Editing_Commutative_and_Nonlinear_Im/index.html">Deep Curvilinear Editing: Commutative and Nonlinear Image Manipulation for Pretrained Deep Generative Model</a><br>순서를 바꿔도 결과가 같은 비선형 이미지 편집 방향을 찾았다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

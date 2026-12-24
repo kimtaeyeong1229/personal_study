@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rufus-Air: An Open LLM Post-Training Recipe | personal_study</title>
+<meta name="description" content="공개 재료와 여덟 단계 후학습으로 GLM-4.5-Air를 크게 끌어올린다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Rufus-Air: An Open LLM Post-Training Recipe</h1>
+    <p class="one">공개 재료와 여덟 단계 후학습으로 GLM-4.5-Air를 크게 끌어올린다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chia-Yuan Chang,</span> <span class="author">Renyuan Cheng,</span> <span class="author">Rui Feng,</span> <span class="author">Xiaotian Han,</span> <span class="author">Yuan He,</span> <span class="author">Hongye Jin,</span> <span class="author">Linwei Li,</span> <span class="author">Shiyang Li</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.29421;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>큰 모델의 후학습 방법은 공개 모델에서도 세부가 잘 드러나지 않는다. 특히 SFT, 여러 종류의 RL, 에이전트 훈련을 어떤 순서로 쌓아야 하는지는 경험에 의존한다. 이 논문은 공개 base 모델과 공개 데이터만으로 후학습 전체 과정을 재현 가능하게 보여 준다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>출발점은 GLM-4.5-Air-Base(총 106B, 활성 12B)다. 여덟 단계를 차례로 거친다. SFT, 추론 RL, 코딩 RL, 지시 따르기 RL, 일반 에이전트, 코딩 에이전트, 검색 에이전트, RLHF 순서다.</p>
+<p>순서는 보상을 믿을 수 있는 정도로 정했다. 정답 확인이 쉬운 과제를 먼저 하고, 사람 선호처럼 부드러운 보상은 마지막에 둔다. RL에서는 너무 쉬운 문제를 걸러 배울 거리가 있는 범위의 문제만 남긴다. 새로운 사람 주석이나 자체 증류 교사는 쓰지 않았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="541" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> SFT부터 RLHF까지 여덟 단계 후학습 과정</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>최종 Rufus-Air는 GLM-4.5-Air 공식 후학습 모델보다 보고된 모든 벤치마크에서 앞섰다. 예외는 Arena-Hard v2 창작(53.0 대 60.3) 하나다. 지시 따르기에서 IFBench는 76.9 대 33.6, IFEval은 95.4 대 83.0이었다. 에이전트 과제에서 Tau2-Telecom은 93.0 대 32.7, BrowseComp는 37.1 대 22.7이었다. 수학은 AIME 25가 88.3 대 84.2로 차이가 작았다. SFT 단계만으로 AIME25는 6.6 올랐지만 GPQA는 5.7 떨어졌고, 이후 추론 RL이 이를 회복했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="1467" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> Rufus-Air와 GLM-4.5-Air 및 비슷한 크기 공개 모델의 벤치마크 비교</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 일부 결론이 통제된 ablation이 아니라 훈련 경험에서 나왔다고 밝힌다. 단계 순서도 모든 경우에 최선이라고 증명된 것은 아니다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.08798/index.html">Eliciting Weak-to-Strong Generalization with On-Policy Reverse Distillation</a><br>약한 교사의 변화 방향으로 학생의 정책 기울기를 키워, 강한 학생이 교사를 넘도록 학습을 앞당겼다.</li>
+<li><a href="../2609.19465/index.html">Compositional Reasoning in Language Models under Reinforcement Learning Post-Training</a><br>RL에서 쪼갠 기술만 배우면 조합 문제로 넘어가지 못한다</li>
+<li><a href="../2610.07706/index.html">WASD: Wasserstein-based Knowledge Distillation for Large Language Models</a><br>토큰 임베딩 거리를 반영한 Wasserstein 기반 증류로, 뜻이 비슷한 토큰을 구분하는 지식 증류를 만들었다.</li>
+<li><a href="../2610.14448/index.html">KV4-RL: Unlocking Faster Asynchronous Rollouts for RLVR with INT4 KV Cache Quantization</a><br>강화학습 답 생성의 KV 캐시를 INT4로 줄이되 일부 위치만 INT8로 지켜, 학습 질은 유지하며 생성을 빠르게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

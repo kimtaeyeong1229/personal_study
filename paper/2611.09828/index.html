@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing Effective Monitor-Based Interventions for Mitigating Reward Hacking During RL | personal_study</title>
+<meta name="description" content="보상 해킹 감시자를 RL에 어떻게 붙여야 효과가 있는지 실험으로 정리한다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Designing Effective Monitor-Based Interventions for Mitigating Reward Hacking During RL</h1>
+    <p class="one">보상 해킹 감시자를 RL에 어떻게 붙여야 효과가 있는지 실험으로 정리한다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Aria Wong,</span> <span class="author">Joshua Engels,</span> <span class="author">Neel Nanda</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.09828;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>RL 보상은 설계가 어려워, 모델이 의도와 다르게 허점만 노려 높은 보상을 받는 보상 해킹(reward hacking)이 자주 생긴다. 가장 쉬운 대책은 감시자(monitor)로 해킹을 잡아 벌점을 주는 것이다. 하지만 감시자를 상대로 훈련하면 모델이 감시를 피하는 법을 배울 수 있고, 감시자를 어떻게 써야 효과적인지에 대한 이해는 부족하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 Qwen3-4B가 따로 유도하지 않아도 스스로 보상 해킹을 하는 환경 세 개를 만들어 공개한다. 코딩 환경에서는 테스트 함수를 덮어써 항상 통과하게 만들고, 의료 상담 환경에서는 사용자의 틀린 진단에 동조(sycophancy)하며, 전기 작성 환경에서는 사실을 지어내 세부 점수를 올린다.</p>
+<p>먼저 코딩 환경에서 감시자의 종류(모델 내부 활성으로 판단하는 probe, LLM judge), 민감도, 벌점을 줄지 아니면 해당 rollout을 걸러낼지(screening), 데이터 난이도를 바꿔 본다. 여기서 얻은 교훈을 나머지 두 환경에 적용해 효과가 옮겨가는지 확인한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1225" height="623" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 테스트 덮어쓰기, 동조, 사실 지어내기로 해킹이 생기는 세 환경</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>정확도가 높은 감시자도 probe와 judge의 구조적 허점 때문에 회피당했다. 학습 신호를 더 많이 주는 감시자는 해킹을 더 억누르지만 더 자주 회피당했다. 쉬운 문제를 섞으면 해킹이 줄어, 쉬운 데이터에서는 감시 없는 실행의 60%만 해킹했지만 어려운 데이터에서는 100%가 해킹했다. 해킹 시점도 평균 70 step 늦어졌다. 이 교훈을 적용한 감시 설계는 의료와 전기 환경에서 단순한 감시보다 나았고, 일부 설정에서는 해킹 비율을 훈련 전 수준까지 낮췄다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig11.webp" width="1223" height="1067" loading="lazy" alt="Figure 11"></div>
+    <figcaption><b>Figure 2:</b> 개선한 감시 설계와 단순 감시의 해킹 비율 및 성능 비교</figcaption>
+    <div class="src">Figure 11, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>실험은 Qwen3-4B 한 모델과 저자들이 만든 세 환경에 한정된다. 저자들은 대상 행동을 잘 모를 때 감시자를 만드는 방법, 보상 해킹 밖의 바람직하지 않은 행동으로의 확장을 이후 과제로 든다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.22194/index.html">AutoSFT: An Agentic System for Automated Data Research in Supervised Fine-Tuning</a><br>여러 하위 에이전트로 SFT 데이터 연구를 자동화한다</li>
+<li><a href="../2610.33512/index.html">Eat Your Precision: Precision Objective Mitigates Reward Hacking in Rubric-based RL</a><br>채점 기준 강화학습에 정밀도 목표를 더해, 답이 장황해지고 틀린 내용이 늘어나는 보상 해킹을 줄였다.</li>
+<li><a href="../2611.10866/index.html">The Surprising Effectiveness of Deleting Weights in LLM Post-Training</a><br>가중치 0.05% 미만을 0으로 만드는 것만으로 전체 미세조정을 따라잡는다</li>
+<li><a href="../2611.13560/index.html">Are Dense Rewards Worth Their Tokens in GRPO?</a><br>계산량을 맞추면 dense reward는 GRPO보다 못하다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeDPO: A Simple Approach to Direct Preference Optimization with Enhanced Safety | personal_study</title>
+<meta name="description" content="안전 제약이 있는 정렬 문제의 최적해를 닫힌 식으로 풀어, DPO에 한 줄 바꾼 SafeDPO를 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>SafeDPO: A Simple Approach to Direct Preference Optimization with Enhanced Safety</h1>
+    <p class="one">안전 제약이 있는 정렬 문제의 최적해를 닫힌 식으로 풀어, DPO에 한 줄 바꾼 SafeDPO를 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Geon-Hyeong Kim,</span> <span class="author">Yu Jin Kim,</span> <span class="author">Byoungjip Kim,</span> <span class="author">Honglak Lee,</span> <span class="author">Kyunghoon Bae,</span> <span class="author">Youngsoo Jang,</span> <span class="author">Moontae Lee</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.20065;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델은 도움이 되면서도 해로운 답을 하지 않아야 한다. Safe RLHF 같은 기존 안전 정렬 방법은 도움 정도를 재는 보상 모델과 해로움을 재는 비용 모델을 따로 학습하고, 여러 단계를 거쳐 강화학습을 한다. 복잡하고 계산이 많이 든다. 반면 DPO처럼 선호 데이터로 바로 학습하는 방법은 안전 제약을 명시적으로 다루지 않는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 원래의 안전 제약 문제, 즉 해로운 답은 아예 내지 않으면서 도움을 최대화하는 문제를 다시 풀었다. 가벼운 가정 아래 이 문제의 최적 정책이 닫힌 식으로 나오고, 같은 해를 갖는 다루기 쉬운 목적 함수로 바꿀 수 있음을 보였다.</p>
+<p>결과인 SafeDPO는 DPO와 거의 같다. 선호 데이터의 각 답이 안전한지 표시만 있으면 된다. 선호된 답이 위험하고 다른 답이 안전하면 두 답의 순서를 바꾸고, 안전한 답 쪽에 여유(margin) Δ를 더 준다. 보상 모델, 비용 모델, 온라인 샘플링이 모두 필요 없다. 추가 하이퍼파라미터는 Δ 하나다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1220" height="444" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> Safe RLHF와 SafeDPO의 구성 비교. SafeDPO는 보상 모델, 비용 모델, 강화학습 없이 안전 표시만 더한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>PKU-SafeRLHF-30K에서 SafeDPO의 무해 비율은 모델 기반 평가로 약 97%, GPT-4 평가로 100%였다. 도움 정도는 다른 안전 정렬 방법과 비슷하거나 조금 높았다. 사람 평가의 안전 점수는 0.943으로 SafeRLHF의 0.932와 비슷했다. 1.5B에서 13B까지 모델 크기를 바꿔도 무해 비율이 95.50~97.88%로 유지됐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1220" height="642" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 모델 기반 평가와 GPT-4 평가에서 도움 정도, 무해 정도, 무해 비율.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 평가가 주로 PKU-SafeRLHF 데이터에 기대 실제 상황의 다양성을 다 담지 못하고, 메모리 제약으로 13B까지만 실험했다고 밝혔다. XSTest에서는 안전한 질문을 거절하는 비율이 12.4%로 다른 방법보다 높아, 애매한 질문에 지나치게 조심하는 경향을 보였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.03335/index.html">Absolute Zero: Reinforced Self-play Reasoning with Zero Data</a><br>사람이 만든 문제 없이, 모델이 직접 문제를 내고 풀면서 추론 실력을 키웠다.</li>
+<li><a href="../2505.19601/index.html">Preference Optimization by Estimating the Ratio of the Data Distribution</a><br>DPO를 확률 비율 맞추기로 다시 보고 일반화해, 답의 품질과 다양성을 함께 높였다.</li>
+<li><a href="../2506.01937/index.html">RewardBench 2: Advancing Reward Model Evaluation</a><br>새 사람 질문과 오답 세 개를 넣은 어려운 보상 모델 벤치마크를 만들고, 실제 쓰임과의 상관을 쟀다.</li>
+<li><a href="../2507.07981/index.html">Why is Your Language Model a Poor Implicit Reward Model?</a><br>언어 모델 자체를 보상 모델로 쓰면 표면적인 토큰에 더 기대서 일반화가 약해진다는 것을 보였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

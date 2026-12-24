@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Does the Sound Go? Tracing Acoustic Information Loss in Audio-Conditioned LLMs | personal_study</title>
+<meta name="description" content="소리를 듣는 언어 모델이 감정이나 소리를 놓치는 이유가 귀가 아니라 답하는 마지막 단계에 있음을 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Where Does the Sound Go? Tracing Acoustic Information Loss in Audio-Conditioned LLMs</h1>
+    <p class="one">소리를 듣는 언어 모델이 감정이나 소리를 놓치는 이유가 귀가 아니라 답하는 마지막 단계에 있음을 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Song-ha Jo et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>Findings of EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.05871;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>음성을 듣는 언어 모델은 말의 내용은 잘 받아 적지만 감정이나 악기 소리 같은 정보는 잘 쓰지 못한다. 흔히 받아쓰기용으로 만든 음성 인코더(Whisper)가 그런 정보를 버린다고 의심한다. 정말 귀의 문제인지 확인한 연구는 드물었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 같은 언어 모델 Qwen3.5-4B에 귀에 해당하는 인코더만 다섯 가지로 바꿔 끼웠다. 그리고 정보가 어디서 사라지는지 단계별로 검사했다. 배관에서 물이 어디서 새는지 마디마다 확인하는 것과 같다.</p>
+<p>각 단계의 내부 값에서 간단한 분류기(프로브)로 정답을 읽어 낼 수 있는지 봤다. 읽을 수 있는데 모델은 틀린 답을 하면, 정보는 있지만 말로 꺼내지 못한 것이다. 이어서 답 글자(A, B, C 등)를 고르는 마지막 층의 해당 줄만 조금 학습시켜 원인을 확인했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="971" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 인코더부터 답을 내는 층까지 정보가 남아 있는지 단계마다 확인한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>인코더를 바꿔도 해결되지 않았고 Whisper 계열이 전체적으로 가장 좋았다. 정보는 마지막 층까지 남아 있었다. 악기를 맞히는 NSynth에서는 프로브와 모델이 실제로 고른 답의 정확도 차이가 83포인트까지 벌어졌다. 답 글자에 해당하는 약 1만~2.6만 개 값만 학습시키자 정확도가 인코더마다 평균 30~42포인트 회복됐다. 모델 안쪽을 넓게 학습시키는 LoRA는 효과가 제한적이었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1395" height="825" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> 프로브와 객관식 정확도의 비교. 괄호 안이 두 값의 차이다.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig6.webp" width="756" height="741" loading="lazy" alt="Figure 6"></div>
+    <figcaption><b>Figure 3:</b> 답 글자를 고르는 줄만 학습시켰을 때 정확도가 회복되는 정도.</figcaption>
+    <div class="src">Figure 6, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>작은 언어 모델 두 개로 실험했다. 답을 고르는 객관식 분류에서 확인한 결과라, 소리를 자유롭게 설명하는 작업에도 같은 원인이 적용되는지는 더 봐야 한다. 과제마다 차이의 크기도 크게 달랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2607.11081/index.html">Controlling Motion Transfer in Diffusion Transformers via Attention Heads</a><br>참고 영상의 움직임을 새 영상에 옮길 때, 움직임과 형태를 맡은 어텐션 헤드를 따로 골라 썼다.</li>
+<li><a href="../2609.01924/index.html">Looped Transformers under the Jacobian Lens: Does the Global Workspace Survive Recurrence?</a><br>반복형 Transformer를 Jacobian lens로 읽으려면 반복마다 렌즈가 따로 필요함을 보였다.</li>
+<li><a href="../2609.13198/index.html">SPICE: Simple Polysemantic Feature Interpretation via Clustering-based Explanation</a><br>여러 개념에 반응하는 뉴런을, 어떤 입력 경로로 켜졌는지에 따라 개념별로 나눠 주었다.</li>
+<li><a href="../2609.15064/index.html">What Does an LLM Learn from Reinforcement Learning? A Mechanistic Interpretability Perspective with Fixed-SAE Track</a><br>RL이 바꾸는 내부 특징을 고정 SAE로 추적해, 새 능력보다 형식 특징을 키운다는 것을 보였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

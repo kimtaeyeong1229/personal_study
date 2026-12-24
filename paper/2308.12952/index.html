@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BridgeData V2: A Dataset for Robot Learning at Scale | personal_study</title>
+<meta name="description" content="싼 로봇 팔로 24개 환경에서 6만 개 동작을 모아 공개했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>BridgeData V2: A Dataset for Robot Learning at Scale</h1>
+    <p class="one">싼 로봇 팔로 24개 환경에서 6만 개 동작을 모아 공개했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Homer Walke,</span> <span class="author">Kevin Black,</span> <span class="author">Abraham Lee,</span> <span class="author">Moo Jin Kim,</span> <span class="author">Max Du,</span> <span class="author">Chongyi Zheng,</span> <span class="author">Tony Zhao,</span> <span class="author">Philippe Hansen-Estruch</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CoRL 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2308.12952;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇도 많은 데이터를 보면 새로운 상황에 잘 대처하리라 기대할 수 있다. 하지만 로봇 데이터는 사람이 직접 모아야 해서 느리고 비싸다. 기존 데이터는 환경과 작업이 몇 개뿐이라, 다른 연구실에서 쓰려면 장면을 똑같이 꾸며야 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>BridgeData V2는 누구나 살 수 있는 저렴한 로봇 팔로 모은 데이터다. 전체 60,096개의 동작 기록 중 50,365개는 사람이 조종한 시범이고, 9,731개는 물건을 집어 옮기는 프로그램이 자동으로 모았다. 환경은 24개, 기술은 13가지다. 집기, 밀기, 닦기, 천 접기, 서랍 열기 등이 들어 있다.</p>
+<p>한 장면에서 할 수 있는 일을 여러 개 두었다. 그래야 로봇이 장면만 보고 할 일을 짐작하지 못하고, 목표 사진이나 말로 준 지시를 실제로 봐야 한다. 저자들은 이 데이터로 모방학습과 강화학습 방법 6가지를 학습시켜 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1218" height="771" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> BridgeData V2에 담긴 환경과 기술의 예시다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>6가지 방법 모두 처음 보는 물건이나 환경에서 어느 정도 성공했다. 목표 사진을 주는 GCBC는 처음 보는 조건의 작업에서 평균 0.60, 말로 지시하는 RT-1은 0.50의 성공률이었다. 데이터 양과 모델 크기를 늘리면 성능이 올랐다. 데이터 양을 비슷하게 맞추고 기술 종류를 3가지에서 13가지로 늘리자, 처음 보는 작업의 성공률이 0.30에서 0.65로 올랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1218" height="512" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 2:</b> 왼쪽은 모델과 데이터가 클수록 성공률이 오르는 모습, 오른쪽은 3가지 기술과 13가지 기술로 학습했을 때의 비교다.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>작업은 대체로 높은 정밀도가 필요 없고, 힘을 섬세하게 다루는 일도 드물다고 저자들은 밝혔다. 성공률은 작업마다 10번, 기술 종류 비교는 20번 시험한 값이라 오차가 클 수 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2306.03310/index.html">LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning</a><br>로봇이 새 일을 배우며 옛 일을 잊는지 재는 130개 작업 시험대를 만들었다.</li>
+<li><a href="../2307.15818/index.html">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control</a><br>로봇 동작을 글자처럼 다뤄, 웹에서 배운 지식을 로봇 제어로 옮겼다.</li>
+<li><a href="../2310.08864/index.html">Open X-Embodiment: Robotic Learning Datasets and RT-X Models</a><br>로봇 22종의 데이터를 한데 모으니 서로의 경험이 도움이 됐다.</li>
+<li><a href="../2403.03954/index.html">3D Diffusion Policy: Generalizable Visuomotor Policy Learning via Simple 3D Representations</a><br>카메라 사진 대신 3D 점 구름을 써서 시범 10개로도 로봇이 일을 배우게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

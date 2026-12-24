@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TTS-Route: Query-Adaptive Test-Time Scaling Graphs on the Fly | personal_study</title>
+<meta name="description" content="질문마다 모델과 테스트 시점 확장 방식을 그때그때 골라 성능 대비 비용을 개선했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>TTS-Route: Query-Adaptive Test-Time Scaling Graphs on the Fly</h1>
+    <p class="one">질문마다 모델과 테스트 시점 확장 방식을 그때그때 골라 성능 대비 비용을 개선했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Fali Wang,</span> <span class="author">Jingying Zeng,</span> <span class="author">Zhenwei Dai,</span> <span class="author">Ziwei Dong,</span> <span class="author">Pasan Dissanayake,</span> <span class="author">Yue Xing,</span> <span class="author">Hui Liu,</span> <span class="author">Xianfeng Tang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2027</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2612.29495;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>테스트 시점 확장(TTS)은 추론할 때 계산을 더 써서 성능을 높이는 방법이다. 답을 여러 개 뽑아 고르거나(병렬), 답을 여러 번 고치거나(순차), 둘을 섞은 그래프 형태로 쓴다. 기존 연구는 과제 전체에 같은 방식을 쓰지만, 질문마다 필요한 계산량은 크게 다르다. 저자들은 약한 모델부터 강한 모델까지 있는 모음과 평균 계산 예산이 주어졌을 때, 질문마다 모델과 확장 방식을 고르는 문제를 다뤘다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>예비 실험에서 세 가지를 확인했다. 확장 그래프는 실행 중 답의 품질에 따라 바뀌어야 한다. 그래프를 직접 예측하기보다 행동별 성공 확률을 예측하는 편이 안정적이다. 값싼 탐색 답 하나와 검증기 점수를 보면 예측이 더 정확해진다.</p>
+<p>TTS-Route는 두 부분으로 된다. TTS-Router는 질문, 탐색 답, 검증기 점수로 각 행동(모델과 확장 방식)의 성공 확률을 추정하고, 성공 확률에서 비용에 라그랑주 승수를 곱한 값을 뺀 점수가 가장 큰 행동을 고른다. 승수는 목표 예산을 지키도록 미리 맞춘다. 학습이 필요 없는 TTS-Planner는 검증기 피드백을 보며 그래프를 그때그때 늘린다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="482" height="636" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 1:</b> TTS-Route 개요. 라우터가 행동을 고르고, 플래너가 검증기 피드백으로 확장 그래프를 만든다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>BEST-Route-Mix에서 약한 모델과 강한 모델 사이의 격차를 얼마나 메웠는지 나타내는 APGR은 약한 기준을 1B와 8B로 둘 때 각각 86과 76으로, FrugalGPT의 81과 65보다 높았다. 예산 50에서 정확도 92%를 실제 비용 43으로 냈다. Qwen-2.5-72B만 쓰면 95%에 비용 97이었다. 학습 없이 MT-Bench 80문제에 옮겨도 APGR 84와 79로 AutoMix(80과 68), BEST-Route(77과 63)보다 높았다. 검증기, 행동별 성공 예측, 탐색 답을 빼면 APGR이 각각 크게 떨어졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1218" height="503" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 2:</b> BEST-Route-Mix, MATH, MMLU에서의 성능과 비용 경계. 비용은 로그 FLOPs 척도다.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>실험은 세 데이터셋과 정해진 모델 모음에서 했다. 오라클 설정을 다섯 번 다시 측정하면 모델 선택이 일치하는 비율이 33.3%에 그쳐, 질문만 보고 정확히 맞히는 데는 본질적인 한계가 있다고 저자들이 분석했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2612.25546/index.html">Joint Routing and Reasoning-Budget Optimization for Heterogeneous LLM Services</a><br>대기열을 고려해 서버 선택과 추론 토큰 예산을 함께 최적화했다.</li>
+<li><a href="../2612.26120/index.html">Why LLM Routing Is Hard</a><br>LLM 라우팅이 어려운 세 가지 통계적 이유를 반복 평가로 밝혔다.</li>
+<li><a href="../2307.09476/index.html">Overthinking the Truth: Understanding how Language Models Process False Demonstrations</a><br>틀린 예시를 본 모델이 중간 층부터 잘못 따라감을 보였다</li>
+<li><a href="../cvf-2023-Dang_Search_for_or_Navigate_to_Dual_Adaptive_Thinking_for_Obj/index.html">Search for or Navigate to? Dual Adaptive Thinking for Object Navigation</a><br>물체를 찾을 때와 다가갈 때의 사고 방식을 나눠 탐색 성공률을 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

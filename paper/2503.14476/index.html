@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAPO: An Open-Source LLM Reinforcement Learning System at Scale | personal_study</title>
+<meta name="description" content="추론 모델 강화학습의 숨은 요령 네 가지를 밝히고 코드와 데이터를 모두 공개했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>DAPO: An Open-Source LLM Reinforcement Learning System at Scale</h1>
+    <p class="one">추론 모델 강화학습의 숨은 요령 네 가지를 밝히고 코드와 데이터를 모두 공개했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Qiying Yu,</span> <span class="author">Zheng Zhang,</span> <span class="author">Ruofei Zhu,</span> <span class="author">Yufeng Yuan,</span> <span class="author">Xiaochen Zuo,</span> <span class="author">Yu Yue,</span> <span class="author">Weinan Dai,</span> <span class="author">Tiantian Fan</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2503.14476;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>o1과 DeepSeek R1은 강화학습으로 추론 능력을 키웠지만 중요한 세부 사항은 공개하지 않았다. 저자들이 알려진 방법인 GRPO를 Qwen2.5-32B에 그대로 써 보니 수학 시험 AIME에서 30점에 그쳤다. DeepSeek이 보고한 같은 크기 모델의 점수는 47점이다. 모델이 비슷한 답만 내놓게 되고 학습이 불안정한 것이 원인이었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DAPO는 GRPO에 네 가지를 고친다. 첫째, 답의 확률을 한 번에 올릴 수 있는 한도를 내리는 한도보다 넓게 준다(0.28과 0.2). 드물게 나오는 새로운 풀이도 자랄 기회를 얻어 다양성이 유지된다. 둘째, 여러 번 풀어 모두 맞거나 모두 틀린 문제는 배울 것이 없으므로 빼고 다른 문제로 채운다.</p>
+<p>셋째, 풀이마다 똑같은 비중을 주던 것을 단어마다 똑같은 비중으로 바꾼다. 긴 풀이의 단어가 학습에 덜 반영되는 문제가 사라진다. 넷째, 길이 제한에 걸려 잘린 풀이를 무조건 틀렸다고 하지 않는다. 제한에 가까워질수록 벌점을 조금씩 늘린다. 채점이 쉽도록 답이 정수인 수학 문제 1만 7천 개로 바꾼 데이터도 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="612" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 확률을 올리는 한도를 넓히기 전후의 정답률과 답의 다양성(엔트로피) 비교다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>AIME 2024 점수가 GRPO의 30점에서 50점으로 올랐다. 학습 단계는 DeepSeek 실험의 절반만 썼다. 요령을 하나씩 더할 때의 점수는 36, 38, 41, 42, 50으로 올랐고, 마지막에 넣은 문제 골라내기의 효과가 가장 컸다. 학습 초기에는 없던, 풀이를 되짚고 고치는 행동도 나중에 나타났다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="790" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 학습이 진행되면서 AIME 2024 점수가 DeepSeek의 결과를 절반의 단계로 넘는 모습이다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="812" height="416" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 3:</b> 요령을 하나씩 더할 때의 점수 변화다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>수학 문제만으로 실험했다. 다른 과제에도 쉽게 옮길 수 있다는 것은 저자들의 주장이다. 주된 결과는 Qwen2.5-32B 한 모델과 AIME 2024 한 시험의 값이고, 네 요령의 효과는 정해진 순서로 더해 가며 쟀다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/reasoning-rl/index.html">추론을 가르치는 RL: Process Reward에서 GRPO 이후까지</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2503.07067/index.html">DistiLLM-2: A Contrastive Approach Boosts the Distillation of LLMs</a><br>교사의 답 확률은 높이고 학생의 답 확률은 낮추는 대조 손실로 언어 모델 증류를 강화했다.</li>
+<li><a href="../2503.12524/index.html">EXAONE Deep: Reasoning Enhanced Language Models</a><br>긴 사고 과정을 담은 데이터로 EXAONE 3.5를 미세조정해 수학과 코딩에 강한 추론 모델을 만들었다.</li>
+<li><a href="../2503.20783/index.html">Understanding R1-Zero-Like Training: A Critical Perspective</a><br>R1-Zero식 학습을 뜯어보고, 답을 쓸데없이 길게 만드는 GRPO의 치우침을 고쳤다.</li>
+<li><a href="../2504.02495/index.html">Inference-Time Scaling for Generalist Reward Modeling</a><br>채점 원칙과 비평을 스스로 쓰는 보상 모델을 학습해, 여러 번 뽑을수록 채점이 정확해지게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

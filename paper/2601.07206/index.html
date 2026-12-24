@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLMRouterBench: A Massive Benchmark and Unified Framework for LLM Routing | personal_study</title>
+<meta name="description" content="21개 데이터셋, 33개 모델, 40만 개 이상 사례로 LLM 라우팅 방법들을 같은 조건에서 다시 평가했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>LLMRouterBench: A Massive Benchmark and Unified Framework for LLM Routing</h1>
+    <p class="one">21개 데이터셋, 33개 모델, 40만 개 이상 사례로 LLM 라우팅 방법들을 같은 조건에서 다시 평가했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hao Li,</span> <span class="author">Yiqun Zhang,</span> <span class="author">Zhaoyan Guo,</span> <span class="author">Chenxu Wang,</span> <span class="author">Shengji Tang,</span> <span class="author">Qiaosheng Zhang,</span> <span class="author">Yang Chen,</span> <span class="author">Biqing Qi</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2601.07206;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 라우팅 연구가 빠르게 늘었지만, 연구마다 쓰는 모델 묶음, 데이터셋, 평가 방식이 달라 공정한 비교가 어렵다. 여러 모델로 직접 답을 다 만들어 보려면 큰 장비나 API 비용이 들어 재현도 힘들다. 그래서 라우팅이 실제로 얼마나 이득인지가 분명하지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>LLMRouterBench는 21개 데이터셋과 33개 모델에서 모은 400K개 이상의 응답 사례로 만든 벤치마크이자 통합 실행 틀이다. 성능만 보는 라우팅과 성능과 비용을 함께 보는 라우팅 두 설정을 다루고, 각 설정의 지표를 제공한다. RouteLLM, GraphRouter, FrugalGPT, EmbedLLM 등 10개 대표 라우터를 같은 조건으로 넣었다.</p>
+<p>비교 기준으로 무작위 라우터, 전체 평균이 가장 높은 모델 하나만 쓰는 Best Single, 질문마다 맞히는 모델을 사후에 고르는 Oracle을 두었다. 데이터셋마다 가장 좋은 모델 하나를 배정하는 Dataset Oracle도 함께 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1389" height="435" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> LLMRouterBench 틀. 응답 수집, 평가, 라우터 연결 부분으로 이뤄진다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>어떤 모델도 모든 분야에서 앞서지 않아, 모델 간 상호 보완성은 확인됐다. 상위 라우터는 Best Single보다 평균 정확도가 최대 4% 높았고, 같은 성능에서 비용을 최대 31.7% 줄였다. 하지만 여러 라우터의 성능이 비슷했고, 상용 라우터 OpenRouter를 포함한 일부 방법은 Best Single을 확실히 넘지 못했다. 한 설정에서 Oracle 평균은 91.64로 Dataset Oracle(73.10)보다 훨씬 높았는데, 하나의 모델만 맞히는 질문에서 라우터가 그 모델을 놓치는 탓이었다. 임베딩 모델 선택의 영향은 작았고, 모델 수를 늘리는 이득은 점점 줄었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1401" height="422" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> LLMRouterBench에서 라우팅 방법별 성능 지표. 상위 방법들이 Dataset Oracle 근처에 모여 있다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>모든 라우팅 방법을 다루지는 않았고, 공개 구현이 있는 최근 방법에 집중했다고 저자들이 밝혔다. 특정 분야, 아주 긴 문맥, 멀티모달 과제는 빠졌다. 지연 시간은 OpenRouter가 보고한 처리량으로 추정한 근사값이다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2601.01330/index.html">Beyond Gemini-3-Pro: Revisiting LLM Routing and Aggregation at Scale</a><br>오픈소스 LLM 10개를 라우팅과 답 종합으로 함께 쓰게 해, Gemini-3-Pro보다 높은 점수를 47% 비용으로 냈다.</li>
+<li><a href="../2601.03267/index.html">OpenAI GPT-5 System Card</a><br>빠른 모델과 생각하는 모델을 라우터로 묶은 GPT-5의 안전 평가 보고서다.</li>
+<li><a href="../2602.21227/index.html">Budget-Aware Agentic Routing via Boundary-Guided Training</a><br>에이전트가 단계마다 싼 모델과 비싼 모델 중 하나를 고르게 하고, 두 극단 정책을 기준선으로 써서 학습했다.</li>
+<li><a href="../2603.04445/index.html">Dynamic Model Routing and Cascading for Efficient LLM Inference: A Survey</a><br>질문마다 알맞은 LLM을 고르는 연구를 여섯 갈래와 세 가지 기준으로 정리했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

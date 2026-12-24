@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Geometry of Truth: Emergent Linear Structure in Large Language Model Representations of True/False Datasets | personal_study</title>
+<meta name="description" content="LLM 안에서 참인 문장과 거짓인 문장이 한 방향으로 나뉘어 있음을 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>The Geometry of Truth: Emergent Linear Structure in Large Language Model Representations of True/False Datasets</h1>
+    <p class="one">LLM 안에서 참인 문장과 거짓인 문장이 한 방향으로 나뉘어 있음을 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Samuel Marks,</span> <span class="author">Max Tegmark</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>COLM 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2310.06824;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM은 틀린 줄 알면서도 틀린 말을 할 때가 있다. 그래서 답이 아니라 내부 값을 보고 모델이 그 말을 참으로 여기는지 알아내려는 연구가 나왔다. 하지만 이렇게 만든 판별기가 조금 다른 문장에서 틀리는 일이 있어, 정말 참과 거짓을 읽는 것인지 논란이 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 도시 이름과 나라, 숫자의 크기 비교, 스페인어 단어 뜻처럼 참과 거짓이 분명한 짧은 문장을 모았다. LLaMA-2 모델에 넣고 내부 값을 그림으로 그려 보고, 한 종류의 문장으로 만든 판별기가 다른 종류에서도 통하는지 확인했다.</p>
+<p>판별기는 아주 단순하게 만들 수 있었다. 참 문장들의 평균과 거짓 문장들의 평균을 구해 두 점을 잇는 방향을 쓴다. 이를 mass-mean이라 한다. 마지막으로 내부 값을 이 방향으로 밀어, 모델이 거짓 문장을 참이라고 답하게 되는지 시험했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>큰 모델일수록 참과 거짓이 그림에서 또렷하게 갈렸고, 판별기가 다른 종류의 문장에도 잘 통했다. 평균을 쓰는 단순한 방법은 흔히 쓰는 logistic regression과 정확도가 비슷했다. 그러나 답을 바꾸는 힘은 더 컸다. LLaMA-2-13B에서 도시 문장으로 찾은 방향을 쓰면 거짓을 참으로 바꾸는 효과가 .77로, logistic regression의 .13보다 컸다. 1이면 완전히 바뀐 것이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1221" height="390" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> LLaMA-2-70B의 내부 값을 평면에 그린 것. 참인 문장과 거짓인 문장이 나뉜다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1188" height="513" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 방향을 찾는 방법에 따라 모델의 참, 거짓 판단을 얼마나 바꿨는지 비교.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>단순하고 논란 없는 문장만 썼다. 그래서 찾은 방향이 참인지, 널리 믿어지는 것인지는 구분하지 못한다. LLaMA-2 계열만 봤고, 일부 실험에서 예상과 다른 결과가 왜 나왔는지도 설명하지 못했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2309.16042/index.html">Towards Best Practices of Activation Patching in Language Models: Metrics and Methods</a><br>모델 부품의 역할을 찾는 실험이 설정에 따라 다른 답을 낸다는 것을 보였다.</li>
+<li><a href="../2310.01405/index.html">Representation Engineering: A Top-Down Approach to AI Transparency</a><br>뉴런이 아니라 전체 내부 상태에서 정직함 같은 개념을 읽고 조절했다.</li>
+<li><a href="../2310.10348/index.html">Attribution Patching Outperforms Automated Circuit Discovery</a><br>연결을 하나씩 바꿔 보지 않고 기울기로 한 번에 어림해 회로를 더 잘 찾았다.</li>
+<li><a href="../2310.15213/index.html">Function Vectors in Large Language Models</a><br>예시 몇 개로 배운 과제가 모델 안에서 벡터 하나로 옮겨 다님을 보였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

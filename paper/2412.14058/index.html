@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Matters in Building Vision-Language-Action Models for Generalist Robots | personal_study</title>
+<meta name="description" content="로봇용 VLA를 만들 때 무엇이 중요한지 600번 넘는 실험으로 정리했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>What Matters in Building Vision-Language-Action Models for Generalist Robots</h1>
+    <p class="one">로봇용 VLA를 만들 때 무엇이 중요한지 600번 넘는 실험으로 정리했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xinghang Li,</span> <span class="author">Peiyan Li,</span> <span class="author">Long Qian,</span> <span class="author">Minghuan Liu,</span> <span class="author">Dong Wang,</span> <span class="author">Jirong Liu,</span> <span class="author">Bingyi Kang,</span> <span class="author">Xiao Ma</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2412.14058;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>그림과 글을 배운 모델(VLM)에 동작을 붙이면 로봇용 모델(VLA)이 된다. 그런데 만드는 방법은 논문마다 달랐다. 어떤 VLM을 고를지, 동작을 어떻게 낼지, 지난 화면을 어떻게 쓸지, 다른 로봇의 데이터를 언제 넣을지에 대한 공통 답이 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 RoboVLMs라는 틀을 만들어 부품을 바꿔 끼우며 비교했다. 요리에서 재료 하나만 바꿔 맛을 비교하는 것과 같다. VLM 8종 이상과 구조 4가지를 섞어 실험했다.</p>
+<p>구조는 두 질문으로 나뉜다. 첫째, 동작을 구간으로 나눠 글자처럼 낼지, 이어지는 숫자로 낼지. 둘째, 지난 화면을 아예 안 볼지, VLM에 줄줄이 넣을지, 뒤에 붙인 작은 모듈(policy head)에서 합칠지. 평가는 시뮬레이션 CALVIN과 SimplerEnv, 실제 로봇 작업 20개에서 했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="767" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> VLA를 만들 때 정해야 할 것들. VLM 선택, 구조, 다른 로봇 데이터를 넣는 시점이다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>가장 좋은 조합은 이어지는 숫자로 동작을 내고, 지난 화면은 뒤쪽 모듈에서 합치는 방식이었다. CALVIN에서 다섯 작업 중 연달아 성공한 평균 수를 보면, KosMos 모델은 구간 방식일 때 0.55개, 최선의 조합일 때 4.49개였다. 처음 보는 환경에서는 4.25개로 이전 최고 GR-1보다 1.19개 많았다. 그림과 글을 많이 배운 VLM일수록 유리했다. 다른 로봇의 데이터는 섞어 배우는 것만으로는 늘 도움이 되지 않았고, 먼저 배운 뒤 해당 작업으로 다듬을 때 효과가 있었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1086" height="1449" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 시뮬레이션과 실제 로봇에서 RoboVLMs와 다른 방법을 비교한 결과다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 예비적인 연구라고 밝혔다. 동작을 글자로 바꾸는 더 나은 방법(FAST 등)은 충분히 시험하지 않았고, VLM 종류도 제한적이다. 이런 큰 모델을 실시간으로 돌리는 문제도 남아 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2411.00508/index.html">CLIP-RT: Learning Language-Conditioned Robotic Policies from Natural Language Supervision</a><br>비전문가가 말로 &quot;팔을 오른쪽으로 옮겨&quot;라고 고쳐 주는 것만으로 로봇에게 새 일을 가르쳤다.</li>
+<li><a href="../2411.19650/index.html">CogACT: A Foundational Vision-Language-Action Model for Synergizing Cognition and Action in Robotic Manipulation</a><br>이해는 큰 언어 모델이, 동작은 따로 둔 전문 모듈이 맡게 해 성공률을 높였다.</li>
+<li><a href="../2501.09747/index.html">FAST: Efficient Action Tokenization for Vision-Language-Action Models</a><br>동작을 JPEG처럼 압축해 글자로 바꾸니 로봇 모델이 빠르게 배웠다.</li>
+<li><a href="../2501.15830/index.html">SpatialVLA: Exploring Spatial Representations for Visual-Language-Action Model</a><br>화면에 깊이 정보를 더하고 동작을 공간 격자로 적어 3D 감각을 갖췄다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

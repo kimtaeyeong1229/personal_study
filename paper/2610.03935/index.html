@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>General Decision Models: Benchmarking and Insights Beyond Jev | personal_study</title>
+<meta name="description" content="판단 모델 25개 설정을 36개 데이터로 시험해, 잘하는 결정과 못하는 결정을 갈라냈다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>General Decision Models: Benchmarking and Insights Beyond Jev</h1>
+    <p class="one">판단 모델 25개 설정을 36개 데이터로 시험해, 잘하는 결정과 못하는 결정을 갈라냈다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Feiyu Duan,</span> <span class="author">Jiayu Lin,</span> <span class="author">Jia Wang,</span> <span class="author">Jun Xiang,</span> <span class="author">Jialiang Wu,</span> <span class="author">Xinnong Zhang,</span> <span class="author">Hanqi Yan,</span> <span class="author">Siyuan Wang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.03935;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Jev 같은 판단 모델은 글 대신 선택지별 확률을 바로 내놓아 빠르다. 그런데 어떤 종류의 결정까지 믿을 수 있는지는 분명하지 않았다. 또 결정 하나하나가 정확해도, 그 결정을 여러 번 이어 붙인 큰 시스템에서도 잘 작동하는지는 따로 확인해야 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 JEVal이라는 시험을 만들었다. 10개 분야의 36개 데이터에서 모은 11,257문항이고 영어와 중국어를 다룬다. 여기에 판단 모델과 글을 쓰는 일반 언어 모델을 합쳐 25개 설정을 올렸다. 정확도와 함께, 모델이 말한 확신이 실제 정답률과 얼마나 어긋나는지(ECE)도 쟀다.</p>
+<p>그다음 두 가지 큰 시스템에 넣어 봤다. 하나는 도구를 쓰며 고객 요청을 처리하는 τ-bench이고, 다른 하나는 사람들의 설문 답이나 선거를 흉내 내는 사회 시뮬레이션이다. 마지막으로 직접 판단 모델도 만들었다. 모델이 길게 생각한 끝에 도달한 답의 확률을, 생각 없이 내는 첫 토큰의 확률이 따라가도록 자기 자신을 가르치는 방법이다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Jev의 정확도는 78.38%, 저자들의 SII-Decision-27B는 79.24%였다. 근거가 입력에 들어 있는 문제에서는 강했지만 의학, 금융, 법처럼 전문 지식이 필요한 문제에서는 일반 언어 모델에 뒤졌다. τ-bench에서 행동 선택을 Jev로 바꾸자 한 건을 끝내는 시간의 중앙값은 267.1초에서 160.6초로 줄었지만, 성공률은 77.6%에서 66.1%로 떨어졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="1733" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> 분야별 정확도. 판단 모델은 근거가 입력에 있을 때 앞서고 의학, 금융, 법에서는 뒤진다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1401" height="271" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> τ-bench에서 행동 선택만 Jev로 바꾼 결과. 보통의 작업은 빨라지지만 성공률이 내려간다.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 큰 시스템 실험이 두 종류뿐이고, 평가한 판단 모델도 Jev 중심으로 한정됐다고 밝혔다. τ-bench는 과제마다 한 번씩만 돌렸다. 가장 높은 점수를 낸 모델은 저자들이 만든 것이다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.00831/index.html">AnyJev Technical Report</a><br>어떤 공개 모델이든 다시 학습하지 않고 고르기 모델로 바꿔 쓴다.</li>
+<li><a href="../2610.02076/index.html">LLM-as-Jev: LLMs Are Already Jev-Style Decision Models -- When and How to Fine-Tune Them</a><br>평범한 언어 모델도 추가 학습 없이 선택지 확률을 돌려주는 판단 모델로 쓸 수 있음을 보였다.</li>
+<li><a href="../2610.11978/index.html">Specialized Decision Models vs. General-Purpose LLMs: Benchmarking Jev Across Knowledge, Reasoning, and Multilingual Tasks</a><br>판단 전용 모델 Jev를 언어 모델 19개와 비교해, 지식은 강하고 여러 단계 계산은 약함을 보였다.</li>
+<li><a href="../2610.13092/index.html">When Faster Decisions Do Not Make Better Agents: An Empirical Study of Jev in Agent Workflows</a><br>결정을 빠르고 싸게 만들어도 에이전트의 일이 그만큼 잘 끝나지는 않는다는 것을 4,500번 실행으로 확인했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

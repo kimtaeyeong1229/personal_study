@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DistiLLM-2: A Contrastive Approach Boosts the Distillation of LLMs | personal_study</title>
+<meta name="description" content="교사의 답 확률은 높이고 학생의 답 확률은 낮추는 대조 손실로 언어 모델 증류를 강화했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>DistiLLM-2: A Contrastive Approach Boosts the Distillation of LLMs</h1>
+    <p class="one">교사의 답 확률은 높이고 학생의 답 확률은 낮추는 대조 손실로 언어 모델 증류를 강화했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jongwoo Ko et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2503.07067;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>지식 증류는 큰 교사 모델을 작은 학생 모델이 따라 하게 해 모델을 줄이는 방법이다. 기존 연구는 손실 함수를 새로 설계하거나 학습 데이터를 고르는 데 집중했다. 그런데 교사가 만든 답과 학생이 만든 답에 같은 손실을 똑같이 적용해, 데이터 종류와 손실의 궁합을 놓쳤다. DPO를 그대로 증류에 쓴 시도는 보상을 속이는 문제가 생겼다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DistiLLM-2는 두 종류의 답을 다르게 다룬다. 교사가 만든 답에는 학생이 그 답의 확률을 높이도록 skew KL 손실을, 학생이 만든 답에는 그 답의 확률을 낮추도록 skew reverse KL 손실을 쓴다. 좋은 예는 따라 하고 자기 실수는 덜 하게 만드는 셈이다.</p>
+<p>두 손실의 성질에 맞춰 데이터를 구성하고, 학습이 진행될수록 학생 쪽 손실의 비중을 점점 키운다. 교사와 학생 분포를 섞는 비율도 예시의 난이도에 맞춰 바꾼다. 지시 따르기, 수학, 코드 과제에서 Qwen2, Mistral, Gemma-2 계열로 실험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="442" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> KL과 reverse KL의 서로 다른 성질, 그리고 교사 답과 학생 답에서 학생 모델의 음의 로그우도 변화.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen2-7B 교사에서 Qwen2-1.5B 학생으로 증류했을 때, 세 지시 따르기 벤치마크의 평균 승률은 58.69%로 DistiLLM의 56.35%, GKD의 56.14%보다 높았다. Gemma-2-9B에서 Gemma-2-2B로 증류했을 때는 74.83%로 DistiLLM의 70.30%보다 높았다. 수학에서는 Qwen2.5-Math-1.5B의 MATH 정확도가 42.94%로 DistiLLM의 41.14%보다 높았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1401" height="457" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 세 교사와 학생 조합에서 증류 방법별 지시 따르기 승률.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>학생 모델은 대부분 2B 이하로 작았다. 지시 따르기 성능은 GPT-4o나 GPT-4o-mini가 매긴 승률로 쟀다. 학생이 매번 답을 생성해야 하므로 고정 데이터만 쓰는 증류보다 학습 비용이 든다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2501.19393/index.html">s1: Simple test-time scaling</a><br>풀이 예시 1,000개와 &quot;Wait&quot; 한 단어로, 더 오래 생각할수록 잘 푸는 모델을 만들었다.</li>
+<li><a href="../2502.13177/index.html">KL Penalty Control via Perturbation for Direct Preference Optimization</a><br>DPO의 KL 벌점 세기를 선호 쌍마다 따로 조절해, 고정값을 쓸 때보다 정렬 성능을 높였다.</li>
+<li><a href="../2503.12524/index.html">EXAONE Deep: Reasoning Enhanced Language Models</a><br>긴 사고 과정을 담은 데이터로 EXAONE 3.5를 미세조정해 수학과 코딩에 강한 추론 모델을 만들었다.</li>
+<li><a href="../2503.14476/index.html">DAPO: An Open-Source LLM Reinforcement Learning System at Scale</a><br>추론 모델 강화학습의 숨은 요령 네 가지를 밝히고 코드와 데이터를 모두 공개했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

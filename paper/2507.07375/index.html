@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bradley-Terry and Multi-Objective Reward Modeling Are Complementary | personal_study</title>
+<meta name="description" content="Bradley-Terry와 다속성 회귀 reward model을 함께 학습했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Bradley-Terry and Multi-Objective Reward Modeling Are Complementary</h1>
+    <p class="one">Bradley-Terry와 다속성 회귀 reward model을 함께 학습했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhiwei Zhang,</span> <span class="author">Hui Liu,</span> <span class="author">Xiaomin Li,</span> <span class="author">Zhenwei Dai,</span> <span class="author">Jingying Zeng,</span> <span class="author">Fali Wang,</span> <span class="author">Minhua Lin,</span> <span class="author">Ramraj Chandradevan</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2507.07375;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>reward hacking 대책은 주로 학습 분포 안에서 평가돼, 분포 밖에서는 최신 방법도 힘을 못 쓰며, 다속성 점수는 도움이 되지만 데이터가 적어 약하다. reward model의 허점을 정책이 악용하는 문제다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>embedding 공간을 공유하며 단일 선호 손실과 속성별 점수 회귀를 함께 학습한다. 두 손실의 이론적 관계도 밝혔다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="284" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>분포 밖 reward hacking에 더 강해지고 채점 능력도 올라, 7B 모델이 70B baseline을 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2507.05197/index.html">Pre-Trained Policy Discriminators are General Reward Models</a><br>두 정책이 다른지 구별하게 사전학습한 reward model POLAR를 만들었다</li>
+<li><a href="../2507.05386/index.html">Reinforcement Fine-Tuning Naturally Mitigates Forgetting in Continual Post-Training</a><br>강화 fine-tuning은 SFT와 달리 이전 지식을 거의 잊지 않았다</li>
+<li><a href="../2507.10532/index.html">Reasoning or Memorization? Unreliable Results of Reinforcement Learning Due to Data Contamination</a><br>RL의 놀라운 향상 일부가 benchmark 오염 탓일 수 있음을 보였다</li>
+<li><a href="../2507.17842/index.html">Shop-R1: Rewarding LLMs to Simulate Human Behavior in Online Shopping via Reinforcement Learning</a><br>쇼핑 행동을 흉내 내는 LLM을 이유와 행동 각각의 보상으로 RL했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

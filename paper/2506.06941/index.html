@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Illusion of Thinking: Understanding the Strengths and Limitations of Reasoning Models via the Lens of Problem Complexity | personal_study</title>
+<meta name="description" content="퍼즐 난이도를 올리면 추론 모델도 어느 지점에서 정확도가 0으로 무너졌다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>The Illusion of Thinking: Understanding the Strengths and Limitations of Reasoning Models via the Lens of Problem Complexity</h1>
+    <p class="one">퍼즐 난이도를 올리면 추론 모델도 어느 지점에서 정확도가 0으로 무너졌다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Parshin Shojaee,</span> <span class="author">Iman Mirzadeh,</span> <span class="author">Keivan Alizadeh,</span> <span class="author">Maxwell Horton,</span> <span class="author">Samy Bengio,</span> <span class="author">Mehrdad Farajtabar</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.06941;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론 모델은 수학과 코딩 시험 점수가 높다. 하지만 이런 시험 문제는 학습 데이터에 섞였을 수 있고, 난이도를 세밀하게 바꿔 볼 수도 없다. 최종 답만 채점하므로 생각 과정이 어땠는지도 알 수 없다. 저자들은 추론 모델이 정말 일반적인 추론을 하는지 통제된 조건에서 보려 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>퍼즐 네 가지를 썼다. 원판을 옮기는 하노이의 탑, 말의 자리를 바꾸는 Checkers Jumping, 강을 건너는 River Crossing, 블록을 쌓는 Blocks World다. 규칙은 그대로 두고 원판이나 블록 수만 늘리면 난이도를 원하는 만큼 올릴 수 있다. 시뮬레이터가 한 수씩 확인하므로 어디서 처음 틀렸는지도 안다.</p>
+<p>같은 회사의 생각하는 모델과 생각하지 않는 모델을 짝지어 비교했다. Claude 3.7 Sonnet의 두 모드, 그리고 DeepSeek-R1과 DeepSeek-V3다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="710" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> 네 가지 퍼즐의 시작, 중간, 목표 상태.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>구간이 셋으로 나뉘었다. 쉬울 때는 생각하지 않는 모델이 비슷하거나 더 정확하고 토큰도 적게 썼다. 중간 난이도에서는 생각하는 모델이 앞섰다. 어려워지면 둘 다 정확도가 0으로 떨어졌다. 하노이의 탑은 원판 8개 이상에서 무너졌다. 이때 생각하는 양은 토큰 예산이 남았는데도 오히려 줄었다. 푸는 순서를 프롬프트에 알려 줘도 거의 같은 지점에서 무너졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1401" height="692" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 2:</b> 퍼즐별 난이도(가로)와 정확도(세로). 생각하는 모델과 하지 않는 모델 모두 어느 지점부터 0이 된다.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 퍼즐이 추론의 좁은 일부일 뿐이라 지식이 필요한 현실 문제를 대표하지 못할 수 있다고 밝혔다. 대부분 API로만 쓰는 모델이라 내부를 들여다볼 수 없었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.18512/index.html">AcuRank: Uncertainty-Aware Adaptive Computation for Listwise Reranking</a><br>문서 관련도의 불확실성을 TrueSkill로 추적해, 순위가 애매한 문서만 LLM으로 다시 순위를 매긴다.</li>
+<li><a href="../2505.23059/index.html">From Token to Action: State Machine Reasoning to Mitigate Overthinking in Information Retrieval</a><br>검색용 추론을 긴 CoT 대신 질의 고치기, 재정렬, 멈춤 세 행동의 상태 전이로 바꿔 토큰을 74.4% 줄였다.</li>
+<li><a href="../2506.09033/index.html">Router-R1: Teaching LLMs Multi-Round Routing and Aggregation via Reinforcement Learning</a><br>라우터가 직접 생각하면서 필요할 때마다 다른 LLM을 골라 여러 번 묻는다.</li>
+<li><a href="../2506.18810/index.html">ConciseHint: Boosting Efficient Reasoning via Continuous Concise Hints during Generation</a><br>추론을 생성하는 도중에 &#x27;간결하게&#x27; 같은 힌트를 주기적으로 끼워 넣어, 정확도를 지키며 추론을 짧게 만든다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

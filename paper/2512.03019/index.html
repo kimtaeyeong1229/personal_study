@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distribution-Calibrated Inference Time Compute for Thinking LLM-as-a-Judge | personal_study</title>
+<meta name="description" content="생각하는 LLM 심판의 여러 판정을 분포에 맞춰 합쳤다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Distribution-Calibrated Inference Time Compute for Thinking LLM-as-a-Judge</h1>
+    <p class="one">생각하는 LLM 심판의 여러 판정을 분포에 맞춰 합쳤다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hamid Dadkhahi,</span> <span class="author">Firas Trabelsi,</span> <span class="author">Parker Riley,</span> <span class="author">Juraj Juraska,</span> <span class="author">Mehdi Mirzazadeh</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2512.03019;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론형 LLM 심판은 한 번의 판정에 잡음이 많고, 무승부를 허용하면 다수결 같은 흔한 합산 규칙은 일관되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>항목마다 생각과 점수를 여러 번 뽑고, 승, 무, 패의 개수를 Bradley-Terry-Davidson 모형으로 다룬다. 승패 차이와 무승부가 아닌 비율을 함께 써서 아슬아슬한 차이와 뚜렷한 합의를 구분한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="735" height="485" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 벤치마크에서 기본 방법보다 평균 절대 오차가 줄고 정확도가 올랐으며, 사람 합의 기준으로는 개별 평가자와 같거나 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2512.01556/index.html">LEC: Linear Expectation Constraints for Selection-Conditioned Risk Control in Selective Prediction and Routing Systems</a><br>받아들인 답의 오류율을 지정한 수준 아래로 보장하는 LEC</li>
+<li><a href="../2512.02044/index.html">Beyond Confidence: Adaptive and Coherent Decoding for Diffusion Language Models</a><br>확산 언어 모델이 이전 단계와 일관되게 생성하도록 하는 CCD</li>
+<li><a href="../2512.17375/index.html">AdvJudge-Zero: Binary Decision Flips in LLM-as-a-Judge via Adversarial Control Tokens</a><br>짧은 제어 토큰으로 LLM 심판의 이분 판정을 뒤집었다</li>
+<li><a href="../2512.19905/index.html">Demystifying LLM-as-a-Judge: Analytically Tractable Model for Inference-Time Scaling</a><br>답을 여러 번 뽑아 심판이 고를 때의 효과를 수식으로 풀기</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

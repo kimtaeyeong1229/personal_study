@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alleviating Hallucinations from Knowledge Misalignment in Large Language Models via Selective Abstention Learning | personal_study</title>
+<meta name="description" content="모르는 지식은 [REJ] 토큰으로 기권하게 학습해 환각을 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Alleviating Hallucinations from Knowledge Misalignment in Large Language Models via Selective Abstention Learning</h1>
+    <p class="one">모르는 지식은 [REJ] 토큰으로 기권하게 학습해 환각을 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">ACL 2025;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사전학습 때 익히지 않은 지식을 미세조정에서 접하면, LLM은 자기가 아는 것에 근거하지 않은 사실을 지어내도록 배울 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SEAL이라는 학습 목표는 원하는 지식 분포와 어긋나는 토큰을 [REJ] 토큰으로 거부할 수 있게 한다. 모든 정답에 무조건 높은 확률을 주는 대신 모른다고 할 길을 열어 준다. 추론 때는 배운 [REJ] 확률로 불확실한 예측에 벌점을 준다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="1010" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>단답형과 장문형 QA 데이터셋 6개, 크기가 다른 LLM 3개에서 환각이 줄었고 지시를 따르는 능력은 유지됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.38365/index.html">Irreducible Supervision Enables Compositional Generalization in Post-Training</a><br>조합 추론은 SFT 데이터가 지름길을 허용하지 않아야 생겼다</li>
+<li><a href="../2612.02551/index.html">Benchmarking Membership Privacy Risks in Preference-Based LLM Post-Training</a><br>선호 데이터가 학습에 쓰였는지 드러나는 위험을 쟀다</li>
+<li><a href="../acl-2025.acl-long.1263/index.html">Teaching an Old LLM Secure Coding: Localized Preference Optimization on Distilled Preferences</a><br>보안 관련 토큰만 집중 최적화해 LLM 코드의 취약점을 줄였다</li>
+<li><a href="../acl-2025.acl-long.1297/index.html">Generative Reward Modeling via Synthetic Criteria Preference Learning</a><br>판단 기준을 트리로 엮어 생성형 reward model의 추론을 최적화</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

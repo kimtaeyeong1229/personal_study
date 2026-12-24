@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning While Staying Curious: Entropy-Preserving Supervised Fine-Tuning via Adaptive Self-Distillation for Large Reasoning Models | personal_study</title>
+<meta name="description" content="SFT에서 탐색 능력을 지켜 이후 RL 성과를 높이는 CurioSFT">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Learning While Staying Curious: Entropy-Preserving Supervised Fine-Tuning via Adaptive Self-Distillation for Large Reasoning Models</h1>
+    <p class="one">SFT에서 탐색 능력을 지켜 이후 RL 성과를 높이는 CurioSFT</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">ACL 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>SFT 뒤에 RL을 하는 방식에서 SFT는 시범을 흉내 내며 과신과 다양성 감소를 낳아 RL이 탐색할 폭을 좁힌다. 단순히 entropy 규제를 넣으면 확률만 평평해질 뿐이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>모델이 스스로 만든, temperature로 부드럽게 한 교사에게서 증류받아 제 능력 안에서 탐색하게 한다. 증류 강도는 entropy를 보고 조절해, 추론 토큰에서는 탐색을 키우고 사실 토큰은 안정시킨다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="624" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>SFT 단계에서 일반 SFT보다 분포 안 과제 2.5점, 분포 밖 과제 2.9점 앞섰고, RL 단계에서는 평균 5.0점 향상했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2026.acl-long.505/index.html">Learning from Evolving Training Dynamics: An Entropy-Maximizing Data Curation Strategy for LLM Supervised Post-Training</a><br>모델 실력이 느는 것에 맞춰 학습 샘플을 다시 고르는 EVO-Curate</li>
+<li><a href="../acl-2026.acl-long.518/index.html">Beyond Pedagogical Principles: Multi-Horizon Preference Optimization for Efficient Socratic Tutoring</a><br>턴별 교수법과 대화 전체 효과를 함께 보상하는 소크라테스식 튜터 학습</li>
+<li><a href="../acl-2026.acl-long.869/index.html">TLSA: LLM-Guided Text-Label Space Alignment with Contrastive Learning for Generalized Category Discovery</a><br>글과 라벨 이름을 같은 공간에 맞춰 새 범주를 발견하는 TLSA</li>
+<li><a href="../acl-2026.acl-short.32/index.html">From Narrow Unlearning to Emergent Misalignment in LLMs</a><br>특정 분야의 거부를 지우면 다른 분야 안전성까지 무너질 수 있다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

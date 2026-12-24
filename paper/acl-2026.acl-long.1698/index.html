@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reasoning Hijacking: The Fragility of Reasoning Alignment in Large Language Models | personal_study</title>
+<meta name="description" content="목표는 그대로 두고 판단 기준을 주입해 LLM 추론을 가로채는 공격">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Reasoning Hijacking: The Fragility of Reasoning Alignment in Large Language Models</h1>
+    <p class="one">목표는 그대로 두고 판단 기준을 주입해 LLM 추론을 가로채는 공격</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">ACL 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 안전 연구는 공격자가 작업 목표를 바꿔치기하는 goal hijacking을 막는 데 집중해 왔다. 저자들은 그것만으로는 불완전하다고 본다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Reasoning Hijacking은 시스템 지시를 뒤엎지 않고 가짜 판단 지름길을 주입해 결정 논리를 조종한다. 이를 Criteria Attack으로 구현해 악성 댓글, 부정 리뷰, 스팸 탐지에서 실험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="368" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>최신 모델도 의미를 꼼꼼히 분석하기보다 주입된 지름길을 따랐고, 목표 이탈을 찾는 SecAlign, StruQ 같은 방어를 우회할 수 있었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2026.acl-long.158/index.html">OASIS: Online Sample Selection for Continual Instruction Tuning</a><br>지금까지 본 데이터와 비교해 학습 샘플을 고르는 온라인 선택법</li>
+<li><a href="../acl-2026.acl-long.1598/index.html">From Individual to Common: An Early Exploration of Consensus in Non-verifiable Data for Balanced Preference Optimization</a><br>미묘한 차이만 있는 응답 쌍으로 선호 학습해 객관 성능을 지켰다</li>
+<li><a href="../acl-2026.acl-long.1699/index.html">The Dominance of Text Space: Unveiling the Asymmetric Nature of Cross-Modal Alignment in Large Language Models</a><br>글 공간을 고정축으로 보고 시각 특징만 맞추게 projector를 규제</li>
+<li><a href="../acl-2026.acl-long.1729/index.html">DUAL RM: Beyond Rule-based Preference Reward Modeling via Meta-Reward</a><br>추론의 옳고 그름 대신 답 품질 변화로 reward model을 평가</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

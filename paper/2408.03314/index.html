@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters | personal_study</title>
+<meta name="description" content="문제 난이도에 맞춰 답하는 방식을 바꾸면 모델을 키우는 것보다 나을 때가 있다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters</h1>
+    <p class="one">문제 난이도에 맞춰 답하는 방식을 바꾸면 모델을 키우는 것보다 나을 때가 있다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Charlie Snell,</span> <span class="author">Jaehoon Lee,</span> <span class="author">Kelvin Xu,</span> <span class="author">Aviral Kumar</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2408.03314;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM의 성능을 올리는 흔한 방법은 모델을 더 크게 학습하는 것이다. 다른 길은 답할 때 계산을 더 쓰는 것이다. 답을 여러 개 뽑아 고르거나 고쳐 쓰는 식이다. 이 방법이 효과가 있다는 연구와 없다는 연구가 엇갈려서, 언제 어떻게 써야 하는지 정리가 필요했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 두 방법을 나눠 봤다. 하나는 풀이의 각 단계를 채점하는 모델(PRM)을 두고 좋은 풀이를 찾는 탐색이다. 다른 하나는 앞서 쓴 답을 보고 고쳐 쓰도록 학습시킨 모델이다. 시험공부로 치면 여러 번 따로 풀어 보고 고르기와, 한 답안을 계속 고치기의 차이다.</p>
+<p>실험해 보니 문제 난이도에 따라 좋은 방법이 달랐다. 쉬운 문제는 계속 고치기가 좋고, 어려운 문제는 새로 풀기와 고치기를 섞는 편이 좋았다. 그래서 문제를 난이도 다섯 단계로 나누고, 단계마다 가장 좋은 방법을 골라 쓰는 compute-optimal 전략을 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1401" height="744" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 1:</b> 답을 따로 여러 개 뽑는 방식과 앞의 답을 보며 이어서 고치는 방식의 차이.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>PaLM 2-S*로 수학 문제 모음 MATH를 풀었다. 이 전략은 답을 여러 개 뽑아 고르는 방식과 비슷한 정확도를 최대 4배 적은 계산으로 냈다. 예를 들어 탐색에서는 64번 생성할 일을 16번으로 줄였다. 전체 계산량을 맞춰 비교하면, 쉽거나 중간인 문제에서는 작은 모델이 답할 때 계산을 더 쓰는 쪽이 약 14배 큰 모델보다 나을 때가 있었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="1258" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 왼쪽은 난이도별 전략과 다른 방법의 정확도, 오른쪽은 더 큰 모델과 계산량을 맞춘 비교.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>가장 어려운 문제에서는 계산을 더 써도 거의 나아지지 않았고, 이때는 모델을 더 크게 학습하는 편이 나았다. 난이도를 알아내는 데도 계산이 꽤 드는데, 이 비용은 비교에 넣지 않았다. 수학 문제와 한 계열의 모델에서만 실험했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2404.14618/index.html">Hybrid LLM: Cost-Efficient and Quality-Aware Query Routing</a><br>질문 난이도를 미리 짐작해 쉬운 질문은 작은 모델로 보내 비용을 줄인다.</li>
+<li><a href="../2406.18665/index.html">RouteLLM: Learning to Route LLMs with Preference Data</a><br>사람들의 모델 비교 투표로 라우터를 학습시켜 비싼 모델 호출을 줄였다.</li>
+<li><a href="../2410.03834/index.html">GraphRouter: A Graph-based Router for LLM Selections</a><br>작업, 질문, LLM을 노드로 둔 그래프에서 간선을 예측해, 질문마다 성능과 비용이 맞는 LLM을 고른다.</li>
+<li><a href="../2410.10347/index.html">A Unified Approach to Routing and Cascading for LLMs</a><br>모델을 한 번 고르는 방식과 차례로 시도하는 방식을 합쳐 최적 전략을 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

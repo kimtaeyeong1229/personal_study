@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supercharging Olmo-core for Efficient and Scalable MoE Training | personal_study</title>
+<meta name="description" content="Olmo-core 학습 시스템을 MoE에 맞게 다시 짜서 1.2T 모델까지 학습할 수 있게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Supercharging Olmo-core for Efficient and Scalable MoE Training</h1>
+    <p class="one">Olmo-core 학습 시스템을 MoE에 맞게 다시 짜서 1.2T 모델까지 학습할 수 있게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Tianhua Tao,</span> <span class="author">Akshita Bhagia,</span> <span class="author">Dirk Groeneveld,</span> <span class="author">Pete Walsh,</span> <span class="author">Tyler Romero,</span> <span class="author">Yashas Samaga,</span> <span class="author">Jacob Morrison,</span> <span class="author">Iz Beltagy</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.18956;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE 모델은 전체 파라미터가 늘어도 토큰당 계산은 거의 그대로다. 하지만 가중치 저장, 기울기 동기화, 옵티마이저 갱신은 전체 파라미터 수에 비례한다. 밀집 모델용으로 만든 기존 Olmo-core는 FSDP 방식이라 마이크로배치마다 가중치를 모았다 버렸다. 그래서 전문가를 늘리면 쓸모 있는 계산은 같은데도 처리량이 떨어졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1401" height="399" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 1:</b> 활성 크기를 거의 고정하고 전문가 파라미터를 늘릴 때의 처리량. 옛 FSDP 경로는 떨어지고 새 경로는 유지된다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 학습 스택을 처음부터 다시 구성했다. 각 GPU가 자기 몫의 모델을 계속 들고 있다가 옵티마이저 단계마다 한 번 동기화하는 DDP를 쓰고, 옵티마이저 상태는 나눠 저장했다. 여기에 전문가를 GPU들에 나누는 전문가 병렬화, 층을 나누는 파이프라인 병렬화, 활성값을 다시 계산하는 기법을 더했다.</p>
+<p>전문가 병렬화에서는 토큰을 묶어 재배열한 뒤 보내지 않고, 각 토큰 행을 목적지 전문가의 버퍼에 바로 쓴다. 이를 위해 GPU끼리 직접 메모리를 쓰는 NVSHMEM을 썼다. 라우팅 정보는 GPU 안에만 두어 CPU와의 동기화를 없앴다. 8비트 형식 MXFP8로 계산과 통신량을 줄였고, 병렬 배치가 바뀌어도 이어서 학습할 수 있는 체크포인트를 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1401" height="1017" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 2:</b> 새 Olmo-core DDP 학습 스택의 구성 요소.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>B300 GPU 노드에서 전체 12.9B부터 1.2T 파라미터까지, 최대 512개 GPU로 학습할 수 있었다. 1.2T 설정은 MXFP8과 층별 재계산으로 GPU당 858 TFLOP/s의 유효 계산 속도를 냈다. 실험용 DeepEP v2 경로로는 2.38T 모델도 돌렸다. 한 번의 순전파 측정에서 토큰 분배와 결합 시간은 5.916ms에서 4.721ms로 줄었다. 저자들은 라우터가 부하 균형 손실 값은 낮추면서 실제 불균형은 키우는 현상을 찾아 Token Gerrymandering이라 불렀다.</p>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>옛 스택과 새 스택 비교는 여러 요소를 함께 바꾼 결과라 각 기법의 효과를 따로 보여 주지 않는다. 2.38T 설정은 짧은 시간 동안 아홉 단계만 측정했다. 통신과 계산을 겹치면 오히려 커널이 느려지는 경우도 있었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.16882/index.html">Pretraining Data Statistics Shape the Phases of Learning Entity Comparison in Language Models</a><br>개체 비교를 배우는 세 단계가 사전학습 데이터 통계로 정해진다는 것을 보였다.</li>
+<li><a href="../2611.16905/index.html">Factored One-sided Adam-Moment for Practical and Scalable SOAP</a><br>SOAP 옵티마이저의 한쪽 행렬을 버리고 2차 모멘트를 행과 열 통계로 근사해, 메모리를 절반으로 줄였다.</li>
+<li><a href="../2611.36205/index.html">Grouped Mixture-of-Experts</a><br>은닉 상태를 여러 그룹으로 나눠 그룹마다 전문가를 고르게 해 MoE 성능을 높였다.</li>
+<li><a href="../2611.37471/index.html">Scaling Laws for LLM Memory Sparsity</a><br>희소 메모리 층의 스케일링 법칙을 세워, 어떤 예산에서 PKM이 MoE보다 나은지 보였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reliable Decision Making via Calibration Oriented Retrieval Augmented Generation | personal_study</title>
+<meta name="description" content="찾아온 문서가 정말 옳은 결정으로 이어질지 예측해 문서를 고르고 확신도 알려 준다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Reliable Decision Making via Calibration Oriented Retrieval Augmented Generation</h1>
+    <p class="one">찾아온 문서가 정말 옳은 결정으로 이어질지 예측해 문서를 고르고 확신도 알려 준다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chaeyun Jang,</span> <span class="author">Deukhwan Cho,</span> <span class="author">Seanie Lee,</span> <span class="author">Hyungi Lee,</span> <span class="author">Juho Lee</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2411.08891;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델이 모르는 것을 보충하려고 문서를 찾아 함께 읽히는 방법을 RAG라 한다. 그런데 질문과 비슷한 문서가 늘 도움이 되는 것은 아니다. 엉뚱한 문서를 읽고도 모델은 자신 있게 답하고, 사람은 자신 있는 답을 더 믿는다. 그 결과 사용자가 잘못된 결정을 내릴 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>CalibRAG는 문서가 질문과 얼마나 비슷한지 대신, 이 문서를 읽고 결정하면 맞을 확률이 얼마인지를 묻는다. 시차 적응에 멜라토닌을 먹어도 되는지 묻는다면, 멜라토닌을 넓게 설명한 문서보다 시차 문제를 직접 다룬 문서에 높은 점수를 줘야 한다.</p>
+<p>이 확률을 예측하는 모델을 따로 학습시킨다. 문서로 만든 안내문을 사용자 역할의 언어 모델에 주고 결정을 10번 하게 한 뒤, 맞은 비율을 정답으로 삼는다. 실제로 쓸 때는 문서를 이 확률 순으로 다시 세우고, 확률이 너무 낮으면 질문을 고쳐 다시 찾는다. 확률은 답과 함께 확신으로 보여 준다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1220" height="713" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 비슷함으로 문서를 고르는 방법과 CalibRAG가 고르는 방법의 차이.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>HotpotQA에서 문서를 다시 줄 세우는 방법들과 비교했다. 정확도는 42.37%로 LLM-rerank의 38.52%보다 높았다. 확신과 실제 정답률의 차이인 ECE는 낮을수록 좋은데, 0.248에서 0.106으로 줄었다. WebQA에서 SelfRAG와 비교하면 정확도 차이는 작지만 ECE는 0.478에서 0.217로 크게 줄었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1211" height="290" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 다른 RAG 방법과 비교한 정확도와 확신의 정확성.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>결정을 내리는 사용자는 실제 사람이 아니라 언어 모델이 대신했다. 예측 모델을 위한 데이터를 만들고 학습하는 비용이 추가로 든다고 저자들이 밝혔다. 질문을 고쳐 다시 찾으면 시간도 더 걸린다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.14872/index.html">How to Evaluate Reward Models for RLHF</a><br>보상 모델 시험 점수가 실제로 좋은 챗봇으로 이어지는지 끝까지 확인했다.</li>
+<li><a href="../2410.20774/index.html">Are LLM-Judges Robust to Expressions of Uncertainty? Investigating the effect of Epistemic Markers on LLM-based Evaluation</a><br>잘 모르겠다는 말 한마디가 붙으면 AI 채점자는 맞는 답도 틀렸다고 한다.</li>
+<li><a href="../2411.15100/index.html">XGrammar: Flexible and Efficient Structured Generation Engine for Large Language Models</a><br>문맥 없이 판정되는 토큰을 미리 걸러 JSON 형식 강제를 거의 공짜로 만든다.</li>
+<li><a href="../2412.13663/index.html">Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference</a><br>BERT를 요즘 기술로 다시 만들어 더 빠르고 긴 글도 읽게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

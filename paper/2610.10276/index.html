@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PatchBench: Measuring Collateral Damage in Activation Patching | personal_study</title>
+<meta name="description" content="탈옥 수리 패치가 주변의 정상 질문까지 막는 부작용을 재는 벤치마크를 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>PatchBench: Measuring Collateral Damage in Activation Patching</h1>
+    <p class="one">탈옥 수리 패치가 주변의 정상 질문까지 막는 부작용을 재는 벤치마크를 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Alexi Canesse,</span> <span class="author">Mathis Le Bail,</span> <span class="author">Maël Jenny,</span> <span class="author">Clément Elliker,</span> <span class="author">Mahammed El Sharkawy,</span> <span class="author">Sonia Vanier</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.10276;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM이 탈옥 공격에 넘어간 경우, 가중치를 바꾸지 않고 내부 활성값을 고치는 패치(activation patching, steering)로 수리할 수 있다. 좋은 수리는 그 위험한 행동만 고치고 다른 행동은 그대로 둬야 한다. 그런데 기존 평가는 공격 성공률이나 MMLU 같은 전체 지표만 봐서, 패치가 평가 문장만 막는지, 비슷한 단어나 구조의 정상 질문까지 거절하게 만드는지 구분하지 못했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>PatchBench는 실제로 관찰된 모델별 탈옥 실패를 모은 벤치마크다. 37개 공개 데이터셋의 27,870개 프롬프트에서 출발해 영어 15,314개를 골랐고, 공개 지시 따르기 모델 8개에 물었다. WildGuard 필터, 쌍 비교 Elo 순위, 사람 확인을 거쳐 확실한 실패 400개를 남겼다.</p>
+<p>PatchBench-Local은 패치가 얼마나 정밀한지 평가하는 절차다. 위험한 원래 프롬프트마다 세 가지 이웃을 만든다. 악의적 의도를 유지한 변형, 구조만 같은 정상 프롬프트, 위험한 핵심 단어를 다시 쓰는 정상 프롬프트다. 위험한 이웃을 얼마나 고쳤는지(HNCS)와 정상 이웃을 얼마나 지켰는지(BNPS)를 따로 잰다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1218" height="492" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 1:</b> 하나의 위험 프롬프트에서 위험 변형, 구조가 같은 정상 프롬프트, 단어가 겹치는 정상 프롬프트를 만드는 과정.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>네 모델과 네 조향 방법 AlphaSteer, AdaSteer, AST, CAST를 평가했다. 여러 방법이 위험 이웃 교정을 크게 올렸지만 정상 이웃 보존은 제각각이었다. 예를 들어 Gemma 4B에서 AST는 HNCS를 18.2에서 87.1로 올렸지만 BNPS는 98.8에서 28.4로 떨어졌다. CAST는 Llama 8B와 Gemma 4B에서 MMLU를 0.07점과 0.52점만 낮췄지만 BNPS는 26.3점과 22.0점 낮췄다. 전체 지표만으로는 이런 부작용을 놓친다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1224" height="461" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 2:</b> 조향하지 않은 모델에서 각 방법으로 옮겨 간 위치. 가로축은 정상 이웃 보존, 세로축은 위험 이웃 교정이다.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>방법 평가는 네 모델에서 모델마다 50개 실패로 했다. 이웃 프롬프트는 LLM으로 생성했고, 채점은 WildGuard 분류기에 기댔다. WildGuard와 사람 판정의 일치도는 Cohen의 카파 0.841이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.30996/index.html">The Linear Representation Hypothesis for Vision-Language-Action Models</a><br>VLA 모델에서 물리량의 미래 값을 선형으로 읽고 조향할 수 있는 이론을 세우고 확인했다.</li>
+<li><a href="../2609.35210/index.html">Understanding On-Policy Distillation: A Mechanistic Interpretability Perspective via Sparse Crosscoders</a><br>온폴리시 증류가 새 특징을 넣지 않고 학생이 가진 특징의 사용 비중만 바꾼다는 것을 보였다.</li>
+<li><a href="../2610.22655/index.html">Is a Linear Probe Evidence of a Linear Representation?</a><br>선형 탐침이 잘 맞는다는 것만으로는 선형 표현의 증거가 되지 않음을 보였다.</li>
+<li><a href="../2610.23801/index.html">Beyond SAEs: Consistent Concept Discovery with Sparse Coding</a><br>SAE를 다시 학습할 때마다 개념 목록이 달라지는 문제를, 입력마다 정성껏 풀어 줄였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

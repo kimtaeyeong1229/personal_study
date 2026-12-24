@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why LLM Routing Is Hard | personal_study</title>
+<meta name="description" content="LLM 라우팅이 어려운 세 가지 통계적 이유를 반복 평가로 밝혔다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Why LLM Routing Is Hard</h1>
+    <p class="one">LLM 라우팅이 어려운 세 가지 통계적 이유를 반복 평가로 밝혔다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Lucas Fievet</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2612.26120;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모델 라우팅은 쉬워 보인다. 모델들을 평가해 강점을 찾고 라우터를 학습하면 된다. 하지만 한 과제에서 어떤 모델이 성공하고 다른 모델이 실패한 것이 실제 강점인지 운인지는 평가 몇 번으로 알기 어렵다. 저자들은 쓸모 있는 모델 특화가 언제 측정되고, 구별되고, 학습될 수 있는지를 물었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>과제 하나를 시도하기 전에 모델 하나를 고르는 상황을 다뤘다. 데이터는 SWE-bench Verified, Terminal-Bench 2.0, SuperGPQA이고, Claude Opus 5.5, GPT-6.1 Sol, Kimi K3.1 Pro, DeepSeek V4.1 Flash 1017을 반복 평가했다.</p>
+<p>세 가지 장벽을 따로 봤다. 첫째, 겉보기 특화를 막으려고 잡음을 보정한 특화 지표를 만들었다. 둘째, 정해진 평가 예산에서 라우팅 후회를 가장 줄이도록 평가 횟수를 배분하는 방법을 유도했다. 셋째, 요청 문장만으로 과제별 승자를 예측할 수 있는지 텍스트 기반 라우터 네 개로 확인했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="399" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 세 장벽의 읽기 안내. 이득이 진짜인지, 구별할 수 있는지, 요청에서 알아볼 수 있는지를 차례로 묻는다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>성공률이 50%로 똑같은 두 모델을 과제마다 열 번씩 평가해도, 기대되는 겉보기 라우팅 이득이 8.81 퍼센트포인트나 생겼다. 선택과 채점을 다른 시도로 나누자 코딩 벤치마크의 이득은 0.9~5.3점이었고, 어떤 구간도 0보다 확실히 크지 않았다. 적응형 배분은 128번 시도에서 3.77점으로, 균등 배분의 3.66점보다 조금 나았다. 학습에 쓰지 않은 58개 과제에서는 텍스트 기반 라우터 네 개 모두 가장 좋은 단일 모델을 넘지 못했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig8.webp" width="1401" height="673" loading="lazy" alt="Figure 8"></div>
+    <figcaption><b>Figure 2:</b> 단일 모델 선택 대비 라우팅 이득. 같은 시도로 고르고 채점한 겉보기 이득과 따로 채점한 이득을 비교한다.</figcaption>
+    <div class="src">Figure 8, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>벤치마크가 작고 일부는 거의 포화돼 품질 개선 여지와 학습 다양성이 모두 제한됐다. 일반화 실패가 데이터 부족, 문맥 부족, 표현 부족 중 무엇 때문인지는 구분하지 못했다고 저자들이 밝혔다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/model-routing/index.html">Model Routing: 이 질문을 어느 모델에게 맡길 것인가</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2612.04220/index.html">StratEdit: Curbing Overthinking Across 8B-550B LLMs via &lt;0.3% Static Weight Edits Without RL</a><br>가중치 0.3% 미만을 한 번 고쳐, 쉬운 문제에서 일찍 멈추고 어려운 문제는 깊게 생각하게 했다.</li>
+<li><a href="../2612.25546/index.html">Joint Routing and Reasoning-Budget Optimization for Heterogeneous LLM Services</a><br>대기열을 고려해 서버 선택과 추론 토큰 예산을 함께 최적화했다.</li>
+<li><a href="../2612.29495/index.html">TTS-Route: Query-Adaptive Test-Time Scaling Graphs on the Fly</a><br>질문마다 모델과 테스트 시점 확장 방식을 그때그때 골라 성능 대비 비용을 개선했다.</li>
+<li><a href="../2307.09476/index.html">Overthinking the Truth: Understanding how Language Models Process False Demonstrations</a><br>틀린 예시를 본 모델이 중간 층부터 잘못 따라감을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

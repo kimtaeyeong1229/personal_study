@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLASK: Fine-grained Language Model Evaluation based on Alignment Skill Sets | personal_study</title>
+<meta name="description" content="답변에 총점 하나를 주는 대신, 12가지 능력으로 나눠 채점한다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>FLASK: Fine-grained Language Model Evaluation based on Alignment Skill Sets</h1>
+    <p class="one">답변에 총점 하나를 주는 대신, 12가지 능력으로 나눠 채점한다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Seonghyeon Ye,</span> <span class="author">Doyoung Kim,</span> <span class="author">Sungdong Kim,</span> <span class="author">Hyeonbin Hwang,</span> <span class="author">Seungone Kim,</span> <span class="author">Yongrae Jo,</span> <span class="author">James Thorne,</span> <span class="author">Juho Kim</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2307.10928;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델의 답변을 좋음과 나쁨 하나로 매기면 무엇이 부족한지 알 수 없다. 말투는 좋지만 계산이 틀린 답과, 계산은 맞지만 설명이 부족한 답이 비슷한 점수를 받을 수도 있다. 질문마다 필요한 능력도 다르다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>FLASK는 학교 성적표처럼 과목을 나눈다. 큰 갈래는 논리적 사고, 배경 지식, 문제 처리, 사용자 맞춤 네 가지이고, 그 아래에 논리적 정확성, 사실성, 이해력, 간결함 등 12가지 능력이 있다.</p>
+<p>여러 데이터에서 질문 1,740개를 모아, 질문마다 필요한 능력과 분야와 난이도를 표시했다. 채점은 그 질문에 필요한 능력만 골라 1~5점으로 매긴다. 채점자는 사람 또는 GPT-4 같은 언어 모델이며, 모범 답안과 능력별 채점 기준을 함께 본다. 가장 어려운 89개는 FLASK-HARD로 따로 묶었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1218" height="533" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 총점 하나로 매기는 방식과 능력별로 매기는 FLASK의 차이.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GPT-4가 채점할 때 사람 점수와의 Pearson 상관은 능력별 기준을 쓰면 0.732로, 기준을 나누지 않은 0.673보다 높았다. 공개 모델은 논리적 사고와 배경 지식에서 상용 모델에 크게 뒤졌다. 가장 좋은 상용 모델도 FLASK-HARD에서는 일부 능력이 최대 50%까지 떨어졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="583" height="635" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 채점 모델과 기준 방식에 따라 사람 점수와 얼마나 맞는지.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>사람 채점자는 가운데 점수로 몰리거나 지치는 경향이 있었다. 모델 채점자는 긴 답과 자기와 비슷한 글투를 좋아하는 편향이 남아 있다. 결과는 2023년 당시 모델의 비교다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2306.13063/index.html">Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs</a><br>LLM에게 확신도를 물으면 대개 80~100%라고 답해 실제보다 자신만만하다.</li>
+<li><a href="../2307.09702/index.html">Efficient Guided Generation for Large Language Models</a><br>정해진 형식만 나오도록, 다음에 쓸 수 있는 토큰을 미리 표로 만들어 둔다.</li>
+<li><a href="../2310.08491/index.html">Prometheus: Inducing Fine-grained Evaluation Capability in Language Models</a><br>채점 기준표를 받아 GPT-4처럼 채점하는 공개 모델을 만들었다.</li>
+<li><a href="../2402.13904/index.html">Calibrating Large Language Models with Sample Consistency</a><br>같은 질문을 여러 번 물어 답이 얼마나 모이는지로 모델의 확신을 잰다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

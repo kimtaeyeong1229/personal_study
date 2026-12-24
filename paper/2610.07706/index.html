@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WASD: Wasserstein-based Knowledge Distillation for Large Language Models | personal_study</title>
+<meta name="description" content="토큰 임베딩 거리를 반영한 Wasserstein 기반 증류로, 뜻이 비슷한 토큰을 구분하는 지식 증류를 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>WASD: Wasserstein-based Knowledge Distillation for Large Language Models</h1>
+    <p class="one">토큰 임베딩 거리를 반영한 Wasserstein 기반 증류로, 뜻이 비슷한 토큰을 구분하는 지식 증류를 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Byeonghu Na et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.07706;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델의 지식 증류는 학생이 교사의 다음 토큰 확률 분포를 따라 하게 한다. 이때 쓰는 KL 같은 발산은 같은 토큰 번호끼리의 확률만 비교한다. 거실에서 앉는 것을 묻는 질문에 교사가 sofa에 확률을 줄 때, 학생이 couch에 주든 apple에 주든 똑같이 틀렸다고 본다. 토큰의 뜻에 담긴 정보를 쓰지 못하는 것이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1223" height="832" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> sofa, couch, apple 예시에서 기존 발산과 WASD의 손실 지형 비교. WASD는 뜻이 가까운 토큰을 덜 벌한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>WASD는 Wasserstein 거리로 두 분포를 비교한다. 한 분포의 확률을 다른 분포로 옮기는 최소 비용을 재는데, 토큰 사이 이동 비용을 토큰 임베딩의 거리로 정한다. 그러면 sofa에서 couch로 옮기는 것은 싸고 apple로 옮기는 것은 비싸다.</p>
+<p>정확한 계산은 무거워 엔트로피를 더한 Sinkhorn 발산을 쓴다. 저자들은 이 손실과 기울기가 같은 목적 함수를 유도해, 반복 계산 과정을 거꾸로 미분하지 않고도 학습할 수 있게 했다. 추가 신경망도 필요 없다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GPT-2 XL(1.5B)을 GPT-2(0.1B)로 증류할 때 다섯 지시 따르기 데이터의 평균 ROUGE-L은 WASD가 22.47로, CSD의 21.46과 KL의 17.17보다 높았다. 교사는 23.35였다. 코드 생성에서 Qwen2.5-Coder 7B를 1.5B로 증류하면 HumanEval과 MBPP 평균 pass@1이 74.9로 AMiD의 74.1, DistiLLM-2의 72.6보다 높았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1223" height="609" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> GPT-2 XL을 GPT-2 Base로 증류할 때 발산별 ROUGE-L.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>쌍대 변수를 구하는 반복 계산 때문에 학습 시간이 비교 방법들의 약 두 배, GPU 메모리는 20% 더 든다. 추론 비용은 늘지 않는다. 토큰 사이 비용을 어떻게 정하느냐에 따라 성능이 달라진다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.19465/index.html">Compositional Reasoning in Language Models under Reinforcement Learning Post-Training</a><br>RL에서 쪼갠 기술만 배우면 조합 문제로 넘어가지 못한다</li>
+<li><a href="../2609.29421/index.html">Rufus-Air: An Open LLM Post-Training Recipe</a><br>공개 재료와 여덟 단계 후학습으로 GLM-4.5-Air를 크게 끌어올린다</li>
+<li><a href="../2610.14448/index.html">KV4-RL: Unlocking Faster Asynchronous Rollouts for RLVR with INT4 KV Cache Quantization</a><br>강화학습 답 생성의 KV 캐시를 INT4로 줄이되 일부 위치만 INT8로 지켜, 학습 질은 유지하며 생성을 빠르게 했다.</li>
+<li><a href="../2610.16352/index.html">LoongSage: A Production-Grade, High-Efficiency Agentic RL Framework for Frontier LLMs with Validated Recipes</a><br>에이전트 강화학습을 위한 가벼운 비동기 학습 프레임워크를 만든다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

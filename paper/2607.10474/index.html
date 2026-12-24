@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reinforcement Learning with Verifiable Physics: Post-training LLMs with Continuous Rewards | personal_study</title>
+<meta name="description" content="물리 정확도를 연속 보상으로 써 PDE solver 코드를 학습했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Reinforcement Learning with Verifiable Physics: Post-training LLMs with Continuous Rewards</h1>
+    <p class="one">물리 정확도를 연속 보상으로 써 PDE solver 코드를 학습했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Pengfei Cai,</span> <span class="author">Utkarsh Utkarsh,</span> <span class="author">Alan Edelman,</span> <span class="author">Christopher Vincent Rackauckas,</span> <span class="author">Rafael Gomez-Bombarelli</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2607.10474;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>편미분방정식(PDE) 수치해법 코드는 전문 지식이 필요하다. 기존 RL 검증은 실행되거나 통과하면 끝인 이분법이라, 정확도가 크게 다른 해법을 구분하지 못했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>RLVP는 실행 가능 여부를 먼저 엄격히 확인하고, 계산 결과의 물리적 정확도를 연속 점수로 준다. 여러 PDE 계열을 한 정책으로 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="473" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>사전학습과 지도학습 모델보다 나았고 안 배운 PDE에도 일부 일반화됐다. 직접 생성에서는 작은 모델이 학습 계열에서 평가한 최신 모델들을 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2607.01715/index.html">Distributionally Robust Listwise Preference Optimization</a><br>순위 라벨이 틀릴 수 있음을 반영한 목록형 선호 최적화</li>
+<li><a href="../2607.07646/index.html">How New Reasoning Strategies Emerge in RL Post-Training: A Controlled Study</a><br>RL이 작은 추론 동작을 묶어 새 풀이 전략을 만드는 과정을 관찰했다</li>
+<li><a href="../2607.16097/index.html">Understanding Reasoning from Pretraining to Post-Training</a><br>체스를 실험장 삼아 pretraining과 RL의 관계를 수치로 봤다</li>
+<li><a href="../2607.16240/index.html">Normalized Rewards for Preference Optimization</a><br>선택 답과 거절 답의 확률 합을 지키는 정규화를 DPO에 더했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

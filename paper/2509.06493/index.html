@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling up Multi-Turn Off-Policy RL and Multi-Agent Tree Search for LLM Step-Provers | personal_study</title>
+<meta name="description" content="장기 RL과 계획자 기반 다중 agent 탐색으로 정리 증명을 확장했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Scaling up Multi-Turn Off-Policy RL and Multi-Agent Tree Search for LLM Step-Provers</h1>
+    <p class="one">장기 RL과 계획자 기반 다중 agent 탐색으로 정리 증명을 확장했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ran Xin,</span> <span class="author">Zeyu Zheng,</span> <span class="author">Yanchen Nie,</span> <span class="author">Kun Yuan,</span> <span class="author">Xia Xiao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.06493;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 정리 증명은 학습 중 RL이 곧 정체되고, 추론 때 계산을 늘려 탐색하기도 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>BFS-Prover-V2는 AlphaZero처럼 데이터를 거르고 주기적으로 다시 학습한다. 추론 때는 상위 계획자가 정리를 하위 목표로 나누고, 병렬 증명 agent들이 증명 cache를 함께 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="521" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>MiniF2F에서 95.08%, ProofNet에서 41.4%를 기록해 최고 수준이었다. 긴 추론과 복잡한 탐색이 필요한 다른 분야에도 쓸 수 있다고 봤다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.00520/index.html">ERank: Fusing Supervised Fine-Tuning and Reinforcement Learning for Effective and Efficient Text Reranking</a><br>정수 점수를 생성하게 SFT한 뒤 목록 기반 보상으로 RL한 reranker를 만들었다</li>
+<li><a href="../2509.00723/index.html">OmniDPO: A Preference Optimization Framework to Address Omni-Modal Hallucination</a><br>영상과 소리를 함께 보도록 선호 학습해 omni 모델의 환각을 줄였다</li>
+<li><a href="../2509.13761/index.html">THOR: Tool-Integrated Hierarchical Optimization via RL for Mathematical Reasoning</a><br>도구 호출 단계와 최종 풀이를 함께 최적화하는 THOR를 만들었다</li>
+<li><a href="../2509.16548/index.html">SCAN: Self-Denoising Monte Carlo Annotation for Robust Process Reward Learning</a><br>작은 모델의 자기 잡음 제거로 과정 reward model 데이터를 싸게 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

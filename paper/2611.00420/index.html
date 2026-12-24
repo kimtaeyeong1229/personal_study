@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit Oracle: Automating Attribution Graph Analysis via Natural-Language Queries | personal_study</title>
+<meta name="description" content="LLM 에이전트가 attribution graph를 읽고 질문에 답하게 한 Circuit Oracle을 만들고 시험했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Circuit Oracle: Automating Attribution Graph Analysis via Natural-Language Queries</h1>
+    <p class="one">LLM 에이전트가 attribution graph를 읽고 질문에 답하게 한 Circuit Oracle을 만들고 시험했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Shariar Kabir,</span> <span class="author">Hong Kiat Tan,</span> <span class="author">Swastik Agrawal,</span> <span class="author">Sai V R Chereddy,</span> <span class="author">Sriram Balasubramanian</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.00420;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Attribution graph는 transcoder로 언어 모델의 계산을 해석 가능한 특징과 그 사이의 인과 연결로 나눈 그림이다. 하지만 그래프 하나를 안전에 쓸모 있는 결론으로 바꾸려면 전문가가 몇 시간씩 분석해야 한다. 이 작업을 자연어 질문 하나로 자동화할 수 있는지가 문제다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Circuit Oracle은 추가 학습 없이 쓰는 기성 LLM에 다중 에이전트 틀과 과제별 지침(skill)을 붙인 것이다. 지휘 에이전트가 하위 에이전트를 보내고, 각 하위 에이전트는 시작 특징에서 그래프를 거슬러 올라가며 강한 상류 노드를 조회한다. 결과를 모아 가지치기한 회로와 자연어 분석을 낸다.</p>
+<p>세 가지 안전 관련 대리 과제로 평가했다. Gemma-2-2B 탐침이 성별 같은 가짜 단서에 기대는지 찾기, 비밀 단어를 숨기도록 미세조정한 Qwen3-8B에서 비밀 알아내기, Qwen3-4B의 거절을 특징 개입으로 억제하기다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1222" height="639" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 가짜 특징 탐지 과제로 본 Circuit Oracle의 흐름. 질문을 받아 그래프를 거슬러 올라가며 회로와 판정을 낸다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>결과는 엇갈렸다. 가짜 특징 탐지에서는 정확도 78.2%로, 한 층의 특징 순위만 보는 기준선(72.5%, 65.0%)보다 높았다. 비밀 알아내기에서는 별도로 학습한 Activation Oracle이 81.2%로 Circuit Oracle의 69.2%보다 나았다. 50개 프롬프트의 거절 억제에서는 한 번 고른 개입이 0.804로, diff-in-means 기준선 0.825보다 조금 낮았다. 다섯 번 시도 중 최고를 쓰면 0.854로 앞섰다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table4.webp" width="632" height="396" loading="lazy" alt="Table 4"></div>
+    <figcaption><b>Figure 2:</b> 거절 억제 과제의 주요 결과. 기준선 대비 승, 무, 패를 프롬프트별로 센다.</figcaption>
+    <div class="src">Table 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>판정은 확률적 탐색에 달려 있다. 같은 그래프를 다섯 번 돌리면 판정은 안정적이지만, 고른 특징의 일치도는 Jaccard 0.511에 그쳤다. 같은 판정을 낸 서로 다른 회로가 의미상 같은지는 이 과제로 답할 수 없다고 저자들이 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.23801/index.html">Beyond SAEs: Consistent Concept Discovery with Sparse Coding</a><br>SAE를 다시 학습할 때마다 개념 목록이 달라지는 문제를, 입력마다 정성껏 풀어 줄였다.</li>
+<li><a href="../2610.30474/index.html">Rethinking SAE Evaluation: An Atomic Interpretable Unit Framework Reveals Hidden Polysemanticity and Redundancy</a><br>SAE 평가에 지배적 특징 기준을 더하면 숨은 다의성과 중복이 드러남을 보였다.</li>
+<li><a href="../2611.00606/index.html">Sparse Autoencoder Attribution Graphs Are Decided at the Margin</a><br>TopK SAE의 attribution graph가 특징 선택 변화를 놓친다는 점을 고친 margin graph를 제안했다.</li>
+<li><a href="../2611.03420/index.html">Temporal Island Sparse Autoencoders for Interpreting Clinical Time-Series Models</a><br>병원 기록으로 예측하는 AI가 언제, 어떤 검사 값을 보고 판단했는지 묶음으로 설명해 준다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -5,9 +5,11 @@ import json
 import re
 from pathlib import Path
 
+import papers as notes_mod
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'data'
-V = 1  # css/js를 고치면 올린다
+V = 2  # css/js를 고치면 올린다
 
 # (탭, [(id, 주소, 이름, 제목, 소개)])
 TABS = [
@@ -46,6 +48,31 @@ ICON = ('<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.o
 MONTH = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July',
          'August', 'September', 'October', 'November', 'December']
 esc = html.escape
+NOTES = {}
+# 따로 쓴 글이 이미 있는 블로그형 자료는 그 글로 보낸다
+OWN = {
+    'transformer-circuits.pub/2023/monosemantic-features/': 'sparse-autoencoders',
+    'transformer-circuits.pub/2024/scaling-monosemanticity/': 'sparse-autoencoders',
+    'transformer-circuits.pub/2024/crosscoders/': 'crosscoders',
+    'transformer-circuits.pub/2025/attribution-graphs/': 'attribution-graphs',
+    'transformer-circuits.pub/2026/workspace/': 'lenses-nla',
+    'transformer-circuits.pub/2026/nla/': 'lenses-nla',
+    'typesafe.ai/blog/': 'jev-decision-models',
+}
+
+
+def local(url, up):
+    """논문 주소 → 이 사이트 안의 페이지. 아직 정리한 글이 없으면 None."""
+    for k, slug in OWN.items():
+        if k in url:
+            return f'{up}2026/{slug}/index.html'
+    k = notes_mod.key(url)
+    return f'{up}paper/{k}/index.html' if k in NOTES else None
+
+
+def linked(url, title, up):
+    to = local(url, up)
+    return f'<a href="{to}">{esc(title)}</a>' if to else esc(title)
 
 
 def load(name, default):
@@ -106,7 +133,7 @@ def who(names):
     return names[0] + (' et al.' if len(names) > 1 else '') if names else ''
 
 
-def papers(rows, label):
+def papers(rows, label, up):
     out, last = [], None
     for p in rows:
         g = label(p)
@@ -114,22 +141,27 @@ def papers(rows, label):
             out.append(f'            <div class="date">{g}</div>\n')
             last = g
         venue = p['venue'] + (' Oral' if p.get('oral') else '')
-        out.append(f'''            <div class="entry">
-                <h3><a href="{esc(p['url'])}">{esc(p['title'])}</a></h3>
-                <div class="meta"><b>{esc(venue)}</b> · {esc(who(p['authors']))} · {p['date']}</div>
-                <p>{esc(p['note'])}</p>
-            </div>
+        n = NOTES.get(notes_mod.key(p['url']))
+        to = local(p['url'], up)
+        img = f'<img src="{up}paper/{n["id"]}/t.webp" alt="" loading="lazy">' if n and n['figs'] else ''
+        tag, end = (f'a href="{to}"', 'a') if to else ('div', 'div')
+        out.append(f'''            <{tag} class="paper small">
+                {img}
+                <h3>{esc(p['title'])}</h3>
+                <div class="byline">{esc(venue)} · {esc(who(p['authors']))} · {p['date']}</div>
+                <div class="description">{esc(n['one'] if n else p['note'])}</div>
+            </{end}>
 ''')
     return ''.join(out)
 
 
-def labs(rows):
+def labs(rows, up):
     out = []
     for region in ('국내', '해외'):
         out.append(f'            <div class="date">{region}</div>\n')
         for l in sorted((r for r in rows if r['region'] == region), key=lambda r: r['rank']):
             tag = '<span class="tag">인접 분야</span>' if l['fit'] == '인접' else ''
-            items = ''.join(f'<li><a href="{esc(p["url"])}">{esc(p["title"])}</a> <span>{esc(p["venue"])} · {p["date"]}</span></li>'
+            items = ''.join(f'<li>{linked(p["url"], p["title"], up)} <span>{esc(p["venue"])} · {p["date"]}</span></li>'
                             for p in l['papers'])
             place = l['org'] if region == '국내' else f'{l["org"]}, {l["country"]}'
             out.append(f'''            <div class="entry lab">
@@ -154,21 +186,30 @@ def section(sec, tab, D):
     ess, rec = D['curated']['ess'][sid], D['curated']['rec'][sid]
     mine = [a for a in D['articles'] if sid in a['sections']]
     lab = [l for l in D['labs'] if l['section'] == sid]
-    conf = load(f'conf/{sid}.json', [])
+    # [제목, 학회, 연도, 저자, 페이지 id, 구두 발표, 한 줄 요약, 그림 유무]
+    conf = []
+    for r in load(f'conf/{sid}.json', []):
+        k = notes_mod.key(r[4] or '')
+        n = NOTES.get(k)
+        if n:   # PDF를 받아 정리한 논문만 싣는다
+            conf.append(r[:4] + [k, r[5], n['one'], int(bool(n['figs']))])
+    (DATA / 'list').mkdir(exist_ok=True)
+    (DATA / 'list' / f'{sid}.json').write_text(
+        '[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in conf) + '\n]\n')
     views = []
     if mine:
         views.append(('notes', '글', len(mine), articles(mine, up)))
-    views.append(('essential', '필수 논문', len(ess), papers(ess, lambda p: p['year'])))
+    views.append(('essential', '필수 논문', len(ess), papers(ess, lambda p: p['year'], up)))
     views.append(('recent', '최신 논문', len(rec), papers(
-        rec, lambda p: f"{MONTH[int(p['date'][5:7])]} {p['date'][:4]}")))
+        rec, lambda p: f"{MONTH[int(p['date'][5:7])]} {p['date'][:4]}", up)))
     if lab:
-        views.append(('labs', '연구실', len(lab), labs(lab)))
+        views.append(('labs', '연구실', len(lab), labs(lab, up)))
     buttons = ''.join(f'<button type="button" role="tab" data-view="{i}" aria-controls="panel-{i}" aria-selected="{str(k == 0).lower()}">'
                       f'{n}<span class="n">{c:,}</span></button>' for k, (i, n, c, _) in enumerate(views + [('conf', '학회별', len(conf), '')]))
     panels = ''.join(f'        <div class="panel" id="panel-{i}" role="tabpanel">\n{b}        </div>\n' for i, _, _, b in views)
-    panels += f'''        <div class="panel" id="panel-conf" role="tabpanel" data-src="{up}data/conf/{sid}.json">
+    panels += f'''        <div class="panel" id="panel-conf" role="tabpanel" data-src="{up}data/list/{sid}.json" data-up="{up}">
             <div class="filters">
-                <input class="q" type="search" placeholder="제목이나 저자" aria-label="제목이나 저자로 찾기">
+                <input class="q" type="search" placeholder="제목, 저자, 요약" aria-label="제목, 저자, 요약로 찾기">
                 <select class="venue" aria-label="학회"><option value="">모든 학회</option></select>
                 <select class="year" aria-label="연도"><option value="">모든 연도</option></select>
             </div>
@@ -199,6 +240,19 @@ def section(sec, tab, D):
     out.write_text(page)
 
 
+def link_refs():
+    '''글의 참고문헌 가운데 이 사이트에 정리한 논문은 그 페이지로 잇는다'''
+    n = 0
+    for f in ROOT.glob('20*/*/refs.js'):
+        old = f.read_text()
+        new = re.sub(r'https?://arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})(?:v\d+)?(?:\.pdf)?',
+                     lambda m: f'../../paper/{m[1]}/index.html' if m[1] in NOTES else m[0], old)
+        if new != old:
+            f.write_text(new)
+            n += 1
+    return n
+
+
 def footer():
     return '''    <div class="footer">
         <div class="info">
@@ -207,8 +261,9 @@ def footer():
             <ul>
                 <li><b>필수 논문:</b> 2023년 이후 논문 가운데 개념의 출발점이거나 널리 쓰이는 것을 골랐다.</li>
                 <li><b>최신 논문:</b> 2026년 9월부터 12월 사이에 나온 논문이다. 아직 검증이 덜 된 결과가 섞여 있다.</li>
+                <li><b>학회별:</b> 제목의 핵심어로 분류한 목록이라 빠지거나 잘못 들어간 논문이 있을 수 있다. 원문 PDF를 구한 논문만 실었다.</li>
+                <li><b>논문 글:</b> 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 AI의 도움을 받아 정리했다. 그림은 원문 PDF에서 잘라 냈다.</li>
                 <li><b>학회 표기:</b> 학회 목록이나 저자 표기로 확인한 것만 적고, 나머지는 arXiv로 두었다.</li>
-                <li><b>학회별:</b> 제목의 핵심어로 자동 분류한 목록이라 빠지거나 잘못 들어간 논문이 있을 수 있다.</li>
                 <li><b>형식:</b> 구성은 <a href="https://transformer-circuits.pub/">Transformer Circuits Thread</a>를 참고했다.</li>
             </ul>
         </div>
@@ -254,9 +309,12 @@ def home(D):
 
 
 if __name__ == '__main__':
+    ALL = {x[0]: x for _, ss in TABS for x in ss}
+    NOTES.update(notes_mod.build(ALL, load('articles.json', []), ICON))
     D = dict(articles=load('articles.json', []), curated=load('papers.json', {}), labs=load('labs.json', []))
     for tab, secs in TABS:
         for s in secs:
             section(s, tab, D)
     home(D)
-    print('index.html + 섹션', sum(len(s) for _, s in TABS), '개')
+    link_refs()
+    print('index.html + 섹션', sum(len(s) for _, s in TABS), '개 + 논문', len(NOTES), '편')

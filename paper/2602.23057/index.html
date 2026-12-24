@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affine-Scaled Attention: Towards Flexible and Stable Transformer Attention | personal_study</title>
+<meta name="description" content="softmax 주의 가중치에 입력에 따라 변하는 배율과 보정값을 더해 합이 꼭 1이 아니어도 되게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Affine-Scaled Attention: Towards Flexible and Stable Transformer Attention</h1>
+    <p class="one">softmax 주의 가중치에 입력에 따라 변하는 배율과 보정값을 더해 합이 꼭 1이 아니어도 되게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jeongin Bae et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.23057;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>일반 주의는 softmax로 가중치의 합을 항상 1로 만든다. 그래서 볼 만한 토큰이 하나도 없을 때도 어딘가에 주의를 나눠 줘야 하고, 의미와 상관없이 첫 토큰에 주의가 몰리는 attention sink가 생긴다. 상수를 더하는 방법, 학습 가능한 sink를 두는 GPT-OSS 방식, 출력에 게이트를 거는 Gated Attention이 있지만 주의의 크기를 간접적으로만 조절한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Affine-Scaled Attention은 softmax 가중치 전체에 배율을 곱하고, 보정값을 더한 뒤 value를 섞는다. 배율은 현재 은닉 상태에서 작은 선형 층과 비선형 함수로 계산해서 query마다 달라진다. 보정값은 배율이 기준에서 벗어난 만큼을 key 개수로 나눠 모든 위치에 고르게 더한다. 그래서 모델은 주의의 상대적 분포뿐 아니라 전체 크기도 조절할 수 있다.</p>
+<p>계산 자원을 아끼려고 지식 증류(큰 교사 모델의 출력을 따라 하도록 학습)로 0.5B, 1B, 3B 모델을 처음부터 학습해, 일반 주의 및 attention sink와 비교했다. 늘어나는 파라미터는 3B 모델에서 2.1M이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="735" height="702" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 일반 softmax, attention sink, Affine-Scaled Attention 비교. 기존 방식은 첫 토큰에 주의가 쏠린다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>3B 모델의 6개 상식 추론 과제 평균이 일반 주의 60.8, attention sink 61.6, 이 방법 62.4였다. ARC-c는 38.4에서 41.5로 올랐고 C4 perplexity는 44.9에서 40.8로 낮아졌다. 그래디언트 크기가 더 작고 부드럽게 변했고, 첫 토큰에 몰리는 주의도 줄었다. Gated Attention과 함께 쓰면 3B 평균이 63.1로, Gated Attention만 쓴 61.6보다 높았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="576" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 0.5B, 1B, 3B 모델에서 세 방식의 손실, C4 perplexity, 상식 추론 정확도 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>계산 자원이 부족해 지식 증류로만 학습했고, 일반적인 교차 엔트로피 사전학습과는 비교하지 않았다고 저자들이 밝혔다. 실험은 3B 이하 중간 크기 모델에 한정됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.05400/index.html">OPUS: Towards Efficient and Principled Data Selection in Large Language Model Pre-training in Every Iteration</a><br>옵티마이저가 실제로 움직일 방향을 기준으로 매 단계 학습 데이터를 골라, 적은 토큰으로 더 높은 성능을 냈다.</li>
+<li><a href="../2602.10657/index.html">The Lexical Imprint of Pre-training Data</a><br>학습 말뭉치와 벤치마크의 단어 분포가 닮은 정도만으로 제로샷 정확도 순위를 설명하고, 데이터 선택에도 썼다.</li>
+<li><a href="../2603.15031/index.html">Attention Residuals</a><br>이전 층 출력을 똑같이 더하던 잔차 연결을 깊이 방향 주의로 바꿔, 1.25배 계산을 쓴 것과 같은 손실을 냈다.</li>
+<li><a href="../2607.20062/index.html">Solar Open 2 Technical Report</a><br>선형 주의를 섞은 250B MoE로 100만 토큰 문맥을 지원하고, 한국어 벤치마크 평균 1위를 기록했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

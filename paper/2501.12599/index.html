@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kimi k1.5: Scaling Reinforcement Learning with LLMs | personal_study</title>
+<meta name="description" content="긴 풀이를 쓰도록 강화학습을 키워, 글과 그림을 함께 다루는 모델을 o1 수준으로 올렸다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Kimi k1.5: Scaling Reinforcement Learning with LLMs</h1>
+    <p class="one">긴 풀이를 쓰도록 강화학습을 키워, 글과 그림을 함께 다루는 모델을 o1 수준으로 올렸다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Kimi Team,</span> <span class="author">Angang Du,</span> <span class="author">Bofei Gao,</span> <span class="author">Bowei Xing,</span> <span class="author">Changjiu Jiang,</span> <span class="author">Cheng Chen,</span> <span class="author">Cheng Li,</span> <span class="author">Chenjun Xiao</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2501.12599;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델은 데이터를 늘리면 좋아지지만 좋은 글 데이터는 한정되어 있다. 강화학습을 쓰면 모델이 스스로 문제를 풀어 보며 배우므로 새 데이터를 만들어 내는 셈이 된다. 하지만 당시에는 이 방식으로 OpenAI o1에 견줄 결과를 공개한 논문이 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>핵심은 모델이 길게 생각하게 두는 것이다. 생각할 공간이 넉넉하면 모델은 한 풀이 안에서 계획하고, 틀리면 되돌아가고, 다시 확인한다. 그래서 여러 풀이를 나무처럼 탐색하는 기법이나 단계별 채점 모델 없이 최종 답이 맞았는지만 보상으로 썼다. 한 번에 다룰 수 있는 길이는 128k 토큰까지 늘렸다.</p>
+<p>풀이가 길면 생성에 시간이 오래 걸린다. 그래서 정해진 길이를 넘으면 쓰던 풀이를 저장해 두고 다음 학습 단계에서 이어 쓰게 했다. 쓸데없이 길어지지 않도록 긴 풀이에는 벌점을 주었다. 많이 틀리는 문제는 더 자주 뽑았다. 이렇게 만든 긴 풀이 모델의 실력을 짧게 답하는 모델로 옮기는 방법(long2short)도 제시했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1170" height="554" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> (a)는 강화학습 시스템 구성, (b)는 긴 풀이를 여러 학습 단계에 나눠 이어 쓰는 방식이다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>긴 풀이 모델은 수학 시험 AIME 2024에서 77.5점, MATH-500에서 96.2점을 얻었다. OpenAI o1은 각각 74.4점과 94.8점이다. 그림이 있는 수학 문제 MathVista에서도 74.9점으로 o1의 71.0점보다 높았다. 반면 코딩 시험 LiveCodeBench는 62.5점으로 o1의 67.2점보다 낮았다. 짧게 답하는 모델은 AIME에서 60.8점으로 GPT-4o의 9.3점과 차이가 컸다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1184" height="340" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 긴 풀이 모델의 추론 및 그림 문제 점수를 o1 등과 비교했다.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig6.webp" width="1401" height="751" loading="lazy" alt="Figure 6"></div>
+    <figcaption><b>Figure 3:</b> 풀이가 길어질수록 시험별 정답률이 오르는 모습이다.</figcaption>
+    <div class="src">Figure 6, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들이 직접 잰 값이며, 비교 모델의 점수는 일부 외부 자료에서 가져왔다. 길이와 정답률의 관계를 보인 학습 곡선 그림은 k1.5보다 훨씬 작은 내부 모델의 결과다. 긴 풀이 강화학습의 효율을 더 높이는 일은 남은 과제라고 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2411.15124/index.html">Tulu 3: Pushing Frontiers in Open Language Model Post-Training</a><br>언어 모델을 다듬는 전 과정을 데이터와 코드까지 모두 공개하고 성능도 끌어올렸다.</li>
+<li><a href="../2412.01981/index.html">Free Process Rewards without Process Labels</a><br>최종 답 정오만으로 학습한 보상 모델에서 단계별 점수를 공짜로 얻었다.</li>
+<li><a href="../2501.12948/index.html">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a><br>사람의 풀이 예시 없이 정답 여부만 보상으로 주어, 모델이 스스로 깊이 추론하게 만들었다.</li>
+<li><a href="../2501.19393/index.html">s1: Simple test-time scaling</a><br>풀이 예시 1,000개와 &quot;Wait&quot; 한 단어로, 더 오래 생각할수록 잘 푸는 모델을 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

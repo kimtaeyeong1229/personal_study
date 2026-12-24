@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embodied Agent Interface: Benchmarking LLMs for Embodied Decision Making | personal_study</title>
+<meta name="description" content="언어 모델의 로봇 계획 능력을 네 가지로 쪼개 어디서 틀리는지까지 채점하는 시험을 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>Embodied Agent Interface: Benchmarking LLMs for Embodied Decision Making</h1>
+    <p class="one">언어 모델의 로봇 계획 능력을 네 가지로 쪼개 어디서 틀리는지까지 채점하는 시험을 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Manling Li,</span> <span class="author">Shiyu Zhao,</span> <span class="author">Qineng Wang,</span> <span class="author">Kangrui Wang,</span> <span class="author">Yu Zhou,</span> <span class="author">Sanjana Srivastava,</span> <span class="author">Cem Gokmen,</span> <span class="author">Tony Lee</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.07166;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델에게 냉장고를 청소하라고 시키는 연구는 많지만, 논문마다 맡기는 역할과 입출력이 달라 비교하기 어렵다. 평가도 성공률 하나로 끝나는 경우가 많다. 실패했을 때 목표를 잘못 이해했는지, 행동 순서를 빠뜨렸는지 알 수 없으니 언어 모델을 어디에 써야 할지도 정하기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>이 논문은 일을 네 단계로 나눈다. 목표 해석은 냉장고를 청소하라는 말을 냉장고가 더럽지 않은 상태라는 식의 기호로 바꾸는 일이다. 세부 목표 나누기는 중간 단계를 정하고, 행동 순서 만들기는 실제 동작을 늘어놓는다. 상태 변화 예측은 각 행동을 하려면 무엇이 필요하고 하고 나면 무엇이 바뀌는지를 적는 일이다.</p>
+<p>한 단계를 시험할 때 나머지는 정답이나 기존 도구로 채워, 그 능력만 따로 잰다. 틀린 답은 없는 물건을 지어냄, 필요한 단계를 빠뜨림, 불필요한 단계를 더함, 순서가 틀림 등으로 자동 분류한다. BEHAVIOR와 VirtualHome 두 환경에서 언어 모델 18개를 시험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1222" height="630" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 네 가지 능력의 입력과 출력. 목표 해석, 세부 목표 나누기, 행동 순서, 상태 변화 예측이다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>종합 점수는 o1-preview가 가장 높았고, 특히 BEHAVIOR에서 74.9%로 다음으로 좋은 모델의 64.2%를 크게 앞섰다. 행동 순서에서는 실행할 수 없는 계획이 45.2%로 흔했다. 필요한 단계를 빠뜨린 오류가 19.5%, 불필요한 단계를 더한 오류가 14.2%였다. 모델들은 물건의 상태보다 물건 사이의 관계를 다루는 목표에 약했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1198" height="665" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> 18개 모델의 능력별 점수. V는 VirtualHome, B는 BEHAVIOR다.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>환경을 물체 관계 그래프라는 글로 바꿔 주고 시험한다. 카메라 영상을 직접 보거나 팔을 움직이는 능력은 재지 않는다. 저자들은 시각언어 모델, 기억, 공간 계산, 이동까지 넓히는 일을 앞으로의 과제로 꼽았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.01967/index.html">DrEureka: Language Model Guided Sim-To-Real Transfer</a><br>언어 모델이 보상 함수와 시뮬레이터 설정을 함께 정해, 배운 동작이 실제 로봇에서도 통하게 했다.</li>
+<li><a href="../2409.01652/index.html">ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation</a><br>물체 위 점들의 관계를 Python 함수로 적고 초당 약 10번 풀어 로봇을 움직인다.</li>
+<li><a href="../2410.22662/index.html">EMOS: Embodiment-aware Heterogeneous Multi-robot Operating System with LLM Agents</a><br>로봇마다 자기 몸의 이력서를 쓰게 해, 서로 다른 로봇들이 일을 알맞게 나누게 했다.</li>
+<li><a href="../2502.09560/index.html">EmbodiedBench: Comprehensive Benchmarking Multi-modal Large Language Models for Vision-Driven Embodied Agents</a><br>멀티모달 모델 24개를 로봇 과제 1,128개로 시험하니 세밀한 조작이 특히 약했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Calibrating Language Models via Test-Time Discriminative Distillation | personal_study</title>
+<meta name="description" content="정답 맞는지 되묻는 확률을 교사 삼아 확신도를 스스로 보정">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Self-Calibrating Language Models via Test-Time Discriminative Distillation</h1>
+    <p class="one">정답 맞는지 되묻는 확률을 교사 삼아 확신도를 스스로 보정</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Mohamed Rissal Hedna,</span> <span class="author">Jan Strich,</span> <span class="author">Martin Semmann,</span> <span class="author">Chris Biemann</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2604.09624;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM은 틀리는 질문에도 높은 확신을 보인다. 기존 보정법은 라벨 데이터가 필요하거나 분포가 바뀌면 약해지거나 추론 비용이 컸다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>&#x27;이 답이 맞나&#x27;라고 물었을 때 True 토큰의 확률이 말로 한 확신도보다 정확하다. SECL은 이 차이를 라벨 없는 감독 신호로 써, 입력 분포가 바뀔 때만 시험 중에 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="872" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>질문의 6~26%만 학습에 쓰고, 작은 모델 4개와 네 분야에서 보정 오차(ECE)를 56~78% 줄였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2604.05593/index.html">Label Effects: Shared Heuristic Reliance in Trust Assessment by Humans and LLM-as-a-Judge</a><br>사람도 LLM 심판도 출처 표시에 끌려 신뢰도를 다르게 매겼다</li>
+<li><a href="../2604.09529/index.html">VL-Calibration: Decoupled Confidence Calibration for Large Vision-Language Models Reasoning</a><br>눈의 확신과 추론의 확신을 나눠 시각 언어 모델을 보정했다</li>
+<li><a href="../2604.11613/index.html">Symmetry Reveals Layerwise Dynamics: How Transformers Perform In-Context Classification</a><br>대칭 조건을 걸어 트랜스포머가 예시로 분류하는 계산을 읽어냈다</li>
+<li><a href="../2604.12632/index.html">Calibration-Aware Policy Optimization for Reasoning LLMs</a><br>추론 강화학습에서 정확도와 확신도 보정을 함께 잡는 CAPO</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

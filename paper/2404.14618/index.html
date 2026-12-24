@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hybrid LLM: Cost-Efficient and Quality-Aware Query Routing | personal_study</title>
+<meta name="description" content="질문 난이도를 미리 짐작해 쉬운 질문은 작은 모델로 보내 비용을 줄인다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Hybrid LLM: Cost-Efficient and Quality-Aware Query Routing</h1>
+    <p class="one">질문 난이도를 미리 짐작해 쉬운 질문은 작은 모델로 보내 비용을 줄인다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Dujian Ding,</span> <span class="author">Ankur Mallick,</span> <span class="author">Chi Wang,</span> <span class="author">Robert Sim,</span> <span class="author">Subhabrata Mukherjee,</span> <span class="author">Victor Ruhle,</span> <span class="author">Laks V. S. Lakshmanan,</span> <span class="author">Ahmed Hassan Awadallah</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2404.14618;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>큰 LLM은 비싼 서버가 필요하고, 작은 모델은 값싼 기기에서도 돌지만 답의 질이 떨어진다. 그런데 작은 모델이 더 잘 답하는 질문도 있다. 실제로 Llama-2 13B는 예시의 약 20%에서 GPT-3.5-turbo보다 좋은 답을 냈다. 이런 질문만 골라 작은 모델에 보내면 돈을 아낄 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>질문을 받으면 작은 분류 모델(300m 파라미터)이 점수를 매긴다. 점수가 기준보다 높으면 쉬운 질문으로 보고 작은 모델에, 낮으면 큰 모델에 보낸다. 기준을 옮기면 비용과 품질 중 무엇을 더 챙길지 운영 중에도 바꿀 수 있다.</p>
+<p>핵심은 쉬운 질문의 라벨을 만드는 방법이다. LLM은 같은 질문에도 매번 다른 답을 한다. 그래서 모델마다 답을 10개씩 뽑아 작은 모델이 이길 확률을 라벨로 쓴다. 두 모델의 실력 차가 크면 이 확률이 거의 모두 0이 되어 배울 것이 없어진다. 이때는 큰 모델보다 조금 못해도 괜찮다고 기준을 늦춰 라벨을 고르게 만든다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1156" height="677" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 질문이 라우터를 거쳐 기기 쪽 작은 모델이나 서버의 큰 모델로 가는 흐름.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>품질은 답과 정답의 가까움을 재는 BART 점수로 쟀다. 실력이 비슷한 Llama-2 7B와 13B 사이에서는 질문 40%를 작은 모델에 보내도 품질 저하가 0.0%였다. Llama-2 13B와 GPT-3.5-turbo 사이에서는 20%를 보낼 때 0.8%, 40%를 보낼 때 2.9% 떨어졌다. 라우터가 판단하는 데는 0.036초로, Llama-2 13B가 답하는 14.61초보다 훨씬 짧다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="500" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 작은 모델로 보낸 비율별 품질 저하. 모델 사이 실력 차가 클수록 저하가 크다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>실력 차가 큰 FLAN-t5(800m)와 Llama-2 13B 사이에서는 40%를 보내면 품질이 10.3% 떨어졌다. 라우터는 학습 때 쓴 모델 쌍과 성격이 다른 쌍에서는 잘 작동하지 않을 수 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2403.12031/index.html">RouterBench: A Benchmark for Multi-LLM Routing System</a><br>질문을 어느 LLM에 보낼지 고르는 방법들을 같은 자로 재는 벤치마크다.</li>
+<li><a href="../2403.14403/index.html">Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity</a><br>질문의 난이도를 먼저 판별해 검색을 안 할지, 한 번 할지, 여러 번 할지 정한다.</li>
+<li><a href="../2406.18665/index.html">RouteLLM: Learning to Route LLMs with Preference Data</a><br>사람들의 모델 비교 투표로 라우터를 학습시켜 비싼 모델 호출을 줄였다.</li>
+<li><a href="../2408.03314/index.html">Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters</a><br>문제 난이도에 맞춰 답하는 방식을 바꾸면 모델을 키우는 것보다 나을 때가 있다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

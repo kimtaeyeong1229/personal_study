@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluating Jev on Arabic: Comparing Decision Models and LLMs Across Arabic Tasks and Dialects | personal_study</title>
+<meta name="description" content="결정 모델 Jev를 아랍어 43개 과제에서 67개 시스템과 비교하고, 방언에서 얼마나 떨어지는지 쟀다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Evaluating Jev on Arabic: Comparing Decision Models and LLMs Across Arabic Tasks and Dialects</h1>
+    <p class="one">결정 모델 Jev를 아랍어 43개 과제에서 67개 시스템과 비교하고, 방언에서 얼마나 떨어지는지 쟀다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hossam Elsafty,</span> <span class="author">Tobias Deußer,</span> <span class="author">Lorenz Sparrenberg,</span> <span class="author">Rajkumar Ramamurthy,</span> <span class="author">Rafet Sifa</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.10802;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>아랍어는 글과 뉴스에 쓰는 표준어(MSA)와 지역마다 다른 방언이 크게 다르다. 선택지별 확률을 바로 내는 결정 모델 Jev가 아랍어에서 LLM과 비교해 어느 정도인지, 표준어에서 방언으로 바뀌면 성능이 어떻게 변하는지는 알려져 있지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>이미 있는 아랍어 데이터셋을 고르기, 점수 매기기, 예/아니요 형식의 결정 과제로 정리했다. 9개 묶음의 43개 과제이고, 예시를 주지 않고 바로 풀게 했다. 결정 모델 47개와 LLM 20개를 같은 과제로 시험했다. LLM은 추론 글을 쓰지 않고 정해진 답 기호의 확률로 답하게 했다.</p>
+<p>방언 비교에서는 내용이 같은 문장을 표준어와 방언으로 짝지어 비교했다. 문제 자체의 난이도가 달라 생기는 차이를 없애기 위해서다. 한 점수로 뭉치지 않고 과제 묶음별, 방언별로 나눠 보고 불확실성 범위도 함께 냈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="1043" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 평가 흐름. 같은 질문을 결정 모델과 LLM에 각자의 방식으로 넣고, 답을 같은 라벨로 바꿔 채점한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>과제별 대표 점수에 100을 곱해 평균하면 Jev 1.14.0은 69.24였다. 이전 버전 1.13.0의 68.77보다 높고, 1위인 Gemma-4-31B의 71.81보다 낮다. 내용이 같은 문장으로 비교하면 방언 정확도는 표준어보다 네 데이터셋에서 0.35~7.94%포인트 낮았다. 특히 팔레스타인 방언의 은행 문의 분류에서 Jev의 하락 폭이 비교한 두 LLM보다 컸고, 나머지 비교는 차이가 있다고 말하기 어려웠다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="1214" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 데이터셋과 방언별로 본 Jev 1.14.0의 방언 정확도 빼기 표준어 정확도. 0보다 왼쪽이면 방언에서 더 나쁘다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>과제마다 재는 점수의 종류가 다르기 때문에 평균은 전체 정확도가 아니다. 저자들은 고른 과제가 아랍어 사용 전체를 대표하지 않으며, 이 결과로 모델의 일반적인 순위를 정할 수 없다고 밝혔다. 모델마다 답을 읽는 방식이 달라 구조의 차이만 따로 떼어 볼 수도 없다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.29217/index.html">When Multiple Choices Are Correct: Asymmetric Probability Allocation in Jev and Other Decision Models</a><br>정답이 여러 개일 때 판단 모델의 확률이 한 답에 쏠려, 기준값으로 거르기 어렵다는 것을 보였다.</li>
+<li><a href="../2611.07736/index.html">Extending Reasoning in Typed Decision Models via Looping</a><br>판단 모델의 가운데 층을 여러 번 되풀이하게 가르쳐, 긴 추론 문제의 정확도를 높였다.</li>
+<li><a href="../2611.15777/index.html">SO-Arena: Benchmarking the Capability Spectrum and Reliability of System One Models</a><br>System One 모델 21개를 능력과 신뢰성으로 나눠 재 보니, 가장 잘하는 모델이 가장 믿을 만하지는 않았다.</li>
+<li><a href="../2611.24738/index.html">Jeveration: System One Models Now Generate</a><br>선택지를 고르는 빠른 결정 모델 방식으로 512픽셀 이미지를 78ms 만에 한 번에 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

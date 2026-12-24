@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eureka: Human-Level Reward Design via Coding Large Language Models | personal_study</title>
+<meta name="description" content="GPT-4가 강화학습 보상 함수를 코드로 쓰고 고쳐 사람 전문가의 보상을 넘었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>Eureka: Human-Level Reward Design via Coding Large Language Models</h1>
+    <p class="one">GPT-4가 강화학습 보상 함수를 코드로 쓰고 고쳐 사람 전문가의 보상을 넘었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yecheng Jason Ma,</span> <span class="author">William Liang,</span> <span class="author">Guanzhi Wang,</span> <span class="author">De-An Huang,</span> <span class="author">Osbert Bastani,</span> <span class="author">Dinesh Jayaraman,</span> <span class="author">Yuke Zhu,</span> <span class="author">Linxi Fan</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2310.12931;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>강화학습은 잘했을 때 점수를 주는 보상 함수로 로봇을 가르친다. 그런데 점수를 어떻게 매길지 정하기가 어렵다. 논문이 인용한 조사에서 연구자와 실무자의 92%가 시행착오로 보상을 만든다고 했고, 89%는 자기 보상이 최적이 아니라고 답했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Eureka는 사람이 하던 시행착오를 LLM에게 맡긴다. GPT-4에 시뮬레이터 환경의 소스 코드와 과제 설명을 주면 보상 함수를 Python 코드로 써 낸다. 한 번에 16개를 만들고, 각각으로 로봇을 학습시켜 결과를 본다.</p>
+<p>가장 좋은 보상 하나를 골라 학습 경과를 글로 요약해 GPT-4에 돌려준다. “이 항목의 값이 학습 내내 거의 변하지 않았다” 같은 정보다. GPT-4는 이를 보고 다음 16개를 만든다. 이 과정을 5번 되풀이한다. 생물의 진화처럼 좋은 것을 남기고 바꿔 가는 방식이다. 과제마다 다른 프롬프트나 정해진 보상 틀은 쓰지 않았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1223" height="703" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> Eureka의 반복 구조. 환경 코드와 과제 설명으로 보상을 만들고, 학습 결과 요약을 받아 다시 고친다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>29개 시뮬레이션 과제 중 83%에서 전문가가 만든 보상보다 나았고, 평균 52%의 정규화된 향상을 얻었다. 쉬운 과제부터 차례로 익히는 방식을 더해, 시뮬레이션 속 로봇 손이 펜을 빠르게 돌리는 데도 성공했다. 달리는 모습에 대해 사람이 말로 의견을 주면 속도는 조금 느려졌지만, 20명 중 15명이 그쪽을 더 좋아했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1220" height="338" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 사람이 만든 보상, L2R과의 비교. 손을 쓰는 복잡한 과제에서 차이가 더 크다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>평가는 거의 모두 시뮬레이션에서 했고, 실제 로봇은 부록의 예비 실험 하나뿐이다. 보상 후보마다 학습을 돌려야 하므로 빠른 GPU 시뮬레이터가 필요하다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2307.06135/index.html">SayPlan: Grounding Large Language Models using 3D Scene Graphs for Scalable Robot Task Planning</a><br>건물 전체를 층, 방, 물건의 그래프로 접어 두고 LLM이 필요한 방만 펼쳐 계획한다.</li>
+<li><a href="../2309.13937/index.html">SPOTS: Stable Placement of Objects with Reasoning in Semi-Autonomous Teleoperation Systems</a><br>물건을 놓을 자리를 시뮬레이터로 안정성, 언어 모델로 적절함을 따져 추천한다.</li>
+<li><a href="../2311.12015/index.html">GPT-4V(ision) for Robotics: Multimodal Task Planning from Human Demonstration</a><br>사람의 시범 영상 하나를 GPT-4V가 읽어 로봇이 실행할 작업 순서로 바꾼다.</li>
+<li><a href="../2311.17842/index.html">Look Before You Leap: Unveiling the Power of GPT-4V in Robotic Vision-Language Planning</a><br>GPT-4V가 장면을 직접 보며 다음 할 일을 정해, 글만 읽는 계획법을 크게 앞섰다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

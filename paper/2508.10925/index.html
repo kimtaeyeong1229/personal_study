@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gpt-oss-120b &amp; gpt-oss-20b Model Card | personal_study</title>
+<meta name="description" content="OpenAI가 GPU 한 장에도 올라가는 추론 모델 두 개의 가중치를 공개했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>gpt-oss-120b &amp; gpt-oss-20b Model Card</h1>
+    <p class="one">OpenAI가 GPU 한 장에도 올라가는 추론 모델 두 개의 가중치를 공개했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">OpenAI,</span> <span class="author">Sandhini Agarwal,</span> <span class="author">Lama Ahmad,</span> <span class="author">Jason Ai,</span> <span class="author">Sam Altman,</span> <span class="author">Andy Applebaum,</span> <span class="author">Edwin Arbus,</span> <span class="author">et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2508.10925;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>성능 좋은 추론 모델은 대부분 API로만 쓸 수 있다. 직접 내려받아 고치거나 자기 서버에서 돌리려는 사람에게는 쓸 만한 공개 모델이 필요하다. 한편 가중치를 공개하면 누군가 나쁜 목적으로 다시 학습시킬 수 있어, 공개 전에 위험을 따져 봐야 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>두 모델은 gpt-oss-120b와 gpt-oss-20b다. 토큰마다 일부 전문가만 계산하는 MoE 구조다. 가중치 하나를 평균 4.25비트로 줄여 저장해서 큰 모델은 메모리 80GB인 GPU 한 장에, 작은 모델은 16GB 메모리에 들어간다. 큰 모델의 학습에는 H100 GPU 시간으로 210만 시간이 들었다.</p>
+<p>사후학습에서는 단계별 풀이와 도구 사용을 가르쳤다. 웹 검색, 파이썬 실행, 개발자가 정의한 함수를 부를 수 있다. 생각하는 정도는 낮음, 중간, 높음 셋 중에서 시스템 프롬프트로 고른다. 안전을 점검하려고 공격자처럼 위험한 분야로 일부러 다시 학습시켜 보기도 했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1397" height="752" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> 생각 정도 세 단계에서 답 길이(가로)와 정확도(세로). 길게 생각할수록 정확하다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>도구 없이 푼 AIME 2025 수학 시험에서 120b는 생각을 낮음으로 두면 50.4%, 높음으로 두면 92.5%였다. 20b도 높음에서 91.7%였다. 코드 저장소를 고치는 SWE-Bench Verified는 높음에서 각각 62.4%와 60.7%다. OpenAI는 120b가 기본 상태로는 생물과 화학, 사이버 등에서 자사 기준의 높은 위험 단계에 이르지 않는다고 밝혔다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1395" height="1034" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> gpt-oss 두 모델과 OpenAI o3, o3-mini, o4-mini의 주요 시험 비교.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>사실을 묻는 SimpleQA에서 120b가 틀리게 답한 비율은 0.782로 o4-mini의 0.750보다 높았다. 생각 과정은 거르지 않은 것이라 틀리거나 부적절한 내용이 섞일 수 있어 사용자에게 그대로 보여 주지 말라고 권한다. 공개된 뒤에는 회사가 막을 수단이 없다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2507.08297/index.html">KAT-V1: Kwai-AutoThink Technical Report</a><br>40B 모델이 질문을 보고 생각할지 말지 먼저 판단하게 해 토큰을 아꼈다.</li>
+<li><a href="../2507.11407/index.html">EXAONE 4.0: Unified Large Language Models Integrating Non-reasoning and Reasoning Modes</a><br>일반 답변 모드와 추론 모드를 한 모델에 합치고, 에이전트 도구 사용과 스페인어를 더한 32B, 1.2B 모델이다.</li>
+<li><a href="../2508.12631/index.html">Beyond GPT-5: Making LLMs Cheaper and Better via Performance-Efficiency Optimized Routing</a><br>질문을 종류별로 묶고 묶음마다 맞는 모델로 보내 GPT-5보다 싸고 정확해졌다.</li>
+<li><a href="../2510.06052/index.html">MixReasoning: Switching Modes to Think</a><br>한 응답 안에서 어려운 단계는 자세히, 쉬운 단계는 짧게 생각하도록 추론 모드를 오가게 한다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

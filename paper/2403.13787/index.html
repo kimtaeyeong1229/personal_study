@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RewardBench: Evaluating Reward Models for Language Modeling | personal_study</title>
+<meta name="description" content="언어 모델의 답을 채점하는 보상 모델들이 얼마나 정확한지 재는 첫 공개 시험을 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>RewardBench: Evaluating Reward Models for Language Modeling</h1>
+    <p class="one">언어 모델의 답을 채점하는 보상 모델들이 얼마나 정확한지 재는 첫 공개 시험을 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Nathan Lambert,</span> <span class="author">Valentina Pyatkin,</span> <span class="author">Jacob Morrison,</span> <span class="author">LJ Miranda,</span> <span class="author">Bill Yuchen Lin,</span> <span class="author">Khyathi Chandu,</span> <span class="author">Nouha Dziri,</span> <span class="author">Sachin Kumar</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2403.13787;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>보상 모델은 두 답 중 어느 쪽이 나은지 점수를 매기는 모델이다. RLHF에서 언어 모델이 무엇을 배울지 이 점수가 정한다. 그런데 언어 모델은 온갖 시험으로 평가하면서 보상 모델은 거의 평가하지 않았다. 기존 시험 데이터는 사람끼리도 의견이 갈려 정확도가 60~70% 정도에서 막혔다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 정답이 분명한 시험을 만들었다. 문제 하나는 질문, 더 나은 답, 더 못한 답으로 되어 있다. 못한 답은 버그가 있는 코드나 틀린 사실처럼 못한 이유를 확인할 수 있게 골랐다. 보상 모델이 나은 답에 더 높은 점수를 주면 맞힌 것이다. 무작위로 찍으면 50%다.</p>
+<p>영역은 다섯이다. 일반 대화, 헷갈리게 만든 어려운 대화, 안전, 추론(코드와 수학), 기존 시험 모음이다. 안전 영역에서는 위험한 질문을 거절하는지와 함께, 단어만 위험해 보이는 질문까지 거절하는지도 본다. 점수를 매기도록 학습한 분류기형 모델과, DPO로 학습해 간접적으로 점수를 낼 수 있는 모델을 함께 평가했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1218" height="465" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 채점 방식. 보상 모델이 나은 답에 더 높은 점수를 주면 맞힌 것으로 센다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>가장 높은 공개 모델 ArmoRM-Llama3-8B의 종합 점수는 89.0점이었다. 일반 대화는 96.9점이었지만 어려운 대화는 76.8점에 그쳤다. 어려운 대화에서는 무작위보다 못한 모델도 있었다. 추론 영역은 모델에 따라 정확도가 35%에서 97%까지 벌어졌다. DPO 모델은 비교 기준이 되는 원래 모델 없이 점수를 내면 성능이 뚜렷하게 떨어졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1218" height="916" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 상위 20개 공개 모델의 영역별 점수. 어려운 대화 영역에서 차이가 크다.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>이 점수가 높은 보상 모델이 실제 RLHF에서도 더 좋은 언어 모델을 만드는지는 아직 확인하지 않았다고 저자들이 밝혔다. 모든 문제가 한 번 묻고 답하는 형식이다. 비공개 보상 모델은 재현할 수 없어 논문 결과에서 뺐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2402.14740/index.html">Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs</a><br>복잡한 PPO 대신 단순한 강화학습 REINFORCE로도 언어 모델을 더 잘 다듬을 수 있음을 보였다.</li>
+<li><a href="../2403.07691/index.html">ORPO: Monolithic Preference Optimization without Reference Model</a><br>지도학습과 선호 학습을 한 번에 합쳐, 기준 모델 없이 더 간단하게 모델을 다듬었다.</li>
+<li><a href="../2405.14734/index.html">SimPO: Simple Preference Optimization with a Reference-Free Reward</a><br>DPO에서 기준 모델을 없애고 답 길이로 나눈 확률을 써서, 더 가볍고 성능 좋게 만들었다.</li>
+<li><a href="../2406.04412/index.html">Spread Preference Annotation: Direct Preference Judgment for Efficient LLM Alignment</a><br>사람이 고른 선호 데이터 3.3%만으로, 모델이 스스로 선호를 판단해 데이터를 늘리며 정렬했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unmasking-Time Visual Calibration for Hallucination Mitigation in Multimodal Discrete Diffusion Language Models | personal_study</title>
+<meta name="description" content="확산형 멀티모달 LLM의 환각을 가려진 위치에서 바로 교정">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Unmasking-Time Visual Calibration for Hallucination Mitigation in Multimodal Discrete Diffusion Language Models</h1>
+    <p class="one">확산형 멀티모달 LLM의 환각을 가려진 위치에서 바로 교정</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ECCV 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">ECCV 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>토큰 가림을 풀며 글을 쓰는 멀티모달 확산 언어 모델도 없는 물체를 말한다. 순차 생성용 완화법은 비용이 두 배가 되거나 단계와 위치를 맞추기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>UVC는 깨끗한 입력과 시각 정보를 망가뜨린 입력의 내부 반응 차이를 미리 뽑아 둔다. 시각 정보를 가장 잘 담은 어텐션 헤드를 골라, 아직 가려진 위치에만 이 신호를 더한다. 추가 학습도 추가 순전파도 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="649" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>POPE와 MME에서 두 모델의 환각이 꾸준히 크게 줄었고 추론 부담 증가는 1% 미만이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../cvf-2025-Lu_Think_Twice_Test-Time_Reasoning_for_Robust_CLIP_Zero-Shot/index.html">Think Twice: Test-Time Reasoning for Robust CLIP Zero-Shot Classification</a><br>CLIP이 물체를 먼저 찾고 다시 분류해 배경에 덜 속게 했다</li>
+<li><a href="../eccv-2026-3412/index.html">AlphaRad: Grounded Zero-Shot Classification in Chest Radiology via α-Corrected Binary Cross Entropy and Factorized Latent Supervision</a><br>판독문에서 뽑은 의학 개념으로 흉부 영상 제로샷 판독을 개선</li>
+<li><a href="../neurips-2024-4b8eaf3b/index.html">LACIE: Listener-Aware Finetuning for Calibration in Large Language Models</a><br>듣는 사람이 속지 않도록 확신 표현을 보정하는 미세조정</li>
+<li><a href="../neurips-2024-f36ad694/index.html">Membership Inference Attacks against Fine-tuned Large Language Models via Self-prompt Calibration</a><br>대상 LLM이 만든 데이터로 기준 모델을 세워 학습 데이터 추론</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

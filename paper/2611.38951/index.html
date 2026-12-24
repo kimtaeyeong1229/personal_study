@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Models for Financial NLP: A Benchmark of Jev and OpenAI&#x27;s Decisions API | personal_study</title>
+<meta name="description" content="판단 모델 두 개를 금융 과제 21개로 시험해, 글 분류는 강하고 주가 예측은 어렵다는 것을 확인했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Decision Models for Financial NLP: A Benchmark of Jev and OpenAI&#x27;s Decisions API</h1>
+    <p class="one">판단 모델 두 개를 금융 과제 21개로 시험해, 글 분류는 강하고 주가 예측은 어렵다는 것을 확인했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xingyuan Liu,</span> <span class="author">Allen H. Huang,</span> <span class="author">Yi Yang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.38951;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>금융에서는 기사 분위기나 공시의 종류를 자동으로 분류하는 일이 많다. 지금까지는 데이터를 모아 전용 모델을 따로 학습하는 방법이 흔했다. 질문과 선택지만 주면 확률을 돌려주는 판단 모델이 나왔지만, 금융 과제에서 얼마나 쓸 만한지는 알려지지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>TypeSafe의 Jev와 OpenAI Decisions API의 GPT-6 Luna를 과제 21개에 올렸다. 글 하나를 분류하는 과제 13개, 두 글의 관계를 맞히는 과제 4개, 실적이나 주가를 예측하는 과제 4개다. 영어와 중국어가 모두 있다.</p>
+<p>두 모델에는 예시를 주지 않고 과제마다 지시문 하나만 썼다. 비교 상대는 글을 숫자 벡터로 바꾼 뒤 간단한 분류기를 얹은 방식, 그리고 그 과제만을 위해 미세조정한 FinBERT 계열 모델이다. 예측 과제에서는 무조건 많은 쪽을 찍는 단순한 기준과도 비교했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>글 하나를 분류하는 13개 과제 중 12개에서 두 판단 모델 중 하나가 벡터 방식보다 정확했다. 예를 들어 금융 뉴스 문장의 감정을 맞히는 PhraseBank에서 Jev는 0.92, GPT-6 Luna는 0.96이었고 벡터 방식의 최고는 0.86이었다. 전용으로 미세조정한 모델과 비교하면 세 과제에서 5.2~14.2%포인트 뒤졌다. 다음 날 주가 방향은 정확도가 0.50~0.55로, 무조건 오른다고 찍는 것과 비슷했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table4.webp" width="1395" height="798" loading="lazy" alt="Table 4"></div>
+    <figcaption><b>Figure 1:</b> 추가 학습 없이 잰 분류 정확도. 12개 과제에서 Jev나 GPT-6 Luna가 가장 높다.</figcaption>
+    <div class="src">Table 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="692" height="307" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> 전용으로 미세조정한 모델과의 비교. 이 세 과제에서는 전용 모델이 앞선다.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>시험 데이터가 모델의 사전학습에 이미 들어 있었을 가능성이 있다. 과거의 실적과 주가를 맞히는 과제에서는 모델이 이미 결과를 알고 있을 위험도 있다고 저자들이 밝혔다. 비교한 점수 일부는 다른 연구에서 가져왔고, 지시문도 과제마다 하나뿐이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.29773/index.html">S1Arena-MM: Which Multimodal Decisions Can Be Left to System 1?</a><br>이미지, 영상, 소리로 하는 판단 94개 과제에서 빠른 결정 모델과 멀티모달 LLM을 비교했다.</li>
+<li><a href="../2611.33065/index.html">Auditing the Judge: Human-Derived Bias Discovery, Quantification, and Mitigation in LLM Judges</a><br>사람과 LLM 채점이 갈린 사례에서 편향을 찾아내고, 얼마나 센지 재서 채점 결과에서 빼냈다.</li>
+<li><a href="../2612.07552/index.html">When Can You Trust a Jev Probability? Typed Decision Models as Measurements</a><br>판단 모델이 준 확률을 언제 믿고 통계에 쓸 수 있는지, 학습 방식과 입력을 바꿔 가며 따졌다.</li>
+<li><a href="../2612.17970/index.html">Removing Position Bias in Decision Models</a><br>선택지마다 따로 계산하게 만들어, 선택지 순서를 바꿔도 답이 거의 바뀌지 않는 결정 모델을 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

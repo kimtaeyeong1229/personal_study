@@ -7,7 +7,7 @@ window.REFS = {
   vaswani2017: { title: "Attention Is All You Need", authors: "A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A.N. Gomez, Ł. Kaiser, I. Polosukhin", venue: "NeurIPS, 2017", url: "https://arxiv.org/abs/1706.03762" },
   elhage2021: { title: "A Mathematical Framework for Transformer Circuits", authors: "N. Elhage, N. Nanda, C. Olsson, T. Henighan, et al.", venue: "Transformer Circuits Thread, 2021", url: "https://transformer-circuits.pub/2021/framework/index.html" },
   olsson2022: { title: "In-context Learning and Induction Heads", authors: "C. Olsson, N. Elhage, N. Nanda, N. Joseph, et al.", venue: "Transformer Circuits Thread, 2022", url: "https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html" },
-  wang2022: { title: "Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small", authors: "K. Wang, A. Variengien, A. Conmy, B. Shlegeris, J. Steinhardt", venue: "ICLR, 2023", url: "https://arxiv.org/abs/2211.00593" },
+  wang2022: { title: "Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small", authors: "K. Wang, A. Variengien, A. Conmy, B. Shlegeris, J. Steinhardt", venue: "ICLR, 2023", url: "../../paper/2211.00593/index.html" },
   hendrycks2016: { title: "Gaussian Error Linear Units (GELUs)", authors: "D. Hendrycks, K. Gimpel", venue: "arXiv, 2016", url: "https://arxiv.org/abs/1606.08415" },
   he2015: { title: "Deep Residual Learning for Image Recognition", authors: "K. He, X. Zhang, S. Ren, J. Sun", venue: "CVPR, 2016", url: "https://arxiv.org/abs/1512.03385" },
   ba2016: { title: "Layer Normalization", authors: "J.L. Ba, J.R. Kiros, G.E. Hinton", venue: "arXiv, 2016", url: "https://arxiv.org/abs/1607.06450" },
@@ -32,7 +32,7 @@ window.REFS = {
   zhang2019: { title: "Root Mean Square Layer Normalization", authors: "B. Zhang, R. Sennrich", venue: "NeurIPS, 2019", url: "https://arxiv.org/abs/1910.07467" },
   su2021: { title: "RoFormer: Enhanced Transformer with Rotary Position Embedding", authors: "J. Su, Y. Lu, S. Pan, A. Murtadha, B. Wen, Y. Liu", venue: "arXiv, 2021", url: "https://arxiv.org/abs/2104.09864" },
   shazeer2020: { title: "GLU Variants Improve Transformer", authors: "N. Shazeer", venue: "arXiv, 2020", url: "https://arxiv.org/abs/2002.05202" },
-  ainslie2023: { title: "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints", authors: "J. Ainslie, J. Lee-Thorp, M. de Jong, Y. Zemlyanskiy, F. Lebrón, S. Sanghai", venue: "EMNLP, 2023", url: "https://arxiv.org/abs/2305.13245" },
-  deepseek2024: { title: "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model", authors: "DeepSeek-AI", venue: "arXiv, 2024", url: "https://arxiv.org/abs/2405.04434" },
+  ainslie2023: { title: "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints", authors: "J. Ainslie, J. Lee-Thorp, M. de Jong, Y. Zemlyanskiy, F. Lebrón, S. Sanghai", venue: "EMNLP, 2023", url: "../../paper/2305.13245/index.html" },
+  deepseek2024: { title: "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model", authors: "DeepSeek-AI", venue: "arXiv, 2024", url: "../../paper/2405.04434/index.html" },
   shazeer2017: { title: "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer", authors: "N. Shazeer, A. Mirhoseini, K. Maziarz, A. Davis, Q. Le, G. Hinton, J. Dean", venue: "ICLR, 2017", url: "https://arxiv.org/abs/1701.06538" }
 };

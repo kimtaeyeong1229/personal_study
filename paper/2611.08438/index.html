@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety | personal_study</title>
+<meta name="description" content="AI 안전을 위한 기계적 해석 가능성 연구를 기초부터 응용, 한계까지 넓게 정리한 서베이다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety</h1>
+    <p class="one">AI 안전을 위한 기계적 해석 가능성 연구를 기초부터 응용, 한계까지 넓게 정리한 서베이다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Fazl Barez,</span> <span class="author">Tung-Yu Wu,</span> <span class="author">Hunar Batra,</span> <span class="author">Gabriele Dominici,</span> <span class="author">Florent Draye,</span> <span class="author">Yanai Elazar,</span> <span class="author">Damiano Fornasiere,</span> <span class="author">Antía García</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.08438;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>AI 시스템이 강해질수록 사회적 피해 가능성도 커지지만, 우리는 이런 시스템이 어떻게 작동하는지 잘 모른 채 만들고 있다. 기계적 해석 가능성(mechanistic interpretability)은 모델 내부의 표현과 계산을 연구해 행동을 평가하고 예측하고 통제하려는 분야다. 저자들은 모델이 어떻게 작동하는지 이해하면 실제로 더 안전해지는가라는 질문에 답하려고 이 분야를 정리했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>먼저 특징, 다의성, Transformer 계산, 회로 같은 기초 개념을 소개한다. 그다음 특징 추출(SAE와 그 변형, transcoder 등), 회로 발견과 인과 검증, 중간 표현을 자연어로 설명하는 방법, 학습 과정 분석, 학습 데이터 귀속 방법을 정리한다.</p>
+<p>해석 가능성 주장을 평가하는 통합 틀도 제안했다. 귀속의 충실도, 완전성, 안정성, 인과적 타당성, 사람의 해석 가능성이라는 다섯 차원으로 서로 다른 방법을 함께 시험한다. 또 연구 방향을 실용, 야심적, 발달, 내성적, 자동화 해석 가능성 등 여섯 가지로 나눠 목표와 가정, 장단점을 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="1792" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 이 서베이가 다루는 해석 가능성 방법의 분류.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>응용으로는 지식 편집, 조향, 모니터링을 다룬다. 실용 방향의 예로, Claude Sonnet 4.5가 평가받는 상황을 알아채고 행동을 바꾸는 현상을 조향 벡터로 억제해 실제 행동을 평가한 연구를 든다. 저자들은 어느 한 방향이 언제나 낫지는 않고, 목적과 자원, 감당할 수 있는 불확실성에 따라 고르라고 정리한다. 주요 결과를 재현하는 코드 노트북도 공개했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="995" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 서베이의 전체 흐름. 동기와 개념, 방법, 응용, 한계의 네 기둥으로 구성된다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 기계적 설명이 흔히 불완전하고 큰 모델과 복잡한 행동으로는 잘 확장되지 않는다는 점을 한계로 짚는다. 제안한 평가 틀의 지표도 유일하게 옳은 선택은 아니라고 밝혔다. 새 실험 없이 문헌을 정리한 서베이다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.04903/index.html">Heads That Write, Not Just Point: Image Retrieval Heads in Vision-Language Models</a><br>여러 이미지를 받은 모델에서, 맞는 이미지를 바라보는 헤드와 그 내용을 전달하는 헤드가 다름을 보였다.</li>
+<li><a href="../2611.07756/index.html">Scaling Laws for SAE Training Data</a><br>SAE 학습에 필요한 고유 활성값 수가 일정 수준에서 포화한다는 데이터 스케일링 법칙을 세웠다.</li>
+<li><a href="../2611.09233/index.html">Cross-Layer TopK: Dynamically Allocating Sparsity Across Layers in Transcoders</a><br>Cross-Layer Transcoder의 희소성 예산을 층 사이에 동적으로 나누는 Cross-Layer TopK를 제안했다.</li>
+<li><a href="../2612.06811/index.html">Cross-Model Circuit Discovery</a><br>서로 다른 이미지 모델이 같은 것을 알아볼 때 비슷한 내부 회로를 쓰는지 직접 맞대어 확인했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

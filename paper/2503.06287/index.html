@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Large Vision-Language Model Only Needs A Few Attention Heads For Visual Grounding | personal_study</title>
+<meta name="description" content="이미지와 글을 함께 다루는 모델에서 어텐션 헤드 세 개만으로 말로 가리킨 물체의 위치를 찾았다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Your Large Vision-Language Model Only Needs A Few Attention Heads For Visual Grounding</h1>
+    <p class="one">이미지와 글을 함께 다루는 모델에서 어텐션 헤드 세 개만으로 말로 가리킨 물체의 위치를 찾았다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Seil Kang et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CVPR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2503.06287;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>시각적 위치 찾기(visual grounding)는 &quot;오른쪽에 있는 남자&quot; 같은 말을 듣고 이미지에서 그 물체를 찾는 일이다. LLaVA 같은 모델은 이미지를 잘 이해하지만 출력이 글이다. 그래서 위치를 뽑으려면 추가 데이터로 미세조정하고 부품을 덧붙여야 했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="804" height="944" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> LLaVA-1.5-7B의 어텐션 지도. 평균은 흐릿하지만 14층의 두 헤드는 말한 물체를 바라본다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 모델이 답을 만들 때 이미 어디를 보는지 알고 있을 것이라 보았다. 어텐션 헤드 전체의 평균을 보면 흐릿하지만, 헤드를 하나씩 보면 말한 물체를 정확히 바라보는 것이 있다. 이것을 위치 헤드(localization head)라고 부른다.</p>
+<p>찾는 기준은 두 가지다. 첫째, 글보다 이미지를 많이 보는 헤드여야 한다. 둘째, 바라보는 영역이 여기저기 흩어지지 않고 한곳에 모여야 한다. 이미지와 글 1,000쌍으로 이 기준에 가장 자주 뽑힌 헤드를 고른다. 그런 다음 상위 3개의 어텐션 지도를 합쳐 상자나 영역을 그린다. 모델은 전혀 학습하지 않는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="747" height="891" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 2:</b> 위치 헤드를 찾는 과정. 이미지를 많이 보고 한곳에 모이는 헤드를 1,000번의 투표로 고른다.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>RefCOCO 검증 세트에서 LLaVA-1.5-13B로 얻은 상자 찾기 정확도는 87.2였다. 위치 찾기용으로 미세조정한 Shikra-13B의 87.8과 비슷하다. 학습이 필요 없는 기존 방법 GroundVLP의 65.0보다는 훨씬 높았다. 1.3B부터 13B까지 10개 모델에서 같은 헤드 현상이 나타났고, 큰 모델일수록 대체로 정확했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="755" height="1072" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 3:</b> 말로 가리킨 물체의 상자를 찾는 정확도. 아래쪽이 이 논문의 학습 없는 방법이다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>미세조정한 모델 중 가장 좋은 CogVLM-17B는 92.8로 여전히 앞선다. 작은 DeepSeek-VL-1.3B는 73.2에 그쳤다. 모델마다 위치 헤드가 달라 먼저 찾아야 하고, 영역을 정교하게 그릴 때는 별도의 분할 모델(SAM)을 함께 쓴다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2501.17148/index.html">AxBench: Steering LLMs? Even Simple Baselines Outperform Sparse Autoencoders</a><br>모델 조종법을 한 시험대에 올리니 프롬프트가 SAE보다 나았다.</li>
+<li><a href="../2502.04577/index.html">Position-aware Automatic Circuit Discovery</a><br>같은 부품도 문장 속 위치마다 다르게 쓰인다는 점을 반영해, 더 작고 정확한 회로를 찾았다.</li>
+<li><a href="../2503.09532/index.html">SAEBench: A Comprehensive Benchmark for Sparse Autoencoders in Language Model Interpretability</a><br>SAE를 여덟 가지 시험으로 재 보니 복원 점수만으로는 쓸모를 알 수 없었다.</li>
+<li><a href="../2504.13151/index.html">MIB: A Mechanistic Interpretability Benchmark</a><br>모델 속을 해석하는 방법들이 정말 나아졌는지 같은 조건에서 채점하는 벤치마크를 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

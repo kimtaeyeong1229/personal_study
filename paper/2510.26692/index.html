@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kimi Linear: An Expressive, Efficient Attention Architecture | personal_study</title>
+<meta name="description" content="선형 attention을 섞어 메모리를 줄이고도 일반 attention보다 높은 점수를 얻었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Kimi Linear: An Expressive, Efficient Attention Architecture</h1>
+    <p class="one">선형 attention을 섞어 메모리를 줄이고도 일반 attention보다 높은 점수를 얻었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Kimi Team,</span> <span class="author">Yu Zhang,</span> <span class="author">Zongyu Lin,</span> <span class="author">Xingcheng Yao,</span> <span class="author">Jiaxi Hu,</span> <span class="author">Fanqing Meng,</span> <span class="author">Chengyin Liu,</span> <span class="author">Xin Men</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.26692;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>일반 attention은 새 토큰을 만들 때마다 앞의 모든 토큰을 다시 본다. 그래서 글이 길어지면 계산이 급히 늘고, 앞 토큰을 저장하는 KV 캐시도 계속 커진다. 앞 내용을 고정된 크기의 상태로 요약하는 선형 attention은 싸지만, 짧은 글에서도 성능이 낮은 것이 문제였다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>핵심 부품은 KDA(Kimi Delta Attention)다. 앞 내용을 크기가 정해진 메모장에 적어 두고, 새 토큰이 올 때마다 관련된 칸을 고쳐 쓴다고 보면 된다. 기존 Gated DeltaNet은 head마다 잊는 속도가 하나였다. KDA는 특징 차원마다 잊는 속도를 따로 두어 무엇을 남길지 더 세밀하게 정한다.</p>
+<p>메모장만으로는 오래된 내용을 정확히 찾기 어렵다. 그래서 KDA 층 3개마다 일반 attention 층 1개를 넣었다. 일반 attention 층에는 위치 정보를 따로 주지 않고, 순서를 다루는 일은 KDA에 맡겼다. 이렇게 전체 48B, 토큰당 3B 파라미터인 모델을 만들고 같은 조건의 일반 attention 모델(MLA)과 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="1204" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> Kimi Linear 구조. KDA 층을 여러 번 쌓은 뒤 일반 attention 층을 한 번 넣는다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>두 모델을 똑같이 1.4조 토큰으로 학습했을 때 MMLU-Pro는 51.0 대 47.2, 긴 글에서 정보를 찾는 RULER는 84.3 대 81.3으로 Kimi Linear가 높았다. 100만 토큰 길이에서 토큰 하나를 만드는 시간은 1.84ms로, MLA의 11.48ms보다 6.3배 빨랐다. KV 캐시는 최대 75% 줄었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="675" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 왼쪽은 점수와 속도, 오른쪽은 글 길이에 따라 토큰 하나를 만드는 데 걸리는 시간.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>모든 항목에서 이긴 것은 아니다. 지시 학습 뒤 EvalPlus는 61.0으로 MLA의 62.6보다 낮고, LongBench V2도 35.0 대 36.1로 조금 뒤진다. 속도 이득은 글이 길 때 크고 4k 길이에서는 비슷하다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/linear-attention/index.html">Attention의 비용을 줄이는 두 길: Mamba와 Linear Attention, 그리고 Sparse Attention</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.21013/index.html">Predicting LLM Reasoning Performance with Small Proxy Model</a><br>앞선 모델의 풀이를 정답으로 삼아 손실을 재면 1B 모델로도 큰 모델의 추론 성능을 예측할 수 있음을 보였다.</li>
+<li><a href="../2510.06949/index.html">Grouped Differential Attention</a><br>잡음 제거용 헤드를 줄이고 신호용 헤드를 늘린 Differential Attention으로 같은 계산에서 성능을 높였다.</li>
+<li><a href="../2511.07464/index.html">Motif 2 12.7B technical report</a><br>2.6B 모델을 복제해 12.7B로 키우고 GDA와 학습 최적화로 더 큰 모델과 겨루는 성능을 냈다.</li>
+<li><a href="../2512.02556/index.html">DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models</a><br>필요한 토큰만 골라 보는 attention과 큰 규모의 강화학습으로 GPT-5에 가까워졌다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

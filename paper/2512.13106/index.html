@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraPO: A Semi-Supervised Reinforcement Learning Framework for Boosting LLM Reasoning | personal_study</title>
+<meta name="description" content="소량의 정답 데이터를 길잡이 삼는 준지도 RL, TraPO를 제안했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>TraPO: A Semi-Supervised Reinforcement Learning Framework for Boosting LLM Reasoning</h1>
+    <p class="one">소량의 정답 데이터를 길잡이 삼는 준지도 RL, TraPO를 제안했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Shenzhi Yang,</span> <span class="author">Guangcheng Zhu,</span> <span class="author">Xing Zheng,</span> <span class="author">Yingfan MA,</span> <span class="author">Zhongqi Chen,</span> <span class="author">Bowen Song,</span> <span class="author">Weiqiang Wang,</span> <span class="author">Junbo Zhao</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2512.13106;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>정답 확인이 가능한 보상으로 하는 RL은 정답 라벨 비용이 크다. 다수결처럼 모델 스스로의 일관성을 보상으로 쓰면 틀린 추론이 강화돼 후반에 모델이 무너지곤 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>라벨이 있는 소량 데이터에서 검증된 추론 방식만 학습에 들어가게 한다. TraPO는 라벨 없는 샘플의 학습 궤적이 라벨 샘플과 비슷한지 비교해 믿을 만한 것을 골라 쓴다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>라벨 1K와 비라벨 3K로 평균 정확도 42.6%를 내, 비라벨 45K를 쓴 최고 비지도 방법(38.3%)을 앞섰다. 4K와 12K만으로도 45K 라벨 전체를 쓴 지도 모델을 모든 벤치마크에서 넘었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2512.06343/index.html">When Distance Distracts: Representation Distance Bias in BT-Loss for Reward Models</a><br>BT 손실이 표현 거리에 휘둘리는 문제를 정규화로 고쳤다</li>
+<li><a href="../2512.07783/index.html">On the Interplay of Pre-Training, Mid-Training, and RL on Reasoning Language Models</a><br>통제된 합성 과제로 pre-training, mid-training, RL의 역할을 나눠 봤다</li>
+<li><a href="../2512.13837/index.html">Explainable Reinforcement Learning from Human Feedback to Improve Alignment</a><br>나쁜 답의 원인 학습 데이터를 찾아 잊게 해 RLHF를 개선했다</li>
+<li><a href="../2512.15274/index.html">Well Begun, Half Done: Reinforcement Learning with Prefix Optimization for LLM Reasoning</a><br>추론의 앞부분 토큰만 집중 최적화해 RL 효율을 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

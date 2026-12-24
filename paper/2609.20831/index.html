@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursive Language Models Generalize Out of Domain | personal_study</title>
+<meta name="description" content="하위 문제를 새 맥락에서 푸는 재귀 모델이 긴 입력에서도 버틴다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Recursive Language Models Generalize Out of Domain</h1>
+    <p class="one">하위 문제를 새 맥락에서 푸는 재귀 모델이 긴 입력에서도 버틴다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chenxiao Yang,</span> <span class="author">Zhiyuan Li,</span> <span class="author">David McAllester,</span> <span class="author">Nathan Srebro</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.20831;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Chain-of-thought(CoT)는 풀이 과정을 한 줄로 길게 이어 쓰고, 모델은 매 단계마다 그 긴 기록 전체를 다시 읽는다. 기록이 훈련 때보다 길어지면 성능이 무너지기 쉽고, 기록 안에 정답처럼 보이는 지름길이 있으면 그것을 베끼기도 한다. 이 논문은 문제를 쪼개 각각 독립된 맥락에서 푸는 방식이 이런 약점을 피할 수 있는지 묻는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>재귀 언어 모델(RM)은 큰 문제를 하위 문제로 나누고, 하위 문제마다 비어 있는 새 맥락을 열어 푼다. 하위 문제가 끝나면 풀이 과정은 버리고 답만 위로 돌려준다. 예를 들어 add(square(double(2)),1)를 계산할 때 double(2)는 따로 풀어 4만 돌려받고, 위쪽 계산은 그 4만 보고 이어간다.</p>
+<p>실험 과제는 중첩된 함수식을 10으로 나눈 나머지로 계산하는 합성 문제다. 같은 데이터로 CoT 모델과 RM을 작게 훈련하고, 훈련 때 본 길이(문자 595개 기준)와 깊이를 넘는 식에서 비교한다. 또 풀이 기록 안에 답을 베낄 수 있는 지름길을 여섯 가지 방식으로 심어 두고, 어느 쪽이 지름길에 걸려드는지 시험한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1238" height="1250" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> CoT는 긴 기록 전체를 읽고, RM은 하위 문제마다 새 맥락에서 풀고 답만 돌려준다</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>훈련 분포 안에서는 두 방식 모두 99~100% 정확도를 보인다. 길이가 훈련 기준의 1.0~1.25배일 때 RM은 99.3%, CoT는 79.0%이고, 5배를 넘으면 RM 76.4%, CoT 9.7%로 격차가 커진다. 깊이가 2.2배 이상인 식에서도 RM 98.7%, CoT 38.4%다. 깊은 곳의 답을 베끼는 지름길을 심었을 때 CoT는 92.7%의 경우 지름길을 따랐고 정확도가 7.0%에 그쳤지만 RM은 87.3%를 유지했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1236" height="428" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 길이와 깊이가 훈련 범위를 넘을 때 RM과 CoT의 정확도</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>실험은 나머지 연산 기반의 합성 수식 과제와 작게 훈련한 모델에 한정된다. 실제 자연어 추론이나 큰 사전학습 모델에서도 같은 차이가 나는지는 이 논문이 직접 보이지 않는다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.01343/index.html">SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers</a><br>계산량과 크기를 똑같이 맞춰도, 가운데 층을 두 번 도는 트랜스포머가 더 효율적임을 보였다.</li>
+<li><a href="../2609.17184/index.html">LoopSpec: Pipelined Self-Speculative Decoding for Looped Transformers</a><br>루프 모델의 얕은 반복 결과로 다음 토큰을 미리 짐작해 파이프라인으로 돌려, 디코딩을 최대 6.83배 빠르게 했다.</li>
+<li><a href="../2609.24196/index.html">LoopCD: Loop-wise Contrastive Decoding for Improving Reasoning in Looped Language Models</a><br>앞쪽 반복의 예측을 빼서 루프 모델의 추론을 훈련 없이 높인다</li>
+<li><a href="../2609.36636/index.html">What Makes Recurrence Effective in Looped Language Models?</a><br>루프를 더 돌리면 추론은 좋아지고 지식은 나빠진다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

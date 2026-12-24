@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embodied CoT Distillation From LLM To Off-the-shelf Agents | personal_study</title>
+<meta name="description" content="큰 언어 모델의 추론을 생각하는 작은 모델과 계획하는 작은 모델로 나눠 옮겨, 작은 기기에서도 집안일 계획을 세웠다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>Embodied CoT Distillation From LLM To Off-the-shelf Agents</h1>
+    <p class="one">큰 언어 모델의 추론을 생각하는 작은 모델과 계획하는 작은 모델로 나눠 옮겨, 작은 기기에서도 집안일 계획을 세웠다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wonje Choi,</span> <span class="author">Woo Kyung Kim,</span> <span class="author">Minjong Yoo,</span> <span class="author">Honguk Woo</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2412.11499;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>큰 언어 모델은 컵을 씻어 냉장고에 넣기 같은 집안일을 단계로 나눠 계획할 수 있다. 하지만 로봇에 달린 작은 기기에서는 큰 모델을 돌릴 수 없다. 작은 언어 모델에 정답 계획만 외우게 하면, 왜 그렇게 하는지를 배우지 못해 처음 보는 집에서는 잘 안 된다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DeDer는 일을 둘로 나눈다. 하나는 지금 상황에서 무엇이 중요한지 이유를 쓰는 추론 모델이고, 다른 하나는 그 이유를 보고 다음 행동을 정하는 계획 모델이다. 둘 다 작은 언어 모델이다.</p>
+<p>가르칠 이유 데이터는 큰 모델에게서 얻는다. 목표가 무엇인지, 지금 상태가 어떤지, 무엇까지 했는지, 다음 하위 목표가 무엇인지 같은 질문 7개를 차례로 묻고, 큰 모델이 스스로 답을 검사해 통과한 것만 쓴다. 추론 모델은 집 안의 물건과 위치 관계를 지식 그래프로 정리해 필요한 부분만 보고, 여러 이유를 하나씩이 아니라 한 번에 만들어 시간을 줄인다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="764" height="1164" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> DeDer의 세 단계. 큰 모델에서 이유 데이터를 뽑고, 두 작은 모델에 옮긴 뒤, 그 모델들로 계획을 세운다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>가정용 과제 시뮬레이터 ALFRED에서 시험했다. 540B PaLM을 쓰는 LLM-planner보다 전체 성공률이 평균 21.6%, 하위 목표 달성률이 12.3% 높았다. 같은 크기의 작은 모델을 쓰는 방법들보다는 성공률이 최대 27.6% 높았다. LLM-planner를 7B인 LLaMA2로 바꾸면 처음 보는 집에서 성공률이 0.0%까지 떨어졌는데, T5와 GPT2로 만든 DeDer는 40.3%였다. 지식 그래프로 입력을 줄인 덕에 추론 시간도 평균 0.3초 줄었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1387" height="676" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> ALFRED 네 종류 과제에서의 성공률(SR)과 하위 목표 달성률(GC). 아래로 갈수록 작은 모델을 쓴 방법이다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 작은 모델이 미리 배운 지식에 성능이 기대며, 모델을 더 줄이면 처음 보는 환경에서 성능이 떨어진다고 밝혔다. 실험은 ALFRED 시뮬레이션에서만 했고, 실제 로봇 실험은 없다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2411.02359/index.html">DeeR-VLA: Dynamic Inference of Multimodal Large Language Models for Efficient Robot Execution</a><br>쉬운 순간에는 로봇 모델의 앞쪽 층만 쓰고 일찍 답을 낸다.</li>
+<li><a href="../2412.01034/index.html">Quantization-Aware Imitation-Learning for Resource-Efficient Robotic Control</a><br>로봇 정책을 4비트로 줄이면서 원래 모델의 동작을 따라 하게 학습한다.</li>
+<li><a href="../2412.15576/index.html">QUART-Online: Latency-Free Large Multimodal Language Model for Quadruped Robot Learning</a><br>행동 여러 개를 짧은 코드로 묶어 내게 해, 네발 로봇용 대형 모델을 2Hz에서 50Hz로 끌어올렸다.</li>
+<li><a href="../2502.02175/index.html">VLA-Cache: Efficient Vision-Language-Action Manipulation via Adaptive Token Caching</a><br>로봇 화면에서 안 변한 부분의 계산 결과를 다음 순간에 다시 쓴다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

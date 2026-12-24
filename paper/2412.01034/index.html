@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantization-Aware Imitation-Learning for Resource-Efficient Robotic Control | personal_study</title>
+<meta name="description" content="로봇 정책을 4비트로 줄이면서 원래 모델의 동작을 따라 하게 학습한다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>Quantization-Aware Imitation-Learning for Resource-Efficient Robotic Control</h1>
+    <p class="one">로봇 정책을 4비트로 줄이면서 원래 모델의 동작을 따라 하게 학습한다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Seongmin Park,</span> <span class="author">Hyungmin Kim,</span> <span class="author">Wonseok Jeon,</span> <span class="author">Juyoung Yang,</span> <span class="author">Byeongwook Jeon,</span> <span class="author">Yoonseon Oh,</span> <span class="author">Jungwook Choi</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2412.01034;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모델의 숫자를 16비트에서 4비트로 줄이면(양자화) 작고 빨라진다. 문장을 쓰는 모델은 작은 오차를 견디지만 로봇은 다르다. 동작이 조금 어긋나면 다음 장면이 달라지고, 오차가 쌓여 컵을 놓치거나 차가 부딪힌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>두 가지를 함께 쓴다. QAIL은 숫자를 줄인 상태 그대로 시연을 다시 배우게 해, 거친 숫자로도 올바른 동작을 내게 한다. QBC는 여기에 스승을 붙인다. 줄이지 않은 원래 모델이 같은 장면에서 내는 동작의 분포를 줄인 모델이 따라 하게 한다.</p>
+<p>긴 과제에서는 중요한 순간에 더 신경 쓴다(wQBC). 사진의 일부를 흐리게 했을 때 동작이 많이 바뀌면 중요한 순간으로 보고, 상위 20%에 더 큰 비중을 두어 학습한다.</p>
+<p>로봇 팔 모델 OpenVLA와 자율주행 모델 CILRS, 그리고 간단한 물리 시뮬레이션 과제에 적용했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="669" height="374" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> QAIL과 QBC의 개요. 줄인 모델이 시연과 원래 모델의 동작을 함께 따라 배운다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LIBERO에서 OpenVLA의 평균 성공률은 원래 74.0%였다. 흔한 양자화 방법 AWQ로 4비트로 줄이면 70.8%, 이 방법은 73.1%였다. 소형 컴퓨터 Jetson AGX Orin에서 메모리는 15.2 GB에서 4.0 GB로, 걸리는 시간은 955.2 ms에서 374.7 ms로 줄었다. 빠르기와 전력 절약이 모두 2.5배다. 자율주행 모델은 GPU에서 최대 3.7배 빨라졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1401" height="383" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> LIBERO 네 묶음의 성공률. QAIL과 QBC를 함께 쓰면 원래 모델에 가장 가깝다.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>성능 평가는 모두 시뮬레이션이고, 실제 기계에서는 속도와 전력만 쟀다. 추가 학습이 필요해 바로 줄이는 방법보다 손이 더 간다. 4비트로 줄여도 OpenVLA 한 번에 0.3초 넘게 걸린다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.15549/index.html">A Dual Process VLA: Efficient Robotic Manipulation Leveraging VLM</a><br>느리게 생각하는 큰 모델과 빠르게 움직이는 작은 모델로 일을 나눈다.</li>
+<li><a href="../2411.02359/index.html">DeeR-VLA: Dynamic Inference of Multimodal Large Language Models for Efficient Robot Execution</a><br>쉬운 순간에는 로봇 모델의 앞쪽 층만 쓰고 일찍 답을 낸다.</li>
+<li><a href="../2412.11499/index.html">Embodied CoT Distillation From LLM To Off-the-shelf Agents</a><br>큰 언어 모델의 추론을 생각하는 작은 모델과 계획하는 작은 모델로 나눠 옮겨, 작은 기기에서도 집안일 계획을 세웠다.</li>
+<li><a href="../2412.15576/index.html">QUART-Online: Latency-Free Large Multimodal Language Model for Quadruped Robot Learning</a><br>행동 여러 개를 짧은 코드로 묶어 내게 해, 네발 로봇용 대형 모델을 2Hz에서 50Hz로 끌어올렸다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICL-Router: In-Context Learned Model Representations for LLM Routing | personal_study</title>
+<meta name="description" content="각 LLM이 어려운 질문들에 어떻게 답했는지를 in-context 벡터로 요약해, 재학습 없이 새 모델도 라우팅한다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>ICL-Router: In-Context Learned Model Representations for LLM Routing</h1>
+    <p class="one">각 LLM이 어려운 질문들에 어떻게 답했는지를 in-context 벡터로 요약해, 재학습 없이 새 모델도 라우팅한다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chenxu Wang,</span> <span class="author">Hao Li,</span> <span class="author">Yiqun Zhang,</span> <span class="author">Linyao Chen,</span> <span class="author">Jianhao Chen,</span> <span class="author">Ping Jian,</span> <span class="author">Peng Ye,</span> <span class="author">Qiaosheng Zhang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.09719;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM마다 강점이 달라서, 질문마다 가장 잘 맞는 모델로 보내는 라우팅이 효과적이다. 그런데 라우팅 성능은 각 모델의 능력을 얼마나 정확히 표현하느냐에 달려 있다. 기존 방법은 모델마다 학습된 임베딩을 두므로 새 모델을 추가할 때마다 라우터를 다시 학습해야 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ICL-Router는 두 단계로 학습한다. 첫 단계에서는 질문을 임베딩 모델로 벡터로 만들고, projector가 이를 LLM 기반 라우터의 입력 공간으로 옮긴다. 라우터가 이 벡터만 보고 원래 질문을 복원하도록 학습해, 벡터가 라우터에게 의미 있게 읽히도록 맞춘다.</p>
+<p>둘째 단계에서는 소수의 LLM만 맞히는 어려운 질문 500개로 각 후보 모델을 미리 시험한다. 그 질문 벡터와 맞았는지 틀렸는지를 in-context 예시처럼 라우터에 넣으면, 그것이 그 모델의 능력 프로필이 된다. 라우터는 이 프로필을 보고 새 질문을 그 모델이 맞힐지를 예측한다. 새 모델은 프로필만 만들면 바로 붙일 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="1053" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> ICL-Router의 두 단계. 질문 복원으로 벡터를 맞추고, in-context 능력 프로필로 정답 가능성을 예측한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>in-distribution 과제에서 ICL-Router의 평균은 76.30으로 EmbedLLM(74.16)보다 2.2점, RouterDC(72.32)보다 3.9점 높았다. 모델 풀에서 가장 강한 단일 모델(Deepseek-R1-distill-Qwen-7B)보다는 7.2점 높았다. AIME, HumanEval 등 학습에 쓰지 않은 OOD 과제에서도 평균 66.47로, 질문마다 가장 강한 모델을 고르는 Max Expert(65.68)와 RouterDC(63.13)보다 높았다. 새 LLM을 추가해도 재학습 없이 성능이 유지되거나 올랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="600" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> in-distribution 과제에서 단일 모델들과 기존 라우터, ICL-Router의 정확도 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>논문에 별도 한계 절은 없다. 후보 모델은 7~9B 규모 오픈 모델 8개였고, 새 모델을 붙이려면 그 모델로 프로필용 질문들을 먼저 풀어야 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.06052/index.html">MixReasoning: Switching Modes to Think</a><br>한 응답 안에서 어려운 단계는 자세히, 쉬운 단계는 짧게 생각하도록 추론 모드를 오가게 한다.</li>
+<li><a href="../2510.06750/index.html">Gold-Switch: Training-Free Superposition of Slow- and Fast- Thinking LLMs</a><br>추론 모델에서 과잉 사고에 해당하는 저차원 가중치 차이를 뽑아, 쉬운 입력에서만 꺼서 빠르게 답하게 한다.</li>
+<li><a href="../2510.12680/index.html">Demystifying Hybrid Thinking: Can LLMs Truly Switch Between Think and No-Think?</a><br>생각 끄기를 골라도 추론이 새어 나오는 현상을 재고 줄이는 학습법을 찾았다.</li>
+<li><a href="../2601.01330/index.html">Beyond Gemini-3-Pro: Revisiting LLM Routing and Aggregation at Scale</a><br>오픈소스 LLM 10개를 라우팅과 답 종합으로 함께 쓰게 해, Gemini-3-Pro보다 높은 점수를 47% 비용으로 냈다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparse Feature Circuits: Discovering and Editing Interpretable Causal Graphs in Language Models | personal_study</title>
+<meta name="description" content="모델의 행동을 사람이 읽을 수 있는 특징들의 회로로 그리고 직접 고쳤다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Sparse Feature Circuits: Discovering and Editing Interpretable Causal Graphs in Language Models</h1>
+    <p class="one">모델의 행동을 사람이 읽을 수 있는 특징들의 회로로 그리고 직접 고쳤다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Samuel Marks,</span> <span class="author">Can Rager,</span> <span class="author">Eric J. Michaud,</span> <span class="author">Yonatan Belinkov,</span> <span class="author">David Bau,</span> <span class="author">Aaron Mueller</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2403.19647;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>이전 연구가 찾은 회로는 attention head나 뉴런으로 되어 있었다. 이런 단위는 한 가지 뜻만 갖지 않아서, 회로를 찾아도 무엇을 하는지 설명하기 어려웠다. 설명이 어려우면 모델의 잘못된 습관을 골라 고치는 데 쓰기도 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 sparse autoencoder(SAE)로 얻은 특징을 회로의 단위로 삼았다. SAE는 모델의 복잡한 내부 값을 뜻이 비교적 뚜렷한 특징 몇 개로 풀어 주는 도구다. 기울기로 각 특징이 답에 준 영향을 어림해, 영향이 큰 특징과 그 연결만 남긴다.</p>
+<p>이 회로로 모델을 고치는 방법이 SHIFT다. 예를 들어 약력을 보고 직업을 맞히는 분류기가 사실은 성별을 보고 있을 수 있다. 사람이 회로에 나온 특징을 읽고 성별에 관한 것을 골라 끄면, 추가 정답 데이터 없이 분류기의 습관을 고칠 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1307" height="773" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> SAE 특징을 부품으로 삼아 영향을 계산하고 중요한 것만 남기는 과정.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>주어와 동사의 수를 맞추는 과제에서 Pythia-70M은 특징 회로의 부품 100개로 성능의 대부분이 설명됐다. 뉴런으로는 절반을 설명하는 데도 약 1500개가 필요했다. SHIFT에서는 남자 교수와 여자 간호사만 보고 배운 분류기의 직업 정확도가 61.9%에서 88.5%로, 다시 조금 학습하면 93.1%로 올랐다. 성별을 맞히는 정도는 87.4%에서 54.0%로 떨어졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1218" height="457" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 성별 특징을 끄기 전과 후의 직업 정확도와 성별 정확도.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>모델마다 SAE가 있어야 하고, 이를 학습하는 데 처음에 큰 계산이 든다. SAE가 담지 못한 부분은 해석할 수 없다. 특징에 이름을 붙이는 일은 사람마다 다를 수 있고, 평가의 많은 부분이 정성적이라고 저자들은 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2312.17285/index.html">Understanding Distributed Representations of Concepts in Deep Neural Networks without Supervision</a><br>이미지 분류 모델에서 함께 켜지고 꺼지는 뉴런 묶음을 찾아, 사람의 표시 없이 개념을 찾아냈다.</li>
+<li><a href="../2403.00745/index.html">AtP*: An efficient and scalable method for localizing LLM behaviour to components</a><br>모델 부품의 중요도를 빠르게 어림하는 방법의 약점을 찾아 고쳤다.</li>
+<li><a href="../2404.16014/index.html">Improving Dictionary Learning with Gated Sparse Autoencoders</a><br>특징을 고르는 일과 크기를 재는 일을 나눠 SAE가 값을 작게 재는 문제를 고쳤다.</li>
+<li><a href="../2406.04093/index.html">Scaling and evaluating sparse autoencoders</a><br>SAE를 GPT-4에 쓸 만큼 크게 키우는 학습법과 크기에 따른 법칙을 찾았다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

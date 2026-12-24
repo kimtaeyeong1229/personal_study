@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DistiLLM: Towards Streamlined Distillation for Large Language Models | personal_study</title>
+<meta name="description" content="치우친 KL 손실과 학생 출력의 효율적 재사용으로, 언어 모델 증류를 더 정확하고 빠르게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>DistiLLM: Towards Streamlined Distillation for Large Language Models</h1>
+    <p class="one">치우친 KL 손실과 학생 출력의 효율적 재사용으로, 언어 모델 증류를 더 정확하고 빠르게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jongwoo Ko et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2402.03898;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>지식 증류는 큰 교사 모델의 출력 분포를 작은 학생 모델이 따라 하게 해 모델을 줄이는 방법이다. 보통 KL 발산(두 분포의 차이)을 줄이는데, 생성 과제에서는 학생 분포가 너무 퍼지거나 한쪽에 몰리는 문제가 생긴다. 또 고정된 데이터로만 배우면 실제로 학생이 스스로 생성할 때와 상황이 달라진다. 학생이 직접 만든 출력을 매번 생성해 쓰는 방법은 이를 줄이지만 계산이 많이 든다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>첫째 장치는 skew KL이다. 교사 분포와 학생 분포를 비교할 때, 한쪽에 다른 쪽을 조금 섞은 분포와 비교한다. 이렇게 하면 기울기가 덜 튀고 학습이 안정된다. 저자들은 이 성질을 이론으로도 분석했다.</p>
+<p>둘째 장치는 적응형 오프폴리시다. 학생이 생성한 출력을 매 단계 새로 만들지 않고 버퍼에 모아 다시 쓴다. 학생 출력을 쓸지 여부는 검증 손실을 보고 조절해, 학생이 서툴러서 교사가 엉뚱한 신호를 줄 때는 덜 쓴다. GPT-2, OPT, OpenLLaMA 계열로 지시 따르기, 요약, 번역 과제에서 실험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1401" height="487" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 1:</b> 고정 데이터 증류, 매번 학생 출력을 생성하는 방식, DistiLLM의 적응형 오프폴리시 방식 비교.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Dolly 평가의 ROUGE-L에서 기본 KL은 23.52였고 skew KL은 24.80, 여기에 적응형 오프폴리시를 더하면 25.90이었다. 다섯 평가 데이터 대부분에서 다른 손실보다 좋았다. 저자들은 최근 증류 방법보다 학습이 2.5~4.3배 빠르다고 보고했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1401" height="438" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 2:</b> 세 모델 계열의 지시 따르기 성능과 학습 속도. DistiLLM이 성능과 속도 모두 앞선다.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>평가는 주로 ROUGE-L과 GPT-4 채점에 기댔다. 실험한 학생 모델은 OpenLLaMA2-3B 정도까지로 작은 편이다. 저자들은 학생 출력을 매번 쓰면 교사가 낯선 출력에 잘못된 신호를 줄 수 있다고 지적했고, 이 방법은 그 문제를 줄일 뿐 없애지는 않는다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2402.01306/index.html">KTO: Model Alignment as Prospect Theoretic Optimization</a><br>두 답의 비교 없이 좋아요와 싫어요 표시만으로도 언어 모델을 잘 다듬을 수 있음을 보였다.</li>
+<li><a href="../2402.03300/index.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a><br>웹에서 모은 수학 데이터와 새 강화학습 GRPO로, 7B 모델의 수학 실력을 크게 올렸다.</li>
+<li><a href="../2402.04333/index.html">LESS: Selecting Influential Data for Targeted Instruction Tuning</a><br>기울기 유사도로 목표 과제에 쓸모 있는 학습 예시만 5% 골라, 전체 데이터만큼 또는 더 좋게 학습했다.</li>
+<li><a href="../2402.14740/index.html">Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs</a><br>복잡한 PPO 대신 단순한 강화학습 REINFORCE로도 언어 모델을 더 잘 다듬을 수 있음을 보였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

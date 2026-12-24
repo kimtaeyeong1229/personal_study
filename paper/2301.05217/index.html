@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress measures for grokking via mechanistic interpretability | personal_study</title>
+<meta name="description" content="갑자기 일반화하는 grokking이 실은 천천히 준비된 결과임을 회로 분석으로 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Progress measures for grokking via mechanistic interpretability</h1>
+    <p class="one">갑자기 일반화하는 grokking이 실은 천천히 준비된 결과임을 회로 분석으로 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Neel Nanda,</span> <span class="author">Lawrence Chan,</span> <span class="author">Tom Lieberum,</span> <span class="author">Jess Smith,</span> <span class="author">Jacob Steinhardt</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2301.05217;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>신경망은 학습 데이터를 다 외운 뒤 한참 지나 갑자기 처음 보는 문제까지 풀기도 한다. 이를 grokking이라 한다. 겉으로 보면 능력이 불쑥 생긴 것 같다. 이런 급변을 예측하려면 겉의 정확도 말고 속에서 서서히 변하는 무언가를 재야 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 두 수를 더해 113으로 나눈 나머지를 맞히는 1층 Transformer를 학습시키고 내부를 뜯어봤다. 모델은 시계처럼 계산하고 있었다. 숫자를 원 위의 각도로 바꾸고, 두 각도를 더해 돌린 뒤, 도착한 위치에서 답을 읽는다. 시계에서 10시에 5시간을 더하면 3시가 되는 것과 같다. 모델은 이 일을 서로 다른 주파수 다섯 개로 나눠서 했다.</p>
+<p>이 방식을 알고 나니 진행 정도를 잴 수 있었다. 다섯 주파수만 남기고 다 지웠을 때의 손실은 새 계산법이 얼마나 자랐는지 보여 준다. 반대로 다섯 주파수만 지웠을 때의 손실은 모델이 외운 답에 얼마나 기대는지 보여 준다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1218" height="641" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 숫자를 원 위의 회전으로 바꿔 더하고 답을 읽는 계산 과정.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>학습은 세 구간으로 나뉘었다. 처음 1.4k 에폭까지는 외운다. 9.4k 에폭까지는 정확도가 그대로지만 안에서 시계 회로가 자란다. 14k 에폭까지는 가중치를 작게 유지하는 규칙이 외운 부분을 지우고, 이때 시험 성능이 갑자기 오른다. 즉 급변은 회로가 다 만들어진 뒤 정리하는 구간에서 일어났다. 찾은 식은 모델 출력 변화의 95%를 설명했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig7.webp" width="1278" height="967" loading="lazy" alt="Figure 7"></div>
+    <figcaption><b>Figure 2:</b> 학습 중 지표의 변화. 세로선이 외우기, 회로 만들기, 정리 구간을 나눈다.</figcaption>
+    <div class="src">Figure 7, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>작은 모델의 덧셈 과제 하나를 사람이 공들여 분석한 결과다. 저자들은 이 지표가 이 과제에만 맞고, 큰 모델에 쓰려면 분석을 자동화하고 과제와 상관없는 지표를 찾아야 한다고 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2211.00593/index.html">Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small</a><br>GPT-2 small이 문장 속 이름을 알맞게 고르는 과정을 attention head 26개로 설명했다.</li>
+<li><a href="../2303.08112/index.html">Eliciting Latent Predictions from Transformers with the Tuned Lens</a><br>층마다 작은 변환기를 붙여 모델이 중간에 무엇을 예측하는지 더 정확히 읽었다.</li>
+<li><a href="../2304.14997/index.html">Towards Automated Circuit Discovery for Mechanistic Interpretability</a><br>모델에서 특정 행동을 맡은 회로를 찾는 지루한 작업을 자동으로 하게 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

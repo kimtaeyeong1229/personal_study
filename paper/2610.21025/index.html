@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning to Read Out: Unembedding Dynamics in Language Model Pretraining | personal_study</title>
+<meta name="description" content="출력층이 늦게 자라서, 모델이 아는 것이 출력에는 늦게 드러남을 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Learning to Read Out: Unembedding Dynamics in Language Model Pretraining</h1>
+    <p class="one">출력층이 늦게 자라서, 모델이 아는 것이 출력에는 늦게 드러남을 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Matteo He,</span> <span class="author">William F. Shen,</span> <span class="author">Alex Iacob,</span> <span class="author">Andrej Jovanovic,</span> <span class="author">Xinchi Qiu,</span> <span class="author">Nicholas D. Lane</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.21025;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델이 어떤 능력을 언제 배우는지 알아보려면 보통 체크포인트마다 정답 토큰을 내는지 확인한다. 그런데 출력은 은닉 상태를 단어 점수로 바꾸는 출력층(unembedding, readout)을 거쳐 나오고, 이 출력층도 학습 중에 함께 바뀐다. 그래서 출력이 틀렸을 때 은닉 상태에 정보가 없는 것인지, 출력층이 아직 그 정보를 읽지 못하는 것인지 구분할 수 없다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 두 가지를 나눠 잰다. 은닉 상태에 선형 탐침(probe)을 붙여 정보가 들어 있는지 보고, 모델 자신의 출력층이 정답을 고르는지 따로 본다. 예를 들어 Pythia-1B의 1000단계 은닉 상태는 자기 출력층으로 읽으면 is를, 최종 출력층으로 바꿔 읽으면 are를 고른다.</p>
+<p>출력층 변화를 추적하려고 parameter-trajectory crosscoding을 만들었다. 모든 단어의 출력층 행을 모든 체크포인트에 걸쳐 하나의 희소 사전으로 표현해, 같은 특징을 학습 내내 따라갈 수 있게 한다. 체크포인트 가중치만 있으면 된다. 마지막으로 31M 크기 모델을 출력층 학습률만 다르게(0.25배, 1배, 4배) 해서 처음부터 학습했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1218" height="612" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 같은 은닉 상태도 어느 출력층으로 읽느냐에 따라 답이 달라진다. 오른쪽은 출력층 행의 궤적을 하나의 희소 사전으로 표현하는 방법이다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Pythia의 출력층은 전체 학습의 0.4~1.1% 지점이라는 좁은 구간에서 크게 재편됐다. Pythia-160M에서 WordNet 단어 범주를 출력층 행으로 맞히는 정확도의 중앙값은 처음 0.499에서 마지막 0.874로 올랐다. Pythia-1B와 6.9B의 은닉 상태는 출력층이 표현하기 전부터 주어의 단수와 복수를 담고 있었다. 31M 실험에서 출력층 학습률을 4배로 하면 0.27B 토큰 시점의 검증 손실이 기준보다 1.20 nats 낮았지만, 최종 손실 차이는 0.06 nats 이내였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1226" height="590" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 2:</b> 출력층 학습률을 높이면 출력층이 일찍 자리 잡고 초기 검증 손실이 낮아진다. 최종 손실은 거의 같다.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>출력층 학습률 실험은 계산 자원 때문에 31M 설정 하나에서 조건마다 한 번씩만 돌렸다. 정보의 존재는 두 단어 중 하나를 고르는 대비로만 쟀으므로 열린 형태의 능력에 그대로 적용되지는 않는다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.08690/index.html">Hyperparameter Scaling Laws Across MoE Sparsity</a><br>MoE의 희소도까지 넣은 학습률과 배치 크기 공식을 1,800번의 학습으로 찾았다.</li>
+<li><a href="../2609.32484/index.html">Towards Scalable Data Diversification for Language Model Pretraining via Leverage Score Sampling</a><br>레버리지 점수로 다양한 사전학습 데이터를 기존보다 72배 빠르게 골랐다.</li>
+<li><a href="../2611.02270/index.html">Hinted Scaling Laws</a><br>정답 일부를 힌트로 보여 줘 작은 모델도 0점을 넘게 만들고, 그 추세로 큰 모델의 정확도를 예측한다.</li>
+<li><a href="../2611.11027/index.html">MoTo: Mixture of Tokenizers Towards Fair Multilingual Language Modeling</a><br>언어별 토크나이저를 합친 어휘로, 영어 성능을 지키며 21개 중 18개 언어를 개선했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

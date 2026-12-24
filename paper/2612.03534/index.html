@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning | personal_study</title>
+<meta name="description" content="로봇이 지난 화면 수백 장을 기억하고, 그것을 되짚어 생각한 뒤 움직이게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning</h1>
+    <p class="one">로봇이 지난 화면 수백 장을 기억하고, 그것을 되짚어 생각한 뒤 움직이게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ji Woong Kim,</span> <span class="author">Ke Wang,</span> <span class="author">Ajay Sridhar,</span> <span class="author">Aneesh Muppidi,</span> <span class="author">Marcel Torne,</span> <span class="author">Chelsea Finn</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2612.03534;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>컵 세 개를 섞는 야바위에서 공이 어디 있는지 알려면 지난 장면을 모두 봐야 한다. 하지만 대부분의 로봇 모델은 지금 화면이나 몇 장의 지난 화면만 본다. 많은 장면을 넣으면 느려지고, 무엇이 중요한지 배우기도 어려워진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>LongContextVLA는 처음부터 지금까지의 화면을 촘촘히 모두 넣는다. 대신 배울 때 &quot;1번 컵과 2번 컵이 바뀌었다&quot;처럼 지난 일을 풀어 쓴 추론을 정답으로 함께 준다. 기억만 많이 주는 것이 아니라 기억을 읽는 법을 가르치는 것이다.</p>
+<p>속도는 세 가지로 줄였다. 이미 읽은 화면의 계산 결과를 저장해 다시 쓰고, 추론 글자를 한꺼번에 내고, 동작도 묶어서 낸다. 바탕 모델은 Qwen3.5-4B다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1222" height="776" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 처음부터의 화면을 모두 받아 추론과 동작을 내는 구조.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>처음 보는 섞기 순서와 서랍 배치에서 평균 74.4%를 성공했다. 가장 좋은 비교 모델 SimpleMemVLA는 44.4%였다. 추론을 가르치지 않고 할 일 단계만 가르치면 23.3%포인트 낮아졌다. 화면 3.6k장(k는 천)을 기억한 상태에서도 한 번 계산에 381 ms가 걸렸다. 사람이 물건을 나누는 영상을 보여 주면 규칙을 알아내, 물건 다섯 개를 90% 맞게 나누었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1222" height="1250" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 2:</b> 야바위와 서랍 과제의 성공률.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig6.webp" width="1222" height="722" loading="lazy" alt="Figure 6"></div>
+    <figcaption><b>Figure 3:</b> 기억하는 화면 수에 따른 계산 시간.</figcaption>
+    <div class="src">Figure 6, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>추론 글자를 한꺼번에 내서 글이 뒤죽박죽일 때가 있다. 시험한 과제는 모델이 기억할 수 있는 길이에 비해 짧다. 탁자 위 과제만 다뤄 움직이는 로봇에서는 확인하지 않았다고 저자들이 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.37509/index.html">How Much Has Embodied AI Progressed? A Meta-Analysis on Robot Manipulation Benchmarks vs. VLA, WAM, and LLM Agents</a><br>서로 다른 로봇 시험의 점수를 하나의 Elo 눈금으로 이어 발전 속도를 쟀다.</li>
+<li><a href="../2611.37948/index.html">CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation</a><br>단순한 2.4B 모델도 정지 사진에서 만든 동작 연습 문제로 사전학습하면 큰 모델과 겨룬다는 것을 보였다.</li>
+<li><a href="../2612.12304/index.html">Never Stop Learning: Test-Time Reinforcement Learning for Vision-Language-Action Models</a><br>로봇 모델이 시험 중에도 시뮬레이터에서 여러 동작을 해 보고 점수로 스스로 고치게 했다.</li>
+<li><a href="../2612.14355/index.html">Bind-and-Reconstruct Post-Training for VLA In-Context Learning</a><br>로봇이 보여 준 시범을 제대로 읽고 따라 하도록, 시범 속 장면과 동작을 묶어 가르쳤다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

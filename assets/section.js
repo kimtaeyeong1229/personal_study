@@ -30,6 +30,7 @@
     let rows = null, limit = 40;
     const box = document.getElementById('panel-conf');
     const $ = s => box.querySelector(s);
+    const up = box.dataset.up;
 
     async function loadConf() {
         if (rows) return;
@@ -37,7 +38,7 @@
         try {
             const res = await fetch(box.dataset.src);
             if (!res.ok) throw new Error(res.status);
-            rows = await res.json();          // [제목, 학회, 연도, 저자, 링크, 구두 발표]
+            rows = await res.json();          // [제목, 학회, 연도, 저자, 페이지 id, 구두 발표, 한 줄 요약, 그림 유무]
         } catch (e) {
             rows = null;
             $('.count').textContent = '목록을 불러오지 못했습니다. 새로고침해 주세요.';
@@ -51,22 +52,27 @@
     function draw() {
         const q = $('.q').value.trim().toLowerCase(), v = $('.venue').value, y = $('.year').value;
         const hit = rows.filter(r => (!v || r[1] === v) && (!y || String(r[2]) === y) &&
-            (!q || (r[0] + ' ' + r[3]).toLowerCase().includes(q)));
+            (!q || (r[0] + ' ' + r[3] + ' ' + r[6]).toLowerCase().includes(q)));
         $('.count').textContent = hit.length.toLocaleString('ko-KR') + '편';
         const list = $('.list');
         list.textContent = '';
         hit.slice(0, limit).forEach(r => {
-            const d = document.createElement('div'), h = document.createElement('h3'), m = document.createElement('div');
-            d.className = 'entry';
-            m.className = 'meta';
-            if (/^https?:/.test(r[4])) {
-                const a = document.createElement('a');
-                a.href = r[4]; a.textContent = r[0]; h.append(a);
-            } else h.textContent = r[0];
-            const b = document.createElement('b');
-            b.textContent = r[1] + ' ' + r[2] + (r[5] ? ' Oral' : '');
-            m.append(b, r[3] ? ' · ' + r[3] : '');
+            const d = document.createElement('a'), h = document.createElement('h3'), m = document.createElement('div');
+            d.className = 'paper small';
+            d.href = up + 'paper/' + r[4] + '/index.html';
+            if (r[7]) {
+                const i = new Image();
+                i.loading = 'lazy'; i.alt = ''; i.src = up + 'paper/' + r[4] + '/t.webp';
+                d.append(i);
+            }
+            h.textContent = r[0];
+            m.className = 'byline';
+            m.textContent = r[1] + ' ' + r[2] + (r[5] ? ' Oral' : '') + (r[3] ? ' · ' + r[3] : '');
             d.append(h, m);
+            if (r[6]) {
+                const p = document.createElement('div');
+                p.className = 'description'; p.textContent = r[6]; d.append(p);
+            }
             list.append(d);
         });
         $('.more').hidden = hit.length <= limit;

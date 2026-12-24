@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparse autoencoders reveal selective remapping of visual concepts during adaptation | personal_study</title>
+<meta name="description" content="CLIP이 새 과제에 적응할 때 새 개념을 배우기보다 있던 개념의 연결을 바꾼다는 것을 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Sparse autoencoders reveal selective remapping of visual concepts during adaptation</h1>
+    <p class="one">CLIP이 새 과제에 적응할 때 새 개념을 배우기보다 있던 개념의 연결을 바꾼다는 것을 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hyesu Lim,</span> <span class="author">Jinho Choi,</span> <span class="author">Jaegul Choo,</span> <span class="author">Steffen Schneider</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2412.05276;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>CLIP처럼 이미지와 글을 함께 배운 큰 모델은 약간만 조정해도 새 분류 과제를 잘한다. 그런데 조정할 때 모델 안에서 무엇이 달라지는지는 알려져 있지 않았다. 새로운 시각 개념이 생기는 것인지, 원래 있던 개념을 다르게 쓰는 것인지가 질문이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 PatchSAE를 만들었다. SAE(희소 오토인코더)는 모델의 복잡한 내부 값을 &quot;초록색&quot;, &quot;나무&quot;, &quot;양말&quot; 같은 개념들의 켜짐과 꺼짐으로 풀어 주는 도구다. PatchSAE는 이것을 이미지 조각마다 적용한다. 그래서 어떤 개념이 이미지의 어느 위치에서 켜졌는지까지 보인다.</p>
+<p>이 도구를 조정 전 CLIP과, 학습 가능한 토큰을 덧붙여 조정한 MaPLe에 똑같이 대어 보았다. 개념을 몇 개만 남기거나 지우면서 분류 성능이 어떻게 변하는지도 쟀다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1298" height="464" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> PatchSAE의 구조와 분석 흐름. 이미지 조각마다 켜진 개념을 찾고 조정 전후를 비교한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>클래스마다 많이 켜지는 개념은 조정 전과 후가 대부분 겹쳤다. 위성 사진 분류 EuroSAT에서는 양쪽에서 모두 강한 개념이 평균 6.9개, 조정 뒤 새로 강해진 개념이 4.1개, 사라진 개념이 0.5개였다. 대부분의 다른 과제에서는 바뀐 것이 거의 없었다. 같은 개념을 같은 수만큼 써도 조정한 모델의 정답률이 더 높았다. 저자들은 성능 향상이 주로 기존 개념과 정답 클래스를 잇는 방식이 바뀐 데서 온다고 결론 내렸다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1218" height="587" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 조정 전후에 강하게 켜진 개념 수와 분류 정확도. 양쪽에 공통인 개념이 대부분이다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>CLIP의 이미지 쪽 인코더만 분석했다. 모델 가중치는 그대로 두고 토큰만 더하는 조정 방식인 MaPLe을 골랐으므로, 가중치를 직접 바꾸는 조정에서도 같은지는 확인하지 않았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2408.05147/index.html">Gemma Scope: Open Sparse Autoencoders Everywhere All At Once on Gemma 2</a><br>Gemma 2의 모든 층을 들여다볼 수 있는 SAE 400개 이상을 무료로 공개했다.</li>
+<li><a href="../2411.00066/index.html">Interpretable Next-token Prediction via the Generalized Induction Head</a><br>LLM 속 유도 헤드의 원리를 따로 떼어, 근거를 짚을 수 있는 다음 단어 예측기를 만들었다.</li>
+<li><a href="../2412.06410/index.html">BatchTopK Sparse Autoencoders</a><br>특징 개수를 샘플마다가 아니라 묶음 단위로 정해 SAE의 복원력을 높였다.</li>
+<li><a href="../2501.16496/index.html">Open Problems in Mechanistic Interpretability</a><br>모델 속을 뜯어보는 연구에서 아직 못 푼 문제들을 한곳에 정리했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S1Arena-MM: Which Multimodal Decisions Can Be Left to System 1? | personal_study</title>
+<meta name="description" content="이미지, 영상, 소리로 하는 판단 94개 과제에서 빠른 결정 모델과 멀티모달 LLM을 비교했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>S1Arena-MM: Which Multimodal Decisions Can Be Left to System 1?</h1>
+    <p class="one">이미지, 영상, 소리로 하는 판단 94개 과제에서 빠른 결정 모델과 멀티모달 LLM을 비교했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Lang Lin,</span> <span class="author">Tianyu Chen,</span> <span class="author">Yi Gu,</span> <span class="author">Yang Zhao,</span> <span class="author">Xinran Song,</span> <span class="author">Xinyang Liu,</span> <span class="author">Jianpeng Cheng,</span> <span class="author">Mingyuan Zhou</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.29773;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>혐오 이미지 걸러 내기, 보행자가 길을 건널지 예측하기, 가짜 목소리 찾기처럼 보고 듣고 하나를 고르는 일이 많다. System-1 모델은 매체를 읽고 선택지별 확률을 한 번에 낸다. 멀티모달 LLM은 글을 생성하며 더 깊이 생각할 수 있다. 어떤 판단을 빠른 쪽에 맡겨도 되는지 비교한 자료가 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>글로 된 판단을 비교하던 System1-Arena의 방식을 이미지, 영상, 소리로 넓혔다. 모든 모델에 같은 요청을 보내고, 정확도와 함께 확률이 얼마나 믿을 만한지를 Brier 점수로 잰다. 이 값은 낮을수록 좋다. 94개 과제, 51,060개 질문이고, 화면을 보고 직접 하는 게임 환경 102개도 있다.</p>
+<p>공개 모델 33개를 시험했다. System-1 모델 12개와 멀티모달 LLM 21개다. LLM은 글을 길게 쓰지 않고 답 기호의 확률만 읽어 조건을 맞췄다. 따로 LLM에 생각할 시간을 최대 2,048토큰까지 주는 실험도 했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="740" height="1023" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 보행자 횡단 과제의 요청 예와, System-1 모델 d3와 그 바탕 LLM이 낸 답의 비교.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>이미지에서는 System-1 모델 d3가 69.7%로 가장 좋은 LLM인 Qwen3.8-27B의 64.8%보다 높았다. 영상과 소리에서는 차이가 1점 미만이었다. 같은 LLM을 결정용으로 추가 학습한 짝 12쌍을 비교하면, 영상에서 10쌍의 확률이 더 믿을 만해졌지만 정확도는 오르기도 내리기도 했다. 게임에서는 큰 차이가 났다. Qwen3.8-27B에서 나온 System-1 모델 세 개만 BALROG에서 22.0~33.3%까지 진행했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="637" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> (a) 한 번의 판단을 잘한다고 게임을 잘하지는 않는다. (b) 결정용으로 추가 학습하면 확률의 오차가 주로 줄어든다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="741" height="908" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 3:</b> 생각하는 토큰을 늘릴 때의 변화. 정확도는 오를 수 있지만 확률의 믿음직함은 나빠진다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>물체가 닿거나 부딪히는지 묻는 과제는 어떤 모델도 61%를 넘지 못했다. 찍어도 50%인 문제다. 라벨은 원래 자료에서 가져와 오류가 섞여 있을 수 있고, 공개된 영상은 모델이 학습 때 봤을 수 있다. 공개 모델만 비교했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.24738/index.html">Jeveration: System One Models Now Generate</a><br>선택지를 고르는 빠른 결정 모델 방식으로 512픽셀 이미지를 78ms 만에 한 번에 만들었다.</li>
+<li><a href="../2611.28635/index.html">LoopSeek: Decoupling System One Search from System Two Answering for Long Video Understanding</a><br>긴 영상에서 장면 찾기는 글을 쓰지 않는 작은 모델에, 답하기는 큰 모델에 맡겨 시간을 줄였다.</li>
+<li><a href="../2611.33065/index.html">Auditing the Judge: Human-Derived Bias Discovery, Quantification, and Mitigation in LLM Judges</a><br>사람과 LLM 채점이 갈린 사례에서 편향을 찾아내고, 얼마나 센지 재서 채점 결과에서 빼냈다.</li>
+<li><a href="../2611.38951/index.html">Decision Models for Financial NLP: A Benchmark of Jev and OpenAI&#x27;s Decisions API</a><br>판단 모델 두 개를 금융 과제 21개로 시험해, 글 분류는 강하고 주가 예측은 어렵다는 것을 확인했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

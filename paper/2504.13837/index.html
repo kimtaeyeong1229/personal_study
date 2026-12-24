@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model? | personal_study</title>
+<meta name="description" content="강화학습은 새 추론 능력을 주기보다 원래 있던 능력을 더 잘 꺼내게 한다는 증거를 냈다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?</h1>
+    <p class="one">강화학습은 새 추론 능력을 주기보다 원래 있던 능력을 더 잘 꺼내게 한다는 증거를 냈다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yang Yue,</span> <span class="author">Zhiqi Chen,</span> <span class="author">Rui Lu,</span> <span class="author">Andrew Zhao,</span> <span class="author">Zhaokai Wang,</span> <span class="author">Yang Yue,</span> <span class="author">Shiji Song,</span> <span class="author">Gao Huang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2504.13837;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>정답 여부로 보상을 주는 강화학습(RLVR)은 수학과 코딩 성능을 크게 올렸다. 그래서 모델이 원래 못 풀던 문제까지 풀게 된다고 여겨졌다. 하지만 정답률이 올랐다는 것만으로는 새로운 능력이 생긴 것인지, 이미 풀 수 있던 문제를 더 자주 맞히는 것인지 구분할 수 없다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 pass@k로 이를 가렸다. 한 문제를 k번 풀게 해서 한 번이라도 맞으면 풀 수 있는 문제로 세는 방법이다. k가 1이면 평소 실력, k가 수백이면 숨은 능력까지 포함한 한계를 보여 준다. 시험을 한 번 볼 때의 점수와, 여러 번 기회를 줬을 때 풀어 낼 수 있는 문제의 범위를 구분하는 셈이다.</p>
+<p>학습 전 모델과 강화학습을 한 모델을 이 방법으로 비교했다. LLaMA-3.1과 Qwen2.5 계열을 쓰고, 수학, 코딩, 그림 추론의 세 분야를 다뤘다. 강화학습 알고리즘도 여섯 가지를 비교했다. 답만 우연히 맞았을 가능성이 있어 일부 풀이는 사람이 직접 확인했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="723" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 왼쪽은 강화학습이 어떤 문제의 정답 길은 넓히고 다른 문제의 길은 잃는 모습, 오른쪽은 학습이 길어질수록 k가 큰 쪽의 성적이 떨어지는 모습이다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>한 번만 풀 때는 강화학습 모델이 앞섰지만, k가 수십에서 수백으로 커지면 학습 전 모델이 따라잡고 넘어섰다. AIME24에서 1,024번씩 풀게 하자 학습 전 모델만 푼 문제가 13.3%였고, 강화학습 모델만 푼 문제는 0.0%였다. 여섯 알고리즘의 결과는 비슷했다. 반면 더 강한 모델의 풀이를 보고 배우는 증류는 풀 수 있는 범위를 넓혔다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="1325" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 수학 시험별 pass@k 곡선. k가 커지면 학습 전 모델이 강화학습 모델을 넘어선다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>강화학습이 원리상 새 능력을 줄 수 없다는 뜻은 아니고, 지금의 방식에 대한 결론이다. 최전선급 모델로는 Magistral-Medium 하나를 예비로 확인했다. 강화학습에 사전학습만큼의 계산을 쓰면 달라질지는 열린 문제라고 저자들이 밝혔다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/reasoning-rl/index.html">추론을 가르치는 RL: Process Reward에서 GRPO 이후까지</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2503.20783/index.html">Understanding R1-Zero-Like Training: A Critical Perspective</a><br>R1-Zero식 학습을 뜯어보고, 답을 쓸데없이 길게 만드는 GRPO의 치우침을 고쳤다.</li>
+<li><a href="../2504.02495/index.html">Inference-Time Scaling for Generalist Reward Modeling</a><br>채점 원칙과 비평을 스스로 쓰는 보상 모델을 학습해, 여러 번 뽑을수록 채점이 정확해지게 했다.</li>
+<li><a href="../2504.16084/index.html">TTRL: Test-Time Reinforcement Learning</a><br>정답 없는 시험 문제에서 다수결 답을 보상으로 삼아 강화학습을 했더니 성능이 크게 올랐다.</li>
+<li><a href="../2505.03335/index.html">Absolute Zero: Reinforced Self-play Reasoning with Zero Data</a><br>사람이 만든 문제 없이, 모델이 직접 문제를 내고 풀면서 추론 실력을 키웠다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

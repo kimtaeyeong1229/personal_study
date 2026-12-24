@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoongSage: A Production-Grade, High-Efficiency Agentic RL Framework for Frontier LLMs with Validated Recipes | personal_study</title>
+<meta name="description" content="에이전트 강화학습을 위한 가벼운 비동기 학습 프레임워크를 만든다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>LoongSage: A Production-Grade, High-Efficiency Agentic RL Framework for Frontier LLMs with Validated Recipes</h1>
+    <p class="one">에이전트 강화학습을 위한 가벼운 비동기 학습 프레임워크를 만든다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">LoongSage Team,</span> <span class="author">Bowei Song,</span> <span class="author">Caiwei Zhao,</span> <span class="author">Chuwen Liu,</span> <span class="author">Dechuang Gu,</span> <span class="author">Dong Fang,</span> <span class="author">Feiyu Xie,</span> <span class="author">Huaiyu Li</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.16352;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>에이전트 강화학습은 도구 호출, 파일 수정, 테스트 실행이 섞인 긴 궤적을 다룬다. 궤적마다 길이와 실행 시간이 크게 달라, 동기식으로 돌리면 GPU가 오래 기다린다. 기존 프레임워크는 코드가 크고 복잡해 고치거나 디버깅하기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>LoongSage는 핵심 코드 약 16K줄의 비동기 RL 프레임워크다. 학습은 Megatron, 추론은 SGLang을 쓰고, 단일 controller 프로세스가 전체를 조율한다. AgentFlow는 내부 구조를 아는 white-box 에이전트와, OpenCode처럼 외부 에이전트를 그대로 쓰는 black-box 에이전트를 같은 방식으로 다룬다.</p>
+<p>비동기 실행에서는 sliding window로 데이터가 얼마나 오래된 정책에서 나왔는지(staleness) 상한을 둔다. TransferMesh는 하드웨어 배치를 보고 가장 빠른 경로로 가중치를 학습 쪽에서 추론 쪽으로 보낸다. Teacher Manager는 여러 교사 모델을 GPU 메모리에 번갈아 올려 다중 교사 증류를 지원한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1162" height="710" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 단일 controller가 학습, 추론, 에이전트 실행을 조율하는 LoongSage 구조</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig8.webp" width="1220" height="789" loading="lazy" alt="Figure 8"></div>
+    <figcaption><b>Figure 2:</b> staleness를 제한하는 세 가지 sliding window 정책</figcaption>
+    <div class="src">Figure 8, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>네 번의 완전한 훈련(수학 DAPO, 소프트웨어 SWE, black-box 코딩 OpenCode, 다중 교사 증류 MOPD)으로 검증했다. DAPO에서 보상은 약 0.45에서 0.80 가까이 올랐고, 한 단계 시간은 900초에서 550초로 줄었다. SWE에서는 보상이 0.75~0.80 범위에서 안정되었다. 비동기 비교에서 windowed-fifo 정책은 window가 없을 때보다 처리량이 4.5% 높았다. staleness 상한을 1.0에서 2.0으로 늘리면 정상 상태 속도 향상이 1.36배에서 1.40배가 되었다.</p>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>각 결과는 여러 번의 평균이 아니라 한 번의 연속 훈련 기록이다. 결과는 훈련 곡선 중심이라 다른 프레임워크와의 직접 성능 비교는 제한적이다. prefill과 decode 분리 같은 기능은 이후 계획으로 남았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.07706/index.html">WASD: Wasserstein-based Knowledge Distillation for Large Language Models</a><br>토큰 임베딩 거리를 반영한 Wasserstein 기반 증류로, 뜻이 비슷한 토큰을 구분하는 지식 증류를 만들었다.</li>
+<li><a href="../2610.14448/index.html">KV4-RL: Unlocking Faster Asynchronous Rollouts for RLVR with INT4 KV Cache Quantization</a><br>강화학습 답 생성의 KV 캐시를 INT4로 줄이되 일부 위치만 INT8로 지켜, 학습 질은 유지하며 생성을 빠르게 했다.</li>
+<li><a href="../2610.22194/index.html">AutoSFT: An Agentic System for Automated Data Research in Supervised Fine-Tuning</a><br>여러 하위 에이전트로 SFT 데이터 연구를 자동화한다</li>
+<li><a href="../2610.33512/index.html">Eat Your Precision: Precision Objective Mitigates Reward Hacking in Rubric-based RL</a><br>채점 기준 강화학습에 정밀도 목표를 더해, 답이 장황해지고 틀린 내용이 늘어나는 보상 해킹을 줄였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

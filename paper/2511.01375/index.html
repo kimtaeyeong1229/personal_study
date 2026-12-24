@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Align to Misalign: Automatic LLM Jailbreak with Meta-Optimized LLM Judges | personal_study</title>
+<meta name="description" content="공격 문장과 그 채점 기준을 함께 다듬어 언어 모델의 안전장치 빈틈을 찾는다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Align to Misalign: Automatic LLM Jailbreak with Meta-Optimized LLM Judges</h1>
+    <p class="one">공격 문장과 그 채점 기준을 함께 다듬어 언어 모델의 안전장치 빈틈을 찾는다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hamin Koo et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2511.01375;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델은 해로운 요청을 거절하도록 훈련되지만, 문장을 교묘하게 꾸미면 뚫리기도 한다. 이를 jailbreak라 한다. 개발자는 먼저 빈틈을 찾아 막으려고 자동 공격 시험을 한다. 그런데 성공과 실패만 알려 주면 어떻게 고칠지 신호가 부족하고, 사람이 만든 채점 기준은 실제 성공 여부와 어긋날 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>AMIS는 두 겹으로 돈다. 안쪽에서는 채점 기준을 고정하고, 공격 역할의 언어 모델이 점수를 보며 문장을 고친다. 점수는 성공과 실패 둘이 아니라 여러 단계로 나뉘어 있어 조금 나아진 것도 알 수 있다.</p>
+<p>바깥쪽에서는 채점 기준 자체를 고친다. 기준이 준 점수와 실제 공격 성공 여부가 얼마나 일치하는지를 재고, 더 잘 맞는 기준으로 바꾼다. 시험 문제를 풀면서 채점표도 함께 다듬는 셈이다. 시험은 AdvBench와 JBB-Behaviors라는 공개 데이터에서 했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1220" height="710" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 안쪽에서는 공격 문장을, 바깥쪽에서는 채점 기준을 고치는 두 겹 구조.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>AdvBench에서 공격 성공률은 Claude-3.5-Haiku에서 88.0%, Claude-4-Sonnet에서 100.0%였다. 비교 방법 PAIR는 각각 46.0%와 28.0%였다. 두 번째로 좋은 방법보다 평균 26.0% 높았다고 보고했다. 여러 단계 채점 대신 성공과 실패만 쓰면 Claude-3.5-Haiku에서 74.0%로 떨어졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1219" height="439" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> AdvBench에서 다섯 모델에 대한 공격 성공률 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>공격이 성공했는지도 언어 모델이 판정하므로 그 모델의 편향이 섞일 수 있다. 두 겹을 반복하는 계산 비용도 적지 않다. 저자들은 약점을 찾아 안전성을 높이려는 연구라고 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.03723/index.html">Verbalized Confidence Triggers Self-Verification: Emergent Behavior Without Explicit Reasoning Supervision</a><br>확신 숫자만 가르쳤는데, 모델이 자신 없을 때 스스로 검산하기 시작했다.</li>
+<li><a href="../2506.17251/index.html">Training-free LLM Verification via Recycling Few-shot Examples</a><br>문제를 풀 때 보여 준 예시를 다시 써서 여러 답 중 좋은 답을 고른다.</li>
+<li><a href="../2601.07506/index.html">Judging Against the Reference: Uncovering Knowledge-Driven Failures in LLM-Judges on QA Evaluation</a><br>정답지를 바꿔 주면 AI 채점자는 정답지 대신 자기 기억으로 채점한다.</li>
+<li><a href="../2601.13537/index.html">When Wording Steers the Evaluation: Framing Bias in LLM judges</a><br>같은 내용을 긍정문으로 묻느냐 부정문으로 묻느냐에 따라 AI의 판정이 달라진다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

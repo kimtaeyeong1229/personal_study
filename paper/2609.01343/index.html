@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers | personal_study</title>
+<meta name="description" content="계산량과 크기를 똑같이 맞춰도, 가운데 층을 두 번 도는 트랜스포머가 더 효율적임을 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers</h1>
+    <p class="one">계산량과 크기를 똑같이 맞춰도, 가운데 층을 두 번 도는 트랜스포머가 더 효율적임을 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Shaowen Wang,</span> <span class="author">Ge Zhang,</span> <span class="author">Kairong Luo,</span> <span class="author">Yuhao Wu,</span> <span class="author">Shaofan Liu,</span> <span class="author">Jiaheng Liu,</span> <span class="author">Wenhao Huang,</span> <span class="author">Shen Yan</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.01343;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>루프 트랜스포머는 같은 층 묶음을 여러 번 되풀이해 깊이를 늘린다. 작은 모델로 큰 모델만큼 잘한다는 보고가 많았다. 하지만 되풀이하면 계산량도 늘어난다. 좋아진 것이 구조 덕분인지 단지 계산을 더 해서인지 구분되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>공정하게 비교하려고 세 가지를 거의 똑같이 맞췄다. 토큰 하나당 계산량, 전체 파라미터 수, 답을 만들 때 쓰는 메모리(KV 캐시)다. 바탕은 여러 전문가 중 일부만 골라 쓰는 MoE 모델이다. 층을 되풀이해 늘어난 계산은 층의 폭을 좁혀 줄이고, 그 때문에 줄어든 파라미터는 전문가 수를 늘려 채운다.</p>
+<p>작은 모델로 어떤 층을 몇 번 돌지 시험한 끝에 SMELT라는 구성을 골랐다. 가운데 절반의 층만 두 번 돈다. 더 많이 돌면 오히려 나빠졌다. 이 구성을 네 가지 크기로 키워 최대 54B 파라미터까지 학습하고, 계산량에 따라 오차가 얼마나 줄어드는지 법칙을 구했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="872" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> SMELT의 구조와 주요 결과. 가운데 절반의 층을 두 번 돌고, 같은 계산량에서 오차가 더 낮다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>같은 오차에 이르는 데 필요한 학습 계산량이 되풀이하지 않는 모델보다 6.8~18.0% 적었다. 계산량이 커질수록 절약 폭도 커졌다. 데이터 종류별로는 코드에서 20.4%로 가장 컸다. 글이 길거나 문맥에 예시가 많을수록 이득이 늘었다. 내부를 보면 두 번째로 돌 때 의미 없는 첫 토큰에 쏠리던 주의가 내용이 있는 토큰으로 옮겨 갔다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table7.webp" width="1401" height="316" loading="lazy" alt="Table 7"></div>
+    <figcaption><b>Figure 2:</b> 같은 오차를 얻는 데 아낀 학습 계산량의 비율. 괄호는 95% 구간이다.</figcaption>
+    <div class="src">Table 7, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>어떤 층을 몇 번 돌지는 200M 규모의 작은 모델에서 정했기 때문에 더 큰 규모에서는 답이 다를 수 있다고 저자들이 밝혔다. 연속된 층 묶음을 정해진 횟수만큼 도는 가장 단순한 형태만 다뤘다. 절약 폭의 95% 구간이 1~22%처럼 넓은 경우도 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.31779/index.html">Bridging the Gap Between Latent and Explicit Reasoning with Looped Transformers</a><br>루프 Transformer가 잠재 블록을 병렬로 다듬게 해, 3B 규모에서 명시적 사고 사슬과 비슷한 정확도를 냈다.</li>
+<li><a href="../2608.09444/index.html">Depth-adaptive Inference of Looped Language Models via Continuous Depth Batching</a><br>반복 횟수가 토큰마다 다른 루프 모델을, 반복 단계 사이마다 배치를 다시 짜서 빠르게 서빙했다.</li>
+<li><a href="../2609.17184/index.html">LoopSpec: Pipelined Self-Speculative Decoding for Looped Transformers</a><br>루프 모델의 얕은 반복 결과로 다음 토큰을 미리 짐작해 파이프라인으로 돌려, 디코딩을 최대 6.83배 빠르게 했다.</li>
+<li><a href="../2609.20831/index.html">Recursive Language Models Generalize Out of Domain</a><br>하위 문제를 새 맥락에서 푸는 재귀 모델이 긴 입력에서도 버틴다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

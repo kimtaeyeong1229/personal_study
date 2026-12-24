@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Granular Concept Circuits: Toward a Fine-Grained Circuit Discovery for Concept Representations | personal_study</title>
+<meta name="description" content="이미지 한 장이 켜는 뉴런들을 층을 따라 이어, 개념 하나마다 작은 회로를 따로 찾아냈다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Granular Concept Circuits: Toward a Fine-Grained Circuit Discovery for Concept Representations</h1>
+    <p class="one">이미지 한 장이 켜는 뉴런들을 층을 따라 이어, 개념 하나마다 작은 회로를 따로 찾아냈다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Dahee Kwon,</span> <span class="author">Sehyun Lee,</span> <span class="author">Jaesik Choi</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICCV 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2508.01728;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>이미지 분류 모델에서 개념은 한 뉴런이 아니라 여러 층의 뉴런에 나뉘어 담긴다. 기존 회로 찾기는 클래스 하나나 이미지 하나에 큰 회로 하나를 내놓았다. 그래서 &quot;둥근 모양&quot;, &quot;격자무늬&quot; 같은 세부 개념이 뒤섞여 보였다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>GCC는 이미지 하나에서 회로를 여러 개 찾는다. 시작 뉴런을 정하고 다음 층에서 이어질 뉴런을 차례로 붙여 나간다. 이어 붙일 때는 두 가지를 확인한다.</p>
+<p>하나는 의존도로, 앞 뉴런을 껐을 때 뒤 뉴런이 얼마나 약해지는지 본다(Neuron Sensitivity Score). 다른 하나는 의미의 일치로, 두 뉴런을 강하게 켜는 이미지가 비슷한지 본다(Semantic Flow Score). 둘 다 강한 연결만 남기면 개념 하나를 나타내는 회로가 된다. 이미지 여러 장에 쓰면 공통된 개념도 찾을 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="589" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 뉴런을 이을지 정하는 두 점수. 껐을 때의 영향과 의미의 비슷함을 본다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>찾은 회로가 정말 중요한지 뉴런을 꺼서 확인했다. ResNet50에서 정답 점수(로짓)는 원래 17.17이었는데, 회로 안의 뉴런을 끄면 6.41로 크게 떨어졌다. 같은 방식으로 회로 밖 뉴런을 끄면 16.12, 아무 뉴런이나 끄면 15.66이었다. 33명이 참여한 사용자 조사에서는 70%가 기존 방법 VCC보다 더 의미 있고 다양한 개념을 잡는다고 답했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="740" height="439" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 뉴런을 껐을 때의 정답 점수. 찾은 회로를 껐을 때 가장 많이 떨어진다.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>연결의 세기는 모델 기준으로 재므로 강하게 이어졌어도 사람이 이해하기 어려운 연결이 남는다. 기준을 엄격하게 잡으면 개념 하나가 여러 회로로 쪼개질 수 있다. 저자들이 직접 밝힌 한계다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2504.13151/index.html">MIB: A Mechanistic Interpretability Benchmark</a><br>모델 속을 해석하는 방법들이 정말 나아졌는지 같은 조건에서 채점하는 벤치마크를 만들었다.</li>
+<li><a href="../2505.20063/index.html">SAEs Are Good for Steering -- If You Select the Right Features</a><br>SAE 특징 중 출력에 실제로 영향을 주는 것만 골라 쓰면 모델 조종 성능이 2~3배 좋아진다.</li>
+<li><a href="../2508.13650/index.html">CRISP: Persistent Concept Unlearning via Sparse Autoencoders</a><br>위험한 지식에 반응하는 내부 특징을 찾아, 모델 가중치 자체에서 꺼지도록 다시 학습시켰다.</li>
+<li><a href="../2509.17401/index.html">Interpreting vision transformers via residual replacement model</a><br>비전 트랜스포머의 모든 층에서 특징 6.6K개를 사람이 살펴보고, 이해하기 쉬운 회로로 바꿔 보였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

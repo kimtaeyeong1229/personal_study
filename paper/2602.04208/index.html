@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCALE: Self-uncertainty Conditioned Adaptive Looking and Execution for Vision-Language-Action Models | personal_study</title>
+<meta name="description" content="로봇이 스스로 헷갈린다고 느끼면 더 넓게 보고 다양하게 시도하고, 확신하면 집중하게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>SCALE: Self-uncertainty Conditioned Adaptive Looking and Execution for Vision-Language-Action Models</h1>
+    <p class="one">로봇이 스스로 헷갈린다고 느끼면 더 넓게 보고 다양하게 시도하고, 확신하면 집중하게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hyeonbeom Choi,</span> <span class="author">Daechul Ahn,</span> <span class="author">Youhan Lee,</span> <span class="author">Taewook Kang,</span> <span class="author">Seongwon Cho,</span> <span class="author">Jonghyun Choi</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.04208;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇 모델은 보통 화면을 늘 같은 방식으로 보고 가장 확률 높은 동작만 고른다. 비슷한 물건이 섞여 있으면 엉뚱한 곳을 보고 그대로 실패한다. 여러 후보를 만들어 채점하는 방법은 추가 학습과 여러 번의 계산이 필요해 실제 로봇에 쓰기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>길을 확실히 알 때는 앞만 보고 걷고, 헷갈리면 주위를 둘러보는 것과 같다. SCALE은 동작을 낼 때의 확률 분포가 &quot;완전히 확신&quot;과 &quot;완전히 모름&quot; 중 어디에 가까운지로 불확실함을 잰다.</p>
+<p>헷갈리는 정도가 크면 동작을 더 다양하게 뽑는다. 또 최근보다 더 헷갈리면 다음 순간에 화면을 더 넓게 보고, 덜 헷갈리면 좁게 집중한다. 추가 학습도 채점 모델도 없고, 계산도 한 번이면 된다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="776" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> SCALE의 구조. 불확실함에 따라 보는 범위와 동작의 다양함을 조절한다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>실제 로봇의 물건 옮기기에서 OpenVLA의 평균 성공률이 36.1%에서 55.6%로 올랐다. 처음 보는 물건으로 바꾸면 22.9%에서 39.6%가 됐다. 다른 모델 π0-FAST도 72.2%에서 86.1%로 올랐다. 시뮬레이션 LIBERO에서는 평균 81.5%로, 추가 학습이 필요한 MG-Select의 70.8%보다 높았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table5.webp" width="1401" height="356" loading="lazy" alt="Table 5"></div>
+    <figcaption><b>Figure 2:</b> 실제 로봇에서 익숙한 물건과 처음 보는 물건의 성공률.</figcaption>
+    <div class="src">Table 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>동작을 토큰으로 차례차례 내는 모델에서만 확인했다. LIBERO의 π0-FAST처럼 이미 잘하는 경우에는 이득이 평균 1.8포인트로 작았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2601.05248/index.html">LaST0: Latent Spatio-Temporal Chain-of-Thought for Robotic Vision-Language-Action Model</a><br>로봇이 글로 길게 생각하는 대신, 앞으로의 장면과 자세를 짧은 숫자 묶음으로 떠올리고 움직이게 했다.</li>
+<li><a href="../2602.01166/index.html">Latent Reasoning VLA: Latent Thinking and Prediction for Vision-Language-Action Models</a><br>로봇이 글로 쓰던 추론을 학습 중에 조금씩 숨은 벡터로 바꿔, 빠르면서도 잘 움직이게 했다.</li>
+<li><a href="../2602.12063/index.html">VLAW: Iterative Co-Improvement of Vision-Language-Action Policy and World Model</a><br>로봇이 실제로 해 본 기록으로 가상 세계를 고치고, 그 가상 세계에서 연습해 실력을 키웠다.</li>
+<li><a href="../2602.15922/index.html">World Action Models are Zero-shot Policies</a><br>영상을 만드는 모델을 로봇의 두뇌로 써서, 배운 적 없는 동작도 바로 시도하게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attention Residuals | personal_study</title>
+<meta name="description" content="이전 층 출력을 똑같이 더하던 잔차 연결을 깊이 방향 주의로 바꿔, 1.25배 계산을 쓴 것과 같은 손실을 냈다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Attention Residuals</h1>
+    <p class="one">이전 층 출력을 똑같이 더하던 잔차 연결을 깊이 방향 주의로 바꿔, 1.25배 계산을 쓴 것과 같은 손실을 냈다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Kimi Team</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.15031;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>요즘 언어 모델은 각 층의 출력을 잔차 연결로 계속 더해 나간다. 모든 층의 출력에 똑같이 가중치 1을 주기 때문에 층이 깊어질수록 은닉 상태가 계속 커지고, 각 층이 보태는 몫은 상대적으로 희석된다. 깊은 층일수록 앞에서 만든 정보 중 필요한 것을 골라 쓰기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>AttnRes(Attention Residuals)는 시간 방향의 주의를 깊이 방향으로 옮긴 아이디어다. 각 층은 학습된 query 벡터 하나를 갖고, 앞선 모든 층의 출력에 softmax 주의를 걸어 입력에 따라 다른 비율로 섞는다. 고정된 합 대신 그때그때 필요한 층의 정보를 더 많이 가져오는 셈이다.</p>
+<p>모든 층의 출력을 보관하면 메모리가 너무 많이 들어서, 층을 8개쯤의 블록으로 묶고 블록 단위 요약에만 주의를 거는 Block AttnRes를 만들었다. 파이프라인 병렬 학습용 캐시 통신과 2단계 계산법까지 더해, 학습 부담은 파이프라인 병렬일 때 4% 미만, 추론 지연은 2% 미만이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="851" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> (a) 일반 잔차 연결, (b) Full AttnRes, (c) Block AttnRes 비교. 앞 층 출력을 학습된 가중치로 골라 섞는다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>스케일링 법칙 실험에서 Block AttnRes는 1.25배 계산으로 학습한 기존 모델과 같은 손실을 냈다. 16층 모델의 검증 손실은 기존 1.766, Full AttnRes 1.737, 블록 크기 4인 Block AttnRes 1.746이었다. Kimi Linear 구조(전체 48B, 활성 3B)를 1.4T 토큰으로 학습한 비교에서 GPQA-Diamond가 36.9에서 44.4로, Math가 53.5에서 57.1로, HumanEval이 59.1에서 62.2로 올랐다. 층별 출력 크기와 그래디언트도 더 고르게 분포했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1401" height="718" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 계산량에 따른 손실의 스케일링 법칙. Full과 Block AttnRes 모두 모든 규모에서 기존보다 낮다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1401" height="651" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 3:</b> 48B Kimi Linear 모델에서 기존 잔차와 AttnRes의 벤치마크 비교.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>Full AttnRes는 층 수만큼 출력을 저장해야 해 현재 하드웨어로 큰 모델에 쓰기 어렵고, 그래서 블록 근사를 쓴다. 대규모 비교는 한 가지 구조와 학습 설정에서 했고, MMLU-Pro처럼 차이가 없는 항목(52.2 대 52.2)도 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.10657/index.html">The Lexical Imprint of Pre-training Data</a><br>학습 말뭉치와 벤치마크의 단어 분포가 닮은 정도만으로 제로샷 정확도 순위를 설명하고, 데이터 선택에도 썼다.</li>
+<li><a href="../2602.23057/index.html">Affine-Scaled Attention: Towards Flexible and Stable Transformer Attention</a><br>softmax 주의 가중치에 입력에 따라 변하는 배율과 보정값을 더해 합이 꼭 1이 아니어도 되게 했다.</li>
+<li><a href="../2607.20062/index.html">Solar Open 2 Technical Report</a><br>선형 주의를 섞은 250B MoE로 100만 토큰 문맥을 지원하고, 한국어 벤치마크 평균 1위를 기록했다.</li>
+<li><a href="../2608.04505/index.html">K-EXAONE 2.0 Technical Report</a><br>K-EXAONE을 깊이와 전문가 수 양쪽으로 키워 750B MoE로 만들고 Apache 2.0으로 공개했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

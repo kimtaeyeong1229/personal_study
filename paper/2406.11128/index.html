@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Adaptation for Time Constrained Embodied Control | personal_study</title>
+<meta name="description" content="정해진 시간 안에 답하도록, 신경망 부품을 상황에 맞게 골라 쓰는 로봇 제어 모델을 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>Model Adaptation for Time Constrained Embodied Control</h1>
+    <p class="one">정해진 시간 안에 답하도록, 신경망 부품을 상황에 맞게 골라 쓰는 로봇 제어 모델을 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jaehyun Song et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CVPR 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.11128;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇 팔이나 자율주행차는 정해진 시간 안에 다음 행동을 내야 한다. 허용 시간은 과제와 장비마다 다르다. 모델을 미리 작게 줄여 두면 시간은 맞지만 어려운 상황에서 성능이 떨어지고, 장비나 조건이 바뀌면 다시 만들어야 한다. 기존의 실행 중 조절 방법은 여러 과제를 이어서 하는 로봇 제어에는 충분히 연구되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MoDeC은 공구함을 들고 다니는 것과 비슷하다. 신경망을 여러 모듈로 나눠 두고, 시간이 넉넉하면 많이, 빠듯하면 적게 쓴다. 과제, 지금 상황, 허용 시간을 입력으로 받아 어느 모듈을 쓸지 정하는 선택 네트워크가 있다. 장비마다 같은 모듈도 걸리는 시간이 달라, 이를 맞춰 주는 어댑터를 붙인다.</p>
+<p>모듈을 하나씩 차례로 고르면 잘 고르지만 고르는 시간이 든다. 그래서 차례로 고르는 네트워크를 강화학습으로 먼저 훈련하고, 그 결과를 한 번에 고르는 작은 네트워크에 옮겨 가르친다. 실제로 쓸 때는 이 빠른 네트워크만 돈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="684" height="1035" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 전체 구조. 과제와 시간 제한, 장비에 따라 쓰는 모듈의 양이 달라진다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>로봇 팔 조작(Meta-world), 자율주행(CARLA), 물체 옮기기(AI2THOR)의 세 시뮬레이션에서 시간 초과를 1% 안으로 묶고 성공률을 비교했다. CARLA에서는 가장 강한 비교 방법 DS-Net보다 14.4% 높았다. 예를 들어 Orin 장비에서 12ms 제한일 때 83.1% 대 71.1%였다. Meta-world 여러 과제에서는 D2NN보다 평균 5.7% 높았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table4.webp" width="1401" height="499" loading="lazy" alt="Table 4"></div>
+    <figcaption><b>Figure 2:</b> CARLA 자율주행에서 장비와 시간 제한별 성공률. 제한이 짧을수록 차이가 크다.</figcaption>
+    <div class="src">Table 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>실험은 모두 시뮬레이션이고, 합성곱 신경망 시대의 비교적 작은 모델을 다뤘다. 시간 제한이 8ms로 매우 짧으면 CARLA 성공률이 8.3%까지 떨어진다. 저자들은 안전 조건처럼 말로 주어지는 복잡한 제약을 배우는 것을 다음 과제로 꼽았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.04339/index.html">RoboMamba: Efficient Vision-Language-Action Model for Robotic Reasoning and Manipulation</a><br>Mamba 언어 모델로 로봇의 추론과 동작 예측을 가볍고 빠르게 만들었다.</li>
+<li><a href="../2409.12514/index.html">TinyVLA: Towards Fast, Data-Efficient Vision-Language-Action Models for Robotic Manipulation</a><br>작은 시각 언어 모델에 디퓨전 부품을 붙여 로봇 사전 학습 없이 쓴다.</li>
+<li><a href="../2410.15549/index.html">A Dual Process VLA: Efficient Robotic Manipulation Leveraging VLM</a><br>느리게 생각하는 큰 모델과 빠르게 움직이는 작은 모델로 일을 나눈다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Markovian: Reflective Exploration via Bayes-Adaptive RL for LLM Reasoning | personal_study</title>
+<meta name="description" content="불확실성을 고려하는 Bayesian RL로 추론 중 되돌아보기를 유도했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Beyond Markovian: Reflective Exploration via Bayes-Adaptive RL for LLM Reasoning</h1>
+    <p class="one">불확실성을 고려하는 Bayesian RL로 추론 중 되돌아보기를 유도했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Shenao Zhang,</span> <span class="author">Yaqing Wang,</span> <span class="author">Yinxiao Liu,</span> <span class="author">Tianqi Liu,</span> <span class="author">Peter Grabowski,</span> <span class="author">Eugene Ie,</span> <span class="author">Zhaoran Wang,</span> <span class="author">Yunxuan Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.20561;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>보통의 RL이 만드는 정책은 현재 상태만 보므로, 다시 생각하고 고치는 탐색을 할 이유가 없어서, 왜 그런 행동이 생기고 이로운지 불분명했다. 그런데 RL로 학습한 추론 모델에서는 이런 모습이 나타나곤 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>학습 데이터로부터 가능한 문제 환경의 분포를 두고 기대 보상을 최대화한다. BARL은 관찰한 결과에 따라 전략을 이어 붙이고 바꾸도록 LLM을 가르친다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="901" height="296" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>합성 과제와 수학 추론에서 일반 RL보다 시험 성능과 토큰 효율이 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.19030/index.html">RECAST: Expanding the Boundaries of LLMs&#x27; Complex Instruction Following with Multi-Constraint Data</a><br>제약이 10개를 훌쩍 넘는 복잡한 지시 데이터 RECAST를 만들었다</li>
+<li><a href="../2505.20417/index.html">SCAR: Shapley Credit Assignment for More Efficient RLHF</a><br>Shapley value로 전체 보상을 토큰과 구간에 나눠 줬다</li>
+<li><a href="../2505.23363/index.html">Discriminative Policy Optimization for Token-Level Reward Models</a><br>언어 생성과 분리한 토큰 단위 reward model Q-RM을 제안했다</li>
+<li><a href="../2505.23564/index.html">Segment Policy Optimization: Effective Segment-Level Credit Assignment in RL for Large Language Models</a><br>토큰과 전체의 중간인 구간 단위로 advantage를 추정하는 RL을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

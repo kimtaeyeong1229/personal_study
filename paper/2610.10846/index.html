@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-Embodiment Robot Foundation World Models with Latent Actions | personal_study</title>
+<meta name="description" content="여러 로봇이 공유하는 잠재 행동 공간에서 학습한 세계 모델이 새 로봇에 더 잘 적응함을 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Cross-Embodiment Robot Foundation World Models with Latent Actions</h1>
+    <p class="one">여러 로봇이 공유하는 잠재 행동 공간에서 학습한 세계 모델이 새 로봇에 더 잘 적응함을 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Huang Huang,</span> <span class="author">Sriram Yenamandra,</span> <span class="author">Arjun Majumdar,</span> <span class="author">Elie Aljalbout,</span> <span class="author">Tushar Nagarajan,</span> <span class="author">Tsung-Yen Yang,</span> <span class="author">Akshara Rai,</span> <span class="author">Michael Rabbat</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.10846;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇마다 몸체와 행동 공간이 달라, 여러 로봇에 두루 통하는 세계 모델을 만들기 어렵다. 세계 모델은 행동을 주면 다음 장면을 예측하는 모델이다. 각 로봇의 명시적 행동 값을 그대로 조건으로 쓰면, 로봇마다 행동 표현이 따로 놀아 서로의 데이터에서 배우기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>LAC-WM은 영상에서 행동을 추론하는 역동역학 모델로 여러 몸체의 관측을 하나의 잠재 행동 공간에 넣는다. 예측 모델은 이 잠재 행동을 조건으로 다음 장면을 예측한다. 모션 디코더가 잠재 행동을 사람 손 자세, 로봇 손끝 움직임, 카메라 움직임으로 다시 풀어, 잠재 행동이 실제 움직임을 담게 한다.</p>
+<p>새 로봇에 적응할 때는 작은 사상기가 그 로봇의 행동 값을 공유 공간으로 옮긴다. 명시적 행동 값을 조건으로 쓰는 EAC-WM과, 손 조작 과제와 고친 LIBERO에서 비교했다. 세계 모델은 VLA가 낸 행동 후보 중 하나를 고르는 데 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="604" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> LAC-WM 구조. 사전학습에서 여러 몸체의 관측을 하나의 잠재 행동 공간으로 넣고, 미세조정에서 새 로봇의 행동을 그 공간으로 옮긴다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>EAC-WM은 Droid, Agibot, Egodex 데이터의 행동 표현이 서로 떨어져 있었고, LAC-WM은 하나로 섞였다. 손 조작 과제에서 LAC-WM은 EAC-WM보다 성공률을 최대 46.7% 높였다. 고친 LIBERO의 처음 보는 다섯 과제에서는 평균 성공률이 82.4%에서 92.0%로 올랐다. 사전학습 몸체 수를 늘리면 LAC-WM의 성능은 오르고 EAC-WM은 오히려 내려갔다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="738" height="1302" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 2:</b> 사전학습 몸체 수와 데이터 양을 늘릴 때의 성능 변화. LAC-WM만 몸체 수에 따라 좋아진다.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>손 조작 과제의 절대 성공률은 여전히 낮다고 저자들이 밝혔다. 실험은 모두 시뮬레이션과 데이터셋에서 했고, 실제 로봇 검증은 앞으로의 과제로 남겼다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.37165/index.html">Disentangling Spurious Correlations in Vision-Language-Action Models via Predicting Domain-Invariant Latent Lookahead</a><br>로봇이 배경이나 카메라 각도 같은 겉모습에 기대지 않도록, 겉모습을 뺀 미래를 맞히게 했다.</li>
+<li><a href="../2610.00575/index.html">Token-World: World Modeling in Vision-Language Model Token Space for Robot Manipulation</a><br>로봇 모델이 연습할 가상 세계를 그림이 아니라 모델이 읽는 숫자 토큰으로 직접 예측했다.</li>
+<li><a href="../2610.11248/index.html">SimVLA: Zero-Shot Sim-to-Real VLA Learning for Mobile Manipulation</a><br>실제 시범 없이 시뮬레이션 자료만으로 가르친 이동 로봇이 진짜 부엌에서 일하게 했다.</li>
+<li><a href="../2610.19495/index.html">Robota-Embed: Unified VLA Embeddings for Robot In-Context Learning and Evolution</a><br>로봇의 지난 경험에서 지금 상황에 맞는 장면을 찾아 주는 검색기를 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

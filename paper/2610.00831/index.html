@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnyJev Technical Report | personal_study</title>
+<meta name="description" content="어떤 공개 모델이든 다시 학습하지 않고 고르기 모델로 바꿔 쓴다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>AnyJev Technical Report</h1>
+    <p class="one">어떤 공개 모델이든 다시 학습하지 않고 고르기 모델로 바꿔 쓴다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jiamu Zhang,</span> <span class="author">Tianze Yang,</span> <span class="author">Yucheng Shi,</span> <span class="author">Evan Chen,</span> <span class="author">Zixiang Nie,</span> <span class="author">Kelly Wan,</span> <span class="author">Liangjie Hong,</span> <span class="author">Ninghao Liu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.00831;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델에게 보기를 주고 확률을 읽으면 빠르게 판단할 수 있다. 그런데 두 가지 버릇이 답을 흐린다. 내용과 상관없이 특정 글자를 좋아하고, 보기의 위치에도 끌린다. 그래서 순서만 바꿔도 답이 달라진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>심사위원이 늘 첫 번째 참가자에게 후하다면, 순서를 돌려 가며 여러 번 심사하고 평균을 내면 된다. AnyJev가 그렇게 한다. 보기를 한 칸씩 돌린 여러 순서로 묻고 점수를 평균 낸다. 또 정답 표시가 없는 입력들로 모델이 평소 어떤 글자를 좋아하는지 재서 그만큼 나눠 준다.</p>
+<p>모델은 글을 쓰지 않는다. 입력을 읽는 계산(prefill)만으로 답을 얻고 모델의 가중치도 바꾸지 않는다. 다만 보기 수만큼 되풀이하면 비싸다. 그래서 답이 충분히 굳어지면 일찍 멈추는 규칙을 더했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="1201" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 글로 답하기, 확률 바로 읽기, 버릇을 고쳐 읽기를 비교한 그림이다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>보기가 20개인 두 작업에서 순서를 바꿀 때 답이 뒤집히는 비율이 0.33에서 0.14로, 0.33에서 0.18로 줄었다. 정확도는 시험한 모델 11개에서 모두 올랐다. 멈추는 규칙을 vLLM 서버에서 쓰자 보기 18개짜리 질문을 평균 7.3번만 돌리고 초당 2.2배 많이 처리했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="719" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 보기 20개 작업에서 모델마다 답이 뒤집히는 비율과 정확도가 어떻게 바뀌었는지 보여 준다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1401" height="616" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 3:</b> 보기를 몇 번씩 묶어 돌리느냐에 따른 처리 속도다.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>글로 풀어 보지 못하니 추론이 필요한 문제에는 약하다. 가장 어려운 문제에서 정확도는 0.343~0.590이었다. 보기가 적은 JevBench에서는 정확도 차이가 뚜렷하지 않았다. 보기 20개 결과에는 오차 범위가 없으며, 저자들은 초기 보고라고 밝혔다. JevBench 문항의 보기는 평균 3.6개다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.32160/index.html">Typed Decision Models: An Early Evidence Audit and Evaluation Checklist</a><br>Jev 공개 직후 쏟아진 논문 28편을 모아 주장이 맞는지 점검했다.</li>
+<li><a href="../2609.37647/index.html">Evaluating and Benchmarking the System One Model Jev</a><br>글을 쓰지 않고 고르기만 하는 Jev를 37개 시험으로 폭넓게 쟀다.</li>
+<li><a href="../2610.02076/index.html">LLM-as-Jev: LLMs Are Already Jev-Style Decision Models -- When and How to Fine-Tune Them</a><br>평범한 언어 모델도 추가 학습 없이 선택지 확률을 돌려주는 판단 모델로 쓸 수 있음을 보였다.</li>
+<li><a href="../2610.03935/index.html">General Decision Models: Benchmarking and Insights Beyond Jev</a><br>판단 모델 25개 설정을 36개 데이터로 시험해, 잘하는 결정과 못하는 결정을 갈라냈다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

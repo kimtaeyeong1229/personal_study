@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OLMo: Accelerating the Science of Language Models | personal_study</title>
+<meta name="description" content="데이터, 코드, 중간 저장본까지 모두 공개한 언어 모델을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>OLMo: Accelerating the Science of Language Models</h1>
+    <p class="one">데이터, 코드, 중간 저장본까지 모두 공개한 언어 모델을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Dirk Groeneveld,</span> <span class="author">Iz Beltagy,</span> <span class="author">Pete Walsh,</span> <span class="author">Akshita Bhagia,</span> <span class="author">Rodney Kinney,</span> <span class="author">Oyvind Tafjord,</span> <span class="author">Ananya Harsh Jha,</span> <span class="author">Hamish Ivison</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2402.00838;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>강한 언어 모델일수록 학습 데이터와 방법이 감춰져 있다. 가중치만 공개된 모델도 무엇을 읽고 배웠는지 알 수 없어서, 편향이나 위험이 어디서 왔는지 연구하기 어렵다. 과학적으로 연구하려면 만드는 과정 전체가 필요하다고 저자들은 주장한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>OLMo는 완성된 요리만이 아니라 재료와 조리법, 중간 과정까지 내놓는다. 1B와 7B 모델의 가중치뿐 아니라 학습 데이터 Dolma, 데이터를 만든 코드, 학습과 평가 코드, 학습 기록, 수백 개의 중간 저장본을 공개했다.</p>
+<p>Dolma는 웹, 코드, Reddit, 논문, 책, Wikipedia에서 모은 2,668B(십억) 토큰의 영어 중심 데이터다. 모델은 층 정규화에서 학습되는 값을 빼고, SwiGLU와 RoPE를 쓴 Transformer다. 하드웨어에 매이지 않는지 보려고 AMD GPU와 NVIDIA GPU 양쪽에서 학습했다. 지시 데이터(SFT)와 선호 데이터(DPO)로 다듬은 모델도 함께 냈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="686" height="478" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 1:</b> 학습 데이터 Dolma의 출처별 구성과 크기. 대부분이 웹 글이다.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여덟 가지 상식 과제의 zero-shot 평균에서 OLMo-7B는 69.3이었다. Llama 2 7B의 70.5, Falcon-7B의 70.3에 조금 못 미치고, 데이터까지 공개한 Pythia 6.9B의 63.0보다는 높다. 지시 데이터로 다듬으면 MMLU와 안전성 점수가 크게 올랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1389" height="696" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> 비슷한 크기 공개 모델과의 zero-shot 비교. 오른쪽 끝이 평균이다.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1389" height="785" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 3:</b> 학습이 진행되면서 여덟 과제의 정확도가 변하는 모습.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>사전학습 데이터는 영어가 중심이다. 유해하거나 개인적인 내용, 저작권이 있는 글을 완전히 걸러낼 방법은 없다고 저자들은 인정했다. 다른 사전학습 모델처럼 편향과 틀린 답도 남아 있다. 실패한 학습의 기록은 분량 때문에 싣지 못했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2401.06066/index.html">DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models</a><br>전문가를 잘게 쪼개고 공통 지식은 따로 맡겨 전문성을 높였다</li>
+<li><a href="../2402.00159/index.html">Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research</a><br>3조 토큰 규모의 영어 사전학습 데이터와 정제 도구를 모두 공개하고, 정제 단계마다 효과를 실험으로 확인했다.</li>
+<li><a href="../2404.19737/index.html">Better &amp; Faster Large Language Models via Multi-token Prediction</a><br>다음 단어 하나가 아니라 네 개를 한꺼번에 맞히게 해 코드 실력을 높였다</li>
+<li><a href="../2405.04434/index.html">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model</a><br>기억할 내용을 압축하고 전문가를 나눠 써 싸게 학습하고 빠르게 쓰는 모델이다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

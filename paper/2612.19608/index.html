@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nex N3-266B-Base Technical Report: Scaling Human Supervision to the Full Pre-training Corpus | personal_study</title>
+<meta name="description" content="데이터 파이프라인마다 사람의 품질 기준과 에이전트 검증을 넣어 266B 기본 모델을 학습했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Nex N3-266B-Base Technical Report: Scaling Human Supervision to the Full Pre-training Corpus</h1>
+    <p class="one">데이터 파이프라인마다 사람의 품질 기준과 에이전트 검증을 넣어 266B 기본 모델을 학습했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Kangjie Bao,</span> <span class="author">Xiaojie Cai,</span> <span class="author">Xintong Cai,</span> <span class="author">Jiayi Chen,</span> <span class="author">Junwei Chen,</span> <span class="author">Yu Chen,</span> <span class="author">Sikai Cheng,</span> <span class="author">Yuhao Cheng</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2612.19608;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사전학습 데이터는 수천 개의 데이터셋을 모아 만든다. 지금까지 사람의 감독은 필터를 만들거나 일부를 직접 훑어보는 정도에 그쳤다. 그래서 데이터셋마다 검사 기준이 다르고, 어떤 데이터는 한 번도 제대로 확인되지 않은 채 섞인다. 저자들은 사람의 기준을 말뭉치 전체에 적용할 방법을 찾고자 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>감독 대상을 데이터셋이 아니라 데이터를 만드는 파이프라인으로 바꿨다. 연구자는 비슷한 파이프라인 묶음마다 데이터가 갖춰야 할 품질 기준과 측정 방법을 정한다. 에이전트는 그 기준으로 각 파이프라인을 검사하고, 실패하면 프롬프트나 도구나 모델을 고쳐 다시 만든다. 이렇게 4,000개 넘는 데이터셋 전부를 처리했다. 예를 들어 질문을 만드는 파이프라인은 기존 평가 문제를 다시 만들어 낼 수 있는지로 검사했다.</p>
+<p>모델 N3-266B-Base는 전체 266B, 토큰당 13B 파라미터를 쓰는 MoE로, DeepSeek-V4-Flash 구조를 일부 바꿔 썼다. 15.8T 토큰으로 두 달 동안 학습했다. 평가에서는 벤치마크 문제를 외우고 있는지 검사해 오염된 벤치마크를 빼고, 모든 기본 모델에 같은 가벼운 SFT를 한 뒤에도 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig7.webp" width="1401" height="510" loading="lazy" alt="Figure 7"></div>
+    <figcaption><b>Figure 1:</b> 데이터셋 단위 검증과 파이프라인 단위 검증의 비교. 파이프라인마다 하나의 공통 기준으로 검사한다.</figcaption>
+    <div class="src">Figure 7, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>오염 검사를 통과한 17개 벤치마크 평균은 80.63으로, Hy4-Flash-Base의 80.47과 비슷했다. 같은 가벼운 SFT를 거친 뒤에는 18개 일반 벤치마크 평균 76.30으로 Hy4-Flash-Base의 74.11보다 높았고, 에이전트 벤치마크 6개 중 5개에서 앞섰다. SimpleQA-Verified에서는 61.80으로 가장 강한 비교 모델의 41.20보다 20.60점 높았다. 저자들은 검증된 사전학습 데이터 514B 토큰과 두 체크포인트를 공개했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="997" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> N3-266B-Base의 성능. 기본 모델 평가, 같은 가벼운 SFT 뒤 평가, 로그 퍼플렉시티를 보여 준다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>뉴스와 소설 글에 대한 로그 퍼플렉시티는 다른 모델보다 나빴는데, 데이터 구성이 이 분야를 겨냥하지 않았기 때문이라고 저자들은 설명했다. 퓨샷과 제로샷을 바꾸면 15개 벤치마크 중 14개에서 1위 모델이 달라질 만큼 평가 방식에 민감했다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/pretraining-data/index.html">Pre-Training 데이터: 무엇을 읽힐 것인가</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2612.02061/index.html">Generative Curation Yields Bigger and Better Data for Pretraining LLMs</a><br>규칙과 분류기 대신 LLM이 글로 쓴 기준을 읽고 웹 문서를 추출하고 거르게 해, 더 많고 좋은 데이터를 얻었다.</li>
+<li><a href="../2612.07395/index.html">MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale</a><br>GPU 하드웨어 제약에 맞춰 설계한 희소 어텐션으로 KV 캐시를 4배 줄이고 커널을 빠르게 했다.</li>
+<li><a href="../2612.24263/index.html">Bienenelfe-Mini: A Small Open-Weight Mixture-of-Experts Model</a><br>활성 파라미터 0.65B의 작은 영어 독일어 MoE 모델을 만들고 모든 단계를 공개했다.</li>
+<li><a href="../2401.00448/index.html">Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws</a><br>추론 비용까지 넣으면 더 작은 모델을 더 오래 학습해야 함을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

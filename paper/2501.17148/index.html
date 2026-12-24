@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AxBench: Steering LLMs? Even Simple Baselines Outperform Sparse Autoencoders | personal_study</title>
+<meta name="description" content="모델 조종법을 한 시험대에 올리니 프롬프트가 SAE보다 나았다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>AxBench: Steering LLMs? Even Simple Baselines Outperform Sparse Autoencoders</h1>
+    <p class="one">모델 조종법을 한 시험대에 올리니 프롬프트가 SAE보다 나았다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhengxuan Wu,</span> <span class="author">Aryaman Arora,</span> <span class="author">Atticus Geiger,</span> <span class="author">Zheng Wang,</span> <span class="author">Jing Huang,</span> <span class="author">Dan Jurafsky,</span> <span class="author">Christopher D. Manning,</span> <span class="author">Christopher Potts</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2501.17148;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델이 특정 주제나 말투를 띠게 만드는 일을 조종(steering)이라고 한다. 프롬프트나 미세조정 말고도, 모델의 내부 신호를 직접 건드리는 방법이 많이 나왔다. 특히 sparse autoencoder(SAE)가 찾은 특징을 켜는 방법이 주목받았다. 하지만 이 방법들을 같은 조건에서 비교한 큰 시험이 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 AxBench라는 시험대를 만들었다. &quot;골든게이트 다리에 관한 말&quot;처럼 개념을 글로 적어 주면, 다른 언어 모델이 학습용과 평가용 데이터를 자동으로 만든다. 그리고 두 가지를 잰다. 하나는 문장에 그 개념이 있는지 알아맞히는 탐지이고, 다른 하나는 답변에 개념을 자연스럽게 넣는 조종이다. 조종은 개념 포함, 지시 따르기, 문장 유창함을 언어 모델이 채점하고 셋을 합쳐 0~2점으로 매긴다.</p>
+<p>대상은 Gemma-2-2B와 9B의 층 두 개씩이다. 저자들은 ReFT-r1이라는 새 방법도 넣었다. 개념을 알아채는 일과 답변을 바꾸는 일을 방향 벡터 하나로 함께 배우는 방법이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="670" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> AxBench의 데이터 생성과 평가 과정. 개념 설명 하나에서 탐지와 조종 시험 데이터를 만든다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>조종에서는 프롬프트가 평균 0.894점으로 가장 높았다. ReFT-r1은 0.543점, 개념이 있는 글과 없는 글의 신호 평균을 빼는 단순한 DiffMean은 0.239점, SAE는 0.165점이었다. 탐지에서는 DiffMean의 AUROC(1에 가까울수록 정확)가 0.942로 가장 높았고 SAE는 가장 낮은 축에 들었다. SAE와 일대일로 겨루면 ReFT-r1이 88.0%를 이겼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="739" height="601" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 방법별 조종 점수. 회색은 내부 신호를 건드리지 않는 방법(프롬프트, 미세조정)이다.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="731" height="637" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 3:</b> 가로축은 탐지, 세로축은 조종 성능이다. SAE는 두 축 모두에서 뒤처진다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>개념 목록은 SAE의 자동 설명에서 가져왔는데, 이 설명이 단어 수준에 치우쳐 있어 SAE의 낮은 점수에 일부 영향을 줬을 수 있다고 저자들은 말한다. 데이터는 합성이고 채점도 언어 모델이 했다. 지도 방식은 개념을 미리 알아야 한다는 제약이 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2412.06410/index.html">BatchTopK Sparse Autoencoders</a><br>특징 개수를 샘플마다가 아니라 묶음 단위로 정해 SAE의 복원력을 높였다.</li>
+<li><a href="../2501.16496/index.html">Open Problems in Mechanistic Interpretability</a><br>모델 속을 뜯어보는 연구에서 아직 못 푼 문제들을 한곳에 정리했다.</li>
+<li><a href="../2502.04577/index.html">Position-aware Automatic Circuit Discovery</a><br>같은 부품도 문장 속 위치마다 다르게 쓰인다는 점을 반영해, 더 작고 정확한 회로를 찾았다.</li>
+<li><a href="../2503.06287/index.html">Your Large Vision-Language Model Only Needs A Few Attention Heads For Visual Grounding</a><br>이미지와 글을 함께 다루는 모델에서 어텐션 헤드 세 개만으로 말로 가리킨 물체의 위치를 찾았다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

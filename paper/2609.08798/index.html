@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eliciting Weak-to-Strong Generalization with On-Policy Reverse Distillation | personal_study</title>
+<meta name="description" content="약한 교사의 변화 방향으로 학생의 정책 기울기를 키워, 강한 학생이 교사를 넘도록 학습을 앞당겼다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Eliciting Weak-to-Strong Generalization with On-Policy Reverse Distillation</h1>
+    <p class="one">약한 교사의 변화 방향으로 학생의 정책 기울기를 키워, 강한 학생이 교사를 넘도록 학습을 앞당겼다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Youngrok Park,</span> <span class="author">Sangmin Bae,</span> <span class="author">Hojung Jung,</span> <span class="author">Jongwoo Ko,</span> <span class="author">Yunseon Choi,</span> <span class="author">Young Jin Kim,</span> <span class="author">Pashmina Cameron,</span> <span class="author">Aaron Courville</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.08798;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>약한 모델에게서 배운 강한 모델이 약한 모델을 넘어설 수 있을까(weak-to-strong 일반화). 새 세대 모델을 만들거나 여러 분야 모델을 합칠 때, 처음부터 사후 학습을 다시 하는 것은 매우 비싸다. 그런데 보통의 증류는 약한 교사를 따라 할 목표로 삼아서, 학생이 교사의 한계에 묶일 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>OPRD는 교사를 목표로 삼지 않고 방향 안내로만 쓴다. 학생은 정답 확인기(verifier)가 주는 보상으로 보통의 강화학습 기울기를 계산한다. 동시에 학생이 만든 답에서, 사후 학습한 교사가 원래 모델에 비해 어느 쪽으로 바뀌었는지(정책 변화 방향)를 잰다.</p>
+<p>그다음 학생의 기울기 중 그 방향과 같은 성분만 크게 키우고, 나머지 성분은 그대로 둔다. 확인기가 지지하는 업데이트만 늘리는 것이라, 강화학습이 결국 도달하는 해는 바뀌지 않고 도달 속도만 빨라진다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="754" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> OPRD 개념도. 학생의 정책 기울기를 교사의 정책 변화 방향으로 나눠 그 성분만 키운다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen3-4B를 교사로 Qwen3-8B를 학습했을 때, 네 수학 벤치마크 평균은 OPRD가 51.91로 교사의 38.66, GRPO의 39.38, 일반 온폴리시 증류의 39.44보다 높았다. 논리 퍼즐인 Reasoning Gym 평균도 55.18로 교사의 44.65를 넘었다. 코드와 시각 도구 사용 과제에서도 적은 학습 단계로 더 높은 성능을 보였다고 저자들은 보고했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="1049" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 수학, 논리, 코드, 시각 도구 사용에서 GRPO, 증류 방법들과 OPRD 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>OPRD는 확인기 기반 기울기가 0이 아니어야 작동한다. 저자들은 학생이 너무 약해 대부분의 답이 무효인 경우, 예를 들어 Qwen3-8B-Base 교사와 Qwen3-1.7B-Base 학생의 Knights &amp; Knaves 실험에서는 키울 성분이 없어 교사의 도움이 사라졌다고 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.01422/index.html">From Rollouts to Recipes: Self-Contained Post-Training for LLMs</a><br>롤아웃 결과를 보고 샘플마다 다른 학습법으로 보낸다</li>
+<li><a href="../2609.04172/index.html">Rethinking On-Policy Distillation of Large Language Models II: One Training Example</a><br>문제 하나만으로 온폴리시 증류를 해도 전체 데이터 학습 효과의 대부분을 얻음을 보이고 그 이유를 분석했다.</li>
+<li><a href="../2609.19465/index.html">Compositional Reasoning in Language Models under Reinforcement Learning Post-Training</a><br>RL에서 쪼갠 기술만 배우면 조합 문제로 넘어가지 못한다</li>
+<li><a href="../2609.29421/index.html">Rufus-Air: An Open LLM Post-Training Recipe</a><br>공개 재료와 여덟 단계 후학습으로 GLM-4.5-Air를 크게 끌어올린다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

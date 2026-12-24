@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Llama 3 Herd of Models | personal_study</title>
+<meta name="description" content="단순한 구조에 좋은 데이터와 큰 규모를 더해 GPT-4에 견줄 공개 모델을 냈다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>The Llama 3 Herd of Models</h1>
+    <p class="one">단순한 구조에 좋은 데이터와 큰 규모를 더해 GPT-4에 견줄 공개 모델을 냈다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Aaron Grattafiori,</span> <span class="author">Abhimanyu Dubey,</span> <span class="author">Abhinav Jauhri,</span> <span class="author">Abhinav Pandey,</span> <span class="author">Abhishek Kadian,</span> <span class="author">Ahmad Al-Dahle,</span> <span class="author">Aiesha Letman,</span> <span class="author">Akhil Mathur</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2407.21783;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>2024년에도 가장 강한 언어 모델은 비공개였고, 공개 모델은 성능 차이가 있었다. 모델을 수천억 파라미터로 키우면 데이터 품질, 학습 안정성, 장비 고장이 모두 큰 문제가 된다. 이런 규모의 학습을 어떻게 해내는지도 자세히 알려지지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Llama 3의 원칙은 새로운 묘기보다 기본을 크게, 잘 하는 것이다. 전문가를 나눠 쓰는 MoE 대신 표준에 가까운 dense Transformer를 써서 안정성을 택했다. 크기는 8B, 70B, 405B이고 405B는 15.6조 토큰으로 학습했다. 웹 글의 중복과 저품질 문서를 여러 단계로 걸렀다.</p>
+<p>사전학습 뒤에는 지시 데이터로 가르치고(SFT), 여러 답 중 좋은 것을 고르고, 선호 비교로 다듬는(DPO) 과정을 여러 차례 되풀이했다. 여기서 만든 405B는 작은 모델의 품질을 높이는 데도 썼다. 이미지, 영상, 음성은 따로 학습한 인코더와 어댑터를 붙이는 방식으로 실험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="448" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> Llama 3의 전체 구조와 학습 과정.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>405B의 MMLU는 87.3%로 GPT-4의 85.1%보다 높고 GPT-4o의 89.1%보다 낮다. 코드 시험 HumanEval은 89.0%로 GPT-4o의 90.2%에 가깝다. 사람 평가에서는 GPT-4와 오차 범위 안에서 비슷했지만, 코드와 추론에서는 Claude 3.5 Sonnet에 뒤졌다. 학습 중 54일 동안 466번 멈췄고, 예상 못 한 중단의 약 78%는 장비 문제로 추정되었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1401" height="823" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 8B, 70B, 405B 모델과 경쟁 모델의 주요 시험 점수.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table5.webp" width="1401" height="835" loading="lazy" alt="Table 5"></div>
+    <figcaption><b>Figure 3:</b> 405B 학습 중 예상하지 못한 중단의 원인. GPU 문제가 가장 많다.</figcaption>
+    <div class="src">Table 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>안전 시험으로 모든 위험을 찾아낼 수는 없으며, 영어가 아닌 언어와 교묘한 공격에는 해로운 답을 낼 수 있다고 저자들은 밝혔다. 사람 평가는 평가자의 취향에 흔들린다. 이미지와 음성 기능은 개발 중이라 널리 공개하지 않았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.11794/index.html">DataComp-LM: In search of the next generation of training sets for language models</a><br>모델은 고정하고 데이터만 바꿔 겨루는 시험장을 만들고 좋은 거르기 방법을 찾았다</li>
+<li><a href="../2406.17557/index.html">The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale</a><br>웹 글을 다듬는 단계마다 실험으로 확인해 15조 토큰의 공개 데이터를 만들었다</li>
+<li><a href="../2408.03541/index.html">EXAONE 3.0 7.8B Instruction Tuned Language Model</a><br>LG AI연구원이 한국어와 영어를 함께 잘하는 7.8B 지시 학습 모델을 처음으로 공개했다.</li>
+<li><a href="../2409.02060/index.html">OLMoE: Open Mixture-of-Experts Language Models</a><br>전문가 혼합 구조로 토큰당 1B만 쓰는 7B 모델을 만들고 데이터, 코드, 로그까지 모두 공개했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

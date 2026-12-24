@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Can You Trust a Jev Probability? Typed Decision Models as Measurements | personal_study</title>
+<meta name="description" content="판단 모델이 준 확률을 언제 믿고 통계에 쓸 수 있는지, 학습 방식과 입력을 바꿔 가며 따졌다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>When Can You Trust a Jev Probability? Typed Decision Models as Measurements</h1>
+    <p class="one">판단 모델이 준 확률을 언제 믿고 통계에 쓸 수 있는지, 학습 방식과 입력을 바꿔 가며 따졌다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Rafet Sifa,</span> <span class="author">Rajkumar Ramamurthy,</span> <span class="author">Tobias Deußer,</span> <span class="author">David Berghaus</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2612.07552;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>판단 모델에게 고객 후기마다 &quot;불만인가?&quot;를 묻고 확률의 평균을 내면 불만 비율을 어림잡을 수 있다. 이 방법이 맞으려면 확률이 정직해야 한다. 확률 0.2를 준 글 가운데 실제로 약 20%가 불만이어야 한다. 글마다 정답을 잘 맞히는 모델이라도 이 성질이 없으면 비율을 잘못 잴 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 공개 모델을 여러 방식으로 학습시켜 확률이 어떻게 변하는지 비교했다. 정답을 그대로 가르치는 방식, 맞히면 상을 주는 강화학습, 그리고 상에 확률의 정직함을 재는 Brier 점수를 섞은 방식이다. 학습 뒤에는 확률을 전체적으로 누그러뜨리는 온도 보정도 해 봤다.</p>
+<p>그다음 어려운 입력으로 시험했다. 하나는 100명이 답을 매겨 의견이 갈린 문장 쌍이고, 다른 하나는 글의 단어를 조금씩 가려 근거를 없앤 입력이다. 사람도 헷갈리거나 근거가 없으면 확신이 낮아져야 정상이다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>맞힐 때만 상을 주면 모델이 답 하나에 확률을 몰아줬다. 온도 보정을 하면 평균적인 정직함은 대체로 돌아왔지만, 맞은 답과 틀린 답을 확신으로 가려내는 힘(AUROC)은 MNLI에서 0.75에 머물렀다. 정답을 가르친 방식은 0.88, Brier를 섞은 보상은 0.82였다. 사람 의견이 갈린 문장에서 실제 정확도는 0.52인데 모델의 확신은 0.85~0.88이었다. Jev를 포함한 공개된 판단 모델들은 근거를 지운 글에서도 확신을 유지했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="1025" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 단어를 가릴수록 정확도는 떨어지는데 확신은 잘 줄지 않는다. 점선이 정직한 확률이다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1401" height="499" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 학습 방식별 정확도, 확률의 어긋남(ECE), 맞고 틀림을 가르는 힘(AUROC)이다.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>학습 실험은 두 데이터에서 했고 각 문항의 정답 표시가 하나뿐이었다. 사람들의 투표 비율로 학습하면 나아지는지는 앞으로 할 일로 남겼다. 저자들은 확률을 측정값으로 쓰려면 실제로 적용할 데이터에서 먼저 검증해야 한다고 정리했다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/jev-decision-models/index.html">Jev와 판단 모델: 글을 쓰지 않고 확률만 답하는 모델</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.33065/index.html">Auditing the Judge: Human-Derived Bias Discovery, Quantification, and Mitigation in LLM Judges</a><br>사람과 LLM 채점이 갈린 사례에서 편향을 찾아내고, 얼마나 센지 재서 채점 결과에서 빼냈다.</li>
+<li><a href="../2611.38951/index.html">Decision Models for Financial NLP: A Benchmark of Jev and OpenAI&#x27;s Decisions API</a><br>판단 모델 두 개를 금융 과제 21개로 시험해, 글 분류는 강하고 주가 예측은 어렵다는 것을 확인했다.</li>
+<li><a href="../2612.17970/index.html">Removing Position Bias in Decision Models</a><br>선택지마다 따로 계산하게 만들어, 선택지 순서를 바꿔도 답이 거의 바뀌지 않는 결정 모델을 만들었다.</li>
+<li><a href="../2612.33864/index.html">S1Skills: Selecting Agent Skills with LLM-Judge Accuracy at Retrieval Speed</a><br>에이전트가 쓸 스킬을 직접 찾지 않게 하고 빠른 모델이 골라 줘, LLM 심사만큼 정확하면서 31배 빨랐다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

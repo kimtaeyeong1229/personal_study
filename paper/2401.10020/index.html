@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Rewarding Language Models | personal_study</title>
+<meta name="description" content="모델이 스스로 문제를 내고 답을 채점해, 그 결과로 다시 학습하는 과정을 반복했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Self-Rewarding Language Models</h1>
+    <p class="one">모델이 스스로 문제를 내고 답을 채점해, 그 결과로 다시 학습하는 과정을 반복했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Weizhe Yuan,</span> <span class="author">Richard Yuanzhe Pang,</span> <span class="author">Kyunghyun Cho,</span> <span class="author">Xian Li,</span> <span class="author">Sainbayar Sukhbaatar,</span> <span class="author">Jing Xu,</span> <span class="author">Jason Weston</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2401.10020;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델을 다듬으려면 답의 좋고 나쁨을 알려 줄 사람의 데이터나 보상 모델이 필요하다. 그러면 사람의 데이터 양과 질이 한계가 된다. 보상 모델도 한번 만들면 고정되므로, 언어 모델이 좋아져도 채점하는 눈은 그대로다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>이 연구는 답하는 모델과 채점하는 모델을 하나로 합쳤다. 학생이 문제를 내고, 답을 여러 개 써 보고, 직접 채점한 뒤 좋은 답을 본받는 셈이다. 학생의 실력이 늘면 채점 실력도 함께 늘 수 있다.</p>
+<p>먼저 Llama 2 70B를 사람이 쓴 예시 3,200개와 채점 연습 데이터로 학습한다. 그다음 새 질문을 만들고(주 실험에서는 고정된 모델이 만들었다), 질문마다 모델이 답을 여러 개 쓴다. 이어서 관련성, 명확성 등 다섯 기준으로 자기 답에 점수를 준다. 점수가 가장 높은 답과 가장 낮은 답을 짝지어 DPO로 학습한다. DPO는 좋은 답의 확률을 나쁜 답보다 높이는 방법이다. 이 과정을 거친 모델로 다시 반복해 M1, M2, M3을 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1227" height="551" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 질문과 답을 만들고 스스로 점수를 매긴 뒤, 고른 짝으로 DPO 학습을 하는 과정을 반복한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GPT-4 Turbo를 상대로 한 AlpacaEval 2.0 승률이 M1 9.94%, M2 15.38%, M3 20.44%로 올랐다. M3은 Claude 2의 17.19%와 GPT-4 0613의 15.76%보다 높다. 채점 능력도 좋아져서, 사람의 선호와 일치한 비율이 M1 78.7%에서 M3 81.7%로 올랐다. MT-Bench 점수는 6.78에서 7.25로 올랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1224" height="1529" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> AlpacaEval 2.0 승률. 반복할수록 오르며 다른 공개 및 비공개 모델과 비교했다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 예비 결과라고 했다. 한 가지 설정에서 세 번만 반복했고, 반복할수록 답이 길어져 점수가 길이 덕을 봤을 가능성이 있다. 수학과 추론에서는 향상이 작았다. 안전성 평가와, 모델이 자기 점수를 속이는 일이 생기는지도 남은 과제다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/preference-learning/index.html">SFT에서 DPO까지: 사람의 선호를 가르치는 법</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2312.08935/index.html">Math-Shepherd: Verify and Reinforce LLMs Step-by-step without Human Annotations</a><br>풀이의 단계별 채점 데이터를 사람 없이 자동으로 만들어 수학 정답률을 높였다.</li>
+<li><a href="../2312.09390/index.html">Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision</a><br>약한 모델이 가르친 강한 모델이 스승보다 잘할 수 있음을 GPT-4 계열로 실험했다.</li>
+<li><a href="../2402.01306/index.html">KTO: Model Alignment as Prospect Theoretic Optimization</a><br>두 답의 비교 없이 좋아요와 싫어요 표시만으로도 언어 모델을 잘 다듬을 수 있음을 보였다.</li>
+<li><a href="../2402.03300/index.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a><br>웹에서 모은 수학 데이터와 새 강화학습 GRPO로, 7B 모델의 수학 실력을 크게 올렸다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

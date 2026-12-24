@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLOWER: Democratizing Generalist Robot Policies with Efficient Vision-Language-Action Flow Policies | personal_study</title>
+<meta name="description" content="언어 모델의 뒤쪽 층을 잘라 내고 그 자리를 동작 부품에 준 작은 VLA다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>FLOWER: Democratizing Generalist Robot Policies with Efficient Vision-Language-Action Flow Policies</h1>
+    <p class="one">언어 모델의 뒤쪽 층을 잘라 내고 그 자리를 동작 부품에 준 작은 VLA다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Moritz Reuss,</span> <span class="author">Hongyi Zhou,</span> <span class="author">Marcel Rühle,</span> <span class="author">Ömer Erdinç Yağmurlu,</span> <span class="author">Fabian Otto,</span> <span class="author">Rudolf Lioutikov</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CoRL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.04996;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>VLA 모델은 수십억 파라미터라 미리 학습하는 데만 GPU로 수만 시간이 든다. 크기를 줄이면 되지만 어디를 줄일지가 문제다. 언어 모델을 줄이면 지시를 못 알아듣고, 동작 부품을 줄이면 복잡한 움직임을 만들지 못한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>FLOWER는 시각 언어 모델의 중간 결과를 쓴다. 이런 모델의 마지막 층들은 다음 단어를 맞히는 데 맞춰져 있어 로봇에는 덜 필요하다. 그래서 뒤쪽 30~50%의 층을 잘라 내고, 중간 층의 결과를 동작 부품에 넘긴다. 아낀 만큼 동작 부품을 크게 만든다.</p>
+<p>동작 부품은 층마다 따로 두던 조절 장치를 하나로 합쳐 함께 쓴다(Global-AdaLN). 로봇 종류에 따라 필요한 차이만 조금씩 덧붙인다. 이렇게 동작 부품의 파라미터를 20% 줄였다.</p>
+<p>완성된 모델은 950M 파라미터이고, 미리 학습하는 데 H100 GPU로 200시간이 들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1218" height="921" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 언어 모델과 동작 부품을 잇는 방식의 비교. FLOWER는 뒤쪽 층을 자르고 중간 결과를 넘긴다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>10개 벤치마크의 과제 190개로 시험했다. CALVIN ABC에서 평균 4.53개의 과제를 이어서 성공해 비교한 방법 중 가장 높았고, OpenVLA는 3.27이었다. 실제 부엌에서 Franka 팔로 한 과제 20개의 평균 성공률은 61%로 OpenVLA의 31%보다 높았다. 메모리는 1848 MB로 OpenVLA의 14574 MB보다 훨씬 적다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig6.webp" width="1219" height="382" loading="lazy" alt="Figure 6"></div>
+    <figcaption><b>Figure 2:</b> 실제 부엌 과제와 새로운 조건에서의 성공률이다.</figcaption>
+    <div class="src">Figure 6, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table4.webp" width="618" height="291" loading="lazy" alt="Table 4"></div>
+    <figcaption><b>Figure 3:</b> 처리 속도, 걸리는 시간, 메모리의 비교. VLA 가운데 메모리를 가장 적게 쓴다.</figcaption>
+    <div class="src">Table 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>동작을 여러 번 다듬어 만들므로 한 번에 내는 정책보다 느리다. 추가 학습 없이 쓰는 SIMPLER Google 로봇 시험은 평균 31.9%로 약했다. 10개 벤치마크 중 8개가 시뮬레이션이고, 걷거나 이동하는 로봇은 시험하지 않았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2507.14049/index.html">EdgeVLA: Efficient Vision-Language-Action Models</a><br>동작을 한 번에 예측하는 작은 VLA로 계산 시간과 메모리를 크게 줄였다.</li>
+<li><a href="../2507.23318/index.html">FastDriveVLA: Efficient End-to-End Driving via Plug-and-Play Reconstruction-based Token Pruning</a><br>운전에 필요한 전경 조각만 남기고 이미지 토큰을 버려, 자율주행 모델의 계산을 크게 줄였다.</li>
+<li><a href="../2509.09372/index.html">VLA-Adapter: An Effective Paradigm for Tiny-Scale Vision-Language-Action Model</a><br>작은 언어 모델과 동작 부품 사이의 연결을 잘 설계해 큰 VLA만큼 잘한다.</li>
+<li><a href="../2509.22093/index.html">Action-aware Dynamic Pruning for Efficient Vision-Language-Action Manipulation</a><br>로봇이 크게 움직일 때만 이미지 토큰을 버리고 섬세한 순간에는 다 봐서, 속도를 1.35배까지 높였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models | personal_study</title>
+<meta name="description" content="전문가를 잘게 쪼개고 공통 지식은 따로 맡겨 전문성을 높였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models</h1>
+    <p class="one">전문가를 잘게 쪼개고 공통 지식은 따로 맡겨 전문성을 높였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Damai Dai,</span> <span class="author">Chengqi Deng,</span> <span class="author">Chenggang Zhao,</span> <span class="author">R. X. Xu,</span> <span class="author">Huazuo Gao,</span> <span class="author">Deli Chen,</span> <span class="author">Jiashi Li,</span> <span class="author">Wangding Zeng</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2401.06066;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Mixture of Experts(MoE)는 여러 전문가 중 몇 개만 골라 쓰는 구조다. 기존 방식에는 두 문제가 있었다. 전문가가 8개나 16개뿐이면 한 전문가가 온갖 지식을 떠맡는다. 또 누구나 알아야 할 공통 지식을 전문가마다 중복해서 배운다. 이러면 전문가를 나눈 의미가 줄어든다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DeepSeekMoE는 두 가지를 바꾼다. 첫째, 전문가를 더 작게 많이 나누고 그만큼 여러 개를 고른다. 전문가 16개 중 2개를 고르면 조합은 120가지뿐이다. 각각을 4조각으로 나눠 64개 중 8개를 고르면 계산량은 같은데 조합이 수십억 가지로 는다.</p>
+<p>둘째, 몇몇 전문가는 항상 켜 둔다. 이 공유 전문가가 공통 지식을 맡으면 나머지는 자기 분야에 집중할 수 있다. 먼저 2B 모델로 설계를 검증하고 16B로 키웠다. 145B까지 늘린 실험도 시작했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1395" height="908" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 왼쪽부터 기존 MoE, 전문가를 잘게 나눈 것, 여기에 공유 전문가를 더한 DeepSeekMoE.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>2B 규모에서 파라미터와 계산량이 같은 기존 방식 GShard보다 좋았다. 상식 문제 HellaSwag는 54.8 대 50.5였다. 전문가 파라미터와 계산이 1.5배인 GShard와 비슷한 수준이다. 16B 모델은 LLaMA2 7B의 39.6% 계산만으로 대부분의 시험에서 앞섰다. 145B 모델도 DeepSeek 67B의 28.5% 계산으로 비슷한 성능을 냈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1391" height="887" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 2B 규모 비교. 같은 학습 조건에서 DeepSeekMoE가 다른 MoE 방식보다 높다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table4.webp" width="1395" height="1327" loading="lazy" alt="Table 4"></div>
+    <figcaption><b>Figure 3:</b> LLaMA2 7B와 DeepSeekMoE 16B의 점수와 계산량 비교.</figcaption>
+    <div class="src">Table 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>145B 실험은 충분히 학습하지 않은 초기 탐색이다. 16B 모델은 한 번에 쓰는 양은 적어도 전체 파라미터가 LLaMA2 7B의 245%라 메모리를 더 차지한다. 수학과 코드 점수가 높은 데에는 학습 데이터에 그런 글이 많은 영향도 있다고 저자들은 설명했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2312.15166/index.html">SOLAR 10.7B: Scaling Large Language Models with Simple yet Effective Depth Up-Scaling</a><br>작은 모델의 층을 복사해 이어 붙인 뒤 추가 사전학습하는 깊이 확장으로, 10.7B 모델 SOLAR를 만들었다.</li>
+<li><a href="../2401.04088/index.html">Mixtral of Experts</a><br>전문가 여덟 중 둘만 골라 쓰는 공개 모델로 훨씬 큰 모델과 맞섰다</li>
+<li><a href="../2402.00159/index.html">Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research</a><br>3조 토큰 규모의 영어 사전학습 데이터와 정제 도구를 모두 공개하고, 정제 단계마다 효과를 실험으로 확인했다.</li>
+<li><a href="../2402.00838/index.html">OLMo: Accelerating the Science of Language Models</a><br>데이터, 코드, 중간 저장본까지 모두 공개한 언어 모델을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

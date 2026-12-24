@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accelerating Constrained Decoding with Token Space Compression | personal_study</title>
+<meta name="description" content="탐색할 토큰 수를 압축해 제약 디코딩을 빠르게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Accelerating Constrained Decoding with Token Space Compression</h1>
+    <p class="one">탐색할 토큰 수를 압축해 제약 디코딩을 빠르게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Michael Sullivan,</span> <span class="author">Alexander Koller</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.29986;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>문맥 자유 문법(CFG)에 맞게 출력시키는 엔진은 매 단계 전체 어휘를 뒤져야 해서, 복잡한 문법에서 부담이 감당하기 어려웠다. 기존 엔진은 많이 최적화됐지만, 복잡한 문법이야말로 이런 엔진이 가장 필요한 곳이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>CFGzip은 사용 전에 오프라인으로 토큰 탐색 공간을 압축해 엔진의 일을 크게 줄인다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="687" height="896" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>배치 추론에서 지연을 최대 75배 줄였고, 가장 어려운 문법에서도 추가 부담이 약 1.2~2배 수준이 됐다. 저자들은 복잡한 문법에서도 대규모 제약 디코딩이 가능해졌다고 본다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.23414/index.html">When Planning Fails Despite Correct Execution: On Epistemic Calibration for LLM-Based Multi-Agent Systems</a><br>계획 단계에서 아는 것을 착각하는 다중 에이전트 문제를 다뤘다</li>
+<li><a href="../2605.27566/index.html">DynaSchedBench: Calibrated Dynamic Scheduling Benchmarks and Observability Paradox in LLM-based Scheduling Agents</a><br>난이도를 맞춘 동적 공정 일정 벤치마크로 LLM 에이전트 점검</li>
+<li><a href="../2605.31220/index.html">Shared Doubt: Zero-Shot Cross-Lingual Confidence Estimation for Language Models</a><br>한 언어로 학습한 확신도 판별기가 다른 언어에도 통했다</li>
+<li><a href="../2606.01629/index.html">Benchmarking LLM-as-a-Judge for Long-Form Output Evaluation</a><br>긴 글 평가에서 LLM 심판의 신뢰도를 재는 LongJudgeBench</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdaptThink: Reasoning Models Can Learn When to Think | personal_study</title>
+<meta name="description" content="정확도를 지키는 한 생각을 건너뛰면 점수를 더 주어 추론 비용을 줄였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>AdaptThink: Reasoning Models Can Learn When to Think</h1>
+    <p class="one">정확도를 지키는 한 생각을 건너뛰면 점수를 더 주어 추론 비용을 줄였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jiajie Zhang,</span> <span class="author">Nianyi Lin,</span> <span class="author">Lei Hou,</span> <span class="author">Ling Feng,</span> <span class="author">Juanzi Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.13417;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론 모델은 어떤 문제든 긴 생각을 거친다. 저자들이 난이도별로 비교하니, 고등학교 경시 수준까지의 비교적 쉬운 문제에서는 생각을 건너뛰어도 정확도가 비슷하거나 더 높았다. 긴 생각은 아주 어려운 문제에서만 뚜렷이 도움이 됐다. 그렇다면 모델이 난이도에 따라 골라야 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1397" height="411" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 난이도별로 생각하기와 건너뛰기를 비교한 그림. 쉬운 문제에서는 차이가 거의 없다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>생각을 건너뛰는 것은 생각 구간을 비워 두는 것으로 정의한다. 모델이 첫 토큰으로 생각 끝 표시를 내면 건너뛴 것이다. AdaptThink는 전체 정확도가 원래 모델보다 떨어지지 않는다는 조건을 걸고, 건너뛸 때마다 작은 가산점을 준다. 그러면 건너뛰어도 맞힐 만한 문제에서만 건너뛰는 쪽이 이득이 된다.</p>
+<p>문제는 원래 모델이 생각을 건너뛴 적이 없어 배울 예가 없다는 점이다. 그래서 학습할 때 절반은 강제로 건너뛰게 하고 절반은 생각하게 한 뒤, 뽑힌 확률의 차이를 계산으로 보정한다. 이 기법을 중요도 샘플링이라고 한다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>DeepSeek-R1-Distill-Qwen-7B로 실험했다. MATH500에서 평균 길이가 3674에서 1875로 줄고 정답률은 90.2%에서 92.0%로 올랐다. 문제의 76.6%에서 생각을 건너뛰었다. 어려운 AIME 2024에서는 6.3%만 건너뛰었다. 1.5B 모델은 세 수학 데이터 평균으로 길이가 53% 줄고 정확도가 2.4%포인트 올랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1389" height="934" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 방법별 정답률, 답 길이, 생각을 건너뛴 비율.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1398" height="450" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 3:</b> 난이도가 오를수록 생각을 고르는 비율이 늘어난다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 계산 자원이 모자라 1.5B와 7B 모델만 실험했고, 학습도 수학 문제로만 했다고 밝혔다. 다른 분야인 MMLU에서도 길이는 줄었지만, 여러 분야의 데이터로 배우면 더 나아질 것으로 봤다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/adaptive-thinking/index.html">Adaptive Thinking: 바로 답할지, 얼마나 생각할지 정하는 법</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.10832/index.html">Learning When to Think: Shaping Adaptive Reasoning in R1-Style Models via Multi-Stage RL</a><br>말줄임표 하나로 생각이 켜졌다 꺼졌다 하는 성질을 이용해 스스로 고르게 가르쳤다.</li>
+<li><a href="../2505.13379/index.html">Thinkless: LLM Learns When to Think</a><br>짧게 답할지 길게 생각할지를 첫 토큰 하나로 정하도록 모델을 학습시켰다.</li>
+<li><a href="../2505.14631/index.html">Think Only When You Need with Large Hybrid-Reasoning Models</a><br>수학부터 일상 대화까지 질문에 따라 생각할지 말지를 고르는 모델을 만들었다.</li>
+<li><a href="../2505.17941/index.html">VeriThinker: Learning to Verify Makes Reasoning Model Efficient</a><br>추론 과제 대신 풀이가 맞는지 판정하는 과제로만 미세조정해, 추론 모델의 불필요한 자기 검토를 줄였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margin-Adaptive Confidence Ranking for Reliable LLM Judgement | personal_study</title>
+<meta name="description" content="LLM 판정의 확신도를 따로 학습해 사람과의 일치를 보장하려 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Margin-Adaptive Confidence Ranking for Reliable LLM Judgement</h1>
+    <p class="one">LLM 판정의 확신도를 따로 학습해 사람과의 일치를 보장하려 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Gaojie Jin,</span> <span class="author">Yong Tao,</span> <span class="author">Lijia Yu,</span> <span class="author">Tianjin Huang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.15416;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM과 사람 판단의 일치를 검정으로 보장하는 기존 틀은 확신도가 높을수록 불일치 위험이 낮다고 가정한다. 실제로는 어긋날 수 있다. 추정기가 얼마나 일반화되는지도 분석되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>경험적 확신 신호 대신 전용 추정기를 학습한다. 다양한 주석자를 흉내 내고, 일치하는 경우와 아닌 경우를 여백(margin)을 두고 순위 매기며, 일반화 보장도 유도했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="332" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 데이터셋과 심판 모델에서 순위 정확도가 올랐고, 목표 일치 수준을 만족하는 성공률이 높아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.07806/index.html">Beyond Confidence: Rethinking Self-Assessments for Performance Prediction in LLMs</a><br>확신도보다 &#x27;노력&#x27;과 &#x27;능력&#x27; 자기 평가가 실패를 잘 예측했다</li>
+<li><a href="../2605.10805/index.html">Reasoning Is Not Free: Robust Adaptive Cost-Efficient Routing for LLM-as-a-Judge</a><br>어려운 평가에만 추론형 심판을 쓰는 라우팅 RACER</li>
+<li><a href="../2605.15588/index.html">Calibrating LLMs with Semantic-level Reward</a><br>뜻이 같은 답끼리의 일치를 보상에 넣어 확신도 보정</li>
+<li><a href="../2605.15677/index.html">VCG-Bench: Towards A Unified Visual-Centric Benchmark for Structured Generation and Editing</a><br>도표를 코드로 생성하고 고치는 능력을 재는 VCG-Bench</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

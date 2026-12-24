@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIVOT: Iterative Visual Prompting Elicits Actionable Knowledge for VLMs | personal_study</title>
+<meta name="description" content="그림 위에 번호 달린 화살표를 그려 고르게 하는 일을 되풀이해 로봇 동작을 찾는다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>PIVOT: Iterative Visual Prompting Elicits Actionable Knowledge for VLMs</h1>
+    <p class="one">그림 위에 번호 달린 화살표를 그려 고르게 하는 일을 되풀이해 로봇 동작을 찾는다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Soroush Nasiriany,</span> <span class="author">Fei Xia,</span> <span class="author">Wenhao Yu,</span> <span class="author">Ted Xiao,</span> <span class="author">Jacky Liang,</span> <span class="author">Ishita Dasgupta,</span> <span class="author">Annie Xie,</span> <span class="author">Danny Driess</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2402.07872;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>시각 언어 모델(VLM)은 글로만 답한다. 그런데 로봇은 “왼쪽으로 몇 센티미터” 같은 정확한 연속값이 필요하다. 모델에게 좌표를 바로 물으면 부정확하고, 로봇 데이터로 다시 학습시키려면 비용이 든다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>정확한 값을 쓰기는 어려워도 보기 중에서 고르기는 쉽다는 점을 이용한다. 먼저 가능한 움직임 여러 개를 무작위로 뽑아, 카메라 사진 위에 번호 달린 화살표로 그린다. VLM에게 “문으로 가려면 몇 번이 좋은가?”라고 묻는다.</p>
+<p>모델이 고른 화살표 주변에서 새 후보를 뽑아 다시 그리고 다시 묻는다. 이를 몇 번 되풀이하면 후보가 좋은 방향으로 모인다. 여러 질문을 동시에 던져 답을 합치면 더 안정적이다. 모델은 추가로 학습하지 않으며, 물체 위치 찾기에도 같은 방식을 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="784" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> PIVOT의 원리. 후보를 그림에 표시하고 VLM이 고르면 그 주변에서 새 후보를 만든다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>실제 이동 로봇의 “어두운 방으로 가기”는 반복 없이 한 번 물으면 25%, 3번 반복에 질문 3개를 함께 쓰면 100% 성공했다. 콜라 캔 집기에서는 캔에 닿은 비율이 50%에서 100%로, 집은 비율이 0%에서 67%로 올랐다. 다만 장애물을 피해 벤치로 가기는 반복 없이 질문만 함께 던질 때 75%, 반복까지 하면 50%로 항상 좋아지지는 않았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="332" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 이동 과제 성공률. 반복과 동시 질문이 대체로 도움이 되지만 모든 과제에서 그런 것은 아니다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들도 현재 성능이 완벽과 거리가 멀다고 밝혔다. 시험한 어떤 VLM도 깊이를 보고 믿을 만하게 동작을 고르지 못했다. 손이 물체에 가까워져 화면이 가려지면 성능이 떨어졌다. 실제 로봇 시험의 횟수도 적다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/frontier-llm-robots/index.html">큰 모델이 계획하고 로봇이 움직인다: PaLM-E에서 GPT-6 로봇 에이전트까지</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2401.12963/index.html">AutoRT: Embodied Foundation Models for Large Scale Orchestration of Robotic Agents</a><br>LLM이 로봇 20여 대에 할 일을 내주어 실제 건물에서 7만 7천 건을 모았다.</li>
+<li><a href="../2402.01183/index.html">LINGO-Space: Language-Conditioned Incremental Grounding for Space</a><br>왼쪽, 가까이 같은 말이 가리키는 빈 공간을 확률 분포로 찾고 말이 이어질 때마다 좁혀 간다.</li>
+<li><a href="../2402.08178/index.html">LoTa-Bench: Benchmarking Language-oriented Task Planners for Embodied Agents</a><br>언어 모델이 집안일 계획을 얼마나 잘 세우는지 시뮬레이터로 자동 채점하는 시험을 만들었다.</li>
+<li><a href="../2403.01823/index.html">RT-H: Action Hierarchies Using Language</a><br>로봇이 ‘팔을 앞으로’ 같은 짧은 동작 말을 먼저 예측해 RT-2보다 15% 높은 성공률을 냈다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

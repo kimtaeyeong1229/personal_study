@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verbalized Confidence Triggers Self-Verification: Emergent Behavior Without Explicit Reasoning Supervision | personal_study</title>
+<meta name="description" content="확신 숫자만 가르쳤는데, 모델이 자신 없을 때 스스로 검산하기 시작했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Verbalized Confidence Triggers Self-Verification: Emergent Behavior Without Explicit Reasoning Supervision</h1>
+    <p class="one">확신 숫자만 가르쳤는데, 모델이 자신 없을 때 스스로 검산하기 시작했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chaeyun Jang et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.03723;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델이 풀이를 길게 쓰는 문제에서 자기 확신을 정확히 말하게 하기는 어렵다. 기존 방법은 강화학습처럼 복잡하거나, 풀이가 없는 짧은 답만 다뤘다. 한편 스스로 검산하는 습관을 가르치려면 보통 검산하는 풀이 예시가 따로 필요했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>CSFT는 단순하다. 같은 문제를 모델에게 여러 번 풀게 하고, 맞은 비율을 확신 점수로 삼는다. 열 번 중 세 번 맞은 문제라면 확신이 낮은 문제다. 그다음 모델이 이 숫자를 말하도록 추가 학습시킨다.</p>
+<p>풀이를 어떻게 쓰라거나 검산하라는 예시는 전혀 주지 않는다. 초등 수학 문제 GSM8K로만 학습하고, 배우지 않은 MATH-500과 ARC-Challenge에서도 시험했다. 또 확신이 낮게 나온 문제만 골라 다시 생각하게 하는 방법도 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="1120" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 확신이 낮을 때와 높을 때 풀이가 어떻게 달라지는지 보여 주는 예.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LLaMA3.2-3B-Instruct의 GSM8K 정확도는 68.68%에서 71.34%로 올랐고, 확신과 정답률의 차이인 ECE는 0.2065에서 0.0568로 줄었다. 배우지 않은 MATH-500에서도 정확도가 41.20%에서 56.60%가 됐다. 저자들은 모델이 자신 없는 문제에서 더 길게 쓰고 스스로 검산하는 모습도 보고했다. 검산이 들어간 답은 전체의 20%로, 학습 전에는 1.5%보다 적었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="731" height="648" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 확신이 낮을수록 답이 길어지고 검산이 늘어나는 모습.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="564" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 3:</b> 학습 전과 후의 정확도와 확신 정확도.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>1.5B와 3B의 작은 모델 두 개로만 실험했다. 배우지 않은 시험에서 Qwen2.5-1.5B-Instruct의 정확도 향상은 MATH-500에서 55.00%에서 56.40%로 작았다. 검산을 했는지는 GPT-4.1이 판정했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.16222/index.html">Don&#x27;t Judge Code by Its Cover: Exploring Biases in LLM Judges for Code Evaluation</a><br>전문가가 썼다는 주석 한 줄에 AI가 틀린 코드를 맞다고 채점한다.</li>
+<li><a href="../2505.18601/index.html">Flex-Judge: Text-Only Reasoning Unleashes Zero-Shot Multimodal Evaluators</a><br>글로 된 채점 풀이 1K개만 배운 모델이 이미지, 영상, 소리까지 채점한다.</li>
+<li><a href="../2506.17251/index.html">Training-free LLM Verification via Recycling Few-shot Examples</a><br>문제를 풀 때 보여 준 예시를 다시 써서 여러 답 중 좋은 답을 고른다.</li>
+<li><a href="../2511.01375/index.html">Align to Misalign: Automatic LLM Jailbreak with Meta-Optimized LLM Judges</a><br>공격 문장과 그 채점 기준을 함께 다듬어 언어 모델의 안전장치 빈틈을 찾는다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

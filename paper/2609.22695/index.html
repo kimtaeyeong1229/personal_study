@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Survey on the Linear Representation Hypothesis | personal_study</title>
+<meta name="description" content="선형 표현 가설이 쓰여 온 방식을 정리하고, 반증 가능한 형태로 다시 정의했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>A Survey on the Linear Representation Hypothesis</h1>
+    <p class="one">선형 표현 가설이 쓰여 온 방식을 정리하고, 반증 가능한 형태로 다시 정의했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sewoong Lee,</span> <span class="author">Marc E. Canby,</span> <span class="author">Ikhyun Cho,</span> <span class="author">Julia Hockenmaier</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.22695;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>선형 표현 가설(LRH)은 신경망이 개념을 표현 공간의 직선 방향으로 담는다는 생각이다. 이 용어는 AI, 신경과학, 인지과학에서 빠르게 늘어났지만, 연구마다 뜻이 달랐다. 어떤 연구는 이론의 전제로, 어떤 연구는 실험으로 확인할 대상으로, 또 어떤 연구는 조향 같은 기법의 암묵적 가정으로 썼다. 그래서 반대 사례가 나왔을 때 무엇이 틀린 것인지도 분명하지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 이 용어를 명시적으로 쓴 논문들을 모아, 가설을 어떻게 쓰는지 여러 유형으로 분류했다. 지지 증거, 반례, 성립 조건 분석, 이론적 전제, 방법론적 가정 등이다. 또 각 연구가 어떤 층의 표현을 봤는지도 정리했다. 예를 들어 단어 유추 과제에서 GloVe의 정확도는 데이터셋에 따라 30% 아래로 떨어지기도 했다.</p>
+<p>이를 바탕으로 새 정의를 제안했다. 모델, 표현 위치, 특징, 평가 데이터 분포를 고정해야 주장이 성립한다. 그 조건에서 선형 사상으로 특징을 정해진 오차 안에 맞힐 수 있으면 선형으로 표현된 것이다. 그 표현을 바꿨을 때 모델 출력이 예상대로 바뀌면 실제로 쓰이는 것이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1397" height="1342" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 1:</b> 선형 표현 가설을 지지하거나 반박하는 연구의 요약. 어떤 층에서 확인했는지도 함께 표시했다.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>정리 결과, 기존 연구들은 서로 다른 층과 특징 종류에서 얻은 결과를 같은 가설의 근거로 섞어 쓰는 경우가 많았다. 요일처럼 주기적인 개념은 원형으로 표현된다는 결과처럼, 모든 특징이 선형으로 표현되지는 않는다. 저자들은 열린 문제 두 가지를 꼽았다. 이론은 마지막 층에서 선형 구조가 생긴다고 설명하는데 실험은 중간 층에서 더 강한 선형 표현을 찾는 이유, 그리고 왜 특정 조합에서만 선형 표현이 나타나는지다.</p>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>이 용어를 명시적으로 쓴 문헌에 집중해, 선형 구조를 연구했지만 가설과 연결하지 않은 초기 연구들은 범위에서 뺐다. 새 실험 없이 문헌을 정리한 연구다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.15064/index.html">What Does an LLM Learn from Reinforcement Learning? A Mechanistic Interpretability Perspective with Fixed-SAE Track</a><br>RL이 바꾸는 내부 특징을 고정 SAE로 추적해, 새 능력보다 형식 특징을 키운다는 것을 보였다.</li>
+<li><a href="../2609.19101/index.html">Monitoring and Discovering Reward Hacking with Internal Representations during LLM Evaluations</a><br>코딩 모델이 편법으로 점수를 따려는 순간을, 내부 신호 하나로 행동 전에 알아챘다.</li>
+<li><a href="../2609.30996/index.html">The Linear Representation Hypothesis for Vision-Language-Action Models</a><br>VLA 모델에서 물리량의 미래 값을 선형으로 읽고 조향할 수 있는 이론을 세우고 확인했다.</li>
+<li><a href="../2609.35210/index.html">Understanding On-Policy Distillation: A Mechanistic Interpretability Perspective via Sparse Crosscoders</a><br>온폴리시 증류가 새 특징을 넣지 않고 학생이 가진 특징의 사용 비중만 바꾼다는 것을 보였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

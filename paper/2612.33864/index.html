@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S1Skills: Selecting Agent Skills with LLM-Judge Accuracy at Retrieval Speed | personal_study</title>
+<meta name="description" content="에이전트가 쓸 스킬을 직접 찾지 않게 하고 빠른 모델이 골라 줘, LLM 심사만큼 정확하면서 31배 빨랐다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>S1Skills: Selecting Agent Skills with LLM-Judge Accuracy at Retrieval Speed</h1>
+    <p class="one">에이전트가 쓸 스킬을 직접 찾지 않게 하고 빠른 모델이 골라 줘, LLM 심사만큼 정확하면서 31배 빨랐다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Lang Lin,</span> <span class="author">Yang Zhao,</span> <span class="author">Xinyang Liu,</span> <span class="author">Chengzhong Wang,</span> <span class="author">Tianyu Chen,</span> <span class="author">Mingyuan Zhou</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2612.33864;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 에이전트는 스킬이라는 설명서와 스크립트 묶음을 불러와 일을 한다. 스킬이 1만 개쯤 되면 이름과 설명만 모아도 에이전트가 한 번에 읽을 수 없다. 그래서 검색해야 하는데, 비슷하거나 중복된 스킬이 많아 필요한 것을 놓치기 쉽다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1397" height="698" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> (a) 에이전트가 직접 고르면 목록이 문맥을 채우지만, System I이 밖에서 고르면 맞는 스킬만 들어온다. (b) 정확도와 시간 비교.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>S1Skills는 도서관 사서를 따로 두는 것과 같다. 일하는 사람이 서가를 뒤지지 않고, 사서가 맞는 책을 골라 건넨다. 사서 역할은 글을 생성하지 않고 예/아니요 확률만 내는 System-I 모델 Jev가 맡는다.</p>
+<p>스킬을 설치할 때 무엇을 하는 스킬인지, 다른 스킬과 겹치거나 충돌하는지를 미리 기록한다. 일이 들어오면 검색으로 후보를 추린 뒤 각 후보의 앞부분을 읽고 네 가지를 묻는다. 이 일에 필요한가, 실행 조건이 맞는가, 이미 고른 스킬에 더해 도움이 되는가, 과제나 다른 스킬과 모순되는가다. 통과한 것만 에이전트에게 건넨다. 실행하다 막히면 스킬을 더 줄 수도 있다. 새로 학습하는 부분은 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1397" height="681" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 스킬을 설치할 때, 과제가 들어올 때, 실행 중일 때 System I이 하는 일.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>스킬 1만 개가 있는 상황에서 SkillsBench 87개 과제로 시험했다. 첫 번째로 고른 스킬이 맞은 비율은 74.7%였다. 단어 검색 BM25는 59.8%, 이 일로 학습한 SkillRouter는 71.3%, 에이전트가 직접 찾으면 61.8%였다. 한 번 고르는 데 0.43초로, 비슷한 정확도의 LLM 심사보다 31배 빠르다. 과제당 스킬 하나를 주는 조건에서 에이전트의 보상은 직접 찾을 때보다 두 모델에서 18%와 23% 높았다.</p>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>과제용으로 만든 스킬만 정답으로 쳤으므로, 다른 공개 스킬이 도움이 돼도 틀린 것으로 센다. 판단 기준값은 87개 중 26개 과제로 정했다. 스킬 개수를 스스로 정하게 하면 보상이 더 높은 비교 방법도 있었는데, 그 방법은 스킬 글을 두 배 많이 건넸다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2612.07552/index.html">When Can You Trust a Jev Probability? Typed Decision Models as Measurements</a><br>판단 모델이 준 확률을 언제 믿고 통계에 쓸 수 있는지, 학습 방식과 입력을 바꿔 가며 따졌다.</li>
+<li><a href="../2612.17970/index.html">Removing Position Bias in Decision Models</a><br>선택지마다 따로 계산하게 만들어, 선택지 순서를 바꿔도 답이 거의 바뀌지 않는 결정 모델을 만들었다.</li>
+<li><a href="../2502.01534/index.html">Preference Leakage: A Contamination Problem in LLM-as-a-judge</a><br>LLM 심판이 자기와 가까운 모델을 편드는 오염 문제를 밝혔다</li>
+<li><a href="../2503.02623/index.html">Rewarding Doubt: A Reinforcement Learning Approach to Calibrated Confidence Expression of Large Language Models</a><br>확신도를 솔직하게 말하면 보상하는 강화학습으로 LLM을 보정했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

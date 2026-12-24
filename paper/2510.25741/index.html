@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling Latent Reasoning via Looped Language Models | personal_study</title>
+<meta name="description" content="층을 네 번 반복하는 언어 모델을 7.7조 토큰으로 학습해 큰 모델에 맞섰다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Scaling Latent Reasoning via Looped Language Models</h1>
+    <p class="one">층을 네 번 반복하는 언어 모델을 7.7조 토큰으로 학습해 큰 모델에 맞섰다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Rui-Jie Zhu,</span> <span class="author">Zixuan Wang,</span> <span class="author">Kai Hua,</span> <span class="author">Tianyu Zhang,</span> <span class="author">Ziniu Li,</span> <span class="author">Haoran Que,</span> <span class="author">Boyi Wei,</span> <span class="author">Zixin Wen</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.25741;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>요즘 모델은 풀이를 길게 써서 추론한다. 이 능력은 주로 사전학습이 끝난 뒤에 가르친다. 층을 반복해 속으로 생각하는 모델은 작은 규모에서는 효과가 있었지만, 실제로 쓸 만한 큰 규모에서도 통하는지는 확인되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Ouro는 자기 꼬리를 문 뱀 우로보로스에서 딴 이름이다. 같은 층 묶음을 최대 네 번 반복해 깊게 생각한다. 반복할 때마다 답을 하나씩 내고, 지금 멈춰도 될지 확률을 내는 문(exit gate)을 둔다. 쉬운 입력은 일찍 멈추고 어려운 입력은 끝까지 돈다.</p>
+<p>문은 그냥 두면 늘 일찍 멈추거나 늘 끝까지 도는 쪽으로 쏠린다. 그래서 모든 반복 단계를 고르게 써 보도록 하는 항(entropy 정규화)을 손실에 넣었다. 1.4B와 2.6B 모델을 7.7조 토큰으로 사전학습하고, 풀이 데이터로 미세 조정한 Thinking 버전도 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="749" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> 학습과 추론 구조. 반복할 때마다 문이 멈출 확률을 내고, 추론 때는 누적 확률로 일찍 멈춘다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>1.4B 모델은 MMLU 67.35로 비슷한 크기의 Qwen3 1.7B(62.46)보다 높았고, 더 큰 Qwen3 4B(73.19)보다는 낮았다. BBH에서는 71.02로 Qwen3 4B의 70.95와 비슷했다. 수학 경시 AIME24에서 Ouro-1.4B-Thinking은 65.0점으로 Qwen3-4B의 61.3점을 넘었다. 반복은 외우는 양(파라미터당 약 2비트)은 늘리지 않고, 아는 것을 조합하는 능력을 키웠다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="1033" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 수학과 과학 추론 시험에서 Qwen3, DeepSeek 증류 모델과의 비교.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table7.webp" width="1401" height="813" loading="lazy" alt="Table 7"></div>
+    <figcaption><b>Figure 3:</b> 1.4B 모델과 1B~4B급 공개 모델의 성적표.</figcaption>
+    <div class="src">Table 7, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>파라미터가 적을 뿐 네 번 돌리는 만큼 계산은 는다. 저자들은 강화학습을 시도했지만 미세 조정보다 뚜렷이 나아지지 않았다고 밝혔다. 일찍 멈추는 구조가 빠른 생성 도구와 맞지 않은 것이 주된 원인이었다. 반복 횟수를 학습 때보다 늘릴 때의 성능 향상도 앞으로의 과제다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/looped-transformer/index.html">Looped Transformer: 같은 층을 여러 번 돌려 깊이를 만드는 법</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.14961/index.html">Efficient Parallel Samplers for Recurrent-Depth Models and Their Connection to Diffusion Language Models</a><br>순환 깊이 언어 모델에 확산 샘플러를 적용해, 추가 학습 없이 생성을 약 5배 빠르게 했다.</li>
+<li><a href="../2510.19304/index.html">Loopholing Discrete Diffusion: Deterministic Bypass of the Sampling Wall</a><br>이산 확산 모델이 샘플링 뒤에도 연속 정보를 다음 단계로 넘기게 해 글 품질을 높였다.</li>
+<li><a href="../2511.07384/index.html">Teaching Pretrained Language Models to Think Deeper with Retrofitted Recurrence</a><br>이미 학습된 언어 모델의 일부 층을 반복 블록으로 바꿔 수학 추론 성능을 높였다.</li>
+<li><a href="../2512.24617/index.html">Dynamic Large Concept Models: Latent Reasoning in an Adaptive Semantic Space</a><br>토큰을 의미 단위 개념으로 묶어, 압축된 공간에서 주로 계산하는 언어 모델을 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

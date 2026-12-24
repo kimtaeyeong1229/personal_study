@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Towards Understanding Valuable Preference Data for Large Language Model Alignment | personal_study</title>
+<meta name="description" content="선호 데이터의 가치가 모델마다 다름을 보이고 고르는 규칙을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Towards Understanding Valuable Preference Data for Large Language Model Alignment</h1>
+    <p class="one">선호 데이터의 가치가 모델마다 다름을 보이고 고르는 규칙을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zizhuo Zhang,</span> <span class="author">Qizhou Wang,</span> <span class="author">Shanshan Ye,</span> <span class="author">Jianing Zhu,</span> <span class="author">Jiangchao Yao,</span> <span class="author">Bo Han,</span> <span class="author">Masashi Sugiyama</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.13212;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>좋은 선호 쌍을 외부 reward model이나 LLM으로 거르지만, 고른 샘플 하나하나가 정말 도움 되는지는 확인하지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>검증 데이터에 미치는 영향을 재는 truncated influence function으로 품질을 평가했다. 더 계산하기 쉬운 점수 두 개를 만들고 서로의 오차를 상쇄하게 합쳤다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>같은 데이터 쌍이 한 모델에는 이롭고 다른 모델에는 해로울 수 있었고, 더 적은 데이터로 더 좋은 정렬 성능을 냈다. 코드도 공개했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.09259/index.html">Detecting Data Contamination from Reinforcement Learning Post-training for Large Language Models</a><br>RL 학습에 섞인 benchmark 오염을 탐지하는 방법을 냈다</li>
+<li><a href="../2510.11686/index.html">Representation-Based Exploration for Language Models: From Test-Time to Post-Training</a><br>pretraining 모델의 표현을 이용한 탐색 보너스로 새 풀이를 찾았다</li>
+<li><a href="../2510.14943/index.html">LaSeR: Reinforcement Learning with Last-Token Self-Rewarding</a><br>마지막 토큰의 확률로 스스로 채점하는 RL을 만들었다</li>
+<li><a href="../2510.16054/index.html">Privacy-R1: Privacy-Aware Multi-LLM Agent Collaboration via Reinforcement Learning</a><br>민감 정보를 어디에 보낼지 RL agent가 조각마다 결정했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

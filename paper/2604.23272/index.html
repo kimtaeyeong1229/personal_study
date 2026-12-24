@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modular Sensory Stream for Integrating Physical Feedback in Vision-Language-Action Models | personal_study</title>
+<meta name="description" content="눈으로만 보던 로봇 모델에 촉각과 힘 감각을 따로 된 통로로 더해, 접촉이 많은 일을 잘하게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Modular Sensory Stream for Integrating Physical Feedback in Vision-Language-Action Models</h1>
+    <p class="one">눈으로만 보던 로봇 모델에 촉각과 힘 감각을 따로 된 통로로 더해, 접촉이 많은 일을 잘하게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jimin Lee,</span> <span class="author">Huiwon Jang,</span> <span class="author">Myungkyu Koo,</span> <span class="author">Jungwoo Park,</span> <span class="author">Jinwoo Shin</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CoRL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2604.23272;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>달걀을 옮기거나 플러그를 꽂을 때는 보는 것만으로 부족하다. 얼마나 세게 쥐었는지, 막혔는지를 느껴야 한다. 이전에도 감각을 하나 더한 모델은 있었지만, 여러 감각을 한꺼번에 넣으면 기대만큼 좋아지지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MoSS는 감각마다 전용 차선을 만든다. 촉각과 관절에 걸리는 힘(토크)이 각자의 통로로 처리되고, 동작을 만드는 통로와 어텐션으로 만나는 곳에서만 정보를 나눈다. 그래서 서로 성격이 다른 신호가 뒤섞이지 않는다.</p>
+<p>학습은 두 단계다. 처음에는 이미 배운 로봇 모델을 얼려 두고 새 감각 통로만 가르친다. 그다음 전체를 함께 다듬는다. 감각이 앞으로 어떻게 변할지도 맞히게 해서, 접촉의 흐름을 배우게 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1218" height="833" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> MoSS의 구조. 감각마다 통로를 두고 동작 통로와 어텐션으로 잇는다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>네 가지 실제 과제에서 바탕 모델 GR00T N1.5의 평균 성공률은 20.8%였다. 촉각과 토크를 모두 더한 MoSS는 49.0%가 됐다. 촉각만 쓰면 42.7%, 토크만 쓰면 37.5%여서, 두 감각을 함께 쓸 때 가장 좋았다. 다른 바탕 모델 π0에서도 27.1%에서 45.9%로 올랐다. 느려지는 시간은 2.4 ms에 그쳤다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1221" height="678" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 네 가지 실제 과제의 성공률. 감각을 더할수록 평균이 오른다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>성공률은 여전히 절반 정도이고 플러그 꽂기는 25.0%다. 물건에 닿기 전의 실수는 고치지 못해, 바탕 모델이 물건을 제대로 못 잡으면 도움이 적다. 감각 센서는 오래 쓰면 닳거나 잡음이 생길 수 있다고 저자들이 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.15922/index.html">World Action Models are Zero-shot Policies</a><br>영상을 만드는 모델을 로봇의 두뇌로 써서, 배운 적 없는 동작도 바로 시도하게 했다.</li>
+<li><a href="../2604.15483/index.html">π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities</a><br>로봇에게 무엇을 할지뿐 아니라 어떻게 할지까지 알려 주며 가르쳐, 새 일과 새 로봇에도 적응하게 했다.</li>
+<li><a href="../2606.09258/index.html">Back to the Familiar Future: Failure Recovery for VLA Policies via Pre-Imagined Milestone Selection</a><br>길을 벗어난 로봇에게 시작 전에 상상해 둔 익숙한 장면을 목표로 주어 제자리로 돌아오게 했다.</li>
+<li><a href="../2606.31329/index.html">3D HAMSTER: Bridging Planning and Control in Hierarchical Vision Language Action Models through 3D Trajectory Guidance</a><br>로봇의 길잡이 선을 평면이 아닌 깊이까지 있는 3D로 그려 주어, 팔이 엉뚱한 높이로 가지 않게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

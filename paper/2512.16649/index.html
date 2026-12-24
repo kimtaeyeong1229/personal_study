@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JustRL: Scaling a 1.5B LLM with a Simple RL Recipe | personal_study</title>
+<meta name="description" content="단일 단계, 고정 하이퍼파라미터의 단순한 강화학습만으로 1.5B 추론 모델을 최고 수준으로 올렸다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>JustRL: Scaling a 1.5B LLM with a Simple RL Recipe</h1>
+    <p class="one">단일 단계, 고정 하이퍼파라미터의 단순한 강화학습만으로 1.5B 추론 모델을 최고 수준으로 올렸다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Bingxiang He,</span> <span class="author">Zekai Qu,</span> <span class="author">Zeyuan Liu,</span> <span class="author">Yinghao Chen,</span> <span class="author">Yuxin Zuo,</span> <span class="author">Cheng Qian,</span> <span class="author">Kaiyan Zhang,</span> <span class="author">Weize Chen</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2512.16649;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>작은 추론 모델의 강화학습은 불안정하다고 알려져, 여러 단계로 나눈 학습, 동적 하이퍼파라미터, 길이 벌점, 데이터 거르기 같은 장치가 계속 쌓였다. 방법마다 서로 다른 조합을 써서 무엇이 실제로 효과를 냈는지 알기 어렵다. 저자들은 이런 복잡함이 정말 필요한지 물었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>JustRL은 일부러 단순하게 했다. 한 단계로만 학습하고, 흔히 쓰는 값으로 하이퍼파라미터를 정한 뒤 끝까지 바꾸지 않는다. 문제당 답 8개를 뽑는 GRPO 계열 학습에 맞음과 틀림만 보는 보상을 썼다. 길이 벌점, 커리큘럼, 동적 샘플링은 쓰지 않았다.</p>
+<p>같은 설정을 DeepSeek-R1-Distill-Qwen-1.5B와 OpenMath-Nemotron-1.5B 두 모델에 조정 없이 그대로 적용했다. 학습은 4,000 단계 넘게 이어졌고, 아홉 개 수학 벤치마크로 평가했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="728" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 단일 단계 학습으로 AIME24 성능이 꾸준히 오르는 곡선.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>DeepSeek 기반 모델의 아홉 벤치마크 평균은 37.65에서 54.87로 올라, ProRL-V2의 53.08보다 높았다. Nemotron 기반 모델은 평균 64.3%였다. 사용한 토큰 예산은 ProRL-V2의 절반이었다. 학습 곡선은 붕괴나 정체 없이 꾸준히 올랐다. 표준 기법인 길이 벌점을 더하면 AIME 2024가 55%에서 50%에 머물렀고, 더 엄격한 검증기까지 더하면 45%였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="937" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 길이 벌점과 검증기를 더한 변형의 AIME 2024 성능과 엔트로피. 두 기법 모두 탐색을 무너뜨린다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 결과가 1.5B 규모의 수학 추론에 한정되고, 코드나 일반 질문 답변, 다른 크기로의 일반화는 확인하지 않았다고 밝혔다. 어떤 요소가 성공에 가장 중요했는지도 분리하지 못했다. 계산 예산이 줄었다고 해도 자원이 적은 연구자에게는 여전히 크다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2512.01775/index.html">How Does RL Post-training Induce Skill Composition? A Case Study on Countdown</a><br>Countdown 문제의 풀이를 식 나무로 분석해, 강화학습이 어떤 기술 조합을 어떤 순서로 배우는지 보였다.</li>
+<li><a href="../2512.03759/index.html">Principled RL for Diffusion LLMs Emerges from a Sequence-Level Perspective</a><br>확산 언어 모델의 강화학습을 토큰 단위가 아닌 문장 전체 단위로 다시 짜서 큰 성능 향상을 얻었다.</li>
+<li><a href="../2602.01685/index.html">Semantic-aware Wasserstein Policy Regularization for Large Language Model Alignment</a><br>RLHF의 KL 규제를 토큰 뜻의 거리를 반영하는 Wasserstein 거리로 바꿔, 정렬 성능을 높였다.</li>
+<li><a href="../2602.23116/index.html">Provably Efficient Regularized Online RLHF with Generalized Bilinear Preferences</a><br>KL이 아닌 일반적인 규제를 써도 온라인 RLHF에서 빠른 후회 한계를 얻을 수 있음을 이론으로 보였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

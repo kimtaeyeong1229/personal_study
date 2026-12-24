@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controlling Motion Transfer in Diffusion Transformers via Attention Heads | personal_study</title>
+<meta name="description" content="참고 영상의 움직임을 새 영상에 옮길 때, 움직임과 형태를 맡은 어텐션 헤드를 따로 골라 썼다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Controlling Motion Transfer in Diffusion Transformers via Attention Heads</h1>
+    <p class="one">참고 영상의 움직임을 새 영상에 옮길 때, 움직임과 형태를 맡은 어텐션 헤드를 따로 골라 썼다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sunyoung Jung et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ECCV 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2607.11081;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>움직임 옮기기는 참고 영상의 동작은 그대로 두고 내용만 글로 바꾸는 작업이다. 예를 들어 자동차가 도는 영상을 보고 다른 차가 똑같이 도는 영상을 만든다. 영상 생성 모델(Video DiT) 안에서 움직임과 형태가 어디에 담겨 있는지 몰라, 기존 방법은 방향이 틀리거나 위치가 어긋났다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 먼저 모델 안의 어텐션 헤드를 하나씩 살폈다. 어떤 헤드는 앞뒤 프레임에서 같은 부분을 잘 이어 움직임을 담고 있었다. 다른 헤드는 좁은 곳만 또렷이 바라보며 형태를 담고 있었다. 한 팀에서 춤 담당과 무대 담당을 가려낸 셈이다.</p>
+<p>HALO는 움직임 담당 헤드에서 각 조각이 어디로 이동했는지를 뽑는다. 겉모습만 비슷한 엉뚱한 조각과 이어지지 않도록, 의미가 같은 부분끼리 맞는지 한 번 더 고친다. 형태 담당 헤드의 값은 새 영상을 만들 때 넣어 준다. 모델을 다시 학습하지 않는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1070" height="927" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 1:</b> HALO의 구조. 움직임 헤드로 이동을 맞추고 형태 헤드의 값을 넣는다.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>움직임을 얼마나 잘 따랐는지 보는 점수(MF)는 66.2로, 비교 방법 GWTF의 62.5와 DiTFlow의 59.6보다 높았다. 글과 영상이 맞는지 보는 CLIP 점수도 31.7로 가장 높은 편이었다. 스무 명이 참여한 평가에서는 모든 항목에서 가장 좋은 평을 받았다. 다만 프레임이 매끄러운지 보는 점수(TC)는 87.5로 DiTFlow의 89.5보다 낮았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="649" height="332" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 다른 움직임 옮기기 방법과의 점수 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>참고 영상을 너무 충실히 따라 어색해질 때가 있다. 펭귄이 곰처럼 걷는 경우가 그 예다. 이런 영상은 움직임 점수가 오히려 높게 나와, 지금의 평가 점수로는 자연스러움을 다 잡아내지 못한다고 저자들이 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.08236/index.html">Shared Semantics, Divergent Mechanisms: Unsupervised Feature Discovery by Aligning Semantics and Mechanisms</a><br>같은 질문에 나온 여러 답을 뜻과 내부 작동 방식 두 가지로 함께 묶어, 숨은 차이를 찾았다.</li>
+<li><a href="../2606.12360/index.html">Anatomy of Post-Training: Using Interpretability to Characterize Data and Shape the Learning Signal</a><br>선호 데이터가 모델에게 무엇을 가르칠지 학습 전에 들여다보고, 원치 않는 것은 막게 했다.</li>
+<li><a href="../2609.01924/index.html">Looped Transformers under the Jacobian Lens: Does the Global Workspace Survive Recurrence?</a><br>반복형 Transformer를 Jacobian lens로 읽으려면 반복마다 렌즈가 따로 필요함을 보였다.</li>
+<li><a href="../2609.05871/index.html">Where Does the Sound Go? Tracing Acoustic Information Loss in Audio-Conditioned LLMs</a><br>소리를 듣는 언어 모델이 감정이나 소리를 놓치는 이유가 귀가 아니라 답하는 마지막 단계에 있음을 보였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

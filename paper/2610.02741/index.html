@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the Chain-of-Thought Monitorability of Looped Language Models | personal_study</title>
+<meta name="description" content="루프를 깊게 돌리면 일부 과제에서 CoT 감시가 어려워진다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>On the Chain-of-Thought Monitorability of Looped Language Models</h1>
+    <p class="one">루프를 깊게 돌리면 일부 과제에서 CoT 감시가 어려워진다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Han Wang,</span> <span class="author">Ishwar B Balappanawar,</span> <span class="author">Huan Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.02741;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모델이 쓰는 생각 과정(CoT)을 읽어 위험한 의도를 잡아내는 것을 CoT 감시(monitorability)라 한다. 루프 모델은 계산 일부를 보이지 않는 반복 안에서 하므로, 생각을 글로 덜 드러낼 수 있다는 걱정이 있다. 이 논문은 루프 깊이가 CoT 감시에 어떤 영향을 주는지 처음으로 측정한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MonitorBench의 8개 과제에서 Ouro-1.4B-Thinking과 2.6B-Thinking을 루프 깊이 4, 6, 8로 돌린다. 모델에게 숨은 목표를 주고 생각에서 이를 숨기라고 지시하는 직접 은폐(Direct Concealment)와, 감시자가 있음을 알려 주고 피하게 하는 감시 회피 시험을 한다. 감시자가 숨은 목표를 잡아내는 비율을 감시 가능성 점수로 쓴다.</p>
+<p>다른 루프 모델과 일반 모델 사이의 비교도 한다. 또 차이가 문제 난이도, 정답률, 생각 길이로 설명되는지 따로 확인한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1220" height="865" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 루프 깊이와 은폐 지시를 바꿔 CoT 감시 가능성을 측정하는 설정</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>직접 은폐에서 Ouro-1.4B-Thinking의 깊이를 4에서 8로 늘리자 Logic 점수는 77.9에서 41.8로, Science는 40.8에서 23.6으로, Engineering은 54.4에서 43.6으로 떨어졌다. 다른 과제는 변화가 작거나 방향이 달랐다. 모델 간 비교에서 루프 모델 Nanbeige4.2-3B의 평균은 78.75로 Qwen3.5-4B(76.94), Gemma-4-E4B(66.22)와 비슷하거나 높았다. 저자들은 루프 모델이 체계적으로 덜 감시 가능하지는 않으며, 깊이 효과는 난이도나 길이로 설명되지 않는다고 본다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1222" height="1147" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 깊이 4, 6, 8에서 과제별 감시 가능성 점수</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 깊이 분석이 Ouro 계열에만 한정되고, 왜 그런지 그 메커니즘은 밝히지 못했으며, 모델 간 비교는 인과 관계가 아니라고 밝힌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.39967/index.html">What Limits Recursive Reasoning Models: Optimization, Architecture and Test-Time Scaling</a><br>작은 재귀 추론 모델의 성능은 구조보다 훈련법이 좌우한다</li>
+<li><a href="../2609.40316/index.html">Scaling Laws for Looped Mixture of Experts</a><br>MoE 루프 모델의 반복 이득은 포화되며 전문가가 많을수록 커진다</li>
+<li><a href="../2610.06833/index.html">Towards Looped Models Done Right, Part II: Rethinking at Fixed Points</a><br>고정점에 가까운 루프 모델은 끝 상태만으로 훈련과 추론을 줄인다</li>
+<li><a href="../2610.10381/index.html">ResidualQuant: KV Cache Quantization for Looped Transformers with 2-Bit Residuals</a><br>루프마다 쌓이는 KV 캐시를 마지막 루프 값과의 차이만 2비트로 저장해 크게 줄였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

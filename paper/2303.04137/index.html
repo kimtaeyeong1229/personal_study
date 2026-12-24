@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diffusion Policy: Visuomotor Policy Learning via Action Diffusion | personal_study</title>
+<meta name="description" content="로봇의 동작을 잡음에서 조금씩 다듬어 만들어 기존 모방학습을 앞섰다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Diffusion Policy: Visuomotor Policy Learning via Action Diffusion</h1>
+    <p class="one">로봇의 동작을 잡음에서 조금씩 다듬어 만들어 기존 모방학습을 앞섰다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Cheng Chi,</span> <span class="author">Zhenjia Xu,</span> <span class="author">Siyuan Feng,</span> <span class="author">Eric Cousineau,</span> <span class="author">Yilun Du,</span> <span class="author">Benjamin Burchfiel,</span> <span class="author">Russ Tedrake,</span> <span class="author">Shuran Song</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>RSS 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2303.04137;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사람의 시범을 보고 따라 배우는 로봇은 정답이 여러 개일 때 흔들린다. 물체를 왼쪽으로 돌아가도 되고 오른쪽으로 돌아가도 된다면, 둘을 평균 낸 동작은 가운데로 부딪히는 동작이 된다. 기존 방법은 이런 여러 갈래의 동작을 잘 표현하지 못하거나 학습이 불안정했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Diffusion은 잡음에서 시작해 조금씩 잡음을 걷어 내며 그림을 만드는 방법이다. Diffusion Policy는 그림 대신 로봇의 동작을 만든다. 카메라 화면을 조건으로 주고, 무작위 동작을 여러 번 다듬어 그럴듯한 동작으로 바꾼다. 시작 잡음이 다르면 왼쪽 길이나 오른쪽 길 중 하나로 분명하게 정해진다.</p>
+<p>한 번에 한 동작이 아니라 앞으로의 여러 동작을 묶어 예측하고, 그중 일부만 실행한 뒤 다시 화면을 보고 예측한다. 이렇게 하면 동작이 이어지면서도 바뀐 상황에 반응할 수 있다. 실험에서는 8단계쯤 실행하는 설정이 대부분의 작업에서 가장 좋았다. 실제 로봇에서는 다듬는 횟수를 10번으로 줄여 0.1초 만에 동작을 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="580" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 전체 구조. 최근 화면을 보고 잡음을 여러 번 걷어 내 앞으로의 동작 묶음을 만든다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="764" height="555" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 블록을 밀기 위해 왼쪽으로도 오른쪽으로도 갈 수 있는 상황. Diffusion Policy는 두 길을 모두 배우고 매번 하나를 고른다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>4개 벤치마크의 12개 작업에서 기존 방법보다 성공률이 평균 46.9% 향상됐다고 보고했다. T자 블록을 목표 자리로 미는 실제 로봇 작업에서는 95% 성공해, 비교 대상인 LSTM-GMM의 20%와 IBC의 0%보다 훨씬 높았다. 학습도 IBC보다 안정적이었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1401" height="336" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 3:</b> 화면 입력으로 학습한 시뮬레이션 작업의 성공률 비교다.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>시범을 따라 하는 방식이라 시범이 모자라면 성능이 떨어진다. 여러 번 다듬어야 해서 LSTM-GMM 같은 단순한 방법보다 계산이 많고 느리다. 저자들은 매우 빠른 제어가 필요한 작업에는 부족할 수 있다고 밝혔다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/vla-rt2-to-pi0/index.html">RT-2에서 π0까지: 로봇의 행동을 무엇으로 표현할 것인가</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2304.13705/index.html">Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware</a><br>동작을 묶음으로 예측해, 값싼 두 팔 로봇이 10분 시범으로 정밀한 일을 배웠다.</li>
+<li><a href="../2306.03310/index.html">LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning</a><br>로봇이 새 일을 배우며 옛 일을 잊는지 재는 130개 작업 시험대를 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

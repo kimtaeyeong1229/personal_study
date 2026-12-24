@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rethinking On-Policy Distillation of Large Language Models II: One Training Example | personal_study</title>
+<meta name="description" content="문제 하나만으로 온폴리시 증류를 해도 전체 데이터 학습 효과의 대부분을 얻음을 보이고 그 이유를 분석했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Rethinking On-Policy Distillation of Large Language Models II: One Training Example</h1>
+    <p class="one">문제 하나만으로 온폴리시 증류를 해도 전체 데이터 학습 효과의 대부분을 얻음을 보이고 그 이유를 분석했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zixuan Fu,</span> <span class="author">Bingxiang He,</span> <span class="author">Yuxin Zuo,</span> <span class="author">Haohuan Huang,</span> <span class="author">Jinqian Zhang,</span> <span class="author">Ruhang Xiao,</span> <span class="author">Cheng Qian,</span> <span class="author">Qinyu Luo</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.04172;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>온폴리시 증류(OPD)는 학생 모델이 직접 답을 만들고, 교사 모델이 그 답의 토큰마다 촘촘한 피드백을 주는 방식이다. 지금까지는 손실 함수 같은 알고리즘 쪽이 주로 연구됐고, 학습 데이터가 얼마나 필요한지는 분명하지 않았다. 저자들은 가장 극단적인 경우인 학습 문제 하나로 실험했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>문제 하나를 놓고 학생이 수백 단계 동안 계속 답을 만들며 교사에게 배우게 했다. 수학, 코드, 지시 따르기, 도구 사용 네 분야와 여러 모델 계열에서 시험했다.</p>
+<p>왜 되는지 보려고 상태 범위(state coverage)를 쟀다. 전체 데이터로 학습할 때 학생이 거치는 추론 상태들을 묶음으로 나누고, 적은 문제로 학습할 때 그중 얼마나 닿는지 비율을 센다. 또 학생이 교사를 얼마나 빨리 닮아 가는지도 따로 쟀다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="726" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 데이터 쪽은 문제 하나로도 상태를 넓게 덮지만, 알고리즘 쪽은 교사를 닮는 속도가 느려진다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>수학에서 문제 하나로 학습한 학생은 300단계에서 평균 68.5점으로, 전체 데이터 학습의 69.8점에 가까웠다. 전체 데이터 학습 이득의 87%를 회복한 셈이다. 코드, 지시 따르기, 도구 사용에서는 교사와의 격차를 각각 73%, 66%, 64% 메웠다. 문제 하나의 상태 범위는 71.5%였고, 뜻이 다른 문제 16개면 98.9%로 전체 데이터 학습과 같아졌다. 반면 교사를 닮아 가는 속도는 문제 수와 관계없이 비슷하게 느려졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="696" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 문제 하나로 한 온폴리시 증류가 전체 데이터 학습 이득의 대부분을 얻는다. 오른쪽은 여러 교사 실험이다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 상태 범위가 전체 데이터 학습을 기준으로 한 의미 수준의 대리 지표라, 묶음마다 방문 빈도나 남은 교사 신호를 반영하지 않는다고 밝혔다. 흡수 속도를 무엇이 정하는지는 아직 모른다. 여러 교사 실험은 세 분야뿐이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2607.04412/index.html">LLM-as-a-Tutor: Policy-Aware Prompt Adaptation for Non-Verifiable RL</a><br>채점 모델이 너무 쉬운 문제에 조건을 덧붙여, 정답 확인이 어려운 과제의 강화학습 신호를 살렸다.</li>
+<li><a href="../2609.01422/index.html">From Rollouts to Recipes: Self-Contained Post-Training for LLMs</a><br>롤아웃 결과를 보고 샘플마다 다른 학습법으로 보낸다</li>
+<li><a href="../2609.08798/index.html">Eliciting Weak-to-Strong Generalization with On-Policy Reverse Distillation</a><br>약한 교사의 변화 방향으로 학생의 정책 기울기를 키워, 강한 학생이 교사를 넘도록 학습을 앞당겼다.</li>
+<li><a href="../2609.19465/index.html">Compositional Reasoning in Language Models under Reinforcement Learning Post-Training</a><br>RL에서 쪼갠 기술만 배우면 조합 문제로 넘어가지 못한다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

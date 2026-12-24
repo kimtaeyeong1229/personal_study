@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why is Your Language Model a Poor Implicit Reward Model? | personal_study</title>
+<meta name="description" content="언어 모델 자체를 보상 모델로 쓰면 표면적인 토큰에 더 기대서 일반화가 약해진다는 것을 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Why is Your Language Model a Poor Implicit Reward Model?</h1>
+    <p class="one">언어 모델 자체를 보상 모델로 쓰면 표면적인 토큰에 더 기대서 일반화가 약해진다는 것을 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Noam Razin,</span> <span class="author">Yong Lin,</span> <span class="author">Jiarui Yao,</span> <span class="author">Sanjeev Arora</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2507.07981;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>보상 모델을 만드는 흔한 방법은 두 가지다. 명시적 보상 모델(EX-RM)은 언어 모델의 은닉 표현 위에 선형층을 하나 얹어 점수를 낸다. 암묵적 보상 모델(IM-RM)은 DPO처럼 언어 모델이 그 답에 주는 확률에서 점수를 정의한다. 같은 데이터, 같은 손실, 같은 모델로 학습할 수 있는데도 IM-RM이 특히 분포 밖에서 더 못하다는 보고가 있었다. 왜 그런지는 알려지지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>먼저 흔한 설명을 반박했다. IM-RM은 답을 생성까지 할 줄 알아야 해서 검증만 하면 되는 EX-RM보다 불리하다는 주장이다. 저자들은 IM-RM도 생성 능력 없이 검증을 배울 수 있음을 이론으로 보였고, 해밀턴 순환 검증 과제에서 실제로 확인했다.</p>
+<p>다음으로 두 모델이 학습 중에 어떻게 변하는지 분석했다. EX-RM은 답의 은닉 표현을 통해 일반화하는 반면, IM-RM은 답에 나오는 특정 토큰에 더 민감하다. 그래서 같은 뜻을 다른 단어로 바꾸거나 다른 언어로 옮기면 IM-RM의 판단이 흔들린다. 1B~8B 크기의 여섯 언어 모델로 실험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1218" height="494" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 명시적 보상 모델은 은닉 표현 위의 선형층으로, 암묵적 보상 모델은 언어 모델의 확률로 점수를 낸다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>UltraFeedback으로 학습한 결과, 학습 분포 안에서 정확도는 EX-RM 0.752, IM-RM 0.646이었다. 답을 바꿔 쓰거나 번역한 토큰 수준 변화에서는 EX-RM 0.665, IM-RM 0.602였다. 반대로 수학과 코드 같은 다른 영역으로 옮겨 가면 IM-RM이 0.720으로 EX-RM의 0.621보다 높았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1222" height="671" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 분포 안, 토큰 수준 변화, 영역 변화에서 두 보상 모델의 승률 비교.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>이론은 은닉 표현이 고정돼 있다는 가정과 길이가 1인 답 같은 단순화를 썼다. 저자들은 토큰 의존 말고도 일반화에 영향을 주는 다른 요인이 있을 것이고, 정확도만으로 보상 모델의 쓸모를 다 잴 수는 없다고 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.20065/index.html">SafeDPO: A Simple Approach to Direct Preference Optimization with Enhanced Safety</a><br>안전 제약이 있는 정렬 문제의 최적해를 닫힌 식으로 풀어, DPO에 한 줄 바꾼 SafeDPO를 만들었다.</li>
+<li><a href="../2506.01937/index.html">RewardBench 2: Advancing Reward Model Evaluation</a><br>새 사람 질문과 오답 세 개를 넣은 어려운 보상 모델 벤치마크를 만들고, 실제 쓰임과의 상관을 쟀다.</li>
+<li><a href="../2507.18071/index.html">Group Sequence Policy Optimization</a><br>단어 단위로 보던 강화학습의 보정을 답 전체 단위로 바꿔, 큰 모델의 학습을 안정시켰다.</li>
+<li><a href="../2508.21107/index.html">Learning to Generate Unit Test via Adversarial Reinforcement Learning</a><br>테스트 생성 모델과 코드 생성 모델을 서로 겨루게 강화학습해, 정답 테스트 없이 좋은 단위 테스트를 쓰게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

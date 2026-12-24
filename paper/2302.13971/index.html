@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLaMA: Open and Efficient Foundation Language Models | personal_study</title>
+<meta name="description" content="공개된 데이터만으로도 작은 모델이 훨씬 큰 GPT-3를 앞설 수 있음을 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>LLaMA: Open and Efficient Foundation Language Models</h1>
+    <p class="one">공개된 데이터만으로도 작은 모델이 훨씬 큰 GPT-3를 앞설 수 있음을 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hugo Touvron,</span> <span class="author">Thibaut Lavril,</span> <span class="author">Gautier Izacard,</span> <span class="author">Xavier Martinet,</span> <span class="author">Marie-Anne Lachaux,</span> <span class="author">Timothée Lacroix,</span> <span class="author">Baptiste Rozière,</span> <span class="author">Naman Goyal</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2302.13971;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>2023년 초의 큰 언어 모델은 대부분 가중치가 공개되지 않았고, 학습 데이터도 알 수 없었다. 또 &quot;주어진 학습 비용에서 가장 좋은 모델&quot;을 찾는 연구가 많았다. 하지만 실제로 쓸 때는 학습 비용보다 실행 비용이 더 중요하다. 한 번 학습한 모델을 수없이 돌리기 때문이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>LLaMA의 생각은 단순하다. 모델을 키우는 대신 작은 모델을 더 많은 글로 오래 가르친다. 학습에는 돈이 더 들지만 다 배운 모델은 작아서 쓰기 싸다. 7B부터 65B까지 네 가지 크기를 만들었고, 큰 두 모델은 1.4조 토큰으로 학습했다.</p>
+<p>데이터는 누구나 구할 수 있는 것만 썼다. 웹 문서인 CommonCrawl이 67.0%로 가장 많고 C4, GitHub, Wikipedia, 책, arXiv, StackExchange를 섞었다. 구조는 Transformer에 RMSNorm, SwiGLU, RoPE처럼 이미 효과가 알려진 개선을 모은 것이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="691" height="579" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 1:</b> 학습 데이터의 구성. 모두 공개된 자료이며 웹 문서가 가장 큰 비중을 차지한다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>13B 모델은 크기가 10배 넘게 큰 GPT-3 175B를 대부분의 평가에서 앞섰다. 예를 들어 상식 문제 HellaSwag에서 79.2 대 78.9였고, 지식 질문 NaturalQuestions 64-shot에서 31.9 대 29.9였다. 65B 모델은 Chinchilla 70B, PaLM 540B와 겨룰 만했다. 다만 여러 과목 시험인 MMLU에서는 63.4%로 Chinchilla 70B의 67.5%보다 낮았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1296" height="573" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> 상식 추론 문제의 zero-shot 정확도. LLaMA 13B와 GPT-3 175B 줄을 비교해 보면 된다.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 웹 데이터로 학습해 편향과 유해한 표현이 남아 있다고 밝히고 직접 측정해 보고했다. 논문의 중심은 사전학습 모델이다. 지시 따르기 미세 조정은 짧은 실험 하나만 했다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/pretraining-data/index.html">Pre-Training 데이터: 무엇을 읽힐 것인가</a></li>
+<li><a href="../../2026/scaling-laws/index.html">Scaling Laws: 얼마나 크게, 얼마나 오래 학습할 것인가</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2304.01373/index.html">Pythia: A Suite for Analyzing Large Language Models Across Training and Scaling</a><br>같은 데이터를 같은 순서로 배운 모델 16개로 학습 과정을 들여다보게 했다</li>
+<li><a href="../2305.10429/index.html">DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining</a><br>작은 모델로 데이터를 섞는 비율을 먼저 찾은 뒤 큰 모델 학습에 쓴다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoopSpec: Pipelined Self-Speculative Decoding for Looped Transformers | personal_study</title>
+<meta name="description" content="루프 모델의 얕은 반복 결과로 다음 토큰을 미리 짐작해 파이프라인으로 돌려, 디코딩을 최대 6.83배 빠르게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>LoopSpec: Pipelined Self-Speculative Decoding for Looped Transformers</h1>
+    <p class="one">루프 모델의 얕은 반복 결과로 다음 토큰을 미리 짐작해 파이프라인으로 돌려, 디코딩을 최대 6.83배 빠르게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">SangLyul Cho,</span> <span class="author">Langqing Cui,</span> <span class="author">Sehoon Kim,</span> <span class="author">Dongsu Han,</span> <span class="author">Insu Han</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2027</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.17184;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>루프 Transformer는 같은 블록을 여러 번 반복해서 파라미터가 적다. 하지만 토큰 하나를 만들 때마다 같은 가중치를 반복해 메모리에서 읽어야 해서, 파라미터 수가 비슷한 일반 모델보다 생성이 느리다. 추측 디코딩(작은 모델이 초안을 쓰고 큰 모델이 검증하는 방법)은 따로 초안 모델을 학습하고 메모리에 둬야 하는 부담이 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>루프 모델은 반복할수록 예측이 점점 다듬어지므로, 얕은 반복에서 나온 예측을 초안으로 쓸 수 있다. LoopSpec은 첫 몇 번의 반복 결과로 다음 토큰을 짐작하고, 현재 토큰이 끝까지 반복되며 검증받는 동안 다음 토큰 계산을 미리 시작한다. 초안이 맞으면 시간을 번 것이고, 틀리면 그 갈래를 버린다.</p>
+<p>초안이 틀렸을 때 파이프라인이 멈추지 않도록, 조금 더 깊은 반복에서 두 번째 초안을 낸다. 두 번째 초안은 필요할 때만 내도록 문을 두어 계산 낭비를 줄였다. 검증은 최종 깊이의 결과로 하기 때문에 출력이 원래 모델과 같다. 추가 학습은 필요 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1220" height="800" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 반복 4번인 루프 모델에서 일반 디코딩, 첫 초안만 쓴 LoopSpec, 두 번째 초안까지 쓴 LoopSpec의 비교. 같은 3토큰을 12, 9, 7번의 반복으로 만든다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Ouro(반복 4번)와 Raven(반복 32번) 계열 7개 체크포인트에서 실험했다. 일반 디코딩 대비 속도 향상은 Ouro-1.4B에서 2.64~3.17배, Raven 계열에서 최대 6.83배였다. 저자들은 학습이 필요한 추측 디코딩 방법 DFlash보다 최대 1.7배 빠르다고 보고했다. 두 번째 초안과 문을 차례로 더하자 Raven-Llama-3.2의 GSM8K 속도 향상이 3.24배에서 3.74배로 올랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1219" height="969" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 벤치마크와 모델별 디코딩 속도 향상과 평균 수락 길이.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>앞뒤 층이 무거운 Raven 모델에서는 초안을 자주 낼수록 그 비용이 커져, 평균 수락 길이가 길어도 실제 속도는 덜 빨라지는 경우가 있었다. 측정은 GPU 한 종류에서 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2608.09444/index.html">Depth-adaptive Inference of Looped Language Models via Continuous Depth Batching</a><br>반복 횟수가 토큰마다 다른 루프 모델을, 반복 단계 사이마다 배치를 다시 짜서 빠르게 서빙했다.</li>
+<li><a href="../2609.01343/index.html">SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers</a><br>계산량과 크기를 똑같이 맞춰도, 가운데 층을 두 번 도는 트랜스포머가 더 효율적임을 보였다.</li>
+<li><a href="../2609.20831/index.html">Recursive Language Models Generalize Out of Domain</a><br>하위 문제를 새 맥락에서 푸는 재귀 모델이 긴 입력에서도 버틴다</li>
+<li><a href="../2609.24196/index.html">LoopCD: Loop-wise Contrastive Decoding for Improving Reasoning in Looped Language Models</a><br>앞쪽 반복의 예측을 빼서 루프 모델의 추론을 훈련 없이 높인다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FastOPD: On-Policy Distillation for Lightweight VLA Deployment | personal_study</title>
+<meta name="description" content="큰 VLA 교사를 한 지점에서만 불러, 작은 SmolVLA를 적은 단계로 빠르게 증류했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>FastOPD: On-Policy Distillation for Lightweight VLA Deployment</h1>
+    <p class="one">큰 VLA 교사를 한 지점에서만 불러, 작은 SmolVLA를 적은 단계로 빠르게 증류했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yoojin Oh,</span> <span class="author">Jeongsol Kim,</span> <span class="author">Yeonwoo Seo,</span> <span class="author">Jangho Park,</span> <span class="author">Seonghyun Jin,</span> <span class="author">Sunwoo Park,</span> <span class="author">Youngmin Kim,</span> <span class="author">Youngjun Jun</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.02832;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>큰 VLA는 성능이 좋지만 느리고, SmolVLA 같은 작은 모델은 빠르지만 성능이 낮다. 학생이 직접 움직인 경로에서 교사에게 배우는 OPD(on-policy distillation) 방식이 있지만, 잡음 제거 단계마다 교사를 불러야 해서 학습이 매우 느리다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>선생님이 학생 풀이의 한 줄만 고쳐 주고, 나머지는 학생이 스스로 앞뒤를 맞춰 가는 방식과 비슷하다. FastOPD는 학생이 만든 경로 위 한 지점에서만 교사를 부른다.</p>
+<p>학생은 한 번에 먼 단계로 건너뛰는 흐름 지도(flow map) 구조를 쓴다. 자기 일관성 목표로 짧게 여러 번 건너뛴 결과와 길게 한 번 건너뛴 결과가 같아지도록 맞추며, 교사의 신호를 큰 건너뛰기까지 퍼뜨린다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1218" height="512" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 기존 OPD는 단계마다 교사를 부르고, FastOPD는 한 지점에서만 부른다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LIBERO에서 π0.5를 교사로 쓰면 2단계로 81.8%를 내며 지연 시간을 78.1% 줄였다. 1단계만 써도 77.3%로 10단계 SmolVLA의 71.6%보다 높았고, 지연 시간은 193 ms에서 50 ms가 되었다. RoboTwin 2.0에서는 1단계 성공률이 35.3%에서 51.2%로 올랐다. 학습도 1,000번 반복당 9.51시간에서 1.43시간으로 줄었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="606" height="958" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> LIBERO에서 단계 수별 성공률 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>논문에 따로 한계 절은 없다. 성능은 여전히 교사보다 낮아, LIBERO에서 π0.5 교사는 97.5였다. 실제 로봇 실험은 접시 옮기기 한 작업으로, 4단계에서 50% 성공률을 냈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.36416/index.html">FineART: Fine-Grained Annotated Robotic Trajectory Dataset and Vision-Language-Action Model for Bimanual Manipulation</a><br>하위 작업 설명을 촘촘히 단 양팔 로봇 데이터와, 이를 배우는 VLA를 공개했다.</li>
+<li><a href="../2610.00317/index.html">DriftOPD: Sequence-Level Reverse-KL Distillation for One-Step VLA Policies</a><br>교사 모델 없이 시범 데이터만으로, 한 번에 행동을 만드는 VLA를 학습했다.</li>
+<li><a href="../2610.05273/index.html">When and What to Prune? Stage-Aware Visual Token Pruning for Efficient VLA</a><br>로봇 모델이 볼 곳을 정한 뒤에 이미지 토큰을 버려, 87.5%를 줄이고도 성공률을 거의 지켰다.</li>
+<li><a href="../2610.12936/index.html">Evo-World: A Lightweight Vision-Language-Action Model with Future Motion Prediction via Optical-Flow Supervision</a><br>미래 이미지 대신 미래 움직임을 잠재 공간에서 예측하도록 작은 VLA를 학습했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

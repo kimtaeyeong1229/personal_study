@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Towards Automated Circuit Discovery for Mechanistic Interpretability | personal_study</title>
+<meta name="description" content="모델에서 특정 행동을 맡은 회로를 찾는 지루한 작업을 자동으로 하게 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Towards Automated Circuit Discovery for Mechanistic Interpretability</h1>
+    <p class="one">모델에서 특정 행동을 맡은 회로를 찾는 지루한 작업을 자동으로 하게 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Arthur Conmy,</span> <span class="author">Augustine N. Mavor-Parker,</span> <span class="author">Aengus Lynch,</span> <span class="author">Stefan Heimersheim,</span> <span class="author">Adrià Garriga-Alonso</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2304.14997;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모델 안에서 어떤 행동을 만드는 부품들의 연결을 회로라고 한다. 지금까지 연구자들은 부품을 하나씩 바꿔 보며 손으로 회로를 찾았다. 모델이 조금만 커져도 연결이 수만 개라 사람이 다 확인하기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 먼저 기존 연구들이 거친 순서를 정리했다. 행동과 채점 방법을 정하고, 모델을 부품과 연결로 된 그래프로 나누고, 필요 없는 연결을 하나씩 지운다. 이 가운데 마지막 단계를 자동화한 것이 ACDC다.</p>
+<p>ACDC는 출력 쪽에서 시작해 거꾸로 올라간다. 연결 하나의 값을 다른 문장에서 나온 값으로 바꿔 보고, 모델의 출력이 거의 달라지지 않으면 그 연결을 지운다. 달라지면 남긴다. 전선을 하나씩 뽑아 보고 불이 꺼지지 않으면 치우는 것과 같다. 끝까지 남은 연결이 회로다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1224" height="675" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 그래프를 만들고 연결을 하나씩 바꿔 보며 지워 가는 ACDC의 과정.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GPT-2 Small이 연도의 크기를 비교하는 회로에서 ACDC는 32,000개 연결 중 68개를 골랐다. 68개는 모두 사람이 이전에 찾은 것이었고, 사람이 찾은 부품 종류 5가지도 전부 되찾았다. 이름을 고르는 IOI 과제에서는 A100 GPU 한 대로 8분이 걸렸다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1218" height="654" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> GPT-2 Small의 전체 연결과, 그 안에서 ACDC가 찾은 IOI 회로(빨간색).</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>정답을 방해하는 쪽으로 움직이는 부품은 자주 놓친다. 연결을 지우는 기준값과 채점 방법에 따라 결과가 크게 달라진다. 정답으로 삼은 회로도 사람이 찾은 것이라 완전하지 않을 수 있다고 저자들은 밝혔다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/activation-patching/index.html">Activation Patching과 Ablation: 인과적 개입으로 회로 찾기</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2301.05217/index.html">Progress measures for grokking via mechanistic interpretability</a><br>갑자기 일반화하는 grokking이 실은 천천히 준비된 결과임을 회로 분석으로 보였다.</li>
+<li><a href="../2303.08112/index.html">Eliciting Latent Predictions from Transformers with the Tuned Lens</a><br>층마다 작은 변환기를 붙여 모델이 중간에 무엇을 예측하는지 더 정확히 읽었다.</li>
+<li><a href="../2309.08600/index.html">Sparse Autoencoders Find Highly Interpretable Features in Language Models</a><br>여러 뜻이 섞인 뉴런 대신 뜻이 하나인 특징을 sparse autoencoder로 찾았다.</li>
+<li><a href="../2309.16042/index.html">Towards Best Practices of Activation Patching in Language Models: Metrics and Methods</a><br>모델 부품의 역할을 찾는 실험이 설정에 따라 다른 답을 낸다는 것을 보였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

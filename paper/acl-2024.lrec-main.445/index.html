@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discriminative Language Model as Semantic Consistency Scorer for Prompt-based Few-Shot Text Classification | personal_study</title>
+<meta name="description" content="ELECTRA로 프롬프트의 의미 일관성을 채점하는 few-shot 분류">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Discriminative Language Model as Semantic Consistency Scorer for Prompt-based Few-Shot Text Classification</h1>
+    <p class="one">ELECTRA로 프롬프트의 의미 일관성을 채점하는 few-shot 분류</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>COLING 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">COLING 2024;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>prompt 기반 미세조정이 잘 되려면 과제와 맞고, 입력과 맞고, 판단 근거가 충분해야 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>토큰이 원래 것인지 바꿔 넣은 것인지 가리도록 학습된 ELECTRA를 쓴다. 정답 라벨을 채운 프롬프트는 틀린 라벨을 채운 것보다 의미가 더 자연스러워야 한다는 생각이다. 프롬프트를 구성 부분으로 나눠 부분마다 일관성 점수를 계산하며, 추가 파라미터는 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="298" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>널리 쓰는 텍스트 분류 과제 10개에서 최신 prompt 기반 few-shot 방법 여러 개를 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2024.lrec-main.1515/index.html">Well Begun Is Half Done: An Implicitly Augmented Generative Framework with Distribution Modification for Hierarchical Text Classification</a><br>희소 클래스의 분포를 보완해 불균형 계층 분류를 돕는 IMAGE</li>
+<li><a href="../acl-2024.lrec-main.359/index.html">Correcting Language Model Bias for Text Classification in True Zero-Shot Learning</a><br>특정 라벨 단어로 쏠리는 편향을 바로잡아 zero-shot 분류를 개선</li>
+<li><a href="../acl-2024.lrec-main.890/index.html">LA-UCL: LLM-Augmented Unsupervised Contrastive Learning Framework for Few-Shot Text Classification</a><br>LLM으로 데이터를 늘리고 대조 학습을 하는 few-shot 분류 LA-UCL</li>
+<li><a href="../acl-2025.acl-long.1473/index.html">Quantized Can Still Be Calibrated: A Unified Framework to Calibration in Quantized Large Language Models</a><br>양자화한 LLM의 확신도 어긋남을 분석하고 soft token으로 복구</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaRA: Layer-wise Representation Analysis for Detecting Data Contamination in RL Post-Training | personal_study</title>
+<meta name="description" content="강화학습으로 훈련한 모델이 시험 문제를 미리 봤는지, 층마다의 내부 반응으로 알아냈다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>LaRA: Layer-wise Representation Analysis for Detecting Data Contamination in RL Post-Training</h1>
+    <p class="one">강화학습으로 훈련한 모델이 시험 문제를 미리 봤는지, 층마다의 내부 반응으로 알아냈다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Minju Gwak,</span> <span class="author">Minseo Kwak,</span> <span class="author">Dongseok Lee,</span> <span class="author">Guijin Son,</span> <span class="author">Alan Ritter,</span> <span class="author">Jaehyung Kim</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>Findings of EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.29888;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>학습 데이터에 시험 문제가 섞이면 점수를 믿을 수 없다. 이를 데이터 오염이라고 한다. 기존 탐지법은 모델이 그 문장에 높은 확률을 주는지를 본다. 하지만 강화학습은 풀이 전체에 보상을 주므로, 단어 확률만으로는 외웠는지 드러나지 않는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>외운 학생은 문제의 핵심 숫자를 지우면 유독 당황한다. LaRA는 이 점을 이용한다. 원래 문제와 뜻이 같은 변형 문제를 만들고, 핵심 정보를 가린 뒤 모델 내부 값이 층마다 어떻게 변하는지 본다.</p>
+<p>세 가지를 잰다. 정보를 지웠을 때 내부 값이 얼마나 크게 움직이는지, 그 움직임이 한 방향으로 쏠리는지, 표현만 바꿨을 때 지나치게 꿈쩍하지 않는지다. 오염된 문제는 크게 흔들리고 한쪽으로 쏠리며, 말만 바꾼 변형에는 굳어 있었다. 이 값들을 층과 지표에 걸쳐 합쳐 점수를 만든다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1394" height="893" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> LaRA의 구조. 변형 문제와 정보 가리기를 이용해 층마다 세 지표를 잰다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LIMR 모델에서 오염 문제를 가려내는 AUC(0.5는 찍기, 1은 완벽)는 0.80으로, 확률을 이용한 PPL의 0.73보다 높았다. 오탐을 5%로 묶었을 때 찾아낸 비율은 0.46 대 0.13이었다. Eurus 모델에서는 LaRA만 쓰면 0.63이었지만, 스스로 점검하게 하는 기존 방법 SC와 합치면 0.73으로 가장 높았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1396" height="692" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 층별 세 지표. 오염된 문제가 깨끗한 문제와 다른 모양을 보인다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>모델 내부 값을 볼 수 있어야 하므로 API로만 쓰는 모델에는 적용할 수 없다. OLMO 모델에서는 AUC가 0.54로 찍기와 큰 차이가 없었다. 학습이 진행된 정도에 따라 점수가 들쭉날쭉하다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2604.24302/index.html">Differentiable Faithfulness Alignment for Cross-Model Circuit Transfer</a><br>작은 모델에서 찾은 회로를 큰 모델에 옮겨, 큰 모델에서 처음부터 찾는 비용을 줄이려 했다.</li>
+<li><a href="../2604.28119/index.html">Do Sparse Autoencoders Capture Concept Manifolds?</a><br>요일이나 나이처럼 이어지는 개념을 SAE가 한 덩어리로 담지 못하고 여러 조각으로 쪼갠다는 것을 보였다.</li>
+<li><a href="../2606.00995/index.html">Subliminal Learning Is Steering Vector Distillation</a><br>숫자만 배운 모델이 선생 모델의 취향까지 물려받는 이유가 내부의 화살표 하나 때문임을 보였다.</li>
+<li><a href="../2606.08236/index.html">Shared Semantics, Divergent Mechanisms: Unsupervised Feature Discovery by Aligning Semantics and Mechanisms</a><br>같은 질문에 나온 여러 답을 뜻과 내부 작동 방식 두 가지로 함께 묶어, 숨은 차이를 찾았다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

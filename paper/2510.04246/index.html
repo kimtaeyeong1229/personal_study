@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContextVLA: Vision-Language-Action Model with Amortized Multi-Frame Context | personal_study</title>
+<meta name="description" content="지난 장면들을 토큰 하나로 압축해, 로봇이 과거를 기억하면서도 빠르게 움직이게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>ContextVLA: Vision-Language-Action Model with Amortized Multi-Frame Context</h1>
+    <p class="one">지난 장면들을 토큰 하나로 압축해, 로봇이 과거를 기억하면서도 빠르게 움직이게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Huiwon Jang,</span> <span class="author">Sihyun Yu,</span> <span class="author">Heeseung Kwon,</span> <span class="author">Dohyeon Kim,</span> <span class="author">Hojin Jeon,</span> <span class="author">Younggyo Seo,</span> <span class="author">Jinwoo Shin</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.04246;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇이 상자를 이미 옮겼는지는 지금 화면만 봐서는 모를 때가 있다. 지난 화면을 함께 보여 주면 되지만, 작은 정책 모델은 여러 장을 주면 오히려 성능이 떨어지곤 했다. 저자들은 시각 언어 모델을 바탕으로 만든 VLA에서는 이런 하락이 없다는 것을 찾았다. 남은 문제는 비용이다. 화면을 8장씩 읽으면 학습도 실행도 느려진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ContextVLA는 지난 회의록을 통째로 들고 다니지 않고 한 줄 메모로 줄인다. 모든 화면을 모델의 앞쪽 두 블록까지만 함께 처리한다. 거기서 지난 화면들의 토큰을 평균 내어 맥락 토큰 하나로 합친다.</p>
+<p>나머지 블록은 이 토큰 하나와 지금 화면의 토큰만 처리하고 행동을 만든다. 새 파라미터를 더하지 않으므로 기존 VLA에 바로 적용된다. 실제로 쓸 때는 지난 화면에서 계산한 값을 저장해 두어 다시 계산하지 않는다. π0, π0-FAST, GR00T N1.5, π0.5에 적용했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="767" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 앞쪽 블록에서 모든 화면을 보고, 지난 화면은 맥락 토큰 하나로 합쳐 나머지 블록에 넘긴다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>화면 한 장만 보던 π0에 적용하자 SIMPLER-WidowX 시뮬레이션 성공률이 41.8%에서 56.2%로 올랐다. 다섯 과제를 연달아 해내는 CALVIN에서는 60.0%에서 70.0%가 됐다. 실제 로봇의 CoverNStack 과제에서는 60%로, 압축 없이 8장을 다 보는 방식의 45%보다도 높았다. 8장을 볼 때 걸리는 시간은 227.2ms에서 96.3ms로 줄었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="544" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 네 시뮬레이션에서 원래 VLA와 ContextVLA를 붙인 경우의 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table4.webp" width="615" height="334" loading="lazy" alt="Table 4"></div>
+    <figcaption><b>Figure 3:</b> 8장을 볼 때의 추론 시간. 압축과 저장을 차례로 더할수록 줄어든다.</figcaption>
+    <div class="src">Table 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>더 긴 과거를 볼 때는 토큰을 둘 이상 쓰는 편이 나을 수 있다고 저자들이 밝혔다. 과제에 맞춰 토큰 수를 정하는 방법은 아직 없다. RoboCasa 전체 평균에서는 57.9%에서 58.8%로 이득이 작아, 모든 과제에서 크게 좋아지는 것은 아니다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.09372/index.html">VLA-Adapter: An Effective Paradigm for Tiny-Scale Vision-Language-Action Model</a><br>작은 언어 모델과 동작 부품 사이의 연결을 잘 설계해 큰 VLA만큼 잘한다.</li>
+<li><a href="../2509.22093/index.html">Action-aware Dynamic Pruning for Efficient Vision-Language-Action Manipulation</a><br>로봇이 크게 움직일 때만 이미지 토큰을 버리고 섬세한 순간에는 다 봐서, 속도를 1.35배까지 높였다.</li>
+<li><a href="../2510.10274/index.html">X-VLA: Soft-Prompted Transformer as Scalable Cross-Embodiment Vision-Language-Action Model</a><br>로봇 종류마다 작은 학습용 토큰을 붙여 서로 다른 자료를 함께 배운다.</li>
+<li><a href="../2510.19429/index.html">NeSyPr: Neurosymbolic Proceduralization For Efficient Embodied Reasoning</a><br>계획 프로그램이 찾은 절차를 작은 언어 모델의 기억에 새겨, 한 번의 추론으로 계획을 세우게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

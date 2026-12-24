@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaliDist: Calibrating Large Language Models via Behavioral Robustness to Distraction | personal_study</title>
+<meta name="description" content="방해 문구에 얼마나 흔들리는지로 LLM 확신도를 낮췄다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>CaliDist: Calibrating Large Language Models via Behavioral Robustness to Distraction</h1>
+    <p class="one">방해 문구에 얼마나 흔들리는지로 LLM 확신도를 낮췄다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Mohammad Anas Jawad,</span> <span class="author">Cornelia Caragea</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.05799;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>기존 보정법은 모델이 상관없거나 헷갈리는 정보에 얼마나 견디는지를 흔히 놓쳤다. 저자들은 진짜 확신은 압박을 받아도 안정적이어야 한다고 본다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>CaliDist는 입력에 의미상 방해가 되는 문구를 넣고 예측과 불확실성이 얼마나 변하는지 잰다. 이 안정성 신호로 원래 확신도를 조절하는 사후 보정법이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="245" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>분류 벤치마크 7개와 LLM 6개에서 강한 기준 방법보다 낫고, 보정 오차(ECE)를 평균 23%에서 7%로 낮췄다. Brier 점수도 더 낮았다. 코드와 데이터도 공개했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.01926/index.html">Mitigating Bias in Locally Constrained Decoding via Tractable Proposals</a><br>제약에 맞는 분포에서 덜 치우치게 뽑는 디코딩 제안</li>
+<li><a href="../2606.02578/index.html">Mitigating Perceptual Judgment Bias in Multimodal LLM-as-a-Judge via Perceptual Perturbation and Reward Modeling</a><br>그럴듯한 글에 속는 멀티모달 심판의 편향을 바로잡았다</li>
+<li><a href="../2606.05885/index.html">When Denser Credit Is Not Enough: Evidence-Calibrated Policy Optimization for Long-Horizon LLM Agent Training</a><br>드문 행운에 점수를 몰아주지 않게 단계별 보상을 보정했다</li>
+<li><a href="../2606.06547/index.html">FAIR-Calib: Frontier-Aware Instability-Reweighted Calibration for Post-Training Quantization of Diffusion Large Language Models</a><br>확산 언어 모델에서 불안정한 위치를 지키는 양자화 FAIR-Calib</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

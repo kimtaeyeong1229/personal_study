@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KV4-RL: Unlocking Faster Asynchronous Rollouts for RLVR with INT4 KV Cache Quantization | personal_study</title>
+<meta name="description" content="강화학습 답 생성의 KV 캐시를 INT4로 줄이되 일부 위치만 INT8로 지켜, 학습 질은 유지하며 생성을 빠르게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>KV4-RL: Unlocking Faster Asynchronous Rollouts for RLVR with INT4 KV Cache Quantization</h1>
+    <p class="one">강화학습 답 생성의 KV 캐시를 INT4로 줄이되 일부 위치만 INT8로 지켜, 학습 질은 유지하며 생성을 빠르게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sihwan Park et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2027</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.14448;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>검증 가능한 보상 강화학습(RLVR)에서는 답 생성이 학습 시간의 큰 부분을 차지한다. 비동기 생성은 길게 늘어지는 소수의 답 때문에 GPU가 노는 시간을 줄이지만, 대신 동시에 처리하는 긴 문맥이 많아져 매 단계 KV 캐시(앞 토큰 정보를 저장한 메모리)를 읽는 부담이 커진다. 저자들은 이를 KV 집중이라 불렀다. KV 캐시를 4비트로 양자화하면 빠르지만, 생성 분포가 학습 모델과 어긋나 학습이 나빠졌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 비동기 생성에서는 가중치 양자화보다 KV 캐시 양자화가 훨씬 큰 속도 이득을 준다는 것을 측정으로 보였다. 그리고 INT4 KV에서 오차가 큰 곳이 어디인지 살폈다.</p>
+<p>KV4-RL은 보정 데이터 없이 KV 캐시를 INT4로 저장하되, 두 곳만 INT8 사본으로 지킨다. 문장 맨 앞의 몇 위치(attention sink)와 가장 최근 위치들이다. 지키는 위치 수는 문맥 길이와 관계없이 정해져 있어, 추가 메모리가 제한된다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1401" height="700" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 1:</b> KV4-RL 구조. INT4 KV 캐시에 앞쪽 위치와 최근 위치만 INT8로 지키는 어텐션 실행.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen3-8B-Base로 GRPO를 400번 반복 학습했을 때, BF16 생성 대비 생성 속도가 누적 1.80배, 전체 학습 반복 속도가 1.27배 빨라졌다. 마지막 50번 반복에서는 생성이 1.97배 빨랐다. 여섯 수학 벤치마크 평균은 52.8로 BF16의 52.4와 비슷했지만, 보호 없는 INT4 KV는 47.8로 떨어졌다. Qwen3-4B-Base에서도 BF16과 0.5점 이내였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="1069" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> BF16, KV8, KV4, KV4-RL 생성으로 학습한 모델의 수학 벤치마크 정확도.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 평가가 두 개의 Qwen3 dense 모델, 수학 추론, 한 가지 비동기 GRPO 구성에 한정된다고 밝혔다. 모델 구조, 어텐션 구조, 스케줄러, 시스템 배치에 따라 효과의 크기는 달라질 수 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.29421/index.html">Rufus-Air: An Open LLM Post-Training Recipe</a><br>공개 재료와 여덟 단계 후학습으로 GLM-4.5-Air를 크게 끌어올린다</li>
+<li><a href="../2610.07706/index.html">WASD: Wasserstein-based Knowledge Distillation for Large Language Models</a><br>토큰 임베딩 거리를 반영한 Wasserstein 기반 증류로, 뜻이 비슷한 토큰을 구분하는 지식 증류를 만들었다.</li>
+<li><a href="../2610.16352/index.html">LoongSage: A Production-Grade, High-Efficiency Agentic RL Framework for Frontier LLMs with Validated Recipes</a><br>에이전트 강화학습을 위한 가벼운 비동기 학습 프레임워크를 만든다</li>
+<li><a href="../2610.22194/index.html">AutoSFT: An Agentic System for Automated Data Research in Supervised Fine-Tuning</a><br>여러 하위 에이전트로 SFT 데이터 연구를 자동화한다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

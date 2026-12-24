@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture-Conditioned Reinforcement Learning Makes Sliding-Window Attention Competitive in Math Reasoning | personal_study</title>
+<meta name="description" content="sliding-window attention 모델의 수학 추론 격차를 RL로 좁혔다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Architecture-Conditioned Reinforcement Learning Makes Sliding-Window Attention Competitive in Math Reasoning</h1>
+    <p class="one">sliding-window attention 모델의 수학 추론 격차를 RL로 좁혔다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">EMNLP 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>self-attention은 문맥 길이의 제곱으로 비용이 늘어 긴 추론에 부담이다. 최근 토큰 창만 보는 SWA로 바꾸면 SFT를 해도 원래 모델보다 성능이 낮았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SWARR은 학습된 모델을 SFT로 SWA 모델로 바꾼 뒤 RL로 적응시킨다. 저자들은 SFT 데이터에 SWA가 다루기 힘든 긴 의존 관계가 있다고 본다. RL은 SWA 제약 아래 스스로 만든 풀이를 최적화해 이에 맞춰 간다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="523" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>수학 추론에서 SWA와 self-attention의 격차가 크게 줄었고, 선형 복잡도의 효율은 유지됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2026.emnlp-main.785/index.html">Spectral DPO: Mitigating Validation Collapse via Heavy-Tailed Regularization</a><br>가중치 spectrum을 규제해 DPO의 성능 붕괴를 늦춘 Spectral DPO</li>
+<li><a href="../acl-2026.emnlp-main.797/index.html">SCRIBE: Learning Reusable Skill Rubrics for Process Reward Models</a><br>추론을 하위 목표로 나눠 재사용 가능한 채점 기준을 만드는 SCRIBE</li>
+<li><a href="../acl-2026.emnlp-main.856/index.html">KernelQuant: Post-Training Quantization via Representation Kernel Preservation</a><br>입력 사이 유사도 구조를 보존하도록 LLM을 양자화하는 KernelQuant</li>
+<li><a href="../acl-2026.emnlp-main.893/index.html">SEAR: Self-Judging Agentic Reward Models</a><br>도구를 쓰는 reward model이 자기 채점을 스스로 비평하며 개선</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

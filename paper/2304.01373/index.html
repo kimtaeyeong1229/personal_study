@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pythia: A Suite for Analyzing Large Language Models Across Training and Scaling | personal_study</title>
+<meta name="description" content="같은 데이터를 같은 순서로 배운 모델 16개로 학습 과정을 들여다보게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Pythia: A Suite for Analyzing Large Language Models Across Training and Scaling</h1>
+    <p class="one">같은 데이터를 같은 순서로 배운 모델 16개로 학습 과정을 들여다보게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Stella Biderman,</span> <span class="author">Hailey Schoelkopf,</span> <span class="author">Quentin Anthony,</span> <span class="author">Herbie Bradley,</span> <span class="author">Kyle O&#x27;Brien,</span> <span class="author">Eric Hallahan,</span> <span class="author">Mohammad Aflah Khan,</span> <span class="author">Shivanshu Purohit</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2304.01373;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델이 학습 중에 어떻게 변하는지, 크기에 따라 무엇이 달라지는지 알려면 조건을 맞춘 비교가 필요하다. 그런데 공개된 모델들은 데이터와 학습 방법이 제각각이고 중간 기록도 없는 경우가 많았다. 그러면 차이가 크기 때문인지 데이터 때문인지 가릴 수 없다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Pythia는 연구용 실험 세트에 가깝다. 70M부터 12B까지 여덟 가지 크기의 모델을 만들되, 모두 같은 글을 같은 순서로 읽혔다. 공개 데이터 Pile을 쓴 것과 중복 문서를 지운 Pile을 쓴 것을 한 벌씩 두어 모두 16개다. 모델마다 중간 저장본 154개를 공개했고, 어느 시점에 어떤 글을 읽었는지도 되살릴 수 있다.</p>
+<p>이 세트로 세 가지를 시험했다. 외운 문장이 학습 순서와 관련 있는지, 데이터에 자주 나온 단어를 언제부터 더 잘 맞히는지, 학습 끝부분에서 남성 대명사를 여성 대명사로 바꾸면 성별 편향이 줄어드는지다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="465" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 1:</b> Pythia 모델들의 크기와 설정. 같은 데이터로 여덟 가지 크기를 학습했다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>외운 문장은 학습 초반이나 후반에 몰리지 않고 고르게 생겼다. 우연한 사건의 횟수를 나타내는 포아송 분포와 잘 맞았다. 단어 빈도와 정답률의 관계는 65,000 단계를 지난 뒤 2.8B 이상 모델에서 뚜렷해졌다. 마지막 7%나 21% 구간의 대명사를 바꾸자 모든 크기에서 편향 점수가 줄었고, 언어 능력은 조금만 떨어졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="734" height="704" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 대명사를 바꿔 학습했을 때의 성별 편향 변화. 낮을수록 고정관념 쪽 문장을 덜 고른다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1401" height="669" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 3:</b> 데이터 속 단어 빈도와 TriviaQA 정답률의 관계. 큰 모델에서 학습 후반에 나타난다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>최고 성능보다 비교하기 쉬운 일관된 설계를 우선한 모델이다. 데이터 중복 제거는 뚜렷한 이득이 없었는데, 이는 다른 논문들의 결과와 어긋난다. 편향 평가 문제는 원래 이런 모델용이 아니어서 저자들이 고쳐서 썼다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2302.13971/index.html">LLaMA: Open and Efficient Foundation Language Models</a><br>공개된 데이터만으로도 작은 모델이 훨씬 큰 GPT-3를 앞설 수 있음을 보였다</li>
+<li><a href="../2305.10429/index.html">DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining</a><br>작은 모델로 데이터를 섞는 비율을 먼저 찾은 뒤 큰 모델 학습에 쓴다</li>
+<li><a href="../2305.13048/index.html">RWKV: Reinventing RNNs for the Transformer Era</a><br>Transformer처럼 학습하고 RNN처럼 가볍게 실행하는 모델을 14B까지 키웠다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

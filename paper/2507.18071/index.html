@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group Sequence Policy Optimization | personal_study</title>
+<meta name="description" content="단어 단위로 보던 강화학습의 보정을 답 전체 단위로 바꿔, 큰 모델의 학습을 안정시켰다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Group Sequence Policy Optimization</h1>
+    <p class="one">단어 단위로 보던 강화학습의 보정을 답 전체 단위로 바꿔, 큰 모델의 학습을 안정시켰다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chujie Zheng,</span> <span class="author">Shixuan Liu,</span> <span class="author">Mingze Li,</span> <span class="author">Xiong-Hui Chen,</span> <span class="author">Bowen Yu,</span> <span class="author">Chang Gao,</span> <span class="author">Kai Dang,</span> <span class="author">Yuqiong Liu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2507.18071;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델 강화학습에 널리 쓰는 GRPO는 큰 모델에서 갑자기 무너져 되돌릴 수 없게 되는 일이 있었다. 특히 일부 전문가 모듈만 골라 쓰는 MoE 모델에서 심했다. 저자들은 원인이 GRPO의 설계에 있다고 봤다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>강화학습은 조금 전의 모델이 쓴 답으로 지금의 모델을 가르친다. 두 모델이 달라졌으므로 그 차이를 확률의 비율로 보정한다. 이 보정은 여러 표본을 평균해야 맞는데, GRPO는 단어 자리마다 표본 하나로 보정한다. 그래서 잡음이 생기고, 답이 길수록 쌓여 학습을 무너뜨린다는 것이 저자들의 설명이다.</p>
+<p>GSPO는 보정을 답 전체에 한 번만 한다. 답 전체의 확률 비율을 구하고 길이에 맞게 조정해, 그 답의 모든 단어에 같은 값을 쓴다. 보상도 답 전체에 하나만 주어지므로 단위가 맞는다. 문장 하나의 점수를 매기면서 글자마다 다른 저울을 쓰지 않는 셈이다. 비율이 너무 벗어난 답은 학습에서 통째로 제외한다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen3-30B-A3B 모델로 실험하자 학습이 끝까지 안정적으로 진행됐다. 같은 계산량에서 수학(AIME 24), 코딩(LiveCodeBench, CodeForces) 성능이 GRPO보다 빠르게 올랐다. GRPO는 전문가 선택을 고정하는 별도 요령이 있어야 MoE 모델에서 제대로 학습됐는데, GSPO는 그것 없이도 됐다. 저자들은 최신 Qwen3 모델 학습에 이 방법을 썼다고 밝혔다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1392" height="912" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 계산량에 따른 학습 보상과 세 시험 성능. GSPO와 GRPO를 비교했다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1394" height="558" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> MoE 모델에서 GRPO는 전문가 선택을 고정하는 요령(Routing Replay)이 없으면 정상으로 수렴하지 못한다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>비교 결과를 표의 숫자가 아니라 학습 곡선 그림으로만 보여 준다. 실험은 개발사인 Qwen 팀이 자사 모델 하나로 했고, 비교 대상도 GRPO뿐이다. 논문에 한계를 따로 정리한 부분은 없다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/reasoning-rl/index.html">추론을 가르치는 RL: Process Reward에서 GRPO 이후까지</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.01937/index.html">RewardBench 2: Advancing Reward Model Evaluation</a><br>새 사람 질문과 오답 세 개를 넣은 어려운 보상 모델 벤치마크를 만들고, 실제 쓰임과의 상관을 쟀다.</li>
+<li><a href="../2507.07981/index.html">Why is Your Language Model a Poor Implicit Reward Model?</a><br>언어 모델 자체를 보상 모델로 쓰면 표면적인 토큰에 더 기대서 일반화가 약해진다는 것을 보였다.</li>
+<li><a href="../2508.21107/index.html">Learning to Generate Unit Test via Adversarial Reinforcement Learning</a><br>테스트 생성 모델과 코드 생성 모델을 서로 겨루게 강화학습해, 정답 테스트 없이 좋은 단위 테스트를 쓰게 했다.</li>
+<li><a href="../2509.21880/index.html">No Prompt Left Behind: Exploiting Zero-Variance Prompts in LLM Reinforcement Learning via Entropy-Guided Advantage Shaping</a><br>모든 답이 다 맞거나 다 틀린 문제도 버리지 않고, 토큰 엔트로피로 조절한 학습 신호를 뽑아냈다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

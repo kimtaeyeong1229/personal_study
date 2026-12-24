@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Language Model is Its Own Critic: Reinforcement Learning with Value Estimation from Actor’s Internal States | personal_study</title>
+<meta name="description" content="모델의 내부 상태를 작은 probe로 읽어 RL의 baseline으로 썼다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Your Language Model is Its Own Critic: Reinforcement Learning with Value Estimation from Actor’s Internal States</h1>
+    <p class="one">모델의 내부 상태를 작은 probe로 읽어 RL의 baseline으로 썼다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yunho Choi,</span> <span class="author">Jongwon Lim,</span> <span class="author">Woojin Ahn,</span> <span class="author">Minjae Oh,</span> <span class="author">Jeonghoon Shim,</span> <span class="author">Yohan Jo</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.07579;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론 RL의 분산을 줄이려면 정확한 baseline과 다양한 문제가 필요하다. GRPO는 같은 문제를 여러 번 풀어 다양성이 줄고, PPO는 큰 critic 때문에 비용이 약 2배가 된다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>POISE는 생성하며 이미 계산된 내부 신호를 가벼운 probe로 읽어 baseline을 예측하고 정책과 함께 학습한다. 편향을 막으려고 다른 생성 결과의 내부 상태로 값을 예측한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="543" height="597" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen3-4B와 OLMo3-7B에서 다른 RL 방법보다 성능이 좋고 안정적이었으며, probe는 LLM 크기의 별도 value model과 맞먹었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.04831/index.html">StoryAlign: Evaluating and Training Reward Models for Story Generation</a><br>이야기 선호를 평가하는 벤치마크와 전용 reward model</li>
+<li><a href="../2605.07105/index.html">Theoretical Limits of Language Model Alignment</a><br>KL 예산 안에서 정렬로 얻을 수 있는 보상의 한계를 구했다</li>
+<li><a href="../2605.07865/index.html">KL for a KL: On-Policy Distillation with Control Variate Baseline</a><br>token별 KL을 baseline으로 빼 on-policy distillation을 안정시켰다</li>
+<li><a href="../2605.09253/index.html">Cornerstones or Stumbling Blocks? Deciphering the Rock Tokens in On-Policy Distillation</a><br>distillation에서 끝까지 loss가 높은 토큰은 성능에 별 쓸모가 없었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

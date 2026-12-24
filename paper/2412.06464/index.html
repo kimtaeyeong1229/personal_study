@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gated Delta Networks: Improving Mamba2 with Delta Rule | personal_study</title>
+<meta name="description" content="통째로 잊기와 골라 고치기를 합쳐 가벼운 모델의 기억력을 높였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Gated Delta Networks: Improving Mamba2 with Delta Rule</h1>
+    <p class="one">통째로 잊기와 골라 고치기를 합쳐 가벼운 모델의 기억력을 높였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Songlin Yang,</span> <span class="author">Jan Kautz,</span> <span class="author">Ali Hatamizadeh</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2412.06464;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>선형 Transformer는 읽은 내용을 고정된 크기의 표에 담아 긴 글도 싸게 처리한다. 하지만 표가 차면 새 내용과 옛 내용이 뒤섞여 정확히 떠올리지 못한다. Mamba2는 모든 기억을 똑같은 비율로 흐리게 하고, DeltaNet은 관련된 기억 하나만 바꿔 쓴다. 둘 다 반쪽짜리 해결이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>칠판에 비유하면 Mamba2는 칠판 전체를 조금씩 지우는 방식이고, DeltaNet은 틀린 줄 하나만 지우고 다시 쓰는 방식이다. 주제가 바뀌면 전체를 빨리 지워야 하고, 값 하나만 바뀌면 그 줄만 고쳐야 한다. Gated DeltaNet은 두 동작을 한 식에 넣는다.</p>
+<p>단어마다 전체를 얼마나 남길지 정하는 게이트와, 해당 항목을 얼마나 새로 쓸지 정하는 세기를 모델이 계산한다. 순서대로 계산하면 느리므로 GPU에서 병렬로 학습하는 알고리즘도 만들었다. 가까운 단어만 보는 attention을 섞은 H1, Mamba2까지 섞은 H2도 시험했다. 모두 1.3B 크기로 1000억 토큰을 학습했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1221" height="752" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> Gated DeltaNet 블록과 두 섞은 모델 H1, H2의 구조.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>상식 문제 평균 정확도는 55.32로 Mamba2의 54.89, DeltaNet의 52.14보다 높았다. 4천 토큰 글에서 숫자를 찾는 시험에서는 92.2로 Mamba2 56.2, DeltaNet 18.6과 차이가 컸다. 글 속 정보를 찾는 과제의 평균은 30.6으로 Transformer++의 37.0보다 낮았지만, 섞은 모델 H2는 40.1로 넘어섰다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1211" height="234" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 긴 글 속에서 암호, 숫자, 문자열을 찾는 시험의 정확도.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1118" height="476" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 3:</b> perplexity와 상식 문제 정확도. 순환 모델과 attention을 섞은 모델을 나눠 비교했다.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>같은 숫자 찾기 시험도 8천 토큰이 되면 29.6으로 떨어진다. 고정된 크기에 담는 한계가 남아 있다. 학습 속도는 Mamba2보다 조금 느리다. 실험은 1.3B 크기까지만 했다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/qwen-next-architecture/index.html">Qwen3.8-Next의 아키텍처 설계: Loss, 효율, 안정성을 한 문제로 풀기</a></li>
+<li><a href="../../2026/linear-attention/index.html">Attention의 비용을 줄이는 두 길: Mamba와 Linear Attention, 그리고 Sparse Attention</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2409.05816/index.html">Improving Pretraining Data Using Perplexity Correlations</a><br>공개 모델 90개의 손실과 점수 상관을 이용해, 직접 학습하지 않고 좋은 사전학습 데이터를 골랐다.</li>
+<li><a href="../2409.07787/index.html">Stable Language Model Pre-training by Reducing Embedding Variability</a><br>임베딩 값의 흩어진 정도로 학습 안정성을 싸게 재고, 주의 행렬을 둘로 쪼개 깊은 모델을 안정시켰다.</li>
+<li><a href="../2412.09871/index.html">Byte Latent Transformer: Patches Scale Better Than Tokens</a><br>토큰 사전 없이, 예측하기 어려운 곳에 계산을 더 쓰는 바이트 모델이다</li>
+<li><a href="../2412.19437/index.html">DeepSeek-V3 Technical Report</a><br>새 설계와 저정밀 학습으로 적은 비용에 최고 수준의 공개 모델을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

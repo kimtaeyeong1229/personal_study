@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settle: Learning When to Stop Reasoning | personal_study</title>
+<meta name="description" content="답이 더 바뀌지 않는 지점을 배워 추론 모델의 토큰을 40% 줄였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Settle: Learning When to Stop Reasoning</h1>
+    <p class="one">답이 더 바뀌지 않는 지점을 배워 추론 모델의 토큰을 40% 줄였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ryan Brown,</span> <span class="author">Zihao Fu,</span> <span class="author">Chris Russell</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.38997;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론 모델은 이미 답을 정해 놓고도 계속 검토하며 글을 이어 쓴다. 토큰이 많을수록 비용과 시간이 든다. 짧은 풀이를 흉내 내도록 학습시키거나 토큰 한도를 낮추면 길이는 줄지만 정확도가 떨어지기 쉽다. 저자들은 언제 멈춰도 되는지를 모델이 직접 배우게 하고자 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>먼저 완성된 풀이를 중간중간 끊고, 그 지점에서 답을 물어본다. 처음 맞는 답이 나온 곳에서 멈추면 안 된다. 그 답이 나중에 바뀔 수 있기 때문이다. Settle은 이후 모든 지점에서 같은 답이 나오는 구간을 찾아 그곳부터를 멈춤, 그 앞을 계속으로 표시한다.</p>
+<p>학습은 모델이 원래 가진 추론 종료 토큰의 확률만 이 표시에 맞게 조정한다. 다른 토큰의 예측은 원래 모델과 가깝게 유지하도록 제약을 건다. 그래서 추론할 때 따로 검사하는 장치 없이 평소처럼 디코딩하면 된다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1218" height="909" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 답 읽기에서 멈춤 표시를 만드는 과정. 처음 맞은 답이 아니라 이후 바뀌지 않는 구간부터 멈춤으로 표시한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen3-4B와 MATH-500에서 Settle은 토큰을 원래 모델보다 39.9% 줄였고 정확도는 0.50점 떨어졌다. 같은 풀이를 안정된 답에서 잘라 SFT한 방법보다 거의 같은 토큰 수에서 6.16점 높았다. 토큰 한도를 4,096으로 낮춘 원래 모델보다는 토큰을 6.8% 덜 쓰면서 7.03점 높았다. 별도의 MATH 500문제에서도 토큰을 42.7% 줄였고, H100 한 장에서 응답 지연의 중앙값은 13.25초에서 7.66초로 줄었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1218" height="864" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 정확도와 토큰 수 비교. Settle이 모방 학습보다 높고 다른 멈춤 방법들의 경계를 넓힌다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>주로 수학 추론에서 실험했다. 다른 벤치마크에서는 결과가 섞여, AMC23은 정확도가 93.4에서 90.8로, Minerva는 48.2에서 44.5로 떨어졌다. 멈춤 가중치를 더 많은 과제에서 검증해야 한다고 저자들이 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.34327/index.html">Knowing When Thinking Is Not Enough: Teaching Small Reasoning Models to Reason Beyond Their Parametric Knowledge</a><br>작은 모델이 스스로 모르는 부분을 알아채고, 꼭 필요할 때만 큰 모델에게 물어보게 했다.</li>
+<li><a href="../2609.34712/index.html">RSI-Router: Evolving Subtask-Level LLM Routing and Skills for Cost-Efficient Agents</a><br>작업을 하위 단계로 나눠 쉬운 단계는 작은 모델에게 맡기고, 실패에서 배운 요령을 계속 쌓았다.</li>
+<li><a href="../2610.02762/index.html">Dynamic LLM Routers are Often Misguided</a><br>상용 LLM 라우터 여섯 개가 두 모델을 무작위로 고르는 방식보다 못함을 보였다.</li>
+<li><a href="../2610.07803/index.html">ThinkFuse: Trajectory-Aware Test-Time Fusion for Small Reasoning Models</a><br>작은 추론 모델이 흔들리는 순간에만 다른 모델의 풀이를 끼워 넣어 정답률을 높였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

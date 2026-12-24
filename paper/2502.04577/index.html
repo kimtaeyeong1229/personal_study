@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Position-aware Automatic Circuit Discovery | personal_study</title>
+<meta name="description" content="같은 부품도 문장 속 위치마다 다르게 쓰인다는 점을 반영해, 더 작고 정확한 회로를 찾았다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Position-aware Automatic Circuit Discovery</h1>
+    <p class="one">같은 부품도 문장 속 위치마다 다르게 쓰인다는 점을 반영해, 더 작고 정확한 회로를 찾았다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Tal Haklay,</span> <span class="author">Hadas Orgad,</span> <span class="author">David Bau,</span> <span class="author">Aaron Mueller,</span> <span class="author">Yonatan Belinkov</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.04577;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델의 회로는 특정 과제를 푸는 데 필요한 부품과 연결만 추린 지도다. 자동으로 회로를 찾는 기존 방법은 어떤 부품이 중요하면 문장의 모든 위치에서 중요하다고 본다. 하지만 실제로는 &quot;연도&quot; 자리에서만 일하는 부품도 있다. 위치를 무시하면 필요 없는 연결이 들어가고, 위치별 효과가 서로 상쇄되어 중요한 연결이 빠지기도 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>한 직원이 오전에는 핵심 업무를, 오후에는 전혀 다른 일을 한다면 시간대별로 따로 평가해야 한다. PEAP는 연결의 중요도를 단어 위치마다 따로 계산한다. 어텐션 헤드가 앞 위치의 정보를 뒤로 옮기는, 위치를 건너가는 연결도 계산에 넣었다. 기울기로 근사하므로 연결을 하나씩 끊어 보지 않아도 된다.</p>
+<p>문장마다 길이가 다르면 &quot;다섯 번째 단어&quot;의 뜻이 달라진다. 그래서 &quot;주어&quot;, &quot;시작 연도&quot;처럼 의미가 같은 구간에 이름표를 붙이는 스키마를 도입했다. 스키마는 사람이 만들 수도 있고, Claude 3.5 Sonnet 같은 LLM이 자동으로 만들고 적용할 수도 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1395" height="708" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 위치를 구분할 때와 합칠 때의 차이. 노란 연결은 위치 1에서 가장 중요하지만 합치면 달라 보인다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GPT-2 small로 연도 크기 비교 과제를 실험했을 때, 위치를 구분한 회로는 훨씬 적은 연결로 비슷한 충실도(회로만으로 원래 모델의 답을 재현하는 정도)에 이르렀다. 저자들은 연결 수가 자릿수 단위로 적다고 표현했다. 누구를 가리키는지 맞히는 IOI와 성별 편향을 보는 Winobias에서도 같은 경향이었다. LLM이 만든 스키마는 사람이 만든 것과 비슷했고, Llama-3-8B의 IOI에서는 조금 더 나았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig6.webp" width="1400" height="402" loading="lazy" alt="Figure 6"></div>
+    <figcaption><b>Figure 2:</b> 회로 크기에 따른 충실도. 위치를 구분한 회로가 훨씬 작은 크기에서 높아진다.</figcaption>
+    <div class="src">Figure 6, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>과제마다 구간을 나눠야 하고, 어떤 스키마가 좋은지 미리 알려 주는 기준은 아직 없다고 저자들이 밝혔다. 짧고 틀이 정해진 과제 세 가지에서 GPT-2 small과 Llama-3-8B로 확인한 결과다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2501.16496/index.html">Open Problems in Mechanistic Interpretability</a><br>모델 속을 뜯어보는 연구에서 아직 못 푼 문제들을 한곳에 정리했다.</li>
+<li><a href="../2501.17148/index.html">AxBench: Steering LLMs? Even Simple Baselines Outperform Sparse Autoencoders</a><br>모델 조종법을 한 시험대에 올리니 프롬프트가 SAE보다 나았다.</li>
+<li><a href="../2503.06287/index.html">Your Large Vision-Language Model Only Needs A Few Attention Heads For Visual Grounding</a><br>이미지와 글을 함께 다루는 모델에서 어텐션 헤드 세 개만으로 말로 가리킨 물체의 위치를 찾았다.</li>
+<li><a href="../2503.09532/index.html">SAEBench: A Comprehensive Benchmark for Sparse Autoencoders in Language Model Interpretability</a><br>SAE를 여덟 가지 시험으로 재 보니 복원 점수만으로는 쓸모를 알 수 없었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DR Tulu 2: Scaling Simulated Environments for Deep Research Agents | personal_study</title>
+<meta name="description" content="문서 모음에서 질문, 정답 확인기, 모의 검색 환경을 자동으로 만들어 딥리서치 에이전트를 싸고 빠르게 강화학습했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>DR Tulu 2: Scaling Simulated Environments for Deep Research Agents</h1>
+    <p class="one">문서 모음에서 질문, 정답 확인기, 모의 검색 환경을 자동으로 만들어 딥리서치 에이전트를 싸고 빠르게 강화학습했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zijian Chen,</span> <span class="author">Gonçalo Faria,</span> <span class="author">Jingming Zhuo,</span> <span class="author">Rulin Shao,</span> <span class="author">Shashank Gupta,</span> <span class="author">Dongfu Jiang,</span> <span class="author">Luke Zettlemoyer,</span> <span class="author">Pang Wei Koh</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2612.02821;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>딥리서치 에이전트는 수백 번 검색하며 답을 찾는다. 이를 강화학습하려면 매번 실제 웹 검색 API를 불러야 해서 느리고 비싸며, 요청 제한에도 걸린다. 또 인물이나 사물 이름을 묻는 웹 질문 말고 금융이나 과학처럼 다양한 실제 연구형 과제를 만들기도 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DR-Anything은 코딩 에이전트의 환경 자동 구축에서 착안했다. 문서 모음과 100개 정도의 예시 문제를 주면, 딥리서치 에이전트가 그 문서에 근거한 학습 질문과 정답 확인기를 만든다. 그리고 에이전트가 검색할 법한 웹 페이지를 모아 로컬 검색 코퍼스를 넓힌다. 학습 중 검색은 이 로컬 환경에서만 한다.</p>
+<p>이렇게 일반 웹 검색, 금융 공시 조사, 과학 문헌 종합 세 환경을 만들었다. Qwen3.5-4B에서 시작해 교사 모델 증류 없이 강화학습만으로 DR-Tulu2-4B를 학습했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="955" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> DR-Anything이 자료에서 문제와 검색 환경을 만드는 과정. 과학 분야를 예로 들었다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>로컬 검색으로 답 생성 한 번의 검색 대기 시간이 233배 줄었고, 검색 비용은 260배 쌌다. 모의 환경에서 학습한 모델은 실제 웹으로 학습한 모델과 성능 차이가 없었다. DR-Tulu2-4B는 열 개 딥리서치 벤치마크 평균 49.3으로, 가장 강한 기존 공개 에이전트의 39.6보다 높았고 10개 중 9개에서 공개 에이전트 최고였다. 약 100배 큰 Qwen3.5-397B와는 0.9점 차이였다. BrowseComp에서는 44.6%였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="970" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 실제 웹에서 평가한 정확도. 숫자는 모두 %다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>모의 환경은 주어진 문서 모음과 에이전트가 모은 페이지 범위 안에서만 검색할 수 있다. 저자들은 학습 때만 쓰는 검색 환경을 어떻게 설계하느냐가 에이전트의 행동을 좌우한다며, 이를 앞으로의 과제로 꼽았다. 논문에 따로 정리된 한계 절은 없다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.21020/index.html">SWE-OPD: On-Policy Distillation for Agentic Coding</a><br>실행 가능한 저장소에서 on-policy 증류로 코딩 에이전트 능력을 옮긴다</li>
+<li><a href="../2611.30325/index.html">Verifiable On-Policy Distillation</a><br>정답 확인기의 드문 신호를 교사의 암묵 보상 방향으로 옮겨, 모든 토큰에 닿는 촘촘한 지도로 바꿨다.</li>
+<li><a href="../2612.10296/index.html">Strong Post-Training from Permissive, Reasoning-Dominant, Web-Scale Pretraining</a><br>사전학습에 추론 데이터를 미리 섞으면 허용 데이터 모델도 후학습이 잘 된다</li>
+<li><a href="../2612.25436/index.html">Hindsight Process Reward Modeling for Reinforcement Learning of Multi-turn LLM Agents</a><br>전체 궤적을 보고 단 단계 보상 라벨을, 한 번의 계산으로 그대로 읽도록 만든 과정 보상 모델 HPRM을 제안했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

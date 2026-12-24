@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An Agentic Framework for Proactive Robots with Procedural Assistance Memory | personal_study</title>
+<meta name="description" content="사용자의 습관을 매일 기억해, 부탁하기 전에 알맞은 도움을 주는 로봇을 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>An Agentic Framework for Proactive Robots with Procedural Assistance Memory</h1>
+    <p class="one">사용자의 습관을 매일 기억해, 부탁하기 전에 알맞은 도움을 주는 로봇을 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Dohyun Lee et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CoRL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.21211;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>아침에 그릇을 들고 온 사람에게 무엇을 가져다줘야 할까. 시리얼일 수도, 요구르트일 수도 있다. 상식만으로 짐작하면 원하지 않는 도움을 주기 쉽다. 하지만 사람의 일상은 되풀이되므로, 습관을 배우면 헷갈림이 줄어든다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>단골손님의 습관을 수첩에 적어 두는 가게 주인과 같다. 이 로봇의 수첩을 PAM이라고 부른다. 수첩은 &quot;앉는다, 먹는다, 노트북을 쓴다&quot; 같은 활동 단계와, 단계마다 &quot;이런 행동이 보이면 이것을 해 준다&quot;는 규칙, 다음 단계로 넘어가는 신호로 짜여 있다.</p>
+<p>이미지 언어 모델 Qwen3.5-27B가 1초에 한 번 화면과 수첩을 보고 지금 도울지, 무엇을 할지 정한다. 실제 동작은 로봇 모델 π0.5가 한다. 하루가 끝나면 그날의 영상을 돌아보며 수첩을 고친다. 모델을 다시 학습하지는 않는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1222" height="536" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 전체 구조. 낮에는 수첩을 보고 도우며, 하루 끝에 수첩을 고친다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>5일 동안 책상에서 하는 여섯 가지 도움을 시험했다. 수첩이 있는 로봇은 날이 갈수록 좋아져 가장 높은 정확도를 냈다. 도움을 시작하기까지 걸리는 시간도 첫날 약 5초에서 5일째 약 1초로 줄었다. 과제를 나눠 맡긴 덕분에 실행도 나아졌다. 시리얼을 건네는 일은 10번 중 9번 성공해, π0.5 하나로 모두 하게 했을 때의 7번보다 많았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1218" height="680" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 2:</b> 5일 동안 도움 예측이 나아지는 모습.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>사용자가 물건을 잠깐 만지기만 해도 돕겠다고 나설 때가 있다. 애매할 때 되묻는 기능은 없다. 한 명의 사용자가 같은 일과를 되풀이한 자료로 시험했고, 새로운 물건이나 사용자는 다루지 않았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.19495/index.html">Robota-Embed: Unified VLA Embeddings for Robot In-Context Learning and Evolution</a><br>로봇의 지난 경험에서 지금 상황에 맞는 장면을 찾아 주는 검색기를 만들었다.</li>
+<li><a href="../2610.20750/index.html">Causal Analysis of Robot Foundation Models Enables Efficiency Gains</a><br>VLA에서 행동 생성을 좌우하는 좁은 층 구간을 찾아 계산량을 33% 줄였다.</li>
+<li><a href="../2611.03815/index.html">AIRoA-0: Long-Horizon, Precise, Cross-Embodiment Manipulation from Handheld Data</a><br>로봇 없이 손에 드는 그리퍼로 모은 16,151시간 시연만으로 양팔 조작 시스템을 학습했다.</li>
+<li><a href="../2611.04166/index.html">Say the Same, Act Differently: Diagnosing and Steering Text-Action Divergence in Reasoning VLAs</a><br>추론형 VLA에서 설명 문장은 그대로 두고 행동만 바꾸는 영상 공격이 가능함을 보였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FastDriveVLA: Efficient End-to-End Driving via Plug-and-Play Reconstruction-based Token Pruning | personal_study</title>
+<meta name="description" content="운전에 필요한 전경 조각만 남기고 이미지 토큰을 버려, 자율주행 모델의 계산을 크게 줄였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>FastDriveVLA: Efficient End-to-End Driving via Plug-and-Play Reconstruction-based Token Pruning</h1>
+    <p class="one">운전에 필요한 전경 조각만 남기고 이미지 토큰을 버려, 자율주행 모델의 계산을 크게 줄였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jiajun Cao,</span> <span class="author">Qizhe Zhang,</span> <span class="author">Peidong Jia,</span> <span class="author">Xuhui Zhao,</span> <span class="author">Bo Lan,</span> <span class="author">Xiaoan Zhang,</span> <span class="author">Zhuo Li,</span> <span class="author">Xiaobao Wei</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2507.23318;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>자율주행용 VLA 모델은 카메라 이미지를 수천 개의 조각(토큰)으로 나눠 읽어서 계산이 많다. 이미지 토큰을 줄이는 기존 방법은 질문 글과 관련 있는 조각을 남기거나, 서로 비슷한 조각을 지운다. 그런데 운전에서는 질문 글이 늘 짧고 비슷해 단서가 되지 못한다. 비슷한 조각을 지우는 방식도 차선이나 보행자처럼 중요한 부분을 놓칠 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>사람은 운전할 때 하늘이나 건물보다 차, 사람, 차선을 본다. FastDriveVLA는 이 전경에 해당하는 토큰을 골라 남긴다. 고르는 일은 ReconPruner라는 작은 모듈이 한다.</p>
+<p>이 모듈은 그림 맞추기로 배운다. 점수가 높은 토큰만으로 전경을 다시 그리게 하면, 전경 정보가 있는 토큰에 높은 점수를 주게 된다. 모든 토큰에 높은 점수를 주는 꼼수를 막으려고, 점수가 낮은 토큰으로는 배경을 그리게 하는 반대 과제를 함께 준다. 이를 위해 nuScenes 이미지에 전경을 표시한 데이터 nuScenes-FG(이미지 241K쌍)를 만들었다. 한번 배우면 같은 이미지 인코더를 쓰는 다른 모델에 다시 학습하지 않고 붙일 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="1101" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> 학습 때는 전경과 배경을 나눠 다시 그리게 해 중요한 토큰을 배우고, 쓸 때는 점수 높은 토큰만 남긴다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>nuScenes 주행 계획 시험에서 토큰을 25%, 50%, 75% 버린 세 경우 모두 비교 방법보다 전반적으로 좋았다. 절반을 버려도 경로 오차(L2) 성능의 99.1%, 충돌률 성능의 97.3%를 유지했다. 비교 방법 중 가장 좋은 VisPruner는 98.7%와 89.0%였다. 토큰을 3,249개에서 812개로 줄이면 계산량이 약 7.5배 줄고, 입력을 읽는 시간은 3.7배, 답을 만드는 시간은 1.3배 빨라졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="815" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 토큰을 줄인 비율별 경로 오차, 충돌률, 경계 침범률. Rel.은 토큰을 줄이지 않은 모델 대비 유지한 성능이다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>정해진 기록 위에서 경로만 예측하는 개방형 평가라, 실제로 차를 몰 때의 안전을 보여 주지는 않는다. 충돌률과 경계 침범률은 값 자체가 작아 우연에 흔들린다고 저자들이 설명했다. 75%를 버리면 충돌률 성능은 83.0%까지 떨어져, 저자들은 50%를 권했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.13725/index.html">CEED-VLA: Consistency Vision-Language-Action Model with Early-Exit Decoding</a><br>한꺼번에 동작을 추측하도록 학습시키고, 덜 끝나도 일찍 멈춘다.</li>
+<li><a href="../2507.14049/index.html">EdgeVLA: Efficient Vision-Language-Action Models</a><br>동작을 한 번에 예측하는 작은 VLA로 계산 시간과 메모리를 크게 줄였다.</li>
+<li><a href="../2509.04996/index.html">FLOWER: Democratizing Generalist Robot Policies with Efficient Vision-Language-Action Flow Policies</a><br>언어 모델의 뒤쪽 층을 잘라 내고 그 자리를 동작 부품에 준 작은 VLA다.</li>
+<li><a href="../2509.09372/index.html">VLA-Adapter: An Effective Paradigm for Tiny-Scale Vision-Language-Action Model</a><br>작은 언어 모델과 동작 부품 사이의 연결을 잘 설계해 큰 VLA만큼 잘한다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

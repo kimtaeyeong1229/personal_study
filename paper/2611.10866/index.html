@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Surprising Effectiveness of Deleting Weights in LLM Post-Training | personal_study</title>
+<meta name="description" content="가중치 0.05% 미만을 0으로 만드는 것만으로 전체 미세조정을 따라잡는다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>The Surprising Effectiveness of Deleting Weights in LLM Post-Training</h1>
+    <p class="one">가중치 0.05% 미만을 0으로 만드는 것만으로 전체 미세조정을 따라잡는다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jack Lu,</span> <span class="author">Zhenbang Yang,</span> <span class="author">Mike Lasby,</span> <span class="author">Tejas Pote,</span> <span class="author">Yani Ioannou,</span> <span class="author">Mengye Ren</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.10866;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>후학습은 보통 모든 가중치를 고치거나(full fine-tuning, FFT), LoRA처럼 작은 갱신을 더한다. 그런데 새 능력을 얻으려면 사전학습 모델을 얼마나 적게 바꿔도 되는지는 분명하지 않았다. 이 논문은 새 값을 쓰지 않고 일부 가중치를 지우기만 해도 충분한지 묻는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Deletion Tuning은 Transformer 블록의 gate projection 가중치마다 남길지 지울지를 정하는 이진 mask만 학습한다. 원래 가중치는 그대로 두고, 가중치마다 학습 가능한 logit 하나를 붙여 mask를 정한다. 배포할 때는 각 가중치가 원래 값이거나 0이므로, 학습된 mask 자체가 adapter 전부다. 초기값은 가지치기 기법 Wanda로 정한다.</p>
+<p>GRPO 기반 강화학습, 일반 SFT, on-policy 증류(SDFT) 세 방식에서 0.5B~30B 백본 여덟 개로 FFT, LoRA, 무작위 희소 미세조정(MTH)과 비교한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="614" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 사전학습 가중치는 고정하고 지울 위치만 mask로 학습하는 Deletion Tuning</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>가장 큰 모델에서는 FFT와 맞먹었다. Qwen3-30B-A3B에서 정확도는 58.54로 FFT(58.43)와 같은 수준이었고, adapter 크기는 29.6MB로 FFT 체크포인트(116471MB)보다 수천 배 작았다. Llama8B GSM8K에서도 83.55 대 83.24였다. 다만 가장 작은 Llama 1B에서는 54.44로 FFT(60.50)에 못 미쳤다. 이전 과제 정확도는 거의 기본 모델 수준을 지켰지만 FFT, LoRA, MTH는 최대 5.4 포인트를 잃었다. 학습된 가중치 변화의 기하 구조도 LoRA나 MTH보다 FFT에 더 가까웠다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1401" height="494" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 7B~30B 모델에서 FFT와 Deletion Tuning의 정확도 및 adapter 크기</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>가중치마다 logit 하나를 두므로 훈련 메모리는 FFT보다 적지만 LoRA보다 많다. 저자들은 연속 학습(continual learning)에 대한 직접 시험은 이후 과제로 남긴다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.33512/index.html">Eat Your Precision: Precision Objective Mitigates Reward Hacking in Rubric-based RL</a><br>채점 기준 강화학습에 정밀도 목표를 더해, 답이 장황해지고 틀린 내용이 늘어나는 보상 해킹을 줄였다.</li>
+<li><a href="../2611.09828/index.html">Designing Effective Monitor-Based Interventions for Mitigating Reward Hacking During RL</a><br>보상 해킹 감시자를 RL에 어떻게 붙여야 효과가 있는지 실험으로 정리한다</li>
+<li><a href="../2611.13560/index.html">Are Dense Rewards Worth Their Tokens in GRPO?</a><br>계산량을 맞추면 dense reward는 GRPO보다 못하다</li>
+<li><a href="../2611.15404/index.html">Is the Importance Ratio Necessary for Stable Reinforcement Learning in LLMs?</a><br>importance ratio 없이 likelihood로 걸러도 RL이 안정적이다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

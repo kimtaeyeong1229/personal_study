@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does VLA Even Know the Basics? Limitations in Commonsense and World Knowledge of VLA Models | personal_study</title>
+<meta name="description" content="VLA 모델이 상식을 얼마나 간직하는지 행동으로 묻는 Act2Answer">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Does VLA Even Know the Basics? Limitations in Commonsense and World Knowledge of VLA Models</h1>
+    <p class="one">VLA 모델이 상식을 얼마나 간직하는지 행동으로 묻는 Act2Answer</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">EMNLP 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>VLA 모델은 VLM을 로봇 데이터로 미세조정해 만드는데, 그 뒤에 지식이 얼마나 남는지 불분명하다. 실패해도 지식이 없어서인지 조작이 서툴러서인지 구별하기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>질문 하나를 탁자 위의 짧은 상황으로 바꿔, 물체를 한 번 놓는 동작으로 답을 고르게 해 조작 요인을 줄였다. VLA 9개와 VLM 9개를 비교하고, 층별 probing으로 답과 관련된 신호가 어디에 있는지 살폈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="687" height="1062" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>VLA는 단순 개념에서는 괜찮았지만 의미가 풍부한 범주에서는 원본 VLM보다 격차가 컸다. VQA를 함께 학습하면 지식이 더 잘 남았고, 신호는 중간 층에서 가장 강하다가 위층에서 약해졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2612.23092/index.html">BitVLA on an Edge FPGA: Ternary Vision-Language-Action Inference End to End</a><br>가중치가 세 값뿐인 로봇 모델을 300달러짜리 소형 칩 보드에서 처음부터 끝까지 돌렸다.</li>
+<li><a href="../2612.23995/index.html">STAR: Stratified Invariance and Action Refinement Empower Tiny Policies to Rival Billion-Parameter VLAs</a><br>파라미터 59만개짜리 작은 로봇 모델이 수십억 개짜리 모델만큼 화면 변화에 버티게 했다.</li>
+<li><a href="../cvf-2026-Xu_MoEActok_A_MoE-based_Action_Tokenizer_for_Vision-Language/index.html">MoEActok: A MoE-based Action Tokenizer for Vision-Language-Action Models</a><br>기술별 전문가를 둔 action tokenizer로 VLA 성능을 높였다</li>
+<li><a href="../eccv-2026-4634/index.html">Towards More Efficient Decoding for Autoregressive Vision-language-action Models</a><br>한 번에 여러 행동 토큰을 맞히도록 가르쳐 VLA를 4배 넘게 가속</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token-World: World Modeling in Vision-Language Model Token Space for Robot Manipulation | personal_study</title>
+<meta name="description" content="로봇 모델이 연습할 가상 세계를 그림이 아니라 모델이 읽는 숫자 토큰으로 직접 예측했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Token-World: World Modeling in Vision-Language Model Token Space for Robot Manipulation</h1>
+    <p class="one">로봇 모델이 연습할 가상 세계를 그림이 아니라 모델이 읽는 숫자 토큰으로 직접 예측했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chuyao Fu,</span> <span class="author">Xiaowei Chi,</span> <span class="author">Yuhan Rui,</span> <span class="author">Yu-kai Wang,</span> <span class="author">Zezhong Qian,</span> <span class="author">Xiaojie Zhang,</span> <span class="author">Yunfan Lou,</span> <span class="author">Kevin Zhang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.00575;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇 모델을 가상 세계에서 평가하려면 보통 미래 화면을 그리고, 로봇 모델이 그 그림을 다시 읽어야 한다. 사람 눈에 보이는 세세한 부분까지 그리느라 느리고, 그림을 거치며 필요한 정보가 흐려질 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>번역가 둘이 대화하면서 매번 종이에 적었다가 다시 읽는 대신, 머릿속 표현을 바로 주고받는 셈이다. Token-World는 이미지 언어 모델 Qwen3-VL이 화면을 읽은 결과인 토큰을 다룬다. 이 토큰은 숫자가 너무 많아, 먼저 작은 크기로 압축한다.</p>
+<p>그다음 로봇 동작이 주어졌을 때 압축한 토큰이 어떻게 변할지 차례로 예측한다. 로봇 모델에 줄 때만 원래 크기로 되돌린다. 그림은 사람이 결과를 확인할 때만 따로 그린다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="677" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> Token-World의 구조. 토큰을 압축하고 그 안에서 앞일을 예측한다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>가상 세계에서 잰 성공률과 기준 성공률의 상관이 0.794로, 비교 방법 Ctrl-World의 0.583보다 높았다. 1에 가까울수록 가상 시험 결과를 믿을 수 있다. 한 단계 계산에는 0.359초가 걸려 Ctrl-World보다 5.3배 빨랐다. 예측을 길게 이어 갈 때도 오차가 더 천천히 쌓였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig6.webp" width="1401" height="555" loading="lazy" alt="Figure 6"></div>
+    <figcaption><b>Figure 2:</b> 가상 성공률과 기준 성공률의 상관, 그리고 계산 시간의 비교.</figcaption>
+    <div class="src">Figure 6, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>조작 과제만 다뤘고, 같은 이미지 언어 모델을 바탕으로 한 로봇 모델에서만 확인했다. 어떤 표현이 가상 세계를 만들기에 좋은지는 아직 체계적으로 밝히지 못했다고 저자들이 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.25558/index.html">HABILIS Brain 0: Geometry-Change Supervision for Vision-Language-Action and Residual Flow Recovery</a><br>지금 모습이 아니라 잠시 뒤 공간이 어떻게 달라질지를 맞히게 해서 로봇 모델을 가르쳤다.</li>
+<li><a href="../2609.37165/index.html">Disentangling Spurious Correlations in Vision-Language-Action Models via Predicting Domain-Invariant Latent Lookahead</a><br>로봇이 배경이나 카메라 각도 같은 겉모습에 기대지 않도록, 겉모습을 뺀 미래를 맞히게 했다.</li>
+<li><a href="../2610.10846/index.html">Cross-Embodiment Robot Foundation World Models with Latent Actions</a><br>여러 로봇이 공유하는 잠재 행동 공간에서 학습한 세계 모델이 새 로봇에 더 잘 적응함을 보였다.</li>
+<li><a href="../2610.11248/index.html">SimVLA: Zero-Shot Sim-to-Real VLA Learning for Mobile Manipulation</a><br>실제 시범 없이 시뮬레이션 자료만으로 가르친 이동 로봇이 진짜 부엌에서 일하게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

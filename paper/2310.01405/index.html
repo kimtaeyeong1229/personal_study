@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Representation Engineering: A Top-Down Approach to AI Transparency | personal_study</title>
+<meta name="description" content="뉴런이 아니라 전체 내부 상태에서 정직함 같은 개념을 읽고 조절했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Representation Engineering: A Top-Down Approach to AI Transparency</h1>
+    <p class="one">뉴런이 아니라 전체 내부 상태에서 정직함 같은 개념을 읽고 조절했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Andy Zou,</span> <span class="author">Long Phan,</span> <span class="author">Sarah Chen,</span> <span class="author">James Campbell,</span> <span class="author">Phillip Guo,</span> <span class="author">Richard Ren,</span> <span class="author">Alexander Pan,</span> <span class="author">Xuwang Yin</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2310.01405;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모델이 왜 그런 답을 하는지 알려고 뉴런이나 작은 회로부터 뜯어보는 연구가 많다. 하지만 정직함이나 권력 추구처럼 큰 개념은 이렇게 아래에서부터 쌓아 올려 이해하기 어렵다. 저자들은 반대로 위에서 내려다보는 방법을 제안했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>이들은 이 접근을 representation engineering(RepE)이라 부른다. 뇌 과학에서 뉴런 하나보다 뇌 전체의 활동 무늬를 보는 관점에서 빌려 왔다. 읽는 방법은 이렇다. 정직하게 말하라는 지시와 거짓으로 말하라는 지시를 짝지어 넣고, 두 경우의 내부 값이 어느 방향으로 달라지는지 찾는다. 그 방향이 정직함을 나타낸다.</p>
+<p>방향을 찾으면 두 가지를 할 수 있다. 새 문장에서 내부 값이 그 방향으로 얼마나 가 있는지 재서 거짓말을 감시한다. 또 그 방향의 값을 더하거나 빼서 행동을 바꾼다. 매번 더하는 계산을 줄이려고 작은 부품만 재학습하는 LoRRA도 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1218" height="875" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 1:</b> 정직함이라는 개념의 방향을 찾는 과정. 짝지은 지시를 넣고 내부 값의 차이를 모은다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>흔한 오해를 묻는 TruthfulQA에서 LLaMA-2-Chat 70B의 보통 채점 정확도는 29.9%였다. 같은 모델의 내부 값을 읽어 고르면 69.8%까지 올랐다. 모델이 겉으로 틀린 답을 해도 속에는 맞는 정보가 있을 수 있다는 뜻이다. 권력 추구를 줄이는 쪽으로 조절하면 게임 시험 MACHIAVELLI의 권력 점수도 내려갔다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1221" height="436" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> TruthfulQA에서 보통 채점과 내부 값을 읽는 방법의 정확도 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 이 연구가 첫 단계이며, 내부 값의 방향만 주로 봤다고 적었다. 시간에 따른 변화나 더 복잡한 모양은 앞으로의 과제로 남겼다. 행동 조절의 효과는 과제와 모델에 따라 크기가 달랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2309.08600/index.html">Sparse Autoencoders Find Highly Interpretable Features in Language Models</a><br>여러 뜻이 섞인 뉴런 대신 뜻이 하나인 특징을 sparse autoencoder로 찾았다.</li>
+<li><a href="../2309.16042/index.html">Towards Best Practices of Activation Patching in Language Models: Metrics and Methods</a><br>모델 부품의 역할을 찾는 실험이 설정에 따라 다른 답을 낸다는 것을 보였다.</li>
+<li><a href="../2310.06824/index.html">The Geometry of Truth: Emergent Linear Structure in Large Language Model Representations of True/False Datasets</a><br>LLM 안에서 참인 문장과 거짓인 문장이 한 방향으로 나뉘어 있음을 보였다.</li>
+<li><a href="../2310.10348/index.html">Attribution Patching Outperforms Automated Circuit Discovery</a><br>연결을 하나씩 바꿔 보지 않고 기울기로 한 번에 어림해 회로를 더 잘 찾았다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

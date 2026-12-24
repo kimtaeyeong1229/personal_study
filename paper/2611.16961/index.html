@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Value of Thinking: Learning When to Reason in Hybrid Decision Models | personal_study</title>
+<meta name="description" content="토큰 없이 바로 답할지 길게 생각할지를 은닉 상태로 판단해 비용을 크게 줄였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>The Value of Thinking: Learning When to Reason in Hybrid Decision Models</h1>
+    <p class="one">토큰 없이 바로 답할지 길게 생각할지를 은닉 상태로 판단해 비용을 크게 줄였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhengxu Yu,</span> <span class="author">Ke Xu,</span> <span class="author">Meng Fang,</span> <span class="author">Haitham Ammar,</span> <span class="author">Weilin Luo,</span> <span class="author">Jun Wang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.16961;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>기존 적응형 추론 방법은 생각의 길이를 줄이거나 생각 모드를 끄지만, 어느 쪽이든 답은 토큰을 하나씩 생성해 쓴다. 반면 Jev 같은 모델은 한 번의 순전파만으로 토큰을 만들지 않고 답을 낸다. 빠르지만 어려운 문제에서는 길게 생각하는 쪽이 더 정확하다. 저자들은 한 모델이 두 방식을 상황에 맞게 오가게 하고자 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>HDM(hybrid decision model)은 고정된 하나의 기본 모델로 두 모드를 모두 처리한다. 빠른 모드는 한 번의 순전파로 토큰 없이 답하고, 느린 모드는 끝까지 추론을 쓴다. 수백 킬로바이트 크기의 작은 self-routing 블록이 빠른 모드가 이미 계산한 은닉 표현을 읽고, 생각의 가치를 추정한다. 생각의 가치는 느린 모드가 빠른 모드보다 더해 줄 것으로 기대되는 이득이다.</p>
+<p>이 값이 요청마다 정한 가격 람다보다 크면 느린 모드를 돌린다. 판단에 추가 순전파나 토큰이 들지 않는다. 결정마다 정답 표시가 없는 에이전트 과제에서는 에피소드 전체 보상에서 생각에 쓴 비용을 빼 학습하는 강화학습 방법 CDPO를 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="845" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> HDM의 구조. 고정된 기본 모델이 요청을 처리하고, 작은 self-routing 블록이 빠른 모드와 느린 모드 중 하나를 고른다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>JevBench에서 HDM-4B는 0.857점으로 Jev의 0.851과 비슷했고, 응답 시간 중앙값은 0.179초로 Jev의 0.652초보다 72.5% 짧았다. MMLU-Pro에서는 항상 생각할 때 얻는 이득의 88%를 토큰 62%로 유지했다. 에이전트 과제 MiniWoB에서 HDM-27B는 토큰 비용을 80.1% 줄였다. 결정마다 정답이 없는 이 과제에서 블록은 CDPO로 학습했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="763" height="854" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 생각의 가격 람다에 따른 정확도와 생각 비율. Qwen3.8-27B, MMLU-Pro의 346개 평가 문제다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 기존 시스템보다 우월하다기보다 더 적은 토큰으로 경쟁력이 있다고 주장한다. BANKING77에서는 비교 설정 두 개가 더 많이 맞혔고, 다른 연구의 지연 시간은 다른 실행 환경에서 잰 값이라고 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.00166/index.html">Early Stopping in Large Reasoning Models: A Survey and Empirical Audit of Efficiency and Reliability</a><br>추론 조기 종료 방법 10개를 같은 조건에서 비교해, 어느 것도 늘 낫지 않음을 보였다.</li>
+<li><a href="../2611.10848/index.html">MultiTurnRoute: A Platform for Building and Evaluating Multi-Turn LLM Routers</a><br>여러 차례 대화에서 문맥과 캐시를 함께 고려해 모델을 고르는 라우터 플랫폼을 만들었다.</li>
+<li><a href="../2611.32131/index.html">Rethinking Reasoning Effort Training in Large Language Models: On-Policy Distillation or Reinforcement Learning?</a><br>추론 노력 단계를 나누는 데는 강화학습보다 온폴리시 증류가 낫고, 이유는 신호의 밀도임을 보였다.</li>
+<li><a href="../2611.34825/index.html">Routeability Before Routing: Routeability Audit Protocol (RAP) and RouteabilityBench for Audited LLM Model Selection</a><br>LLM 라우팅이 의미 있는 문제인지부터 점검하는 감사 절차를 제안했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

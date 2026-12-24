@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reasoning with Latent Thoughts: On the Power of Looped Transformers | personal_study</title>
+<meta name="description" content="추론에는 파라미터보다 깊이가 중요하며 층 반복으로 충분하다는 것을 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Reasoning with Latent Thoughts: On the Power of Looped Transformers</h1>
+    <p class="one">추론에는 파라미터보다 깊이가 중요하며 층 반복으로 충분하다는 것을 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Nikunj Saunshi,</span> <span class="author">Nishanth Dikkala,</span> <span class="author">Zhiyuan Li,</span> <span class="author">Sanjiv Kumar,</span> <span class="author">Sashank J. Reddi</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.17416;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모델이 클수록 추론을 잘한다고 알려져 있다. 그런데 정말 필요한 것이 파라미터 수인지, 층을 차례로 많이 거치는 깊이인지는 분명하지 않았다. 여러 단계를 거쳐야 풀리는 문제라면 깊이가 핵심일 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>k층짜리 묶음을 L번 돌리는 모델을 만들어 세 가지를 비교했다. 파라미터가 같은 k층 모델, 깊이가 같은 kL층 모델, 그리고 반복 모델이다. 반복 모델이 kL층 모델에 가까우면 추론에는 깊이면 충분하다는 뜻이다. 여러 수 더하기, 연결 고리 따라가기(p-hop), 수학 문장제를 본뜬 인공 문제와, Pile로 학습한 1B 크기 언어 모델로 실험했다.</p>
+<p>이론도 함께 보였다. 많은 추론 문제는 같은 계산을 되풀이하는 알고리즘으로 풀 수 있고, 반복 모델은 이를 거의 최적의 깊이로 실행한다. CoT로 T단계를 거치는 계산도 T번 반복으로 흉내 낼 수 있다. 또 보통 모델도 층끼리 가중치가 비슷해지도록 살짝 끌어당기는 학습법(정규화)을 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1218" height="547" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> k층 묶음을 L번 반복하는 구조와, 파라미터가 같은 모델과 깊이가 같은 모델 두 비교 대상.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>32개 수 더하기에서 1층을 12번 돌린 모델은 99.6%를 맞혔다. 반복 없는 1층 모델은 0.0%, 12층 모델은 100.0%였다. 언어 모델에서는 12층을 2번 돌린 모델이 수학 문장제 34.3점으로, 파라미터가 두 배인 24층 모델의 29.3점을 앞섰다. 정규화를 쓴 24층 모델은 36.4점까지 올랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1218" height="673" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 여러 수 더하기와 p-hop 정확도. 1층을 반복한 것만으로 깊은 모델에 가깝다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1218" height="977" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 3:</b> Pile로 학습한 언어 모델 비교. 외우기 문제는 뒤지고 추론 문제는 앞서는 경향이 보인다.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>지식을 외워야 하는 문제에서는 반복 모델이 약하다. 자료 없이 답하는 질의응답은 9.3점으로 24층 모델의 11.2점보다 낮았고, 다음 단어 예측(perplexity)도 나빴다. 추론이라는 말의 정의가 넓어 일부 문제만 다뤘다고 저자들은 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.05171/index.html">Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach</a><br>같은 층 묶음을 원하는 만큼 더 돌려 답을 개선하는 3.5B 모델을 학습했다</li>
+<li><a href="../2502.12632/index.html">MALT Diffusion: Memory-Augmented Latent Transformers for Any-Length Video Generation</a><br>짧은 구간을 차례로 만들며 과거를 압축한 기억 벡터를 이어받아 긴 영상을 생성했다.</li>
+<li><a href="../2505.12514/index.html">Reasoning by Superposition: A Theoretical Perspective on Chain of Continuous Thought</a><br>벡터로 생각하면 여러 길을 동시에 탐색할 수 있다는 이유를 수학으로 밝혔다</li>
+<li><a href="../2506.21734/index.html">Hierarchical Reasoning Model</a><br>느린 모듈과 빠른 모듈이 번갈아 도는 27M 모델로 어려운 퍼즐을 풀었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

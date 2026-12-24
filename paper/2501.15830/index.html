@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpatialVLA: Exploring Spatial Representations for Visual-Language-Action Model | personal_study</title>
+<meta name="description" content="화면에 깊이 정보를 더하고 동작을 공간 격자로 적어 3D 감각을 갖췄다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>SpatialVLA: Exploring Spatial Representations for Visual-Language-Action Model</h1>
+    <p class="one">화면에 깊이 정보를 더하고 동작을 공간 격자로 적어 3D 감각을 갖췄다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Delin Qu,</span> <span class="author">Haoming Song,</span> <span class="author">Qizhi Chen,</span> <span class="author">Yuanqi Yao,</span> <span class="author">Xinyi Ye,</span> <span class="author">Yan Ding,</span> <span class="author">Zhigang Wang,</span> <span class="author">JiaYuan Gu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>RSS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2501.15830;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>기존 로봇 모델(VLA)은 평면 사진만 본다. 그래서 물건이 얼마나 멀고 높은지 정확히 알기 어렵다. 로봇마다 카메라 위치도 움직이는 방식도 달라, 여러 로봇의 데이터를 합쳐 공간 감각을 가르치기도 쉽지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SpatialVLA는 보는 쪽과 움직이는 쪽에 모두 공간 정보를 넣는다. 보는 쪽에서는 사진 한 장에서 깊이를 추정하는 모델(ZoeDepth)을 쓴다. 화면의 각 조각에 &quot;카메라에서 볼 때 이쯤에 있다&quot;는 3D 위치를 붙인다. 카메라 기준 위치라서 로봇과 카메라의 관계를 따로 재지 않아도 된다.</p>
+<p>움직이는 쪽에서는 공간을 격자로 나누고 &quot;어느 칸으로 갈지&quot;를 고른다. 자주 쓰는 동작 근처는 촘촘하게, 드문 동작은 넓게 나눈다. 이동, 회전, 집게를 토큰 3개로 적으니 7개를 쓰는 방식보다 빠르다. 새 로봇에 맞출 때는 그 로봇의 동작에 맞춰 격자를 다시 나눈다. 로봇 기록 110만 개로 학습했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="650" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 전체 구조. 깊이로 만든 3D 위치를 화면 특징에 더하고, 공간 격자 토큰으로 동작을 낸다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="804" height="828" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 동작 분포에 맞춰 격자를 나누는 방법. 자주 쓰는 곳이 촘촘하다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>시뮬레이션 SimplerEnv의 Google 로봇 작업에서 추가 학습 없이 평균 71.9%로, OpenVLA의 27.7%와 RT-2-X의 60.7%보다 높았다. WidowX 로봇 작업에서는 34.4%, 미세조정 뒤 42.7%였다. LIBERO-Spatial에서는 88.2%를 기록했다. 속도는 20.1Hz로 OpenVLA의 5.0Hz보다 빨랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1401" height="509" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 3:</b> WidowX 실제 로봇에서 7가지 시험의 성공률이다.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>동작이 종 모양의 정규분포를 따른다고 보고 격자를 나눈다. 저자들은 한 방향으로만 움직이는 특이한 작업에서는 칸이 한쪽에 몰려 다른 방향의 움직임을 잃을 수 있다고 밝혔다. 미세조정 후에도 WidowX 작업의 평균은 절반에 못 미친다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2412.14058/index.html">What Matters in Building Vision-Language-Action Models for Generalist Robots</a><br>로봇용 VLA를 만들 때 무엇이 중요한지 600번 넘는 실험으로 정리했다.</li>
+<li><a href="../2501.09747/index.html">FAST: Efficient Action Tokenization for Vision-Language-Action Models</a><br>동작을 JPEG처럼 압축해 글자로 바꾸니 로봇 모델이 빠르게 배웠다.</li>
+<li><a href="../2502.19645/index.html">Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success</a><br>동작을 한꺼번에 내도록 고쳐, OpenVLA를 26배 빠르고 더 정확하게 만들었다.</li>
+<li><a href="../2503.10631/index.html">HybridVLA: Collaborative Diffusion and Autoregression in a Unified Vision-Language-Action Model</a><br>로봇 동작을 만드는 두 방식을 모델 하나에 합치고, 확신이 있을 때만 두 답을 평균 냈다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

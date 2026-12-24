@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text2Motion: From Natural Language Instructions to Feasible Plans | personal_study</title>
+<meta name="description" content="LLM이 짠 계획을 실행 전에 기하적으로 검증해 긴 조작 과제 성공률을 82%로 올렸다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>Text2Motion: From Natural Language Instructions to Feasible Plans</h1>
+    <p class="one">LLM이 짠 계획을 실행 전에 기하적으로 검증해 긴 조작 과제 성공률을 82%로 올렸다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Kevin Lin,</span> <span class="author">Christopher Agia,</span> <span class="author">Toki Migimatsu,</span> <span class="author">Marco Pavone,</span> <span class="author">Jeannette Bohg</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>Autonomous Robots 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2303.12153;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM은 “상자를 선반에 올려라” 같은 지시를 단계로 나누는 데 능하다. 하지만 그 단계가 실제로 이어질 수 있는지는 모른다. 예를 들어 물건을 선반 앞쪽에 놓으면 다음 물건을 넣을 자리가 없어진다. 기존 방법은 바로 다음 동작 하나가 가능한지만 보아서 이런 앞뒤 관계를 놓쳤다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>먼저 LLM이 지시와 장면 설명을 읽고 목표 상태를 예측한다. “원색 물체 두 개를 선반에”라면 어떤 물체가 선반 위에 있어야 끝인지 식으로 적는 것이다. 이 목표가 있으면 계획이 정말 지시를 만족하는지 실행 전에 확인할 수 있다.</p>
+<p>다음으로 두 가지 계획법을 섞는다. 하나는 LLM에게 전체 순서를 한 번에 여러 개 쓰게 하는 방식(shooting)이고, 다른 하나는 한 단계씩 후보를 비교하며 늘려 가는 방식(greedy search)이다. 먼저 빠른 앞의 방법을 쓰고, 실패하면 뒤의 방법으로 넘어간다.</p>
+<p>각 순서는 STAP이라는 기하 계획기가 점검한다. 기술마다 학습된 Q함수(성공 가능성을 매기는 함수)를 써서, 단계 전체가 함께 성공하도록 잡는 위치와 놓는 위치를 조정한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="714" height="590" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> 혼합 계획기의 흐름. 전체 순서를 한 번에 뽑아 보고, 안 되면 한 단계씩 탐색한 뒤 다시 시도한다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>탁상 조작 과제 모음에서 Text2Motion의 성공률은 82%였고, 기존 언어 기반 계획법은 13%였다. 과제에는 긴 순서가 필요한 것, “상자 아무거나 세 개”처럼 대상을 특정하지 않은 것, 장면 설명만으로는 가능한 동작을 알기 어려운 것이 들어 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="686" height="995" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 2:</b> 과제별 성공률 비교. 기하적 의존성이 있는 긴 과제에서 Text2Motion과 기준 방법의 차이가 크다.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>무엇이 과제와 관련된 물체인지 미리 안다는 닫힌 세계를 가정한다. 성능은 미리 학습한 기술 묶음과 그 Q함수의 정확도에 달려 있다. LLM 호출 한 번에 2~10초가 걸리는 등 계획 시간은 연구의 초점이 아니었다고 저자들은 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2303.03378/index.html">PaLM-E: An Embodied Multimodal Language Model</a><br>이미지와 로봇 상태를 문장 속에 끼워 넣어 LLM 하나로 로봇 계획과 시각 질문에 답한다.</li>
+<li><a href="../2305.16291/index.html">Voyager: An Open-Ended Embodied Agent with Large Language Models</a><br>GPT-4가 스스로 목표를 정하고 익힌 기술을 코드로 쌓으며 Minecraft를 탐험한다.</li>
+<li><a href="../2306.10376/index.html">CLARA: Classifying and Disambiguating User Commands for Reliable Interactive Robotic Agents</a><br>로봇이 받은 명령이 분명한지, 애매한지, 불가능한지 가려내고 애매하면 되묻게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

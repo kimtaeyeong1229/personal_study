@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TokenRouter: Efficient Serving System for Token-Level LLM Routing | personal_study</title>
+<meta name="description" content="토큰마다 모델을 바꾸는 라우팅을 빠르게 서빙하는 시스템을 만들어 처리량을 크게 높였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>TokenRouter: Efficient Serving System for Token-Level LLM Routing</h1>
+    <p class="one">토큰마다 모델을 바꾸는 라우팅을 빠르게 서빙하는 시스템을 만들어 처리량을 크게 높였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Tianyu Fu,</span> <span class="author">Tengxuan Liu,</span> <span class="author">Ruoxi Wang,</span> <span class="author">Yixin Dong,</span> <span class="author">Yi Ge,</span> <span class="author">Yichen You,</span> <span class="author">Yu Wang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.12242;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 라우팅은 일을 여러 모델에 나눠 비용과 품질을 맞추는 기법이다. 보통은 질문 하나나 대화 하나를 통째로 한 모델에 맡긴다. 최근 알고리즘 연구는 어려운 토큰만 큰 모델에, 쉬운 토큰은 작은 모델에 맡기는 토큰 단위 라우팅이 더 효율적일 수 있다고 보였다. 그런데 기존 서빙 시스템은 모델 하나를 가정해, 두 모델이 한 단계씩 서로를 기다리는 문제와 새 요청이 배치에 늦게 들어가는 문제가 생겼다. 구현하기도 복잡했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>TokenRouter의 원칙은 프로그래밍은 요청 중심으로, 실행은 모델 중심으로 하자는 것이다. 개발자는 요청 하나가 어떤 조건에서 어느 모델로 가는지만 route, send, receive 세 함수로 적는다. 실행할 때는 모델마다 독립된 서브서버가 뜨고, 요청을 비동기로 주고받는다. 모델을 바꿀 때는 이미 만든 KV 캐시를 이어 써서, 전환이 토큰 하나를 덧붙이는 정도로 가벼워진다.</p>
+<p>각 서브서버는 지연 배치 스케줄러를 쓴다. 넘어오는 토큰이 드문드문 도착하므로 조금 기다렸다가 모아서 처리한다. 얼마나 기다릴지는 처리량을 계산한 수학 모델에서 최적값을 구했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1223" height="552" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 왼쪽은 대화, 질문, 토큰 단위 라우팅의 차이, 오른쪽은 모델마다 서브서버를 두는 TokenRouter의 구조다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 라우팅 알고리즘, 작업 부하, 모델 쌍에서 TokenRouter는 기존 구현보다 디코딩 처리량이 2.01~64.15배 높았다. 각 알고리즘의 원래 설정에서는 지연을 2.78~21.61배 줄이고 처리량을 2.73~21.97배 높였다. 동시 요청 8개에서 처리량 향상을 나눠 보면 엔지니어링 최적화로 1.71배, 비동기 실행과 지연 배치까지 더해 2.76배였다. 동시 요청 16개에서는 동시 요청 1개일 때의 공식 R2R 구현보다 처리량이 18.58배 높으면서 사용자당 속도도 1.13배 빨랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1225" height="563" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 처리량 향상의 분해와, 처리량과 사용자당 속도의 관계.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>처리량 모델은 연속된 두 전송 사이의 토큰 수가 기하분포를 따른다고 가정한다. 이 가정이 깨지는 경우는 앞으로의 과제로 남겼다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.07803/index.html">ThinkFuse: Trajectory-Aware Test-Time Fusion for Small Reasoning Models</a><br>작은 추론 모델이 흔들리는 순간에만 다른 모델의 풀이를 끼워 넣어 정답률을 높였다.</li>
+<li><a href="../2610.12061/index.html">When Should Agents Think? Adaptive Reasoning via Cross-Turn Estimation</a><br>에이전트가 매 차례 생각할 필요가 없는 순간을 배우게 해 추론 토큰을 줄였다.</li>
+<li><a href="../2610.17767/index.html">Efficiently Learning To Reason or Not to Reason: Root-token Policy Optimization for Adaptive Thinking</a><br>첫 토큰 하나만 학습해, 추론 모델이 언제 생각할지 스스로 고르게 했다.</li>
+<li><a href="../2610.19705/index.html">RouteWeaver: Weaving Mode Selection and Execution into Unified LLM Routing</a><br>한 정책이 라우팅 방식 자체와 모델 선택을 함께 고르게 해 정확도를 높였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

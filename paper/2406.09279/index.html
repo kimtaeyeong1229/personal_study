@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unpacking DPO and PPO: Disentangling Best Practices for Learning from Preference Feedback | personal_study</title>
+<meta name="description" content="선호 학습의 네 요소를 하나씩 바꿔 보며 무엇이 성능에 가장 중요한지 순서를 매겼다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Unpacking DPO and PPO: Disentangling Best Practices for Learning from Preference Feedback</h1>
+    <p class="one">선호 학습의 네 요소를 하나씩 바꿔 보며 무엇이 성능에 가장 중요한지 순서를 매겼다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hamish Ivison,</span> <span class="author">Yizhong Wang,</span> <span class="author">Jiacheng Liu,</span> <span class="author">Zeqiu Wu,</span> <span class="author">Valentina Pyatkin,</span> <span class="author">Nathan Lambert,</span> <span class="author">Noah A. Smith,</span> <span class="author">Yejin Choi</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.09279;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>선호 피드백 학습은 배포 전 언어 모델을 다듬는 마지막 단계다. 그런데 연구마다 데이터, 알고리즘, 평가가 제각각이라 무엇이 성능을 올렸는지 가려내기 어렵다. 특히 대표 알고리즘인 DPO와 PPO 중 무엇이 나은지도 분명하지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 선호 학습을 네 요소로 나눴다. 선호 데이터, 학습 알고리즘(DPO 또는 PPO), PPO에서 쓰는 보상 모델, 그리고 PPO가 답을 생성해 볼 때 쓰는 프롬프트다. DPO는 선호 데이터로 모델을 바로 학습하고, PPO는 선호 데이터로 보상 모델을 만든 뒤 그 점수로 강화학습을 한다.</p>
+<p>강한 공개 SFT 모델인 TÜLU 2에서 출발해 한 번에 한 요소씩 바꿨다. 14개의 공개 선호 데이터를 비교하고, 같은 데이터로 DPO와 PPO를 맞붙였으며, 보상 모델 크기를 13B와 70B로 바꿨다. 평가는 수학, 코드, 지시 따르기, 진실성, 안전성 등 11개 벤치마크로 했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1218" height="471" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 선호 학습의 네 요소. DPO는 선호 데이터로 바로 학습하고, PPO는 보상 모델과 프롬프트를 거친다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>중요도는 선호 데이터 품질, 알고리즘, 보상 모델, 프롬프트 순이었다. 사람이 쓴 데이터보다 측면별 점수를 단 합성 데이터가 가장 좋았고, 좋은 데이터는 지시 따르기와 진실성을 최대 8% 올렸다. 같은 데이터에서 PPO는 DPO보다 평균 0.7점 높았다. 보상 모델을 13B에서 70B로 키우자 GSM 정확도는 53.0에서 58.0으로 올랐지만 전체 평균은 62.2에서 62.8로 거의 그대로였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1232" height="578" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 요소를 하나씩 바꿀 때의 GSM 정확도와 전체 성능 변화.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 계산 제약 때문에 TÜLU 2 한 계열과 Llama 2, 3 두 기반 모델만 살폈고, 다국어 성능은 평가하지 않았다고 밝혔다. PPO는 DPO보다 계산 비용이 훨씬 크지만 이 연구는 성능만 비교했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2405.14734/index.html">SimPO: Simple Preference Optimization with a Reference-Free Reward</a><br>DPO에서 기준 모델을 없애고 답 길이로 나눈 확률을 써서, 더 가볍고 성능 좋게 만들었다.</li>
+<li><a href="../2406.04412/index.html">Spread Preference Annotation: Direct Preference Judgment for Efficient LLM Alignment</a><br>사람이 고른 선호 데이터 3.3%만으로, 모델이 스스로 선호를 판단해 데이터를 늘리며 정렬했다.</li>
+<li><a href="../2410.08847/index.html">Unintentional Unalignment: Likelihood Displacement in Direct Preference Optimization</a><br>DPO가 좋은 답의 확률까지 떨어뜨리는 현상의 원인을 밝히고, 원인이 되는 데이터를 거르는 점수를 만들었다.</li>
+<li><a href="../2411.15124/index.html">Tulu 3: Pushing Frontiers in Open Language Model Post-Training</a><br>언어 모델을 다듬는 전 과정을 데이터와 코드까지 모두 공개하고 성능도 끌어올렸다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

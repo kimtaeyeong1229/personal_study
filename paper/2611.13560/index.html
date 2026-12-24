@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Are Dense Rewards Worth Their Tokens in GRPO? | personal_study</title>
+<meta name="description" content="계산량을 맞추면 dense reward는 GRPO보다 못하다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Are Dense Rewards Worth Their Tokens in GRPO?</h1>
+    <p class="one">계산량을 맞추면 dense reward는 GRPO보다 못하다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Vikash Singh,</span> <span class="author">Weicong Chen,</span> <span class="author">Debargha Ganguly,</span> <span class="author">Yanyan Zhang,</span> <span class="author">Mohsen Hariri,</span> <span class="author">Sreehari Sankar,</span> <span class="author">Wang Yang,</span> <span class="author">Chaoda Song</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.13560;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>GRPO는 풀이 전체에 같은 점수를 주므로, 중간 단계마다 다른 점수를 주는 dense reward(process reward)가 제안되었다. 예를 들어 Monte-Carlo reward는 풀이 중간에서 이어 쓰기를 여러 번 뽑아 그 단계의 성공 확률을 매긴다. 하지만 이런 방법은 보통 갱신 횟수 기준으로만 비교되어, 이어 쓰기에 드는 토큰과 시간 비용이 빠져 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 모든 방법에 같은 예산을 주는 matched-compute 비교법을 만든다. 예산은 생성한 토큰 수와 훈련 GPU 시간 두 가지로 잰다. 실험 계획은 미리 등록(preregistered)하고 부작용을 통제한다. 여섯 개 모델에서 총 1,668번 훈련을 돌렸다.</p>
+<p>비교 대상은 Monte-Carlo reward, 학습된 critic reward 같은 dense reward 변형과, 예측 성공률이 1/2에 가장 가까운 프롬프트를 고르는 prompt selection이다. 또 한 배치에서 보상의 기울기 방향이 실제 정확도 기울기와 맞는지 보는 gradient test가 믿을 만한지도 확인한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="633" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 같은 토큰 예산에서 네 가지 훈련 방식의 갱신 횟수와 정확도 차이</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen2.5-1.5B에서 Monte-Carlo reward는 이어 쓰기에 전체 생성 토큰의 91%를 썼다. 같은 토큰으로 GRPO는 584번, Monte-Carlo reward는 50번만 갱신할 수 있었다. 그 결과 갱신 횟수 기준으로는 앞섰지만, 같은 토큰에서는 14.3 포인트, 같은 훈련 시간에서는 7.8 포인트 낮았다. 네 가지 dense reward 변형 중 GRPO를 이긴 것은 없었다. gradient test는 순위는 맞혔지만 각 보상을 1~2 포인트 과대평가했다. 반면 prompt selection은 같은 토큰에서 Qwen3-0.6B를 1.7 포인트, Qwen2.5-1.5B를 0.8 포인트 올렸다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="698" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 같은 훈련 시간에서 dense reward 변형과 prompt selection의 결과</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>prompt selection의 이득은 여섯 모델 중 두 모델에서만 나타났다. 실험은 MATH 수학 문제와 비교적 작은 모델에서 이루어졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.09828/index.html">Designing Effective Monitor-Based Interventions for Mitigating Reward Hacking During RL</a><br>보상 해킹 감시자를 RL에 어떻게 붙여야 효과가 있는지 실험으로 정리한다</li>
+<li><a href="../2611.10866/index.html">The Surprising Effectiveness of Deleting Weights in LLM Post-Training</a><br>가중치 0.05% 미만을 0으로 만드는 것만으로 전체 미세조정을 따라잡는다</li>
+<li><a href="../2611.15404/index.html">Is the Importance Ratio Necessary for Stable Reinforcement Learning in LLMs?</a><br>importance ratio 없이 likelihood로 걸러도 RL이 안정적이다</li>
+<li><a href="../2611.18627/index.html">FlashREINFORCE: Critic-Free Single-Rollout Asynchronous RL for Agentic Language Models</a><br>프롬프트당 rollout 하나로도 비동기 에이전트 RL을 안정적으로 돌린다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BitVLA: 1-bit Vision-Language-Action Models for Robotics Manipulation | personal_study</title>
+<meta name="description" content="숫자를 -1, 0, 1 세 가지로만 저장해 로봇 모델을 1.4 GB로 줄였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>BitVLA: 1-bit Vision-Language-Action Models for Robotics Manipulation</h1>
+    <p class="one">숫자를 -1, 0, 1 세 가지로만 저장해 로봇 모델을 1.4 GB로 줄였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hongyu Wang,</span> <span class="author">Chuyan Xiong,</span> <span class="author">Ruiping Wang,</span> <span class="author">Xilin Chen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.07530;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>뛰어난 VLA 모델은 메모리를 15 GB 안팎 쓴다. 로봇에 달린 작은 컴퓨터에는 들어가지 않는다. 다 만든 모델을 나중에 압축하는 방법도 있지만, 아주 심하게 줄이면 성능이 크게 떨어진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>BitVLA는 처음부터 작은 숫자로 만든다. 모델의 가중치를 -1, 0, 1 셋 중 하나로만 둔다. 곱셈이 거의 덧셈과 뺄셈으로 바뀌고 저장 공간도 작아진다. 언어 부분은 이렇게 학습된 공개 모델 BitNet b1.58 2B4T를 가져왔다.</p>
+<p>사진을 읽는 부분은 원래 정밀한 숫자로 돼 있어 따로 줄인다. 줄인 모델이 원래 모델의 중간 결과를 따라 하도록 가르치는 방식으로, 저자들은 Quantize-then-Distill이라 부른다. 스승의 풀이 과정을 보며 배우는 셈이다.</p>
+<p>그다음 실제 로봇 시연 약 100만 개로 동작을 미리 학습하고, 쓸 과제에 맞춰 추가 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="861" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 세 단계 학습. 사진과 글 학습, 사진 부분 압축, 로봇 동작 학습 순이다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LIBERO 시뮬레이션에서 평균 성공률은 BitVLA가 96.0%, 메모리를 11배 쓰는 OpenVLA-OFT가 97.1%, π0가 94.2%였다. 동작을 한 번 내는 시간은 73 ms로 OpenVLA-OFT 계열의 321 ms보다 4.4배 짧았다. 메모리가 1.4 GB라 4 GB짜리 노트북 GPU에도 들어간다. 실제 로봇 과제에서도 OpenVLA-OFT와 비슷했다고 보고했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig6.webp" width="789" height="546" loading="lazy" alt="Figure 6"></div>
+    <figcaption><b>Figure 2:</b> 동작을 내는 시간과 초당 처리량. BitVLA가 다섯 모델 중 가장 빠르다.</figcaption>
+    <div class="src">Figure 6, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>이 방법은 처음부터 거친 숫자로 학습해야 한다. 이미 있는 정밀한 모델에 바로 적용하면 성능이 크게 떨어질 수 있다. 자원이 부족해 사전 학습 규모가 작았고, 더 넓은 과제와 로봇에는 더 큰 학습이 필요하다고 저자들이 적었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.01953/index.html">Fast-in-Slow: A Dual-System Foundation Model Unifying Fast Manipulation within Slow Reasoning</a><br>큰 모델의 마지막 몇 층을 빠른 행동 모듈로 겸용해, 생각과 빠른 움직임을 한 모델에 담았다.</li>
+<li><a href="../2506.07339/index.html">Real-Time Execution of Action Chunking Flow Policies</a><br>로봇이 움직이는 동안 다음 동작을 앞 동작에 이어지게 미리 만든다.</li>
+<li><a href="../2506.10100/index.html">EfficientVLA: Training-Free Acceleration and Compression for Vision-Language-Action Models</a><br>학습 없이 층, 사진 조각, 반복 계산을 한꺼번에 줄여 VLA를 빠르게 한다.</li>
+<li><a href="../2506.12723/index.html">SP-VLA: A Joint Model Scheduling and Token Pruning Approach for VLA Model Acceleration</a><br>빠르게 이동할 때는 가벼운 계산으로, 집을 때는 큰 모델로 움직인다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

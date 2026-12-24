@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Close Look into the Calibration of Pre-trained Language Models | personal_study</title>
+<meta name="description" content="사전학습 언어모델은 학습하며 보정되지 않고 확신만 커진다는 분석">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>A Close Look into the Calibration of Pre-trained Language Models</h1>
+    <p class="one">사전학습 언어모델은 학습하며 보정되지 않고 확신만 커진다는 분석</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">ACL 2023;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사전학습 언어모델(PLM)은 자기 예측이 얼마나 확실한지를 믿을 만하게 알려 주지 못할 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>데이터 난이도, 학습 샘플 수, 학습 단계, 조정하는 파라미터 수, 모델 크기, 사전학습의 여섯 요인을 바꿔 가며 학습 중 calibration(확신도와 실제 정답률이 맞는 정도)이 어떻게 변하는지 봤다. 이어서 label smoothing 같은 방법과 학습 가능한 보정 방법들을 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="684" height="570" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>맞든 틀리든 확신이 계속 올라갔고, 큰 모델이나 사전학습이 보정에 유리하다는 기존 결론과 일부 어긋났다. 학습 가능한 방법은 틀린 예측의 확신을 크게 낮췄다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2023.acl-long.207/index.html">Peer-Label Assisted Hierarchical Text Classification</a><br>같은 층 라벨끼리의 관련성까지 활용하는 계층 분류 PeerHTC</li>
+<li><a href="../acl-2023.acl-long.652/index.html">Hybrid Uncertainty Quantification for Selective Text Classification in Ambiguous Tasks</a><br>두 종류의 불확실성을 합쳐 애매한 글 분류의 오류를 더 잘 골라낸다</li>
+<li><a href="../acl-2023.acl-long.904/index.html">Prototype-Guided Pseudo Labeling for Semi-Supervised Text Classification</a><br>prototype을 기준으로 가짜 라벨을 골라 준지도 텍스트 분류를 개선</li>
+<li><a href="../acl-2024.acl-long.416/index.html">Label Augmentation for Zero-Shot Hierarchical Text Classification</a><br>LLM으로 라벨 계층을 한 층 늘려 학습 데이터 없는 분류를 개선</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

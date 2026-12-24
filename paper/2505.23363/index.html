@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discriminative Policy Optimization for Token-Level Reward Models | personal_study</title>
+<meta name="description" content="언어 생성과 분리한 토큰 단위 reward model Q-RM을 제안했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Discriminative Policy Optimization for Token-Level Reward Models</h1>
+    <p class="one">언어 생성과 분리한 토큰 단위 reward model Q-RM을 제안했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hongzhan Chen,</span> <span class="author">Tao Yang,</span> <span class="author">Shiping Gao,</span> <span class="author">Ruijun Chen,</span> <span class="author">Xiaojun Quan,</span> <span class="author">Hongtao Tian,</span> <span class="author">Ting Yao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.23363;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>토큰 단위 PRM은 보상 모형화를 생성 학습에 얹어, 두 목적이 충돌해 불안정하고 기여 배분이 부정확할 수 있다. PRM은 추론 과제에서 결과만 보는 채점보다 세밀한 감독을 준다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>판별식 정책을 최적화해 선호 데이터에서 토큰별 Q값을 배우게 했다. 세밀한 라벨은 필요 없다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>PPO와 REINFORCE에 쓰면 수학 Pass@1이 전체 채점 모델보다 평균 5.85, 4.70점 높았고, GSM8K에서는 수렴이 12배 빨랐다. 코드와 데이터도 공개했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.20417/index.html">SCAR: Shapley Credit Assignment for More Efficient RLHF</a><br>Shapley value로 전체 보상을 토큰과 구간에 나눠 줬다</li>
+<li><a href="../2505.20561/index.html">Beyond Markovian: Reflective Exploration via Bayes-Adaptive RL for LLM Reasoning</a><br>불확실성을 고려하는 Bayesian RL로 추론 중 되돌아보기를 유도했다</li>
+<li><a href="../2505.23564/index.html">Segment Policy Optimization: Effective Segment-Level Credit Assignment in RL for Large Language Models</a><br>토큰과 전체의 중간인 구간 단위로 advantage를 추정하는 RL을 만들었다</li>
+<li><a href="../2505.23923/index.html">Act-Adaptive Margin: Dynamically Calibrating Reward Models for Subjective Ambiguity</a><br>선호의 애매함에 맞춰 reward model의 margin을 조절했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

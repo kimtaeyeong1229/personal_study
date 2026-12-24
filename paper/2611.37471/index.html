@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling Laws for LLM Memory Sparsity | personal_study</title>
+<meta name="description" content="희소 메모리 층의 스케일링 법칙을 세워, 어떤 예산에서 PKM이 MoE보다 나은지 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Scaling Laws for LLM Memory Sparsity</h1>
+    <p class="one">희소 메모리 층의 스케일링 법칙을 세워, 어떤 예산에서 PKM이 MoE보다 나은지 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Maciej Stefaniak,</span> <span class="author">Romain Lepert,</span> <span class="author">Mart Van Baalen,</span> <span class="author">Rob Hesselink,</span> <span class="author">Paul N. Whatmough,</span> <span class="author">Babak Ehteshami Bejnordi</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.37471;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모델 용량을 늘리면서 토큰당 계산은 작게 유지하는 방법으로 MoE가 널리 쓰인다. 희소 메모리는 이보다 더 잘게, 큰 표에서 몇 개 항목만 꺼내 쓰는 방식이다. 이론상 MoE보다 더 희소하게 만들 수 있지만, 메모리 용량과 활성 계산량, 학습 데이터를 어떤 비율로 늘려야 하는지는 알려져 있지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>PKM(Product Key Memory)은 은닉 상태로 질의를 만들어 학습되는 값 표에서 소수의 항목만 가져온다. 저자들은 활성 파라미터 수, 메모리 용량, 학습 토큰 수가 함께 손실을 정하는 공식을 세웠다. 비교를 위해 MoE, 토큰 번호로 표를 찾는 STEM, 밀집 Transformer도 학습했다.</p>
+<p>모두 44개 구성에서 421개의 학습 종착점을 측정했다. 총 파라미터는 최대 21.9B, 학습 토큰은 최대 128B였다. 공식 후보 여러 개를 맞추고 큰 모델을 빼 두고 예측하는 방식으로 검증했다. 하드웨어 예산을 고려한 확장 경로와, 메모리가 DRAM을 넘어 플래시로 넘어가는 휴대기기 추론도 루프라인 모델로 추정했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>계산량에 비해 용량이 넉넉하면 PKM이, 중간 영역에서는 MoE가, 계산량이 넉넉하면 밀집 모델이 가장 낮은 손실을 예측받았다. PKM 안에서는 계산량이 같을 때 용량을 늘리면 더 희소하게, 용량이 같을 때 계산을 늘리면 활성 파라미터를 늘리는 쪽이 유리했다. 밀집과 STEM용 공식은 Chinchilla보다 32개 비교 모두에서, Farseer보다 27개에서 오차가 낮았다. 휴대기기 추론 모델에서는 처리 구간 512 토큰에서 PKM의 토큰 처리량이 MoE보다 7.6배 높게 추정됐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="564" height="612" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 학습 계산량과 파라미터 용량 예산마다 손실이 가장 낮을 것으로 예측된 구조. 색 경계가 각 구조의 우세 영역이다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>결론은 연구한 구조 변형과 학습 설정 안에서의 예측이며, 측정 범위를 넘는 예측은 더 큰 규모에서 확인해야 한다. 계산량은 메모리 접근과 통신을 뺀 근사이고, 7.6배는 실측이 아닌 모델 추정이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="513" height="464" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 2:</b> 휴대기기 추론에서 처리 구간 크기에 따른 초당 토큰 수. 파랑은 PKM, 빨강은 MoE다.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.18956/index.html">Supercharging Olmo-core for Efficient and Scalable MoE Training</a><br>Olmo-core 학습 시스템을 MoE에 맞게 다시 짜서 1.2T 모델까지 학습할 수 있게 했다.</li>
+<li><a href="../2611.36205/index.html">Grouped Mixture-of-Experts</a><br>은닉 상태를 여러 그룹으로 나눠 그룹마다 전문가를 고르게 해 MoE 성능을 높였다.</li>
+<li><a href="../2612.02061/index.html">Generative Curation Yields Bigger and Better Data for Pretraining LLMs</a><br>규칙과 분류기 대신 LLM이 글로 쓴 기준을 읽고 웹 문서를 추출하고 거르게 해, 더 많고 좋은 데이터를 얻었다.</li>
+<li><a href="../2612.07395/index.html">MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale</a><br>GPU 하드웨어 제약에 맞춰 설계한 희소 어텐션으로 KV 캐시를 4배 줄이고 커널을 빠르게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

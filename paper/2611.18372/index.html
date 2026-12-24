@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vision-Language-Action Models: A Life-Cycle Survey of Design, Training and Deployment | personal_study</title>
+<meta name="description" content="VLA 연구 89편을 설계, 학습, 배치의 일곱 가지 기준으로 정리한 조사 논문이다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Vision-Language-Action Models: A Life-Cycle Survey of Design, Training and Deployment</h1>
+    <p class="one">VLA 연구 89편을 설계, 학습, 배치의 일곱 가지 기준으로 정리한 조사 논문이다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Suvarna Kadam,</span> <span class="author">Soran Parsa</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.18372;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>VLA는 웹으로 학습한 시각언어 모델이 로봇 동작까지 내도록 만든 모델이다. 2022년 말 이후 4년이 안 되는 사이에 논문이 쏟아졌고 로봇, 컴퓨터 비전, 언어 모델 분야가 섞여 있어 전체를 파악하기 어렵다. 기존 조사들은 대부분 물건 조작에 집중해 이동(내비게이션)은 잘 다루지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>이 논문은 새 모델을 만드는 대신 2022년 12월부터 2026년 10월까지의 연구 89편을 읽고 정리했다. 기준은 모델이 만들어져 쓰이기까지의 순서를 따른다. 모델 설계에는 입력과 기억, 구조, 동작 출력 방식, 중간 예측이 있고, 학습에는 사전학습 데이터와 사후학습이 있으며, 배치에는 실시간 실행이 있다. 새 논문이 나오면 이 일곱 칸 중 어디를 바꿨는지로 자리를 잡아 볼 수 있다.</p>
+<p>주요 모델 22개를 이 기준으로 표에 놓고 학습 데이터, 크기, 속도, 하드웨어를 함께 비교했다. 조작과 이동을 나란히 다루고, 앞으로 보일 장면까지 예측하는 월드 액션 모델과도 비교한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="931" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> VLA의 생애 주기를 따르는 일곱 가지 설계 기준. 각 기준은 질문 하나와 대표적인 선택지로 되어 있다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>세 가지 흐름을 찾았다. 첫째, 학습 데이터가 사람이 조종한 로봇 기록(π0은 약 10,000시간)에서 1인칭 사람 영상(GR00T N1.7은 20,000시간) 등으로 넓어졌다. 둘째, 크기가 둘로 갈렸다. 최근 모델은 대부분 30억~70억 파라미터이고, 일반 소비자용 GPU에서 도는 10억 미만 모델도 늘었다. 셋째, UniVLA와 Qwen-VLA처럼 조작과 이동을 함께 하는 모델이 나오고 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1401" height="494" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 2:</b> 학습 데이터의 종류. 아래로 갈수록 많지만 일반적이고, 위로 갈수록 적지만 목표 로봇에 딱 맞는다.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>속도와 데이터 규모는 각 논문이 적은 값을 옮긴 것이다. 저자들은 논문마다 단위와 GPU가 달라 표의 속도를 그대로 순위 매길 수 없고, 학습 데이터 양을 아예 밝히지 않은 논문도 많다고 지적했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.06905/index.html">Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement</a><br>여러 과제를 함께 강화학습하면 로봇 범용 정책이 처음 보는 과제에서도 좋아짐을 보였다.</li>
+<li><a href="../2611.08577/index.html">Meituan-Robotics-0: A Vision-Language-Action Foundation Model for Desktop Manipulation</a><br>로봇이 실패한 순간으로 되돌아가 사람이 고쳐 준 데이터를 써서 탁상 작업 정책을 개선했다.</li>
+<li><a href="../2611.24940/index.html">$Z$-sight: Unifying Vision-Language-Action and Latent World Modeling</a><br>로봇 모델이 자기 시각 표현 안에서 미래를 함께 그리며 움직이게 해 휴머노이드 작업 성공률을 높였다.</li>
+<li><a href="../2611.37509/index.html">How Much Has Embodied AI Progressed? A Meta-Analysis on Robot Manipulation Benchmarks vs. VLA, WAM, and LLM Agents</a><br>서로 다른 로봇 시험의 점수를 하나의 Elo 눈금으로 이어 발전 속도를 쟀다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

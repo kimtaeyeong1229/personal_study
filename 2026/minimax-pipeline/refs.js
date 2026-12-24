@@ -10,12 +10,12 @@ window.REFS = {
   blogIndex: { title: 'MiniMax Research Blog (index)', authors: 'MiniMax', venue: 'minimax.io', url: 'https://www.minimax.io/blog' },
   deepseekv4: { title: 'DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence', authors: 'DeepSeek-AI', venue: 'arXiv:2606.19348, 2026', url: 'https://arxiv.org/abs/2606.19348' },
   ppo: { title: 'Proximal Policy Optimization Algorithms', authors: 'J. Schulman, F. Wolski, P. Dhariwal, A. Radford, O. Klimov', venue: 'arXiv:1707.06347, 2017', url: 'https://arxiv.org/abs/1707.06347' },
-  grpo: { title: 'DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models', authors: 'Z. Shao, P. Wang, Q. Zhu, et al.', venue: 'arXiv:2402.03300, 2024', url: 'https://arxiv.org/abs/2402.03300' },
-  dapo: { title: 'DAPO: An Open-Source LLM Reinforcement Learning System at Scale', authors: 'Q. Yu, Z. Zhang, R. Zhu, et al.', venue: 'arXiv:2503.14476, 2025', url: 'https://arxiv.org/abs/2503.14476' },
+  grpo: { title: 'DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models', authors: 'Z. Shao, P. Wang, Q. Zhu, et al.', venue: 'arXiv:2402.03300, 2024', url: '../../paper/2402.03300/index.html' },
+  dapo: { title: 'DAPO: An Open-Source LLM Reinforcement Learning System at Scale', authors: 'Q. Yu, Z. Zhang, R. Zhu, et al.', venue: 'arXiv:2503.14476, 2025', url: '../../paper/2503.14476/index.html' },
   linear: { title: 'The Devil in Linear Transformer', authors: 'Z. Qin, X. Han, W. Sun, et al.', venue: 'EMNLP 2022', url: 'https://arxiv.org/abs/2210.10340' },
   lightning: { title: 'Lightning Attention-2: A Free Lunch for Handling Unlimited Sequence Lengths in Large Language Models', authors: 'Z. Qin, W. Sun, D. Li, et al.', venue: 'arXiv:2401.04658, 2024', url: 'https://arxiv.org/abs/2401.04658' },
   muon: { title: 'Muon: An optimizer for hidden layers in neural networks', authors: 'K. Jordan, Y. Jin, V. Boza, et al.', venue: 'Blog post, 2024', url: 'https://kellerjordan.github.io/posts/muon/' },
   kaplan: { title: 'Scaling Laws for Neural Language Models', authors: 'J. Kaplan, S. McCandlish, T. Henighan, et al.', venue: 'arXiv:2001.08361, 2020', url: 'https://arxiv.org/abs/2001.08361' },
   critbatch: { title: 'An Empirical Model of Large-Batch Training', authors: 'S. McCandlish, J. Kaplan, D. Amodei, OpenAI Dota Team', venue: 'arXiv:1812.06162, 2018', url: 'https://arxiv.org/abs/1812.06162' },
-  muennighoff: { title: 'Scaling Data-Constrained Language Models', authors: 'N. Muennighoff, A. M. Rush, B. Barak, et al.', venue: 'NeurIPS 2023', url: 'https://arxiv.org/abs/2305.16264' }
+  muennighoff: { title: 'Scaling Data-Constrained Language Models', authors: 'N. Muennighoff, A. M. Rush, B. Barak, et al.', venue: 'NeurIPS 2023', url: '../../paper/2305.16264/index.html' }
 };

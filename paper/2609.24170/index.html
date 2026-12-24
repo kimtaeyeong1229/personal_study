@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An Unexpected Robot Policy: Early Evaluations of GPT-6 Astra on RoboDojo and Beyond | personal_study</title>
+<meta name="description" content="범용 언어 모델이 로봇 전용 정책 40개보다 평균 점수가 높았다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>An Unexpected Robot Policy: Early Evaluations of GPT-6 Astra on RoboDojo and Beyond</h1>
+    <p class="one">범용 언어 모델이 로봇 전용 정책 40개보다 평균 점수가 높았다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wenbo Zhang,</span> <span class="author">Kaixuan Wang,</span> <span class="author">Yutao Ouyang,</span> <span class="author">Xiaoyu Huang,</span> <span class="author">Liyang Li,</span> <span class="author">Kailun Su,</span> <span class="author">Weiyang Jin,</span> <span class="author">Wenhao Chai</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.24170;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇 조작에는 로봇 데이터로 따로 학습한 정책을 쓰는 것이 보통이다. 그런데 최근 범용 모델이 로봇 팔을 직접 움직였다는 사례가 나왔다. 몇 가지 시연이 아니라 큰 시험 전체에서도 통하는지는 확인되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 언어 모델에게 도구를 하나만 줬다. &quot;손끝을 이 위치로 옮기고 집게를 이만큼 벌려라&quot;는 move_eef 명령이다. 모델은 카메라 사진과 로봇 상태를 보고 다음 위치를 정하고, 움직인 결과를 다시 본다. 사람이 GPS 좌표로 크레인을 조종하는 모습과 비슷하다. 로봇용 추가 학습은 없다.</p>
+<p>시험은 RoboDojo 시뮬레이션의 42가지 작업이다. GPT-6 Astra는 작업마다 50번씩 모두 2,100번 시도했다. GPT-5.5와 DeepSeek-Flash도 같은 도구로 돌려, 공개 순위표의 로봇 정책 40개와 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1223" height="599" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 위는 언어 모델이 계획만 하고 로봇 정책이 움직이는 방식, 아래는 언어 모델이 직접 움직이는 방식이다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GPT-6 Astra의 평균 성공률은 22.48%, 점수는 28.97로 가장 높은 공개 정책 DM0.5의 19.34%와 24.90을 넘었다. 같은 도구를 쓴 GPT-5.5는 0.88%, DeepSeek-Flash는 1.92%에 그쳤다. Astra는 글자나 규칙을 이해해야 하는 작업에 강했지만 Precision 분야의 성공률은 4.00%로 DM0.5의 16.75%보다 낮았다. 시범을 하나 보여 줘도 전체 성공률은 오르지 않았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1223" height="663" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 순위표 상위 모델과 언어 모델의 점수와 성공률이다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1218" height="388" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 3:</b> Astra만 잘한 작업과 로봇 정책만 잘한 작업을 나누어 보였다.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>성공률 자체가 낮아 믿고 쓸 수준은 아니다. 실제 로봇 시험은 위험한 동작 때문에 중단됐다. 시드 하나만 썼고, 깊이 정보 없이 사진만 줬으며, DeepSeek-Flash는 작업마다 10번만 시도했다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/frontier-llm-robots/index.html">큰 모델이 계획하고 로봇이 움직인다: PaLM-E에서 GPT-6 로봇 에이전트까지</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.19340/index.html">ZeroDex: Zero-Shot Long-Horizon Dexterous Manipulation via Multi-View 3D-Grounded VLM Reasoning</a><br>시범 데이터 없이, 말만 듣고 사람 손 모양 로봇이 도구를 쓰고 여러 단계 일을 한다.</li>
+<li><a href="../2609.19138/index.html">In-Context Robot Learning with VLM Agents</a><br>시범 영상을 문맥으로 보여 주면 다시 학습하지 않고도 로봇 일을 배운다.</li>
+<li><a href="../2609.31770/index.html">Robot Manipulation with GPT-6-Astra: Body Knowledge, Experience Reuse, Emergent Skills, and Sim2Real Transfer</a><br>로봇 몸의 정보와 지난 경험을 주면 같은 모델이 훨씬 빨리 일을 끝낸다.</li>
+<li><a href="../2609.34261/index.html">RoboICL: Embodied In-Context Learning with GPT-6 Astra</a><br>시범과 자기 행동을 같은 형식으로 보여 줘 로봇 점수를 크게 올렸다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

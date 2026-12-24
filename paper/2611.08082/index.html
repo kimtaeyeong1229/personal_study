@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DictLLM: Post-training Compression of Large Language Model with Dictionary Kernels | personal_study</title>
+<meta name="description" content="층 묶음이 공유하는 사전으로 학습 없이 LLM을 압축했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>DictLLM: Post-training Compression of Large Language Model with Dictionary Kernels</h1>
+    <p class="one">층 묶음이 공유하는 사전으로 학습 없이 LLM을 압축했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jinho Park,</span> <span class="author">Se Young Chun,</span> <span class="author">Mingoo Seok</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.08082;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>휴대 기기에 LLM을 올리려면 메모리와 계산 제약 안에서 성능을 지켜야 한다. 학습 후 압축은 싸지만 효과를 더 높일 여지가 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DictLLM은 여러 층의 가중치를 공유 사전과 층별 희소 계수로 나눈다. SVD로 사전을 얻고, 계수를 성기게 만든 뒤 사전을 다듬고, 둘 다 강하게 양자화한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="579" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LLaMA-7B를 5.1배 줄이면서 WikiText-2 perplexity는 2.9점만 늘었다. 최신 저랭크 방법보다 압축률이 3.6배 높았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.04491/index.html">SPA-Q: Structure-Preserving Adaptive Post-Training Quantization for Monocular Depth Estimation</a><br>attention 분포를 보존하는 4비트 깊이 추정 양자화</li>
+<li><a href="../2611.07375/index.html">When Scores Conflict with Preferences: Pre-Alignment Diagnosis and Adaptive Correction of Constraint Drift in DPO</a><br>선호와 점수 기준이 충돌하는 쌍이 DPO를 엇나가게 했다</li>
+<li><a href="../2611.11421/index.html">GenRM-Flow: Generators are Process-aware Reward Models in Flow Matching</a><br>영상 생성기 자체의 예측 오차를 보상으로 읽어 냈다</li>
+<li><a href="../2611.21766/index.html">Margin Dynamics for Large Language Model Alignment</a><br>쌍 비교 정렬 손실의 margin 변화를 식으로 풀었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

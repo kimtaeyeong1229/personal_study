@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen3 Technical Report | personal_study</title>
+<meta name="description" content="한 모델이 오래 생각하기와 바로 답하기를 모두 하도록 만든 공개 모델군이다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Qwen3 Technical Report</h1>
+    <p class="one">한 모델이 오래 생각하기와 바로 답하기를 모두 하도록 만든 공개 모델군이다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">An Yang,</span> <span class="author">Anfeng Li,</span> <span class="author">Baosong Yang,</span> <span class="author">Beichen Zhang,</span> <span class="author">Binyuan Hui,</span> <span class="author">Bo Zheng,</span> <span class="author">Bowen Yu,</span> <span class="author">Chang Gao</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.09388;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>수학이나 코딩처럼 여러 단계를 거치는 질문에는 답하기 전에 길게 풀이를 쓰는 추론 모델이 유리하다. 반대로 간단한 질문에는 그 과정이 느리고 비싸다. 그래서 지금까지는 대화용 모델과 추론용 모델을 따로 두고 바꿔 써야 했다. Qwen3는 이 둘을 한 모델에 합치고, 작은 모델까지 싸게 만드는 방법을 찾으려 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>모델은 0.6B에서 235B까지 여러 크기로 나온다. 가장 큰 Qwen3-235B-A22B는 MoE(전문가 묶음 중 일부만 골라 계산하는 구조)라서 전체 파라미터는 235B지만 토큰 하나를 처리할 때는 22B만 쓴다. 사전학습에는 119개 언어와 방언으로 된 36조 토큰을 썼다.</p>
+<p>사후학습에서는 먼저 추론을 강화학습으로 가르친다. 그다음 생각하는 답과 바로 하는 답을 섞은 데이터로 다시 학습시켜 두 방식을 합친다. 사용자가 질문에 /think나 /no think 표시를 붙이면 방식이 바뀐다. 생각에 쓸 토큰 수를 정하는 thinking budget도 줄 수 있다. 작은 모델은 큰 모델의 출력을 따라 배우는 증류로 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1394" height="630" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 사후학습 순서. 큰 모델은 추론 학습과 모드 합치기를 거치고, 작은 모델은 큰 모델에게서 증류로 배운다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>생각 모드의 235B 모델은 AIME&#x27;25 수학 시험에서 81.5점을 받았다. 같은 표에서 DeepSeek-R1은 70.0점, OpenAI-o1은 79.2점, Gemini2.5-Pro는 86.7점이다. 바로 답하는 모드에서는 같은 시험이 24.7점으로 크게 낮아진다. Qwen3-8B를 만들 때, 작은 모델이 쓴 답을 큰 모델의 예측에 맞추는 증류는 GPU 1,800시간으로 AIME&#x27;24 74.4점을 냈고, 강화학습은 17,920시간을 쓰고 67.6점에 그쳤다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table11.webp" width="1401" height="1003" loading="lazy" alt="Table 11"></div>
+    <figcaption><b>Figure 2:</b> 생각 모드의 Qwen3-235B-A22B와 다른 추론 모델의 점수 비교.</figcaption>
+    <div class="src">Table 11, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>점수는 개발팀이 직접 잰 값이다. 일반 지식이나 과학 문제에서는 뒤지는 항목도 있다. 예를 들어 생각 모드의 GPQA-Diamond는 71.1점으로 Gemini2.5-Pro의 84.0점보다 낮다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/adaptive-thinking/index.html">Adaptive Thinking: 바로 답할지, 얼마나 생각할지 정하는 법</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.16982/index.html">Muon is Scalable for LLM Training</a><br>새 최적화 방법 Muon을 큰 모델에 맞게 고쳐 학습 계산을 절반쯤으로 줄였다</li>
+<li><a href="../2505.06708/index.html">Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free</a><br>주의 출력 뒤에 헤드별 시그모이드 게이트 하나를 붙여 성능과 안정성을 높이고 attention sink를 없앴다.</li>
+<li><a href="../2505.10475/index.html">Parallel Scaling Law for Language Models</a><br>같은 모델을 입력만 달리해 여러 번 병렬로 돌리고 합쳐, 파라미터를 늘린 것과 비슷한 효과를 냈다.</li>
+<li><a href="../2506.22403/index.html">HyperCLOVA X THINK Technical Report</a><br>네이버가 한국어 중심 데이터와 Peri-LN 구조로 적은 계산량에 추론 특화 모델을 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understanding R1-Zero-Like Training: A Critical Perspective | personal_study</title>
+<meta name="description" content="R1-Zero식 학습을 뜯어보고, 답을 쓸데없이 길게 만드는 GRPO의 치우침을 고쳤다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Understanding R1-Zero-Like Training: A Critical Perspective</h1>
+    <p class="one">R1-Zero식 학습을 뜯어보고, 답을 쓸데없이 길게 만드는 GRPO의 치우침을 고쳤다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zichen Liu,</span> <span class="author">Changyu Chen,</span> <span class="author">Wenjun Li,</span> <span class="author">Penghui Qi,</span> <span class="author">Tianyu Pang,</span> <span class="author">Chao Du,</span> <span class="author">Wee Sun Lee,</span> <span class="author">Min Lin</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2503.20783;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>DeepSeek-R1-Zero는 지도학습 없이 강화학습만으로 추론 능력을 키웠다고 알려졌다. 학습하면서 답이 길어지고 스스로 되돌아보는 순간도 나타났다. 그런데 이것이 정말 강화학습 덕분인지, 원래 모델에 있던 능력인지, 알고리즘의 부작용인지는 분명하지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>먼저 학습 전의 모델을 조사했다. DeepSeek-V3 기본 모델은 강화학습 전에도 이미 자기 풀이를 되돌아보는 답을 냈다. Qwen2.5-Math는 질문 형식(템플릿) 없이 문제만 줘도 잘 풀었다. 사전학습 때 문제와 답이 이어진 글을 봤을 가능성을 보여 준다.</p>
+<p>다음은 알고리즘이다. GRPO는 풀이마다 점수를 답 길이로 나눈다. 그러면 틀린 답은 길수록 벌을 적게 받는다. 모델이 틀릴 때 길게 쓰는 버릇이 드는 이유다. 또 점수의 흩어진 정도로 나누기 때문에 너무 쉽거나 너무 어려운 문제가 더 크게 반영된다. 저자들은 이 두 나눗셈을 없앤 Dr. GRPO를 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1226" height="393" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 1:</b> GRPO의 두 치우침. 답 길이와 문제 난이도에 따라 학습에 반영되는 크기가 달라진다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Dr. GRPO는 정답률을 비슷하게 유지하면서 틀린 답이 계속 길어지는 현상을 막았다. Qwen2.5-Math-7B에 이 방법과 알맞은 형식을 써서 학습하자 AIME 2024 정답률이 43.3%였다. 비교한 7B 모델 중 가장 높고, SimpleRL-Zero-7B는 26.7%였다. A100 GPU 8장으로 27시간이 걸렸다. 다섯 시험의 평균은 51.4%였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1220" height="633" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 2:</b> Dr. GRPO와 GRPO의 학습 과정과 시험 결과 비교다.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1223" height="555" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 3:</b> 7B 모델들의 수학 시험 정답률. Oat-Zero-7B가 이 논문의 모델이다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>수학 문제와 비교적 작은 공개 모델에서 얻은 결과다. 저자들은 맞지 않는 형식이 원래 실력을 가렸다가 강화학습이 되살리는 경우가 있어, 순수 강화학습의 효과를 크게 주장할 때 조심해야 한다고 했다. 다섯 시험 중 일부에서는 다른 모델이 더 높았다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/reasoning-rl/index.html">추론을 가르치는 RL: Process Reward에서 GRPO 이후까지</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2503.12524/index.html">EXAONE Deep: Reasoning Enhanced Language Models</a><br>긴 사고 과정을 담은 데이터로 EXAONE 3.5를 미세조정해 수학과 코딩에 강한 추론 모델을 만들었다.</li>
+<li><a href="../2503.14476/index.html">DAPO: An Open-Source LLM Reinforcement Learning System at Scale</a><br>추론 모델 강화학습의 숨은 요령 네 가지를 밝히고 코드와 데이터를 모두 공개했다.</li>
+<li><a href="../2504.02495/index.html">Inference-Time Scaling for Generalist Reward Modeling</a><br>채점 원칙과 비평을 스스로 쓰는 보상 모델을 학습해, 여러 번 뽑을수록 채점이 정확해지게 했다.</li>
+<li><a href="../2504.13837/index.html">Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?</a><br>강화학습은 새 추론 능력을 주기보다 원래 있던 능력을 더 잘 꺼내게 한다는 증거를 냈다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

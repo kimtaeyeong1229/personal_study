@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On Weaponization-Resistant Large Language Models with Prospect Theoretic Alignment | personal_study</title>
+<meta name="description" content="prospect theory를 학습에 넣어 공개 모델의 악용 미세조정에 버틴다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>On Weaponization-Resistant Large Language Models with Prospect Theoretic Alignment</h1>
+    <p class="one">prospect theory를 학습에 넣어 공개 모델의 악용 미세조정에 버틴다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>COLING 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">COLING 2025;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>가중치가 공개된 LLM은 조금만 미세조정해도 안전장치가 뚫린다. API 모델을 전제로 만든 보호책으로는 부족하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 학습에서 log-likelihood 최대화를 지나치게 강조해 데이터 편향이 커지는 것이 취약점의 원인이라고 본다. Kahneman과 Tversky의 prospect theory(이득과 손실을 다르게 느끼는 의사결정 이론)를 바탕으로, 생성의 효용을 우선하는 KT-IPA를 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="431" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>많은 미세조정을 거친 뒤에도 높은 성능을 유지하면서 악용에 대한 저항력이 강해졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2025.coling-main.577/index.html">A Chain-of-Task Framework for Instruction Tuning of LLMs Based on Chinese Grammatical Error Correction</a><br>문법 오류 분석 과정을 보조 과제로 나눠 학습해 과교정을 줄였다</li>
+<li><a href="../acl-2025.coling-main.636/index.html">Improved Sparse Upcycling for Instruction Tuning</a><br>중간 표현으로 router를 초기화해 dense 모델을 MoE로 바꾼다</li>
+<li><a href="../acl-2025.coling-main.711/index.html">MDPO: Customized Direct Preference Optimization with a Metric-based Sampler for Question and Answer Generation</a><br>정답 없는 품질 지표로 DPO를 해 좋은 QA 데이터를 생성하는 MDPO</li>
+<li><a href="../acl-2025.coling-main.9/index.html">InstructGEC: Enhancing Unsupervised Grammatical Error Correction with Instruction Tuning</a><br>오류 탐지 지식과 masking을 instruction에 담은 비지도 문법 교정</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

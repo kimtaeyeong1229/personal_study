@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efficient Guided Generation for Large Language Models | personal_study</title>
+<meta name="description" content="정해진 형식만 나오도록, 다음에 쓸 수 있는 토큰을 미리 표로 만들어 둔다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Efficient Guided Generation for Large Language Models</h1>
+    <p class="one">정해진 형식만 나오도록, 다음에 쓸 수 있는 토큰을 미리 표로 만들어 둔다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Brandon T. Willard,</span> <span class="author">Rémi Louf</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2307.09702;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM의 답을 프로그램이 읽으려면 숫자나 JSON처럼 형식이 정확해야 한다. 형식에 어긋나는 토큰을 매번 막으면 되지만, 그러려면 단어장에 있는 토큰 수만 개를 한 글자 쓸 때마다 전부 검사해야 한다. 이 검사가 느려서 실제로 쓰기 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>형식을 ‘상태 기계’로 바꾼다. 상태 기계는 지금 어디까지 썼는지를 칸으로 나타낸 지도다. 소수를 쓰는 형식이라면 ‘아직 시작 전’, ‘정수 부분’, ‘소수점 뒤’ 같은 칸이 있다. 칸마다 다음에 올 수 있는 글자가 정해진다.</p>
+<p>핵심은 검사를 미리 해 두는 것이다. 생성을 시작하기 전에 모든 칸에 대해 “이 칸에서 쓸 수 있는 토큰” 목록을 만들어 둔다. 생성 중에는 지금 칸의 목록만 꺼내 나머지 토큰의 확률을 0으로 만든다. 단어장이 아무리 커도 토큰 하나당 드는 시간은 평균적으로 일정하다.</p>
+<p>괄호가 겹치는 프로그래밍 언어처럼 더 복잡한 문법(CFG)에도 같은 생각을 넓혀 적용했다. 이 방법은 공개 라이브러리 Outlines에 들어 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1074" height="816" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 소수 형식의 상태 기계. 칸마다 허용되는 토큰이 달라, 맞지 않는 토큰은 처음부터 가려진다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GPT-2로 Python 변수 이름을 만들게 하며 Guidance 라이브러리와 시간을 견주었다. 당시 Guidance는 토큰을 하나 낼 때마다 단어장 전체를 훑었고, Outlines는 미리 만든 목록만 꺼냈다. 저자들은 만드는 토큰 수를 100개까지 늘려 가며 비교해 Outlines가 크게 앞선다고 보고했다. Python 문법에 가까운 형식의 목록도 메모리를 50 MB 정도만 썼다고 한다.</p>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>속도 비교가 작은 모델 하나와 간단한 형식 하나뿐이다. 시간을 아끼는 대신 목록을 저장할 메모리를 쓴다. 형식을 강제했을 때 답의 내용이 좋아지는지 나빠지는지는 재지 않았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2306.05685/index.html">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a><br>GPT-4를 심판으로 쓰면 사람 평가와 80% 넘게 일치함을 확인했다.</li>
+<li><a href="../2306.13063/index.html">Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs</a><br>LLM에게 확신도를 물으면 대개 80~100%라고 답해 실제보다 자신만만하다.</li>
+<li><a href="../2307.10928/index.html">FLASK: Fine-grained Language Model Evaluation based on Alignment Skill Sets</a><br>답변에 총점 하나를 주는 대신, 12가지 능력으로 나눠 채점한다.</li>
+<li><a href="../2310.08491/index.html">Prometheus: Inducing Fine-grained Evaluation Capability in Language Models</a><br>채점 기준표를 받아 GPT-4처럼 채점하는 공개 모델을 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

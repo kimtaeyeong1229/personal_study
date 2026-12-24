@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Unified Approach to Routing and Cascading for LLMs | personal_study</title>
+<meta name="description" content="모델을 한 번 고르는 방식과 차례로 시도하는 방식을 합쳐 최적 전략을 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>A Unified Approach to Routing and Cascading for LLMs</h1>
+    <p class="one">모델을 한 번 고르는 방식과 차례로 시도하는 방식을 합쳐 최적 전략을 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jasper Dekoninck,</span> <span class="author">Maximilian Baader,</span> <span class="author">Martin Vechev</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.10347;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>여러 LLM 중 무엇을 쓸지 정하는 길은 둘이다. routing은 질문을 보고 모델 하나를 고른다. 한번 고르면 되돌릴 수 없다. cascade는 작은 모델부터 차례로 답하게 하고 만족스러우면 멈춘다. 중간 모델을 건너뛸 수 없다. 둘 다 최적이라는 증명이 없거나 부족했고, 함께 쓰는 방법도 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 모델 고르기를 정해진 예산 안에서 기대 품질을 가장 높이는 문제로 적었다. 그리고 cascade를 routing의 반복으로 다시 봤다. 매 단계에서 지금 멈추기, 다음 모델까지 돌리기, 그다음까지 돌리기 중 가장 좋은 선택을 고르는 것과 같다는 뜻이다. 이 관점에서 최적의 cascade 전략을 유도하고 증명했다.</p>
+<p>이어서 둘을 합친 cascade routing을 만들었다. 매 단계마다 남은 모델 중 아무것이나 골라 돌릴 수 있고, 건너뛰거나 멈출 수도 있다. 각 모델의 품질과 비용을 미리 짐작한 값과, 답을 본 뒤 고친 값을 함께 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="461" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 모델 하나를 고르는 routing, 차례로 시도하는 cascade, 둘을 합친 cascade routing.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>비용과 성능 곡선 아래 넓이(AUC, %)로 비교했다. RouterBench에서 모델 11개를 쓰고 품질 추정이 정확할 때 cascade routing은 87.30으로, routing 83.30과 기존 cascade 84.25보다 높았다. 코드 수정 시험 SWE-Bench에서 모델 10개를 쓸 때는 54.19로, routing 40.47과 기존 cascade 38.52를 크게 앞섰다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="895" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 모델 수와 잡음 크기별 AUC. 모든 칸에서 cascade routing이 가장 높다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>품질 추정이 부정확하면 이득이 크게 줄어, 그런 과제에서는 차이가 최대 1.2%였다. 저자들도 좋은 추정기가 성패를 가른다고 봤다. RouterBench 실험의 추정값은 정답에 잡음을 섞어 만든 것이다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/model-routing/index.html">Model Routing: 이 질문을 어느 모델에게 맡길 것인가</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2408.03314/index.html">Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters</a><br>문제 난이도에 맞춰 답하는 방식을 바꾸면 모델을 키우는 것보다 나을 때가 있다.</li>
+<li><a href="../2410.03834/index.html">GraphRouter: A Graph-based Router for LLM Selections</a><br>작업, 질문, LLM을 노드로 둔 그래프에서 간선을 예측해, 질문마다 성능과 비용이 맞는 LLM을 고른다.</li>
+<li><a href="../2412.18547/index.html">Token-Budget-Aware LLM Reasoning</a><br>문제마다 알맞은 토큰 예산을 프롬프트에 적어 추론 길이를 크게 줄였다.</li>
+<li><a href="../2412.20993/index.html">Efficiently Scaling LLM Reasoning with Certaindex</a><br>추론 중간에 답이 더 이상 안 바뀌는지를 재는 지표로 일찍 멈춰, 같은 정확도에 계산을 최대 50% 아꼈다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

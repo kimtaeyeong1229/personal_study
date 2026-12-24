@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CondenseVLA: Learnable History Condensation for Efficient Multi-Frame VLA | personal_study</title>
+<meta name="description" content="지난 여러 프레임 정보를 몇 개의 슬롯 토큰으로 압축해 확산 VLA에 과거 기억을 넣었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>CondenseVLA: Learnable History Condensation for Efficient Multi-Frame VLA</h1>
+    <p class="one">지난 여러 프레임 정보를 몇 개의 슬롯 토큰으로 압축해 확산 VLA에 과거 기억을 넣었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Feiyang Hong,</span> <span class="author">Yujie Wei,</span> <span class="author">Bo Zhao,</span> <span class="author">Xiu Su,</span> <span class="author">Hongxun Yao,</span> <span class="author">Shuo Yang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.25927;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>서랍에 물건을 넣고 닫는 작업처럼, 지금 화면만 봐서는 무엇을 이미 했는지 알기 어려운 경우가 많다. 과거 프레임을 그대로 모두 넣으면 토큰이 많아져 느려지고, 쓸모없는 정보도 섞인다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>회의록을 모두 다시 읽는 대신 요점 몇 줄로 정리해 두는 것과 같다. CondenseVLA는 최근 M=20개 프레임의 특징을 저장해 두고, 학습 가능한 질의로 교차 주의를 걸어 K=6개의 슬롯 토큰으로 압축한다.</p>
+<p>이 슬롯은 VLM과 행동 디코더 사이에 들어가고, 현재 프레임은 따로 넣는다. 슬롯들이 같은 정보를 겹쳐 담지 않도록 정규화도 더했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1223" height="642" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> CondenseVLA 구조. 과거 특징을 슬롯 토큰으로 압축해 행동 디코더에 넣는다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Simpler-WidowX 성공률은 비교 모델 CronusVLA의 58.7%에서 69.8%로 올랐다. LIBERO는 97.2%로 96.3%보다 높았다. 실제 Galaxea R1 Lite 로봇에서는 작업당 50번 시험해 52.8%로 45.2%보다 나았다. 지연 시간은 과거 프레임을 그대로 넣는 방식보다 M=20에서 3.8%, M=30에서 7.4% 낮았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1220" height="743" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> Simpler-WidowX 평균 성공률 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 저장 창 밖의 사건은 꺼내 올 수 없고, 기억이 많이 필요한 RMBench 과제의 성공률은 여전히 낮다고 밝혔다. 결과가 M과 K 값에 민감하며, 한 계열의 백본과 한 대의 로봇에서만 평가했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.15675/index.html">Recovering Low-Bit Failures in Vision-Language-Action Policies via Quantization-Conditioned Reinforcement Learning</a><br>양자화로 작아진 VLA를 오프라인 강화학습으로 다듬어, 원래 정밀도 성능에 가깝게 되돌렸다.</li>
+<li><a href="../2610.24804/index.html">SARAM: Sparse Adapter Allocation with Reuse and Merging for Lifelong Robot Learning</a><br>작업이 늘어도 저장 공간과 실행 비용이 크게 늘지 않는 로봇 평생 학습법을 만들었다.</li>
+<li><a href="../2610.25961/index.html">PaceVLA: Adaptive Temporal Action Quantization in Vision-Language-Action Models</a><br>구간마다 행동을 묶어 빠르게 할지 촘촘히 할지 골라 로봇 작업 시간을 줄였다.</li>
+<li><a href="../2611.03103/index.html">VLALagBench: Understanding When and Why VLA Inference Latency Matters</a><br>로봇 모델의 계산 지연이 움직이는 물체를 다룰 때 성공률을 얼마나 깎는지 체계적으로 쟀다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

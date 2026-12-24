@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compositional Reasoning in Language Models under Reinforcement Learning Post-Training | personal_study</title>
+<meta name="description" content="RL에서 쪼갠 기술만 배우면 조합 문제로 넘어가지 못한다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Compositional Reasoning in Language Models under Reinforcement Learning Post-Training</h1>
+    <p class="one">RL에서 쪼갠 기술만 배우면 조합 문제로 넘어가지 못한다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yu He,</span> <span class="author">Yingxi Li,</span> <span class="author">Yifei Wang,</span> <span class="author">Ellen Vitercik</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.19465;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>복잡한 문제는 여러 기술을 순서대로, 때로는 갈래를 나눠 조합해야 풀린다. 강화학습(RL) 후학습이 이런 조합 능력을 키우는지, 기술 하나씩 따로 배우면 조합도 저절로 되는지는 분명하지 않았다. 이 논문은 이를 통제된 과제에서 체계적으로 시험한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 문제를 기술 호출들의 의존 그래프로 본다. 수준 1은 같은 기술을 길게 잇는 사슬, 수준 2는 여러 기술을 번갈아 잇는 사슬, 수준 3은 갈래가 나뉘었다가 합쳐지는 그래프다. 과제는 DSR-Bench의 자료구조 문제로, 삽입과 삭제 같은 연산을 기술로 쓴다.</p>
+<p>기술 하나짜리 문제로만 훈련한 RL-Atomic과 조합 문제로만 훈련한 RL-Compound를 같은 GRPO 단계 수로 비교한다. 주 모델은 Qwen3-4B-Instruct이고, OLMo-3-7B-Instruct와 Llama-3.1-8B-Instruct로도 확인한다. 도구 호출 벤치마크 BFCL로 작은 예비 실험도 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1225" height="473" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 기술 사슬, 다기술 사슬, 갈래와 합류 그래프의 세 수준</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>세 수준과 세 모델 모두에서 비대칭이 나타났다. 쪼갠 기술 훈련은 그 기술 자체는 늘려도 조합 문제로는 잘 옮겨가지 않았다. 반대로 조합 문제 훈련은 조합과 단일 기술 문제 모두에서 좋았다. 기술 전환 횟수가 늘수록 RL-Atomic은 기본 모델 수준에 머물렀다. 갈래와 합류가 있는 수준 3에서는 RL-Atomic이 거의 0 정확도로 무너졌다. SFT는 훈련 범위 안에서는 잘했지만 더 큰 문제에서 급격히 떨어져 RL보다 일반화가 약했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1222" height="788" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> Qwen3-4B-Instruct에서 세 수준별 RL-Atomic과 RL-Compound의 정확도</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 최종 답 정확도만 측정했고, 통제된 자료구조 과제를 썼으며, 실제 과제 검증은 도구 호출 예비 실험뿐이라고 밝힌다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/reasoning-rl/index.html">추론을 가르치는 RL: Process Reward에서 GRPO 이후까지</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.04172/index.html">Rethinking On-Policy Distillation of Large Language Models II: One Training Example</a><br>문제 하나만으로 온폴리시 증류를 해도 전체 데이터 학습 효과의 대부분을 얻음을 보이고 그 이유를 분석했다.</li>
+<li><a href="../2609.08798/index.html">Eliciting Weak-to-Strong Generalization with On-Policy Reverse Distillation</a><br>약한 교사의 변화 방향으로 학생의 정책 기울기를 키워, 강한 학생이 교사를 넘도록 학습을 앞당겼다.</li>
+<li><a href="../2609.29421/index.html">Rufus-Air: An Open LLM Post-Training Recipe</a><br>공개 재료와 여덟 단계 후학습으로 GLM-4.5-Air를 크게 끌어올린다</li>
+<li><a href="../2610.07706/index.html">WASD: Wasserstein-based Knowledge Distillation for Large Language Models</a><br>토큰 임베딩 거리를 반영한 Wasserstein 기반 증류로, 뜻이 비슷한 토큰을 구분하는 지식 증류를 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

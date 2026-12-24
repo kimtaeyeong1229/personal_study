@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling Looped Language Models: Regularization and Efficiency in Depth | personal_study</title>
+<meta name="description" content="700B 모델에 전문가만 공유하는 두 번째 패스를 더해 에이전트 성능을 높인다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Scaling Looped Language Models: Regularization and Efficiency in Depth</h1>
+    <p class="one">700B 모델에 전문가만 공유하는 두 번째 패스를 더해 에이전트 성능을 높인다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Boyi Zeng,</span> <span class="author">Jianyu Wei,</span> <span class="author">Bo Yang,</span> <span class="author">Zekang Li,</span> <span class="author">Shijie Cao,</span> <span class="author">Zhouhan Lin,</span> <span class="author">Fuli Luo</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2612.13385;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>루프는 보통 작은 모델을 처음부터 훈련할 때 연구되었다. 이미 사전학습된 거대 MoE 모델에 루프를 더하면 도움이 되는지, 무엇을 반복하고 무엇을 공유해야 하는지는 잘 알려지지 않았다. 고품질 에이전트 데이터는 적어서 같은 데이터를 여러 번 학습해야 하는데, 이때 과적합도 문제가 된다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 HySparse2 구조의 약 700B 파라미터 MoE 모델(MiMiMo)에서 22층 블록을 한 번 더 통과시킨다. 세 가지 방식을 같은 FLOPs로 비교한다. 모든 가중치를 공유하는 model loop, 아무것도 공유하지 않고 층을 복제하는 depth upcycling, 전문가(expert)만 공유하고 나머지는 새로 두는 expert-tied loop다.</p>
+<p>각 모델을 에이전트 궤적 데이터로 supervised fine-tuning한다. 데이터는 최대 8번까지 반복해 보고, 87B 토큰을 학습한다. 블록 전체를 반복하는 방식과 층마다 제자리에서 반복하는 방식도 비교한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1393" height="1095" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> MiMiMo 구조와 두 번째 패스에서 무엇을 공유하는지 비교</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>expert-tied loop는 파라미터를 0.74%만 늘렸는데, depth upcycling은 38%를 늘렸다. 그런데도 expert-tied loop가 검증 손실과 held-out 손실이 가장 낮았고 세 벤치마크에서 upcycling과 맞먹었다. 루프 모델은 훈련 손실이 더 높았지만 검증 손실은 0.072(11%) 낮아, 구조 자체가 정규화 역할을 했다. DeepSWE에서는 44.0%를 풀어 일반 모델(23.0%)보다 높았고, 롤아웃당 생성 토큰은 11~36% 적었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1397" height="939" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 파라미터 효율, 정규화 효과, 토큰 효율을 보여 주는 핵심 결과</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>두 번 통과만 실험했고, 700B 규모에서는 에이전트 궤적 fine-tuning만 했다. 처음부터 훈련이나 추가 사전학습은 작은 모델에서만 확인했고, 루프는 토큰당 계산을 늘린다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/looped-transformer/index.html">Looped Transformer: 같은 층을 여러 번 돌려 깊이를 만드는 법</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.35712/index.html">Looped Transformers: Architecture, Training, and Inference</a><br>루프 Transformer 연구를 구조, 훈련, 추론으로 나눠 정리한다</li>
+<li><a href="../2611.39694/index.html">Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents</a><br>층과 반복이 공유하는 토큰 latent로 루프 모델의 KV cache를 줄인다</li>
+<li><a href="../acl-2023.emnlp-main.791/index.html">CLEVR-Implicit: A Diagnostic Dataset for Implicit Reasoning in Referring Expression Comprehension</a><br>비교로 물체를 가리키는 암시적 표현을 다루는 CLEVR-Implicit와 TIE</li>
+<li><a href="../acl-2025.emnlp-main.111/index.html">Unveiling Internal Reasoning Modes in LLMs: A Deep Dive into Latent Reasoning vs. Factual Shortcuts with Attribute Rate Ratio</a><br>LLM의 여러 단계 추론과 지름길 암기를 내부에서 구별하는 지표 ARR</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

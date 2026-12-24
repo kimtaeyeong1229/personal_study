@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Principled RL for Diffusion LLMs Emerges from a Sequence-Level Perspective | personal_study</title>
+<meta name="description" content="확산 언어 모델의 강화학습을 토큰 단위가 아닌 문장 전체 단위로 다시 짜서 큰 성능 향상을 얻었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Principled RL for Diffusion LLMs Emerges from a Sequence-Level Perspective</h1>
+    <p class="one">확산 언어 모델의 강화학습을 토큰 단위가 아닌 문장 전체 단위로 다시 짜서 큰 성능 향상을 얻었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jingyang Ou,</span> <span class="author">Jiaqi Han,</span> <span class="author">Minkai Xu,</span> <span class="author">Shaoxuan Xu,</span> <span class="author">Jianwen Xie,</span> <span class="author">Stefano Ermon,</span> <span class="author">Yi Wu,</span> <span class="author">Chongxuan Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2512.03759;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>확산 언어 모델(dLLM)은 빈칸 투성이 문장을 여러 단계에 걸쳐 채워 글을 만든다. GRPO 같은 강화학습은 왼쪽부터 한 토큰씩 쓰는 모델을 전제로, 토큰마다 앞 토큰들이 주어졌을 때의 확률을 쓴다. 확산 모델은 이런 토큰별 확률을 자연스럽게 주지 않아서, 기존 연구는 근사를 억지로 끼워 넣거나 계산이 무거운 방법을 썼다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ESPO는 문장 하나를 만드는 일 전체를 하나의 행동으로 본다. 그러면 토큰별 확률은 필요 없고 문장 전체의 확률만 있으면 된다. 확산 모델에서 이 값은 정확히 계산하기 어려워, 그 하한인 ELBO를 대신 쓴다. ELBO는 빈칸을 무작위로 뚫고 모델이 얼마나 잘 채우는지로 추정한다.</p>
+<p>대규모 학습에서 안정성을 높이는 장치도 더했다. 새 정책과 옛 정책의 비율을 토큰 수로 나눠 정규화해 값이 폭발하지 않게 했다. 원래 모델에서 멀어지는 정도를 재는 KL 추정 방식도 기울기가 안정적인 것으로 골랐다. LLaDA와 Dream 모델로 수학, 코드, 계획 과제에서 실험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="614" height="644" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> Sudoku 학습에서 행동 단위(토큰 대 문장)와 확률 근사(mean-field 대 ELBO)에 따른 성능. 문장 단위와 ELBO 조합이 가장 좋다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LLaDA-8B-Instruct에서 Countdown 평균 정확도는 ESPO가 81.0으로, 기존 방법 wd1의 48.3과 diffu-GRPO의 33.9보다 높았다. 강화학습 전 18.7에서 62.3점 오른 것이다. Sudoku는 15.7에서 86.0이 됐다. GSM8K 평균은 75.9에서 82.0, MATH 평균은 37.0에서 39.5로 꾸준히 올랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1227" height="478" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 수학과 계획 벤치마크에서 ESPO와 기존 확산 모델 강화학습 방법 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>ELBO를 추정할 때 쓰는 표본 수를 늘리면 학습 시간이 늘어, 표본 4개일 때 1개보다 학습 시간이 161%였다. 확산 모델은 생성 단계에서 KV 캐시를 재사용하기 어려워 답 생성 시간이 학습의 대부분을 차지한다. 수학과 코드의 향상은 계획 과제보다 작았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2511.19399/index.html">DR Tulu: Reinforcement Learning with Evolving Rubrics for Deep Research</a><br>학습과 함께 진화하는 채점 기준으로 강화학습해, 긴 보고서를 쓰는 공개 딥리서치 모델 DR Tulu-8B를 만들었다.</li>
+<li><a href="../2512.01775/index.html">How Does RL Post-training Induce Skill Composition? A Case Study on Countdown</a><br>Countdown 문제의 풀이를 식 나무로 분석해, 강화학습이 어떤 기술 조합을 어떤 순서로 배우는지 보였다.</li>
+<li><a href="../2512.16649/index.html">JustRL: Scaling a 1.5B LLM with a Simple RL Recipe</a><br>단일 단계, 고정 하이퍼파라미터의 단순한 강화학습만으로 1.5B 추론 모델을 최고 수준으로 올렸다.</li>
+<li><a href="../2602.01685/index.html">Semantic-aware Wasserstein Policy Regularization for Large Language Model Alignment</a><br>RLHF의 KL 규제를 토큰 뜻의 거리를 반영하는 Wasserstein 거리로 바꿔, 정렬 성능을 높였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

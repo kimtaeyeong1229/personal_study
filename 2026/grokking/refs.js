@@ -1,6 +1,6 @@
 window.REFS = {
   power2022: { title: "Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets", authors: "A. Power, Y. Burda, H. Edwards, I. Babuschkin, V. Misra", venue: "arXiv:2201.02177, 2022", url: "https://arxiv.org/abs/2201.02177" },
-  nanda2023: { title: "Progress Measures for Grokking via Mechanistic Interpretability", authors: "N. Nanda, L. Chan, T. Lieberum, J. Smith, J. Steinhardt", venue: "ICLR, 2023", url: "https://arxiv.org/abs/2301.05217" },
+  nanda2023: { title: "Progress Measures for Grokking via Mechanistic Interpretability", authors: "N. Nanda, L. Chan, T. Lieberum, J. Smith, J. Steinhardt", venue: "ICLR, 2023", url: "../../paper/2301.05217/index.html" },
   liu2022omni: { title: "Omnigrok: Grokking Beyond Algorithmic Data", authors: "Z. Liu, E.J. Michaud, M. Tegmark", venue: "ICLR, 2023", url: "https://arxiv.org/abs/2210.01117" },
   liu2022eff: { title: "Towards Understanding Grokking: An Effective Theory of Representation Learning", authors: "Z. Liu, O. Kitouni, N. Nolte, E.J. Michaud, M. Tegmark, M. Williams", venue: "NeurIPS, 2022", url: "https://arxiv.org/abs/2205.10343" },
   nakkiran2019: { title: "Deep Double Descent: Where Bigger Models and More Data Hurt", authors: "P. Nakkiran, G. Kaplun, Y. Bansal, T. Yang, B. Barak, I. Sutskever", venue: "ICLR, 2020", url: "https://arxiv.org/abs/1912.02292" },
@@ -17,6 +17,6 @@ window.REFS = {
   kaplan2020: { title: "Scaling Laws for Neural Language Models", authors: "J. Kaplan, S. McCandlish, T. Henighan, T.B. Brown, B. Chess, R. Child, S. Gray, A. Radford, J. Wu, D. Amodei", venue: "arXiv:2001.08361, 2020", url: "https://arxiv.org/abs/2001.08361" },
   hoffmann2022: { title: "Training Compute-Optimal Large Language Models", authors: "J. Hoffmann, S. Borgeaud, A. Mensch, et al.", venue: "NeurIPS, 2022", url: "https://arxiv.org/abs/2203.15556" },
   srivastava2022: { title: "Beyond the Imitation Game: Quantifying and Extrapolating the Capabilities of Language Models (BIG-bench)", authors: "A. Srivastava, A. Rastogi, A. Rao, et al.", venue: "Transactions on Machine Learning Research, 2023", url: "https://arxiv.org/abs/2206.04615" },
-  muennighoff2023: { title: "Scaling Data-Constrained Language Models", authors: "N. Muennighoff, A.M. Rush, B. Barak, T. Le Scao, A. Piktus, N. Tazi, S. Pyysalo, T. Wolf, C. Raffel", venue: "NeurIPS, 2023", url: "https://arxiv.org/abs/2305.16264" },
+  muennighoff2023: { title: "Scaling Data-Constrained Language Models", authors: "N. Muennighoff, A.M. Rush, B. Barak, T. Le Scao, A. Piktus, N. Tazi, S. Pyysalo, T. Wolf, C. Raffel", venue: "NeurIPS, 2023", url: "../../paper/2305.16264/index.html" },
   brown2020: { title: "Language Models are Few-Shot Learners", authors: "T.B. Brown, B. Mann, N. Ryder, et al.", venue: "NeurIPS, 2020", url: "https://arxiv.org/abs/2005.14165" }
 };

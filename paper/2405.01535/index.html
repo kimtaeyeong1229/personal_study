@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prometheus 2: An Open Source Language Model Specialized in Evaluating Other Language Models | personal_study</title>
+<meta name="description" content="점수 매기기와 둘 중 고르기를 모두 하는 공개 심판 모델이다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Prometheus 2: An Open Source Language Model Specialized in Evaluating Other Language Models</h1>
+    <p class="one">점수 매기기와 둘 중 고르기를 모두 하는 공개 심판 모델이다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Seungone Kim,</span> <span class="author">Juyoung Suk,</span> <span class="author">Shayne Longpre,</span> <span class="author">Bill Yuchen Lin,</span> <span class="author">Jamin Shin,</span> <span class="author">Sean Welleck,</span> <span class="author">Graham Neubig,</span> <span class="author">Moontae Lee</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2405.01535;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 심판에게 시키는 일은 두 가지다. 답 하나에 점수를 매기는 일과, 두 답 중 나은 쪽을 고르는 일이다. 기존 공개 심판은 둘 중 하나만 할 수 있거나, 도움이 되는지 같은 정해진 기준만 봤다. 점수도 사람이나 GPT-4의 판단과 많이 달랐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Prometheus 2는 두 일을 각각 따로 배운 뒤 하나로 합친다. 먼저 같은 모델을 두 벌 준비한다. 한 벌은 점수 매기기 자료(Feedback Collection)로, 다른 한 벌은 둘 중 고르기 자료(Preference Collection)로 학습시킨다. 뒤의 자료는 이번에 새로 만든 것으로 평가 기준이 1,000개가 넘는다.</p>
+<p>그다음 두 모델의 가중치, 곧 내부 숫자들을 일정 비율로 섞는다. 이를 가중치 병합이라고 한다. 두 과목을 따로 공부한 학생의 머리를 합치는 셈이다. 두 자료를 한꺼번에 가르치는 방식과도 비교했다. 바탕 모델은 Mistral-7B와 Mixtral-8x7B다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1391" height="828" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 점수 매기기와 둘 중 고르기의 비교. 어떤 기준을 쓰느냐에 따라 판정이 달라진다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>점수 매기기에서 GPT-4와의 평균 상관은 7B 기준으로 병합이 0.624, 함께 학습이 0.485, 점수 매기기만 학습이 0.539였다. 둘 중 고르기 정확도도 병합이 73.50으로 함께 학습의 73.06보다 조금 높았다. 사람 선호 시험인 HHH Alignment에서 8x7B 모델은 85.52%, GPT-4는 90.95%였다. 공개 심판 가운데서는 사람과 GPT-4, Claude 3 Opus의 점수에 가장 가까웠다고 보고했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table5.webp" width="1389" height="654" loading="lazy" alt="Table 5"></div>
+    <figcaption><b>Figure 2:</b> 한 가지만 학습, 함께 학습, 가중치 병합의 비교. 병합한 모델의 평균이 가장 높다.</figcaption>
+    <div class="src">Table 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>1~5점 척도나 A와 B 중 고르기만 할 수 있다. GPT-4 같은 비공개 모델에는 여러 시험에서 뒤진다. 다른 심판과 점수가 비슷하다는 것만으로 좋은 심판임을 다 보일 수는 없다고 저자들도 적었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2310.08491/index.html">Prometheus: Inducing Fine-grained Evaluation Capability in Language Models</a><br>채점 기준표를 받아 GPT-4처럼 채점하는 공개 모델을 만들었다.</li>
+<li><a href="../2402.13904/index.html">Calibrating Large Language Models with Sample Consistency</a><br>같은 질문을 여러 번 물어 답이 얼마나 모이는지로 모델의 확신을 잰다.</li>
+<li><a href="../2406.05761/index.html">The BiGGen Bench: A Principled Benchmark for Fine-grained Evaluation of Language Models with Language Models</a><br>문제마다 채점 기준을 따로 붙여 언어 모델의 9가지 능력을 잰다.</li>
+<li><a href="../2408.02442/index.html">Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models</a><br>JSON처럼 형식을 강제하면 LLM의 추론 정답률이 떨어질 수 있다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

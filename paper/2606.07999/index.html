@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efficient Skill Grounding via Code Refactoring with Small Language Models | personal_study</title>
+<meta name="description" content="로봇이 바뀌면 기술 코드를 새로 쓰지 않고 실행 부분만 고쳐, 작은 언어 모델로도 적응하게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>Efficient Skill Grounding via Code Refactoring with Small Language Models</h1>
+    <p class="one">로봇이 바뀌면 기술 코드를 새로 쓰지 않고 실행 부분만 고쳐, 작은 언어 모델로도 적응하게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sera Choi et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.07999;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델이 로봇 동작 코드를 만들어 주는 방식(CaP)은 로봇 팔이나 집게가 바뀌면 코드를 처음부터 다시 생성한다. 큰 LLM을 쓰면 느리고 비싸고, 작은 언어 모델(sLM)을 쓰면 실패가 잦다. 작업 도중 환경이 달라질 때도 같은 문제가 생긴다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>요리법에서 재료 하나가 바뀌면 그 줄만 고치는 것과 같다. RECENT는 기술을 코드로 저장하되, 변하지 않는 의도와 로봇마다 달라지는 실행 연결 부분을 나눠 둔다.</p>
+<p>미리 LLM으로 기술 코드 저장소를 만들고 공통 로봇에서 검증해 둔다. 로봇, 능력, 기술의 관계는 온톨로지(개념 관계 지도)로 정리한다. 배치할 때는 Qwen2.5-Coder-7B 같은 작은 모델이 달라진 실행 부분의 줄만 채워 넣고, 실행 중 문제가 생기면 그 자리에서 고친다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="627" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 기존 방식은 코드를 새로 만들고, RECENT는 필요한 줄만 고친다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>RLBench 시뮬레이션에서 Panda 팔을 UR5, Sawyer로 바꾸는 조건의 성공률은 73.00%, 집게를 바꾸는 조건은 82.50%였다. 가장 강한 기준인 RepairAgent는 42.00%, 52.17%였고, 큰 LLM을 쓰는 CaP-Codex는 67.50%, 74.85%였다. 작업이 멈추는 시간은 1.77초, 2.34초로 RepairAgent의 50.53초, 84.37초보다 훨씬 짧았다. 온톨로지를 빼면 성공률이 61.66%p 떨어졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="439" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 팔과 집게를 바꾼 두 조건에서 성공률, 생성 비용, 멈춤 시간 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 이 방법이 한 번 만들어 검증한 공통 온톨로지가 있는 환경을 전제로 하며, 그 범위를 벗어난 새 능력은 다루지 못한다고 밝혔다. 실험은 RLBench 시뮬레이션에서 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.11817/index.html">See What Matters: Differentiable Grid Sample Pruning for Generalizable Vision-Language-Action Model</a><br>로봇 모델이 볼 이미지 위치를 연속 좌표로 골라 시각 토큰을 256개에서 16개로 줄였다.</li>
+<li><a href="../2605.14950/index.html">Evo-Depth: A Lightweight Depth-Enhanced Vision-Language-Action Model</a><br>깊이 센서 없이 여러 카메라 RGB에서 깊이 단서를 뽑아 쓰는 0.9B 크기의 작은 VLA를 만들었다.</li>
+<li><a href="../2606.31382/index.html">Revisiting Parameter Redundancy in Vision-Language-Action Models: Insights from VLM-to-VLA Adaptation</a><br>VLA 가지치기는 미세 조정 없이 평가해야 정말 쓸모없는 파라미터를 가려낼 수 있음을 보였다.</li>
+<li><a href="../2609.34911/index.html">Don&#x27;t Throw Away the Tail: Action Upcycling for Policy Acceleration</a><br>버리던 행동 묶음의 뒷부분을 움직임이 매끄러울 때 계속 실행해 정책 호출 수를 줄였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

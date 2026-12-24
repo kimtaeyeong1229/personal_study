@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Looped Transformers are Better at Learning Learning Algorithms | personal_study</title>
+<meta name="description" content="층을 반복하는 Transformer가 훨씬 적은 파라미터로 학습 알고리즘을 익혔다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Looped Transformers are Better at Learning Learning Algorithms</h1>
+    <p class="one">층을 반복하는 Transformer가 훨씬 적은 파라미터로 학습 알고리즘을 익혔다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Liu Yang,</span> <span class="author">Kangwook Lee,</span> <span class="author">Robert Nowak,</span> <span class="author">Dimitris Papailiopoulos</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2311.12424;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Transformer는 예시 몇 개(x와 y의 쌍)를 보여 주면 따로 재학습하지 않아도 규칙을 찾아 답한다. 이를 in-context learning이라 한다. 선형 회귀 같은 문제를 푸는 전통적인 방법은 같은 계산을 되풀이해 답을 다듬는 식인데, 보통 Transformer에는 그런 반복 구조가 없다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>층을 새로 쌓는 대신 한 묶음의 층을 계속 다시 돌린다. 다듬기 한 번에 해당하는 계산만 배우면 되니 파라미터가 적게 든다. 답을 조금씩 고쳐 더 이상 변하지 않는 지점(고정점)에 이르게 하는 것이 목표다.</p>
+<p>두 가지가 중요했다. 하나는 매 반복마다 원래 입력을 다시 더해 주는 것(input injection)이다. 이것이 없으면 학습한 횟수를 넘겨 돌릴 때 답이 무너졌다. 다른 하나는 손실을 재는 방법이다. 전체 b번 반복 중 마지막 T번 구간에서만 손실을 계산하고, 반복 횟수를 적당히 정해 답이 안정되도록 했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1224" height="624" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 선형 회귀를 예로 든 그림. 같은 Transformer 블록을 되풀이해 답을 점점 다듬는다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="451" height="580" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 입력을 매번 다시 더해 주지 않으면 학습한 횟수를 지난 뒤 오차가 커진다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>선형 회귀에서 반복 Transformer는 12층 Transformer와 비슷한 오차를 냈고 최소제곱법 해와도 가까웠다. 파라미터는 1/12만 썼다. 30번 반복으로 학습했지만 그보다 더 돌려도 답이 안정적으로 유지됐다. sparse 선형 함수, 결정 트리, 2층 ReLU 신경망 데이터에서도 보통 Transformer와 비슷하거나 더 나았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1221" height="483" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 3:</b> 왼쪽은 학습한 반복 횟수를 넘겨도 오차가 안정적임을, 오른쪽은 보통 Transformer와 오차가 비슷함을 보여 준다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>학습 때와 같은 분포의 입력에서만 잘 된다. 저자들은 모델이 어떤 입력에도 통하는 진짜 알고리즘을 찾은 것은 아니며, 줄어들지 않는 오차 바닥이 남는다고 밝혔다. 작은 인공 데이터 실험이고, b와 T는 과제마다 따로 찾아야 한다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/looped-transformer/index.html">Looped Transformer: 같은 층을 여러 번 돌려 깊이를 만드는 법</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2310.07096/index.html">Sparse Universal Transformer</a><br>층을 공유하는 Transformer에 전문가 선택과 조기 종료를 넣어 계산을 줄였다</li>
+<li><a href="../2310.10845/index.html">CoTFormer: A Chain-of-Thought Driven Architecture with Budget-Adaptive Computation Cost at Inference</a><br>같은 층을 반복하되 이전 반복의 결과까지 보게 해 절반 층으로 같은 성능을 냈다</li>
+<li><a href="../2402.13572/index.html">AlgoFormer: An Efficient Transformer Framework with Algorithmic Structures</a><br>준비, 반복, 마무리 세 부분으로 나눈 Transformer로 알고리즘을 흉내 냈다</li>
+<li><a href="../2403.09629/index.html">Quiet-STaR: Language Models Can Teach Themselves to Think Before Speaking</a><br>아무 글이나 읽으면서 토큰마다 속으로 생각하는 법을 스스로 배웠다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

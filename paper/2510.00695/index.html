@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAMLET: Switch your Vision-Language-Action Model into a History-Aware Policy | personal_study</title>
+<meta name="description" content="지금 화면만 보던 로봇 모델에 가벼운 기억 장치를 붙여, 앞 상황을 알아야 하는 일을 하게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>HAMLET: Switch your Vision-Language-Action Model into a History-Aware Policy</h1>
+    <p class="one">지금 화면만 보던 로봇 모델에 가벼운 기억 장치를 붙여, 앞 상황을 알아야 하는 일을 하게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Myungkyu Koo,</span> <span class="author">Daewon Choi,</span> <span class="author">Taeyoung Kim,</span> <span class="author">Kyungmin Lee,</span> <span class="author">Changyeon Kim,</span> <span class="author">Younggyo Seo,</span> <span class="author">Jinwoo Shin</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.00695;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>많은 로봇 모델은 지금 보이는 화면만 보고 움직인다. 그러면 컵을 이미 덮었는지, 두 번 옮겨야 할 일을 몇 번 했는지 알 수 없다. 지난 화면을 그대로 여러 장 넣으면 느려지고 메모리를 많이 쓴다. 화면 네 장을 더 넣자 계산이 약 35% 느려지고 메모리는 약 3.6배가 됐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1223" height="751" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 지난 상황을 알아야 하는 과제. 지금 화면만으로는 다음 행동을 정할 수 없다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>HAMLET은 지난 화면을 통째로 들고 다니지 않고 순간마다 메모 한 장만 남긴다. 순간 토큰이라는 작은 요약이다. 요약이 매 순간의 차이를 담도록, 같은 순간은 가깝게 다른 순간은 멀게 만드는 학습으로 시작점을 잡는다.</p>
+<p>작은 기억 모듈이 지난 메모들을 훑어 지금 필요한 내용을 모으고, 이것을 동작 예측에 넣는다. 이미 학습된 로봇 모델에 덧붙여 쓰므로 처음부터 다시 학습할 필요가 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1218" height="725" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 순간 토큰으로 요약하고 기억 모듈로 모으는 HAMLET의 구조.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>과거를 알아야 하는 실제 로봇 과제에서 평균 76.4%를 성공했다. 바탕 모델 GR00T N1.5는 29.2%, 지난 화면을 그대로 넣은 방식은 45.8%였다. 물건을 두 번 옮기는 과제는 12.5%에서 66.7%로 올랐다. 기억이 덜 중요한 시뮬레이션에서도 RoboCasa는 64.1에서 66.4로, LIBERO는 95.6에서 97.7로 조금 올랐다. 다른 모델 CogACT에 붙였을 때도 SimplerEnv 성공률이 52.1에서 63.5가 됐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1223" height="408" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 3:</b> 실제 로봇 과제의 성공률 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>순간 토큰의 시작점을 잡는 학습에 추가 비용이 든다. 동작을 토큰으로 차례차례 내는 자기회귀 방식 모델에는 그대로 옮기기 어려울 수 있다고 저자들이 밝혔다. 실제 로봇 결과는 과제마다 24번 시험한 값이다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.15659/index.html">FLARE: Robot Learning with Implicit World Modeling</a><br>로봇이 동작을 정하면서 앞으로 보일 장면의 요약도 함께 떠올리게 해 성공률을 높였다.</li>
+<li><a href="../2506.21539/index.html">WorldVLA: Towards Autoregressive Action World Model</a><br>한 모델이 동작도 만들고 그 동작 뒤의 장면도 예측한다.</li>
+<li><a href="../2510.05681/index.html">Verifier-free Test-Time Sampling for Vision-Language-Action Models</a><br>로봇 모델이 동작을 여러 개 뽑고 스스로 가장 확실한 것을 고르게 했다. 따로 채점 모델은 없다.</li>
+<li><a href="../2510.22201/index.html">ACG: Action Coherence Guidance for Flow-based Vision-Language-Action models</a><br>로봇 동작의 떨림을 줄이기 위해, 일부러 뒤죽박죽인 동작을 만들고 그 반대쪽으로 이끌었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

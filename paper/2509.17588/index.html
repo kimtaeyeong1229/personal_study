@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interpreting Attention Heads for Image-to-Text Information Flow in Large Vision-Language Models | personal_study</title>
+<meta name="description" content="이미지 정보가 글로 넘어갈 때 어떤 어텐션 헤드가 일하는지 헤드별 기여도로 추적했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Interpreting Attention Heads for Image-to-Text Information Flow in Large Vision-Language Models</h1>
+    <p class="one">이미지 정보가 글로 넘어갈 때 어떤 어텐션 헤드가 일하는지 헤드별 기여도로 추적했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jinyeong Kim et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025 Workshop</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.17588;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>이미지에 대한 질문에 답하는 모델은 어텐션 헤드를 통해 이미지 정보를 글 쪽으로 옮긴다. 헤드가 수백 개나 동시에 움직여서 무엇이 중요한지 알기 어렵다. 헤드 하나를 꺼도 다른 헤드가 대신해 버리기 때문에, 하나씩 꺼 보는 방법으로는 중요도가 잘 드러나지 않는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>팀 경기에서 선수 조합을 바꿔 가며 여러 번 뛰게 하면 각 선수의 기여를 추정할 수 있다. 저자들은 헤드를 무작위로 여러 개씩 끄고 답이 얼마나 약해지는지 기록했다. 그 자료에 단순한 선형 식을 맞추면 헤드마다 기여도 점수가 나온다. 이를 헤드 기여도(head attribution)라고 부른다.</p>
+<p>대상은 &quot;사진 속 주된 물체가 무엇인가&quot;라는 단순한 질문이다. 이미지 조각마다 같은 방법을 적용해 어느 조각의 정보가 쓰였는지도 살폈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1225" height="747" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 헤드를 끄는 실험과 정보 흐름의 요약. 글 정보가 먼저 모인 자리에 이미지 정보가 들어온다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>예측한 값과 실제 값의 상관은 모든 모델에서 0.88을 넘었다. 답을 재현하는 데 필요한 헤드 수도 다른 고르기 방법보다 적었다. 중요한 헤드는 중간 이후 층에 모여 있었고, 이미지를 많이 바라보는 헤드가 꼭 중요한 것은 아니었다. 뜻이 비슷한 물체에는 비슷한 헤드들이 쓰였고 그림체가 달라도 마찬가지였다. 이미지 정보는 &quot;ASSISTANT&quot; 같은 역할 표시 자리와 마지막 자리로 모였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1218" height="482" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> LLaVA-1.5-7B에서 얻은 헤드 기여도의 예.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>주된 물체를 알아맞히는 단순한 과제만 분석했다. 여러 헤드가 나눠서 일하기 때문에 헤드 하나하나에 분명한 역할을 붙이기는 어렵다고 저자들은 말한다. 워크숍에 발표된 논문이다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2508.13650/index.html">CRISP: Persistent Concept Unlearning via Sparse Autoencoders</a><br>위험한 지식에 반응하는 내부 특징을 찾아, 모델 가중치 자체에서 꺼지도록 다시 학습시켰다.</li>
+<li><a href="../2509.17401/index.html">Interpreting vision transformers via residual replacement model</a><br>비전 트랜스포머의 모든 층에서 특징 6.6K개를 사람이 살펴보고, 이해하기 쉬운 회로로 바꿔 보였다.</li>
+<li><a href="../2510.26186/index.html">ConceptScope: Characterizing Dataset Bias via Disentangled Visual Concepts</a><br>이미지 데이터셋에서 특정 클래스에 붙어 다니는 배경이나 물체를 사람 표시 없이 찾아냈다.</li>
+<li><a href="../2510.26784/index.html">LLMs Process Lists With General Filter Heads</a><br>&quot;과일만 골라라&quot; 같은 조건을 담아 두는 어텐션 헤드를 찾고, 다른 목록에 옮겨도 작동함을 보였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

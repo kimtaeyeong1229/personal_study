@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents | personal_study</title>
+<meta name="description" content="층과 반복이 공유하는 토큰 latent로 루프 모델의 KV cache를 줄인다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents</h1>
+    <p class="one">층과 반복이 공유하는 토큰 latent로 루프 모델의 KV cache를 줄인다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Dehong Zheng,</span> <span class="author">Tong Zhu,</span> <span class="author">Yunkai Chai,</span> <span class="author">Xiaoyang Chen,</span> <span class="author">Zefeng He,</span> <span class="author">Zhe Xu,</span> <span class="author">Xuyang Hu,</span> <span class="author">Xinyu Zhang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.39694;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>루프 모델은 층을 반복할 때마다 KV를 새로 저장한다. 12층을 4번 반복하면 토큰마다 48개의 KV 기록이 쌓여 메모리가 크게 늘어난다. 기존 압축 방식인 multi-head latent attention(MLA)을 그대로 써도 층과 반복마다 따로 latent를 저장해야 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>TALA(Token-Anchored Latent Attention)는 KV에 담긴 정보 중 토큰 자체에서 오는 부분은 모든 층과 반복이 공유할 수 있다고 본다. 그래서 토큰마다 기본 latent(base) 하나를 만들어 전체에서 함께 쓴다. 각 층의 각 반복에서는 현재 상태로부터 작은 단계별 latent(stage)만 새로 만든다.</p>
+<p>실제 key와 value는 층마다 다른 투영으로 base와 stage를 풀어 더해 만든다. 투영 가중치는 반복끼리 공유한다. 이렇게 하면 문맥에 따라 다듬는 부분에만 저장 용량을 쓰게 된다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1260" height="719" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 토큰마다 공유하는 base latent와 층별 stage latent로 KV를 만드는 구조</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>약 450M 모델을 20B 토큰으로 훈련했을 때 TALA는 KV를 11.93배 압축하고도 일반 루프 모델보다 NLL이 2.511로 낮았다(일반 2.538). 상식 벤치마크 평균은 51.31 대 50.11이었다. 약 1.2B 모델을 100B 토큰으로 훈련하면 같은 KV 예산의 LT-MLA보다 46.7% 적은 FLOPs로 같은 훈련 손실에 도달했다. RULER 평균도 68.93으로 LT-MLA(63.22)보다 높았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1401" height="297" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> 1.2B 모델 100B 토큰 훈련에서 TALA와 LT-MLA 비교</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>실험은 약 1.2B 규모까지다. 그보다 큰 모델과 더 긴 훈련에서도 같은 이득이 나는지는 확인하지 않았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.33896/index.html">Looped Models are Fast Multi-Token Predictors</a><br>루프 한 번으로 여러 토큰을 미리 쓰고 전체 루프로 검증해 빨라진다</li>
+<li><a href="../2611.35712/index.html">Looped Transformers: Architecture, Training, and Inference</a><br>루프 Transformer 연구를 구조, 훈련, 추론으로 나눠 정리한다</li>
+<li><a href="../2612.13385/index.html">Scaling Looped Language Models: Regularization and Efficiency in Depth</a><br>700B 모델에 전문가만 공유하는 두 번째 패스를 더해 에이전트 성능을 높인다</li>
+<li><a href="../acl-2023.emnlp-main.791/index.html">CLEVR-Implicit: A Diagnostic Dataset for Implicit Reasoning in Referring Expression Comprehension</a><br>비교로 물체를 가리키는 암시적 표현을 다루는 CLEVR-Implicit와 TIE</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

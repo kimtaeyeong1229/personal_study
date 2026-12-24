@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adapt2Reward: Adapting Video-Language Models to Generalizable Robotic Rewards via Failure Prompts | personal_study</title>
+<meta name="description" content="실패 사례를 묶은 프롬프트로 영상 언어 모델을 보상 함수로 바꿨다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>Adapt2Reward: Adapting Video-Language Models to Generalizable Robotic Rewards via Failure Prompts</h1>
+    <p class="one">실패 사례를 묶은 프롬프트로 영상 언어 모델을 보상 함수로 바꿨다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yanting Yang,</span> <span class="author">Minghao Chen,</span> <span class="author">Qibo Qiu,</span> <span class="author">Jiahao Wu,</span> <span class="author">Wenxiao Wang,</span> <span class="author">Binbin Lin,</span> <span class="author">Ziyu Guan,</span> <span class="author">Xiaofei He</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ECCV 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2407.14872;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>범용 로봇에는 지시가 잘 수행됐는지 점수를 주는 보상 함수가 필요한데, 로봇 데이터는 모으기 어렵다. 사람 영상 데이터에는 사소한 실패 장면도 드물다. CLIP 같은 모델의 일반화 능력을 보상에 옮겨 오는 것이 목표였다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>영상 언어 모델을 적은 작업, 한 환경의 로봇 영상만으로 보상 함수로 옮긴다. 실패 영상의 특징을 비슷한 것끼리 묶고, 묶음마다 실패 유형을 나타내는 새 프롬프트를 학습해 글 인코더에 넣는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="459" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>새 환경과 새 지시에서 로봇의 계획과 강화학습에 잘 일반화했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.18915/index.html">Manipulate-Anything: Automating Real-World Robots using Vision-Language Models</a><br>VLM으로 실제 로봇의 시연 데이터를 자동 생성했다</li>
+<li><a href="../2407.09829/index.html">VLMPC: Vision-Language Model Predictive Control for Robotic Manipulation</a><br>시각 언어 모델의 인식 능력을 예측 제어(MPC)에 결합했다</li>
+<li><a href="../2407.20179/index.html">Theia: Distilling Diverse Vision Foundation Models for Robot Learning</a><br>여러 시각 기반 모델을 하나로 증류해 로봇 학습용 모델을 만들었다</li>
+<li><a href="../2407.20242/index.html">BadRobot: Jailbreaking Embodied LLM Agents in the Physical World</a><br>말 걸기만으로 로봇 LLM을 위험하게 행동시키는 공격을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

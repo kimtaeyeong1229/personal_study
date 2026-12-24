@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hybrid-LoRA: Bridging Full Fine-Tuning and Low-Rank Adaptation for Post-Training | personal_study</title>
+<meta name="description" content="LoRA에 안 맞는 일부 모듈만 전체 미세조정하는 Hybrid-LoRA">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Hybrid-LoRA: Bridging Full Fine-Tuning and Low-Rank Adaptation for Post-Training</h1>
+    <p class="one">LoRA에 안 맞는 일부 모듈만 전체 미세조정하는 Hybrid-LoRA</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chengqian Zhang,</span> <span class="author">Wei Zhu,</span> <span class="author">Kyumin Lee</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.18822;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론 RL을 전체 미세조정으로 하면 GPU 메모리와 비용이 크다. LoRA는 싸지만 복잡한 추론에서는 성능이 눈에 띄게 뒤졌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저랭크 적응에 민감한 모듈을 점수로 순위 매겨, 상위 소수만 전체 미세조정하고 나머지는 LoRA로 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="586" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>전체 미세조정 모듈을 10%로 제한해도 전체 방식에 가까웠다. 최고 PEFT 기준 방법보다 최대 5.65%, 평균 4.36% 좋았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.17877/index.html">PAIR: Prefix-Aware Internal Reward Model for Multi-Turn Agent Optimization</a><br>모델 내부 상태를 읽어 단계별 보상을 만드는 PAIR</li>
+<li><a href="../2605.18309/index.html">Alignment Dynamics in LLM Fine-Tuning</a><br>미세조정이 정렬을 뒤집고 되살리는 과정을 식으로 설명했다</li>
+<li><a href="../2605.21602/index.html">Benchmarking and Improving Monitors for Out-Of-Distribution Alignment Failure in LLMs</a><br>처음 보는 유형의 정렬 실패를 감시 장치가 잡는지 쟀다</li>
+<li><a href="../2605.23522/index.html">PRECISE: SDE-Consistent Stochastic Sampling for RL Post-Training of Flow-Matching Models</a><br>RL용 확률적 sampler를 새로 설계해 flow matching 학습을 빠르게 했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

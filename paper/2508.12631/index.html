@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond GPT-5: Making LLMs Cheaper and Better via Performance-Efficiency Optimized Routing | personal_study</title>
+<meta name="description" content="질문을 종류별로 묶고 묶음마다 맞는 모델로 보내 GPT-5보다 싸고 정확해졌다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Beyond GPT-5: Making LLMs Cheaper and Better via Performance-Efficiency Optimized Routing</h1>
+    <p class="one">질문을 종류별로 묶고 묶음마다 맞는 모델로 보내 GPT-5보다 싸고 정확해졌다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yiqun Zhang,</span> <span class="author">Hao Li,</span> <span class="author">Jianhao Chen,</span> <span class="author">Hangfan Zhang,</span> <span class="author">Peng Ye,</span> <span class="author">Lei Bai,</span> <span class="author">Shuyue Hu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2508.12631;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>좋은 모델은 비싸고 느리다. GPT-5는 질문에 따라 빠른 모델과 깊이 생각하는 모델을 나눠 쓰는 라우터를 두지만, 자기 회사 모델 안에서만 고른다. 저자들은 여러 회사의 모델을 섞고, 정확도와 비용 중 무엇을 더 챙길지 숫자 하나로 조절하려 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Avengers-Pro는 따로 신경망 라우터를 학습하지 않는다. 먼저 정답이 있는 질문들을 임베딩(글의 뜻을 나타내는 숫자 벡터)으로 바꾸고 비슷한 것끼리 60개 묶음으로 나눈다. 묶음마다 각 모델의 정답률과 비용을 재서 점수표를 만든다. 어떤 묶음은 수학, 어떤 묶음은 상식처럼 성격이 갈린다고 보면 된다.</p>
+<p>새 질문이 오면 가까운 묶음 몇 개를 찾고, 그 묶음들에서 점수가 가장 높은 모델 하나에 보낸다. 점수는 정답률과 비용을 섞은 값이고, 섞는 비율 알파를 올리면 정확도를, 내리면 비용을 우선한다. 데이터의 70%로 묶음을 만들고 30%로 시험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="565" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 질문을 임베딩으로 바꿔 묶고, 묶음별 점수로 모델을 고르는 과정.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>4개 계열의 모델 8개로 시험 6개를 풀었다. 가장 좋은 단일 모델 GPT-5-medium은 평균 62.25점에 47.96달러가 들었다. Avengers-Pro는 비슷한 47.13달러로 66.66점을 냈다. 점수를 62.66점으로 맞추면 35.05달러로 27% 싸졌고, GPT-5-medium의 90% 수준인 56.24점은 17.81달러로 63% 싸게 냈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1401" height="1253" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> 단일 모델들과 Avengers-Pro의 시험별 점수, 평균, 비용.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>묶음을 만든 질문과 시험 질문이 같은 시험들에서 나왔다. 성격이 다른 실제 질문에서도 같은 이득이 나는지는 보이지 않았다. 모델을 바꾸면 정답이 있는 질문으로 다시 재야 하고, 비용은 당시 API 가격 기준이다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2507.11407/index.html">EXAONE 4.0: Unified Large Language Models Integrating Non-reasoning and Reasoning Modes</a><br>일반 답변 모드와 추론 모드를 한 모델에 합치고, 에이전트 도구 사용과 스페인어를 더한 32B, 1.2B 모델이다.</li>
+<li><a href="../2508.10925/index.html">gpt-oss-120b &amp; gpt-oss-20b Model Card</a><br>OpenAI가 GPU 한 장에도 올라가는 추론 모델 두 개의 가중치를 공개했다.</li>
+<li><a href="../2510.06052/index.html">MixReasoning: Switching Modes to Think</a><br>한 응답 안에서 어려운 단계는 자세히, 쉬운 단계는 짧게 생각하도록 추론 모드를 오가게 한다.</li>
+<li><a href="../2510.06750/index.html">Gold-Switch: Training-Free Superposition of Slow- and Fast- Thinking LLMs</a><br>추론 모델에서 과잉 사고에 해당하는 저차원 가중치 차이를 뽑아, 쉬운 입력에서만 꺼서 빠르게 답하게 한다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Towards Thinking-Optimal Scaling of Test-Time Compute for LLM Reasoning | personal_study</title>
+<meta name="description" content="CoT를 무조건 길게 늘리면 오히려 성능이 떨어질 수 있음을 보이고, 문제마다 가장 짧은 정답으로 스스로 학습시켰다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Towards Thinking-Optimal Scaling of Test-Time Compute for LLM Reasoning</h1>
+    <p class="one">CoT를 무조건 길게 늘리면 오히려 성능이 떨어질 수 있음을 보이고, 문제마다 가장 짧은 정답으로 스스로 학습시켰다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wenkai Yang,</span> <span class="author">Shuming Ma,</span> <span class="author">Yankai Lin,</span> <span class="author">Furu Wei</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.18080;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>최근에는 더 긴 chain-of-thought로 생각을 오래 하게 하면 어려운 추론이 좋아진다는 연구가 많다. 저자들은 그 반대 위험을 물었다. 지나치게 긴 CoT가 오히려 추론 성능을 해칠 수는 없을까. 수학 문제로 실험해 보니 특정 영역에서는 실제로 그랬고, 가장 좋은 길이 분포는 영역마다 달랐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>먼저 같은 문제에 대해 길이가 다른 o1 스타일 응답을 만들어, 모델이 낮음, 중간, 높음 세 가지 추론 노력으로 답하도록 학습한 tag 모델을 만들었다. LLaMA3.1-8B-Instruct와 Qwen2.5-32B-Instruct에서 긴 추론으로 학습할수록 특히 쉬운 문제에서 성능이 떨어지는 경우가 있었다.</p>
+<p>이를 바탕으로 Thinking-Optimal Scaling(TOPS)을 제안했다. QwQ-32B-Preview가 만든 소량의 씨앗 데이터로 tag 모델을 학습하고, 이 모델로 많은 수학 문제를 세 가지 노력 수준으로 각각 푼다. 문제마다 맞은 답 중 가장 짧은 것을 골라 기본 모델을 다시 미세조정한다. 쉬운 문제는 짧게, 어려운 문제는 길게 생각하는 법을 스스로 익히는 셈이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig6.webp" width="1221" height="732" loading="lazy" alt="Figure 6"></div>
+    <figcaption><b>Figure 1:</b> TOPS 개요. 씨앗 데이터로 추론 노력별 tag 모델을 만들고, 가장 짧은 정답으로 스스로 개선한다.</figcaption>
+    <div class="src">Figure 6, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen2.5-32B-TOPS는 MATH500에서 91.48%를 1883.29 토큰으로 내, 교사 QwQ-32B-Preview(92.02%, 2416.23 토큰)에 가까웠다. 응답 길이를 무작위로 고른 Qwen2.5-32B-Random(90.16%)보다 높았다. GSM8K에서는 95.82%를 412.24 토큰으로 냈는데, QwQ는 761.01 토큰을 썼다. DPO로 한 번 더 반복 학습한 모델은 AIME2024에서 46.00%로 QwQ(45.33%)를 넘었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1218" height="667" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> GSM8K, MATH500, AIME2024에서 TOPS 모델과 같은 기본 모델을 쓴 o1 유사 모델들의 정확도와 토큰 수.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>정답 확인이 쉬운 수학 영역 위주로 분석했고, 다른 영역은 부록에 일부 결과만 있다. 주로 SFT 설정을 다뤘고 강화학습 설정은 앞으로의 과제라고 저자들이 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.08773/index.html">Universal Model Routing for Efficient LLM Inference</a><br>처음 보는 LLM도 다시 학습하지 않고 바로 쓸 수 있는 라우터를 만들었다.</li>
+<li><a href="../2502.12464/index.html">SafeRoute: Adaptive Model Selection for Efficient and Accurate Safety Guardrails in Large Language Models</a><br>어려운 입력만 큰 안전 가드 모델로 보내는 라우터로, 작은 모델의 속도와 큰 모델의 정확도를 함께 노렸다.</li>
+<li><a href="../2502.20122/index.html">Self-Training Elicits Concise Reasoning in Large Language Models</a><br>모델이 스스로 만든 짧은 정답 풀이로 다시 학습시켜, 정확도를 유지하며 출력 토큰을 평균 30% 줄였다.</li>
+<li><a href="../2503.04697/index.html">L1: Controlling How Long A Reasoning Model Thinks With Reinforcement Learning</a><br>프롬프트에 적은 길이만큼만 생각하도록 강화학습으로 가르쳤다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Provably Efficient Regularized Online RLHF with Generalized Bilinear Preferences | personal_study</title>
+<meta name="description" content="KL이 아닌 일반적인 규제를 써도 온라인 RLHF에서 빠른 후회 한계를 얻을 수 있음을 이론으로 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Provably Efficient Regularized Online RLHF with Generalized Bilinear Preferences</h1>
+    <p class="one">KL이 아닌 일반적인 규제를 써도 온라인 RLHF에서 빠른 후회 한계를 얻을 수 있음을 이론으로 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Junghyun Lee,</span> <span class="author">Minju Hong,</span> <span class="author">Kwang-Sung Jun,</span> <span class="author">Chulhee Yun,</span> <span class="author">Se-Young Yun</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.23116;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사람의 선호는 가위바위보처럼 순환할 수 있어서, 답마다 점수 하나를 매기는 보상 모델로 다 담기 어렵다. 그래서 선호를 두 사람의 게임으로 보고 그 균형을 찾는 일반 선호 학습이 연구된다. 실제로는 원래 모델에서 멀어지지 않도록 규제를 더한다. 규제가 있을 때 학습이 빠르게 수렴한다는 이론 결과는 지금까지 KL 규제에만 성립하는 특수한 성질에 기대 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 선호를 일반화된 쌍선형 선호 모델(GBPM)로 표현했다. 답의 특징 벡터 두 개와 반대칭 행렬로 어느 답이 나은지 확률을 정한다. 이 모델은 순환하는 선호도 담는다. 온라인 RLHF에서 매번 두 답을 비교한 결과만 관찰하며 학습하는 상황을 다뤘다.</p>
+<p>핵심 정리는 규제가 강볼록하기만 하면, 추정한 선호로 고른 탐욕적 정책의 손해가 추정 오차의 제곱으로 묶인다는 것이다. 이 사실과 특징이 고루 퍼져 있다는 가정으로, Greedy Sampling과 Explore-Then-Commit 두 알고리즘의 후회 한계(regret, 최선의 정책 대비 누적 손해)를 유도했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Greedy Sampling은 시간에 대해 로그의 제곱 정도로만 늘어나는 후회 한계를 얻었다. Explore-Then-Commit은 차원 대신 선호 행렬의 랭크에 비례하는 한계를 얻어, 고차원에서 유리하다. 저자들은 빠른 수렴이 KL의 특수성이 아니라 강볼록한 규제의 일반적인 결과라고 결론지었다. 작은 차원의 모의 실험에서 규제 세기에 따라 로그형과 제곱근형 후회가 나뉘는 것을 확인했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="983" height="660" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> 모의 실험에서 최종 후회의 크기 변화.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>순수 이론 연구로, 실제 언어 모델 실험은 없다. 한계는 특징이 고루 퍼져 있다는 가정에 기대며, 저자들은 이 가정을 완화하는 것을 앞으로의 과제로 꼽았다. 모의 실험은 특징 차원 5, 10 정도의 작은 설정이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2512.16649/index.html">JustRL: Scaling a 1.5B LLM with a Simple RL Recipe</a><br>단일 단계, 고정 하이퍼파라미터의 단순한 강화학습만으로 1.5B 추론 모델을 최고 수준으로 올렸다.</li>
+<li><a href="../2602.01685/index.html">Semantic-aware Wasserstein Policy Regularization for Large Language Model Alignment</a><br>RLHF의 KL 규제를 토큰 뜻의 거리를 반영하는 Wasserstein 거리로 바꿔, 정렬 성능을 높였다.</li>
+<li><a href="../2603.07079/index.html">Entropy-Aware On-Policy Distillation of Language Models</a><br>교사가 망설이는 토큰에서만 forward KL을 더해, 온폴리시 증류가 다양성을 잃지 않게 했다.</li>
+<li><a href="../2603.18444/index.html">Discounted Beta-Bernoulli Reward Estimation for Sample-Efficient Reinforcement Learning with Verifiable Rewards</a><br>문제마다 과거 정답률을 할인해 누적한 베타 분포로 보상을 추정해, 적은 답으로도 GRPO를 안정시켰다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

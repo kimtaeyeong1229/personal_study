@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic LLM Routers are Often Misguided | personal_study</title>
+<meta name="description" content="상용 LLM 라우터 여섯 개가 두 모델을 무작위로 고르는 방식보다 못함을 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Dynamic LLM Routers are Often Misguided</h1>
+    <p class="one">상용 LLM 라우터 여섯 개가 두 모델을 무작위로 고르는 방식보다 못함을 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sam Wang,</span> <span class="author">Julia White,</span> <span class="author">Sahibzada Allahyar,</span> <span class="author">Dhruv Atreja,</span> <span class="author">Urchade Zaratiana,</span> <span class="author">Kelton Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.02762;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 라우터는 질문마다 정답을 낼 수 있는 가장 싼 모델로 보내 추론 비용을 줄이려는 장치다. 여러 회사가 라우터를 상품으로 내놓았다. 하지만 이들이 정말로 어려운 질문을 강한 모델에 보내는지, 단순한 기준선보다 나은지는 제대로 확인되지 않았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="1136" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 현재 라우터의 네 가지 문제. 난이도 무시, 길이 역전, 의미 매칭, 불필요하게 큰 모델 목록이다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 OpenRouter, Microsoft Azure, vLLM, Not Diamond, Nadir, Orca의 라우터 여섯 개를 14가지 설정에서 평가했다. 데이터는 8개 범주 17개 벤치마크에서 모았다. 기준선은 Gemini 3.7 Flash와 Opus 5(high) 두 모델 사이에서 무작위로 고르되 같은 비용이 되도록 비율을 맞춘 라우터다.</p>
+<p>그리고 라우터가 왜 실패하는지 분석했다. 표준 평가는 실제 비용과 정확도의 파레토 효율을 본다. 그런데 가장 어려운 질문은 두 모델 다 틀리기 쉬워 강한 모델로 보내도 이득이 작다. 답이 짧은 질문은 보내는 비용이 싸다. 출처만 맞혀도 점수가 잘 나온다. 그래서 이 평가는 난이도를 무시하고, 짧은 질문을 올려 보내고, 출처로 고르는 행동을 보상한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1389" height="743" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 질문 20% 구간을 강한 모델로 올려 보낼 때의 비용과 정확도. 가장 어려운 구간이 가장 효율적이지 않다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>어떤 상용 라우터도 같은 비용의 무작위 라우터를 넘지 못했고, 일부는 10퍼센트포인트 넘게 낮았다. 질문 난이도와 선택된 모델 능력의 상관(감마)은 어느 라우터도 0.20을 넘지 않았다. 질문을 20%씩 나눠 올려 보낼 때, 난이도 60~80% 구간을 보내는 쪽이 가장 어려운 80~100% 구간보다 6.3점 높았다. 어려운 질문을 강한 모델로 보내는 라우터의 최고 정확도는 대부분 모델 두 개만으로 거의 달성됐다. 저자들이 만든 두 모델 라우터도 무작위 라우팅과 차이가 대부분 오차 범위 안이었다.</p>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>한 번의 질문만 다루며, 여러 차례 대화에서 모델을 바꾸는 비용은 다루지 않았다. 데이터가 영어 벤치마크뿐이고 결과를 한 번씩만 생성했다. 앞으로 모델이 더 전문화되면 결론이 달라질 수 있다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/model-routing/index.html">Model Routing: 이 질문을 어느 모델에게 맡길 것인가</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.34712/index.html">RSI-Router: Evolving Subtask-Level LLM Routing and Skills for Cost-Efficient Agents</a><br>작업을 하위 단계로 나눠 쉬운 단계는 작은 모델에게 맡기고, 실패에서 배운 요령을 계속 쌓았다.</li>
+<li><a href="../2609.38997/index.html">Settle: Learning When to Stop Reasoning</a><br>답이 더 바뀌지 않는 지점을 배워 추론 모델의 토큰을 40% 줄였다.</li>
+<li><a href="../2610.07803/index.html">ThinkFuse: Trajectory-Aware Test-Time Fusion for Small Reasoning Models</a><br>작은 추론 모델이 흔들리는 순간에만 다른 모델의 풀이를 끼워 넣어 정답률을 높였다.</li>
+<li><a href="../2610.12061/index.html">When Should Agents Think? Adaptive Reasoning via Cross-Turn Estimation</a><br>에이전트가 매 차례 생각할 필요가 없는 순간을 배우게 해 추론 토큰을 줄였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

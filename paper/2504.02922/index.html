@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overcoming Sparsity Artifacts in Crosscoders to Interpret Chat-Tuning | personal_study</title>
+<meta name="description" content="crosscoder가 대화 학습의 새 개념을 잘못 짚는 문제를 고쳤다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Overcoming Sparsity Artifacts in Crosscoders to Interpret Chat-Tuning</h1>
+    <p class="one">crosscoder가 대화 학습의 새 개념을 잘못 짚는 문제를 고쳤다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Julian Minder,</span> <span class="author">Clément Dumas,</span> <span class="author">Caden Juang,</span> <span class="author">Bilal Chugtai,</span> <span class="author">Neel Nanda</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2504.02922;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>crosscoder는 원본과 fine-tuning 모델의 공통 개념 사전을 배워 차이를 본다. 그런데 L1 학습 손실 때문에 양쪽에 있는 개념이 새 모델에만 있는 것처럼 보일 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>각 개념이 모델마다 얼마나 있는지 더 정확히 재는 Latent Scaling을 만들었다. Gemma 2 2B base와 chat을 비교하고 BatchTopK 손실로 다시 학습했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="562" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>표준 방식은 이 문제가 심했고 BatchTopK는 크게 줄였다. 거짓 정보, 개인적 질문, 거절 관련처럼 해석 가능한 chat 전용 개념을 찾았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2612.06811/index.html">Cross-Model Circuit Discovery</a><br>서로 다른 이미지 모델이 같은 것을 알아볼 때 비슷한 내부 회로를 쓰는지 직접 맞대어 확인했다.</li>
+<li><a href="../2612.21282/index.html">Matryoshka Transcoders and Hierarchy Misalignment: When SAE Absorption Protection Does Not Transfer</a><br>SAE에서 흡수를 줄이던 Matryoshka 학습이 transcoder에서는 효과가 없음을 보이고 원인을 밝혔다.</li>
+<li><a href="../eccv-2026-5239/index.html">SPICE: Simple Polysemantic feature Interpretation via Clustering-based Explanations</a><br>개념 묶음 수를 자동으로 정해 뉴런의 다중 의미를 분석하는 SPICE</li>
+<li><a href="../eccv-2026-5616/index.html">DICE: Disentangled Instance-Class knowlEdge prompt tuning via SAE for Vision-Language Models</a><br>LLM의 클래스 설명을 SAE로 쪼개 이미지별 단서를 살린 prompt tuning</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

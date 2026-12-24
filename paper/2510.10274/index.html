@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X-VLA: Soft-Prompted Transformer as Scalable Cross-Embodiment Vision-Language-Action Model | personal_study</title>
+<meta name="description" content="로봇 종류마다 작은 학습용 토큰을 붙여 서로 다른 자료를 함께 배운다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>X-VLA: Soft-Prompted Transformer as Scalable Cross-Embodiment Vision-Language-Action Model</h1>
+    <p class="one">로봇 종류마다 작은 학습용 토큰을 붙여 서로 다른 자료를 함께 배운다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jinliang Zheng,</span> <span class="author">Jianxiong Li,</span> <span class="author">Zhihao Wang,</span> <span class="author">Dongxiu Liu,</span> <span class="author">Xirui Kang,</span> <span class="author">Yuchun Feng,</span> <span class="author">Yinan Zheng,</span> <span class="author">Jiayin Zou</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.10274;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇마다 팔 모양, 카메라 위치, 제어 방식이 다르다. 이런 자료를 그냥 섞어 학습하면 모델이 헷갈려 학습이 불안정해진다. 로봇마다 출력 부분만 따로 두는 방법이 흔하지만, 카메라 차이 같은 입력 쪽 문제는 풀지 못한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>X-VLA는 자료 출처마다 소프트 프롬프트를 하나씩 둔다. 소프트 프롬프트는 사람이 쓴 문장이 아니라 학습으로 정해지는 짧은 숫자 묶음이다. “지금은 카메라 두 대가 달린 Franka 팔이다” 같은 정보를 모델이 스스로 찾아 담는 이름표라고 보면 된다. 이름표만 다르고 나머지 모델은 모두가 함께 쓴다.</p>
+<p>본체는 평범한 Transformer 층을 쌓은 것이고, 무작위 값을 다듬어 동작을 만드는 흐름 맞추기 방식을 쓴다. 크기는 0.9B이며 7개 출처의 시연 290K개로 미리 학습했다.</p>
+<p>새 로봇에 쓸 때는 새 이름표를 먼저 익히게 한 뒤 전체를 함께 추가 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="441" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 서로 다른 로봇 자료를 다루는 네 방법. 소프트 프롬프트는 출처마다 학습용 토큰을 둔다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>평균 성공률은 LIBERO에서 98.1%, Simpler의 WidowX 과제에서 95.8%였다. 전체의 약 1%인 9M 파라미터만 고쳐도 LIBERO 93%, Simpler-WidowX 54%가 나와 전체를 고친 π0와 비슷했다고 한다. 실제 두 팔 로봇은 시연 1,200개로 빨래 개기를 배워 평균 2분 안에 한 장을 갰다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="528" height="516" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 네 방법의 학습 곡선. 소프트 프롬프트가 더 안정적으로 오차를 줄인다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1401" height="857" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 3:</b> 시뮬레이션 벤치마크 성적을 다른 모델들과 비교한 표다.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>큰 언어 모델에 비하면 규모가 작다. 크기와 자료를 늘릴수록 계속 좋아졌지만 자원이 부족해 더 키우지 못했다. 동작 숫자만으로 배우므로 작업의 의도나 여러 단계의 추론은 충분히 담기지 않는다고 저자들이 적었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.22093/index.html">Action-aware Dynamic Pruning for Efficient Vision-Language-Action Manipulation</a><br>로봇이 크게 움직일 때만 이미지 토큰을 버리고 섬세한 순간에는 다 봐서, 속도를 1.35배까지 높였다.</li>
+<li><a href="../2510.04246/index.html">ContextVLA: Vision-Language-Action Model with Amortized Multi-Frame Context</a><br>지난 장면들을 토큰 하나로 압축해, 로봇이 과거를 기억하면서도 빠르게 움직이게 했다.</li>
+<li><a href="../2510.19429/index.html">NeSyPr: Neurosymbolic Proceduralization For Efficient Embodied Reasoning</a><br>계획 프로그램이 찾은 절차를 작은 언어 모델의 기억에 새겨, 한 번의 추론으로 계획을 세우게 했다.</li>
+<li><a href="../2510.26742/index.html">Running VLAs at Real-time Speed</a><br>큰 VLA 모델의 계산 낭비를 줄여 게이밍 GPU 한 장에서 초당 30번 돌렸다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

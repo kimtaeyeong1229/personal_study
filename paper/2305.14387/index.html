@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlpacaFarm: A Simulation Framework for Methods that Learn from Human Feedback | personal_study</title>
+<meta name="description" content="사람 피드백 학습을 GPT-4 같은 모델로 흉내 내, 싸고 빠르게 실험할 수 있는 모의 환경을 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>AlpacaFarm: A Simulation Framework for Methods that Learn from Human Feedback</h1>
+    <p class="one">사람 피드백 학습을 GPT-4 같은 모델로 흉내 내, 싸고 빠르게 실험할 수 있는 모의 환경을 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yann Dubois et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2305.14387;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>ChatGPT 같은 모델은 사람이 두 답 중 나은 쪽을 고른 피드백으로 학습한다. 하지만 이 과정은 공개된 정보가 적고, 사람 평가를 모으는 데 돈과 시간이 많이 든다. 믿을 만한 자동 평가 방법도, 검증된 기준 구현도 없어서 연구자들이 방법을 비교하기 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>AlpacaFarm은 세 가지를 준다. 첫째, GPT-4 같은 강한 API 모델에 프롬프트를 줘 사람 대신 두 답을 비교하게 한다. 사람끼리도 판단이 엇갈리므로, 여러 프롬프트와 모델을 섞고 일부 답을 일부러 뒤집어 사람 평가의 흔들림까지 흉내 냈다.</p>
+<p>둘째, 다양한 지시문으로 만든 평가 데이터와 Davinci003 대비 승률로 재는 자동 평가를 만들었다. 셋째, PPO, best-of-n, expert iteration 같은 방법의 기준 구현을 제공한다. 마지막으로 LLaMA 7B에서 시작해 모의 피드백과 실제 사람 피드백으로 각각 같은 방법들을 학습해 결과를 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1326" height="948" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> AlpacaFarm 흐름. API 모델이 피드백과 평가를 대신하고, 좋은 방법만 사람 피드백으로 옮긴다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>모의 평가자는 사람 크라우드워커보다 50배 싸면서, 사람 다수결과의 일치율이 65%로 사람끼리의 66%와 비슷했다. 모의 환경과 실제 사람 데이터에서 얻은 방법 순위의 Spearman 상관은 0.98이었다. 사람 피드백으로 학습했을 때 PPO의 승률은 55.1%로, 지도 미세조정(SFT 10k)의 44.3%보다 높았다. 실험 전체 비용은 모의 환경에서 70달러, 사람 피드백으로는 3,150달러였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1377" height="575" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 평가자별 비용과 사람 다수결 일치율. 모의 평가자들이 싸면서 사람과 비슷하게 일치한다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 지시문이 비교적 단순한 한 턴 대화이고, 모든 모델이 LLaMA 7B에서 시작했으며, 사람 검증이 크라우드워커 13명에 기댄다고 밝혔다. 연구 대상보다 훨씬 강한 API 모델이 있다는 가정도 최첨단 모델을 만들 때는 성립하지 않는다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2305.11206/index.html">LIMA: Less Is More for Alignment</a><br>잘 고른 예시 1,000개만으로 65B 모델을 쓸 만한 비서로 만들었다</li>
+<li><a href="../2305.14314/index.html">QLoRA: Efficient Finetuning of Quantized LLMs</a><br>모델을 4비트로 줄여 둔 채 작은 부품만 학습해, 65B 모델을 GPU 한 장으로 미세조정했다.</li>
+<li><a href="../2305.18290/index.html">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a><br>보상 모델과 강화학습 없이, 두 답의 선호 비교만으로 언어 모델을 바로 학습시켰다.</li>
+<li><a href="../2305.20050/index.html">Let&#x27;s Verify Step by Step</a><br>풀이의 최종 답이 아니라 단계마다 맞고 틀림을 가르쳐, 더 믿을 만한 채점 모델을 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

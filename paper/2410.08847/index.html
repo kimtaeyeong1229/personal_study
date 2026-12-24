@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unintentional Unalignment: Likelihood Displacement in Direct Preference Optimization | personal_study</title>
+<meta name="description" content="DPO가 좋은 답의 확률까지 떨어뜨리는 현상의 원인을 밝히고, 원인이 되는 데이터를 거르는 점수를 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Unintentional Unalignment: Likelihood Displacement in Direct Preference Optimization</h1>
+    <p class="one">DPO가 좋은 답의 확률까지 떨어뜨리는 현상의 원인을 밝히고, 원인이 되는 데이터를 거르는 점수를 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Noam Razin,</span> <span class="author">Sadhika Malladi,</span> <span class="author">Adithya Bhaskar,</span> <span class="author">Danqi Chen,</span> <span class="author">Sanjeev Arora,</span> <span class="author">Boris Hanin</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.08847;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>DPO는 좋은 답의 확률을 나쁜 답보다 높이도록 언어 모델을 학습한다. 그런데 학습 중에 좋은 답과 나쁜 답의 확률이 둘 다 떨어지는 일이 흔하다고 알려져 있었다. 저자들은 이를 likelihood displacement라고 불렀다. 좋은 답의 확률이 줄면 그 확률은 다른 답으로 옮겨 가는데, 어디로 가는지와 왜 생기는지는 잘 알려지지 않았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1220" height="642" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> likelihood displacement. 좋은 답과 나쁜 답의 차이는 벌어지지만 둘 다 확률이 떨어지고, 그 확률이 다른 답으로 간다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>먼저 극단적인 예로 현상을 보였다. 질문 하나에 한 토큰짜리 답만 두고, No를 Never보다 좋아하도록 학습하면 오히려 Yes의 확률이 크게 올라갈 수 있다. 확률이 정반대 의미의 답으로 옮겨 가는 것이다.</p>
+<p>이론 분석으로 원인을 찾았다. 좋은 답과 나쁜 답이 모델 내부에서 비슷한 임베딩(은닉 표현)을 만들수록 이 현상이 심하다. 이를 재는 CHES 점수를 정의하고, 데이터에서 CHES 점수가 높은 예시를 찾아 걸러 냈다. OLMo-1B, Gemma-2B, Llama-3-8B로 실험했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>위험한 질문에 거절하도록 학습하는 실험에서, Llama-3-8B-Instruct의 거절률이 74.4%에서 33.4%로 오히려 떨어졌다. 확률이 거절 답에서 해로운 답으로 옮겨 간 것이다. CHES 점수는 다른 유사도 척도와 달리 이 현상을 일으키는 예시를 골라냈다. 길이로 나눈 CHES 점수가 높은 예시를 걸러 내자 의도치 않은 정렬 붕괴가 줄었고, 손실에 SFT 항을 더하는 방법보다 효과가 컸다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="659" height="858" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 거절 학습 중 거절률이 떨어지는 현상과, CHES 점수로 데이터를 걸렀을 때의 회복.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>이론은 로그 확률의 순간적인 변화만 다루고 모델 구조의 영향은 추상화했다. 저자들은 이 현상이 늘 해로운 결과를 낳는다고 주장하지 않으며, CHES 점수의 쓰임새는 더 검증이 필요하다고 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.04412/index.html">Spread Preference Annotation: Direct Preference Judgment for Efficient LLM Alignment</a><br>사람이 고른 선호 데이터 3.3%만으로, 모델이 스스로 선호를 판단해 데이터를 늘리며 정렬했다.</li>
+<li><a href="../2406.09279/index.html">Unpacking DPO and PPO: Disentangling Best Practices for Learning from Preference Feedback</a><br>선호 학습의 네 요소를 하나씩 바꿔 보며 무엇이 성능에 가장 중요한지 순서를 매겼다.</li>
+<li><a href="../2411.15124/index.html">Tulu 3: Pushing Frontiers in Open Language Model Post-Training</a><br>언어 모델을 다듬는 전 과정을 데이터와 코드까지 모두 공개하고 성능도 끌어올렸다.</li>
+<li><a href="../2412.01981/index.html">Free Process Rewards without Process Labels</a><br>최종 답 정오만으로 학습한 보상 모델에서 단계별 점수를 공짜로 얻었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

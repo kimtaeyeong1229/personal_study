@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach | personal_study</title>
+<meta name="description" content="같은 층 묶음을 원하는 만큼 더 돌려 답을 개선하는 3.5B 모델을 학습했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach</h1>
+    <p class="one">같은 층 묶음을 원하는 만큼 더 돌려 답을 개선하는 3.5B 모델을 학습했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jonas Geiping,</span> <span class="author">Sean McLeish,</span> <span class="author">Neel Jain,</span> <span class="author">John Kirchenbauer,</span> <span class="author">Siddharth Singh,</span> <span class="author">Brian R. Bartoldson,</span> <span class="author">Bhavya Kailkhura,</span> <span class="author">Abhinav Bhatele</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.05171;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론 모델은 어려운 문제에서 풀이를 길게 써서 계산을 더 쓴다. 하지만 매번 생각을 단어로 바꿔야 하고, 긴 풀이 데이터와 긴 문맥이 필요하다. 단어를 내기 전에 모델 안에서 더 오래 생각할 수 있다면 이런 부담이 줄어든다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>모델을 세 부분으로 나눈다. 입력을 내부 표현으로 바꾸는 앞부분(prelude), 계속 되풀이하는 가운데 블록, 단어로 바꾸는 뒷부분(coda)이다. 가운데 블록은 매번 원래 입력을 다시 보면서 상태를 다듬는다. 더 어려운 문제에는 이 블록을 더 많이 돌리면 된다.</p>
+<p>학습 때는 반복 횟수를 매번 무작위로 뽑는다. 평균은 약 32번이다. 그래야 추론할 때 몇 번을 돌려도 답이 나온다. 메모리를 아끼려고 기울기는 마지막 8번 반복에만 흘린다. 이런 방식으로 층 구성 2, 4, 2의 3.5B 모델을 슈퍼컴퓨터 Frontier에서 8천억 토큰으로 학습했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="484" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 모델 구조. 파란 앞부분, 되풀이하는 초록 블록, 빨간 뒷부분으로 나뉜다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>반복을 늘릴수록 답이 좋아졌다. 수학 GSM8K CoT 정확도는 1번 반복에서 0.00%였고 32번 반복에서 34.80%(느슨한 채점으로 42.08%)였다. 같은 조건으로 1800억 토큰만 학습한 비교에서는 반복 모델이 9.02%, 반복 없는 모델이 1.82%였다. 쉬운 상식 문제는 적은 반복으로도 금방 최고점에 닿았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="762" height="696" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 추론 때 반복 횟수를 늘리면 정확도가 오른다. 수학은 많은 반복이, 상식 문제는 적은 반복이면 충분하다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table4.webp" width="1401" height="670" loading="lazy" alt="Table 4"></div>
+    <figcaption><b>Figure 3:</b> 같은 데이터로 학습한 반복 모델과 반복 없는 모델의 비교.</figcaption>
+    <div class="src">Table 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 아직 개념 증명이며 큰 모델은 하나만 학습했다고 밝혔다. 전체 성적은 첫 세대 OLMo-7B와 비슷하지만, 더 많은 데이터를 잘 골라 학습한 뒤 세대 OLMo에는 뒤진다. OLMo-2 7B의 GSM8K CoT는 61.94%다. 반복을 늘리면 계산도 그만큼 늘어난다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/looped-transformer/index.html">Looped Transformer: 같은 층을 여러 번 돌려 깊이를 만드는 법</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.21698/index.html">On the Role of Depth and Looping for In-Context Learning with Task Diversity</a><br>다양한 과제의 문맥 내 학습에 필요한 층 수를 밝히고, 루프 트랜스포머가 더 강건함을 증명했다.</li>
+<li><a href="../2412.06769/index.html">Training Large Language Models to Reason in a Continuous Latent Space</a><br>생각을 글 대신 내부 벡터로 이어 가게 하니 탐색이 필요한 문제에 강해졌다</li>
+<li><a href="../2502.12632/index.html">MALT Diffusion: Memory-Augmented Latent Transformers for Any-Length Video Generation</a><br>짧은 구간을 차례로 만들며 과거를 압축한 기억 벡터를 이어받아 긴 영상을 생성했다.</li>
+<li><a href="../2502.17416/index.html">Reasoning with Latent Thoughts: On the Power of Looped Transformers</a><br>추론에는 파라미터보다 깊이가 중요하며 층 반복으로 충분하다는 것을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

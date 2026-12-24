@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Training Elicits Concise Reasoning in Large Language Models | personal_study</title>
+<meta name="description" content="모델이 스스로 만든 짧은 정답 풀이로 다시 학습시켜, 정확도를 유지하며 출력 토큰을 평균 30% 줄였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Self-Training Elicits Concise Reasoning in Large Language Models</h1>
+    <p class="one">모델이 스스로 만든 짧은 정답 풀이로 다시 학습시켜, 정확도를 유지하며 출력 토큰을 평균 30% 줄였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Tergel Munkhbat,</span> <span class="author">Namgyu Ho,</span> <span class="author">Seo Hyun Kim,</span> <span class="author">Yongjin Yang,</span> <span class="author">Yujin Kim,</span> <span class="author">Se-Young Yun</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>Findings of ACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.20122;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>chain-of-thought는 중간 단계를 써서 어려운 문제를 풀게 하지만, 흔한 풀이에는 필요 없는 토큰이 많아 추론 비용이 늘어난다. &#x27;짧게 답하라&#x27;는 지시만으로는 모델마다 효과가 들쭉날쭉했다. 저자들은 모델의 출력 분포를 살펴, 모델이 기본 행동보다 더 짧게 추론할 능력을 이미 갖고 있다는 근거를 찾았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>같은 문제를 여러 번 풀게 하면 그중에는 짧고도 맞는 풀이가 섞여 있다. 저자들은 이런 풀이를 모아 모델 자신을 다시 미세조정하는 self-training을 썼다. 가장 단순한 방법은 N개를 뽑아 가장 짧은 정답을 고르는 best-of-N(BoN)이지만, N=16에서도 길이 감소가 평균 12%에 그쳤다.</p>
+<p>그래서 사람이나 GPT-4o가 쓴 짧은 풀이 예시 몇 개를 프롬프트에 넣어 짧은 풀이를 유도하고(few-shot conditioning), 그 위에서 BoN을 하는 FS-BoN을 제안했다. 아주 쉬운 문제에서 불필요한 단계가 생기지 않도록 일반 BoN 표본도 함께 넣고 그중 가장 짧은 정답을 골랐다. GSM8K와 MATH에서 작업별로 학습했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="688" height="806" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> 자기 학습용 데이터 생성 방법별 표본 효율. few-shot 조건을 더하면 적은 표본으로도 길이가 더 줄어든다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Llama-3.2-3B, Gemma-2-2B, Qwen2.5-3B, Qwen2.5-Math-1.5B, DeepSeekMath-7B 다섯 모델 평균으로 FS-BoN은 정확도를 유지하면서 출력 토큰을 30% 줄였다. 저자들은 이것이 기존 미세조정 방법(Rational Metareasoning)보다 2.4배 큰 감소라고 보고했다. 학습된 모델은 어려운 문제에서는 풀이를 덜 줄이고 쉬운 문제에서 더 많이 줄이는 식으로 난이도에 맞춰 길이를 조절했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1389" height="981" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> GSM8K와 MATH에서 프롬프트, 미세조정, 제안 방법의 정확도와 길이. 다섯 모델 평균이다.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>작업별로 따로 학습했고 실험은 GSM8K와 MATH에 한정됐다. 저자들은 강화학습 같은 더 발전된 학습 방식은 다루지 않았고, 반복 학습의 예비 결과만 있다고 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.12464/index.html">SafeRoute: Adaptive Model Selection for Efficient and Accurate Safety Guardrails in Large Language Models</a><br>어려운 입력만 큰 안전 가드 모델로 보내는 라우터로, 작은 모델의 속도와 큰 모델의 정확도를 함께 노렸다.</li>
+<li><a href="../2502.18080/index.html">Towards Thinking-Optimal Scaling of Test-Time Compute for LLM Reasoning</a><br>CoT를 무조건 길게 늘리면 오히려 성능이 떨어질 수 있음을 보이고, 문제마다 가장 짧은 정답으로 스스로 학습시켰다.</li>
+<li><a href="../2503.04697/index.html">L1: Controlling How Long A Reasoning Model Thinks With Reinforcement Learning</a><br>프롬프트에 적은 길이만큼만 생각하도록 강화학습으로 가르쳤다.</li>
+<li><a href="../2503.05179/index.html">Sketch-of-Thought: Efficient LLM Reasoning with Adaptive Cognitive-Inspired Sketching</a><br>사람의 메모 방식에서 따온 세 가지 짧은 추론 형식을 문제마다 골라 써, CoT 토큰을 최대 84% 줄였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

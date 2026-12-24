@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evo-World: A Lightweight Vision-Language-Action Model with Future Motion Prediction via Optical-Flow Supervision | personal_study</title>
+<meta name="description" content="미래 이미지 대신 미래 움직임을 잠재 공간에서 예측하도록 작은 VLA를 학습했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>Evo-World: A Lightweight Vision-Language-Action Model with Future Motion Prediction via Optical-Flow Supervision</h1>
+    <p class="one">미래 이미지 대신 미래 움직임을 잠재 공간에서 예측하도록 작은 VLA를 학습했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zile Zhong,</span> <span class="author">Yuxin Du,</span> <span class="author">Tao Lin,</span> <span class="author">Haoxiao Wang,</span> <span class="author">Wei Dai,</span> <span class="author">Binhua Zuo,</span> <span class="author">Bo Zhao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.12936;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>행동만 배우는 VLA는 물체가 앞으로 어떻게 움직일지 따로 생각하지 않는다. 미래 이미지를 예측하게 하는 방법도 있지만, 배경이나 조명처럼 행동과 상관없는 겉모습까지 그려야 해서 계산이 크고 학습에 방해가 된다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1218" height="821" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> VLA의 예측 목표 비교. 행동만, 미래 이미지, 그리고 미래 움직임.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>공을 받을 때 공의 색보다 날아오는 방향과 속도가 중요한 것과 같다. Evo-World는 시범 영상에서 뽑은 광학 흐름(화소가 어디로 움직이는지 나타낸 지도)을 목표로, 앞으로의 움직임을 잠재 공간에서 예측한다.</p>
+<p>SIGReg 정규화로 표현이 한 점으로 뭉치는 붕괴를 막고, 움직임 학습과 행동 학습의 기울기를 분리했다. 예측한 움직임은 FiLM 방식으로 행동 생성에 넣는다. 실제 실행 때는 광학 흐름이나 미래 프레임이 필요 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1343" height="803" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> Evo-World 구조. 움직임 표현을 예측해 행동 생성에 넣는다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>0.87B 크기 모델로 Meta-World MT50에서 91.1%를 냈고, 예측 없는 기준보다 상대적으로 13.0% 나았다. 같은 구조에서 미래 이미지를 예측하는 변형보다는 6.8점 높았다. RoboTwin 평균은 41.8%였다. AgileX 양팔 로봇의 세 작업에서는 평균 63.3%로 π0 51.7%, OpenVLA-OFT 23.3%보다 높았고, GPU 메모리 2.54 GB, 6.16 Hz로 동작했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1224" height="520" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 3:</b> 실제 로봇 성공률과 메모리, 실행 속도.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 움직임 목표가 이미지 평면 위 2D 이동이라 3D 기하를 직접 담지 못한다고 밝혔다. RoboTwin의 무작위 환경 성공률은 16.5%로 낮다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.02832/index.html">FastOPD: On-Policy Distillation for Lightweight VLA Deployment</a><br>큰 VLA 교사를 한 지점에서만 불러, 작은 SmolVLA를 적은 단계로 빠르게 증류했다.</li>
+<li><a href="../2610.05273/index.html">When and What to Prune? Stage-Aware Visual Token Pruning for Efficient VLA</a><br>로봇 모델이 볼 곳을 정한 뒤에 이미지 토큰을 버려, 87.5%를 줄이고도 성공률을 거의 지켰다.</li>
+<li><a href="../2610.15675/index.html">Recovering Low-Bit Failures in Vision-Language-Action Policies via Quantization-Conditioned Reinforcement Learning</a><br>양자화로 작아진 VLA를 오프라인 강화학습으로 다듬어, 원래 정밀도 성능에 가깝게 되돌렸다.</li>
+<li><a href="../2610.24804/index.html">SARAM: Sparse Adapter Allocation with Reuse and Merging for Lifelong Robot Learning</a><br>작업이 늘어도 저장 공간과 실행 비용이 크게 늘지 않는 로봇 평생 학습법을 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

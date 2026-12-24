@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utility-Diversity Aware Online Batch Selection for LLM Supervised Fine-tuning | personal_study</title>
+<meta name="description" content="쓸모와 다양성을 함께 보고 SFT batch를 실시간으로 골랐다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Utility-Diversity Aware Online Batch Selection for LLM Supervised Fine-tuning</h1>
+    <p class="one">쓸모와 다양성을 함께 보고 SFT batch를 실시간으로 골랐다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Heming Zou,</span> <span class="author">Yixiu Mao,</span> <span class="author">Yun Qu,</span> <span class="author">Qi Wang,</span> <span class="author">Xiangyang Ji</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.16882;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>학습 중 샘플을 고르는 기존 방법은 쓸모만 보거나, 기준 모델이나 검증 데이터가 필요하고, 전체 학습보다 오래 걸리기도 한다. 전체 데이터 학습은 비싸고 과적합이 생기기도 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>UDS는 logit 행렬의 nuclear norm으로 샘플의 쓸모와 내부 다양성을 잰다. 샘플 사이의 다양성은 과거 샘플을 담은 작은 memory와 embedding을 비교해 구한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="394" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 데이터 예산에서 최신 batch 선택법보다 꾸준히 나았고, 전체 데이터 학습보다 시간이 크게 줄었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.14943/index.html">LaSeR: Reinforcement Learning with Last-Token Self-Rewarding</a><br>마지막 토큰의 확률로 스스로 채점하는 RL을 만들었다</li>
+<li><a href="../2510.16054/index.html">Privacy-R1: Privacy-Aware Multi-LLM Agent Collaboration via Reinforcement Learning</a><br>민감 정보를 어디에 보낼지 RL agent가 조각마다 결정했다</li>
+<li><a href="../2510.17776/index.html">Mapping Post-Training Forgetting in Language Models at Scale</a><br>post-training 뒤 무엇을 잊는지 샘플 단위로 추적했다</li>
+<li><a href="../2510.18081/index.html">Any-Depth Alignment: Unlocking Innate Safety Alignment of LLMs to Any-Depth</a><br>생성 중간에 assistant header 토큰을 다시 넣어 거절 능력을 살렸다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

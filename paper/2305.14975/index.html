@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback | personal_study</title>
+<meta name="description" content="사람 피드백으로 학습한 모델은 확률보다 말로 답한 확신도가 더 믿을 만했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback</h1>
+    <p class="one">사람 피드백으로 학습한 모델은 확률보다 말로 답한 확신도가 더 믿을 만했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Katherine Tian,</span> <span class="author">Eric Mitchell,</span> <span class="author">Allan Zhou,</span> <span class="author">Archit Sharma,</span> <span class="author">Rafael Rafailov,</span> <span class="author">Huaxiu Yao,</span> <span class="author">Chelsea Finn,</span> <span class="author">Christopher D. Manning</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2305.14975;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모델이 열 번 중 아홉 번은 맞을 거라고 한 답은 실제로도 그만큼 맞아야 쓸모가 있다. 이를 보정이 잘됐다고 한다. 그런데 ChatGPT처럼 사람 피드백으로 학습(RLHF)한 모델은 내부 확률이 지나치게 높게 나오는 문제가 알려져 있었다. 그렇다면 확신도를 어떻게 얻어야 할까?</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>가장 단순한 방법을 시험했다. 모델에게 그냥 묻는 것이다. “답과 함께 맞을 확률을 0에서 1 사이로 적어라”라고 하거나, ‘매우 그럴듯함’ 같은 말로 고르게 한다. 답 후보를 2개나 4개 내고 각각 확률을 매기게 하는 방식도 비교했다.</p>
+<p>이를 모델 내부에서 계산한 답의 확률, 그리고 “이 답이 맞는가?”에 True라고 할 확률과 견주었다. 지식 질문 시험 TriviaQA, SciQ, TruthfulQA에서 GPT-3.5, GPT-4, Claude 두 종류, Llama 2를 평가했다. 주된 점수는 ECE로, 확신도와 실제 정답률의 차이를 뜻하며 낮을수록 좋다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GPT-3.5의 ECE는 SciQ에서 내부 확률을 쓰면 0.256, 후보 4개를 내고 말로 답하게 하면 0.065였다. TriviaQA에서는 0.140이 0.054로 줄었다. GPT-4도 SciQ에서 0.219가 0.056이 됐다. 후보를 여러 개 떠올리게 하면 대체로 더 좋아졌고, 생각 과정을 길게 쓰게 하는 것은 도움이 되지 않았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="878" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> GPT-3.5의 확신도와 실제 정답률. 내부 확률은 과하게 높고, 말로 답한 확신도는 대각선에 더 가깝다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1396" height="569" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> GPT-3.5에서 여러 방법의 비교. ECE가 낮을수록 확신도가 정답률과 잘 맞는다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>짧은 답을 내는 지식 질문만 다뤘고, 추론이 많은 문제나 긴 글에서도 같을지는 모른다. Llama2-70B-Chat에서는 개선이 들쭉날쭉했다. 비공개 모델이 많아 왜 이런 차이가 나는지는 밝히지 못했다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/jev-decision-models/index.html">Jev와 판단 모델: 글을 쓰지 않고 확률만 답하는 모델</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2305.08377/index.html">Text Classification via Large Language Models</a><br>단서 찾기, 추론, 판정 순서로 묻고 비슷한 예시를 골라 글 분류 정확도를 높였다.</li>
+<li><a href="../2305.13971/index.html">Grammar-Constrained Decoding for Structured NLP Tasks without Finetuning</a><br>문법에 맞는 토큰만 고르게 막아, 미세조정 없이도 정해진 형식의 답을 얻는다.</li>
+<li><a href="../2305.17926/index.html">Large Language Models are not Fair Evaluators</a><br>두 답의 순서만 바꿔도 LLM 심판의 판정이 뒤집힘을 보이고 줄이는 법을 냈다.</li>
+<li><a href="../2306.05685/index.html">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a><br>GPT-4를 심판으로 쓰면 사람 평가와 80% 넘게 일치함을 확인했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

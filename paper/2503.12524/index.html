@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXAONE Deep: Reasoning Enhanced Language Models | personal_study</title>
+<meta name="description" content="긴 사고 과정을 담은 데이터로 EXAONE 3.5를 미세조정해 수학과 코딩에 강한 추론 모델을 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>EXAONE Deep: Reasoning Enhanced Language Models</h1>
+    <p class="one">긴 사고 과정을 담은 데이터로 EXAONE 3.5를 미세조정해 수학과 코딩에 강한 추론 모델을 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Kyunghoon Bae et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2503.12524;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>최근 언어 모델은 답하기 전에 길게 생각하게 해서 추론 성능을 높인다. LG AI Research는 기존 EXAONE 3.5 Instruct 모델을 바탕으로, 2.4B, 7.8B, 32B 세 크기의 추론 특화 모델을 만들고자 했다. 새 방법을 고안하기보다 검증된 미세조정 기법을 조합하는 쪽을 택했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>모델은 thought 태그 안에서 단계별로 생각하고, 스스로 점검하고 고친 뒤, 그 생각을 정리한 최종 답을 낸다. 이런 형식의 데이터로 세 단계 학습을 했다.</p>
+<p>먼저 지도 미세조정(SFT)에 약 12B 토큰 분량의 160만 개 예시를 썼다. 다음으로 2만 개의 선호 데이터로 DPO 계열 방법인 SimPER를 적용했다. 마지막으로 1만 개 예시로 GRPO를 변형한 온라인 강화학습을 했다. 데이터는 수학, 코드, 과학, 기타로 나뉜다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="964" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> SFT 데이터 예시. thought 태그 안에서 단계별로 생각한 뒤 최종 답을 쓴다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>32B 모델은 MATH-500에서 95.7%, AIME 2024에서 72.1%, 2025학년도 수능 수학에서 94.5%를 얻었다. QwQ-32B의 AIME 2024 점수는 79.5%로 더 높았다. 7.8B 모델은 AIME 2024에서 70.0%로 OpenAI o1-mini의 63.6%를 넘었다. 2.4B 모델은 52.5%로 DeepSeek-R1-Distill-Qwen-1.5B의 28.9%보다 높았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="1124" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 세 크기 모델과 비교 모델의 AIME, GPQA, LiveCodeBench, 수능 수학 점수.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>지금은 수학, 과학, 코딩처럼 정답이 분명한 영역에 맞춰져 있다. 저자들은 일반적인 실제 사용에는 EXAONE 3.5 Instruct 모델을 권했다. 일반 지식 시험 MMLU-Pro에서 32B 모델은 74.0%로 QwQ-32B의 79.1%보다 낮았다. 기술 보고서라 일부 비교 모델 점수는 공식 발표치를 옮겨 왔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.13177/index.html">KL Penalty Control via Perturbation for Direct Preference Optimization</a><br>DPO의 KL 벌점 세기를 선호 쌍마다 따로 조절해, 고정값을 쓸 때보다 정렬 성능을 높였다.</li>
+<li><a href="../2503.07067/index.html">DistiLLM-2: A Contrastive Approach Boosts the Distillation of LLMs</a><br>교사의 답 확률은 높이고 학생의 답 확률은 낮추는 대조 손실로 언어 모델 증류를 강화했다.</li>
+<li><a href="../2503.14476/index.html">DAPO: An Open-Source LLM Reinforcement Learning System at Scale</a><br>추론 모델 강화학습의 숨은 요령 네 가지를 밝히고 코드와 데이터를 모두 공개했다.</li>
+<li><a href="../2503.20783/index.html">Understanding R1-Zero-Like Training: A Critical Perspective</a><br>R1-Zero식 학습을 뜯어보고, 답을 쓸데없이 길게 만드는 GRPO의 치우침을 고쳤다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

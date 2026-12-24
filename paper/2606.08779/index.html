@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reformulate LLM Reinforcement Learning for Efficient Training under Black-box Discrepancy | personal_study</title>
+<meta name="description" content="학습과 추론 엔진의 출력 차이를 제약으로 관리하는 RL">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Reformulate LLM Reinforcement Learning for Efficient Training under Black-box Discrepancy</h1>
+    <p class="one">학습과 추론 엔진의 출력 차이를 제약으로 관리하는 RL</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jiashun Liu,</span> <span class="author">Runze Liu,</span> <span class="author">Xu Wan,</span> <span class="author">Jing Liang,</span> <span class="author">Hongyao Tang,</span> <span class="author">Ling Pan</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.08779;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>RL 학습이 예상보다 못하거나 무너지는 원인 중 하나는, 학습과 추론에 쓰는 엔진과 구조가 달라 생기는 숨은 불일치였다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>불일치가 허용 범위 안이면 억지로 줄일수록 탐색이 막히고, 밖이면 줄여야 좋다는 것을 확인했다. 이를 제약 있는 결정 과정(DCMDP)으로 만들고, 위반 정도에 따라 두 목표의 비중을 자동 조절한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="467" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen-3-8b와 30B MoE 모델의 성능이 크게 올랐고, 고정밀로 학습해 저비용 환경에 배포하는 구성이 가능해졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.00228/index.html">LithoGRPO: Fast Inverse Lithography via GRPO Reinforced Flow Matching</a><br>flow matching에 GRPO를 더해 반도체 마스크를 설계했다</li>
+<li><a href="../2606.03376/index.html">P$^2$-DPO: Grounding Hallucination in Perceptual Processing via Calibration Direct Preference Optimization</a><br>모델이 스스로 만든 선호 쌍으로 시각 환각을 줄이는 P2-DPO</li>
+<li><a href="../2606.09092/index.html">From Shortcuts to Reasoning: Robust Post-Training of Theory of Mind with Reinforcement Learning</a><br>지름길을 없앤 데이터로 마음 이론을 RL이 키우는지 확인했다</li>
+<li><a href="../2606.09396/index.html">PriFT: Guiding Supervised Fine-Tuning with Pretrained Priors</a><br>사전학습 모델의 확률로 token 가중치를 정하는 SFT, PriFT</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

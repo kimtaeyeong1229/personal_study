@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progressive Guessing to Fixed Point: Rethinking Human Motion Prediction with Deep Equilibrium Models | personal_study</title>
+<meta name="description" content="동작 예측의 여러 단계 다듬기를 고정점 문제 하나로 바꿨다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Progressive Guessing to Fixed Point: Rethinking Human Motion Prediction with Deep Equilibrium Models</h1>
+    <p class="one">동작 예측의 여러 단계 다듬기를 고정점 문제 하나로 바꿨다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CVPR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">CVPR 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사람 동작 예측은 미래 자세를 여러 단계에 걸쳐 고쳐 가는 방식이 많다. 층이 깊을수록 계산과 메모리가 늘고 언제 멈출지 기준도 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MotionDEQ는 다듬는 과정을 implicit layer의 고정점 찾기로 다시 정의했다. 무한히 다듬는 것과 개념상 같지만 학습 메모리는 일정하다. 기하 변환을 넣어 equivariant하게 만들었고, 연속으로 예측할 때는 이전 고정점을 출발점으로 다시 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="812" height="732" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Human3.6M의 400ms 예측에서 300K보다 적은 파라미터로 오차 55.3mm를 냈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../cvf-2023-Cao_Recurrent_Homography_Estimation_Using_Homography-Guided_I/index.html">Recurrent Homography Estimation Using Homography-Guided Image Warping and Focus Transformer</a><br>이미지를 반복해 맞춰 가며 homography를 더 정확히 추정했다</li>
+<li><a href="../cvf-2026-Li_Edge-RecViT_Efficient_Vision_Transformer_via_Semantic-Refi/index.html">Edge-RecViT: Efficient Vision Transformer via Semantic-Refined Dynamic Recursion</a><br>윤곽 토큰에 계산을 더 주고 층을 공유해 가벼워진 ViT</li>
+<li><a href="../neurips-2023-4462db5e/index.html">Exploiting Connections between Lipschitz Structures for Certifiably Robust Deep Equilibrium Models</a><br>여러 Lipschitz 구조를 하나로 묶어 DEQ의 인증 강건성을 높였다</li>
+<li><a href="../neurips-2023-53e9b415/index.html">Learning Space-Time Continuous Latent Neural PDEs from Partially Observed States</a><br>드문드문하고 잡음 낀 관측에서 편미분방정식 동역학을 배운다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Towards Scalable Data Diversification for Language Model Pretraining via Leverage Score Sampling | personal_study</title>
+<meta name="description" content="레버리지 점수로 다양한 사전학습 데이터를 기존보다 72배 빠르게 골랐다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Towards Scalable Data Diversification for Language Model Pretraining via Leverage Score Sampling</h1>
+    <p class="one">레버리지 점수로 다양한 사전학습 데이터를 기존보다 72배 빠르게 골랐다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zailin Ma,</span> <span class="author">Quzhe Huang,</span> <span class="author">Yujun Li,</span> <span class="author">Congyuan Rao,</span> <span class="author">Yaodong Yang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.32484;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사전학습 데이터를 고를 때는 품질 필터를 많이 쓴다. 교과서나 질의응답처럼 좋은 글과 비슷한 문서만 남기는 방식이다. 이렇게 하면 비슷한 글만 모여 다양성이 줄고, 코드처럼 기준과 다른 분야가 빠지기 쉽다. 다양성을 직접 키우는 기존 방법 DiSF는 데이터 공분산 행렬을 계속 다시 계산해야 해서 대규모 말뭉치에 쓰기 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>각 문서를 임베딩 벡터로 바꾸면, 고른 문서들이 벡터 공간에서 차지하는 부피를 다양성으로 볼 수 있다. 레버리지 점수는 새 문서를 넣었을 때 이 부피가 얼마나 늘어나는지를 재는 값이다. 이미 고른 문서들과 방향이 겹치는 문서는 점수가 낮고, 아직 덮이지 않은 방향의 문서는 점수가 높다.</p>
+<p>Lev(Leverage Score Sampling)는 이 점수가 높은 문서를 반복해서 고른다. 점수는 간단한 이차 형식으로 계산되므로 행렬을 다시 계산할 필요가 없다. 저자들은 1.1B 파라미터 모델을 60B 토큰으로 학습해 CommonCrawl 웹 데이터와 StarCoderData 코드 데이터에서 선택 방법을 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1222" height="623" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 레버리지 점수 계산. 후보 문서를 넣었을 때 선택된 데이터가 차지하는 부피가 얼마나 늘어나는지를 잰다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>CommonCrawl 한 덤프를 처리하는 데 Lev는 3.03시간, DiSF는 217.28시간이 걸려 72배 빨랐다. 다양성 지표인 Vendi 점수는 DiSF의 186.63보다 9.2% 높은 203.81이었다. 웹 데이터 선택에서 7개 과제 정확도는 DSIR보다 1.31% 높았고, 코드 데이터에서는 바이트당 비트(낮을수록 좋다)를 DiSF보다 3.08% 줄였다. 웹만으로 학습했을 때 코드 지표는 Lev가 256.43, 품질 필터가 266.77로, 품질 필터가 코드 관련 글을 많이 빠뜨렸다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1138" height="350" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> Lev와 DiSF의 비교. 실행 시간, 다양성, 정확도에서 모두 Lev가 앞선다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>상식 과제 평균은 품질 필터 쪽이 50.21로 Lev의 48.91보다 여전히 높았다. 실험은 1.1B 모델과 60B 토큰 규모에서만 했다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/pretraining-data/index.html">Pre-Training 데이터: 무엇을 읽힐 것인가</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.00791/index.html">Instella-MoE Technical Report</a><br>AMD GPU만으로 16B MoE 모델을 처음부터 학습하고 모든 단계를 공개했다.</li>
+<li><a href="../2609.08690/index.html">Hyperparameter Scaling Laws Across MoE Sparsity</a><br>MoE의 희소도까지 넣은 학습률과 배치 크기 공식을 1,800번의 학습으로 찾았다.</li>
+<li><a href="../2610.21025/index.html">Learning to Read Out: Unembedding Dynamics in Language Model Pretraining</a><br>출력층이 늦게 자라서, 모델이 아는 것이 출력에는 늦게 드러남을 보였다.</li>
+<li><a href="../2611.02270/index.html">Hinted Scaling Laws</a><br>정답 일부를 힌트로 보여 줘 작은 모델도 0점을 넘게 만들고, 그 추세로 큰 모델의 정확도를 예측한다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

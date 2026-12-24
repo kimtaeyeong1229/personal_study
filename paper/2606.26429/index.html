@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DualEval: Joint Model-Item Calibration for Unified LLM Evaluation | personal_study</title>
+<meta name="description" content="정답이 있는 시험과 사람 선호 대결을 한 눈금에 합쳐, 모델 순위와 문제 품질을 함께 추정했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>DualEval: Joint Model-Item Calibration for Unified LLM Evaluation</h1>
+    <p class="one">정답이 있는 시험과 사람 선호 대결을 한 눈금에 합쳐, 모델 순위와 문제 품질을 함께 추정했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Aaron J. Li,</span> <span class="author">Hao Huang,</span> <span class="author">Youngmin Park,</span> <span class="author">Yitong Ma,</span> <span class="author">Wei-Lin Chiang,</span> <span class="author">Li Chen,</span> <span class="author">Cho-Jui Hsieh,</span> <span class="author">Bin Yu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.26429;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM을 평가하는 방법은 크게 둘이다. 정답이 정해진 벤치마크는 채점이 분명하지만 실제 사용과 거리가 있다. 두 모델의 답을 놓고 나은 쪽을 고르는 아레나 방식은 실제 사용에 가깝지만 신호가 흐리다. 두 결과가 따로 놀아 모델 순위를 하나로 보기 어렵고, 어떤 문제가 좋은 문제인지도 알기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>학교 시험에서 쓰는 문항 반응 이론을 떠올리면 쉽다. 잘하는 학생도 틀리는 문제는 어렵고, 실력에 따라 정답이 뚜렷이 갈리는 문제는 변별력이 좋다. DualEval은 모델마다 실력 값을, 문제마다 난이도와 변별력 값을 두고 이 숫자들로 결과를 설명한다.</p>
+<p>정답이 있는 문제는 실력이 난이도보다 높을수록 맞힐 확률이 높다고 본다. 아레나 문제는 보상 모델이 매긴 점수 차이로 어느 답이 이길지를 나타내고, 같은 실력과 난이도 값으로 맞춘다. 두 신호가 같은 숫자를 함께 고치므로 서로 약점을 메운다. 코딩, 수학, 기타 지식, 일상 질문의 네 분야에서 최신 LLM 18개를 평가했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1394" height="723" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 코딩 분야에서 추정한 모델 실력 순위와 문제 난이도 분포. 모델과 문제가 같은 눈금 위에 놓인다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>정답 라벨은 세 분야에서 88~92%, 아레나에서 승부가 갈린 쌍은 네 분야에서 68~81% 맞게 재현했다. 정보량이 큰 문제 10%만 골라도 전체 데이터로 얻은 순위와 Spearman 상관이 0.95 이상이었다. 시험 문제가 새어 나간 상황을 일부러 만들어 넣었을 때, 정답형 문제에서 이를 가려내는 AUROC는 0.995 이상이었다. 공개 보상 모델로 바꾸면 아레나만 쓴 순위는 크게 흔들렸지만 DualEval 순위는 비교적 유지됐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1394" height="675" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 문제를 일부만 남겼을 때 전체 순위와 얼마나 일치하는지. 정보량으로 고른 방법이 적은 문제로도 높은 값을 유지한다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>주된 아레나 신호가 공개되지 않은 자체 보상 모델에서 나와 그대로 재현하기 어렵다. 모델마다 문제당 답을 하나만 받아, 같은 모델이 답할 때마다 달라지는 정도는 반영하지 못했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.12517/index.html">Bridging the Missing-Modality Gap: Improving Text-Only Calibration of Vision Language Models</a><br>이미지 없이 글만 받을 때 흔들리는 시각 언어 모델에, 상상한 이미지 신호를 넣어 정확도와 확신을 바로잡았다.</li>
+<li><a href="../2605.23362/index.html">Instance-Optimal Estimation with Multiple LLM Judges on a Budget</a><br>예산이 정해져 있을 때 어떤 채점 모델에게 어떤 문제를 몇 번 물을지 정하는 최적에 가까운 방법을 증명했다.</li>
+<li><a href="../2609.25845/index.html">Visual Jev: Accurate and Efficient Decisions from Shared Visual Context</a><br>사진 한 장에 대한 여러 객관식 질문을 한 번에 싸게 답한다.</li>
+<li><a href="../2609.26550/index.html">JEV-as-a-Judge: Accept When Confident, Escalate When Unsure</a><br>이유 없이 답만 고르는 모델이 싼 채점자로 쓸 만한지 쟀다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

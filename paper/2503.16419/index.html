@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stop Overthinking: A Survey on Efficient Reasoning for Large Language Models | personal_study</title>
+<meta name="description" content="추론 모델의 지나치게 긴 생각을 줄이는 연구들을 세 갈래로 정리한 조사 논문이다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Stop Overthinking: A Survey on Efficient Reasoning for Large Language Models</h1>
+    <p class="one">추론 모델의 지나치게 긴 생각을 줄이는 연구들을 세 갈래로 정리한 조사 논문이다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yang Sui,</span> <span class="author">Yu-Neng Chuang,</span> <span class="author">Guanchu Wang,</span> <span class="author">Jiamu Zhang,</span> <span class="author">Tianyi Zhang,</span> <span class="author">Jiayi Yuan,</span> <span class="author">Hongyi Liu,</span> <span class="author">Andrew Wen</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>TMLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2503.16419;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>OpenAI o1이나 DeepSeek-R1 같은 추론 모델은 답하기 전에 풀이를 길게 써서 정확도를 높인다. 하지만 쉬운 질문에도 길게 쓴다. 0.9와 0.11 중 무엇이 큰지 묻자 QwQ-32B는 19초, DeepSeek-R1은 42초를 썼다. 이 현상을 overthinking이라 부르며, 비용과 대기 시간을 늘린다. 줄이려는 연구가 빠르게 늘어 정리가 필요했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1227" height="689" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 1:</b> 간단한 숫자 비교에 추론 모델이 오랜 시간을 쓰는 예.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 어디를 손대느냐에 따라 연구를 셋으로 나눴다. 첫째는 모델을 고치는 방법이다. 짧고 맞는 답에 상을 주는 강화학습, 짧게 줄인 풀이로 하는 재학습, 풀이를 글 대신 내부 벡터로 압축하는 방법이 여기에 든다.</p>
+<p>둘째는 출력을 다루는 방법이다. 답하는 동안 상황을 보고 가망 없는 풀이를 일찍 멈추거나 단계를 줄인다. 셋째는 입력을 다루는 방법이다. 프롬프트에 짧게 쓰라고 적거나, 질문 난이도에 따라 알맞은 모델로 보낸다. 이 밖에 적은 데이터로 추론을 가르치는 법, 작은 모델의 추론 능력, 평가 방법도 따로 다룬다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1226" height="710" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 효율적인 추론 방법의 전체 지도. 모델, 출력, 입력 중 어디를 손대는지로 나뉜다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>새 실험을 한 논문이 아니라 지도를 그린 논문이다. 분류 그림을 보면 어떤 방법이 어디에 속하는지 한눈에 찾을 수 있다. 길이에 상을 주는 강화학습 방법들은 상을 계산하는 식까지 표로 견줬다. 작은 모델에 큰 모델의 복잡한 풀이를 가르치는 일은 생각보다 어렵다는 연구도 소개한다.</p>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>방법마다 쓴 모델과 데이터가 달라, 표만 보고 우열을 가리기는 어렵다. 저자들은 효율과 안전이 서로 부딪칠 수 있다는 점도 논의한다. 2025년 8월에 마지막으로 고친 판이라 그 뒤의 연구는 없다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2503.04697/index.html">L1: Controlling How Long A Reasoning Model Thinks With Reinforcement Learning</a><br>프롬프트에 적은 길이만큼만 생각하도록 강화학습으로 가르쳤다.</li>
+<li><a href="../2503.05179/index.html">Sketch-of-Thought: Efficient LLM Reasoning with Adaptive Cognitive-Inspired Sketching</a><br>사람의 메모 방식에서 따온 세 가지 짧은 추론 형식을 문제마다 골라 써, CoT 토큰을 최대 84% 줄였다.</li>
+<li><a href="../2504.05047/index.html">Debate Only When Necessary: Adaptive Multiagent Collaboration for Efficient LLM Reasoning</a><br>첫 답의 자신감이 낮을 때만 여러 에이전트 토론을 열어, 계산을 최대 6배 줄이면서 성능을 유지했다.</li>
+<li><a href="../2504.09858/index.html">Reasoning Models Can Be Effective Without Thinking</a><br>추론 모델에게 생각을 건너뛰게 해도 같은 토큰 수에서는 더 잘 풀었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

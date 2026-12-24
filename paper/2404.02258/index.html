@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixture-of-Depths: Dynamically allocating compute in transformer-based language models | personal_study</title>
+<meta name="description" content="중요한 토큰만 층을 통과시키고 나머지는 건너뛰게 해 계산을 아꼈다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Mixture-of-Depths: Dynamically allocating compute in transformer-based language models</h1>
+    <p class="one">중요한 토큰만 층을 통과시키고 나머지는 건너뛰게 해 계산을 아꼈다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">David Raposo,</span> <span class="author">Sam Ritter,</span> <span class="author">Blake Richards,</span> <span class="author">Timothy Lillicrap,</span> <span class="author">Peter Conway Humphreys,</span> <span class="author">Adam Santoro</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2404.02258;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Transformer는 모든 토큰에 똑같은 계산을 쓴다. &quot;the&quot; 같은 쉬운 단어나 어려운 답이나 같은 수의 층을 지난다. 토큰마다 계산량을 다르게 하려는 시도는 많았지만, 계산 모양이 매번 달라져 GPU 같은 하드웨어를 효율적으로 쓰기 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>층마다 입장 인원을 정해 둔 문을 세운다고 생각하면 된다. 각 토큰에 점수를 매겨 상위 k개만 그 층의 attention과 MLP를 지나고, 나머지는 residual 연결로 값 그대로 통과한다. 누가 들어갈지는 그때그때 다르지만 인원은 항상 k명이라 계산 크기가 고정된다. 이 방식을 Mixture-of-Depths(MoD)라 부른다.</p>
+<p>점수를 매기는 router도 모델과 함께 학습한다. 가장 좋은 설정은 한 층 걸러 한 번씩 이 문을 두고 토큰의 12.5%만 들여보내는 것이었다. 상위 k개를 고르려면 뒤 토큰까지 봐야 해서 글을 생성할 때는 쓸 수 없으므로, 자기가 뽑힐지를 미리 맞히는 작은 예측기도 붙였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="1228" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> router가 고른 토큰만 층을 지나고 나머지는 건너뛴다. 오른쪽은 토큰마다 지나간 층이 다름을 보여 준다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>같은 학습 계산량으로 비교했을 때 보통 Transformer보다 학습 목표 점수(log probability)를 최대 1.5% 개선했다. 성능을 같게 맞추면 한 번 계산하는 데 드는 연산을 50% 넘게 줄인 모델도 있었다. 생성용 예측기는 학습 초반에 정확도가 97%를 넘어, 생성 때도 성능이 거의 떨어지지 않았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1401" height="854" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 같은 총 계산량에서 모델 크기별 성능 비교. 보통 Transformer보다 좋으면서 한 번 계산이 가벼운 MoD 모델이 있다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>평가는 주로 사전학습 손실로 했고 실제 과제 점수는 다루지 않는다. 토큰을 무작위로 골라 건너뛰게 하면 성능이 크게 나빠진다. 즉 이득은 학습된 선택에서 나온다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2402.13572/index.html">AlgoFormer: An Efficient Transformer Framework with Algorithmic Structures</a><br>준비, 반복, 마무리 세 부분으로 나눈 Transformer로 알고리즘을 흉내 냈다</li>
+<li><a href="../2403.09629/index.html">Quiet-STaR: Language Models Can Teach Themselves to Think Before Speaking</a><br>아무 글이나 읽으면서 토큰마다 속으로 생각하는 법을 스스로 배웠다</li>
+<li><a href="../2405.16039/index.html">MoEUT: Mixture-of-Experts Universal Transformers</a><br>층을 공유하면서도 언어 모델 성능이 보통 Transformer에 뒤지지 않게 만들었다</li>
+<li><a href="../2409.15647/index.html">Looped Transformers for Length Generalization</a><br>문제 길이에 맞춰 반복 횟수를 늘리면 배운 것보다 긴 문제도 풀 수 있었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

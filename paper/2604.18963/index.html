@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distillation Traps and Guards: A Calibration Knob for LLM Distillability | personal_study</title>
+<meta name="description" content="스승 모델이 증류되기 쉬운 정도를 조절하는 보정법">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Distillation Traps and Guards: A Calibration Knob for LLM Distillability</h1>
+    <p class="one">스승 모델이 증류되기 쉬운 정도를 조절하는 보정법</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Weixiao Zhan,</span> <span class="author">Yongcheng Jing,</span> <span class="author">Leszek Rutkowski,</span> <span class="author">Dacheng Tao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2604.18963;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>지식 증류는 예측하기 어렵게 실패할 수 있고, 모델 유출 위험의 바탕이 되기도 한다. 증류 과정의 신호가 왜곡되면 과신하는 환각이 생긴다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>꼬리 확률의 잡음과 스승-제자 격차 같은 함정을 분석했다. 그리고 과제 성능, KL 기준점, 토크나이저를 넘는 보정 보상을 합친 강화 미세조정(RFT)으로 스승의 증류 가능성을 조절한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="393" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>증류 가능하게 만든 스승의 제자는 SFT와 KD 기준을 앞섰다. 불가능하게 만든 스승은 자기 성능은 유지하고 제자만 무너지게 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2604.17316/index.html">Calibrated? Not for Everyone: How Sexual Orientation and Religious Markers Distort LLM Accuracy and Confidence in Medical QA</a><br>환자의 성적 지향과 종교 표시가 LLM의 정확도와 확신도를 흔들었다</li>
+<li><a href="../2604.18164/index.html">MM-JudgeBias: A Benchmark for Evaluating Compositional Biases in MLLM-as-a-Judge</a><br>멀티모달 LLM 심판의 편향을 재는 MM-JudgeBias</li>
+<li><a href="../2604.25855/index.html">SIEVES: Selective Prediction Generalizes through Visual Evidence Scoring</a><br>답의 근거로 잘라 낸 이미지 조각을 채점해 답변 거절을 결정</li>
+<li><a href="../2604.27715/index.html">Improving Calibration in Test-Time Prompt Tuning for Vision-Language Models via Data-Free Flatness-Aware Prompt Pretraining</a><br>평평한 곳에서 시작하는 프롬프트 사전학습으로 VLM을 보정했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

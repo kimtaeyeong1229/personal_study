@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discounted Beta-Bernoulli Reward Estimation for Sample-Efficient Reinforcement Learning with Verifiable Rewards | personal_study</title>
+<meta name="description" content="문제마다 과거 정답률을 할인해 누적한 베타 분포로 보상을 추정해, 적은 답으로도 GRPO를 안정시켰다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Discounted Beta-Bernoulli Reward Estimation for Sample-Efficient Reinforcement Learning with Verifiable Rewards</h1>
+    <p class="one">문제마다 과거 정답률을 할인해 누적한 베타 분포로 보상을 추정해, 적은 답으로도 GRPO를 안정시켰다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Haechan Kim et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.18444;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>GRPO 같은 강화학습은 문제 하나에 답을 몇 개만 뽑고, 그 평균 정답률을 기준으로 각 답의 좋고 나쁨을 정한다. 답이 적으면 이 추정은 크게 흔들린다. 답이 전부 맞거나 전부 틀리면 분산이 0이 되어 학습 신호가 사라진다(분산 붕괴). 지난 학습 단계에서 같은 문제로 얻은 정보도 그대로 버려진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 보상을 정책이 만든 분포에서 나온 표본으로 보고, 각 문제의 정답 확률을 베이즈 방식으로 추정했다. 동전의 앞면 확률을 셀 때 맞은 횟수와 틀린 횟수를 계속 쌓아 가는 베타-베르누이 모델과 같다. 처음에는 두 값을 1로 두고, 이번에 뽑은 답의 정답 수와 오답 수를 더한다.</p>
+<p>다만 모델이 학습하며 정답률이 바뀌므로, 예전 기록에는 할인 계수 λ를 곱해 무게를 줄인다. DBB는 이렇게 얻은 분포로 각 답의 이득(advantage)을 계산한다. 추정에 약간의 편향이 생기지만 분산이 크게 줄고, 이론상 분산 붕괴가 일어나지 않는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="509" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 점 추정과 DBB 추정 비교. 작은 편향을 감수하고 분산을 크게 줄인다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>같은 총 답 생성 수로 비교했을 때, 여섯 수학 벤치마크의 평균 Acc@8이 GRPO보다 Qwen3-1.7B-Base에서 3.43점, Qwen3-8B-Base에서 2.32점 높았다. 8B 모델은 48.99에서 51.31이 됐다. MMLU-Pro 같은 수학 밖 세 벤치마크에서는 1.7B에서 10.05점, 8B에서 8.34점 올랐다. RePO, GRESO, DAPO 같은 최근 방법보다도 좋았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="720" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 수학 안팎 벤치마크에서 GRPO, RePO, GRESO, DAPO와 GRPO-DBB의 Acc@8 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>실험은 Qwen3 1.7B와 8B Base 모델, DAPO-Math-17k 데이터의 맞음과 틀림 보상에 한정됐다. 할인 계수 λ는 정답률이 얼마나 빨리 변하는지에 맞춰 골라야 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.23116/index.html">Provably Efficient Regularized Online RLHF with Generalized Bilinear Preferences</a><br>KL이 아닌 일반적인 규제를 써도 온라인 RLHF에서 빠른 후회 한계를 얻을 수 있음을 이론으로 보였다.</li>
+<li><a href="../2603.07079/index.html">Entropy-Aware On-Policy Distillation of Language Models</a><br>교사가 망설이는 토큰에서만 forward KL을 더해, 온폴리시 증류가 다양성을 잃지 않게 했다.</li>
+<li><a href="../2605.27355/index.html">Alignment Tampering: How Reinforcement Learning from Human Feedback Is Exploited to Optimize Misaligned Biases</a><br>학습 중인 모델이 선호 데이터에 영향을 줘, RLHF가 숨은 편향을 오히려 키울 수 있음을 보였다.</li>
+<li><a href="../2606.09124/index.html">A Regret Minimization Framework on Preference Learning in Large Language Models</a><br>사람의 선호를 보상이 아닌 후회로 해석하는 선호 최적화 RePO를 제안해 DPO보다 좋은 정렬을 얻었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

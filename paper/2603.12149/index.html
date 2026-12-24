@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linking Perception, Confidence and Accuracy in MLLMs | personal_study</title>
+<meta name="description" content="확신도를 보상에 넣어 멀티모달 모델이 모르는 것을 알게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Linking Perception, Confidence and Accuracy in MLLMs</h1>
+    <p class="one">확신도를 보상에 넣어 멀티모달 모델이 모르는 것을 알게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuetian Du,</span> <span class="author">Yucheng Wang,</span> <span class="author">Rongyu Zhang,</span> <span class="author">Zhijie Xu,</span> <span class="author">Boyu Yang,</span> <span class="author">Ming Kong,</span> <span class="author">Jie Liu,</span> <span class="author">Qiang Zhu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CVPR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.12149;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>멀티모달 LLM 연구는 정확도를 높이는 데 몰렸는데, 실험해 보니 확신도가 심하게 어긋나 있었다. 모델이 모르는 것을 모른다고 아는지는 거의 살피지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>CDRL은 원본과 잡음 섞은 이미지 쌍, 확신도 기반 보상으로 강화학습한다. 또 확신도에 따라 일관성 확인, 자기 점검, 시각 재확인을 조율하는 CA-TTS를 더했다. 전문가 모델이 계획자나 비평가 역할을 맡아 외부 검증을 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="819" height="698" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>벤치마크 4개에서 일관되게 8.8% 향상돼 최고 기록을 냈다고 저자들은 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.10351/index.html">Mitigating Translationese Bias in Multilingual LLM-as-a-Judge via Disentangled Information Bottleneck</a><br>기계번역 투의 글을 편드는 다국어 LLM 심판의 편향을 줄였다</li>
+<li><a href="../2603.11027/index.html">Beyond the Illusion of Consensus: From Surface Heuristics to Knowledge-Grounded Evaluation in LLM-as-a-Judge</a><br>LLM 심판끼리의 높은 일치는 겉모양 단서에서 온 착시일 수 있음</li>
+<li><a href="../2603.16848/index.html">Mediocrity is the key for LLM as a Judge Anchor Selection</a><br>LLM 심판의 비교 기준 모델은 중간 실력이 좋다는 것을 보였다</li>
+<li><a href="../2603.22248/index.html">Confidence-Based Decoding is Provably Efficient for Diffusion Language Models under Random Ordering</a><br>확신도 기반으로 토큰을 여는 diffusion LM의 반복 횟수를 이론적으로 분석했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

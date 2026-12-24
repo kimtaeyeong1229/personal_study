@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When and How SignSGD Outperforms SGD: A Functional Scaling Law Perspective | personal_study</title>
+<meta name="description" content="SignSGD가 SGD보다 나은 조건을 기울기 잡음의 역할로 이론적으로 설명했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>When and How SignSGD Outperforms SGD: A Functional Scaling Law Perspective</h1>
+    <p class="one">SignSGD가 SGD보다 나은 조건을 기울기 잡음의 역할로 이론적으로 설명했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zilin Wang,</span> <span class="author">Binghui Li,</span> <span class="author">Jia-Nan Wang,</span> <span class="author">Lean Wang,</span> <span class="author">Jinbo Wang,</span> <span class="author">Lei Wu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.16560;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>SignSGD는 기울기의 크기는 버리고 부호(양수인지 음수인지)만 써서 가중치를 고친다. Lion, Muon, Adam도 비슷한 성질을 가져 대규모 학습에서 널리 쓰인다. 하지만 기존 이론은 잡음 없는 전체 배치 학습이나 수렴 여부만 다뤄, 기울기 잡음과 부호 연산이 만나 손실 곡선과 스케일링이 어떻게 달라지는지는 설명하지 못했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>핵심 관찰은 잡음이 부호 연산을 부드럽게 만든다는 것이다. 기울기에 잡음이 섞이면 부호의 평균값은 계단처럼 뚝 끊기지 않고 매끄럽게 변한다. 그러면 SignSGD는 방향마다 걸음 크기를 다르게 주는 SGD처럼 행동한다. 잡음 크기가 곡률(손실이 휘어진 정도)에 비례할 때, 이 효과는 곡률이 작아 느리게 배우던 방향을 빠르게 만든다.</p>
+<p>저자들은 대각 특징을 가진 거듭제곱 커널 회귀라는 단순한 문제에서 SignSGD의 기능적 스케일링 법칙을 유도했다. 학습을 신호를 배우는 부분과 잡음을 잊는 부분으로 나눠 학습률 일정 전체에 대해 손실을 예측한다. SignSGD는 신호를 더 빨리 배우지만 잡음은 더 천천히 잊는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1388" height="656" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> SignSGD 손실을 신호 학습과 잡음 망각 두 부분으로 나눈 모습.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>어려운 과제 영역에서 SignSGD는 데이터를 늘릴 때 손실이 줄어드는 속도가 SGD보다 빨랐다. 쉬운 과제 영역에서는 데이터 효율이 같지만, SignSGD는 더 큰 배치에서도 효율을 유지했다. 그림 1의 예에서 임계 배치 크기는 SGD가 16, SignSGD가 2000이었다. 약 0.1B 파라미터 언어 모델을 10B 토큰으로 학습한 실험에서, 배치 64와 128의 곡선으로 맞춘 법칙이 배치 256의 손실 곡선을 예측했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1344" height="647" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 왼쪽은 여러 학습률 일정에서의 손실 예측, 가운데는 데이터 스케일링, 오른쪽은 임계 배치 크기 비교다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>이론은 대각 특징과 곡률에 맞춘 잡음을 가정한다. 특징을 회전시키거나 잡음을 모든 방향에 똑같이 주면 SignSGD의 이점이 줄었다. Adam, RMSprop, Muon에 대한 엄밀한 분석은 앞으로의 과제로 남겼다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.02270/index.html">Hinted Scaling Laws</a><br>정답 일부를 힌트로 보여 줘 작은 모델도 0점을 넘게 만들고, 그 추세로 큰 모델의 정확도를 예측한다.</li>
+<li><a href="../2611.11027/index.html">MoTo: Mixture of Tokenizers Towards Fair Multilingual Language Modeling</a><br>언어별 토크나이저를 합친 어휘로, 영어 성능을 지키며 21개 중 18개 언어를 개선했다.</li>
+<li><a href="../2611.16882/index.html">Pretraining Data Statistics Shape the Phases of Learning Entity Comparison in Language Models</a><br>개체 비교를 배우는 세 단계가 사전학습 데이터 통계로 정해진다는 것을 보였다.</li>
+<li><a href="../2611.16905/index.html">Factored One-sided Adam-Moment for Practical and Scalable SOAP</a><br>SOAP 옵티마이저의 한쪽 행렬을 버리고 2차 모멘트를 행과 열 통계로 근사해, 메모리를 절반으로 줄였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

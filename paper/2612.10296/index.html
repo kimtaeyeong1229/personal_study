@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strong Post-Training from Permissive, Reasoning-Dominant, Web-Scale Pretraining | personal_study</title>
+<meta name="description" content="사전학습에 추론 데이터를 미리 섞으면 허용 데이터 모델도 후학습이 잘 된다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Strong Post-Training from Permissive, Reasoning-Dominant, Web-Scale Pretraining</h1>
+    <p class="one">사전학습에 추론 데이터를 미리 섞으면 허용 데이터 모델도 후학습이 잘 된다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ali Elganzory,</span> <span class="author">Harsh Raj,</span> <span class="author">Marianna Nezhurina,</span> <span class="author">Victor May,</span> <span class="author">Van Khue Nguyen,</span> <span class="author">David Salinas,</span> <span class="author">Huu Nguyen,</span> <span class="author">Jenia Jitsev</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2612.10296;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>라이선스가 허용된(permissive) 데이터만으로 사전학습한 모델은 base 성능이 꽤 좋아졌지만, 후학습 뒤에도 일반 데이터로 학습한 모델을 따라잡는지는 측정된 적이 없었다. 저자들은 사전학습에 지시 따르기와 추론 데이터를 처음부터 섞으면(front-loading) 이 차이가 메워지는지 묻는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>1.7B 모델을 300B 토큰으로, 같은 방법으로 네 가지 데이터셋에서 사전학습한다. 두 개는 permissive(MixtureVitae, Comma0.1)이고 두 개는 아니다(Nemotron-CC-HQ, FineWeb-Edu). 각 데이터셋에 지시와 추론 데이터 묶음을 넣은 판과 뺀 판을 만든다.</p>
+<p>1단계에서는 Tulu3 SFT와 DPO로 지시 정렬을 한다. 2단계에서는 각자의 Tulu3 SFT 체크포인트에서 같은 OpenThoughts3 30K 샘플로 추론 SFT를 해, 같은 작은 예산에서 얼마나 더 오르는지 잰다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1221" height="680" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> base 확장, Tulu3 SFT와 DPO, 추론 SFT로 이어지는 후학습 과정</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>1단계 뒤 MixtureVitae는 섞지 않은 원래 참조 모델들의 추론 및 지시 평균보다 두 배 넘게 높았다. 2단계 추론 SFT 뒤 MixtureVitae의 평균은 34.1로 10.7 올랐지만, 섞지 않은 Comma0.1은 7.5로 오히려 4.0 떨어졌다. 섞은 Comma0.1은 38.0으로 15.8 올랐다. MixtureVitae의 MATH500은 41.8 포인트 올랐고, 벤치마크와 겹치는 문항을 빼도 비슷했다. 사전학습에서 OpenThoughts3 데이터를 빼면 이 이득이 크게 줄었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1220" height="719" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 같은 추론 SFT 뒤 사전학습 데이터셋별 점수 변화</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 1.7B와 300B 토큰 규모만 비교했고, 훈련 실행 간 편차는 재지 않았으며, RL은 시험하지 않았다고 밝힌다. LiveCodeBench와 MBPP 일부가 사전학습 데이터에 섞여 있어 절대 점수가 부풀었을 수 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.30325/index.html">Verifiable On-Policy Distillation</a><br>정답 확인기의 드문 신호를 교사의 암묵 보상 방향으로 옮겨, 모든 토큰에 닿는 촘촘한 지도로 바꿨다.</li>
+<li><a href="../2612.02821/index.html">DR Tulu 2: Scaling Simulated Environments for Deep Research Agents</a><br>문서 모음에서 질문, 정답 확인기, 모의 검색 환경을 자동으로 만들어 딥리서치 에이전트를 싸고 빠르게 강화학습했다.</li>
+<li><a href="../2612.25436/index.html">Hindsight Process Reward Modeling for Reinforcement Learning of Multi-turn LLM Agents</a><br>전체 궤적을 보고 단 단계 보상 라벨을, 한 번의 계산으로 그대로 읽도록 만든 과정 보상 모델 HPRM을 제안했다.</li>
+<li><a href="../2410.03523/index.html">A Probabilistic Perspective on Unlearning and Alignment for Large Language Models</a><br>LLM의 출력 분포 전체를 보는 확률적 평가 틀로 unlearning을 다시 쟀다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

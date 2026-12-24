@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAEs Are Good for Steering -- If You Select the Right Features | personal_study</title>
+<meta name="description" content="SAE 특징 중 출력에 실제로 영향을 주는 것만 골라 쓰면 모델 조종 성능이 2~3배 좋아진다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>SAEs Are Good for Steering -- If You Select the Right Features</h1>
+    <p class="one">SAE 특징 중 출력에 실제로 영향을 주는 것만 골라 쓰면 모델 조종 성능이 2~3배 좋아진다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Dana Arad,</span> <span class="author">Aaron Mueller,</span> <span class="author">Yonatan Belinkov</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.20063;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>SAE(희소 오토인코더)는 모델 내부 값을 사람이 이해할 만한 특징들로 풀어 준다. 특징을 키우면 모델이 그 개념 쪽으로 글을 쓰게 만들 수 있는데, 이를 조종(steering)이라고 한다. 보통은 &quot;사과라는 단어에서 켜지는 특징&quot;을 골라 쓴다. 그런데 이렇게 고르면 효과가 약해, SAE는 조종에 별로라는 평가가 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 특징에 두 종류가 있다고 본다. 입력 특징은 특정 단어가 들어왔는지 알아채는 감지기다. 출력 특징은 특정 단어가 나오도록 미는 손잡이다. 감지기를 아무리 돌려도 출력은 잘 바뀌지 않는다.</p>
+<p>둘을 가리는 점수도 만들었다. 입력 점수는 특징이 켜진 단어들과 특징이 가리키는 대표 단어들이 얼마나 겹치는지를 본다. 출력 점수는 평범한 문장에서 특징을 한 번 키워 보고 대표 단어의 확률과 순위가 얼마나 오르는지를 본다. 모델을 한 번만 돌리면 되고 개념별 데이터가 필요 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="687" height="755" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 조종에 쓸 특징을 고르는 법. 특징을 키웠을 때 원하는 단어의 확률이 오르는지 본다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>두 점수가 모두 높은 특징은 드물었다. 앞쪽 층은 입력 특징, 뒤쪽 층은 출력 특징이 많았다. Gemma-2-9B를 AxBench에서 시험하니 거르지 않은 SAE는 20층에서 0.293이었고, 출력 점수 0.1 이상만 쓰면 0.546이었다. 정답 데이터로 배우는 ReFT-r1의 0.630에 가깝다. 31층에서는 0.470으로 ReFT-r1의 0.401을 넘었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="690" height="559" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 출력 점수 기준을 높일수록 조종 성공률이 오른다. 초록색 무작위 거르기는 효과가 없다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>지시문으로 시키는 방법은 같은 시험에서 1.075로 여전히 훨씬 높다. 모델의 주된 흐름(잔차 스트림)에서 뽑은 특징만 다뤘고 특징을 한 번에 하나만 조종했다. 여러 특징이 함께 작용하는 경우는 남은 과제다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2503.09532/index.html">SAEBench: A Comprehensive Benchmark for Sparse Autoencoders in Language Model Interpretability</a><br>SAE를 여덟 가지 시험으로 재 보니 복원 점수만으로는 쓸모를 알 수 없었다.</li>
+<li><a href="../2504.13151/index.html">MIB: A Mechanistic Interpretability Benchmark</a><br>모델 속을 해석하는 방법들이 정말 나아졌는지 같은 조건에서 채점하는 벤치마크를 만들었다.</li>
+<li><a href="../2508.01728/index.html">Granular Concept Circuits: Toward a Fine-Grained Circuit Discovery for Concept Representations</a><br>이미지 한 장이 켜는 뉴런들을 층을 따라 이어, 개념 하나마다 작은 회로를 따로 찾아냈다.</li>
+<li><a href="../2508.13650/index.html">CRISP: Persistent Concept Unlearning via Sparse Autoencoders</a><br>위험한 지식에 반응하는 내부 특징을 찾아, 모델 가중치 자체에서 꺼지도록 다시 학습시켰다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

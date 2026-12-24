@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Looped Transformers as Programmable Computers | personal_study</title>
+<meta name="description" content="얕은 Transformer를 반복해 돌리면 프로그램을 실행하는 컴퓨터가 됨을 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Looped Transformers as Programmable Computers</h1>
+    <p class="one">얕은 Transformer를 반복해 돌리면 프로그램을 실행하는 컴퓨터가 됨을 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Angeliki Giannou,</span> <span class="author">Shashank Rajput,</span> <span class="author">Jy-yong Sohn,</span> <span class="author">Kangwook Lee,</span> <span class="author">Jason D. Lee,</span> <span class="author">Dimitris Papailiopoulos</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2301.13196;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Transformer가 덧셈이나 추론 같은 절차를 따라 하는 모습은 자주 보이지만, 구조적으로 무엇까지 계산할 수 있는지는 분명하지 않았다. 충분히 깊으면 이론상 모든 계산이 된다는 증명은 있었지만, 특정 알고리즘을 실행하는 Transformer를 실제로 어떻게 만드는지는 알려 주지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>옛날 컴퓨터의 천공 카드를 떠올리면 쉽다. 입력 문장 안에 명령어 목록, 데이터를 적는 메모리, 임시 메모장을 모두 써 둔다. Transformer는 한 번 돌 때마다 명령 하나를 읽어 실행하고 결과를 입력에 다시 쓴다. 그 출력을 다시 입력으로 넣어 계속 반복한다.</p>
+<p>저자들은 학습을 시키지 않고 가중치를 손으로 설계했다. attention으로 메모리의 특정 위치를 읽고 쓰는 부품, 다음 명령으로 넘어가는 부품, 조건에 따라 건너뛰는 부품을 만들어 합쳤다. 이것으로 빼기와 조건 분기만 하는 명령 하나짜리 컴퓨터(SUBLEQ)를 만들고, 행렬곱 같은 함수도 부를 수 있는 FLEQ로 넓혔다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="735" height="779" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 반복 Transformer의 구조. 입력에 명령어, 메모리, 임시 메모장이 함께 들어 있고 출력이 다시 입력으로 돌아간다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>SUBLEQ 컴퓨터는 9층과 attention head 2개면 충분했다. 행렬 역행렬 구하기, power iteration, 신경망을 확률적 경사하강법(SGD)으로 학습시키는 프로그램은 모두 13층과 head 1개로 실행된다. 필요한 층수는 프로그램 길이와 상관없이 일정하다. 긴 프로그램은 반복 횟수만 늘리면 된다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="491" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 각 기능을 흉내 내는 데 필요한 층수와 attention head 수.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>손으로 짠 가중치로 가능함을 보인 이론 연구다. 학습으로 이런 가중치를 얻을 수 있다는 뜻은 아니다. 저자들은 GPT-3 같은 모델이 비슷한 내부 절차를 쓸 수 있다는 추측도 조심해서 받아들여야 한다고 적었다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/looped-transformer/index.html">Looped Transformer: 같은 층을 여러 번 돌려 깊이를 만드는 법</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2310.02226/index.html">Think before you speak: Training Language Models With Pause Tokens</a><br>답하기 전에 빈 토큰을 넣어 계산할 시간을 주니 여러 과제 점수가 올랐다</li>
+<li><a href="../2310.05424/index.html">Fast and Robust Early-Exiting Framework for Autoregressive Language Models with Synchronized Parallel Decoding</a><br>얕은 모델과 깊은 모델 두 출구만 두고, 병렬 디코딩으로 조기 종료의 품질 저하를 막았다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

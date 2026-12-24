@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saliency-Aware Quantized Imitation Learning for Efficient Robotic Control | personal_study</title>
+<meta name="description" content="로봇이 실수하면 안 되는 순간을 찾아 더 세게 학습시켜, 4비트로 줄인 모델의 성공률을 되살렸다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>Saliency-Aware Quantized Imitation Learning for Efficient Robotic Control</h1>
+    <p class="one">로봇이 실수하면 안 되는 순간을 찾아 더 세게 학습시켜, 4비트로 줄인 모델의 성공률을 되살렸다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Seongmin Park et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICCV 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.15304;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모델의 숫자를 16비트에서 4비트로 줄이는 양자화는 메모리와 시간을 크게 아낀다. 하지만 로봇에서는 컵을 잡거나 놓는 순간의 작은 오차가 실패로 이어진다. 저자들은 양자화 오차가 대부분의 순간에는 작지만, 이런 결정적 순간에 크게 튄다는 것을 확인했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="838" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 시간에 따른 4비트 모델과 원래 모델의 행동 차이. 그릇을 잡고 놓는 순간에 차이가 크게 튀고, SQIL은 이를 줄인다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>먼저 어느 순간이 중요한지 찾는다. 이미지의 한 부분을 살짝 흐렸을 때 모델의 행동이 많이 바뀐다면, 그 순간은 세밀한 제어가 필요한 때다. 이 민감도를 점수로 만들면 사람이 표시하지 않아도 잡기와 놓기 순간이 높게 나온다.</p>
+<p>그다음 4비트 상태를 가정하고 다시 학습하면서 원래 모델의 행동을 따라 하게 한다. 이때 중요한 순간의 오차에 더 큰 벌점을 준다. 시험 전날 자주 틀리는 문제를 더 많이 푸는 것과 같다. 이 방법이 SQIL이다. OpenVLA와 π0, 자율주행 모델, 물리 시뮬레이션 제어에 적용했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1314" height="509" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 장면마다 계산한 중요도 점수. 잡기와 놓기 순간에서 높아진다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LIBERO 로봇 조작에서 원래 OpenVLA의 평균 성공률은 73.8%였다. 단순히 4비트로 줄이면 70.7%, SQIL은 73.2%였다. 실제 UR5 로봇 팔의 90번 시도에 해당하는 세 과제에서는 원래 79%, 단순 양자화 67%, SQIL 77%였다. Jetson AGX Orin에서 메모리는 15.2GB에서 4.0GB로, 한 번 계산하는 시간은 955.2ms에서 374.7ms로 줄어 2.5배 빨라졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1401" height="399" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 3:</b> LIBERO 네 묶음에서 4비트 양자화 방법별 성공률.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>LIBERO에서 방법 사이의 차이는 몇 점으로 크지 않다. 4비트로 줄여도 Jetson에서 한 번에 374.7ms가 걸려 빠른 제어에는 아직 느리다. 원래 모델을 양자화를 고려해 다시 학습해야 하므로 단순히 줄이는 방법보다 준비가 더 든다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2503.20384/index.html">MoLe-VLA: Dynamic Layer-skipping Vision Language Action Model via Mixture-of-Layers for Efficient Robot Manipulation</a><br>로봇의 상황에 따라 언어 모델 층의 절반만 골라 계산하면서 성공률을 유지하거나 높였다.</li>
+<li><a href="../2504.19854/index.html">NORA: A Small Open-Sourced Generalist Vision Language Action Model for Embodied Tasks</a><br>30억 파라미터짜리 작은 VLA로 실제 로봇에서 OpenVLA를 앞섰다.</li>
+<li><a href="../2506.01844/index.html">SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics</a><br>작은 로봇 모델을 커뮤니티 자료로 학습해 GPU 한 대로 다룰 수 있게 했다.</li>
+<li><a href="../2506.01953/index.html">Fast-in-Slow: A Dual-System Foundation Model Unifying Fast Manipulation within Slow Reasoning</a><br>큰 모델의 마지막 몇 층을 빠른 행동 모듈로 겸용해, 생각과 빠른 움직임을 한 모델에 담았다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSI-Router: Evolving Subtask-Level LLM Routing and Skills for Cost-Efficient Agents | personal_study</title>
+<meta name="description" content="작업을 하위 단계로 나눠 쉬운 단계는 작은 모델에게 맡기고, 실패에서 배운 요령을 계속 쌓았다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>RSI-Router: Evolving Subtask-Level LLM Routing and Skills for Cost-Efficient Agents</h1>
+    <p class="one">작업을 하위 단계로 나눠 쉬운 단계는 작은 모델에게 맡기고, 실패에서 배운 요령을 계속 쌓았다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hao Li,</span> <span class="author">Hangfan Zhang,</span> <span class="author">Zhiyao Cui,</span> <span class="author">Chunjiang Mu,</span> <span class="author">Yiqun Zhang,</span> <span class="author">Bo Zhang,</span> <span class="author">Danyang Jia,</span> <span class="author">Shuyue Hu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.34712;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>에이전트가 긴 작업을 할 때 큰 모델만 쓰면 비싸다. 작은 모델은 전체 작업은 못 해도 일부 단계는 잘할 수 있다. 하지만 작업 전체를 한 모델에 맡기는 라우팅은 이 기회를 놓치고, 매 행동마다 모델을 고르는 방식은 어떤 선택이 결과를 바꿨는지 알기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>신입에게 맡길 일을 정하고, 자주 틀리는 부분은 작업 지침서로 만들어 주는 것과 비슷하다. RSI-router는 네 단계를 반복한다. 먼저 작업 기록에서 &quot;코드 위치 찾기&quot; 같은 하위 단계를 뽑는다. 다음으로 단계별로 어느 모델에 맡길지 여러 안을 만들어 돌려 본다.</p>
+<p>그다음 작은 모델이 실패한 기록을 큰 모델의 기록과 비교해 실행 요령(스킬)을 글로 만든다. 요령이 생기면 작은 모델이 할 수 있는 일이 늘어나므로 배정도 다시 바뀐다. 마지막으로 검증 과제에서 성능과 비용이 모두 밀리지 않는 라우터만 남긴다. 실제 실행 때는 작은 모델이 지금 어느 단계인지 판단한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1394" height="727" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 라우터가 스스로 나아지는 네 단계의 반복.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>DeepSeek-V4.1-Flash와 Qwen3.5-9B를 섞어 썼고, 다섯 벤치마크 모두에서 큰 모델만 쓸 때보다 성능이 높으면서 비용은 8.1~82.2% 적었다. ALFWorld에서는 성공률이 90.62%에서 98.44%로 오르고 비용은 75.3% 줄었다. Terminal-Bench 2.0에서는 40.00에서 46.67로 올랐고 비용은 18.0% 줄었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1394" height="975" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 다섯 벤치마크의 성능과 비용. 큰 모델만 쓸 때와 다른 라우팅 방법을 함께 비교했다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>SWE-bench Verified에서는 성공률 차이가 83.33 대 84.38로 작고 비용 절감도 8.1%에 그쳤다. 스킬이 늘 성능을 올리는 것도 아니다. 이 벤치마크와 Terminal-Bench 2.0에서는 스킬을 빼자 성능이 9.7점과 10.5점 올랐고, 대신 비용이 늘었다. 두 모델의 조합을 중심으로 한 결과다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.28682/index.html">Thinking Leakage: A Causal Audit of NoThink Post-Training in Hybrid Reasoning Models</a><br>NoThink 사후학습의 성능 향상 절반 이상이 원래 있던 Think 능력을 끌어온 것임을 보였다.</li>
+<li><a href="../2609.34327/index.html">Knowing When Thinking Is Not Enough: Teaching Small Reasoning Models to Reason Beyond Their Parametric Knowledge</a><br>작은 모델이 스스로 모르는 부분을 알아채고, 꼭 필요할 때만 큰 모델에게 물어보게 했다.</li>
+<li><a href="../2609.38997/index.html">Settle: Learning When to Stop Reasoning</a><br>답이 더 바뀌지 않는 지점을 배워 추론 모델의 토큰을 40% 줄였다.</li>
+<li><a href="../2610.02762/index.html">Dynamic LLM Routers are Often Misguided</a><br>상용 LLM 라우터 여섯 개가 두 모델을 무작위로 고르는 방식보다 못함을 보였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

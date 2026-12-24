@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling and evaluating sparse autoencoders | personal_study</title>
+<meta name="description" content="SAE를 GPT-4에 쓸 만큼 크게 키우는 학습법과 크기에 따른 법칙을 찾았다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Scaling and evaluating sparse autoencoders</h1>
+    <p class="one">SAE를 GPT-4에 쓸 만큼 크게 키우는 학습법과 크기에 따른 법칙을 찾았다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Leo Gao,</span> <span class="author">Tom Dupré la Tour,</span> <span class="author">Henk Tillman,</span> <span class="author">Gabriel Goh,</span> <span class="author">Rajan Troll,</span> <span class="author">Alec Radford,</span> <span class="author">Ilya Sutskever,</span> <span class="author">Jan Leike</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.04093;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>sparse autoencoder(SAE)는 모델 내부 값을 뜻 있는 특징으로 풀어 주는 도구다. GPT-4처럼 아는 것이 많은 모델은 특징도 아주 많을 테니 SAE도 커야 한다. 그런데 크게 만들면 두 가지가 어렵다. 켜지는 특징 수를 조절하기 까다롭고, 한 번도 켜지지 않는 죽은 특징이 많이 생긴다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 벌점으로 특징 수를 줄이는 대신, 값이 큰 순서로 k개만 남기고 나머지는 0으로 만드는 TopK를 썼다. 켜지는 특징 수를 바로 정할 수 있어 조절이 쉽다. 죽은 특징은 시작할 때의 가중치를 잘 맞추고, 죽은 특징들로 남은 오차를 설명하게 하는 보조 목표를 더해 줄였다.</p>
+<p>이 방법으로 크기가 다른 SAE를 많이 학습시켜 규칙을 찾았다. 특징이 좋은지는 복원 오차 말고도 여러 방법으로 쟀다. 미리 정한 개념이 특징으로 나오는지, 언제 켜지는지 설명할 수 있는지, 끄면 결과가 일부 단어에만 영향을 주는지 등이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1212" height="592" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 켜지는 특징 수가 같을 때 TopK와 다른 활성화 함수의 복원 오차 비교.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>SAE가 커질수록 복원 오차가 일정한 규칙에 따라 줄었고, 특징의 품질도 대체로 좋아졌다. GPT-4의 내부 값 400억 토큰으로 특징 1,600만개짜리 SAE를 학습시켰는데 죽은 특징은 7%뿐이었다. TopK는 켜지는 특징 수가 같을 때 비교한 다른 방식보다 복원을 잘했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1218" height="563" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> GPT-4에서 SAE 크기와 계산량을 늘릴 때 오차가 줄어드는 규칙.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>이 SAE의 복원 값을 GPT-4에 넣으면, GPT-4 학습 계산의 10%만 쓴 모델 수준으로 성능이 떨어진다. 아직 많은 정보를 놓친다는 뜻이다. GPT-4의 많은 특징은 뜻이 하나로 뚜렷하지 않다. 모든 토큰에 똑같이 k개를 쓰는 것도 최선이 아닐 수 있다고 했다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/sparse-autoencoders/index.html">Superposition에서 Sparse Autoencoder까지: Dictionary Learning으로 Feature 찾기</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2403.19647/index.html">Sparse Feature Circuits: Discovering and Editing Interpretable Causal Graphs in Language Models</a><br>모델의 행동을 사람이 읽을 수 있는 특징들의 회로로 그리고 직접 고쳤다.</li>
+<li><a href="../2404.16014/index.html">Improving Dictionary Learning with Gated Sparse Autoencoders</a><br>특징을 고르는 일과 크기를 재는 일을 나눠 SAE가 값을 작게 재는 문제를 고쳤다.</li>
+<li><a href="../2406.11717/index.html">Refusal in Language Models Is Mediated by a Single Direction</a><br>챗봇이 위험한 요청을 거절하는 행동이 내부의 한 방향에 달려 있음을 보였다.</li>
+<li><a href="../2406.11944/index.html">Transcoders Find Interpretable LLM Feature Circuits</a><br>MLP 층을 읽기 쉬운 층으로 바꿔 끼워 모델의 회로를 특징 단위로 추적했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

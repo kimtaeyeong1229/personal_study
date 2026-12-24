@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FineART: Fine-Grained Annotated Robotic Trajectory Dataset and Vision-Language-Action Model for Bimanual Manipulation | personal_study</title>
+<meta name="description" content="하위 작업 설명을 촘촘히 단 양팔 로봇 데이터와, 이를 배우는 VLA를 공개했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>FineART: Fine-Grained Annotated Robotic Trajectory Dataset and Vision-Language-Action Model for Bimanual Manipulation</h1>
+    <p class="one">하위 작업 설명을 촘촘히 단 양팔 로봇 데이터와, 이를 배우는 VLA를 공개했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jade Choghari,</span> <span class="author">Pepijn Kooijmans,</span> <span class="author">Mansi Agarwal,</span> <span class="author">Yusuf Umut Ciftci,</span> <span class="author">Aseem Doriwala,</span> <span class="author">Catherine Weaver,</span> <span class="author">Mouli Sivapurapu,</span> <span class="author">Kai Yang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.36416;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>아침 준비처럼 긴 작업은 여러 하위 작업으로 이루어진다. 그런데 공개된 로봇 데이터 대부분은 에피소드 전체에 지시문 하나만 달려 있어, 모델이 지금 어떤 단계인지 배우기 어렵다. 하위 작업 단위로 설명을 단 대규모 데이터는 드물었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>요리책이 &#x27;아침 만들기&#x27; 한 줄 대신 &#x27;빵 굽기, 접시 꺼내기&#x27;처럼 단계를 적어 주는 것과 같다. FineART는 양팔 로봇 에피소드 40,543개, 1,718시간 분량에 하위 작업 설명 533,913개를 달았다. 작업 종류는 151가지다.</p>
+<p>FineART-VLA는 π0.5를 바탕으로, 먼저 다음 하위 작업을 언어로 예측한 뒤 그에 맞는 행동을 만든다. 지식 차단(KI)으로 행동 학습의 기울기가 언어 모델 부분을 망가뜨리지 않게 했고, 이 데이터로 300k 단계의 중간 학습을 했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="394" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> 하위 작업 주석 구조. 시범 전체 설명과 시간 구간별 하위 작업 설명이 함께 달린다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>하위 작업 학습으로 도넛을 왼쪽, 오른쪽, 가운데 통에 넣는 공간 지시 따르기 성공률이 32.0%에서 100.0%로 올랐다. 사람이 하위 작업을 한 단계씩 알려 주면, 처음 보는 긴 작업의 성공률이 16.0%에서 76.0%가 되었다. 새 로봇 YAM에서는 미세 조정 데이터를 10× 적게 써도 기준 모델과 같은 성능을 냈고, 처음 보는 작업도 일부 해냈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1401" height="600" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 2:</b> 하위 작업 학습이 지시 따르기에 주는 효과.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 로봇 플랫폼이 하나뿐이고, 정책을 데이터 한 바퀴의 약 10%만큼만 학습했다고 밝혔다. 어떤 미세 조정 작업이 전이를 이끌었는지도 분명하지 않다. 작업당 시험은 25번이다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.31382/index.html">Revisiting Parameter Redundancy in Vision-Language-Action Models: Insights from VLM-to-VLA Adaptation</a><br>VLA 가지치기는 미세 조정 없이 평가해야 정말 쓸모없는 파라미터를 가려낼 수 있음을 보였다.</li>
+<li><a href="../2609.34911/index.html">Don&#x27;t Throw Away the Tail: Action Upcycling for Policy Acceleration</a><br>버리던 행동 묶음의 뒷부분을 움직임이 매끄러울 때 계속 실행해 정책 호출 수를 줄였다.</li>
+<li><a href="../2610.00317/index.html">DriftOPD: Sequence-Level Reverse-KL Distillation for One-Step VLA Policies</a><br>교사 모델 없이 시범 데이터만으로, 한 번에 행동을 만드는 VLA를 학습했다.</li>
+<li><a href="../2610.02832/index.html">FastOPD: On-Policy Distillation for Lightweight VLA Deployment</a><br>큰 VLA 교사를 한 지점에서만 불러, 작은 SmolVLA를 적은 단계로 빠르게 증류했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

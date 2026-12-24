@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Diffusion Policy: Generalizable Visuomotor Policy Learning via Simple 3D Representations | personal_study</title>
+<meta name="description" content="카메라 사진 대신 3D 점 구름을 써서 시범 10개로도 로봇이 일을 배우게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>3D Diffusion Policy: Generalizable Visuomotor Policy Learning via Simple 3D Representations</h1>
+    <p class="one">카메라 사진 대신 3D 점 구름을 써서 시범 10개로도 로봇이 일을 배우게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yanjie Ze,</span> <span class="author">Gu Zhang,</span> <span class="author">Kangning Zhang,</span> <span class="author">Chenyuan Hu,</span> <span class="author">Muhan Wang,</span> <span class="author">Huazhe Xu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>RSS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2403.03954;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사람 시범을 보고 배우는 로봇은 시범이 많이 필요하다. 널리 쓰이는 Diffusion Policy는 실제 작업 하나에 시범이 100~200개 필요했다. 게다가 평면 사진으로만 배우면 물건 위치나 카메라 각도, 색이 조금 바뀌어도 쉽게 실패한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>3D Diffusion Policy(DP3)는 로봇에게 사진이 아니라 점 구름을 보여 준다. 점 구름은 깊이 카메라로 얻은, 물체 표면의 점들이 공간 어디에 있는지 적은 목록이다. 색을 빼고 위치만 쓰면 빨간 컵이든 파란 컵이든 같은 모양으로 보인다.</p>
+<p>먼저 작업과 상관없는 점을 잘라 내고 512개나 1024개만 남긴다. 이것을 아주 작은 신경망으로 짧은 벡터 하나로 줄인다. 그다음은 Diffusion Policy와 같다. 이 벡터와 로봇 자세를 조건으로, 무작위 동작에서 잡음을 조금씩 걷어 내 실제 동작을 만든다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="765" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> DP3의 구조. 점 구름을 작은 벡터로 줄이고, 이를 조건으로 동작의 잡음을 걷어 낸다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>시뮬레이션 작업 72개에서 평균 성공률이 74.4%로, 사진을 쓰는 Diffusion Policy의 59.8%보다 높았다. 대부분의 작업에 시범을 10개만 썼다. 실제 로봇 작업 4개에서는 시범 40개로 85% 성공했다. 실제 실험에서 로봇이 바닥을 치는 등의 안전 위반 비율은 0.0%였고, Diffusion Policy는 32.5%였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig6.webp" width="1401" height="474" loading="lazy" alt="Figure 6"></div>
+    <figcaption><b>Figure 2:</b> 시범 수를 늘릴 때의 성공률. 작업 10개에서 DP3와 Diffusion Policy를 비교했다.</figcaption>
+    <div class="src">Figure 6, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>로봇 제어에 가장 알맞은 3D 표현이 무엇인지는 아직 모르며, 아주 긴 작업은 다루지 않았다고 저자들은 밝혔다. 안전성 평가도 대체로 정성적인 관찰이라고 했다. 깊이 카메라가 있어야 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2308.12952/index.html">BridgeData V2: A Dataset for Robot Learning at Scale</a><br>싼 로봇 팔로 24개 환경에서 6만 개 동작을 모아 공개했다.</li>
+<li><a href="../2310.08864/index.html">Open X-Embodiment: Robotic Learning Datasets and RT-X Models</a><br>로봇 22종의 데이터를 한데 모으니 서로의 경험이 도움이 됐다.</li>
+<li><a href="../2403.12945/index.html">DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset</a><br>연구실 밖 564개 장면에서 7만 6천 개의 로봇 시범을 모았다.</li>
+<li><a href="../2405.05941/index.html">Evaluating Real-World Robot Manipulation Policies in Simulation</a><br>실제 로봇의 실력 순위를 시뮬레이션으로 미리 알아낼 수 있음을 보였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

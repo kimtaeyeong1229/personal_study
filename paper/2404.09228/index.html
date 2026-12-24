@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Survey on Integration of Large Language Models with Intelligent Robots | personal_study</title>
+<meta name="description" content="언어 모델을 로봇의 대화, 인식, 계획, 제어에 쓰는 방법을 정리하고 프롬프트 예시까지 보여 준다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>A Survey on Integration of Large Language Models with Intelligent Robots</h1>
+    <p class="one">언어 모델을 로봇의 대화, 인식, 계획, 제어에 쓰는 방법을 정리하고 프롬프트 예시까지 보여 준다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yeseung Kim,</span> <span class="author">Dohyun Kim,</span> <span class="author">Jieun Choi,</span> <span class="author">Jisang Park,</span> <span class="author">Nayoung Oh,</span> <span class="author">Daehyung Park</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>Intelligent Service Robotics 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2404.09228;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>GPT-3.5 이후 언어 모델을 로봇에 붙이는 연구가 빠르게 늘었다. 하지만 언어 모델은 글만 다루고 로봇은 실제 세계에서 움직여야 하므로 둘을 잇는 방법이 저마다 다르다. 처음 시작하는 사람은 어느 부분에 어떻게 써야 할지, 프롬프트를 어떻게 써야 할지 알기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>이 조사 논문은 로봇을 네 부분으로 나눠 연구를 정리한다. 사람과 말하고 명령을 알아듣는 소통, 센서로 주변을 이해하는 인식, 할 일의 순서를 짜는 계획, 실제로 몸을 움직이는 제어다. 각 부분에서 예전 방법의 한계가 무엇이었고 언어 모델로 어떻게 풀었는지를 설명한다. 대상은 주로 GPT-3.5 이후의 글 기반 모델이고, 인식과 제어에서는 이미지도 다루는 모델을 포함한다.</p>
+<p>뒷부분은 따라 할 수 있는 안내서다. 모호한 물건을 사용자와 대화로 찾아내기, 사진에서 물체 관계 그래프 만들기, 예시 몇 개로 계획 세우기, 강화학습용 보상 함수 코드 만들기의 네 가지 프롬프트를 실제 예로 보여 준다. 예를 들어 계획 프롬프트에는 한 번에 물건 하나만 들 수 있다는 식의 로봇 제약을 분명히 적으라고 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1391" height="1396" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 소통, 인식, 계획, 제어로 나눈 연구 지도. 오른쪽에 대표 연구가 적혀 있다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>정리된 흐름은 비슷하다. 언어 모델은 상식이 풍부하지만 실행할 수 없는 계획이나 문법이 틀린 코드를 낼 수 있어, 실행 가능한 행동만 고르게 하거나 검사기와 사람의 피드백으로 고치는 방식이 늘었다. 보상 함수에서도 문법과 의미를 확인하며 고치는 반복 과정이 쓰인다. 이미지에서 3차원 관계를 바로 추론하는 능력은 부족해, 물체 찾기와 관계 찾기를 두 단계로 나누라고 권한다.</p>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>조사 논문이라 방법들을 같은 조건에서 비교한 실험 수치는 없다. 2024년까지의 연구를 다루므로 그 뒤에 나온 VLA 모델의 흐름은 빠져 있다. 프롬프트 예시는 입문자를 위한 최소한의 예다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2403.03174/index.html">MOKA: Open-World Robotic Manipulation through Mark-Based Visual Prompting</a><br>사진 위에 점과 격자를 표시하고 GPT-4V가 잡을 점과 지나갈 점을 고르게 한다.</li>
+<li><a href="../2403.08248/index.html">CoPa: General Robotic Manipulation through Spatial Constraints of Parts with Foundation Models</a><br>물체의 부분끼리 지켜야 할 위치 관계를 GPT-4V에게 물어 손 자세를 계산한다.</li>
+<li><a href="../2405.07162/index.html">Learning Reward for Robot Skills Using Large Language Models via Self-Alignment</a><br>언어 모델이 매긴 순위에 맞춰 로봇 강화학습의 보상 함수를 사람 없이 고쳐 간다.</li>
+<li><a href="../2406.01967/index.html">DrEureka: Language Model Guided Sim-To-Real Transfer</a><br>언어 모델이 보상 함수와 시뮬레이터 설정을 함께 정해, 배운 동작이 실제 로봇에서도 통하게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

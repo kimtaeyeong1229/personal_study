@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spread Preference Annotation: Direct Preference Judgment for Efficient LLM Alignment | personal_study</title>
+<meta name="description" content="사람이 고른 선호 데이터 3.3%만으로, 모델이 스스로 선호를 판단해 데이터를 늘리며 정렬했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Spread Preference Annotation: Direct Preference Judgment for Efficient LLM Alignment</h1>
+    <p class="one">사람이 고른 선호 데이터 3.3%만으로, 모델이 스스로 선호를 판단해 데이터를 늘리며 정렬했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Dongyoung Kim,</span> <span class="author">Kimin Lee,</span> <span class="author">Jinwoo Shin,</span> <span class="author">Jaehyung Kim</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.04412;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델을 사람 취향에 맞추려면 두 답 중 어느 쪽이 나은지 표시한 선호 데이터가 많이 필요하고, 이를 모으는 비용이 크다. 모델이 직접 판정하게 하는 LLM-as-judge는 모델이 충분히 크고 잘 정렬돼 있어야 통하고, 외부 보상 모델은 그 자체가 큰 사람 데이터로 만들어진다. 스스로 만든 선호 표시에는 오류가 섞일 위험도 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SPA는 작은 씨앗 데이터로 시작해 반복한다. 매번 새 질문에 모델이 답을 여러 개 만들고, 모델 자신이 어느 답을 더 좋아하는지 판정해 새 선호 데이터를 만든 뒤 그것으로 DPO 학습을 한다.</p>
+<p>판정은 모델에게 묻는 대신 모델의 출력 확률에서 바로 읽는다. 학습 중인 모델과 기준 모델이 각 답에 주는 확률의 비율, 즉 DPO가 정의하는 숨은 보상을 비교해 높은 쪽을 고른다. 또 판정이 틀렸을 가능성이 큰 쌍을 찾아내 학습에서 덜 반영하는 장치를 더했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1220" height="467" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> SPA 흐름. 새 질문에 답을 만들고 숨은 보상으로 선호를 판정한 뒤, 잡음을 걸러 다시 학습한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>UltraFeedback의 사람 표시 3.3%(2K개)만 쓴 Mistral-7B에서, 3번 반복한 SPA는 AlpacaEval 2.0에서 GPT-4 대비 승률 21.13%를 얻었다. 같은 씨앗 데이터로 DPO만 하면 7.68%였다. 길이를 보정한 승률은 9.03%에서 15.39%가 됐다. 사람 표시 데이터를 모두 쓴 Zephyr-7b-β의 길이 보정 승률 11.75%보다도 높았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="506" height="573" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 반복할수록 오르는 AlpacaEval 2.0 길이 보정 승률. SPA가 다른 판정 방식보다 높다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 SPA가 답을 점점 길게 만드는 경향이 있다고 밝혔다. 길이를 보정한 평가에서도 이득이 있었지만 사용자에 따라 긴 답을 싫어할 수 있다. 평가는 GPT-4가 채점하는 벤치마크에 기댔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2403.13787/index.html">RewardBench: Evaluating Reward Models for Language Modeling</a><br>언어 모델의 답을 채점하는 보상 모델들이 얼마나 정확한지 재는 첫 공개 시험을 만들었다.</li>
+<li><a href="../2405.14734/index.html">SimPO: Simple Preference Optimization with a Reference-Free Reward</a><br>DPO에서 기준 모델을 없애고 답 길이로 나눈 확률을 써서, 더 가볍고 성능 좋게 만들었다.</li>
+<li><a href="../2406.09279/index.html">Unpacking DPO and PPO: Disentangling Best Practices for Learning from Preference Feedback</a><br>선호 학습의 네 요소를 하나씩 바꿔 보며 무엇이 성능에 가장 중요한지 순서를 매겼다.</li>
+<li><a href="../2410.08847/index.html">Unintentional Unalignment: Likelihood Displacement in Direct Preference Optimization</a><br>DPO가 좋은 답의 확률까지 떨어뜨리는 현상의 원인을 밝히고, 원인이 되는 데이터를 거르는 점수를 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

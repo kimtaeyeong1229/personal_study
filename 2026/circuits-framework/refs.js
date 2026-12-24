@@ -12,6 +12,6 @@ window.REFS = {
   dong2021: { title: "Attention is Not All You Need: Pure Attention Loses Rank Doubly Exponentially with Depth", authors: "Y. Dong, J.-B. Cordonnier, A. Loukas", venue: "ICML, 2021", url: "https://arxiv.org/abs/2103.03404" },
   so2021: { title: "Primer: Searching for Efficient Transformers for Language Modeling", authors: "D.R. So, W. Mańke, H. Liu, Z. Dai, N. Shazeer, Q.V. Le", venue: "NeurIPS, 2021", url: "https://arxiv.org/abs/2109.08668" },
   dettmers2022: { title: "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale", authors: "T. Dettmers, M. Lewis, Y. Belkada, L. Zettlemoyer", venue: "NeurIPS, 2022", url: "https://arxiv.org/abs/2208.07339" },
-  wang2022: { title: "Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small", authors: "K. Wang, A. Variengien, A. Conmy, B. Shlegeris, J. Steinhardt", venue: "ICLR, 2023", url: "https://arxiv.org/abs/2211.00593" },
+  wang2022: { title: "Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small", authors: "K. Wang, A. Variengien, A. Conmy, B. Shlegeris, J. Steinhardt", venue: "ICLR, 2023", url: "../../paper/2211.00593/index.html" },
   elhage2022superposition: { title: "Toy Models of Superposition", authors: "N. Elhage, T. Hume, C. Olsson, N. Schiefer, T. Henighan, et al., C. Olah", venue: "Transformer Circuits Thread, 2022", url: "https://transformer-circuits.pub/2022/toy_model/index.html" }
 };

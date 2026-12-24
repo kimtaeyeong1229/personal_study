@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluating Real-World Robot Manipulation Policies in Simulation | personal_study</title>
+<meta name="description" content="실제 로봇의 실력 순위를 시뮬레이션으로 미리 알아낼 수 있음을 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Evaluating Real-World Robot Manipulation Policies in Simulation</h1>
+    <p class="one">실제 로봇의 실력 순위를 시뮬레이션으로 미리 알아낼 수 있음을 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xuanlin Li,</span> <span class="author">Kyle Hsu,</span> <span class="author">Jiayuan Gu,</span> <span class="author">Karl Pertsch,</span> <span class="author">Oier Mees,</span> <span class="author">Homer Rich Walke,</span> <span class="author">Chuyuan Fu,</span> <span class="author">Ishikaa Lunawat</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CoRL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2405.05941;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇이 할 수 있는 일이 늘수록 시험도 많아진다. 실제 로봇으로 수백 번씩 시험하면 시간이 오래 걸리고, 조명이나 배치가 달라져 다른 연구실에서 똑같이 재현하기도 어렵다. 실제 데이터로 배운 로봇을 시뮬레이션에서 시험하면 편하지만, 가상 세계는 화면도 움직임도 진짜와 달라 결과를 믿기 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SIMPLER는 진짜와 똑같은 가상 세계를 만들려 하지 않는다. 정책의 순위를 바르게 매기는 데 필요한 두 가지 차이만 줄인다. 첫째는 움직임의 차이다. 실제 시범의 명령을 가상 로봇에 그대로 넣어 보고, 같은 궤적이 나오도록 제어 값을 맞춘다.</p>
+<p>둘째는 화면의 차이다. 영화의 녹색 배경 합성처럼 실제 사진을 배경으로 깔고, 그 위에 가상 물체와 로봇을 올린다. 물체와 로봇 팔의 질감도 실제 사진에 맞춘다. Google 로봇과 BridgeData V2 로봇의 대표 작업을 이렇게 옮겼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="784" height="765" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 1:</b> 실제 사진을 배경으로 깔고 물체와 로봇의 질감을 맞춰 화면 차이를 줄이는 과정이다.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>RT-1, RT-1-X, RT-2-X, Octo 등을 실제와 가상에서 모두 시험했다. Google 로봇 작업에서 실제 성공률과 가상 성공률의 상관계수는 평균 0.924였다. 학습 때 흔히 보는 검증 오차로 순위를 매기면 0.308에 그쳤다. BridgeData V2 작업에서는 한 작업을 빼고 모든 정책의 순위를 맞혔다. 조명, 배경, 팔 질감이 바뀔 때의 민감도도 비슷하게 나타났다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig6.webp" width="1401" height="612" loading="lazy" alt="Figure 6"></div>
+    <figcaption><b>Figure 2:</b> Google 로봇 작업의 실제 성공률(가로)과 가상 성공률(세로). 점 하나가 정책 하나다.</figcaption>
+    <div class="src">Figure 6, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>단단한 물체를 다루는 작업만 시험했고, 천 같은 물체는 다루지 않았다. 사진 배경 방식은 고정된 카메라에서만 되고 그림자를 정확히 담지 못한다. 환경을 만드는 데 아직 사람 손이 든다고 저자들은 밝혔다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/vla-after-pi0/index.html">π0 이후의 VLA: 낯선 집, 사람 영상, 그리고 경험에서 배우기</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2403.03954/index.html">3D Diffusion Policy: Generalizable Visuomotor Policy Learning via Simple 3D Representations</a><br>카메라 사진 대신 3D 점 구름을 써서 시범 10개로도 로봇이 일을 배우게 했다.</li>
+<li><a href="../2403.12945/index.html">DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset</a><br>연구실 밖 564개 장면에서 7만 6천 개의 로봇 시범을 모았다.</li>
+<li><a href="../2405.12213/index.html">Octo: An Open-Source Generalist Robot Policy</a><br>여러 로봇의 기록 80만 개로 배워, 새 로봇에 쉽게 맞춰 쓰는 공개 모델을 만들었다.</li>
+<li><a href="../2406.09246/index.html">OpenVLA: An Open-Source Vision-Language-Action Model</a><br>누구나 쓸 수 있는 7B 로봇 모델이 55B 비공개 모델을 앞섰다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mHC: Manifold-Constrained Hyper-Connections | personal_study</title>
+<meta name="description" content="층 사이 연결을 넓히면서도 신호가 폭발하지 않게 묶어 큰 모델까지 학습했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>mHC: Manifold-Constrained Hyper-Connections</h1>
+    <p class="one">층 사이 연결을 넓히면서도 신호가 폭발하지 않게 묶어 큰 모델까지 학습했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhenda Xie,</span> <span class="author">Yixuan Wei,</span> <span class="author">Huanqi Cao,</span> <span class="author">Chenggang Zhao,</span> <span class="author">Chengqi Deng,</span> <span class="author">Jiashi Li,</span> <span class="author">Damai Dai,</span> <span class="author">Huazuo Gao</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2512.24880;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>깊은 신경망은 각 층의 입력을 출력에 그대로 더하는 잔차 연결 덕분에 안정적으로 학습된다. Hyper-Connections(HC)는 이 통로를 여러 갈래로 늘리고 갈래끼리 섞어 성능을 높였다. 하지만 섞는 비율에 제한이 없어서, 층을 지날수록 신호가 커지고 학습이 불안정해진다. 27B 모델에서 신호가 커지는 정도는 거의 3000배에 이르렀다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>mHC는 섞는 비율을 규칙으로 묶는다. 물을 네 컵에 나눠 담고 서로 옮겨 붓는다고 생각하면 된다. 각 컵에서 나가는 양과 들어오는 양의 합이 모두 1이면 아무리 여러 번 옮겨도 물의 총량이 늘지 않는다. 이렇게 모든 행과 열의 합이 1이고 음수가 없는 행렬을 이중 확률 행렬이라고 한다.</p>
+<p>학습 중에 섞는 행렬을 Sinkhorn-Knopp라는 반복 계산으로 20번 다듬어 이 조건에 가깝게 맞춘다. 갈래가 4개라 메모리 접근이 늘어나므로, 연산을 합치고 중간값을 다시 계산하고 통신을 겹치는 식으로 속도도 손봤다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1394" height="968" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 왼쪽부터 일반 잔차 연결, 갈래를 늘린 HC, 섞는 비율을 묶은 mHC.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>신호가 커지는 정도가 HC의 거의 3000에서 최대 약 1.6으로 줄었다. 27B 모델에서 추론 시험 BBH는 기본 연결 43.8점, HC 48.9점, mHC 51.0점이고, 수학 문제 GSM8K는 46.7점, 53.2점, 53.8점이다. 갈래를 4개로 늘렸는데 학습 시간은 6.7%만 늘었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table4.webp" width="1397" height="460" loading="lazy" alt="Table 4"></div>
+    <figcaption><b>Figure 2:</b> 27B 모델에서 기본 연결, HC, mHC의 시험 점수 비교.</figcaption>
+    <div class="src">Table 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>반복 횟수를 20번으로 제한해 조건을 정확히가 아니라 비슷하게만 맞춘다. MATH 점수는 26.0으로 HC의 26.4보다 조금 낮다. 실험은 DeepSeek-V3를 본뜬 3B, 9B, 27B 모델의 사전학습에서 이뤄졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2512.02556/index.html">DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models</a><br>필요한 토큰만 골라 보는 attention과 큰 규모의 강화학습으로 GPT-5에 가까워졌다.</li>
+<li><a href="../2512.13961/index.html">Olmo 3</a><br>개발 전 단계를 공개한 7B·32B 모델로, 32B 추론 모델이 완전 공개 모델 중 가장 강하다.</li>
+<li><a href="../2601.01739/index.html">K-EXAONE Technical Report</a><br>LG AI연구원이 활성 23B인 236B MoE 모델로 6개 언어와 256K 문맥을 지원하는 K-EXAONE을 만들었다.</li>
+<li><a href="../2601.07022/index.html">Solar Open Technical Report</a><br>합성 데이터 4.5T 토큰과 단계별 커리큘럼으로 한국어에 강한 102B MoE 모델을 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

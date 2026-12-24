@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiet-STaR: Language Models Can Teach Themselves to Think Before Speaking | personal_study</title>
+<meta name="description" content="아무 글이나 읽으면서 토큰마다 속으로 생각하는 법을 스스로 배웠다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Quiet-STaR: Language Models Can Teach Themselves to Think Before Speaking</h1>
+    <p class="one">아무 글이나 읽으면서 토큰마다 속으로 생각하는 법을 스스로 배웠다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Eric Zelikman,</span> <span class="author">Georges Harik,</span> <span class="author">Yijia Shao,</span> <span class="author">Varuna Jayasiri,</span> <span class="author">Nick Haber,</span> <span class="author">Noah D. Goodman</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2403.09629;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>풀이 과정을 쓰게 하면 언어 모델의 추론이 좋아진다. 앞선 방법 STaR는 문제와 답이 있는 데이터에서 정답으로 이어진 풀이만 골라 배웠다. 하지만 그런 데이터는 만들기 어렵고 범위도 좁다. 사실 추론은 보통 글의 행간에도 숨어 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>글을 읽는 사람은 다음 문장을 짐작하며 속으로 생각한다. Quiet-STaR는 모델이 글의 모든 토큰 뒤에서 짧은 속생각을 만들게 한다. 그 생각 덕분에 뒤에 실제로 나오는 글을 더 잘 맞혔다면 보상을 주고, 아니면 버린다. 정답이 따로 없어도 글 자체가 채점지가 된다.</p>
+<p>모든 위치의 생각을 한꺼번에 만드는 병렬 계산법, 생각의 시작과 끝을 알리는 학습 가능한 토큰, 생각이 있는 예측과 없는 예측을 섞는 비율을 정하는 mixing head를 만들었다. 보상은 바로 다음 토큰만이 아니라 여러 토큰 뒤까지 본다. Mistral 7B를 웹 글(OpenWebMath와 C4)로 이어서 학습했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1224" height="683" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 생각하기, 섞어 말하기, 배우기 세 단계. 뒤의 글을 맞히는 데 도움이 된 생각만 강화한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>따로 문제 풀이를 가르치지 않고도 GSM8K 수학 정확도가 5.9%에서 10.9%로, CommonsenseQA가 36.3%에서 47.2%로 올랐다. 속생각이 길수록 더 좋아졌다. 풀이 과정을 쓰게 하고 8개 답을 다수결한 경우에도 GSM8K 128문제에서 40.6%가 47.7%로 올랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1226" height="779" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 학습이 진행될수록 GSM8K와 CommonsenseQA 정확도가 오른다. 생각 토큰이 많은 선이 더 높다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>토큰 하나를 낼 때마다 많은 생각 토큰을 만들어야 해서 계산이 크게 는다. 언제 생각할지 스스로 정하지 못한다. 7B 모델 하나에서만 확인했고, 글로 나온 속생각이 모델의 실제 계산을 정확히 보여 준다는 보장도 없다고 저자들은 밝혔다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/latent-reasoning/index.html">글자 없이 생각하기: Pause Token에서 Coconut, HRM, TRM까지</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2311.12424/index.html">Looped Transformers are Better at Learning Learning Algorithms</a><br>층을 반복하는 Transformer가 훨씬 적은 파라미터로 학습 알고리즘을 익혔다</li>
+<li><a href="../2402.13572/index.html">AlgoFormer: An Efficient Transformer Framework with Algorithmic Structures</a><br>준비, 반복, 마무리 세 부분으로 나눈 Transformer로 알고리즘을 흉내 냈다</li>
+<li><a href="../2404.02258/index.html">Mixture-of-Depths: Dynamically allocating compute in transformer-based language models</a><br>중요한 토큰만 층을 통과시키고 나머지는 건너뛰게 해 계산을 아꼈다</li>
+<li><a href="../2405.16039/index.html">MoEUT: Mixture-of-Experts Universal Transformers</a><br>층을 공유하면서도 언어 모델 성능이 보통 Transformer에 뒤지지 않게 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RewardBench 2: Advancing Reward Model Evaluation | personal_study</title>
+<meta name="description" content="새 사람 질문과 오답 세 개를 넣은 어려운 보상 모델 벤치마크를 만들고, 실제 쓰임과의 상관을 쟀다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>RewardBench 2: Advancing Reward Model Evaluation</h1>
+    <p class="one">새 사람 질문과 오답 세 개를 넣은 어려운 보상 모델 벤치마크를 만들고, 실제 쓰임과의 상관을 쟀다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Saumya Malik,</span> <span class="author">Valentina Pyatkin,</span> <span class="author">Sander Land,</span> <span class="author">Jacob Morrison,</span> <span class="author">Noah A. Smith,</span> <span class="author">Hannaneh Hajishirzi,</span> <span class="author">Nathan Lambert</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.01937;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>보상 모델은 언어 모델 후학습에서 답의 좋고 나쁨을 점수로 알려 준다. 첫 RewardBench 같은 평가는 많이 쓰였지만 상위 모델들이 높은 점수에 몰렸고, 벤치마크 점수가 실제 학습 성능과 얼마나 이어지는지도 불분명했다. 또 많은 벤치마크가 다른 평가에 쓰인 기존 질문을 재활용해 오염 위험이 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>RewardBench 2는 공개되지 않은 새 사람 질문을 모았다. 문제마다 좋은 답 하나와 나쁜 답 셋을 두고, 보상 모델이 넷 중 좋은 답에 가장 높은 점수를 주는지 본다. 둘 중 하나를 고르는 방식보다 우연히 맞힐 확률이 낮아진다.</p>
+<p>영역은 여섯 개다. 사실성, 정확한 지시 따르기, 수학, 안전, 초점(질문에서 벗어나지 않기), 그리고 정답이 여럿인 질문에서 맞는 답들을 고르게 평가하는지 보는 Ties다. 이어 보상 모델 점수가 best-of-N 샘플링과 PPO 학습 결과와 얼마나 상관되는지 측정했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1220" height="539" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> RewardBench 2 구성. 새 사람 질문에 좋은 답 하나와 나쁜 답 셋을 두고 여섯 영역에서 평가한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>모델들의 점수는 첫 RewardBench보다 평균 약 20점 낮았다. 가장 높은 Skywork-Reward-V2-Llama-3.1-8B도 평균 84.1이었고, 지시 따르기 영역은 66.3이었다. 113개 보상 모델에서 RewardBench 2 점수와 best-of-N 하류 성능의 Pearson 상관은 0.87이었다. 반면 PPO 학습 결과와의 상관은 낮았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="749" height="750" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 113개 보상 모델에서 RewardBench 2 영역별 점수와 하류 과제 성능의 상관.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 정확도가 높은 보상 모델이 PPO에서도 좋다는 보장은 없다고 밝혔다. 보상 모델이 학습 중인 정책 모델과 같은 계열에서 나왔는지 같은 학습 환경 요인이 크게 작용한다. 그래서 상위 모델의 체크포인트를 그대로 쓰기보다 그 학습 방법을 자기 환경에 옮겨 쓰라고 권했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.19601/index.html">Preference Optimization by Estimating the Ratio of the Data Distribution</a><br>DPO를 확률 비율 맞추기로 다시 보고 일반화해, 답의 품질과 다양성을 함께 높였다.</li>
+<li><a href="../2505.20065/index.html">SafeDPO: A Simple Approach to Direct Preference Optimization with Enhanced Safety</a><br>안전 제약이 있는 정렬 문제의 최적해를 닫힌 식으로 풀어, DPO에 한 줄 바꾼 SafeDPO를 만들었다.</li>
+<li><a href="../2507.07981/index.html">Why is Your Language Model a Poor Implicit Reward Model?</a><br>언어 모델 자체를 보상 모델로 쓰면 표면적인 토큰에 더 기대서 일반화가 약해진다는 것을 보였다.</li>
+<li><a href="../2507.18071/index.html">Group Sequence Policy Optimization</a><br>단어 단위로 보던 강화학습의 보정을 답 전체 단위로 바꿔, 큰 모델의 학습을 안정시켰다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

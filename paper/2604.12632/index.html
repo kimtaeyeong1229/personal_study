@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibration-Aware Policy Optimization for Reasoning LLMs | personal_study</title>
+<meta name="description" content="추론 강화학습에서 정확도와 확신도 보정을 함께 잡는 CAPO">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Calibration-Aware Policy Optimization for Reasoning LLMs</h1>
+    <p class="one">추론 강화학습에서 정확도와 확신도 보정을 함께 잡는 CAPO</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ziqi Wang,</span> <span class="author">Xingzhou Lou,</span> <span class="author">Meiqi Wu,</span> <span class="author">Zhengqi Wen,</span> <span class="author">Junge Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2604.12632;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>GRPO는 LLM의 추론을 높이지만, 틀린 답이 맞는 답보다 더 확신 있게 나오는 과신을 부르곤 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>불확실성을 무시하는 이득(advantage) 계산이 원인임을 증명했다. CAPO는 맞은 답과 틀린 답의 확신 순위(AUC)를 반영하는 대리 손실을 쓰고, 잡음을 가리는 장치를 더했다. 덕분에 확신도를 고려해 이득을 매길 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="325" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>CAPO-1.5B는 GRPO와 같거나 나은 정확도로 보정을 최대 15% 개선했고, 추론 시 확장 과제의 정확도를 최대 5% 높였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2604.09624/index.html">Self-Calibrating Language Models via Test-Time Discriminative Distillation</a><br>정답 맞는지 되묻는 확률을 교사 삼아 확신도를 스스로 보정</li>
+<li><a href="../2604.11613/index.html">Symmetry Reveals Layerwise Dynamics: How Transformers Perform In-Context Classification</a><br>대칭 조건을 걸어 트랜스포머가 예시로 분류하는 계산을 읽어냈다</li>
+<li><a href="../2604.15203/index.html">MADE: A Living Benchmark for Multi-Label Text Classification with Uncertainty Quantification of Medical Device Adverse Events</a><br>계속 갱신되는 의료기기 부작용 다중 라벨 분류 벤치마크 MADE</li>
+<li><a href="../2604.17316/index.html">Calibrated? Not for Everyone: How Sexual Orientation and Religious Markers Distort LLM Accuracy and Confidence in Medical QA</a><br>환자의 성적 지향과 종교 표시가 LLM의 정확도와 확신도를 흔들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

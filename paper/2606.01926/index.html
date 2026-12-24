@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitigating Bias in Locally Constrained Decoding via Tractable Proposals | personal_study</title>
+<meta name="description" content="제약에 맞는 분포에서 덜 치우치게 뽑는 디코딩 제안">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Mitigating Bias in Locally Constrained Decoding via Tractable Proposals</h1>
+    <p class="one">제약에 맞는 분포에서 덜 치우치게 뽑는 디코딩 제안</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Meihua Dang,</span> <span class="author">Linxin Song,</span> <span class="author">Honghua Zhang,</span> <span class="author">Jieyu Zhao,</span> <span class="author">Guy Van den Broeck,</span> <span class="author">Stefano Ermon</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.01926;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>다음 토큰을 눈앞만 보고 가리는 제약 디코딩은 표본이 치우치고 성능이 떨어졌다. 순차 몬테카를로로 편향을 줄이려면 좋은 제안 분포를 설계해야 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>순차 몬테카를로(여러 후보를 가중치를 두며 키워 가는 표본추출)의 제안 분포를 만든다. 유한 오토마타로 쓴 제약을 GPU용 텐서로 바꾸고, 확률 정보까지 담은 P-GCD 제안도 구성했다. 논리 정보를 함께 반영한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="373" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>함수 호출, 키워드 생성, SQL 생성에서 기존 지역 제약 방식보다 훨씬 적은 후보로 목표 분포에 빨리 가까워졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.31220/index.html">Shared Doubt: Zero-Shot Cross-Lingual Confidence Estimation for Language Models</a><br>한 언어로 학습한 확신도 판별기가 다른 언어에도 통했다</li>
+<li><a href="../2606.01629/index.html">Benchmarking LLM-as-a-Judge for Long-Form Output Evaluation</a><br>긴 글 평가에서 LLM 심판의 신뢰도를 재는 LongJudgeBench</li>
+<li><a href="../2606.02578/index.html">Mitigating Perceptual Judgment Bias in Multimodal LLM-as-a-Judge via Perceptual Perturbation and Reward Modeling</a><br>그럴듯한 글에 속는 멀티모달 심판의 편향을 바로잡았다</li>
+<li><a href="../2606.05799/index.html">CaliDist: Calibrating Large Language Models via Behavioral Robustness to Distraction</a><br>방해 문구에 얼마나 흔들리는지로 LLM 확신도를 낮췄다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

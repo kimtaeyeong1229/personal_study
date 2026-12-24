@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning When to Think: Shaping Adaptive Reasoning in R1-Style Models via Multi-Stage RL | personal_study</title>
+<meta name="description" content="말줄임표 하나로 생각이 켜졌다 꺼졌다 하는 성질을 이용해 스스로 고르게 가르쳤다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Learning When to Think: Shaping Adaptive Reasoning in R1-Style Models via Multi-Stage RL</h1>
+    <p class="one">말줄임표 하나로 생각이 켜졌다 꺼졌다 하는 성질을 이용해 스스로 고르게 가르쳤다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Songjun Tu,</span> <span class="author">Jiahao Lin,</span> <span class="author">Qichao Zhang,</span> <span class="author">Xiangyu Tian,</span> <span class="author">Linjing Li,</span> <span class="author">Xiangyuan Lan,</span> <span class="author">Dongbin Zhao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.10832;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론 모델은 쉬운 문제에도 긴 생각을 쓴다. 사람이 생각 켜기와 끄기를 직접 고르게 하는 방법은 번거롭고, 모든 답을 똑같이 짧게 줄이면 어려운 문제에서 틀린다. 모델이 문제를 보고 생각할지 말지 스스로 정하게 하는 것이 목표다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 재미있는 현상을 찾았다. 생각을 시작하는 자리에 말줄임표(...)를 넣으면 모델이 어떤 때는 길게 생각하고 어떤 때는 바로 답한다. 두 방식을 오가는 능력이 이미 숨어 있다는 뜻이다. 다만 이때의 선택은 거의 무작위라 문제 난이도와 맞지 않는다.</p>
+<p>그래서 AutoThink는 강화학습 세 단계로 선택을 가르친다. 1단계는 생각하기와 바로 답하기가 한쪽으로 쏠리지 않게 비율을 맞춘다. 2단계는 어느 쪽이든 정답을 맞히면 상을 준다. 3단계는 짧게 맞힌 답에 상을 더 주어 군더더기를 줄인다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1222" height="474" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 기존 방식과 AutoThink의 비교. 아래쪽에 세 단계 강화학습이 나온다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>DeepSeek-R1-Distill-Qwen-1.5B로 수학 데이터 5개를 평균했다. 원래 모델은 정답률 48.6%에 10633토큰을 썼고, AutoThink를 거친 모델은 51.7%에 5108토큰을 썼다. 생각을 아예 끄면 2528토큰만 쓰지만 정답률이 37.5%로 떨어졌다. 토큰을 줄이는 다른 방법인 ThinkPrune-4k는 49.8%에 4943토큰이었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1210" height="991" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 방법별 정답률과 평균 토큰 수. 단계를 거칠수록 정답률이 오르고 마지막에 토큰이 준다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 세 가지 한계를 적었다. 생각을 껐다고 해 놓고 답 부분에서 길게 추론하는 경우가 있다. 생각할지 말지는 정하지만 전체 길이는 조절하지 못한다. 학습 문제를 난이도별로 고르지 않고 그대로 썼다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2504.10903/index.html">Efficient Reasoning Models: A Survey</a><br>추론 모델을 효율적으로 만드는 연구를 더 짧게, 더 작게, 더 빠르게 세 방향으로 정리한 서베이다.</li>
+<li><a href="../2505.10185/index.html">The CoT Encyclopedia: Analyzing, Predicting, and Controlling how a Reasoning Model will Think</a><br>모델이 만든 CoT에서 추론 전략을 아래에서 위로 뽑아 분류하고, 더 나은 전략을 쓰도록 유도했다.</li>
+<li><a href="../2505.13379/index.html">Thinkless: LLM Learns When to Think</a><br>짧게 답할지 길게 생각할지를 첫 토큰 하나로 정하도록 모델을 학습시켰다.</li>
+<li><a href="../2505.13417/index.html">AdaptThink: Reasoning Models Can Learn When to Think</a><br>정확도를 지키는 한 생각을 건너뛰면 점수를 더 주어 추론 비용을 줄였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

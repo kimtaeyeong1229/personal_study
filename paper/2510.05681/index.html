@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verifier-free Test-Time Sampling for Vision-Language-Action Models | personal_study</title>
+<meta name="description" content="로봇 모델이 동작을 여러 개 뽑고 스스로 가장 확실한 것을 고르게 했다. 따로 채점 모델은 없다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Verifier-free Test-Time Sampling for Vision-Language-Action Models</h1>
+    <p class="one">로봇 모델이 동작을 여러 개 뽑고 스스로 가장 확실한 것을 고르게 했다. 따로 채점 모델은 없다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Suhyeok Jang,</span> <span class="author">Dongyoung Kim,</span> <span class="author">Changyeon Kim,</span> <span class="author">Youngsuk Kim,</span> <span class="author">Jinwoo Shin</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.05681;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇 모델은 보통 가장 확률이 높은 동작 하나를 바로 실행한다. 물건을 정확히 잡아야 하는 일에서는 작은 실수로 실패한다. 여러 후보를 뽑아 채점하면 좋아지지만, 채점하는 모델을 따로 학습해야 하고 새로운 상황에서는 그 채점도 틀리기 쉽다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>시험 문제를 가리고도 똑같이 찍은 답은 믿기 어렵다. 반대로 문제를 보고 나서 분명히 달라진 답은 문제를 제대로 읽은 답이다. MG-Select는 이 생각을 쓴다. 지시문이나 로봇 상태를 가린 채 같은 모델이 내는 동작 분포를 기준으로 삼는다.</p>
+<p>후보마다 이 기준 분포에서 얼마나 먼지 재고 가장 먼 것을 고른다. 거리는 KL 발산이라는 값으로 잰다. 가린 입력에서도 기준이 잘 만들어지도록, 학습할 때 지시나 상태를 무작위로 빼는 방법도 함께 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1220" height="652" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> MG-Select의 흐름. 입력을 가린 분포에서 가장 먼 동작 후보를 고른다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>RoboCasa의 집어서 옮기기 과제를 과제당 시범 30개로 학습했을 때, 바탕 모델 π0-FAST는 5.3%였다. 추가 학습까지 한 MG-Select는 14.2%가 됐다. 과제 전체 평균은 시범 100개일 때 40.2%에서 48.1%로 올랐다. 실제 로봇에서도 평균이 37.5%에서 47.9%로 올랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1218" height="422" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> RoboCasa에서 시범 개수별 성공률.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>시범이 300개로 많아지면 61.2%에서 62.9%로 이득이 작아졌다. 어려운 과제의 성공률은 오른 뒤에도 낮다. 후보를 여러 개 뽑아야 하므로 한 번만 계산할 때보다 할 일이 는다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.21539/index.html">WorldVLA: Towards Autoregressive Action World Model</a><br>한 모델이 동작도 만들고 그 동작 뒤의 장면도 예측한다.</li>
+<li><a href="../2510.00695/index.html">HAMLET: Switch your Vision-Language-Action Model into a History-Aware Policy</a><br>지금 화면만 보던 로봇 모델에 가벼운 기억 장치를 붙여, 앞 상황을 알아야 하는 일을 하게 했다.</li>
+<li><a href="../2510.22201/index.html">ACG: Action Coherence Guidance for Flow-based Vision-Language-Action models</a><br>로봇 동작의 떨림을 줄이기 위해, 일부러 뒤죽박죽인 동작을 만들고 그 반대쪽으로 이끌었다.</li>
+<li><a href="../2510.27607/index.html">Dual-Stream Diffusion for World-Model Augmented Vision-Language-Action Model</a><br>로봇의 다음 동작과 다음 장면을 함께 예측하되, 둘을 따로 된 통로에서 다루게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

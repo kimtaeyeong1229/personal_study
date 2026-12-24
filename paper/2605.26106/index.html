@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Looped Diffusion Language Models | personal_study</title>
+<meta name="description" content="확산 언어 모델의 앞쪽 중간 층 몇 개만 반복해, 학습 계산을 줄이고 추론 성능을 높였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Looped Diffusion Language Models</h1>
+    <p class="one">확산 언어 모델의 앞쪽 중간 층 몇 개만 반복해, 학습 계산을 줄이고 추론 성능을 높였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sanghyun Lee,</span> <span class="author">Chunsan Hong,</span> <span class="author">Seungryong Kim,</span> <span class="author">Jonghyun Lee,</span> <span class="author">Jongho Park,</span> <span class="author">Dongmin Park</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.26106;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>마스크 확산 모델(MDM)은 문장의 빈칸을 여러 번에 걸쳐 채우는 방식의 언어 모델로, 왼쪽에서 오른쪽으로 한 토큰씩 쓰는 자기회귀 모델의 대안이다. 성능을 올리는 방법은 주로 파라미터와 데이터를 늘리는 것이었다. 같은 블록을 반복하는 루프 Transformer는 자기회귀 모델에서 연구됐지만, 이미 여러 단계로 계산하는 MDM에도 도움이 될지는 알려지지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>LoopMDM은 전체 층을 반복하지 않고 앞쪽 중간에 있는 층 몇 개만 묶어 여러 번 돌린다. 파라미터는 그대로인데 계산 깊이가 깊어지는 효과가 있다. 학습할 때는 반복 횟수를 최대 12까지 쓰고, 추론할 때는 반복 횟수를 바꿔 계산량을 조절한다.</p>
+<p>어디를 몇 층, 몇 번 반복할지 학습 계산량을 맞춘 조건에서 비교했다. 맨 앞이나 뒤쪽보다 중간의 작은 블록을 적당히 반복할 때가 가장 좋았다. 추론 중에는 반복할 때마다 내부 상태가 얼마나 바뀌는지 보고, 변화가 작아지면 반복을 멈추는 적응형 방식도 썼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1226" height="591" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> LoopMDM 개요. 앞쪽 중간 층만 반복하고, 같은 학습 계산에서 더 낮은 손실과 더 높은 수학 정확도를 얻는다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>저자들은 같은 크기의 MDM과 같은 성능에 도달하는 데 학습 FLOPs가 최대 3.3배 적게 들었다고 보고했다. GSM8K에서는 같은 크기 기준 모델보다 최대 8.5점 높았고, 학습 계산의 43%만으로 기준 모델의 최종 정확도에 닿았다. 학습 단계당 계산을 맞춘 더 깊은 21층 MDM보다도 좋았다. 적응형 반복은 평균 반복 횟수를 12에서 약 5로 줄이면서 다운스트림 정확도를 41.4에서 41.3으로 유지했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1218" height="590" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 학습 FLOPs에 따른 GSM8K 정확도. 14층 LoopMDM이 14층, 18층, 21층 MDM과 비교된다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 실험이 주로 중간 규모 모델에서 이뤄졌고, 수십억 파라미터 규모의 확산 언어 모델로 확장하는 것은 앞으로의 과제라고 밝혔다. 반복할 블록과 멈춤 규칙은 사람이 직접 정했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.19376/index.html">Generative Recursive Reasoning</a><br>재귀 추론 모델에 확률적인 잠재 경로를 넣어 여러 답을 탐색하고 병렬로 샘플링하게 했다.</li>
+<li><a href="../2605.26099/index.html">Do Language Models Need Sleep? Offline Recurrence for Improved Online Inference</a><br>문맥 창이 차면 &#x27;잠&#x27;을 자듯 여러 번 되새겨 기억을 가중치에 옮기게 했다.</li>
+<li><a href="../2606.18206/index.html">Fixed-Point Reasoners: Stable and Adaptive Deep Looped Transformers</a><br>신호가 깊이에 따라 망가지지 않게 고치고, 내부 상태가 멈추면 계산을 끝내는 루프 모델을 만들었다.</li>
+<li><a href="../2606.18524/index.html">Loop-$\mu$P: Residual Scaling and Hyperparameter Transfer in Looped Transformers</a><br>루프 횟수가 늘어도 같은 학습률이 최적이 되도록 잔차 배율을 1/N으로 정했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

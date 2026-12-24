@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anchoring Depends on Confidence and Post-Training in Language Models | personal_study</title>
+<meta name="description" content="확신이 강한 모델은 틀렸더라도 앵커링에 덜 흔들림">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Anchoring Depends on Confidence and Post-Training in Language Models</h1>
+    <p class="one">확신이 강한 모델은 틀렸더라도 앵커링에 덜 흔들림</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">ACL 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM은 상관없는 숫자를 먼저 보면 수치 판단이 그쪽으로 끌리는 앵커링 편향이 있다. 이것이 모델의 확신도와 어떤 관계인지 따져 볼 필요가 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Llama와 Qwen의 기본, 지시 학습, 증류 모델에서 앵커링 정도를 확신도와 정확도에 따라 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="483" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>확신이 높을수록 덜 흔들렸고, 확신이 충분하면 틀린 답을 가진 모델도 맞는 모델만큼 버텼다. 사후 학습은 이 관계의 세기를 바꿨고, 높은 숫자에 더 잘 끌렸다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2026.acl-long.290/index.html">SCOUT: Selective Coupling via Optimal Unbalanced Transport for Interpretable Text Classification</a><br>결정적인 문장 조각만 prototype에 짝지어 분류 근거를 보여 준다</li>
+<li><a href="../acl-2026.acl-long.545/index.html">DecoCal: Decoding with Calibration in Diffusion Large Language Models</a><br>확산 LLM이 확신이 안정된 토큰만 확정하도록 보정</li>
+<li><a href="../acl-2026.eacl-short.43/index.html">Confidence Leaps in LLM Reasoning: Early Stopping and Cross-Model Transfer</a><br>LLM의 확신이 갑자기 뛰는 순간을 찾아 추론을 일찍 멈춘다</li>
+<li><a href="../acl-2026.emnlp-main.1428/index.html">CoFGraph: Interleaving Reciprocal Calibration with Confidence Feedback for LLM-Augmented Graph Learning</a><br>글 의미와 그래프 구조가 서로를 교정하게 해 그래프 학습을 개선했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aligning Language Models with Selective Prediction | personal_study</title>
+<meta name="description" content="답할지 고르는 성능 자체를 목표로 LLM을 정렬하는 RLSR">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Aligning Language Models with Selective Prediction</h1>
+    <p class="one">답할지 고르는 성능 자체를 목표로 LLM을 정렬하는 RLSR</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Gaoxiang Luo,</span> <span class="author">Yifan Wu,</span> <span class="author">Sinian Zhang,</span> <span class="author">Aryan Deshwal,</span> <span class="author">Ju Sun</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2607.03528;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>기존 정렬은 정확도나 보정 지표에 맞췄고, 모를 때 사람에게 넘기는 선택적 예측 성능은 직접 겨냥하지 않았다. 위험이 큰 시스템에서 LLM의 신뢰성은 중요한 문제다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>답하는 비율을 늘릴 때 오류율이 어떻게 변하는지 그린 곡선의 아래 면적(AURC)을 강화학습의 목표로 삼는다. 이렇게 사람과 모델이 일을 나누는 협업을 돕는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="325" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>학습한 분야와 그 밖의 과제 모두에서 여러 정렬 기준 방법보다 위험과 응답 비율의 균형이 훨씬 좋았다. 남은 입력은 사람이 판단하도록 표시한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.29920/index.html">Can LLM-as-a-Judge Reliably Verify Rubrics in Agentic Scenarios?</a><br>LLM 심판이 채점 기준을 제대로 확인하는지 재는 RuVerBench</li>
+<li><a href="../2606.30814/index.html">When Calibration Rankings Reverse: Accuracy-Controlled Evaluation for Fair Comparison of LLMs</a><br>정확도 차이를 통제하면 LLM의 보정 순위가 자주 뒤집혔다</li>
+<li><a href="../2607.05694/index.html">Beyond Heuristic Tuning: Power-Calibrated LLM Watermarking</a><br>LLM 워터마크의 설정값을 검출력과 왜곡의 관계식으로 골랐다</li>
+<li><a href="../2607.07026/index.html">Constrained Decoding for Diffusion Language Models via Efficient Inference over Finite Automata</a><br>확산 언어 모델도 형식을 정확히 지키며 표집하는 알고리즘</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

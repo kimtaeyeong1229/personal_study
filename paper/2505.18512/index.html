@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AcuRank: Uncertainty-Aware Adaptive Computation for Listwise Reranking | personal_study</title>
+<meta name="description" content="문서 관련도의 불확실성을 TrueSkill로 추적해, 순위가 애매한 문서만 LLM으로 다시 순위를 매긴다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>AcuRank: Uncertainty-Aware Adaptive Computation for Listwise Reranking</h1>
+    <p class="one">문서 관련도의 불확실성을 TrueSkill로 추적해, 순위가 애매한 문서만 LLM으로 다시 순위를 매긴다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Soyoung Yoon,</span> <span class="author">Gyuwan Kim,</span> <span class="author">Gyu-Hwung Cho,</span> <span class="author">Seung-won Hwang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.18512;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM listwise reranking은 검색된 문서 여러 개를 한 번에 보여 주고 순위를 다시 매기게 해 상위 결과를 개선한다. 문맥 길이와 비용 때문에 보통 20개 정도의 작은 묶음을 정해진 방식(sliding window, 토너먼트)으로 여러 번 처리한다. 이 고정 계산은 질문의 난이도나 문서 분포를 무시해, 쉬운 질문에는 계산을 낭비하고 어려운 질문에는 부족하게 쓴다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>AcuRank는 문서마다 관련도를 평균과 분산을 가진 정규분포로 둔다. 평균은 추정 관련도, 분산은 불확실성이다. 이 갱신에는 게임 선수 실력 평가에 쓰이는 베이즈 방법 TrueSkill을 쓴다. LLM이 묶음의 순위를 매길 때마다 그 결과를 경기 결과처럼 반영해 분포를 고친다.</p>
+<p>매 단계 각 문서가 상위 k개 안에 들 확률을 계산하고, 확률이 확실하게 높거나 낮은 문서는 건너뛰고 경계에 걸친 애매한 문서만 골라 다음 rerank에 넣는다. 충분히 확신하면 멈추므로 질문마다 계산량과 대상이 달라진다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1226" height="563" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> AcuRank 개요. 문서 관련도를 정규분포로 두고, 상위 k개 경계에서 불확실한 문서만 다시 순위를 매긴다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>BM25 상위 100개와 RankZephyr-7B로 TREC-DL과 BEIR를 평가했을 때 AcuRank는 평균 NDCG@10 55.5를 질문당 19.7회 호출로 냈다. sliding window(SW-2)는 54.5에 17.6회, TourRank-10은 55.2에 127.4회였다. 비슷한 호출 수에서 DL20 지연 시간은 126초에서 93초로 줄었다. 저자들은 계산을 늘릴수록 고정 방식보다 더 잘 확장된다고 보고했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1221" height="1242" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> TREC-DL과 BEIR에서 방법별 NDCG@10과 평균 reranker 호출 수.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>논문에 별도 한계 절은 없다. 호출 수가 가장 적은 AcuRank-9은 평균 54.6으로 SW-1(54.3)과 비슷해, 계산을 아주 적게 쓰는 구간에서는 이득이 작았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.14631/index.html">Think Only When You Need with Large Hybrid-Reasoning Models</a><br>수학부터 일상 대화까지 질문에 따라 생각할지 말지를 고르는 모델을 만들었다.</li>
+<li><a href="../2505.17941/index.html">VeriThinker: Learning to Verify Makes Reasoning Model Efficient</a><br>추론 과제 대신 풀이가 맞는지 판정하는 과제로만 미세조정해, 추론 모델의 불필요한 자기 검토를 줄였다.</li>
+<li><a href="../2505.23059/index.html">From Token to Action: State Machine Reasoning to Mitigate Overthinking in Information Retrieval</a><br>검색용 추론을 긴 CoT 대신 질의 고치기, 재정렬, 멈춤 세 행동의 상태 전이로 바꿔 토큰을 74.4% 줄였다.</li>
+<li><a href="../2506.06941/index.html">The Illusion of Thinking: Understanding the Strengths and Limitations of Reasoning Models via the Lens of Problem Complexity</a><br>퍼즐 난이도를 올리면 추론 모델도 어느 지점에서 정확도가 0으로 무너졌다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

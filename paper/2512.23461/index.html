@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eliminating Inductive Bias in Reward Models with Information-Theoretic Guidance | personal_study</title>
+<meta name="description" content="정보 이론으로 reward model의 길이, 아첨, 형식 편향을 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Eliminating Inductive Bias in Reward Models with Information-Theoretic Guidance</h1>
+    <p class="one">정보 이론으로 reward model의 길이, 아첨, 형식 편향을 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhuo Li,</span> <span class="author">Pengyu Cheng,</span> <span class="author">Zhechao Yu,</span> <span class="author">Feifei Tong,</span> <span class="author">Anningzhe Gao,</span> <span class="author">Tsung-Hui Chang,</span> <span class="author">Xiang Wan,</span> <span class="author">Erchao Zhao</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2512.23461;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>reward model 학습 데이터에는 긴 답을 선호하는 것 같은 편향이 섞여 과적합과 reward hacking을 부른다. 기존 해법은 편향 한 종류만 다루거나 단순한 선형 상관만 가정했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DIR은 information bottleneck(필요한 정보만 남기는 원리)에서 착안했다. 보상 점수와 사람 선호 사이의 상호정보량은 키우고, 점수와 편향 속성 사이의 상호정보량은 줄여 비선형 편향까지 다룬다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="430" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>응답 길이, 아첨, 형식 세 편향을 효과적으로 줄였고, 여러 벤치마크에서 RLHF 성능과 일반화도 좋아졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2512.16917/index.html">Generative Adversarial Reasoner: Enhancing LLM Reasoning with Adversarial Reinforcement Learning</a><br>추론 모델과 판별자를 적대적으로 함께 키워 단계별 보상을 만들었다</li>
+<li><a href="../2512.20092/index.html">Memory-T1: Reinforcement Learning for Temporal Reasoning in Multi-session Agents</a><br>긴 대화에서 시간에 맞는 기억을 고르는 정책을 RL로 학습했다</li>
+<li><a href="../2512.25023/index.html">ResponseRank: Data-Efficient Reward Modeling through Preference Strength Learning</a><br>응답 시간 같은 단서로 선호의 강도까지 배우는 ResponseRank</li>
+<li><a href="../2601.03589/index.html">OLA: Output Language Alignment in Code-Switched LLM Interactions</a><br>언어를 섞어 쓴 질문에 LLM이 엉뚱한 언어로 답하는지 측정했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

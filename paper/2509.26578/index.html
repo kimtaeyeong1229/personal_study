@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linking Process to Outcome: Conditional Reward Modeling for LLM Reasoning | personal_study</title>
+<meta name="description" content="각 추론 단계의 보상을 최종 결과와 확률로 묶는 CRM을 제안했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Linking Process to Outcome: Conditional Reward Modeling for LLM Reasoning</h1>
+    <p class="one">각 추론 단계의 보상을 최종 결과와 확률로 묶는 CRM을 제안했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zheng Zhang,</span> <span class="author">Ziwei Shan,</span> <span class="author">Kaitao Song,</span> <span class="author">Yexin Li,</span> <span class="author">Kan Ren</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.26578;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>과정 reward model은 단계를 따로 채점해 앞뒤 의존을 놓치거나, 점수가 최종 결과와 어긋나 reward hacking에 약하다. 원인은 모호한 기여 배분이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>추론을 정답으로 가는 시간 순서의 과정으로 본다. 각 단계의 보상을 앞 단계에 조건부로 두고 최종 결과와 연결해, 조건부 확률 규칙을 지키게 한다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Best-of-N, beam search, RL 모두에서 기존 reward model보다 꾸준히 나았고 reward hacking에 더 강했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2509.25123/index.html">From f(x) and g(x) to f(g(x)): LLMs Learn New Skills in RL by Composing Old Ones</a><br>RL이 이미 아는 기술을 합성해 새 기술을 익힘을 보였다</li>
+<li><a href="../2509.25760/index.html">TruthRL: Incentivizing Truthful LLMs via Reinforcement Learning</a><br>정답, 환각, 기권을 구분하는 세 단계 보상으로 진실성을 높였다</li>
+<li><a href="../2510.00492/index.html">Rethinking Reward Models for Multi-Domain Test-Time Scaling</a><br>14개 분야에서 reward model 네 종류를 비교해 결과 채점 생성형이 가장 강건함을 보였다</li>
+<li><a href="../2510.00819/index.html">Stabilizing Policy Gradients for Sample-Efficient Reinforcement Learning in LLM Reasoning</a><br>곡률 정보로 불안정한 샘플을 가려내 RL의 샘플 효율을 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

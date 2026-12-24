@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direct Preference Optimization: Your Language Model is Secretly a Reward Model | personal_study</title>
+<meta name="description" content="보상 모델과 강화학습 없이, 두 답의 선호 비교만으로 언어 모델을 바로 학습시켰다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Direct Preference Optimization: Your Language Model is Secretly a Reward Model</h1>
+    <p class="one">보상 모델과 강화학습 없이, 두 답의 선호 비교만으로 언어 모델을 바로 학습시켰다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Rafael Rafailov,</span> <span class="author">Archit Sharma,</span> <span class="author">Eric Mitchell,</span> <span class="author">Stefano Ermon,</span> <span class="author">Christopher D. Manning,</span> <span class="author">Chelsea Finn</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2305.18290;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델을 사람 취향에 맞추는 대표적인 방법은 RLHF다. 사람이 두 답 중 나은 쪽을 고른 데이터로 보상 모델(답에 점수를 매기는 모델)을 먼저 만들고, 그 점수가 높아지도록 강화학습을 돌린다. 여러 모델을 함께 다뤄야 하고, 학습 중에 답을 계속 생성해야 해서 복잡하고 불안정하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DPO의 출발점은 보상 모델을 따로 둘 필요가 없다는 관찰이다. RLHF의 최적 해를 수식으로 풀면, 보상은 학습 중인 모델이 그 답에 주는 확률과 원래 모델이 주는 확률의 비율로 표현된다. 즉 언어 모델 자체가 이미 보상 모델 역할을 한다.</p>
+<p>그래서 학습은 단순한 분류 문제가 된다. 같은 질문에 대한 좋은 답과 나쁜 답이 있을 때, 원래 모델에 비해 좋은 답의 확률은 올리고 나쁜 답의 확률은 내린다. 이미 잘 구분하는 쌍은 적게, 틀리게 구분하는 쌍은 크게 반영한다. 이 가중치가 없으면 모델이 망가져 의미 없는 글을 낼 수 있다. 학습 중에 새 답을 생성할 필요도 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1223" height="432" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 위쪽 RLHF는 보상 모델 학습과 강화학습을 거치고, DPO는 선호 데이터로 바로 모델을 학습한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Reddit 글 요약(TL;DR)에서 GPT-4가 사람이 쓴 요약과 비교해 채점했을 때 DPO의 승률은 약 61%였다. 강화학습 방식인 PPO는 가장 좋은 설정에서 57%였다. 사람이 직접 비교한 평가에서도 DPO의 요약이 PPO보다 58% 선호됐다. 학습에 쓰지 않은 뉴스 기사 요약에서도 승률이 0.36으로 PPO의 0.26보다 높았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1218" height="613" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 왼쪽은 감정 조절 과제에서 보상과 원래 모델과의 거리, 오른쪽은 요약 과제의 승률이다. DPO가 PPO보다 높고 샘플링 온도 변화에도 덜 흔들린다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>실험한 모델은 최대 6B 파라미터였다. 저자들은 학습 분포 밖에서의 일반화와, 보상을 지나치게 좇아 품질이 떨어지는 현상이 DPO에서도 생기는지는 더 연구가 필요하다고 했다. 승률은 대부분 GPT-4가 매겼다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2305.14314/index.html">QLoRA: Efficient Finetuning of Quantized LLMs</a><br>모델을 4비트로 줄여 둔 채 작은 부품만 학습해, 65B 모델을 GPU 한 장으로 미세조정했다.</li>
+<li><a href="../2305.14387/index.html">AlpacaFarm: A Simulation Framework for Methods that Learn from Human Feedback</a><br>사람 피드백 학습을 GPT-4 같은 모델로 흉내 내, 싸고 빠르게 실험할 수 있는 모의 환경을 만들었다.</li>
+<li><a href="../2305.20050/index.html">Let&#x27;s Verify Step by Step</a><br>풀이의 최종 답이 아니라 단계마다 맞고 틀림을 가르쳐, 더 믿을 만한 채점 모델을 만들었다.</li>
+<li><a href="../2306.13649/index.html">On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes</a><br>작은 모델이 스스로 쓴 글에 큰 모델이 의견을 주는 방식으로 지식을 옮겨 성능을 높였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

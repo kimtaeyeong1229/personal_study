@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TWLA: Achieving Ternary Weights and Low-Bit Activations for LLMs via Post-Training Quantization | personal_study</title>
+<meta name="description" content="가중치 1.58비트, 활성값 4비트까지 줄이는 TWLA">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>TWLA: Achieving Ternary Weights and Low-Bit Activations for LLMs via Post-Training Quantization</h1>
+    <p class="one">가중치 1.58비트, 활성값 4비트까지 줄이는 TWLA</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhixiong Zhao,</span> <span class="author">Zukang Xu,</span> <span class="author">Zhixuan Chen,</span> <span class="author">Xing Hu,</span> <span class="author">Zhe Jiang,</span> <span class="author">Dawei Yang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.13054;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>가중치를 세 값으로 줄이는 기존 방법은 극단값이 많은 활성값을 감당하지 못해 고정밀로 남겼고, 전체 추론 가속이 제한됐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>층 출력 오차를 줄이는 비대칭 삼진 양자화를 2단계로 최적화한다. 직교 회전으로 가중치를 세 봉우리 모양으로 만들면서 활성값의 극단치를 누른다. 비트 배분은 이웃 층의 상호작용까지 본다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="818" height="788" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>W1.58A4 설정에서 정확도를 높게 유지하면서 추론이 크게 빨라졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.09092/index.html">From Shortcuts to Reasoning: Robust Post-Training of Theory of Mind with Reinforcement Learning</a><br>지름길을 없앤 데이터로 마음 이론을 RL이 키우는지 확인했다</li>
+<li><a href="../2606.09396/index.html">PriFT: Guiding Supervised Fine-Tuning with Pretrained Priors</a><br>사전학습 모델의 확률로 token 가중치를 정하는 SFT, PriFT</li>
+<li><a href="../2606.19607/index.html">Which Pairs to Compare for LLM Post-Training?</a><br>어떤 답 쌍에 사람 라벨을 붙일지 고르는 설계를 제안했다</li>
+<li><a href="../2606.24143/index.html">AsyncOPD: How Stale Can On-Policy Distillation Be?</a><br>on-policy distillation을 비동기로 돌릴 때 낡은 데이터의 영향</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

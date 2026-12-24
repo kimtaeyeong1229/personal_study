@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared Semantics, Divergent Mechanisms: Unsupervised Feature Discovery by Aligning Semantics and Mechanisms | personal_study</title>
+<meta name="description" content="같은 질문에 나온 여러 답을 뜻과 내부 작동 방식 두 가지로 함께 묶어, 숨은 차이를 찾았다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Shared Semantics, Divergent Mechanisms: Unsupervised Feature Discovery by Aligning Semantics and Mechanisms</h1>
+    <p class="one">같은 질문에 나온 여러 답을 뜻과 내부 작동 방식 두 가지로 함께 묶어, 숨은 차이를 찾았다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hyunjin Cho et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.08236;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모델은 같은 질문에도 여러 답을 낼 수 있다. 회로 분석은 보통 사람이 고른 답 하나만 설명한다. 그런데 뜻이 같은 답도 안에서는 다른 과정으로 나왔을 수 있고, 뜻이 다른 답이 비슷한 과정에서 나왔을 수도 있다. 답 하나만 보면 이런 차이를 놓친다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="758" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 뜻과 작동 방식이 어긋나는 예. 뜻이 같은 두 답이 안에서는 더 멀 수 있다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 질문 하나에 답을 많이 뽑고, 답마다 두 장의 명함을 만든다. 하나는 뜻을 나타내는 벡터다. 다른 하나는 질문의 어떤 내부 특징이 그 답을 만드는 데 얼마나 기여했는지 적은 목록이다.</p>
+<p>그리고 두 명함이 모두 비슷한 답끼리 묶는다. 묶음이 너무 많으면 벌점을 주고 너무 뭉뚱그려도 벌점을 준다. 그래서 묶음 수를 미리 정하지 않아도 필요하면 쪼개고 합친다. 뜻과 작동 방식 중 무엇을 더 볼지도 조절할 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="738" height="941" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 2:</b> 묶음을 쪼개는 예. 위는 뜻, 아래는 작동 방식에서 본 모습이다.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>같은 세밀함으로 맞춰 비교했을 때, 두 정보를 함께 쓴 묶기가 단순한 K-means 방법들보다 94%의 설정에서 더 좋았다. 묶음에서 뽑은 내부 특징을 키우면 그 묶음의 다른 답들이 나올 가능성도 함께 올랐다. Qwen3-8B의 한 예에서는 대표 답으로 만든 방향이 따로 둔 답의 100%를 올렸고, 아무 답 하나로 만든 방향은 70%만 올렸다. 묶음이 실제 작동 방식과 이어져 있다는 증거다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="582" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 3:</b> 같은 세밀함에서 비교한 결과. 숫자가 낮을수록 잘 묶은 것이다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>묶음의 대표 효과는 사례 분석으로 보인 부분이 많다. 질문마다 답을 여러 개 뽑고 내부 기여도를 계산해야 한다. 저자들은 특징을 키우는 실험이 나쁜 행동을 키우는 데 악용될 수 있어 진단용으로만 제시한다고 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.29888/index.html">LaRA: Layer-wise Representation Analysis for Detecting Data Contamination in RL Post-Training</a><br>강화학습으로 훈련한 모델이 시험 문제를 미리 봤는지, 층마다의 내부 반응으로 알아냈다.</li>
+<li><a href="../2606.00995/index.html">Subliminal Learning Is Steering Vector Distillation</a><br>숫자만 배운 모델이 선생 모델의 취향까지 물려받는 이유가 내부의 화살표 하나 때문임을 보였다.</li>
+<li><a href="../2606.12360/index.html">Anatomy of Post-Training: Using Interpretability to Characterize Data and Shape the Learning Signal</a><br>선호 데이터가 모델에게 무엇을 가르칠지 학습 전에 들여다보고, 원치 않는 것은 막게 했다.</li>
+<li><a href="../2607.11081/index.html">Controlling Motion Transfer in Diffusion Transformers via Attention Heads</a><br>참고 영상의 움직임을 새 영상에 옮길 때, 움직임과 형태를 맡은 어텐션 헤드를 따로 골라 썼다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

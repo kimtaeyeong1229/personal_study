@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vision-aligned Latent Reasoning for Multi-modal Large Language Model | personal_study</title>
+<meta name="description" content="추론 단계마다 시각 특징에 맞춘 잠재 토큰을 넣어, 긴 추론에서도 이미지 정보를 붙잡게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Vision-aligned Latent Reasoning for Multi-modal Large Language Model</h1>
+    <p class="one">추론 단계마다 시각 특징에 맞춘 잠재 토큰을 넣어, 긴 추론에서도 이미지 정보를 붙잡게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Byungwoo Jeon,</span> <span class="author">Yoonwoo Jeong,</span> <span class="author">Hyunseok Lee,</span> <span class="author">Minsu Cho,</span> <span class="author">Jinwoo Shin</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.04476;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>멀티모달 LLM은 이미지를 처음에 한 번만 입력으로 받는다. 생각의 사슬(CoT) 추론이 길어질수록 시각 정보가 점점 희미해져, 여러 단계 추론이 필요한 문제에서 성능이 떨어진다. 실제로 기존 모델들은 추론이 일정 길이를 넘으면 오히려 성능이 나빠졌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>긴 길을 걸을 때 가끔 지도를 다시 펼쳐 보는 것과 같다. VaLR은 각 추론 단계 앞에 학습 가능한 잠재 토큰을 넣어 &#x27;시각 확인 지점&#x27;을 만든다.</p>
+<p>이 잠재 토큰의 중간 표현이 DINOv3 같은 비전 인코더의 이미지 특징과 비슷해지도록 표현 정렬로 학습한다. 학습은 두 단계로, 먼저 450K개 CoT 데이터로 일반 SFT를 하고, 다음에 잠재 토큰과 정렬을 더한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="770" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> VaLR 개요. 추론 단계마다 시각 특징에 맞춘 잠재 토큰을 만든다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen2.5-VL-7B를 바탕으로 3D 공간 추론 벤치마크 VSI-Bench 정확도가 33.0%에서 52.9%로 올랐다. 이는 여러 인코더에 맞춘 VaLR-M 결과이고, DINOv3 하나만 쓴 VaLR-S는 41.5%였다. V∗ 정확도는 76.4에서 86.9가 되었다. 기존 모델들은 추론이 길어지면 성능이 떨어졌지만, VaLR은 길수록 계속 좋아졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="672" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> VSI-Bench 결과 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="491" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 3:</b> 추론 길이에 따른 성능 변화.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>논문에 따로 한계 절은 없다. 32장 시점 문제에서 잰 처리 시간은 1.55로 기본 모델 1.21보다 길었다. 주요 실험은 Qwen2.5-VL-7B 한 모델에서 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2511.07384/index.html">Teaching Pretrained Language Models to Think Deeper with Retrofitted Recurrence</a><br>이미 학습된 언어 모델의 일부 층을 반복 블록으로 바꿔 수학 추론 성능을 높였다.</li>
+<li><a href="../2512.24617/index.html">Dynamic Large Concept Models: Latent Reasoning in an Adaptive Semantic Space</a><br>토큰을 의미 단위 개념으로 묶어, 압축된 공간에서 주로 계산하는 언어 모델을 만들었다.</li>
+<li><a href="../2602.10097/index.html">Step-resolved data attribution for looped transformers</a><br>루프 트랜스포머에서 학습 데이터의 영향이 몇 번째 반복에서 나타나는지 나눠 보는 방법을 만들었다.</li>
+<li><a href="../2604.21106/index.html">How Much Is One Recurrence Worth? Iso-Depth Scaling Laws for Looped Language Models</a><br>루프 한 번이 고유 파라미터 몇 개 분량의 가치인지 스케일링 법칙으로 쟀다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

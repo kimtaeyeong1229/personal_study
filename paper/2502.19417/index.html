@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models | personal_study</title>
+<meta name="description" content="위층 VLM이 복잡한 말을 쉬운 명령으로 바꾸고 아래층 VLA가 실행한다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models</h1>
+    <p class="one">위층 VLM이 복잡한 말을 쉬운 명령으로 바꾸고 아래층 VLA가 실행한다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Lucy Xiaoyang Shi,</span> <span class="author">Brian Ichter,</span> <span class="author">Michael Equi,</span> <span class="author">Liyiming Ke,</span> <span class="author">Karl Pertsch,</span> <span class="author">Quan Vuong,</span> <span class="author">James Tanner,</span> <span class="author">Anna Walling</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.19417;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>“채식 샌드위치 만들어 줘, 토마토는 빼고” 같은 말을 로봇이 따르려면 뜻을 풀고, 중간에 “그건 쓰레기가 아니야”라고 하면 행동을 바꿔야 한다. 기존 로봇 모델은 “컵을 집어라”처럼 단순한 명령만 잘 따랐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>사람이 깊이 생각하는 일과 몸에 밴 일을 나누는 것과 비슷하게 두 모델을 겹친다. 위층은 사진과 사용자의 말을 보고 “빵 한 장을 집어라” 같은 짧은 명령을 낸다. 아래층은 그 명령을 받아 실제 팔 움직임을 만든다. 둘 다 시각 언어 모델에서 출발했다.</p>
+<p>위층은 1초마다, 또는 사용자가 말을 걸 때 다시 판단한다. 그래서 중간에 끼어든 말에도 바로 반응하고, 필요하면 말로 대답도 한다.</p>
+<p>문제는 복잡한 말과 로봇 장면이 짝지어진 데이터가 적다는 것이다. 그래서 거꾸로 만들었다. 이미 있는 시범을 짧은 동작으로 나누고, 다른 VLM에게 “이 장면에서 이 동작이 나왔다면 사용자가 뭐라고 했을까?”를 지어내게 해 학습 데이터를 늘렸다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="735" height="563" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 두 층의 구조. 위층이 열린 지시를 짧은 명령으로 바꾸고, 아래층이 이를 로봇 동작으로 바꾼다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>식탁 치우기, 샌드위치 만들기, 장보기 세 과제를 한 팔, 두 팔, 이동 로봇에서 시험했다. 지시를 맞게 따른 비율은 위층에 GPT-4o를 쓴 경우보다 평균 40% 넘게 높았다. 층을 나누지 않은 모델보다도 나았다. GPT-4o는 물체를 잘못 알아보거나 단계를 건너뛰는 일이 많았고, 지어낸 데이터 없이 학습한 모델은 사용자의 도중 요구를 잘 처리하지 못했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1401" height="495" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 2:</b> 세 과제의 비교. Hi Robot이 GPT-4o를 위층에 쓴 방식과 층이 없는 VLA보다 지시를 잘 따른다.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>학습 데이터를 지어낼 때 프롬프트를 손으로 다듬어야 한다. 두 층을 따로 학습하므로 위층은 아래층이 무엇을 잘하고 못하는지 직접 알지 못한다. 결과는 저자들의 로봇과 과제에서 자체 측정한 것이다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/frontier-llm-robots/index.html">큰 모델이 계획하고 로봇이 움직인다: PaLM-E에서 GPT-6 로봇 에이전트까지</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.09560/index.html">EmbodiedBench: Comprehensive Benchmarking Multi-modal Large Language Models for Vision-Driven Embodied Agents</a><br>멀티모달 모델 24개를 로봇 과제 1,128개로 시험하니 세밀한 조작이 특히 약했다.</li>
+<li><a href="../2502.10090/index.html">Manual2Skill: Learning to Read Manuals and Acquire Robotic Skills for Furniture Assembly Using Vision-Language Models</a><br>그림으로 된 가구 조립 설명서를 읽고 두 로봇 팔이 IKEA 가구를 맞추게 했다.</li>
+<li><a href="../2503.00870/index.html">NeSyC: A Neuro-symbolic Continual Learner For Complex Embodied Tasks In Open Domains</a><br>로봇이 겪은 성공과 실패에서 규칙을 세우고 검증하며 낯선 환경에 맞춰 지식을 고쳐 간다.</li>
+<li><a href="../2503.20020/index.html">Gemini Robotics: Bringing AI into the Physical World</a><br>Gemini 2.0에 공간 이해와 로봇 동작을 가르쳐 섬세한 양손 작업까지 하게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

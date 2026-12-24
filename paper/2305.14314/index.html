@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QLoRA: Efficient Finetuning of Quantized LLMs | personal_study</title>
+<meta name="description" content="모델을 4비트로 줄여 둔 채 작은 부품만 학습해, 65B 모델을 GPU 한 장으로 미세조정했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>QLoRA: Efficient Finetuning of Quantized LLMs</h1>
+    <p class="one">모델을 4비트로 줄여 둔 채 작은 부품만 학습해, 65B 모델을 GPU 한 장으로 미세조정했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Tim Dettmers,</span> <span class="author">Artidoro Pagnoni,</span> <span class="author">Ari Holtzman,</span> <span class="author">Luke Zettlemoyer</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2305.14314;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>미세조정은 이미 학습된 언어 모델을 원하는 데이터로 조금 더 가르치는 일이다. 그런데 LLaMA 65B를 일반적인 16비트 정밀도로 미세조정하려면 GPU 메모리가 780GB 넘게 든다. 숫자를 적은 비트로 줄여 저장하는 양자화를 쓰면 메모리는 줄지만, 기존 방법은 답을 생성할 때만 쓸 수 있었고 학습 중에는 제대로 동작하지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>핵심은 큰 책은 압축해서 읽기 전용으로 두고, 고칠 내용만 얇은 메모지에 적는 것과 비슷하다. 원래 모델의 가중치는 4비트로 압축해 고정한다. 학습은 LoRA라는 작은 추가 행렬에서만 일어난다. 계산할 때만 압축된 가중치를 16비트로 풀어 쓴다.</p>
+<p>메모리를 아끼는 장치는 세 가지다. 첫째, NF4는 학습된 가중치가 대체로 정규분포를 따른다는 점에 맞춰 만든 4비트 숫자 형식이다. 둘째, 이중 양자화는 압축에 쓰는 보조 상수까지 다시 압축한다. 파라미터당 평균 약 0.37비트가 줄고, 65B 모델에서는 약 3GB다. 셋째, 페이지드 옵티마이저는 메모리가 순간적으로 치솟을 때 일부를 CPU 메모리로 넘긴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1218" height="597" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 전체 미세조정, LoRA, QLoRA의 메모리 사용 비교. QLoRA는 본체를 4비트로 줄이고 메모리가 넘칠 때 CPU로 옮긴다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>65B 모델 미세조정에 드는 메모리가 780GB 이상에서 48GB 미만으로 줄었다. 이 방법으로 대화 데이터 OASST1의 9,209개 예시를 학습한 Guanaco 65B는 Vicuna 벤치마크에서 ChatGPT 점수의 99.3%를 얻었다. 채점은 GPT-4가 했고, 학습에는 GPU 한 장으로 24시간이 걸렸다. 메모리를 5GB만 쓰는 Guanaco 7B도 87.0%를 얻었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table6.webp" width="1218" height="809" loading="lazy" alt="Table 6"></div>
+    <figcaption><b>Figure 2:</b> GPT-4가 채점한 Vicuna 벤치마크 점수. ChatGPT를 100%로 놓은 값이다.</figcaption>
+    <div class="src">Table 6, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>33B와 65B에서 16비트 전체 미세조정과 성능이 같은지는 비용 때문에 확인하지 못했다고 저자들이 밝혔다. 대화 성능은 주로 GPT-4 채점에 기댔는데, GPT-4는 먼저 나온 답에 높은 점수를 주는 편향을 보였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2304.12244/index.html">WizardLM: Empowering large pre-trained language models to follow complex instructions</a><br>쉬운 지시문을 모델이 점점 어렵게 고쳐 쓰게 해 복잡한 지시에 강하게 만들었다</li>
+<li><a href="../2305.11206/index.html">LIMA: Less Is More for Alignment</a><br>잘 고른 예시 1,000개만으로 65B 모델을 쓸 만한 비서로 만들었다</li>
+<li><a href="../2305.14387/index.html">AlpacaFarm: A Simulation Framework for Methods that Learn from Human Feedback</a><br>사람 피드백 학습을 GPT-4 같은 모델로 흉내 내, 싸고 빠르게 실험할 수 있는 모의 환경을 만들었다.</li>
+<li><a href="../2305.18290/index.html">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a><br>보상 모델과 강화학습 없이, 두 답의 선호 비교만으로 언어 모델을 바로 학습시켰다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

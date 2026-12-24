@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understanding Distributed Representations of Concepts in Deep Neural Networks without Supervision | personal_study</title>
+<meta name="description" content="이미지 분류 모델에서 함께 켜지고 꺼지는 뉴런 묶음을 찾아, 사람의 표시 없이 개념을 찾아냈다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Understanding Distributed Representations of Concepts in Deep Neural Networks without Supervision</h1>
+    <p class="one">이미지 분류 모델에서 함께 켜지고 꺼지는 뉴런 묶음을 찾아, 사람의 표시 없이 개념을 찾아냈다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wonjoon Chang et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2312.17285;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>신경망이 이미지를 보고 어떤 개념을 배웠는지 알기는 어렵다. 기존 방법은 &quot;줄무늬&quot;, &quot;바퀴&quot;처럼 사람이 미리 정한 개념 목록이나 영역 표시가 필요했다. 사람이 생각하지 못한 개념은 놓치게 된다. 개념이 뉴런 하나가 아니라 여러 뉴런에 나뉘어 담긴다는 점도 어려움이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>출발점은 뉴런의 켜짐과 꺼짐이다. 스위치가 많은 판을 떠올리면, 비슷한 스위치 모양을 만드는 이미지끼리는 같은 개념을 공유한다. 저자들은 두 이미지의 켜짐 상태가 얼마나 다른지 재는 거리(Configuration distance)를 만들었다. 값의 크기를 비교하는 흔한 거리보다 비슷한 이미지를 더 잘 모았다.</p>
+<p>어떤 이미지 하나를 고르면, 비슷한 이웃들에서 공통으로 켜지거나 꺼지는 핵심 뉴런만 추린다. 이 핵심 뉴런의 상태가 같은 이미지들이 모인 영역을 RDR(Relaxed Decision Region)이라고 부른다. RDR에 든 이미지들을 보면 모델이 묶어서 보는 개념을 알 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="746" height="944" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> RDR의 개념도. 뉴런의 켜짐 상태가 비슷한 이미지들을 한 영역으로 묶는다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>모델이 배운 적 없는 하위 분류를 얼마나 깨끗하게 묶는지 비교했다. 순도는 VGG19에서 0.351로, 같은 거리를 쓴 이웃 찾기의 0.303과 개념 벡터 방법(CAV)의 0.314보다 높았다. ResNet50에서도 0.408로 가장 높았다. 층별로 보면 뒤쪽 층일수록 클래스에 가까운 개념이 잡혔고, 잘못 분류된 이미지가 어떤 개념 때문에 틀렸는지도 살펴볼 수 있었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="748" height="656" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 하위 분류를 묶는 품질. 순도는 높을수록, 엔트로피는 낮을수록 좋다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>이미지 분류용 모델 VGG19, ResNet50, MobileNetV2에서 확인한 결과다. 찾은 영역이 무슨 개념인지 이름을 붙이는 일은 모인 이미지를 본 사람의 해석에 기댄다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2310.15213/index.html">Function Vectors in Large Language Models</a><br>예시 몇 개로 배운 과제가 모델 안에서 벡터 하나로 옮겨 다님을 보였다.</li>
+<li><a href="../2311.03658/index.html">The Linear Representation Hypothesis and the Geometry of Large Language Models</a><br>개념이 모델 안에서 방향으로 나타난다는 말의 뜻을 수학으로 정리했다.</li>
+<li><a href="../2403.00745/index.html">AtP*: An efficient and scalable method for localizing LLM behaviour to components</a><br>모델 부품의 중요도를 빠르게 어림하는 방법의 약점을 찾아 고쳤다.</li>
+<li><a href="../2403.19647/index.html">Sparse Feature Circuits: Discovering and Editing Interpretable Causal Graphs in Language Models</a><br>모델의 행동을 사람이 읽을 수 있는 특징들의 회로로 그리고 직접 고쳤다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

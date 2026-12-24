@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models | personal_study</title>
+<meta name="description" content="필요한 토큰만 골라 보는 attention과 큰 규모의 강화학습으로 GPT-5에 가까워졌다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models</h1>
+    <p class="one">필요한 토큰만 골라 보는 attention과 큰 규모의 강화학습으로 GPT-5에 가까워졌다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">DeepSeek-AI,</span> <span class="author">Aixin Liu,</span> <span class="author">Aoxue Mei,</span> <span class="author">Bangcai Lin,</span> <span class="author">Bing Xue,</span> <span class="author">Bingxuan Wang,</span> <span class="author">Bingzheng Xu,</span> <span class="author">Bochao Wu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2512.02556;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>저자들은 공개 모델과 비공개 최신 모델의 차이가 오히려 벌어지고 있다고 봤다. 이유로 셋을 들었다. 긴 글에서 일반 attention이 비싸고, 사후학습에 쓰는 계산이 적고, 도구를 쓰는 에이전트 과제에 약하다는 것이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>첫째는 DSA(DeepSeek Sparse Attention)다. 책 전체를 다시 읽는 대신 색인을 먼저 보고 필요한 쪽만 펴는 것과 같다. 작은 색인기가 앞 토큰마다 관련 점수를 매기고, 점수가 높은 2048개만 골라 진짜 attention을 계산한다. 이전 모델 DeepSeek-V3.1-Terminus에서 출발해 색인기를 먼저 1000단계 학습시키고, 이어서 전체 모델을 새 방식에 맞게 다시 학습시켰다.</p>
+<p>둘째로 강화학습 규모를 키워 사후학습에 사전학습 비용의 10%가 넘는 계산을 썼다. 셋째로 에이전트 연습 환경 1,827개를 자동으로 만들었다. 풀기는 어렵지만 맞았는지 확인하기는 쉬운 과제들이다. 계산을 더 많이 쓰는 변형인 V3.2-Speciale도 따로 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1389" height="807" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> DSA 구조. 초록색 부분이 관련 점수가 높은 토큰만 골라내는 과정이다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>AIME 2025 수학 시험에서 93.1점으로 GPT-5 High의 94.6점과 비슷했다. 코드 저장소를 고치는 SWE Verified는 73.1점으로 GPT-5 High의 74.9점에 가깝고, Claude-4.5-Sonnet의 77.2점보다는 낮다. Speciale은 2025년 국제수학올림피아드에서 42점 만점에 35점으로 금메달 수준을 기록했다. 저자들은 DSA로 바꾼 뒤에도 성능이 눈에 띄게 떨어지지 않았다고 보고했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1397" height="1058" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> DeepSeek-V3.2와 비공개 모델, 공개 모델의 분야별 점수 비교.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 학습 계산량이 적어 세상 지식의 폭이 최고 수준의 비공개 모델보다 좁다고 밝혔다. 같은 품질의 답을 내는 데 Gemini-3.0-Pro 같은 모델보다 토큰을 더 많이 쓰는 점도 한계로 들었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.26692/index.html">Kimi Linear: An Expressive, Efficient Attention Architecture</a><br>선형 attention을 섞어 메모리를 줄이고도 일반 attention보다 높은 점수를 얻었다.</li>
+<li><a href="../2511.07464/index.html">Motif 2 12.7B technical report</a><br>2.6B 모델을 복제해 12.7B로 키우고 GDA와 학습 최적화로 더 큰 모델과 겨루는 성능을 냈다.</li>
+<li><a href="../2512.13961/index.html">Olmo 3</a><br>개발 전 단계를 공개한 7B·32B 모델로, 32B 추론 모델이 완전 공개 모델 중 가장 강하다.</li>
+<li><a href="../2512.24880/index.html">mHC: Manifold-Constrained Hyper-Connections</a><br>층 사이 연결을 넓히면서도 신호가 폭발하지 않게 묶어 큰 모델까지 학습했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

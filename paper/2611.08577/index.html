@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meituan-Robotics-0: A Vision-Language-Action Foundation Model for Desktop Manipulation | personal_study</title>
+<meta name="description" content="로봇이 실패한 순간으로 되돌아가 사람이 고쳐 준 데이터를 써서 탁상 작업 정책을 개선했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Meituan-Robotics-0: A Vision-Language-Action Foundation Model for Desktop Manipulation</h1>
+    <p class="one">로봇이 실패한 순간으로 되돌아가 사람이 고쳐 준 데이터를 써서 탁상 작업 정책을 개선했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Meituan Robotics Team,</span> <span class="author">Caicheng Wang,</span> <span class="author">Chen Zhao,</span> <span class="author">Chengpeng Jin,</span> <span class="author">Duo Xu,</span> <span class="author">Fengjiao Chen,</span> <span class="author">Guanglu Wan,</span> <span class="author">Heqing Yang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.08577;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>VLA는 카메라 영상과 말로 된 지시를 받아 로봇 동작을 내는 모델이다. 데이터를 키우는 것만으로는 풀리지 않는 문제가 남아 있다. 출처마다 로봇 데이터의 형식이 다르고, 성공한 시범만 배운 모델은 자기가 만든 실수에서 빠져나오는 법을 모른다. 또 지금 화면만 보고 움직이는 모델은 화면에서 사라진 일을 기억하지 못한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>먼저 데이터를 한 형식으로 맞췄다. 이미지와 글이 짝지어진 샘플 1.47억 개와, 로봇 12종에서 모아 정리한 15,060시간의 동작 기록을 썼다. 학습은 세 단계다. 동작을 글자 같은 토큰으로 바꿔 예측하게 한 뒤, 연속적인 동작을 만드는 방식으로 옮기고, 마지막에 실제 로봇 데이터로 다듬는다.</p>
+<p>핵심은 Rollback이라는 수집 방법이다. 로봇이 잘못 움직이면 그 앞 시점으로 되돌리고, 사람이 같은 구간을 다시 조종한다. 그러면 버려진 로봇의 동작은 나쁜 예, 사람의 동작은 좋은 예로 짝이 된다. CFG-DAgger는 두 예를 함께 배우고, 실행할 때 좋은 쪽으로 당기고 나쁜 쪽에서 밀어낸다. 동작의 가치를 매기는 모델을 따로 학습할 필요가 없다.</p>
+<p>긴 작업은 별도의 에이전트가 맡는다. 일어난 일을 사건 단위로 기억해 두고, 진행 상황이나 실행 가능 여부가 바뀔 때만 계획을 다시 세운다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig6.webp" width="1401" height="540" loading="lazy" alt="Figure 6"></div>
+    <figcaption><b>Figure 1:</b> Rollback 수집 방법. 파란 물결선은 버려진 로봇의 동작, 주황 실선은 되돌아가 사람이 다시 한 동작이다.</figcaption>
+    <div class="src">Figure 6, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>시뮬레이션 평가 RoboTwin 2.0의 50개 작업에서 평균 성공률 93.6%로 비교한 방법 중 가장 높았다. 더 어려운 RoboDojo에서는 15.73%로 VLA 가운데 5위였다. 실제 로봇의 이더넷 케이블 꽂기에서는 CFG-DAgger가 성공률 70%, 진행 점수 0.90을 얻어 같은 Rollback 데이터를 쓴 HG-DAgger와 RECAP보다 높았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="604" height="674" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> RoboTwin 2.0의 50개 작업 성공률. 깨끗한 환경과 무작위로 바꾼 환경의 평균을 비교한다.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>실제 로봇 평가는 세 가지 작업, 작업당 30회씩이다. 에이전트의 기억과 작업 재개는 정성적인 시연으로만 보였다. 성공 시범만 배운 모델은 옷 접기를 한 번도 성공하지 못해 사람의 교정 데이터에 많이 의존한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.04391/index.html">Human-to-Robot Transfer via Bridging Representation and Action Space in VLAs</a><br>사람이 손으로 보여 준 시범을, 로봇 시범이 없는 새 과제에도 옮겨 쓸 수 있게 했다.</li>
+<li><a href="../2611.06905/index.html">Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement</a><br>여러 과제를 함께 강화학습하면 로봇 범용 정책이 처음 보는 과제에서도 좋아짐을 보였다.</li>
+<li><a href="../2611.18372/index.html">Vision-Language-Action Models: A Life-Cycle Survey of Design, Training and Deployment</a><br>VLA 연구 89편을 설계, 학습, 배치의 일곱 가지 기준으로 정리한 조사 논문이다.</li>
+<li><a href="../2611.24940/index.html">$Z$-sight: Unifying Vision-Language-Action and Latent World Modeling</a><br>로봇 모델이 자기 시각 표현 안에서 미래를 함께 그리며 움직이게 해 휴머노이드 작업 성공률을 높였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

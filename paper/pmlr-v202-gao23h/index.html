@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling Laws for Reward Model Overoptimization | personal_study</title>
+<meta name="description" content="보상 모델을 과하게 좇을 때의 성능 변화를 법칙으로 정리했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Scaling Laws for Reward Model Overoptimization</h1>
+    <p class="one">보상 모델을 과하게 좇을 때의 성능 변화를 법칙으로 정리했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Leo Gao et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">ICML 2023;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>RLHF에서 불완전한 보상 모델을 지나치게 최적화하면 실제 성능이 나빠지지만, 사람 데이터가 비싸 정밀하게 재지 못했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>고정한 gold 보상 모델을 사람 대신 써서 대리 보상 모델을 학습했다. 강화학습과 best-of-n으로 대리 점수를 올리며 gold 점수를 추적했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="566" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>관계의 함수 모양은 최적화 방법에 따라 달랐고, 두 경우 모두 계수가 보상 모델 크기에 따라 매끄럽게 변했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../neurips-2024-ca4aa9ac/index.html">WizardArena: Post-training Large Language Models via Simulated Offline Chatbot Arena</a><br>공개 모델끼리의 모의 대결로 평가하고 약점을 보완하는 틀을 만들었다</li>
+<li><a href="../neurips-2024-e4cdb409/index.html">KALM: Knowledgeable Agents by Offline Reinforcement Learning from Large Language Model Rollouts</a><br>LLM이 상상한 행동 경로로 offline 강화학습해 로봇 agent를 키웠다</li>
+<li><a href="../pmlr-v202-xiao23c/index.html">SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models</a><br>activation의 튀는 값을 가중치로 옮겨 LLM을 8-bit로 만들었다</li>
+<li><a href="../pmlr-v235-jang24b/index.html">Degeneration-free Policy Optimization: RL Fine-Tuning for Language Models without Degeneration</a><br>위험한 행동을 KL 가림으로 막아 글이 망가지지 않게 강화학습했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

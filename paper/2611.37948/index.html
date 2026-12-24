@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation | personal_study</title>
+<meta name="description" content="단순한 2.4B 모델도 정지 사진에서 만든 동작 연습 문제로 사전학습하면 큰 모델과 겨룬다는 것을 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation</h1>
+    <p class="one">단순한 2.4B 모델도 정지 사진에서 만든 동작 연습 문제로 사전학습하면 큰 모델과 겨룬다는 것을 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yaobo Liang,</span> <span class="author">Lin Luo,</span> <span class="author">Chengtang Yao,</span> <span class="author">Zhenhua Liu,</span> <span class="author">Xi Chen,</span> <span class="author">Sicheng Xu,</span> <span class="author">Xingyuming Liu,</span> <span class="author">Qingwen Yang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.37948;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>최근 로봇 모델은 추론 단계, 3차원 정보, 미래 예측 같은 장치를 더하며 점점 복잡해졌다. 이 논문은 반대로 묻는다. 구조는 단순하게 두고 학습 데이터와 학습 방식만 잘 다듬으면 어디까지 갈 수 있을까. 걸림돌은 로봇 시범이 다루는 물건과 장면이 웹 사진에 비해 훨씬 적다는 점이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>구조는 시각언어 모델(2.1B) 뒤에 동작을 만드는 트랜스포머(300M)를 붙인 것이 전부다. 로봇 시범은 기존 데이터를 정리해 약 9.8K시간, 250만 편을 모았다. 로봇마다 다른 좌표를 카메라 기준 좌표로 통일했고, 이를 위해 빠졌거나 부정확한 카메라 위치를 다시 추정했다.</p>
+<p>새로운 재료는 ImageAct다. 책상 위에 컵이 있는 사진 한 장이 있으면 깊이와 물체 위치를 계산해, 컵으로 손을 옮기라는 지시와 그에 맞는 로봇 손의 목표 움직임을 만들어 낸다. 같은 사진에서도 지시를 바꾸면 다른 연습 문제가 나온다. 약 2400만장의 이미지에 있는 7800만개 물체 정보를 썼다. 실제로 잡아 본 기록은 아니므로 로봇 시범을 대신하지 않고 보충한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1401" height="524" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 1:</b> ImageAct가 사진 한 장에서 물체, 작업, 로봇 종류를 조합해 동작 연습 문제를 만드는 과정.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>시뮬레이션 평가 LIBERO-Plus에서 94.6%, LIBERO-Pro에서 63.2%, 깨끗한 환경만 배우고 무작위 환경에서 시험한 RoboTwin 2.0에서 74.0%로 비교 모델 중 가장 높았다. 실제 AGIBOT G1의 차 따르기는 전 과정 성공률이 93.3%로, 사전학습을 뺀 모델의 73.3%보다 높았다. ImageAct를 더하면 새로 만든 RoboTwin-Instr 점수가 51.7%에서 55.2%로 올랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table4.webp" width="1401" height="1012" loading="lazy" alt="Table 4"></div>
+    <figcaption><b>Figure 2:</b> RoboTwin 2.0 성공률. 깨끗한 환경만 배운 경우와 섞어 배운 경우를 나눠 비교한다.</figcaption>
+    <div class="src">Table 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>RoboDojo에서는 19.1B 크기의 VPP2보다 낮았다. ImageAct의 효과는 시험에 따라 달라 RoboTwin 무작위 환경에서는 61.9%에서 63.0%로 조금만 올랐다. 저자들은 이 데이터가 기하학적 목표일 뿐이며 접촉이나 힘에 대한 정보는 담지 않는다고 설명했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.24940/index.html">$Z$-sight: Unifying Vision-Language-Action and Latent World Modeling</a><br>로봇 모델이 자기 시각 표현 안에서 미래를 함께 그리며 움직이게 해 휴머노이드 작업 성공률을 높였다.</li>
+<li><a href="../2611.37509/index.html">How Much Has Embodied AI Progressed? A Meta-Analysis on Robot Manipulation Benchmarks vs. VLA, WAM, and LLM Agents</a><br>서로 다른 로봇 시험의 점수를 하나의 Elo 눈금으로 이어 발전 속도를 쟀다.</li>
+<li><a href="../2612.03534/index.html">LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning</a><br>로봇이 지난 화면 수백 장을 기억하고, 그것을 되짚어 생각한 뒤 움직이게 했다.</li>
+<li><a href="../2612.12304/index.html">Never Stop Learning: Test-Time Reinforcement Learning for Vision-Language-Action Models</a><br>로봇 모델이 시험 중에도 시뮬레이터에서 여러 동작을 해 보고 점수로 스스로 고치게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

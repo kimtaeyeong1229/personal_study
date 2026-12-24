@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Faster Decisions Do Not Make Better Agents: An Empirical Study of Jev in Agent Workflows | personal_study</title>
+<meta name="description" content="결정을 빠르고 싸게 만들어도 에이전트의 일이 그만큼 잘 끝나지는 않는다는 것을 4,500번 실행으로 확인했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>When Faster Decisions Do Not Make Better Agents: An Empirical Study of Jev in Agent Workflows</h1>
+    <p class="one">결정을 빠르고 싸게 만들어도 에이전트의 일이 그만큼 잘 끝나지는 않는다는 것을 4,500번 실행으로 확인했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuchen Ling,</span> <span class="author">Shengcheng Yu,</span> <span class="author">Zhenyu Chen,</span> <span class="author">Chunrong Fang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.13092;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>AI 에이전트는 화면을 보고 다음 행동을 고르는 일을 계속 되풀이한다. 이 선택을 언어 모델 대신 빠르고 싼 판단 모델 Jev에게 맡기면 비용이 줄 것 같다. 하지만 한 번 잘못 고르면 되돌리느라 시간을 더 쓸 수 있다. 결정 하나의 절약이 일 전체의 절약으로 이어지는지는 확인된 적이 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>에이전트 5종에서 행동을 고르는 부분만 Jev로 바꾸고 원래 버전과 비교했다. 시험장은 두 곳이다. ALFWorld는 글로 된 집안일 과제 134개이고, AndroidWorld는 휴대폰 앱을 조작하는 과제 116개다. 모든 설정을 같은 과제에서 세 번씩 돌렸다.</p>
+<p>성공률만 보지 않고 결정 한 번에 드는 비용과 시간, 과제 하나에 드는 비용과 시간, 그리고 성공 한 건을 얻는 데 든 비용을 따로 쟀다. 실패한 시도에 쓴 돈까지 성공 건수로 나눈 값이 마지막 지표다. 실패한 실행 기록은 사람이 읽고 원인을 분류했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>결정 한 번의 비용은 66.1~78.4%, 시간은 73.9~81.5% 줄었다. ALFWorld에서는 성공률이 1.49~1.74%포인트만 떨어졌다. AndroidWorld에서는 T3A가 13.22%포인트, FastAgent가 18.10%포인트 떨어졌다. T3A는 시도당 비용이 17.1% 줄었는데도 성공 한 건당 비용은 7.7% 늘었다. 저자들은 실수를 회복하지 못하거나 다 안 끝났는데 끝났다고 판단하는 문제를 원인으로 짚었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="692" height="563" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 두 시험장에서 원래 에이전트(B)와 Jev를 넣은 에이전트(J)의 성공률. 가로축 범위가 서로 다르다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1394" height="584" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> Jev로 바꿨을 때 토큰, 비용, 시간의 변화. 결정 단위의 절약이 과제 단위에서는 작아진다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>화면을 이미지가 아니라 글로만 받은 실험이다. 결과는 Jev만의 탓이 아니라 에이전트 전체 설계의 영향이 섞여 있다고 저자들이 밝혔다. T3A의 성공당 비용 증가는 95% 구간에 0이 들어 있어 확실한 차이로 보기 어렵다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.03935/index.html">General Decision Models: Benchmarking and Insights Beyond Jev</a><br>판단 모델 25개 설정을 36개 데이터로 시험해, 잘하는 결정과 못하는 결정을 갈라냈다.</li>
+<li><a href="../2610.11978/index.html">Specialized Decision Models vs. General-Purpose LLMs: Benchmarking Jev Across Knowledge, Reasoning, and Multilingual Tasks</a><br>판단 전용 모델 Jev를 언어 모델 19개와 비교해, 지식은 강하고 여러 단계 계산은 약함을 보였다.</li>
+<li><a href="../2610.17205/index.html">Releasing the Inner Jev: A Simple Recipe for Open Decision Models</a><br>공개 언어 모델에서 보기 글자의 확률만 읽어도 Jev와 비슷했고, 가볍게 학습하면 앞섰다.</li>
+<li><a href="../2610.18773/index.html">Jeva: System One Models from First Principles</a><br>질문과 선택지를 따로 읽는 구조로, 선택지 순서에 흔들리지 않고 답 없음도 구분하는 결정 모델을 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

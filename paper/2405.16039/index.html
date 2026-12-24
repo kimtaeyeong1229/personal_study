@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoEUT: Mixture-of-Experts Universal Transformers | personal_study</title>
+<meta name="description" content="층을 공유하면서도 언어 모델 성능이 보통 Transformer에 뒤지지 않게 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>MoEUT: Mixture-of-Experts Universal Transformers</h1>
+    <p class="one">층을 공유하면서도 언어 모델 성능이 보통 Transformer에 뒤지지 않게 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Róbert Csordás,</span> <span class="author">Kazuki Irie,</span> <span class="author">Jürgen Schmidhuber,</span> <span class="author">Christopher Potts,</span> <span class="author">Christopher D. Manning</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2405.16039;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Universal Transformer(UT)는 모든 층이 같은 가중치를 쓴다. 규칙을 조합하는 문제에 강하지만, 공유하는 만큼 파라미터 수가 줄어 지식이 많이 필요한 언어 모델링에서는 약하다. 층을 넓혀 파라미터를 맞추면 계산과 메모리가 감당하기 어렵게 커진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MoEUT는 층 하나에 많은 전문가(작은 신경망)를 넣고 토큰마다 일부만 골라 쓴다. 이를 Mixture-of-Experts(MoE)라 한다. 전체 지식은 크지만 한 번에 쓰는 계산은 작다. feedforward와 attention 양쪽에 적용했다.</p>
+<p>여기에 두 가지를 더했다. 첫째는 layer grouping이다. 층 하나가 아니라 2~4개 층을 한 묶음으로 만들어 묶음 단위로 반복한다. 층마다 역할이 달라도 되니 학습이 쉬워진다. 둘째는 peri-layernorm이다. 값의 크기를 맞추는 정규화를 주 경로에서 빼고, softmax나 sigmoid 바로 앞의 계산에만 둔다. 같은 층을 여러 번 돌 때 신호 크기가 엉키는 문제를 줄인다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="387" height="527" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> layer grouping. 두 층을 한 묶음으로 만들어 네 번 반복하면 8층이 된다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>44M부터 1B까지 파라미터 수를 맞춰 비교했을 때 C4의 perplexity가 보통 Transformer보다 조금 낮았다(낮을수록 좋음). 44M에서 18.30 대 18.97, 244M에서 13.24 대 13.40이었다. 하위 과제 평균은 44M에서 51.1% 대 49.4%로 앞섰지만 319M에서는 둘 다 56.6%였다. 코드 데이터 The Stack에서도 앞섰다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1222" height="479" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> C4에서 파라미터 수와 학습 계산량에 따른 perplexity. 같은 계산량이면 차이가 더 벌어진다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1224" height="852" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 3:</b> 여러 과제의 점수. 대부분 비슷하거나 조금 앞선다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>파라미터당 성능의 차이는 크지 않다. 현재 구현은 최적화가 덜 되어 학습이 보통 Transformer보다 1.5~2배 느리다. 저자들은 비교적 작은 규모로 학습했으며 대규모 확장은 앞으로의 과제라고 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2403.09629/index.html">Quiet-STaR: Language Models Can Teach Themselves to Think Before Speaking</a><br>아무 글이나 읽으면서 토큰마다 속으로 생각하는 법을 스스로 배웠다</li>
+<li><a href="../2404.02258/index.html">Mixture-of-Depths: Dynamically allocating compute in transformer-based language models</a><br>중요한 토큰만 층을 통과시키고 나머지는 건너뛰게 해 계산을 아꼈다</li>
+<li><a href="../2409.15647/index.html">Looped Transformers for Length Generalization</a><br>문제 길이에 맞춰 반복 횟수를 늘리면 배운 것보다 긴 문제도 풀 수 있었다</li>
+<li><a href="../2410.08292/index.html">Can Looped Transformers Learn to Implement Multi-step Gradient Descent for In-context Learning?</a><br>반복 Transformer가 여러 단계 경사하강법을 스스로 배운다는 것을 증명했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

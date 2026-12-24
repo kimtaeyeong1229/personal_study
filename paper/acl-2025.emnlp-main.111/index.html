@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unveiling Internal Reasoning Modes in LLMs: A Deep Dive into Latent Reasoning vs. Factual Shortcuts with Attribute Rate Ratio | personal_study</title>
+<meta name="description" content="LLM의 여러 단계 추론과 지름길 암기를 내부에서 구별하는 지표 ARR">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Unveiling Internal Reasoning Modes in LLMs: A Deep Dive into Latent Reasoning vs. Factual Shortcuts with Attribute Rate Ratio</h1>
+    <p class="one">LLM의 여러 단계 추론과 지름길 암기를 내부에서 구별하는 지표 ARR</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">EMNLP 2025;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>여러 단계 질문에 LLM은 중간 답을 속으로 추론하기도 하고 외운 사실로 건너뛰기도 한다. 두 방식이 추론 중에 어떻게 다른지는 깊이 연구되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>두 방식에 해당하는 데이터셋을 기준을 정해 만들고, attention knockout(일부 연결을 끊어 보기)과 logit lens(중간층 출력 읽기)로 분석했다. 이를 바탕으로 Attribute Rate Ratio라는 분류 지표를 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="687" height="533" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>잠재 추론은 중간 연결 고리 정보를 담았고 지름길은 단일 단계 질문과 비슷했다. ARR은 약 90% 정확도로 둘을 가렸고, 검색 내용이 충돌하는 RAG 상황에서도 유용했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2612.13385/index.html">Scaling Looped Language Models: Regularization and Efficiency in Depth</a><br>700B 모델에 전문가만 공유하는 두 번째 패스를 더해 에이전트 성능을 높인다</li>
+<li><a href="../acl-2023.emnlp-main.791/index.html">CLEVR-Implicit: A Diagnostic Dataset for Implicit Reasoning in Referring Expression Comprehension</a><br>비교로 물체를 가리키는 암시적 표현을 다루는 CLEVR-Implicit와 TIE</li>
+<li><a href="../acl-2026.acl-long.1570/index.html">Resolving the Security-Auditability Dilemma with Auditable Latent Chain-of-Thought Alignment</a><br>안전 추론을 잠재 공간에서 하되 감독할 때는 글로 복원하는 ALCA</li>
+<li><a href="../acl-2026.acl-long.1809/index.html">Polymorphic Universal Transformer</a><br>반복 단계마다 다르게 동작하게 해 Universal Transformer 연산을 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

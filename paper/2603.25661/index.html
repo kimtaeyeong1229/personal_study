@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fast-dVLA: Accelerating Discrete Diffusion VLA to Real-Time Performance | personal_study</title>
+<meta name="description" content="이산 확산 VLA가 행동을 블록 단위로 차례차례 풀게 해 KV 캐시를 다시 쓰고 속도를 높였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Fast-dVLA: Accelerating Discrete Diffusion VLA to Real-Time Performance</h1>
+    <p class="one">이산 확산 VLA가 행동을 블록 단위로 차례차례 풀게 해 KV 캐시를 다시 쓰고 속도를 높였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wenxuan Song,</span> <span class="author">Jiayi Chen,</span> <span class="author">Shuai Chen,</span> <span class="author">Jingbo Wang,</span> <span class="author">Pengxiang Ding,</span> <span class="author">Han Zhao,</span> <span class="author">Yikai Qin,</span> <span class="author">Xinhu Zheng</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ECCV 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.25661;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>VLA(vision-language-action) 모델 가운데 이산 확산 방식(dVLA)은 행동을 토큰으로 나눈 뒤, 가려진 토큰을 여러 번 고쳐 가며 한꺼번에 채운다. 그런데 모든 토큰이 서로를 보는 양방향 주의 때문에, 앞에서 계산한 KV 캐시(이미 계산한 중간값 저장소)를 다시 쓸 수 없다. 그래서 실제 로봇에 필요한 30 Hz 안팎의 속도에 한참 못 미친다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="949" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 이산 디코딩 방식 비교. 문장 하나를 만드는 데 필요한 계산 횟수와 속도가 방식마다 다르다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>시험지를 앞에서부터 풀되, 앞 문제를 거의 다 풀었을 때 다음 문제를 미리 펼쳐 보는 방식에 비유할 수 있다. 저자들은 dVLA가 양방향 주의를 쓰면서도 실제로는 왼쪽에서 오른쪽 순서로 토큰을 확정하는 경향이 있다는 점을 관찰했다.</p>
+<p>Fast-dVLA는 한 시점의 행동 차원들을 하나의 블록으로 묶고, 블록 안에서는 서로 보고 블록 사이에서는 앞 블록만 보는 블록 단위 인과 주의를 쓴다. 여러 블록을 동시에 풀되 앞 블록일수록 잡음이 적어 먼저 끝나고, 끝난 블록은 KV 캐시로 저장한다. 이 구조는 미세 조정된 dVLA에서 비대칭 증류로 옮겨 배우며, 2,000번의 학습 단계면 수렴한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig6.webp" width="1401" height="545" loading="lazy" alt="Figure 6"></div>
+    <figcaption><b>Figure 2:</b> 블록 단위 병렬 디코딩. 새 블록이 계속 들어오고 끝난 블록은 캐시로 저장된다.</figcaption>
+    <div class="src">Figure 6, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LIBERO에서 Dream-VLA에 적용하면 평균 성공률이 0.856에서 0.870으로 오르고, 속도는 초당 98.8 토큰에서 313.1 토큰이 되었다. DD-VLA에서는 성공률 0.963에서 0.966, 속도 152.1에서 402.7 토큰으로 늘었다. 다른 가속법인 Fast-dLLM을 Dream-VLA에 쓰면 성공률이 0.828로 떨어졌다. CALVIN에서 UD-VLA는 초당 67.3에서 186.7 토큰으로 빨라졌고, 연속으로 끝낸 작업 수 평균은 4.64에서 4.54로 조금 줄었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="519" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 3:</b> LIBERO에서 두 기본 모델에 여러 가속법을 적용한 성공률과 속도.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>논문에 따로 한계 절은 없다. UD-VLA에서는 속도를 얻는 대신 성능이 조금 떨어졌다. 실제 로봇 실험은 세 작업에서 작업마다 시범 100개로 학습하고 40번 시험했는데, 컨베이어 작업을 뺀 두 작업은 기준보다 성공률이 약간 낮았고 걸린 시간은 짧았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.18813/index.html">Habilis-β: A Fast-Motion and Long-Lasting On-Device Vision-Language-Action Model</a><br>한 번 성공했는지가 아니라 한 시간 동안 얼마나 많이, 끊김 없이 일하는지로 로봇 모델을 만들고 쟀다.</li>
+<li><a href="../2602.22818/index.html">LeRobot: An Open-Source Library for End-to-End Robot Learning</a><br>로봇 연결부터 데이터 모으기, 학습, 실행까지 한곳에서 하는 공개 로봇 학습 도구를 만들었다.</li>
+<li><a href="../2605.11817/index.html">See What Matters: Differentiable Grid Sample Pruning for Generalizable Vision-Language-Action Model</a><br>로봇 모델이 볼 이미지 위치를 연속 좌표로 골라 시각 토큰을 256개에서 16개로 줄였다.</li>
+<li><a href="../2605.14950/index.html">Evo-Depth: A Lightweight Depth-Enhanced Vision-Language-Action Model</a><br>깊이 센서 없이 여러 카메라 RGB에서 깊이 단서를 뽑아 쓰는 0.9B 크기의 작은 VLA를 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

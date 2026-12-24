@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond SAEs: Consistent Concept Discovery with Sparse Coding | personal_study</title>
+<meta name="description" content="SAE를 다시 학습할 때마다 개념 목록이 달라지는 문제를, 입력마다 정성껏 풀어 줄였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Beyond SAEs: Consistent Concept Discovery with Sparse Coding</h1>
+    <p class="one">SAE를 다시 학습할 때마다 개념 목록이 달라지는 문제를, 입력마다 정성껏 풀어 줄였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jinho Choi,</span> <span class="author">Hyesu Lim,</span> <span class="author">Jaegul Choo,</span> <span class="author">Steffen Schneider</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.23801;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>SAE(희소 오토인코더)는 모델 내부 값을 몇 개의 개념 조합으로 푸는 도구다. 그런데 시작 숫자(시드)만 바꿔 다시 학습해도 다른 개념 목록이 나온다. 그러면 찾은 개념이 모델의 진짜 구조인지 우연인지 믿기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SAE는 어떤 개념이 켜지는지를 한 번의 계산으로 빠르게 어림한다. 저자들은 이 어림이 불안정의 원인이라고 본다. 퍼즐을 눈대중으로 한 번에 맞추는 대신, 조각마다 맞춰 보고 고치는 쪽이 정확하다.</p>
+<p>ConSDL은 입력 하나하나에 대해 어떤 개념을 얼마나 켤지 여러 번 고쳐 가며 푼다. 고른 개념의 세기를 다시 맞추고, 비슷한 개념 두 개가 함께 켜지면 벌점을 준다. 이렇게 푼 결과로 개념 목록을 고치는 일을 번갈아 반복한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1223" height="576" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 왼쪽은 ConSDL이 개념 조합과 개념 목록을 번갈아 고치는 과정이다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>정답을 아는 인공 데이터에서는 개념 목록을 거의 완벽하게 되찾았다. 실제 모델 네 개로 만든 36가지 설정에서 서로 다른 학습 결과의 일치도는 개념 목록이 0.84, 켜진 세기가 0.78이었다. 1에 가까울수록 같은 결과다. 여섯 가지 SAE의 평균보다 각각 17.6%, 35.9% 높았다. 가장 좋은 SAE와 비교하면 차이는 1.9%, 13.3%였다. 개념으로 글이나 이미지를 분류하는 성능도 좋은 SAE들과 비슷했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1220" height="821" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 실제 모델에서 일곱 가지 방법의 일치도를 비교했다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>실제 모델에서는 인공 데이터만큼 일치하지 않았다. 개념을 방향의 덧셈으로 본다는 가정이 실제와 다를 수 있다. 입력마다 여러 번 고쳐 풀어야 해서 한 번에 끝내는 SAE보다 계산이 더 든다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.10276/index.html">PatchBench: Measuring Collateral Damage in Activation Patching</a><br>탈옥 수리 패치가 주변의 정상 질문까지 막는 부작용을 재는 벤치마크를 만들었다.</li>
+<li><a href="../2610.22655/index.html">Is a Linear Probe Evidence of a Linear Representation?</a><br>선형 탐침이 잘 맞는다는 것만으로는 선형 표현의 증거가 되지 않음을 보였다.</li>
+<li><a href="../2610.30474/index.html">Rethinking SAE Evaluation: An Atomic Interpretable Unit Framework Reveals Hidden Polysemanticity and Redundancy</a><br>SAE 평가에 지배적 특징 기준을 더하면 숨은 다의성과 중복이 드러남을 보였다.</li>
+<li><a href="../2611.00420/index.html">Circuit Oracle: Automating Attribution Graph Analysis via Natural-Language Queries</a><br>LLM 에이전트가 attribution graph를 읽고 질문에 답하게 한 Circuit Oracle을 만들고 시험했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

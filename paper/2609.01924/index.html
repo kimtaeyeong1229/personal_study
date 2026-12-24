@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Looped Transformers under the Jacobian Lens: Does the Global Workspace Survive Recurrence? | personal_study</title>
+<meta name="description" content="반복형 Transformer를 Jacobian lens로 읽으려면 반복마다 렌즈가 따로 필요함을 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Looped Transformers under the Jacobian Lens: Does the Global Workspace Survive Recurrence?</h1>
+    <p class="one">반복형 Transformer를 Jacobian lens로 읽으려면 반복마다 렌즈가 따로 필요함을 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wenlong Wang,</span> <span class="author">Fergal Reid</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.01924;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>반복형(looped) Transformer는 같은 층 묶음을 한 번의 순전파에서 여러 번 돌려 깊이를 얻는다. 이런 모델은 답하기 전에 은닉 상태 안에서 계산을 이어 가므로, 글로 쓴 추론처럼 들여다볼 수 없다. 일반 Transformer에서는 Jacobian lens가 중간 상태에 어떤 개념이 들어 있는지 단어로 읽어 내고, 그 방향을 고치면 답이 바뀐다. 저자들은 이 렌즈가 반복형 모델에서도 통하는지 물었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Jacobian lens는 중간 층 상태가 나중 층(목표)에 무엇을 보탤지를, 두 층 사이 계산의 평균 Jacobian이라는 선형 사상으로 근사한다. 이 사상으로 상태를 목표 층으로 옮긴 뒤 단어 점수로 바꾸면 상태가 담은 개념을 읽을 수 있다. 같은 방향을 바꿔 끼우는 편집으로 그 개념이 실제로 쓰이는지 확인한다. 예를 들어 캐나다의 수도를 묻는 문장에서 Canada 성분을 France로 바꿔 답이 Ottawa에서 Paris로 바뀌는지 본다.</p>
+<p>반복형 모델 Ouro와 Huginn을 일반 모델 Qwen3.6-27B, Gemma 3(12B), Llama-3.2(3B)와 비교했다. 프롬프트에 직접 나오지 않는 중간 개념이 필요한 두 단계 질문으로 읽기와 편집을 시험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="959" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 일반 Transformer, Ouro, Huginn을 깊이 방향으로 펼친 모습과 각각에 맞춘 렌즈.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>마지막 층으로 가는 렌즈 하나는 Ouro의 앞쪽 반복에서 실패했다. 평균 Jacobian은 반복 안에서는 숨은 개념을 90%의 질문에서 옮겼지만, 반복 경계를 넘으면 19%에 그쳤다. 반복마다 렌즈를 맞추자 Ouro는 모든 반복에 읽고 편집할 수 있는 층 구간이 있었다. Huginn은 각 렌즈 목표 직전의 짧은 구간에서만 읽혔고 마지막 구간에서만 편집됐다. Ouro는 반복마다 넘겨받은 상태를 대부분 지우고 내용을 다시 쓴다. 두 번째 반복에 답을 써 넣으면 그 답이 최종 답이 된 경우가 18.7%뿐이었고, 일반 모델 두 개에서는 56.1%와 74.4%였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig7.webp" width="1401" height="689" loading="lazy" alt="Figure 7"></div>
+    <figcaption><b>Figure 2:</b> Ouro의 두 번째 반복에 써 넣은 답은 최종 답으로 거의 남지 않는다. Gemma와 Llama에서는 대개 남는다.</figcaption>
+    <div class="src">Figure 7, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>반복형 설계마다 공개 모델 하나씩만 봤고, 다섯 모델은 규모와 학습 방식도 달라 차이를 설계 하나의 탓으로 돌릴 수 없다. 상태를 지우고 다시 쓴다는 해석은 렌즈로 읽은 결과이지 개입 실험이 아니라고 저자들이 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.12360/index.html">Anatomy of Post-Training: Using Interpretability to Characterize Data and Shape the Learning Signal</a><br>선호 데이터가 모델에게 무엇을 가르칠지 학습 전에 들여다보고, 원치 않는 것은 막게 했다.</li>
+<li><a href="../2607.11081/index.html">Controlling Motion Transfer in Diffusion Transformers via Attention Heads</a><br>참고 영상의 움직임을 새 영상에 옮길 때, 움직임과 형태를 맡은 어텐션 헤드를 따로 골라 썼다.</li>
+<li><a href="../2609.05871/index.html">Where Does the Sound Go? Tracing Acoustic Information Loss in Audio-Conditioned LLMs</a><br>소리를 듣는 언어 모델이 감정이나 소리를 놓치는 이유가 귀가 아니라 답하는 마지막 단계에 있음을 보였다.</li>
+<li><a href="../2609.13198/index.html">SPICE: Simple Polysemantic Feature Interpretation via Clustering-based Explanation</a><br>여러 개념에 반응하는 뉴런을, 어떤 입력 경로로 켜졌는지에 따라 개념별로 나눠 주었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

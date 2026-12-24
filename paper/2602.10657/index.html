@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lexical Imprint of Pre-training Data | personal_study</title>
+<meta name="description" content="학습 말뭉치와 벤치마크의 단어 분포가 닮은 정도만으로 제로샷 정확도 순위를 설명하고, 데이터 선택에도 썼다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>The Lexical Imprint of Pre-training Data</h1>
+    <p class="one">학습 말뭉치와 벤치마크의 단어 분포가 닮은 정도만으로 제로샷 정확도 순위를 설명하고, 데이터 선택에도 썼다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jeonghoon Kim,</span> <span class="author">Woojin Chung,</span> <span class="author">Woomin Song,</span> <span class="author">Cheonbok Park,</span> <span class="author">Nako Sung,</span> <span class="author">Jinwoo Shin</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.10657;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사전학습 데이터의 품질은 흔히 그 데이터로 학습한 모델의 제로샷 벤치마크 점수로 판단한다. 그런데 그 점수 중 얼마가 진짜 능력이고, 얼마가 단순히 말뭉치와 벤치마크에 같은 단어가 자주 나와서 생긴 것일까. 이를 가리려면 학습법은 고정하고 말뭉치만 바꾼 통제 실험이 필요하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 UCE(단어 단위 unigram cross-entropy)를 썼다. 말뭉치에서 단어별 빈도를 세고, 벤치마크 문장의 단어들이 그 빈도로 볼 때 얼마나 낯선지를 잰다. 값이 낮을수록 두 분포가 닮았다. 모델도 토크나이저도 필요 없다.</p>
+<p>FineWeb-Edu, DCLM, C4, OpenWebText 4개 말뭉치로 3가지 크기 모델을 같은 방법으로 학습해 10개 벤치마크와 비교했다. 그다음 UCE를 세 가지로 썼다. 말뭉치 순위 매기기, 목표 벤치마크와 가장 닮은 20%의 문서만 남기는 데이터 선택, 그리고 추측 디코딩에서 프롬프트마다 단어 분포가 가장 닮은 초안 모델로 보내는 라우팅이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1224" height="699" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 말뭉치의 단어 분포가 모델에 남기는 흔적을 UCE로 재고, 말뭉치 비교, 문서 선택, 프롬프트 라우팅에 쓰는 전체 그림.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>60B 토큰으로 학습한 3.36B 모델에서 UCE는 세 말뭉치의 정확도 순서를 8개 벤치마크 모두에서 맞혔다. DCLM에서 UCE로 문서를 고르자 3.33B 모델의 목표 7개 과제 평균이 무작위 62.95에서 66.26으로 올랐고, 같은 목표의 기존 방법 DSIR은 63.01이었다. 목표가 아닌 과제는 거의 그대로였다. 사내 30B 모델의 2단계 학습에서는 UCE로 거른 웹 데이터 200B 토큰만으로 약 2T 토큰 원래 구성과 MMLU-Pro가 비슷했다(48.81 대 48.64). 라우팅은 평균 속도 향상을 50.0%에서 55.3%로 높였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1232" height="575" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 출처 말뭉치별 선택 방법의 UCE와 1.34B, 3.33B 모델 정확도. UCE 필터가 목표 과제에서 가장 높다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>UCE는 단어 빈도만 보므로 문법, 여러 토큰의 조합, 사실 관계는 보지 못한다. 문법, 산술, 영어가 아닌 벤치마크의 순위는 맞히지 못했고, 띄어쓰기로 단어를 나누기 어려운 중국어, 일본어와 교착어에는 바로 적용하기 어렵다고 저자들이 밝혔다. SciQ와 MMLU에서는 벤치마크 문항 오염의 영향을 배제하지 못했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2601.07372/index.html">Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models</a><br>앞 토큰 몇 개로 거대한 표를 바로 조회하는 메모리를 MoE에 더해, 같은 파라미터와 계산량에서 성능을 높였다.</li>
+<li><a href="../2602.05400/index.html">OPUS: Towards Efficient and Principled Data Selection in Large Language Model Pre-training in Every Iteration</a><br>옵티마이저가 실제로 움직일 방향을 기준으로 매 단계 학습 데이터를 골라, 적은 토큰으로 더 높은 성능을 냈다.</li>
+<li><a href="../2602.23057/index.html">Affine-Scaled Attention: Towards Flexible and Stable Transformer Attention</a><br>softmax 주의 가중치에 입력에 따라 변하는 배율과 보정값을 더해 합이 꼭 1이 아니어도 되게 했다.</li>
+<li><a href="../2603.15031/index.html">Attention Residuals</a><br>이전 층 출력을 똑같이 더하던 잔차 연결을 깊이 방향 주의로 바꿔, 1.25배 계산을 쓴 것과 같은 손실을 냈다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interpreting vision transformers via residual replacement model | personal_study</title>
+<meta name="description" content="비전 트랜스포머의 모든 층에서 특징 6.6K개를 사람이 살펴보고, 이해하기 쉬운 회로로 바꿔 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Interpreting vision transformers via residual replacement model</h1>
+    <p class="one">비전 트랜스포머의 모든 층에서 특징 6.6K개를 사람이 살펴보고, 이해하기 쉬운 회로로 바꿔 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jinyeong Kim et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.17401;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>비전 트랜스포머(ViT)는 이미지를 조각으로 나눠 처리하는 모델이다. 뉴런 하나가 관련 없는 여러 개념을 함께 담고 어텐션이 정보를 섞어서, 속을 이해하기가 CNN보다 어렵다. 기존 연구는 주로 마지막 층만 살펴보았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>먼저 SAE(희소 오토인코더)로 뉴런을 개념 하나씩을 담은 특징으로 풀었다. 그리고 ViT, CLIP, DINOv2의 모든 층에서 특징 6.6K개를 사람이 직접 보고 분류했다. 앞쪽 층은 색 같은 단순한 것, 뒤쪽 층은 물체의 부분 같은 의미 있는 것을 담았다. 곡선의 각도나 이미지 속 위치만 알아보는 특징도 있었다.</p>
+<p>다음으로 잔차 교체 모델을 만들었다. 층 안의 복잡한 어텐션과 MLP 계산을 일일이 따라가는 대신, 층과 층 사이를 흐르는 값(잔차 스트림)의 특징끼리 바로 잇는다. 그러면 &quot;낙서 + 컨테이너 + 바퀴가 모여 화물 열차가 된다&quot;처럼 읽을 수 있는 회로가 나온다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1235" height="573" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 전체 구성. ViT의 계산을 층 사이 특징들의 연결로 바꿔 회로를 만든다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>특징은 모든 층에서 원래 뉴런보다 해석하기 쉽다는 평가를 받았다. 전문가가 아닌 16명도 같은 판단을 했다. 회로를 이용해 잘못된 단서도 고쳤다. 모델이 화물 열차를 낙서로 알아보는 경우처럼 엉뚱한 단서 특징을 끄자, 그 단서에 덜 의존하는 정도를 재는 mAUC가 0.854에서 0.904로 올랐다. 정확도는 0.849에서 0.848로 거의 그대로였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig9.webp" width="627" height="585" loading="lazy" alt="Figure 9"></div>
+    <figcaption><b>Figure 2:</b> 화물 열차 회로의 예. 낙서, 컨테이너, 바퀴 특징이 모여 판단을 만든다.</figcaption>
+    <div class="src">Figure 9, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>특징의 이름은 사람이 붙이므로 주관이 섞이고 미묘한 개념은 놓칠 수 있다. 결과는 SAE의 품질에 좌우된다. 단서를 고치는 실험은 이미 문제가 알려진 ImageNet 7개 클래스에서 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2508.01728/index.html">Granular Concept Circuits: Toward a Fine-Grained Circuit Discovery for Concept Representations</a><br>이미지 한 장이 켜는 뉴런들을 층을 따라 이어, 개념 하나마다 작은 회로를 따로 찾아냈다.</li>
+<li><a href="../2508.13650/index.html">CRISP: Persistent Concept Unlearning via Sparse Autoencoders</a><br>위험한 지식에 반응하는 내부 특징을 찾아, 모델 가중치 자체에서 꺼지도록 다시 학습시켰다.</li>
+<li><a href="../2509.17588/index.html">Interpreting Attention Heads for Image-to-Text Information Flow in Large Vision-Language Models</a><br>이미지 정보가 글로 넘어갈 때 어떤 어텐션 헤드가 일하는지 헤드별 기여도로 추적했다.</li>
+<li><a href="../2510.26186/index.html">ConceptScope: Characterizing Dataset Bias via Disentangled Visual Concepts</a><br>이미지 데이터셋에서 특정 클래스에 붙어 다니는 배경이나 물체를 사람 표시 없이 찾아냈다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heads That Write, Not Just Point: Image Retrieval Heads in Vision-Language Models | personal_study</title>
+<meta name="description" content="여러 이미지를 받은 모델에서, 맞는 이미지를 바라보는 헤드와 그 내용을 전달하는 헤드가 다름을 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Heads That Write, Not Just Point: Image Retrieval Heads in Vision-Language Models</h1>
+    <p class="one">여러 이미지를 받은 모델에서, 맞는 이미지를 바라보는 헤드와 그 내용을 전달하는 헤드가 다름을 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Junsung Park et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.04903;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>이미지 여러 장을 주고 그중 하나에 대해 물으면, 모델은 맞는 이미지를 찾아 그 내용을 답에 써야 한다. 보통은 어텐션 지도를 보고 &quot;이 이미지를 봤다&quot;고 해석한다. 하지만 바라봤다는 것이 내용을 옮겼다는 뜻은 아닐 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>도서관에서 책의 위치를 가리키는 사람과 책 내용을 읽어 주는 사람은 다를 수 있다. 저자들은 어텐션 헤드마다 두 가지 점수를 매겼다. 하나는 맞는 이미지를 바라보는지다. 이것이 높으면 포인터 헤드다.</p>
+<p>다른 하나는 헤드가 내보낸 값만 보고 어떤 이미지였는지 알아맞힐 수 있는지다. 이것이 높으면 라이터 헤드다. 그다음 헤드를 꺼 보며 정답률이 얼마나 떨어지는지 확인했다. InternVL3.5와 Qwen3-VL의 네 모델을 썼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1228" height="843" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 실험 예시. 물어본 대상이 있는 이미지에 맞는 설명을 고르게 한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>두 점수 모두 상위 100개에 드는 헤드는 35~47개뿐이었다. 바라보는 일과 내용을 옮기는 일이 상당히 나뉘어 있다는 뜻이다. 두 역할을 다 하는 헤드를 껐을 때 정답률이 가장 꾸준히 떨어졌다. 재미있게도 포인터 헤드 L21H10 하나만으로 이미지 10장 중 맞는 것을 첫 번째로 고르는 비율이 .787~.836이었다. 전용 이미지 검색 모델 Qwen3-VL-Embedding-8B의 .751보다 높았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1222" height="766" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 헤드마다 바라보기 점수와 전달 점수를 찍은 그림. 두 능력이 꼭 함께 가지 않는다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1220" height="651" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 3:</b> 헤드 묶음별로 껐을 때 정답률이 떨어지는 정도.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>두 계열의 네 모델만 봤으므로 다른 모델에서도 같은지는 모른다. 정답 이미지가 한 장인 문제만 다뤘고, 여러 이미지를 함께 비교해야 하는 질문은 다루지 않았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.00606/index.html">Sparse Autoencoder Attribution Graphs Are Decided at the Margin</a><br>TopK SAE의 attribution graph가 특징 선택 변화를 놓친다는 점을 고친 margin graph를 제안했다.</li>
+<li><a href="../2611.03420/index.html">Temporal Island Sparse Autoencoders for Interpreting Clinical Time-Series Models</a><br>병원 기록으로 예측하는 AI가 언제, 어떤 검사 값을 보고 판단했는지 묶음으로 설명해 준다.</li>
+<li><a href="../2611.07756/index.html">Scaling Laws for SAE Training Data</a><br>SAE 학습에 필요한 고유 활성값 수가 일정 수준에서 포화한다는 데이터 스케일링 법칙을 세웠다.</li>
+<li><a href="../2611.08438/index.html">Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety</a><br>AI 안전을 위한 기계적 해석 가능성 연구를 기초부터 응용, 한계까지 넓게 정리한 서베이다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

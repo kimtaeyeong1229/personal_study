@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rethinking SAE Evaluation: An Atomic Interpretable Unit Framework Reveals Hidden Polysemanticity and Redundancy | personal_study</title>
+<meta name="description" content="SAE 평가에 지배적 특징 기준을 더하면 숨은 다의성과 중복이 드러남을 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Rethinking SAE Evaluation: An Atomic Interpretable Unit Framework Reveals Hidden Polysemanticity and Redundancy</h1>
+    <p class="one">SAE 평가에 지배적 특징 기준을 더하면 숨은 다의성과 중복이 드러남을 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Riteng Zhang,</span> <span class="author">Xiaoqian Wang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.30474;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>희소 오토인코더(SAE)는 원래 한 가지 개념에만 반응하는 단의적(monosemantic) 특징을 찾으려고 만들어졌다. 이후 재구성 오차, 희소성, 죽은 특징 비율 같은 지표가 계속 늘었지만, 이 지표들이 함께 무엇을 목표로 하는지는 정의되지 않았다. 또 기존 평가는 특징을 고르게 뽑아 평균을 내므로, 모델 계산에 가장 크게 기여하는 특징이 해석 가능한지는 따로 보지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 SAE 특징 전체가 의미 있는 설명을 위한 좌표계, 즉 원자적 해석 단위의 기저가 되어야 한다는 목표를 세우고, 기존 지표들을 이 목표의 대리 지표로 정리했다.</p>
+<p>그 위에 DAME를 제안했다. 각 특징이 입력마다 전체 활성값에서 차지하는 비중의 평균, 즉 지배도(dominance)로 특징을 네 분위로 나눈다. 분위별로 자동 설명을 만들고, 설명만 보고 활성 예시의 순위를 맞히는지로 단의성을 잰다. 또 디코더 방향이 비슷한 특징 쌍을 세어 중복을 잰다. 7개 계열의 SAE 610개를 평가했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1222" height="647" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> SAE 평가의 관점 전환. 따로 떨어진 단의적 특징에서, 특징 전체가 원자적 해석 단위의 기저를 이루는 것으로.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>가장 지배적인 Q1 분위 특징은 나머지보다 덜 해석 가능했다. 전체 평균으로 Q1의 완전 순위 정확도는 61.8%, Q2~Q4는 64.1%였다. BatchTopK에서는 Q1이 61.5%, Q4가 69.9%였다. 상위 10개 특징이 입력당 활성값의 중앙값 7.8%를 차지할 만큼 지배도는 소수 특징에 쏠려 있었다. 지배적 특징은 서로 비슷한 디코더 방향을 가진 중복 쌍에도 더 많이 끼어 있었다. 저자들은 기존 지표에서 단의적으로 보이는 SAE도 계산상 중요한 부분은 얽혀 있을 수 있다고 보고, 지배도별 평가를 표준 점검으로 권했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1222" height="933" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> SAE 구조별 DAME 결과. 여러 구조에서 가장 지배적인 Q1 분위의 정확도가 낮다.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>주 벤치마크는 70M~2.7B 규모 모델을 썼고, 더 큰 모델은 일부 조합만 확인해 규모에 대한 일반성은 열려 있다. 단의성 점수는 LLM 설명과 채점에 기댄 대리 지표다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.22655/index.html">Is a Linear Probe Evidence of a Linear Representation?</a><br>선형 탐침이 잘 맞는다는 것만으로는 선형 표현의 증거가 되지 않음을 보였다.</li>
+<li><a href="../2610.23801/index.html">Beyond SAEs: Consistent Concept Discovery with Sparse Coding</a><br>SAE를 다시 학습할 때마다 개념 목록이 달라지는 문제를, 입력마다 정성껏 풀어 줄였다.</li>
+<li><a href="../2611.00420/index.html">Circuit Oracle: Automating Attribution Graph Analysis via Natural-Language Queries</a><br>LLM 에이전트가 attribution graph를 읽고 질문에 답하게 한 Circuit Oracle을 만들고 시험했다.</li>
+<li><a href="../2611.00606/index.html">Sparse Autoencoder Attribution Graphs Are Decided at the Margin</a><br>TopK SAE의 attribution graph가 특징 선택 변화를 놓친다는 점을 고친 margin graph를 제안했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

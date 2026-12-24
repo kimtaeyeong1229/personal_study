@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reasoning or Memorization? Unreliable Results of Reinforcement Learning Due to Data Contamination | personal_study</title>
+<meta name="description" content="RL의 놀라운 향상 일부가 benchmark 오염 탓일 수 있음을 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Reasoning or Memorization? Unreliable Results of Reinforcement Learning Due to Data Contamination</h1>
+    <p class="one">RL의 놀라운 향상 일부가 benchmark 오염 탓일 수 있음을 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Mingqi Wu,</span> <span class="author">Zhihao Zhang,</span> <span class="author">Qiaole Dong,</span> <span class="author">Zhiheng Xi,</span> <span class="author">Jun Zhao,</span> <span class="author">Senjie Jin,</span> <span class="author">Xiaoran Fan,</span> <span class="author">Yuhao Zhou</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2507.10532;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>무작위나 틀린 보상도 성능을 올린다는 보고가 있었지만, 주로 Qwen2.5의 MATH-500, AMC, AIME에서였고 Llama에서는 드물었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Qwen2.5의 데이터 오염을 분석하고, 길이와 난이도를 마음대로 정해 새 산수 문제를 만드는 RandomCalculation으로 다시 실험했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen2.5는 널리 쓰는 benchmark에 오염돼 있었다. 깨끗한 데이터에서는 정확한 보상만 base 모델의 한계를 넘었고 무작위나 틀린 보상은 그러지 못했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2507.05386/index.html">Reinforcement Fine-Tuning Naturally Mitigates Forgetting in Continual Post-Training</a><br>강화 fine-tuning은 SFT와 달리 이전 지식을 거의 잊지 않았다</li>
+<li><a href="../2507.07375/index.html">Bradley-Terry and Multi-Objective Reward Modeling Are Complementary</a><br>Bradley-Terry와 다속성 회귀 reward model을 함께 학습했다</li>
+<li><a href="../2507.17842/index.html">Shop-R1: Rewarding LLMs to Simulate Human Behavior in Online Shopping via Reinforcement Learning</a><br>쇼핑 행동을 흉내 내는 LLM을 이유와 행동 각각의 보상으로 RL했다</li>
+<li><a href="../2508.00410/index.html">Co-rewarding: Stable Self-supervised RL for Eliciting Reasoning in Large Language Models</a><br>서로 다른 관점의 신호를 써서 정답 없는 RL의 붕괴를 막았다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

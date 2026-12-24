@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real-Time VLAs with World Model Foresight | personal_study</title>
+<meta name="description" content="로봇이 움직일 때쯤의 장면을 미리 그려 보고 계획해, 계산 지연으로 생기는 어긋남을 줄였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>Real-Time VLAs with World Model Foresight</h1>
+    <p class="one">로봇이 움직일 때쯤의 장면을 미리 그려 보고 계획해, 계산 지연으로 생기는 어긋남을 줄였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Kangye Ji,</span> <span class="author">Lei Bai,</span> <span class="author">Huanan Liu,</span> <span class="author">Ye Li,</span> <span class="author">Hanyun Cui,</span> <span class="author">Liuyang Song,</span> <span class="author">Chenglei Wu,</span> <span class="author">Hongbo Zhang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2612.17132;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>VLA가 다음 동작 묶음을 계산하는 데는 100ms 안팎이 걸리기도 한다. 기다리면 로봇이 멈칫거린다. 움직이면서 계산하면 멈춤은 없지만, 계산을 시작할 때 본 장면으로 계획하므로 실행할 때는 이미 물체가 다른 곳에 있다. 컨베이어 위의 공을 집을 때 공이 있던 자리로 손을 뻗는 셈이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="746" height="662" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 멈췄다 계산하기, 겹쳐 계산하기, 미래 장면을 예측해 계획하기의 차이다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>WM4VLA는 월드 모델을 앞에 둔다. 월드 모델은 지금 장면과 앞으로 할 동작을 받아 미래 장면을 예측하는 모델이다. 로봇이 계산 중에 실행할 동작은 이미 정해져 있으니, 새 계획이 시작될 시점의 장면을 예측할 수 있다. VLA는 그 예측 장면을 보고 다음 동작을 짠다.</p>
+<p>문제는 예측 자체도 시간이 걸린다는 점이다. 예측이 느리면 더 먼 미래를 맞혀야 해서 더 틀린다. 그래서 중간 장면은 그리지 않고 필요한 시점의 장면만 바로 예측하게 했다. 여기에 생성 단계를 한 번으로 줄이고 가벼운 영상 압축기를 쓰는 등의 가속을 더해, 예측 시간을 4.18초에서 31.3ms로 줄였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="744" height="459" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 로봇이 정해진 동작을 하는 동안 월드 모델과 VLA가 차례로 계산하는 일정이다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>실제 로봇으로 컨베이어 위의 공을 집는 시험을 50번씩 했다. 성공률은 WM4VLA가 62%였다. 멈췄다 계산하는 방식은 46%, 단순히 겹쳐 계산하는 방식은 40%, 기존 실시간 방법 RTC는 52%였다. 시뮬레이션 Meta-World에서도 지연이 가장 클 때 평균 성공률이 52.82%로 RTC의 48.16%보다 높았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="746" height="315" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 3:</b> 실제 컨베이어 집기 50번의 성공률과 걸린 시간이다.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>월드 모델과 VLA를 함께 올려야 해서 GPU 메모리가 더 든다. 화면 한 장만 보고 예측하므로 스스로 움직이는 물체의 속도를 직접 알기 어렵고, 먼 미래일수록 오차가 쌓인다고 저자들이 밝혔다. 난이도별로 보면 기존 방법보다 낮은 구간도 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2612.12066/index.html">Fully On-Board: Real-Time Multimodal VLA Navigation on Embedded Hardware</a><br>로봇 길 찾기 모델을 통째로 소형 컴퓨터에 올려, 한 번 판단에 261ms가 걸리게 했다.</li>
+<li><a href="../2612.13120/index.html">vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics</a><br>AMD 내장 GPU에서 로봇 모델 11개를 빠르게 돌리는 실행 엔진을 만들었다.</li>
+<li><a href="../2612.23092/index.html">BitVLA on an Edge FPGA: Ternary Vision-Language-Action Inference End to End</a><br>가중치가 세 값뿐인 로봇 모델을 300달러짜리 소형 칩 보드에서 처음부터 끝까지 돌렸다.</li>
+<li><a href="../2612.23995/index.html">STAR: Stratified Invariance and Action Refinement Empower Tiny Policies to Rival Billion-Parameter VLAs</a><br>파라미터 59만개짜리 작은 로봇 모델이 수십억 개짜리 모델만큼 화면 변화에 버티게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

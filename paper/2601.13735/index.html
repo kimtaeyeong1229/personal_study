@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reasoning or Fluency? Dissecting Probabilistic Confidence in Best-of-N Selection | personal_study</title>
+<meta name="description" content="모델의 확신 점수는 추론이 옳은지보다 글이 매끄러운지를 주로 본다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Reasoning or Fluency? Dissecting Probabilistic Confidence in Best-of-N Selection</h1>
+    <p class="one">모델의 확신 점수는 추론이 옳은지보다 글이 매끄러운지를 주로 본다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hojin Kim et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2601.13735;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>같은 문제의 풀이를 여러 개 뽑아 가장 좋은 것을 고르는 방법을 Best-of-N이라 한다. 고를 때는 모델이 글자마다 준 확률로 만든 확신 점수를 자주 쓴다. 확신이 높으면 추론도 좋으리라는 가정이 깔려 있다. 그런데 이 점수가 정말 앞뒤 논리를 보는지는 확인되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>연구진은 풀이의 논리적 연결을 일부러 끊고 점수를 다시 매겼다. 한 단계를 채점할 때 앞 단계를 못 보게 가리거나, 문장 순서를 뒤섞거나, 아주 작은 모델에게 채점을 맡기거나, 문장을 다른 말로 바꿔 썼다. 점수가 논리를 본다면 이때 고르는 실력이 크게 떨어져야 한다.</p>
+<p>이어서 새 점수도 제안했다. 원래 점수에서 앞 단계를 가리고 잰 점수를 빼는 것이다. 문장이 매끄러워서 얻은 몫을 덜어 내고, 앞뒤 연결에서 나온 몫만 남기려는 생각이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1397" height="676" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 앞 단계 가리기, 작은 모델로 채점하기, 순서 섞기로 논리 연결을 끊는 방법.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>다섯 시험과 세 모델 계열에서 논리를 끊어도 고르는 정확도는 평균 1%도 떨어지지 않았고, 몇몇 경우에는 오히려 올랐다. 문장을 뒤섞었을 때 Qwen의 평균은 48.66%에서 48.40%로 거의 그대로였다. 저자들은 확신 점수가 논리보다 겉으로 매끄러운 정도를 잰다고 해석했다. 새 점수는 평균 39.11%로 기존 self-certainty의 38.72%보다 조금 높았다고 본문에 적었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="691" height="683" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 논리 연결을 끊어도 고르는 정확도가 거의 변하지 않는 모습.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>새 점수의 개선 폭은 작다. 본문의 설명과 달리 표 4에서는 MATH-500 등 여러 시험에서 새 점수의 정확도가 기존보다 낮게 적혀 있어 조심해서 읽어야 한다. 수학과 과학, 논리 추론 문제만 다뤘고 상식이나 이미지 문제는 시험하지 않았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table4.webp" width="688" height="851" loading="lazy" alt="Table 4"></div>
+    <figcaption><b>Figure 3:</b> 기존 점수(SC)와 새 점수(CC)의 정확도 비교.</figcaption>
+    <div class="src">Table 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2601.07506/index.html">Judging Against the Reference: Uncovering Knowledge-Driven Failures in LLM-Judges on QA Evaluation</a><br>정답지를 바꿔 주면 AI 채점자는 정답지 대신 자기 기억으로 채점한다.</li>
+<li><a href="../2601.13537/index.html">When Wording Steers the Evaluation: Framing Bias in LLM judges</a><br>같은 내용을 긍정문으로 묻느냐 부정문으로 묻느냐에 따라 AI의 판정이 달라진다.</li>
+<li><a href="../2603.03417/index.html">Parallel Test-Time Scaling with Multi-Sequence Verifiers</a><br>여러 풀이를 따로따로가 아니라 한꺼번에 견주어 보며 맞는 답을 고른다.</li>
+<li><a href="../2603.17145/index.html">REAL: Regression-Aware Reinforcement Learning for LLM-as-a-Judge</a><br>채점 모델이 정답에서 얼마나 벗어났는지를 보상으로 줘, 점수가 사람 평가와 더 잘 맞게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

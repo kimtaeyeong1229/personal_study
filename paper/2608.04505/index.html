@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-EXAONE 2.0 Technical Report | personal_study</title>
+<meta name="description" content="K-EXAONE을 깊이와 전문가 수 양쪽으로 키워 750B MoE로 만들고 Apache 2.0으로 공개했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>K-EXAONE 2.0 Technical Report</h1>
+    <p class="one">K-EXAONE을 깊이와 전문가 수 양쪽으로 키워 750B MoE로 만들고 Apache 2.0으로 공개했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Eunbi Choi et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2608.04505;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LG AI연구원은 세계 최고 수준 모델에 다가가려고 K-EXAONE보다 훨씬 큰 모델이 필요했다. 하지만 750B 규모를 처음부터 학습하면 비용이 너무 크다. 이미 학습한 모델을 키워 이어서 학습하는 것이 더 효율적이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>K-EXAONE 2.0은 K-EXAONE을 키워 만들었다(upcycling). 깊이는 sliding window 주의 3층과 global 주의 1층으로 된 4층 블록을 가운데에서 골라 반복해, 블록 12개를 19개로 늘렸다. 앞의 일반 층 2개까지 78층이다. 폭은 전문가를 라우터 행과 함께 복제해 128개에서 256개로 늘렸다. 똑같이 복제하면 두 사본이 늘 같은 그래디언트를 받아 영원히 같아지므로, 작은 무작위 회전을 더해 대칭을 깼다. 전체 750B 중 토큰마다 약 37B를 쓴다.</p>
+<p>학습 중 깊은 층의 일부 전문가에서 활성값이 지나치게 커지자, 마지막 16층의 SwiGLU 값을 7.0으로 잘라 냈다. 확장 직후 안정화 학습을 한 뒤 8T 토큰을 더 학습했고, 언어를 6개에서 10개로 늘렸다. 한 번에 초안 토큰 7개를 만드는 DSpark 모듈로 생성 속도도 높였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="1152" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> K-EXAONE 2.0 구조. 왼쪽은 본체, 오른쪽은 생성 속도를 높이는 MTP와 DSpark 모듈이다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>이전 K-EXAONE과 비교해 SWE-bench Verified는 49.4에서 68.2로, Terminal-Bench 2.1은 30.3에서 43.8로, 긴 문맥 평가 OpenAI-MRCR은 52.3에서 94.4로 올랐다. 자체 안전성 평가 KGC-Safety는 99.8이었다. DSpark는 기존 MTP 초안 방식의 1.27~1.77배 속도 향상을 1.81~2.57배로 높였다. 다만 MMLU-Pro는 83.5로 이전(83.8)과 비슷했고, Qwen3.5(89.8)보다 낮았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table6.webp" width="1401" height="1738" loading="lazy" alt="Table 6"></div>
+    <figcaption><b>Figure 2:</b> 추론 모드 평가 결과. 이전 K-EXAONE, Qwen3.5, GLM-5.1, DeepSeek V4 Pro와 비교했다.</figcaption>
+    <div class="src">Table 6, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>한국어 지식 평가 KMMLU-Pro는 69.1로 Qwen3.5(77.4)와 DeepSeek V4 Pro(80.5)에 뒤졌다. 일부 비교 점수는 각 모델의 공식 보고 값이고, 안전성 평가는 자체 벤치마크다. 저자들은 학습 데이터 때문에 편향되거나 최신 정보와 다른 답이 나올 수 있다고 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.15031/index.html">Attention Residuals</a><br>이전 층 출력을 똑같이 더하던 잔차 연결을 깊이 방향 주의로 바꿔, 1.25배 계산을 쓴 것과 같은 손실을 냈다.</li>
+<li><a href="../2607.20062/index.html">Solar Open 2 Technical Report</a><br>선형 주의를 섞은 250B MoE로 100만 토큰 문맥을 지원하고, 한국어 벤치마크 평균 1위를 기록했다.</li>
+<li><a href="../2608.09119/index.html">Motif 3: Technical Report</a><br>GDA와 MLA를 합친 주의를 쓴 314B MoE를 만들고, 전문 교사 7개를 증류해 에이전트 과제에서 강한 모델을 얻었다.</li>
+<li><a href="../2609.00791/index.html">Instella-MoE Technical Report</a><br>AMD GPU만으로 16B MoE 모델을 처음부터 학습하고 모든 단계를 공개했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

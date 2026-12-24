@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference | personal_study</title>
+<meta name="description" content="BERT를 요즘 기술로 다시 만들어 더 빠르고 긴 글도 읽게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference</h1>
+    <p class="one">BERT를 요즘 기술로 다시 만들어 더 빠르고 긴 글도 읽게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Benjamin Warner,</span> <span class="author">Antoine Chaffin,</span> <span class="author">Benjamin Clavié,</span> <span class="author">Orion Weller,</span> <span class="author">Oskar Hallström,</span> <span class="author">Said Taghadouini,</span> <span class="author">Alexis Gallagher,</span> <span class="author">Raja Biswas</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2412.13663;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>검색이나 분류에는 글을 쓰는 모델이 아니라 읽고 숫자로 바꾸는 인코더 모델이 여전히 많이 쓰인다. 그런데 대표 모델인 BERT는 오래된 설계 그대로다. 대부분 한 번에 512토큰까지만 읽고, 학습 자료도 오래됐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ModernBERT는 그사이 LLM에서 검증된 기술을 인코더에 모아 넣었다. 위치를 회전으로 나타내는 RoPE를 써서 8192토큰까지 읽는다. 층마다 전체를 다 보는 대신, 어떤 층은 가까운 단어만, 어떤 층은 전체를 번갈아 보게 해 계산을 줄였다.</p>
+<p>빈칸 채우기 낭비도 없앴다. 보통은 길이가 다른 문장들을 같은 길이로 맞추려고 의미 없는 토큰을 채운다. ModernBERT는 문장들을 한 줄로 이어 붙여 처리한다(unpadding).</p>
+<p>학습에는 코드가 포함된 영어 자료 2조 토큰을 썼다. 가려진 단어를 맞히는 방식으로 배웠고, 크기는 149M과 395M 두 가지다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>문장 이해 시험 GLUE에서 base 크기는 88.4점으로 DeBERTaV3의 88.1점을 넘었다. 코드 검색(CodeSearchNet)에서는 56.4점으로 GTE-en-MLM의 44.9점보다 높았다. 긴 입력에서는 다음으로 빠른 인코더보다 base가 2.65배, large가 3배 빨랐다. 짧은 입력에서도 DeBERTaV3보다 두 배 빠르다고 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1395" height="707" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 1:</b> 여러 과제의 종합 점수. 검색, 문장 이해, 코드에서 두 크기 모두 비교한다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1389" height="791" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 메모리와 처리 속도. 긴 입력에서 ModernBERT의 차이가 가장 크다.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>영어만 학습해 다른 언어에는 바로 쓸 수 없다. 웹 자료의 편향도 그대로 담겨 있다. large 크기의 GLUE는 90.4점으로 DeBERTaV3의 91.4점에 못 미쳤고, 짧은 고정 길이에서는 BERT와 RoBERTa보다 느리다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2411.08891/index.html">Reliable Decision Making via Calibration Oriented Retrieval Augmented Generation</a><br>찾아온 문서가 정말 옳은 결정으로 이어질지 예측해 문서를 고르고 확신도 알려 준다.</li>
+<li><a href="../2411.15100/index.html">XGrammar: Flexible and Efficient Structured Generation Engine for Large Language Models</a><br>문맥 없이 판정되는 토큰을 미리 걸러 JSON 형식 강제를 거의 공짜로 만든다.</li>
+<li><a href="../2505.14489/index.html">Reasoning Models Better Express Their Confidence</a><br>오래 생각하는 추론 모델은 문제만 잘 푸는 게 아니라 자기 확신도 더 정확히 말한다.</li>
+<li><a href="../2505.15249/index.html">Fooling the LVLM Judges: Visual Biases in LVLM-Based Evaluation</a><br>사진에 글자를 얹거나 밝기만 바꿔도 AI 심사위원의 점수가 올라간다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

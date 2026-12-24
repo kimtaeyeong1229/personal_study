@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YaRN: Efficient Context Window Extension of Large Language Models | personal_study</title>
+<meta name="description" content="위치 신호를 주파수별로 다르게 늘려, 적은 학습으로 긴 글을 읽게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>YaRN: Efficient Context Window Extension of Large Language Models</h1>
+    <p class="one">위치 신호를 주파수별로 다르게 늘려, 적은 학습으로 긴 글을 읽게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Bowen Peng,</span> <span class="author">Jeffrey Quesnelle,</span> <span class="author">Honglu Fan,</span> <span class="author">Enrico Shippole</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2309.00071;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델은 학습할 때 본 길이보다 긴 글을 넣으면 갑자기 엉망이 된다. 많은 모델이 단어의 위치를 벡터의 회전으로 나타내는 RoPE를 쓰는데, 본 적 없는 회전 각도가 나오기 때문이다. 처음부터 긴 글로 다시 학습하기는 비싸다. 위치를 일정하게 줄여 넣는 기존 방법 PI도 추가 학습이 꽤 필요했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>RoPE에는 시계의 초침과 시침처럼 빨리 도는 신호와 천천히 도는 신호가 함께 있다. 빨리 도는 것은 바로 옆 단어를 구분하고, 천천히 도는 것은 먼 위치를 나타낸다. PI처럼 모두 똑같이 늘리면 가까운 단어를 구분하는 정밀함이 망가진다.</p>
+<p>YaRN은 빨리 도는 신호는 그대로 두고, 천천히 도는 신호만 늘리고, 중간은 부드럽게 섞는다. 여기에 attention 점수의 온도를 조절해 긴 글에서도 집중이 흐려지지 않게 한다. 모델 구조는 바꾸지 않는다. Llama 2의 7B와 13B를 64k 길이로 400단계, 128k 길이로는 200단계 더 학습했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1220" height="525" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> PI에서 NTK-aware, NTK-by-parts를 거쳐 YaRN으로 이어지는 방법들의 관계.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>PI보다 학습 토큰은 10배, 학습 단계는 2.5배 적게 들었다고 보고했다. 128k로 늘린 7B 모델은 긴 글 속에 숨긴 숫자를 찾는 passkey 시험에서 99.4%를 맞혔다. 64k 길이의 글로만 학습하고도 128k까지 통했다. 일반 문제 점수는 조금만 떨어졌다. 7B의 MMLU는 43.8에서 41.7이 되었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1220" height="587" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 글 길이별 perplexity와 passkey 정확도. 같은 학습량에서 YaRN이 가장 잘 버틴다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1236" height="394" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 3:</b> Llama 2를 늘린 모델의 길이별 perplexity. 낮을수록 좋다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>16배로 늘린 모델은 64k를 넘어 128k 길이에서는 다시 무너졌다. 늘리는 배수를 미리 충분히 잡아야 한다. 평가는 perplexity와 숫자 찾기가 중심이고, 긴 글을 이해해 푸는 과제는 많이 다루지 않았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2307.08621/index.html">Retentive Network: A Successor to Transformer for Large Language Models</a><br>한 식을 세 가지로 계산해 학습은 병렬로, 실행은 가볍게 만들었다</li>
+<li><a href="../2307.09288/index.html">Llama 2: Open Foundation and Fine-Tuned Chat Models</a><br>공개 대화 모델을 사람 선호로 다듬어 ChatGPT와 겨룰 수준까지 올렸다</li>
+<li><a href="../2312.00752/index.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a><br>무엇을 기억하고 버릴지 입력에 따라 고르는, 길이에 비례하는 모델을 만들었다</li>
+<li><a href="../2312.15166/index.html">SOLAR 10.7B: Scaling Large Language Models with Simple yet Effective Depth Up-Scaling</a><br>작은 모델의 층을 복사해 이어 붙인 뒤 추가 사전학습하는 깊이 확장으로, 10.7B 모델 SOLAR를 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

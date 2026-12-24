@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VLAW: Iterative Co-Improvement of Vision-Language-Action Policy and World Model | personal_study</title>
+<meta name="description" content="로봇이 실제로 해 본 기록으로 가상 세계를 고치고, 그 가상 세계에서 연습해 실력을 키웠다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>VLAW: Iterative Co-Improvement of Vision-Language-Action Policy and World Model</h1>
+    <p class="one">로봇이 실제로 해 본 기록으로 가상 세계를 고치고, 그 가상 세계에서 연습해 실력을 키웠다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yanjiang Guo,</span> <span class="author">Tony Lee,</span> <span class="author">Lucy Xiaoyang Shi,</span> <span class="author">Jianyu Chen,</span> <span class="author">Percy Liang,</span> <span class="author">Chelsea Finn</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.12063;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇 모델은 직접 해 보면서 고치면 좋아지지만, 실제 시도는 사람이 계속 지켜보고 물건을 다시 놓아야 해서 비싸다. 영상으로 결과를 그려 주는 월드 모델에서 연습하면 싸다. 그런데 기존 월드 모델은 성공한 시범만 보고 배워, 실패할 상황도 성공한 것처럼 그리기 쉽다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>VLAW는 둘을 번갈아 키운다. 먼저 로봇이 실제로 과제마다 50번씩 시도해 성공과 실패를 모두 기록한다. 이 기록으로 월드 모델을 고치면 실패도 제대로 그리게 된다. 연습 상대가 더 진짜 같아지는 것이다.</p>
+<p>그다음 고친 월드 모델 안에서 과제마다 500번을 가상으로 시도한다. 이미지 언어 모델이 성공한 것만 골라내고, 실제 성공 기록과 섞어 로봇 모델을 다시 학습시킨다. 이 과정을 두 번 반복했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="546" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> 실제 시도, 월드 모델 고치기, 가상 연습, 로봇 모델 학습으로 이어지는 순서.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>실제 로봇의 다섯 종류 과제에서 바탕 모델 π0.5보다 성공률이 39.2%포인트 올랐다. 이 가운데 가상 기록으로 학습한 몫은 11.6%포인트라고 저자들은 보고했다. 블록 쌓기, 칠판 닦기, 책 펴기, 사탕 뜨기, 원 그리기처럼 접촉이 많은 일이었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig7.webp" width="1401" height="406" loading="lazy" alt="Figure 7"></div>
+    <figcaption><b>Figure 2:</b> 두 번 반복한 뒤 다른 방법과 비교한 성공률.</figcaption>
+    <div class="src">Figure 7, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>다섯 종류의 과제에서만 확인했다. 과제마다 실제로 해 본 기록이 여전히 필요하다. 성공을 가려내는 이미지 언어 모델이 지나치게 후하게 판정하는 경향이 있어, 기준을 0.8로 높여 써야 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.01166/index.html">Latent Reasoning VLA: Latent Thinking and Prediction for Vision-Language-Action Models</a><br>로봇이 글로 쓰던 추론을 학습 중에 조금씩 숨은 벡터로 바꿔, 빠르면서도 잘 움직이게 했다.</li>
+<li><a href="../2602.04208/index.html">SCALE: Self-uncertainty Conditioned Adaptive Looking and Execution for Vision-Language-Action Models</a><br>로봇이 스스로 헷갈린다고 느끼면 더 넓게 보고 다양하게 시도하고, 확신하면 집중하게 했다.</li>
+<li><a href="../2602.15922/index.html">World Action Models are Zero-shot Policies</a><br>영상을 만드는 모델을 로봇의 두뇌로 써서, 배운 적 없는 동작도 바로 시도하게 했다.</li>
+<li><a href="../2604.15483/index.html">π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities</a><br>로봇에게 무엇을 할지뿐 아니라 어떻게 할지까지 알려 주며 가르쳐, 새 일과 새 로봇에도 적응하게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

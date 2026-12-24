@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debate Only When Necessary: Adaptive Multiagent Collaboration for Efficient LLM Reasoning | personal_study</title>
+<meta name="description" content="첫 답의 자신감이 낮을 때만 여러 에이전트 토론을 열어, 계산을 최대 6배 줄이면서 성능을 유지했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Debate Only When Necessary: Adaptive Multiagent Collaboration for Efficient LLM Reasoning</h1>
+    <p class="one">첫 답의 자신감이 낮을 때만 여러 에이전트 토론을 열어, 계산을 최대 6배 줄이면서 성능을 유지했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sugyeong Eo et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2504.05047;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>여러 LLM 에이전트가 서로의 답을 보고 고치는 multiagent debate는 추론 성능을 높이지만, 여러 번 주고받아 계산이 많이 든다. 또 이미 맞은 답도 토론 중에 다른 에이전트의 틀린 답에 끌려 바뀔 수 있다. 모든 질문에 토론이 필요한 것은 아니다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DOWN(Debate Only When Necessary)은 먼저 한 에이전트가 답을 만들고, 그 답의 자신감 점수를 잰다. 점수는 생성한 토큰 확률의 평균이고, 확률을 볼 수 없는 모델은 스스로 말한 자신감을 쓴다. 점수가 기준을 넘으면 토론 없이 그 답을 최종 답으로 쓴다.</p>
+<p>기준보다 낮으면 세 에이전트가 두 라운드 토론을 한다. 이때 에이전트들은 다른 에이전트의 답과 함께 그 자신감 점수도 보고 답을 고친다. 마지막 답은 다수결(DOWN-Vote)이나 판정 모델(DOWN-Judge)로 정한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1397" height="803" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> DOWN 개요. 첫 답의 자신감이 기준을 넘으면 그대로 쓰고, 아니면 자신감 점수를 공유하는 토론을 한다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>MUSR에서 GPT-4o-mini의 DOWN-Vote는 정확도 80.79로 일반 토론(79.04)보다 높았고, 질문당 에이전트 호출은 1.92회로 일반 토론의 6.00회보다 훨씬 적었다. Llama-3.3 70B에서는 82.53을 1.07회 호출로 내, 6회 호출한 토론의 80.35보다 높았다. 저자들은 효율이 최대 6배 좋아졌고, 불필요한 토론에서 생기는 오류 전파도 줄었다고 보고했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1389" height="512" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> MUSR에서 단일 에이전트, 기존 토론, DOWN의 정확도와 평균 에이전트 호출 수 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>영어 토론만 다뤘고, 계산 자원 때문에 GPT-4o 대신 GPT-4o-mini를 썼다고 저자들이 밝혔다. Llama-3.1 8B의 DOWN-Judge(69.87)처럼 일반 토론보다 낮은 경우도 있었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2503.05179/index.html">Sketch-of-Thought: Efficient LLM Reasoning with Adaptive Cognitive-Inspired Sketching</a><br>사람의 메모 방식에서 따온 세 가지 짧은 추론 형식을 문제마다 골라 써, CoT 토큰을 최대 84% 줄였다.</li>
+<li><a href="../2503.16419/index.html">Stop Overthinking: A Survey on Efficient Reasoning for Large Language Models</a><br>추론 모델의 지나치게 긴 생각을 줄이는 연구들을 세 갈래로 정리한 조사 논문이다.</li>
+<li><a href="../2504.09858/index.html">Reasoning Models Can Be Effective Without Thinking</a><br>추론 모델에게 생각을 건너뛰게 해도 같은 토큰 수에서는 더 잘 풀었다.</li>
+<li><a href="../2504.10903/index.html">Efficient Reasoning Models: A Survey</a><br>추론 모델을 효율적으로 만드는 연구를 더 짧게, 더 작게, 더 빠르게 세 방향으로 정리한 서베이다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

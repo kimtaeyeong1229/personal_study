@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same Pre-training Loss, Better Downstream: Implicit Bias Matters for Language Models | personal_study</title>
+<meta name="description" content="pretraining loss가 같아도 평평한 해의 모델이 후속 과제를 더 잘함을 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Same Pre-training Loss, Better Downstream: Implicit Bias Matters for Language Models</h1>
+    <p class="one">pretraining loss가 같아도 평평한 해의 모델이 후속 과제를 더 잘함을 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hong Liu et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2023 Oral</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">ICML 2023 Oral;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델은 흔히 검증 pretraining loss로 평가하지만, 이 값이 후속 과제 성능을 다 설명하는지는 따져 볼 문제였다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>수렴 후 더 학습하기, 모델 키우기, 학습 알고리즘 바꾸기로 loss는 같고 성능은 다른 모델을 만들었다. SGD가 평평한 최소점(주변에서 loss가 덜 변하는 곳)을 선호함도 이론으로 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="552" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>loss로는 설명되지 않는 차이가 평평함(Hessian의 trace로 측정)과 강하게 연관됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../pmlr-v202-hwang23c/index.html">Information-Theoretic State Space Model for Multi-View Reinforcement Learning</a><br>여러 센서의 관측에서 상태를 뽑아 제어하는 방법을 만들었다</li>
+<li><a href="../pmlr-v202-kim23l/index.html">BPipe: Memory-Balanced Pipeline Parallelism for Training Large Language Models</a><br>GPU끼리 activation을 옮겨 pipeline 병렬 학습의 메모리를 고르게 했다</li>
+<li><a href="../pmlr-v202-sander23b/index.html">TAN Without a Burn: Scaling Laws of DP-SGD</a><br>총 잡음량을 기준으로 DP-SGD 설정을 100분의 1 넘는 비용으로 찾았다</li>
+<li><a href="../pmlr-v202-wang23aa/index.html">Data Efficient Neural Scaling Law via Model Reusing</a><br>작은 모델을 재사용해 데이터가 모자랄 때도 scaling law를 되살렸다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

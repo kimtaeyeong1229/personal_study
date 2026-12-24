@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MALT Diffusion: Memory-Augmented Latent Transformers for Any-Length Video Generation | personal_study</title>
+<meta name="description" content="짧은 구간을 차례로 만들며 과거를 압축한 기억 벡터를 이어받아 긴 영상을 생성했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>MALT Diffusion: Memory-Augmented Latent Transformers for Any-Length Video Generation</h1>
+    <p class="one">짧은 구간을 차례로 만들며 과거를 압축한 기억 벡터를 이어받아 긴 영상을 생성했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sihyun Yu et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CVPR 2025 Workshop</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.12632;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>확산 모델은 2~10초 정도의 짧은 영상은 잘 만들지만 몇 분짜리 영상은 어렵다. 긴 영상을 한 번에 만들면 계산이 너무 크고, 짧은 구간을 이어 붙이면 앞 내용을 잊거나 오류가 쌓여 화질이 점점 나빠진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>긴 소설을 쓸 때 앞 장의 줄거리를 짧게 요약해 두고 다음 장을 쓰는 것과 같다. MALT는 긴 영상을 약 2초 구간으로 나누고 한 구간씩 차례로 만든다. 기존 확산 트랜스포머에 순환 주의 층을 더해, 이전 구간들을 작은 기억 벡터로 압축해 넘긴다.</p>
+<p>생성 중 기억에 오류가 섞여도 버티도록, 학습 때 기억 벡터에 일부러 잡음을 더한다. 영상 길이가 늘어도 계산과 메모리가 급격히 늘지 않게 학습 과정도 설계했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="741" height="393" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> MALT 구조. 확산 트랜스포머에 기억 주의 층을 더해 구간마다 순환시킨다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>UCF-101에서 128프레임 영상을 만들 때 FVD(낮을수록 좋음)는 220.4로, PVDM 505.0, HVDM 549.7보다 낮았다. Kinetics-600에서 20프레임을 보고 80프레임을 예측하는 과제에서는 FVD 392로 TECO의 799보다 좋았고, 파라미터는 440M으로 TECO의 1.1B보다 적었다. 기억에 잡음을 넣지 않고 학습하면 PSNR이 15.4에서 14.7로 떨어졌다. 문장으로 영상을 만드는 모델로는 8 fps로 2분 길이까지 생성했다.</p>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 아직 비교적 작은 모델로만 시험했고, 문장 기반 모델은 최대 37프레임의 짧은 영상으로만 학습했다고 밝혔다. 실험한 영상 해상도도 128×128이다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2412.06769/index.html">Training Large Language Models to Reason in a Continuous Latent Space</a><br>생각을 글 대신 내부 벡터로 이어 가게 하니 탐색이 필요한 문제에 강해졌다</li>
+<li><a href="../2502.05171/index.html">Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach</a><br>같은 층 묶음을 원하는 만큼 더 돌려 답을 개선하는 3.5B 모델을 학습했다</li>
+<li><a href="../2502.17416/index.html">Reasoning with Latent Thoughts: On the Power of Looped Transformers</a><br>추론에는 파라미터보다 깊이가 중요하며 층 반복으로 충분하다는 것을 보였다</li>
+<li><a href="../2505.12514/index.html">Reasoning by Superposition: A Theoretical Perspective on Chain of Continuous Thought</a><br>벡터로 생각하면 여러 길을 동시에 탐색할 수 있다는 이유를 수학으로 밝혔다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

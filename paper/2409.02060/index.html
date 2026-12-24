@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OLMoE: Open Mixture-of-Experts Language Models | personal_study</title>
+<meta name="description" content="전문가 혼합 구조로 토큰당 1B만 쓰는 7B 모델을 만들고 데이터, 코드, 로그까지 모두 공개했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>OLMoE: Open Mixture-of-Experts Language Models</h1>
+    <p class="one">전문가 혼합 구조로 토큰당 1B만 쓰는 7B 모델을 만들고 데이터, 코드, 로그까지 모두 공개했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Niklas Muennighoff,</span> <span class="author">Luca Soldaini,</span> <span class="author">Dirk Groeneveld,</span> <span class="author">Kyle Lo,</span> <span class="author">Jacob Morrison,</span> <span class="author">Sewon Min,</span> <span class="author">Weijia Shi,</span> <span class="author">Pete Walsh</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2409.02060;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE(Mixture-of-Experts, 전문가 혼합)는 층마다 작은 신경망(전문가)을 여러 개 두고 토큰마다 일부만 골라 쓰는 구조다. 전체 파라미터는 크지만 계산은 일부만 하므로 같은 비용으로 더 좋은 성능을 낼 수 있다. 그런데 공개된 MoE 모델은 가중치만 풀고 학습 데이터, 코드, 학습법은 거의 알려 주지 않는다. 전문가 개수나 경로 배정 방법처럼 MoE만의 설계 선택도 공개된 근거가 부족하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>OLMoE-1B-7B는 전체 6.9B 파라미터 중 토큰마다 1.3B만 쓴다. 각 층에 작은 전문가 64개를 두고, 라우터(토큰을 어느 전문가에 보낼지 정하는 작은 층)가 토큰마다 8개를 고른다. 전문가 사용이 한쪽으로 쏠리지 않게 하는 부하 균형 손실과, 라우터 값이 너무 커지지 않게 하는 router z-loss를 함께 쓴다. 5T 토큰으로 사전학습한 뒤 SFT와 DPO로 지시를 따르게 만든 것이 OLMoE-1B-7B-Instruct다.</p>
+<p>설계마다 하나의 설정만 바꿔 비교 실험을 했다. 같은 활성 파라미터의 일반 모델과 비교하면, MoE는 약 3배 적은 토큰으로 같은 성능에 도달했고 실제 학습 시간으로는 약 2배 빨랐다. 큰 전문가 8개 중 1개를 쓰는 대신 작은 전문가 32개 중 4개를 쓰자 HellaSwag가 약 10% 좋아졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1218" height="822" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 일반 모델과 MoE의 구조 비교. MoE는 FFN 자리에 여러 전문가를 두고 라우터가 토큰마다 일부를 고른다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>사전학습 후 MMLU 54.1로, 활성 파라미터가 비슷한 DCLM-1B(48.5)보다 높았고 7B 일반 모델 Llama2-7B(46.2)도 넘었다. 다만 Llama3.1-8B(66.9)에는 못 미쳤다. 지시 학습 후 모델은 7개 과제 평균 57.7로 비교한 모델 중 가장 높았고, 파라미터가 2배 넘게 많은 Qwen1.5-3B-14B의 대화 모델(57.3)보다 앞섰다. 분석해 보니 전문가들이 분야와 어휘별로 뚜렷하게 나뉘어 있었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table4.webp" width="1218" height="1171" loading="lazy" alt="Table 4"></div>
+    <figcaption><b>Figure 2:</b> 사전학습 후 성능 비교. 활성 파라미터 1B급 모델 중 OLMoE-1B-7B가 가장 높다.</figcaption>
+    <div class="src">Table 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>토큰당 1B 파라미터만 쓰기 때문에 7배 넘게 많은 파라미터를 쓰는 Llama3.1-8B보다 약하다. Llama 3의 15T 토큰보다 적게 학습했고, 텍스트만 다룬다고 저자들이 밝혔다. 비교 실험은 한 번에 하나만 바꿨기 때문에 다른 설정에서는 결론이 달라질 수 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2407.21783/index.html">The Llama 3 Herd of Models</a><br>단순한 구조에 좋은 데이터와 큰 규모를 더해 GPT-4에 견줄 공개 모델을 냈다</li>
+<li><a href="../2408.03541/index.html">EXAONE 3.0 7.8B Instruction Tuned Language Model</a><br>LG AI연구원이 한국어와 영어를 함께 잘하는 7.8B 지시 학습 모델을 처음으로 공개했다.</li>
+<li><a href="../2409.05816/index.html">Improving Pretraining Data Using Perplexity Correlations</a><br>공개 모델 90개의 손실과 점수 상관을 이용해, 직접 학습하지 않고 좋은 사전학습 데이터를 골랐다.</li>
+<li><a href="../2409.07787/index.html">Stable Language Model Pre-training by Reducing Embedding Variability</a><br>임베딩 값의 흩어진 정도로 학습 안정성을 싸게 재고, 주의 행렬을 둘로 쪼개 깊은 모델을 안정시켰다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

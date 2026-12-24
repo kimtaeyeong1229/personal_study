@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowing When Thinking Is Not Enough: Teaching Small Reasoning Models to Reason Beyond Their Parametric Knowledge | personal_study</title>
+<meta name="description" content="작은 모델이 스스로 모르는 부분을 알아채고, 꼭 필요할 때만 큰 모델에게 물어보게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Knowing When Thinking Is Not Enough: Teaching Small Reasoning Models to Reason Beyond Their Parametric Knowledge</h1>
+    <p class="one">작은 모델이 스스로 모르는 부분을 알아채고, 꼭 필요할 때만 큰 모델에게 물어보게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chanuk Lee,</span> <span class="author">Minki Kang,</span> <span class="author">Sangwoo Park,</span> <span class="author">Woongyeong Yeo,</span> <span class="author">Jinheon Baek,</span> <span class="author">Sung Ju Hwang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.34327;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>작은 추론 모델은 싸지만 큰 모델보다 약하다. 흔한 해결책은 더 오래 생각하게 하는 것이다. 하지만 필요한 지식이 아예 없다면 오래 생각해도 답이 나오지 않는다. 저자들은 언제 생각이 도움이 되고 언제 안 되는지를 먼저 확인했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>실패를 두 종류로 나눴다. 실행 병목은 풀 수 있는데 계산 실수 같은 이유로 틀린 경우다. 다시 검토하면 고칠 수 있다. 지식 병목은 필요한 정보를 모르는 경우다. 이때는 외부 정보를 줘야 풀린다. 풀이 도중에 끼어드는 실험을 해 보니, 스스로 되짚기는 이미 닿을 수 있는 답을 굳힐 뿐 새 답을 열어 주지는 못했다.</p>
+<p>FlyBy는 작은 모델이 먼저 풀다가 막히면 큰 모델에게 질문을 보내게 한다. 얼마나 강한 모델에게 물을지도 고른다. 큰 모델은 원래 문제가 아니라 질문만 본다. 질문 하나로 실패가 성공으로 바뀐 사례로 먼저 가르치고, 이어서 비용을 고려한 강화학습으로 언제, 무엇을, 얼마나 물을지 다듬는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="669" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 작은 모델이 막히는 두 경우와 FlyBy의 대응. 지식이 없을 때만 바깥에 묻는다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>어려운 문제 1,158개에서 여덟 번 시도해 한 번이라도 맞히는 비율을 쟀다. FlyBy-4B는 45.96%로 Qwen3-14B의 41.64%보다 높았고 비용은 2.7배 낮았다. 한 번 시도한 정답률도 16.85%로 Qwen3-8B의 15.31%를 넘었다. FlyBy-8B는 51.81%까지 올랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1401" height="1022" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 어려운 문제 여섯 벤치마크의 성능과 비용.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>평가 문제는 Qwen3-4B의 정답률이 0.25 이하인 것만 골랐으므로 일반 문제의 성능과는 다르다. 외부 모델에 기대기 때문에 접속 가능 여부, 개인정보, 신뢰성 문제가 따른다고 저자들이 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2608.15065/index.html">Funnel of Thoughts: Efficient Test-Time Scaling via Early Voting and Rollout Pruning</a><br>헤매는 말버릇이 반복되는 풀이를 중간에 끊어, 다수결 정답률은 지키고 계산은 크게 줄였다.</li>
+<li><a href="../2609.28682/index.html">Thinking Leakage: A Causal Audit of NoThink Post-Training in Hybrid Reasoning Models</a><br>NoThink 사후학습의 성능 향상 절반 이상이 원래 있던 Think 능력을 끌어온 것임을 보였다.</li>
+<li><a href="../2609.34712/index.html">RSI-Router: Evolving Subtask-Level LLM Routing and Skills for Cost-Efficient Agents</a><br>작업을 하위 단계로 나눠 쉬운 단계는 작은 모델에게 맡기고, 실패에서 배운 요령을 계속 쌓았다.</li>
+<li><a href="../2609.38997/index.html">Settle: Learning When to Stop Reasoning</a><br>답이 더 바뀌지 않는 지점을 배워 추론 모델의 토큰을 40% 줄였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

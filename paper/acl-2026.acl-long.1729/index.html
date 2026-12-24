@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUAL RM: Beyond Rule-based Preference Reward Modeling via Meta-Reward | personal_study</title>
+<meta name="description" content="추론의 옳고 그름 대신 답 품질 변화로 reward model을 평가">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>DUAL RM: Beyond Rule-based Preference Reward Modeling via Meta-Reward</h1>
+    <p class="one">추론의 옳고 그름 대신 답 품질 변화로 reward model을 평가</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">ACL 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>선호 보상 모델은 사람이 단 라벨로 만든 규칙에 주로 기댄다. 보상 검증기를 검증할 또 다른 검증기가 끝없이 필요해져 사람의 주석 비용이 계속 든다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DUAL RM은 생성형과 판별형 보상 모델을 짝짓는다. 생성형은 여러 평가 기준을 세워 답을 거듭 고치고, 판별형은 기준마다 답의 품질이 얼마나 변했는지 잰다. 추론의 정확성 대신 실제 효과를 meta-reward로 삼으며, 기준을 활용한 test-time scaling도 더했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="772" height="828" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>주요 선호 벤치마크에서 좋은 성능을 냈고, 글로만 학습하고도 Omni-RewardBench에서 다른 modality로 잘 옮겨 갔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2026.acl-long.1698/index.html">Reasoning Hijacking: The Fragility of Reasoning Alignment in Large Language Models</a><br>목표는 그대로 두고 판단 기준을 주입해 LLM 추론을 가로채는 공격</li>
+<li><a href="../acl-2026.acl-long.1699/index.html">The Dominance of Text Space: Unveiling the Asymmetric Nature of Cross-Modal Alignment in Large Language Models</a><br>글 공간을 고정축으로 보고 시각 특징만 맞추게 projector를 규제</li>
+<li><a href="../acl-2026.acl-long.1745/index.html">R3: End-to-End Reasoning-based Planning for Multi-step Retrosynthesis via Reinforcement Learning</a><br>탐색 트리 없이 합성 경로 전체를 추론으로 생성하는 R3</li>
+<li><a href="../acl-2026.acl-long.1839/index.html">DARM: Distribution-Aware Reward Modeling by Alleviating Biases from Low Preference-Context Dependency Data</a><br>문맥을 무시하는 reward model을 상호정보 규제로 바로잡는 DARM</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

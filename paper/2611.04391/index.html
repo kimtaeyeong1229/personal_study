@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human-to-Robot Transfer via Bridging Representation and Action Space in VLAs | personal_study</title>
+<meta name="description" content="사람이 손으로 보여 준 시범을, 로봇 시범이 없는 새 과제에도 옮겨 쓸 수 있게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Human-to-Robot Transfer via Bridging Representation and Action Space in VLAs</h1>
+    <p class="one">사람이 손으로 보여 준 시범을, 로봇 시범이 없는 새 과제에도 옮겨 쓸 수 있게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Junhyeong Park,</span> <span class="author">Wook Jung,</span> <span class="author">Taeyoung Kim,</span> <span class="author">Huiwon Jang,</span> <span class="author">Jinwoo Shin</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2027</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.04391;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇 시범은 전용 장비로 하나씩 모아야 하지만 사람 시범은 카메라만 있으면 된다. 그런데 사람 손과 로봇 손은 보이는 모습도 다르고 움직임도 다르다. 두 자료를 그냥 섞어 배우면 오히려 나빠지기도 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>H2RB는 보는 쪽과 움직이는 쪽에 다리를 하나씩 놓는다. 보는 쪽에서는 손목과 다섯 손끝의 위치를 맞히게 해서, 사람 손이든 로봇 손이든 같은 기준으로 이해하게 한다. 모습이 달라도 뼈대는 같다고 가르치는 셈이다.</p>
+<p>움직이는 쪽에서는 사람과 로봇의 동작을 같은 종류의 짧은 코드로 바꾼다. 하지만 코드를 실제 동작으로 풀 때는 사람용과 로봇용 해독기를 따로 쓴다. 한 가지로 억지로 합치면 서로 다른 움직임의 특징이 사라지기 때문이다. 사람과 로봇이 같은 일을 한 짝 자료는 필요 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="826" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> H2RB의 구조. 코드는 함께 쓰고 해독기는 나누며, 손의 모양으로 보는 기준을 맞춘다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>사람만 시범을 보인 물건을 로봇이 다루는 시험에서, 100점 만점에 51.8점을 받았다. 사람과 로봇 자료를 그냥 섞어 배우면 8.0점, 가장 좋은 비교 방법은 27.2점이었다. 여닫기처럼 새로운 기술을 옮기는 시험에서는 62.7점으로, 섞어 배운 비교 방법들의 0.0점과 달랐다. 물건 위치를 바꿔도 45.3점을 유지했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="554" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 사람 시범으로 새 물건을 다루게 한 시험의 점수.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1401" height="447" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 3:</b> 사람 시범으로 새 기술을 옮긴 시험의 점수.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>점수는 단계별 부분 점수를 더한 값이라 성공률과는 다르다. 새 물건 세 가지와 새 기술 두 가지에서 확인했다. 사람 영상에서 손의 움직임을 따로 복원하는 과정도 필요하다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.03815/index.html">AIRoA-0: Long-Horizon, Precise, Cross-Embodiment Manipulation from Handheld Data</a><br>로봇 없이 손에 드는 그리퍼로 모은 16,151시간 시연만으로 양팔 조작 시스템을 학습했다.</li>
+<li><a href="../2611.04166/index.html">Say the Same, Act Differently: Diagnosing and Steering Text-Action Divergence in Reasoning VLAs</a><br>추론형 VLA에서 설명 문장은 그대로 두고 행동만 바꾸는 영상 공격이 가능함을 보였다.</li>
+<li><a href="../2611.06905/index.html">Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement</a><br>여러 과제를 함께 강화학습하면 로봇 범용 정책이 처음 보는 과제에서도 좋아짐을 보였다.</li>
+<li><a href="../2611.08577/index.html">Meituan-Robotics-0: A Vision-Language-Action Foundation Model for Desktop Manipulation</a><br>로봇이 실패한 순간으로 되돌아가 사람이 고쳐 준 데이터를 써서 탁상 작업 정책을 개선했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

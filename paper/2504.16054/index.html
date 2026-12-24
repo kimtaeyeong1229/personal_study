@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>π0.5: a Vision-Language-Action Model with Open-World Generalization | personal_study</title>
+<meta name="description" content="온갖 데이터를 섞어 배워, 처음 가 본 집에서도 부엌과 침실을 치웠다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>π0.5: a Vision-Language-Action Model with Open-World Generalization</h1>
+    <p class="one">온갖 데이터를 섞어 배워, 처음 가 본 집에서도 부엌과 침실을 치웠다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Physical Intelligence,</span> <span class="author">Kevin Black,</span> <span class="author">Noah Brown,</span> <span class="author">James Darpinian,</span> <span class="author">Karan Dhabalia,</span> <span class="author">Danny Driess,</span> <span class="author">Adnan Esmail,</span> <span class="author">Michael Equi</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CoRL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2504.16054;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇 시연은 대부분 학습한 곳과 같은 환경에서 이뤄진다. 처음 가 보는 집에서는 물건도 가구도 배치도 다르다. 모든 집의 데이터를 모을 수는 없으니, 적은 가정 데이터로 새 집까지 통하게 할 방법이 필요했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>π0.5의 생각은 사람처럼 여러 경로로 배우는 것이다. 직접 해 본 경험만이 아니라 남의 경험과 책에서 읽은 지식도 섞는다. 이동 로봇이 실제 집에서 모은 데이터는 약 400시간이다. 여기에 다른 로봇의 데이터, 연구실 데이터, 사람이 말로 안내한 기록, 웹의 그림 질문 답변을 더했다. 첫 학습 단계에서 97.6%는 집안일을 하는 이동 로봇이 아닌 다른 출처에서 왔다.</p>
+<p>움직일 때는 두 단계로 생각한다. &quot;부엌을 치워&quot;라는 말을 들으면 먼저 &quot;접시를 집어&quot;처럼 지금 할 일을 글로 정하고, 그다음 세밀한 동작을 만든다. 처음에는 동작을 토큰으로 바꿔 배우고, 나중에 부드러운 동작을 내는 flow matching 모듈을 붙인다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="752" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> 두 단계 학습. 여러 데이터로 토큰 방식 학습을 한 뒤, 연속 동작을 내는 모듈을 붙인다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>학습에 없던 실제 집 세 곳의 부엌과 침실에서 접시를 싱크대에 넣기, 빨래 담기 같은 일을 해냈다. 한 가지 지시로 10~15분 동안 이어지는 청소도 했다. 학습한 집이 많아질수록 새 집에서도 잘했고, 104곳에서 배우면 시험할 집의 데이터를 직접 넣은 모델과 비슷했다. 모형 집 시험에서는 이전 모델 π0보다 크게 나았고, 데이터 종류를 빼면 성능이 떨어졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig8.webp" width="787" height="666" loading="lazy" alt="Figure 8"></div>
+    <figcaption><b>Figure 2:</b> 학습한 장소 수와 새 집에서의 성능. 초록색은 시험할 집의 데이터를 미리 배운 모델이다.</figcaption>
+    <div class="src">Figure 8, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig12.webp" width="787" height="464" loading="lazy" alt="Figure 12"></div>
+    <figcaption><b>Figure 3:</b> 모형 집에서 π0, π0-FAST+Flow와 비교한 결과다.</figcaption>
+    <div class="src">Figure 12, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>여전히 실수한다. 낯선 서랍 손잡이를 못 열거나, 로봇 팔이 얼룩을 가려 못 보거나, 서랍을 여러 번 여닫기도 한다. 비교적 단순한 지시만 처리하고, 지난 일을 길게 기억하지 못한다고 저자들은 밝혔다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/vla-after-pi0/index.html">π0 이후의 VLA: 낯선 집, 사람 영상, 그리고 경험에서 배우기</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2503.10631/index.html">HybridVLA: Collaborative Diffusion and Autoregression in a Unified Vision-Language-Action Model</a><br>로봇 동작을 만드는 두 방식을 모델 하나에 합치고, 확신이 있을 때만 두 답을 평균 냈다.</li>
+<li><a href="../2503.14734/index.html">GR00T N1: An Open Foundation Model for Generalist Humanoid Robots</a><br>사람 영상과 합성 데이터까지 섞어 휴머노이드용 공개 모델을 만들었다.</li>
+<li><a href="../2505.06111/index.html">UniVLA: Learning to Act Anywhere with Task-centric Latent Actions</a><br>동작 기록이 없는 영상에서도 할 일과 관련된 움직임만 골라 배운다.</li>
+<li><a href="../2505.08787/index.html">UniSkill: Imitating Human Videos via Cross-Embodiment Skill Representations</a><br>사람 영상과 로봇 영상에서 몸의 생김새와 무관한 동작 표현을 배워, 사람 시범을 로봇이 따라 하게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

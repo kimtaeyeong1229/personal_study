@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refusal in Language Models Is Mediated by a Single Direction | personal_study</title>
+<meta name="description" content="챗봇이 위험한 요청을 거절하는 행동이 내부의 한 방향에 달려 있음을 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Refusal in Language Models Is Mediated by a Single Direction</h1>
+    <p class="one">챗봇이 위험한 요청을 거절하는 행동이 내부의 한 방향에 달려 있음을 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Andy Arditi,</span> <span class="author">Oscar Obeso,</span> <span class="author">Aaquib Syed,</span> <span class="author">Daniel Paleka,</span> <span class="author">Nina Panickssery,</span> <span class="author">Wes Gurnee,</span> <span class="author">Neel Nanda</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.11717;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>챗봇은 보통 요청은 들어주고 위험한 요청은 거절하도록 학습된다. 거의 모든 챗봇이 이렇게 행동하지만, 모델 안에서 거절이 어떻게 일어나는지는 잘 몰랐다. 이를 알면 지금의 안전 학습이 얼마나 튼튼한지도 따져 볼 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 위험한 요청과 평범한 요청을 모델에 넣고 내부 값의 평균을 각각 구했다. 두 평균의 차이가 거절의 방향 후보가 된다. 여러 층과 위치에서 후보를 구해 가장 잘 듣는 하나를 골랐다.</p>
+<p>그다음 두 가지 실험을 했다. 내부 값에서 이 방향의 성분을 지우면 거절이 사라지는지, 반대로 평범한 요청에 이 방향을 더하면 거절하는지다. 온도계의 눈금 하나를 올리고 내리는 것처럼 방향 하나만 건드렸다. 이 방향을 쓰지 못하도록 가중치를 고치는 방법도 시험했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>최대 72B인 공개 챗봇 13개에서 모두 이런 방향을 찾았다. 방향을 지우면 위험한 요청을 거절하지 않았고, 더하면 해롭지 않은 요청도 거절했다. 방향을 지워도 다른 능력은 거의 그대로였다. Llama-3 70B의 MMLU는 79.9에서 79.8로만 바뀌었다. 저자들은 지금의 안전 학습이 깨지기 쉽다는 증거로 봤다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1264" height="630" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 거절 방향을 지우기 전과 후에 위험한 요청을 거절하는 비율.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1225" height="428" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 평범한 요청에 거절 방향을 더하면 거절이 크게 늘어난다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>공개 모델만 봤기 때문에 더 큰 모델이나 비공개 모델에도 맞는지는 모른다. 방향을 찾는 방법은 어림 규칙에 기대며 최선이 아닐 수 있다. 사실을 묻는 TruthfulQA 점수는 여러 모델에서 조금 떨어졌다. 이 방향이 뜻으로 무엇을 나타내는지도 밝히지 않았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2404.16014/index.html">Improving Dictionary Learning with Gated Sparse Autoencoders</a><br>특징을 고르는 일과 크기를 재는 일을 나눠 SAE가 값을 작게 재는 문제를 고쳤다.</li>
+<li><a href="../2406.04093/index.html">Scaling and evaluating sparse autoencoders</a><br>SAE를 GPT-4에 쓸 만큼 크게 키우는 학습법과 크기에 따른 법칙을 찾았다.</li>
+<li><a href="../2406.11944/index.html">Transcoders Find Interpretable LLM Feature Circuits</a><br>MLP 층을 읽기 쉬운 층으로 바꿔 끼워 모델의 회로를 특징 단위로 추적했다.</li>
+<li><a href="../2407.14435/index.html">Jumping Ahead: Improving Reconstruction Fidelity with JumpReLU Sparse Autoencoders</a><br>문턱을 넘는 값만 그대로 통과시켜 SAE의 복원 품질을 높였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

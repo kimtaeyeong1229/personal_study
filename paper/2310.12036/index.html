@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A General Theoretical Paradigm to Understand Learning from Human Preferences | personal_study</title>
+<meta name="description" content="DPO가 데이터에 과하게 맞춰지는 이유를 이론으로 밝히고, 이를 막는 IPO를 제안했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>A General Theoretical Paradigm to Understand Learning from Human Preferences</h1>
+    <p class="one">DPO가 데이터에 과하게 맞춰지는 이유를 이론으로 밝히고, 이를 막는 IPO를 제안했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Mohammad Gheshlaghi Azar,</span> <span class="author">Mark Rowland,</span> <span class="author">Bilal Piot,</span> <span class="author">Daniel Guo,</span> <span class="author">Daniele Calandriello,</span> <span class="author">Michal Valko,</span> <span class="author">Rémi Munos</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2310.12036;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사람이 고른 답의 쌍으로 언어 모델을 다듬을 때 RLHF와 DPO를 쓴다. 두 방법 모두 두 답을 비교한 결과를 답마다 하나씩 붙는 점수로 바꿔 생각할 수 있다고 가정한다. 이 가정이 어긋나면 무슨 일이 생기는지는 잘 알려져 있지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 두 방법을 하나로 묶는 일반식(ΨPO)을 세우고 약점을 분석했다. 예를 들어 데이터에서 A가 B를 항상 이겼다고 하자. DPO는 A의 점수가 B보다 무한히 높다고 해석한다. 그래서 원래 모델에서 너무 멀어지지 말라는 규제를 아무리 강하게 걸어도 무시하고 A만 내놓게 된다. 비교 데이터가 적으면 이런 일이 흔하다.</p>
+<p>해결책인 IPO는 비교 결과를 점수로 바꾸는 단계를 없앤다. DPO가 두 답의 확률 차이를 끝없이 벌리려 한다면, IPO는 규제의 세기로 정해진 목표값까지만 벌린다. 목표에 닿으면 더 밀지 않으므로 규제가 제 역할을 한다. 구현도 DPO의 손실 함수를 바꾸는 정도로 간단하다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>선택지가 3개뿐인 작은 예제에서 두 방법을 비교했다. DPO는 규제의 세기와 상관없이 항상 한 선택지만 고르는 쪽으로 굳었다. 한 번도 이기지 못한 선택지의 확률은 0이 됐다. IPO는 규제를 강하게 걸면 원래 모델에 가까운 분포를 유지했다. 실험은 조건마다 10번 반복했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="732" height="792" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 선택지별 확률이 학습 중 변하는 모습. DPO는 규제 세기와 무관하게 하나로 쏠리고, IPO는 강한 규제에서 분포를 유지한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="732" height="792" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 한 선택지가 비교에서 한 번도 이기지 못한 경우. DPO는 그 확률을 0으로 보낸다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>이론과 장난감 수준의 예제로만 확인했고, 실제 언어 모델은 학습하지 않았다. 저자들도 언어 모델 같은 복잡한 설정으로 실험을 넓히는 일이 앞으로 필요하다고 적었다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/preference-learning/index.html">SFT에서 DPO까지: 사람의 선호를 가르치는 법</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2309.00267/index.html">RLAIF vs. RLHF: Scaling Reinforcement Learning from Human Feedback with AI Feedback</a><br>사람 대신 AI가 답의 우열을 매겨도 사람이 매긴 것과 비슷한 성능이 나온다는 것을 보였다.</li>
+<li><a href="../2310.01377/index.html">UltraFeedback: Boosting Language Models with Scaled AI Feedback</a><br>GPT-4의 채점을 100만 건 넘게 모아, 공개 모델도 쓸 수 있는 대규모 선호 데이터를 만들었다.</li>
+<li><a href="../2310.16944/index.html">Zephyr: Direct Distillation of LM Alignment</a><br>사람의 판단 없이 AI가 만든 데이터만으로 7B 모델을 70B급 대화 모델 수준으로 다듬었다.</li>
+<li><a href="../2312.08935/index.html">Math-Shepherd: Verify and Reinforce LLMs Step-by-step without Human Annotations</a><br>풀이의 단계별 채점 데이터를 사람 없이 자동으로 만들어 수학 정답률을 높였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

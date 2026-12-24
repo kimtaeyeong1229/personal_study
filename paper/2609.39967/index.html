@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Limits Recursive Reasoning Models: Optimization, Architecture and Test-Time Scaling | personal_study</title>
+<meta name="description" content="작은 재귀 추론 모델의 성능은 구조보다 훈련법이 좌우한다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>What Limits Recursive Reasoning Models: Optimization, Architecture and Test-Time Scaling</h1>
+    <p class="one">작은 재귀 추론 모델의 성능은 구조보다 훈련법이 좌우한다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuliana Shakhvalieva,</span> <span class="author">Dmitrii Kharchev,</span> <span class="author">Viacheslav Bezrukov,</span> <span class="author">Inessa Fedorova,</span> <span class="author">Dmitry Bocharov,</span> <span class="author">Ivan Oseledets,</span> <span class="author">Valerii Ternovskii</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.39967;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>HRM, TRM 같은 작은 재귀 추론 모델은 Sudoku나 ARC-AGI 같은 퍼즐에서 큰 LLM보다 잘하지만, 무엇이 성능을 만드는지는 논문마다 다른 코드와 설정 때문에 불분명했다. 계층 구조가 꼭 필요한지, 훈련 방법이 더 중요한지도 확인되지 않았다. 이 논문은 이들을 한 코드베이스에서 다시 훈련해 성능을 가르는 요인을 찾는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>HRM, TRM, URM과 저자들의 13.6M 파라미터 모델을 같은 파이프라인에서 여섯 영역(Sudoku, Maze, ARC-AGI-1과 2, Game of Life, 분포 밖 시험이 있는 산술)으로 비교한다. 반복 계산 중 어디까지 기울기를 흘려보낼지(gradient horizon), 배치 크기, 상태 갱신 방식을 하나씩 바꿔 본다.</p>
+<p>찾은 처방은 세 가지다. 기울기는 중간 길이만큼만 거슬러 올라가게 하고, 기울기 누적 대신 실제 배치를 최대 8192까지 키우며, 상태 갱신을 크기 제한, gate, 정규화로 통제한다. 명시적 계층 구조는 없어도 된다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1218" height="594" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> 기울기 범위, 배치 크기, 상태 갱신 통제를 하나씩 바꾼 훈련 처방</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>저자 모델은 산술 분포 밖 시험에서 71.16%로 TRM(36.20%)의 약 두 배였다. 다만 분포 안 산술은 96.34%로 TRM(98.80%)보다 약간 낮다. Sudoku는 98.41% 대 87.40%, Game of Life 분포 밖은 65.80% 대 URM 55.26%였다. ARC-AGI-1 pass@2는 59.50% 대 53.25%, ARC-AGI-2는 11.67% 대 7.50%였다. 미세조정 없이 평가한 범용 LLM은 여러 과제에서 0에 가까웠다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1218" height="531" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 여섯 영역에서 HRM, TRM, URM, 범용 LLM과 저자 모델의 정확도</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>ARC-AGI-2 성능은 여전히 낮다. 저자들은 일부 대표 영역에서만 ablation을 했고, 블록을 키우거나 테스트 계산을 늘리는 효과는 영역마다 달랐으며, 배치와 정규화 설정이 영역별로 다르다고 밝힌다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/latent-reasoning/index.html">글자 없이 생각하기: Pause Token에서 Coconut, HRM, TRM까지</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.24196/index.html">LoopCD: Loop-wise Contrastive Decoding for Improving Reasoning in Looped Language Models</a><br>앞쪽 반복의 예측을 빼서 루프 모델의 추론을 훈련 없이 높인다</li>
+<li><a href="../2609.36636/index.html">What Makes Recurrence Effective in Looped Language Models?</a><br>루프를 더 돌리면 추론은 좋아지고 지식은 나빠진다</li>
+<li><a href="../2609.40316/index.html">Scaling Laws for Looped Mixture of Experts</a><br>MoE 루프 모델의 반복 이득은 포화되며 전문가가 많을수록 커진다</li>
+<li><a href="../2610.02741/index.html">On the Chain-of-Thought Monitorability of Looped Language Models</a><br>루프를 깊게 돌리면 일부 과제에서 CoT 감시가 어려워진다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

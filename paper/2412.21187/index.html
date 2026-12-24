@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do NOT Think That Much for 2+3=? On the Overthinking of o1-Like LLMs | personal_study</title>
+<meta name="description" content="추론 모델이 쉬운 문제에 답을 찾고도 계속 푸는 과잉 생각을 재고 줄였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Do NOT Think That Much for 2+3=? On the Overthinking of o1-Like LLMs</h1>
+    <p class="one">추론 모델이 쉬운 문제에 답을 찾고도 계속 푸는 과잉 생각을 재고 줄였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xingyu Chen,</span> <span class="author">Jiahao Xu,</span> <span class="author">Tian Liang,</span> <span class="author">Zhiwei He,</span> <span class="author">Jianhui Pang,</span> <span class="author">Dian Yu,</span> <span class="author">Linfeng Song,</span> <span class="author">Qiuzhi Liu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2412.21187;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>OpenAI o1 같은 추론 모델은 답하기 전에 길게 생각한다. 그런데 2 더하기 3 같은 질문에도 일반 모델보다 토큰을 평균 1,953% 더 썼다. 한 모델은 이 질문에 풀이를 13번이나 되풀이했다. 이렇게 더 쓴 계산이 정말 도움이 되는지 알 필요가 있었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1330" height="945" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 2 더하기 3을 묻자 QwQ-32B-Preview가 풀이를 13번 쓴 예.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 QwQ-32B-Preview와 DeepSeek-R1의 출력을 풀이 단위로 잘라 분석했다. 첫 풀이에서 이미 정답이 나온 경우가 92%를 넘었고, 두 번째 풀이는 같은 방법으로 검산하는 일이 많았다. 이를 재려고 두 지표를 만들었다. 하나는 첫 정답까지 쓴 토큰이 전체에서 차지하는 비율이고, 다른 하나는 새로운 풀이 방법에 쓴 토큰의 비율이다.</p>
+<p>줄이는 방법은 모델 자신의 답을 이용한다. 한 문제에 답을 10개 뽑고, 그중 짧은 답에서 첫 정답 풀이와 그다음 검산 풀이 하나만 남긴다. 긴 답보다 이 짧은 답을 더 좋아하도록 SimPO라는 선호 학습으로 가르친다. 검산을 하나 남긴 것은 되돌아보는 능력을 잃지 않게 하려는 뜻이다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>QwQ-32B-Preview는 MATH500에서 평균 토큰이 2407.9개에서 1330.7개로 줄었고, 정확도는 93.0%에서 92.8%로 거의 같았다. 첫 정답까지 쓴 토큰의 비율은 52.3%에서 80.0%로 올랐다. GSM8K에서는 772.8개가 416.6개로 줄고 정확도는 94.8%에서 96.0%가 됐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table4.webp" width="1198" height="1070" loading="lazy" alt="Table 4"></div>
+    <figcaption><b>Figure 2:</b> 줄이는 방법별 정확도, 풀이 수, 토큰 수, 효율.</figcaption>
+    <div class="src">Table 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>아주 어려운 AIME24에서는 토큰이 9480.9개에서 5154.5개로 줄면서 정확도도 46.7%에서 43.3%로 떨어졌다. 줄이는 실험은 QwQ 한 모델에서 했고, 문제도 수학과 과학 위주다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/adaptive-thinking/index.html">Adaptive Thinking: 바로 답할지, 얼마나 생각할지 정하는 법</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2412.18547/index.html">Token-Budget-Aware LLM Reasoning</a><br>문제마다 알맞은 토큰 예산을 프롬프트에 적어 추론 길이를 크게 줄였다.</li>
+<li><a href="../2412.20993/index.html">Efficiently Scaling LLM Reasoning with Certaindex</a><br>추론 중간에 답이 더 이상 안 바뀌는지를 재는 지표로 일찍 멈춰, 같은 정확도에 계산을 최대 50% 아꼈다.</li>
+<li><a href="../2502.08235/index.html">The Danger of Overthinking: Examining the Reasoning-Action Dilemma in Agentic Tasks</a><br>추론 모델이 에이전트 작업에서 환경을 확인하지 않고 머릿속으로만 생각하는 과잉 사고를 분석했다.</li>
+<li><a href="../2502.08773/index.html">Universal Model Routing for Efficient LLM Inference</a><br>처음 보는 LLM도 다시 학습하지 않고 바로 쓸 수 있는 라우터를 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generative Recursive Reasoning | personal_study</title>
+<meta name="description" content="재귀 추론 모델에 확률적인 잠재 경로를 넣어 여러 답을 탐색하고 병렬로 샘플링하게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Generative Recursive Reasoning</h1>
+    <p class="one">재귀 추론 모델에 확률적인 잠재 경로를 넣어 여러 답을 탐색하고 병렬로 샘플링하게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Junyeob Baek,</span> <span class="author">Mingyu Jo,</span> <span class="author">Minsu Kim,</span> <span class="author">Mengye Ren,</span> <span class="author">Yoshua Bengio,</span> <span class="author">Sungjin Ahn</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.19376;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>재귀 추론 모델(RRM)은 같은 계산 블록을 여러 번 반복해 내부 상태를 조금씩 고치며 답을 찾는다. HRM과 TRM이 대표적이다. 그런데 이 모델들은 결정적이라서 몇 번을 돌려도 같은 경로를 따라 같은 답 하나에 도달한다. N-Queens처럼 정답이 여러 개인 문제에서는 다른 답을 찾지 못하고, 한 경로가 잘못된 방향으로 빠지면 벗어날 길이 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1223" height="558" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 정답이 두 개인 N-Queens에서 기존 모델은 세 번 실행해도 같은 경로로 모이고, GRAM은 서로 다른 경로로 여러 정답에 도달한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>GRAM은 반복할 때마다 내부 상태에 약간의 무작위 안내 신호를 섞는다. 같은 문제를 세 번 풀면 세 개의 서로 다른 경로가 생기고, 각 경로가 다른 정답에 도달할 수 있다. 이렇게 하면 반복 횟수(깊이)뿐 아니라 동시에 돌리는 경로 수(폭)로도 추론 계산을 늘릴 수 있다.</p>
+<p>학습은 변분 추론(정답을 아는 상태에서 만든 분포와 정답 없이 만든 분포를 가깝게 맞추는 방법)으로 한다. 추론 때는 경로를 여러 개 뽑고 가장 많이 나온 답을 고르는 다수결을 쓴다. 입력을 비워 두면 퍼즐이나 이미지를 새로 만드는 생성 모델로도 쓸 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="633" height="523" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> GRAM의 잠재 상태 한 단계. 하위 상태를 여러 번 다듬은 뒤 무작위 안내 신호와 함께 상위 상태를 갱신한다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Sudoku-Extreme에서 샘플 하나만 쓴 GRAM은 86.6%로 TRM의 83.6%보다 높았고, 경로 20개를 병렬로 뽑자 96.1%가 됐다. ARC-AGI-1에서는 50.3%로 TRM의 44.6%를 넘었다. 8×8 N-Queens 정확도는 99.5%였다. 단순히 무작위성만 넣은 변형은 N-Queens에서 62.1%에 그쳐, 이득이 변분 학습에서 온다고 저자들은 보고했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1225" height="643" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 3:</b> Sudoku-Extreme과 ARC-AGI 성능. 샘플 하나로도 재귀 모델들을 앞서고, 병렬 샘플링으로 더 오른다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 단계마다 감독하는 학습 방식이 순차적이라 일반 Transformer보다 학습 효율이 낮고, 큰 기반 모델로 키우는 데 큰 걸림돌이라고 밝혔다. 실험은 퍼즐과 이진화한 MNIST 같은 작은 과제에 한정됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.10097/index.html">Step-resolved data attribution for looped transformers</a><br>루프 트랜스포머에서 학습 데이터의 영향이 몇 번째 반복에서 나타나는지 나눠 보는 방법을 만들었다.</li>
+<li><a href="../2604.21106/index.html">How Much Is One Recurrence Worth? Iso-Depth Scaling Laws for Looped Language Models</a><br>루프 한 번이 고유 파라미터 몇 개 분량의 가치인지 스케일링 법칙으로 쟀다.</li>
+<li><a href="../2605.26099/index.html">Do Language Models Need Sleep? Offline Recurrence for Improved Online Inference</a><br>문맥 창이 차면 &#x27;잠&#x27;을 자듯 여러 번 되새겨 기억을 가중치에 옮기게 했다.</li>
+<li><a href="../2605.26106/index.html">Looped Diffusion Language Models</a><br>확산 언어 모델의 앞쪽 중간 층 몇 개만 반복해, 학습 계산을 줄이고 추론 성능을 높였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

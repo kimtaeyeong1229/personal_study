@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBGuard: Constructing Hazard-Aware Guardrails for Safe Planning in Embodied Agents | personal_study</title>
+<meta name="description" content="로봇이 하려는 행동이 지금 장면에서 위험한지 미리 알려 주는 작은 감시 모델이다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>EMBGuard: Constructing Hazard-Aware Guardrails for Safe Planning in Embodied Agents</h1>
+    <p class="one">로봇이 하려는 행동이 지금 장면에서 위험한지 미리 알려 주는 작은 감시 모델이다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Dongwook Choi,</span> <span class="author">Taeyoon Kwon,</span> <span class="author">Bogyung Jeong,</span> <span class="author">Minju Kim,</span> <span class="author">Yeonjun Hwang,</span> <span class="author">Hyojun Kim,</span> <span class="author">Byungchul Kim,</span> <span class="author">Young Kyun Jang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2605.30924;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>화분에 물 주기는 안전한 일이지만, 바로 옆에 멀티탭이 있으면 위험하다. 이렇게 위험은 행동 하나가 아니라 행동과 장면이 만나는 데서 생긴다. 범용 시각언어 모델에 물어보면 지나치게 겁을 낸다. Gemini-2.5-Pro는 안전한 상황의 83.3%를 위험하다고 잘못 판단했다. 그러면 로봇은 할 수 있는 일도 못 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="753" height="832" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 같은 행동도 장면에 따라 위험해지는 예와 감시 모델의 역할.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>EMBGuard는 로봇의 두뇌와 따로 두는 감시 모델이다. 장면 사진과 다음에 할 행동을 받아, 위험한지, 어떤 종류의 위험인지, 어떤 물건 때문인지, 왜 그런지를 답한다. 로봇은 이 답을 보고 멀티탭을 먼저 치우는 식으로 계획을 고친다. 크기는 2B와 4B 두 가지다.</p>
+<p>학습에는 직접 만든 EMBHazard 15.1K쌍을 썼다. 같은 장면에서 행동만 다르거나 같은 행동에서 장면만 다른 짝을 넣어, 겉모습이 아니라 조합을 보게 했다. 평가용으로는 실제 장면 329개를 모은 EMBGuardTest를 만들었다. 위험은 화재, 감전, 미끄러짐 등 7가지로 나눈다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>EMBGuardTest에서 위험 종류를 맞힌 비율은 EMBGuard-4B가 68.8%로 GPT-5.1의 42.0%보다 높았고, 사람은 90.9%였다. 위험 물건을 맞힌 비율은 27.1%로 GPT-5.1의 31.9%보다 낮았다. 위험 종류와 물건을 모두 옳게 알려 주면 로봇 모델이 알맞게 대처한 비율이 90.4%, 둘 다 틀리면 28.4%였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="732" height="369" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> EMBGuardTest에서 사람, 범용 모델, EMBGuard를 비교한 점수.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig8.webp" width="738" height="498" loading="lazy" alt="Figure 8"></div>
+    <figcaption><b>Figure 3:</b> 감시 모델의 답이 맞고 틀림에 따라 로봇이 알맞게 대처한 비율.</figcaption>
+    <div class="src">Figure 8, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>카메라에 위험한 물건이 모두 보인다고 가정한다. 글로 적힌 행동만 검사하므로, 팔을 연속으로 움직이는 VLA 모델의 신호에는 바로 쓸 수 없다. 사람과의 차이도 아직 크다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.18495/index.html">Cross-Domain Demo-to-Code via Neurosymbolic Counterfactual Reasoning</a><br>사람 영상을 보고 배운 순서를, 상황이 다른 현장에 맞게 고쳐 로봇 코드로 만든다.</li>
+<li><a href="../2603.22435/index.html">CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation</a><br>로봇을 코드로 움직이는 AI가 사람이 만든 도구 없이 어디까지 하는지 재고 개선한다.</li>
+<li><a href="../2606.19340/index.html">ZeroDex: Zero-Shot Long-Horizon Dexterous Manipulation via Multi-View 3D-Grounded VLM Reasoning</a><br>시범 데이터 없이, 말만 듣고 사람 손 모양 로봇이 도구를 쓰고 여러 단계 일을 한다.</li>
+<li><a href="../2609.19138/index.html">In-Context Robot Learning with VLM Agents</a><br>시범 영상을 문맥으로 보여 주면 다시 학습하지 않고도 로봇 일을 배운다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

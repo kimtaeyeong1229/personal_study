@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re-evaluating Confidence Remasking in Masked Diffusion Language Models | personal_study</title>
+<meta name="description" content="확신도 기반 다시 가리기의 효과가 설정에 크게 좌우됨을 보였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Re-evaluating Confidence Remasking in Masked Diffusion Language Models</h1>
+    <p class="one">확신도 기반 다시 가리기의 효과가 설정에 크게 좌우됨을 보였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Stipe Frkovic,</span> <span class="author">Metod Jazbec,</span> <span class="author">Dan Zhang,</span> <span class="author">Christian A. Naesseth,</span> <span class="author">Ilija Bogunovic,</span> <span class="author">Eric Nalisnick</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.12232;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>마스크 확산 언어 모델은 한번 채운 토큰을 못 고친다. 확신도가 낮은 것을 다시 가리는 학습 없는 방법들이 좋은 초기 결과를 냈다. 이 결과들을 다시 따져 볼 필요가 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>대표 방법인 WINO를 표준 디코딩 설정(짧은 블록)에서 다시 평가하고, 확률적으로 뽑는 디코딩까지 넓혀 봤다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="645" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>확신도로 채우기만 하는 것보다 이득이 거의 없었다. 무작위성에서 생긴 오류는 일부 줄였지만 출력 다양성 붕괴는 더 심해졌다. 저자들은 더 폭넓은 평가 틀이 필요하다고 말한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.07822/index.html">The ACUTE Protocol: Operationalizing Language Model Activations for Better Calibration, Utility, and Trust</a><br>보정과 쓸모를 함께 재는 지표와 활성값 기반 확신도 추정법</li>
+<li><a href="../2606.07950/index.html">The Easy, the Hard, and the Learnable: Confidence and Difficulty-Adaptive Policy Optimization for LLM Reasoning</a><br>배울 만한 문제에 학습을 몰아주는 추론 강화학습 CoDaPO</li>
+<li><a href="../2606.13221/index.html">From Uncertain Judgments to Calibrated Rankings: Conformal Elo Estimation for LLM Evaluation</a><br>LLM 심판으로 만든 Elo 순위에 불확실성 구간을 붙였다</li>
+<li><a href="../2606.20676/index.html">Jury Duty: Calibration and Orientation Failures in MLLM-as-a-Judge Under Cultural Ambiguity</a><br>문화에 따라 사람 평가가 갈릴 때 멀티모달 심판이 치우침을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

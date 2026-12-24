@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling Beyond the GPU Memory Limit for Large Mixture-of-Experts Model Training | personal_study</title>
+<meta name="description" content="expert를 CPU 메모리에 두고 적은 GPU로 큰 MoE를 학습했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Scaling Beyond the GPU Memory Limit for Large Mixture-of-Experts Model Training</h1>
+    <p class="one">expert를 CPU 메모리에 두고 적은 GPU로 큰 MoE를 학습했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yechan Kim et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">ICML 2024;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE는 expert를 늘리려면 GPU를 더 붙여야 한다. expert마다 토큰 수가 달라 느린 GPU를 기다리는 낭비도 생긴다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ES-MoE는 expert 파라미터를 호스트 메모리에 내려놓는다. expert를 차례로 흘려 처리해 GPU-CPU 통신과 GPU 계산을 겹치고, GPU 사이 토큰 부하를 실시간으로 맞춘다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="755" height="442" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>성능 저하 없이 기존 프레임워크보다 확장성이 67배, 처리량이 최대 17.5배 좋았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../pmlr-v202-sander23b/index.html">TAN Without a Burn: Scaling Laws of DP-SGD</a><br>총 잡음량을 기준으로 DP-SGD 설정을 100분의 1 넘는 비용으로 찾았다</li>
+<li><a href="../pmlr-v202-wang23aa/index.html">Data Efficient Neural Scaling Law via Model Reusing</a><br>작은 모델을 재사용해 데이터가 모자랄 때도 scaling law를 되살렸다</li>
+<li><a href="../pmlr-v270-jia25b/index.html">MaIL: Improving Imitation Learning with Selective State Space Models</a><br>Mamba 정책이 적은 시연 데이터에서 Transformer보다 잘 배웠다</li>
+<li><a href="../pmlr-v306-jiang26a/index.html">Hyperparameter Transfer with Mixture-of-Experts Layers</a><br>MoE를 키워도 작은 모델에서 찾은 설정값을 그대로 쓸 수 있게 했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

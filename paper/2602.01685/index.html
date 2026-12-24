@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semantic-aware Wasserstein Policy Regularization for Large Language Model Alignment | personal_study</title>
+<meta name="description" content="RLHF의 KL 규제를 토큰 뜻의 거리를 반영하는 Wasserstein 거리로 바꿔, 정렬 성능을 높였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Semantic-aware Wasserstein Policy Regularization for Large Language Model Alignment</h1>
+    <p class="one">RLHF의 KL 규제를 토큰 뜻의 거리를 반영하는 Wasserstein 거리로 바꿔, 정렬 성능을 높였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Byeonghu Na,</span> <span class="author">Hyungho Na,</span> <span class="author">Yeongmin Kim,</span> <span class="author">Suhyeon Jo,</span> <span class="author">HeeSun Bae,</span> <span class="author">Mina Kang,</span> <span class="author">Il-Chul Moon</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.01685;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>RLHF는 보상을 최대화하면서 원래 모델에서 너무 멀어지지 않도록 KL 발산으로 규제한다. KL과 그 변형인 f-발산은 같은 토큰끼리의 확률만 비교한다. 그래서 기준 모델이 고양이에 높은 확률을 줄 때, 새 모델이 새끼고양이에 확률을 몰든 탁자에 몰든 둘 다 똑같이 멀다고 본다. 뜻이 비슷한 토큰을 고르는 것과 엉뚱한 토큰을 고르는 것을 구분하지 못하는 것이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="905" height="766" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 고양이 사진 예시. KL과 JS는 두 학습 정책을 구분하지 못하지만 Wasserstein 거리는 뜻이 가까운 쪽을 더 가깝다고 본다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Wasserstein 거리는 한 분포를 다른 분포로 옮기는 데 드는 최소 비용이다. 흙더미를 옮기는 일에 비유하면, 가까운 곳으로 옮기면 싸고 먼 곳으로 옮기면 비싸다. 토큰 사이의 비용을 모델 자신의 임베딩 거리로 정하면, 뜻이 비슷한 토큰으로 확률이 옮겨 가는 것은 작은 벌점만 받는다.</p>
+<p>정확한 계산은 무거워서 엔트로피를 더해 부드럽게 만든 Sinkhorn 거리를 쓴다. 이를 쌍대 문제로 바꾸면 최적 쌍대 변수가 보상에서 빼는 벌점이 되어, PPO 같은 표준 강화학습에 그대로 넣을 수 있다. 확률이 큰 상위 토큰만 남기는 절단으로 계산량을 더 줄였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1218" height="521" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 표준 RLHF의 KL 벌점과 WPR의 Wasserstein 벌점 계산 구조 비교.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Gemma-2B의 TL;DR 요약 과제에서, KL로 규제한 PPO 대비 승률은 WPR이 0.608로 다른 발산들보다 높았다. 대화 데이터 HH-RLHF에서는 0.616이었다. 대화 모델의 MT-Bench 점수는 4.272로 KL의 4.000보다 높았다. Gemma-7B와 Qwen1.5-1.8B-Chat에서도 KL보다 높은 승률을 보였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1218" height="444" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 3:</b> TL;DR과 HH-RLHF에서 발산별 승률. Wasserstein이 가장 높다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>토큰 사이 비용을 정하는 방식이 결과에 영향을 주며, 저자들은 같은 모델의 임베딩이 가장 잘 맞았다고 보고했다. 상위 토큰 절단 크기를 키우면 성능은 오르지만 계산 시간이 늘어난다. 승률은 모델이 채점했고 실험 모델은 7B 이하였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2512.03759/index.html">Principled RL for Diffusion LLMs Emerges from a Sequence-Level Perspective</a><br>확산 언어 모델의 강화학습을 토큰 단위가 아닌 문장 전체 단위로 다시 짜서 큰 성능 향상을 얻었다.</li>
+<li><a href="../2512.16649/index.html">JustRL: Scaling a 1.5B LLM with a Simple RL Recipe</a><br>단일 단계, 고정 하이퍼파라미터의 단순한 강화학습만으로 1.5B 추론 모델을 최고 수준으로 올렸다.</li>
+<li><a href="../2602.23116/index.html">Provably Efficient Regularized Online RLHF with Generalized Bilinear Preferences</a><br>KL이 아닌 일반적인 규제를 써도 온라인 RLHF에서 빠른 후회 한계를 얻을 수 있음을 이론으로 보였다.</li>
+<li><a href="../2603.07079/index.html">Entropy-Aware On-Policy Distillation of Language Models</a><br>교사가 망설이는 토큰에서만 forward KL을 더해, 온폴리시 증류가 다양성을 잃지 않게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

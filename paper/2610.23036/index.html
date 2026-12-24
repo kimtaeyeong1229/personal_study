@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Towards Looped Models Done Right, Part I: Topology, Input Injection, Recurrent-State Design | personal_study</title>
+<meta name="description" content="루프는 전체 층보다 가운데 묶음만 돌리는 편이 낫다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Towards Looped Models Done Right, Part I: Topology, Input Injection, Recurrent-State Design</h1>
+    <p class="one">루프는 전체 층보다 가운데 묶음만 돌리는 편이 낫다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Benhao Huang,</span> <span class="author">Chufan Shi,</span> <span class="author">Junlin Chen,</span> <span class="author">Shicheng Wen,</span> <span class="author">Zhengzhong Liu,</span> <span class="author">Eric Xing,</span> <span class="author">Xuezhe Ma</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.23036;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>루프 모델에는 전체 층을 통째로 반복하는 Ouro 방식과, 앞뒤 고유 층 사이의 가운데 묶음만 반복하는 Huginn 방식이 있다. 두 계열은 구조, 입력 재주입, 반복 상태 설계가 한꺼번에 달라서 어떤 선택이 성능을 만드는지 알기 어려웠다. 이 논문은 이 선택들을 하나씩 떼어 비교한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>730M 파라미터 모델을 336B 토큰으로 훈련하며 세 가지를 따로 바꾼다. 첫째는 구조로, 전체 반복(R4(28)) 대 샌드위치(P8R8(12)C8, 앞 8층, 가운데 12층 8회 반복, 뒤 8층)다. 둘째는 매 반복에 입력을 다시 넣는지 여부다. 셋째는 반복 상태를 무작위로 시작하는지, 상태를 둘로 나누는지 같은 설계다.</p>
+<p>마지막으로 8B 총 파라미터, 0.8B 활성의 MoE 모델을 500B 토큰으로 훈련해 Huginn식과 Ouro식을 비교하고, 같은 계산량의 112층 일반 MoE와도 비교한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="909" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> 전체 반복(Ouro)과 샌드위치 반복(Huginn) 구조 비교</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>샌드위치 구조는 전체 반복보다 MATH500이 20.80에서 32.80으로(+12.00), GSM8K가 54.97에서 62.02로 올랐다. 다만 ARC-C는 0.94, HumanEval+는 1.22 낮았고, 같은 깊이의 일반 모델(MATH500 47.60)에는 못 미쳤다. 입력 재주입은 지식 검색과 문맥 이해에 도움이 됐고 수학에는 효과가 작았다. MoE에서도 Huginn식이 10개 중 8개 벤치마크에서 앞섰고 GSM8K는 78.92에서 83.62가 되었다. 112층 일반 MoE보다 상주 파라미터가 75% 적으면서 DROP과 GSM8K에서 앞섰다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1401" height="628" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 구조, 입력 재주입, 상태 설계별 벤치마크 결과</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>MoE 실험은 구조 전체를 비교한 것이라 개별 선택의 효과를 나누지 못했다. 저자들은 더 통제된 ablation이 필요하다고 말한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.06833/index.html">Towards Looped Models Done Right, Part II: Rethinking at Fixed Points</a><br>고정점에 가까운 루프 모델은 끝 상태만으로 훈련과 추론을 줄인다</li>
+<li><a href="../2610.10381/index.html">ResidualQuant: KV Cache Quantization for Looped Transformers with 2-Bit Residuals</a><br>루프마다 쌓이는 KV 캐시를 마지막 루프 값과의 차이만 2비트로 저장해 크게 줄였다.</li>
+<li><a href="../2610.42149/index.html">Latent Reasoning in Continuous Space for Unified Multimodal Models</a><br>통합 멀티모달 모델이 글자 대신 연속 벡터로 생각한 뒤 그림을 그리게 해 생성 품질을 높였다.</li>
+<li><a href="../2611.05234/index.html">ARLoop: Fully-Open Pre-trained Looped Transformers with Attention Residuals</a><br>각 층이 이전 반복의 출력을 골라 보게 해 루프 모델을 키운다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

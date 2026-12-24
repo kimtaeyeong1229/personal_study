@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Improving Vision-Language-Action Models with Data Generation via Residual RL | personal_study</title>
+<meta name="description" content="작은 보조 모델이 로봇의 실수를 고치는 법을 스스로 익히고, 그 기록을 큰 모델에 다시 가르쳤다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Self-Improving Vision-Language-Action Models with Data Generation via Residual RL</h1>
+    <p class="one">작은 보조 모델이 로봇의 실수를 고치는 법을 스스로 익히고, 그 기록을 큰 모델에 다시 가르쳤다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wenli Xiao,</span> <span class="author">Haotian Lin,</span> <span class="author">Andy Peng,</span> <span class="author">Haoru Xue,</span> <span class="author">Tairan He,</span> <span class="author">Yuqi Xie,</span> <span class="author">Fengyuan Hu,</span> <span class="author">Jimmy Wu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2511.00091;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇 모델을 새 일에 맞추려면 사람이 시범을 더 모아야 한다. 비용이 크고, 사람의 시범은 로봇이 실제로 빠지는 실수 상황을 잘 담지 못한다. 큰 모델을 강화학습으로 직접 훈련하는 것도 메모리가 많이 들고 불안정하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>PLD는 세 단계다. 먼저 큰 로봇 모델은 그대로 두고, 그 동작에 작은 수정을 더하는 보조 모델을 과제마다 강화학습으로 훈련한다. 잘하는 선수 옆에서 자세만 살짝 고쳐 주는 코치와 같다.</p>
+<p>다음으로 큰 모델이 먼저 움직이다가 중간에 보조 모델이 넘겨받아 끝내는 기록을 모은다. 그래서 큰 모델이 실제로 처하는 상황과 거기서 회복하는 방법이 함께 담긴다. 마지막으로 이 기록으로 큰 모델을 학습시킨다. 그러면 보조 모델 없이도 잘하게 된다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1220" height="824" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> PLD의 세 단계. 보조 모델 훈련, 섞인 기록 수집, 큰 모델 학습이다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>시뮬레이션 LIBERO에서 OpenVLA의 평균 성공률이 91.8%에서 99.2%로, π0는 93.4%에서 97.2%로 올랐다. SimplerEnv에서는 Octo 모델이 71.8%에서 96.6%가 됐다. 당근 집기는 43.3%에서 93.9%로 가장 크게 올랐다. 실제 Franka와 YAM 로봇 과제에서는 100% 성공했다고 보고했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1104" height="289" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> PLD 기록으로 학습한 뒤 LIBERO 성공률의 변화.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>과제마다 성공 여부를 알려 주는 보상이 필요하다. 실제 로봇에서는 과제마다 성공 판별기를 따로 학습해야 했다. 짧은 과제로 배운 뒤 긴 과제를 바로 시키는 시험에서는 전문가 시범으로 배운 모델보다 낮았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.22201/index.html">ACG: Action Coherence Guidance for Flow-based Vision-Language-Action models</a><br>로봇 동작의 떨림을 줄이기 위해, 일부러 뒤죽박죽인 동작을 만들고 그 반대쪽으로 이끌었다.</li>
+<li><a href="../2510.27607/index.html">Dual-Stream Diffusion for World-Model Augmented Vision-Language-Action Model</a><br>로봇의 다음 동작과 다음 장면을 함께 예측하되, 둘을 따로 된 통로에서 다루게 했다.</li>
+<li><a href="../2511.05275/index.html">TwinVLA: Data-Efficient Bimanual Manipulation with Twin Single-Arm Vision-Language-Action Models</a><br>한 팔 로봇 모델을 두 개 복사해 이어 붙여, 두 팔 자료가 적어도 두 팔 일을 하게 했다.</li>
+<li><a href="../2511.14759/index.html">π*0.6: a VLA That Learns From Experience</a><br>로봇이 직접 일하며 겪은 성공과 실패로 스스로 나아지게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

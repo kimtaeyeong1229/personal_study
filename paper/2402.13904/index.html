@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibrating Large Language Models with Sample Consistency | personal_study</title>
+<meta name="description" content="같은 질문을 여러 번 물어 답이 얼마나 모이는지로 모델의 확신을 잰다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Calibrating Large Language Models with Sample Consistency</h1>
+    <p class="one">같은 질문을 여러 번 물어 답이 얼마나 모이는지로 모델의 확신을 잰다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Qing Lyu,</span> <span class="author">Kumar Shridhar,</span> <span class="author">Chaitanya Malaviya,</span> <span class="author">Li Zhang,</span> <span class="author">Yanai Elazar,</span> <span class="author">Niket Tandon,</span> <span class="author">Marianna Apidianaki,</span> <span class="author">Mrinmaya Sachan</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2402.13904;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모델이 열에 아홉은 맞는다고 말했다면 실제로도 열 번 중 아홉 번은 맞아야 믿을 수 있다. 이렇게 확신과 실제 정답률이 맞는 상태를 calibration이라 한다. 그런데 모델에게 직접 물으면 대개 지나치게 높은 숫자를 말한다. 내부 확률을 보는 방법은 내부를 공개하지 않는 모델에는 쓸 수 없다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>한 학생에게 같은 문제를 여러 번 풀렸는데 매번 답이 다르면 잘 모르는 것이다. 이 논문은 같은 질문에 답을 40개 뽑아 퍼진 정도를 확신 점수로 바꾼다. 재는 방법은 세 가지다. 가장 많은 답의 비율(agreement), 답이 흩어진 정도(entropy), 일등 답과 이등 답의 비율 차이(FSD)다.</p>
+<p>9개 추론 데이터에서 LLaMA, Mistral, Codex, GPT-3.5-turbo, GPT-4를 시험하고, 모델이 스스로 말한 확신이나 내부 확률을 쓰는 방법과 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="678" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 답이 한쪽으로 모인 경우와 흩어진 경우에 세 가지 점수가 어떻게 달라지는지.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>확신과 정답의 차이를 재는 Brier score는 낮을수록 좋다. GPT-4에서 FSD는 .114, 말로 물은 확신은 .154였다. 공개 모델 LLaMA-70B에서도 agreement는 .154로 내부 확률의 .252보다 좋았다. 답을 3~5개만 뽑아도 뚜렷이 나아졌고 15~20개에서 거의 멈췄다. 모델이 크거나 풀이를 함께 쓰면 좋아졌고, 지시를 따르도록 추가 학습한 모델은 나빠졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1391" height="367" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 공개되지 않은 모델에서 세 방법과 비교 방법의 Brier score. 낮을수록 좋다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>모든 경우에 가장 좋은 재는 법은 없었다. 답을 40개씩 뽑으면 비용이 크고, 뽑기의 무작위 정도는 한 가지 설정만 시험했다. 마지막 답이 일치하는지만 보므로 중간 풀이가 맞는지는 알 수 없다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2307.10928/index.html">FLASK: Fine-grained Language Model Evaluation based on Alignment Skill Sets</a><br>답변에 총점 하나를 주는 대신, 12가지 능력으로 나눠 채점한다.</li>
+<li><a href="../2310.08491/index.html">Prometheus: Inducing Fine-grained Evaluation Capability in Language Models</a><br>채점 기준표를 받아 GPT-4처럼 채점하는 공개 모델을 만들었다.</li>
+<li><a href="../2405.01535/index.html">Prometheus 2: An Open Source Language Model Specialized in Evaluating Other Language Models</a><br>점수 매기기와 둘 중 고르기를 모두 하는 공개 심판 모델이다.</li>
+<li><a href="../2406.05761/index.html">The BiGGen Bench: A Principled Benchmark for Fine-grained Evaluation of Language Models with Language Models</a><br>문제마다 채점 기준을 따로 붙여 언어 모델의 9가지 능력을 잰다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

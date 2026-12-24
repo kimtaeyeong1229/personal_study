@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trained on Tokens, Calibrated on Concepts: The Emergence of Semantic Calibration in LLMs | personal_study</title>
+<meta name="description" content="토큰만 맞히도록 배운 LLM이 뜻 단위 확신도도 잘 맞는 이유">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Trained on Tokens, Calibrated on Concepts: The Emergence of Semantic Calibration in LLMs</h1>
+    <p class="one">토큰만 맞히도록 배운 LLM이 뜻 단위 확신도도 잘 맞는 이유</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Preetum Nakkiran,</span> <span class="author">Arwen Bradley,</span> <span class="author">Adam Goliński,</span> <span class="author">Eugene Ndiaye,</span> <span class="author">Michael Kirchhof,</span> <span class="author">Sinead Williamson</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2511.04869;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>기반 LLM은 다음 토큰의 확률이 잘 보정돼 있지만, 답의 의미 수준에서도 확신을 제대로 가늠하는지는 불분명했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>여러 번 뽑은 답을 뜻이 같은 것끼리 묶어 확신도를 재는 방식을 썼다. 다음 토큰 예측의 부산물로 이런 보정이 생기는 원리를 이론으로 세워, 답하기 전에 자기 답의 분포를 쉽게 예측할 수 있으면 보정된다고 예측했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="458" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>기반 LLM은 질의응답에서 놀랄 만큼 잘 보정됐다. 반면 강화학습 지시 조정과 단계적 추론은 이 보정을 깨뜨렸다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.22785/index.html">Self-Calibrated Consistency can Fight Back for Adversarial Robustness in Vision-Language Models</a><br>추론 시점에 의미와 시점 일관성을 맞춰 CLIP의 공격 방어력 향상</li>
+<li><a href="../2510.26441/index.html">A-TPT: Angular Diversity Calibration Properties for Test-Time Prompt Tuning of Vision-Language Models</a><br>글 특징 벡터의 각도를 고르게 벌려 VLM 확신도 보정</li>
+<li><a href="../2511.21140/index.html">How to Correctly Report LLM-as-a-Judge Evaluations</a><br>LLM 심판의 오류를 바로잡아 평가 점수와 신뢰구간을 내는 법</li>
+<li><a href="../2512.01556/index.html">LEC: Linear Expectation Constraints for Selection-Conditioned Risk Control in Selective Prediction and Routing Systems</a><br>받아들인 답의 오류율을 지정한 수준 아래로 보장하는 LEC</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

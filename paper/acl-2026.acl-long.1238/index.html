@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Data-Efficient Path to Multilingual LLMs: Language Expansion via Post-training PARAM𝛥 Integration into Upcycled MoE | personal_study</title>
+<meta name="description" content="언어별 전문가를 둔 MoE와 파라미터 변화량 이식으로 새 언어를 추가">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>A Data-Efficient Path to Multilingual LLMs: Language Expansion via Post-training PARAM𝛥 Integration into Upcycled MoE</h1>
+    <p class="one">언어별 전문가를 둔 MoE와 파라미터 변화량 이식으로 새 언어를 추가</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">ACL 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM에 새 언어를 넣으려면 비싼 추가 사전학습과 정렬이 필요하다. 모델 병합으로 정렬을 건너뛰면 원래 능력을 지키는 일과 새 언어를 익히는 일이 서로 부딪힌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DeltaMoE는 dense 모델을 MoE 구조로 바꿔 언어마다 다른 전문가를 배정한다. 그리고 post-training에서 생긴 파라미터 변화량을 MoE 크기에 맞게 확장해 추가 사전학습한 base 모델에 이식함으로써 복잡한 정렬 단계를 건너뛴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="687" height="752" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>연산량이나 파라미터 수가 비슷한 기준 방법보다 좋았고, 원래 능력을 지키면서 확장한 언어의 성능을 높였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2025.naacl-long.625/index.html">Reward-Guided Tree Search for Inference Time Alignment of Large Language Models</a><br>reward model이 이끄는 트리 탐색으로 추론 시점에 정렬하는 DARWIN</li>
+<li><a href="../acl-2026.acl-long.1136/index.html">PARIF: Pushing the Pareto Frontier of Instruction Following and Reasoning with Curriculum Reinforcement Learning</a><br>2단계 강화학습으로 지시 준수와 추론 능력을 함께 높인 PARIF</li>
+<li><a href="../acl-2026.acl-long.1310/index.html">OASIS: Mitigating Harmful Fine-tuning Attacks on LLMs via Orthogonal and Adaptive Safety Alignment Strategy</a><br>해로운 기울기와 직교하는 섭동으로 미세조정 공격을 막는 OASIS</li>
+<li><a href="../acl-2026.acl-long.158/index.html">OASIS: Online Sample Selection for Continual Instruction Tuning</a><br>지금까지 본 데이터와 비교해 학습 샘플을 고르는 온라인 선택법</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

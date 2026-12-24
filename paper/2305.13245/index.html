@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints | personal_study</title>
+<meta name="description" content="여러 질의 머리가 키와 값을 나눠 쓰게 해, 품질을 거의 지키며 빠르게 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints</h1>
+    <p class="one">여러 질의 머리가 키와 값을 나눠 쓰게 해, 품질을 거의 지키며 빠르게 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Joshua Ainslie,</span> <span class="author">James Lee-Thorp,</span> <span class="author">Michiel de Jong,</span> <span class="author">Yury Zemlyanskiy,</span> <span class="author">Federico Lebrón,</span> <span class="author">Sumit Sanghai</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2305.13245;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델은 글을 쓸 때 앞 단어들의 키와 값(KV 캐시)을 저장해 두고 매번 읽는다. 보통의 multi-head attention(MHA)은 머리마다 키와 값이 따로 있어 읽을 양이 많고 느리다. 모든 머리가 키와 값 한 벌을 함께 쓰는 multi-query attention(MQA)은 빠르지만 품질이 떨어지거나 학습이 불안정할 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Grouped-query attention(GQA)은 중간 길이다. 도서관에서 사람마다 책을 한 권씩 갖는 것이 MHA, 모두가 한 권을 돌려 보는 것이 MQA라면, GQA는 조마다 한 권을 둔다. 질의 머리를 몇 개의 그룹으로 나누고 그룹마다 키와 값 한 벌을 둔다.</p>
+<p>이미 학습된 MHA 모델을 바꾸는 방법도 제안했다. 같은 그룹에 속한 키와 값 머리를 평균 내어 하나로 만들고, 원래 사전학습 계산량의 5%만큼 추가로 학습한다. T5 Large와 XXL 모델로 요약, 번역, 질문 답하기를 실험했고 주로 8개 그룹을 썼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1392" height="566" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> MHA, GQA, MQA의 비교. GQA는 질의 머리 여러 개가 키와 값 한 벌을 나눠 쓴다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>T5 XXL에서 한 표본을 처리하는 시간은 MHA가 1.51초, 8그룹 GQA가 0.28초, MQA가 0.24초였다. 일곱 과제의 점수는 GQA가 MHA와 거의 같았다. 예를 들어 CNN/Daily Mail 요약은 47.1 대 47.2, TriviaQA는 81.6 대 81.9였다. MQA는 각각 46.6과 81.3으로 조금 낮았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1395" height="426" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 처리 시간과 과제별 점수. GQA는 MQA에 가까운 속도와 MHA에 가까운 점수를 보인다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>요약 평가에 쓴 Rouge 점수는 결함이 있는 지표라 절충이 정말 옳은지 확신하기 어렵다고 저자들은 밝혔다. 처음부터 GQA로 학습한 모델과는 비교하지 못했다. 실험도 encoder-decoder 모델에서만 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2305.10429/index.html">DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining</a><br>작은 모델로 데이터를 섞는 비율을 먼저 찾은 뒤 큰 모델 학습에 쓴다</li>
+<li><a href="../2305.13048/index.html">RWKV: Reinventing RNNs for the Transformer Era</a><br>Transformer처럼 학습하고 RNN처럼 가볍게 실행하는 모델을 14B까지 키웠다</li>
+<li><a href="../2305.14342/index.html">Sophia: A Scalable Stochastic Second-order Optimizer for Language Model Pre-training</a><br>가벼운 대각 헤시안 추정과 클리핑을 쓰는 2차 최적화기 Sophia로, 사전학습을 AdamW보다 2배 빠르게 했다.</li>
+<li><a href="../2305.16264/index.html">Scaling Data-Constrained Language Models</a><br>새 글이 모자랄 때는 같은 데이터를 네 번까지 되풀이해도 거의 손해가 없다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

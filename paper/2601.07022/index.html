@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Open Technical Report | personal_study</title>
+<meta name="description" content="합성 데이터 4.5T 토큰과 단계별 커리큘럼으로 한국어에 강한 102B MoE 모델을 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Solar Open Technical Report</h1>
+    <p class="one">합성 데이터 4.5T 토큰과 단계별 커리큘럼으로 한국어에 강한 102B MoE 모델을 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sungrae Park et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2601.07022;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>공개 언어 모델 생태계는 데이터와 모델이 모두 풍부한 영어와 중국어 중심이다. 한국어는 색인된 웹 콘텐츠의 0.8%에 불과하고, FineWeb 2에서 바이트 기준 17위다. 데이터가 적을 뿐 아니라 토크나이저도 한국어를 비효율적으로 잘게 쪼개 같은 글이 더 많은 토큰이 된다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Solar Open은 전체 102.6B 파라미터 중 토큰마다 12B만 쓰는 MoE 모델로, B200 GPU 480개로 20T 토큰을 학습했다. 부족한 한국어와 추론 데이터를 메우려고 분야별 고품질 데이터와 강화학습용 데이터를 4.5T 토큰이나 합성했다.</p>
+<p>데이터는 단계별 커리큘럼으로 배치했다. 품질 분류기, 언어마다 다르게 잡은 교육적 품질 기준, 주제 군집화로 분야가 고르게 들어가게 했다. 초반에는 넓고 다양한 데이터, 후반에는 한국 문화 지식과 어려운 추론 데이터를 강조했다. 강화학습은 SnapPO라는 틀로 했는데, 답 생성, 보상 계산, 학습을 서로 독립된 과정으로 떼어 내 결과를 저장해 두고 쓴다. 그래서 장비를 늘리면 처리량이 그대로 늘고, 분야별 보상을 따로 계산해 합칠 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1374" height="795" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 1:</b> Solar Open 사전학습 단계별 데이터 커리큘럼. 단계가 진행될수록 데이터 구성과 품질 기준이 바뀐다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>한국어 지식 평가 KMMLU에서 73.0으로 gpt-oss-120b(high)의 72.7보다 조금 높았고, 의료 KorMedMCQA는 84.4로 75.8보다 높았다. 한국어 선호도 평가 Ko Arena Hard v2는 79.9로 GLM-4.5-Air의 60.4보다 크게 앞섰다. 영어 AIME 2025는 84.3으로 gpt-oss-120b(medium)의 75.0보다 높았지만 high 설정의 91.7보다는 낮았다. 기본 모델은 23T 토큰으로 학습한 GLM-4.5-Base의 성능에 영어는 10.9T, 한국어는 17.8T 토큰에서 도달했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table5.webp" width="1318" height="751" loading="lazy" alt="Table 5"></div>
+    <figcaption><b>Figure 2:</b> 한국어 벤치마크 비교. 일반 지식, 금융, 법률, 의료, 수학, 지시 따르기, 선호도 항목이다.</figcaption>
+    <div class="src">Table 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>한국어 언어 능력 평가 KoBALT는 44.3으로 gpt-oss-120b(high)의 52.6보다 낮았고, 코드 LiveCodeBench(74.2 대 89.9)와 지시 따르기 IFBench에서도 뒤졌다. Ko-AIME, KBankMMLU, Ko Arena Hard v2는 자체 제작 벤치마크다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2512.24880/index.html">mHC: Manifold-Constrained Hyper-Connections</a><br>층 사이 연결을 넓히면서도 신호가 폭발하지 않게 묶어 큰 모델까지 학습했다.</li>
+<li><a href="../2601.01739/index.html">K-EXAONE Technical Report</a><br>LG AI연구원이 활성 23B인 236B MoE 모델로 6개 언어와 256K 문맥을 지원하는 K-EXAONE을 만들었다.</li>
+<li><a href="../2601.07372/index.html">Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models</a><br>앞 토큰 몇 개로 거대한 표를 바로 조회하는 메모리를 MoE에 더해, 같은 파라미터와 계산량에서 성능을 높였다.</li>
+<li><a href="../2602.05400/index.html">OPUS: Towards Efficient and Principled Data Selection in Large Language Model Pre-training in Every Iteration</a><br>옵티마이저가 실제로 움직일 방향을 기준으로 매 단계 학습 데이터를 골라, 적은 토큰으로 더 높은 성능을 냈다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

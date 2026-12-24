@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation | personal_study</title>
+<meta name="description" content="로봇을 코드로 움직이는 AI가 사람이 만든 도구 없이 어디까지 하는지 재고 개선한다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation</h1>
+    <p class="one">로봇을 코드로 움직이는 AI가 사람이 만든 도구 없이 어디까지 하는지 재고 개선한다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Letian Fu et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.22435;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델이 로봇을 움직이는 코드를 쓰게 하는 연구가 많다. 이때 보통 사람이 미리 만든 편한 함수를 준다. 컵을 잡아라 같은 함수가 있으면 모델은 순서만 정하면 된다. 그래서 성공이 모델의 실력인지, 사람이 만든 함수 덕분인지 구분하기 어렵다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="702" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 위는 모델이 쓴 코드와 사람이 쓴 코드의 성공률 비교, 아래는 CaP-X가 묶은 시험 환경이다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>CaP-X는 이 둘을 나눠 재는 환경과 시험이다. CaP-Bench는 7개 과제에서 12개 모델을 시험하며, 편한 함수부터 물체 분할이나 역기구학 같은 기초 기능까지 주는 도구의 수준을 바꾼다. 코드를 한 번만 쓰는 경우와, 실행 결과를 보고 여러 번 고치는 경우도 비교한다.</p>
+<p>여기서 배운 점을 모아 추가 학습이 필요 없는 CaP-Agent0를 만들었다. 실행 전후 화면의 차이를 글로 바꿔 알려 주고, 자주 쓰는 코드를 모아 도구 상자를 만들며, 여러 풀이를 동시에 생각해 본다. CaP-RL은 코드 쓰는 모델을 강화학습으로 훈련하는 방법이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig7.webp" width="1401" height="943" loading="lazy" alt="Figure 7"></div>
+    <figcaption><b>Figure 2:</b> CaP-Agent0의 구조. 화면 차이를 글로 바꾸고 도구 상자를 쌓는다.</figcaption>
+    <div class="src">Figure 7, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>도구가 기초적일수록 성공률이 떨어졌다. 화면을 그대로 여러 번 보여 주면 오히려 나빠졌고, 차이를 글로 바꿔 주면 좋아졌다. CaP-Agent0는 7개 중 4개 과제에서 사람이 한 번에 쓴 코드와 비슷하거나 더 나았다. CaP-RL로 훈련한 Qwen 2.5 Coder 7B는 정육면체 들기 성공률이 시뮬레이션에서 25%에서 80%로, 실제 로봇에서 24%에서 84%로 올랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="738" height="448" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 3:</b> LIBERO-PRO에서 로봇 전용 모델과 비교한 성공률.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>사람 기준 점수는 저자 7명이 쓴 코드에서 나왔다. 물건 위치나 지시를 바꾼 LIBERO-PRO에서는 절대 성공률이 아직 낮고, 위치를 바꾼 일부 조건에서는 학습된 로봇 모델 π0.5가 더 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.21595/index.html">SPOC: Safety-Aware Planning Under Partial Observability And Physical Constraints</a><br>물건 위치를 모르는 로봇이 안전 규칙까지 지키며 집안일을 하는지 시험한다.</li>
+<li><a href="../2603.18495/index.html">Cross-Domain Demo-to-Code via Neurosymbolic Counterfactual Reasoning</a><br>사람 영상을 보고 배운 순서를, 상황이 다른 현장에 맞게 고쳐 로봇 코드로 만든다.</li>
+<li><a href="../2605.30924/index.html">EMBGuard: Constructing Hazard-Aware Guardrails for Safe Planning in Embodied Agents</a><br>로봇이 하려는 행동이 지금 장면에서 위험한지 미리 알려 주는 작은 감시 모델이다.</li>
+<li><a href="../2606.19340/index.html">ZeroDex: Zero-Shot Long-Horizon Dexterous Manipulation via Multi-View 3D-Grounded VLM Reasoning</a><br>시범 데이터 없이, 말만 듣고 사람 손 모양 로봇이 도구를 쓰고 여러 단계 일을 한다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

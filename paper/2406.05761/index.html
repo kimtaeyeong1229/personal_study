@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The BiGGen Bench: A Principled Benchmark for Fine-grained Evaluation of Language Models with Language Models | personal_study</title>
+<meta name="description" content="문제마다 채점 기준을 따로 붙여 언어 모델의 9가지 능력을 잰다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>The BiGGen Bench: A Principled Benchmark for Fine-grained Evaluation of Language Models with Language Models</h1>
+    <p class="one">문제마다 채점 기준을 따로 붙여 언어 모델의 9가지 능력을 잰다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Seungone Kim et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NAACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.05761;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델이 다른 모델을 채점할 때 기준은 흔히 유용한가, 해롭지 않은가처럼 두루뭉술하다. 수학 풀이와 안전한 거절을 같은 기준으로 재면 사람이 실제로 보는 부분을 놓친다. 많은 시험이 지시 따르기 한 가지에 몰려 있다는 문제도 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>BiGGen Bench는 문제 하나하나에 채점표를 따로 붙인다. 예를 들어 수학 풀이라면 유용한지를 묻는 대신 변수 치환을 논리에 맞게 설명했는지를 묻는다. 지시 따르기, 추론, 계획, 도구 쓰기, 안전, 다국어 등 9가지 능력을 77개 과제, 765개 문제로 나눠 잰다.</p>
+<p>문제와 채점표는 사람이 직접 참여해 만들었다. 언어 모델 103개의 답을 채점 모델 5개가 매기고, 이 점수를 믿을 수 있는지 답변 3236개를 사람이 채점한 결과와 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1389" height="1054" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 두루뭉술한 기준, 분야별 기준, 문제별 기준의 차이.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>문제별 기준을 쓰면 두루뭉술한 기준이나 분야별 기준보다 사람 점수와 더 잘 맞았다. 채점 모델 중 GPT-4-Turbo-2024-04-09는 사람과의 Pearson 상관이 평균 0.623이었다. 상용 모델과 공개 모델의 차이를 효과 크기로 재면 다국어가 0.84로 가장 컸고 안전은 0.36으로 가장 작았다. 답이 길다고 점수가 오르는 경향은 거의 없었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1389" height="550" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> 채점 모델별로 사람 점수와 얼마나 맞는지. 능력마다 나눠 보여 준다.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>정해진 문제를 한 번 푸는 시험이라 실제 대화를 다 보여 주지는 못한다. 답을 뽑을 때의 무작위성과 채점 모델 자체의 편향도 남는다. 채점 모델과 사람의 상관은 높지만 완전하지 않다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2402.13904/index.html">Calibrating Large Language Models with Sample Consistency</a><br>같은 질문을 여러 번 물어 답이 얼마나 모이는지로 모델의 확신을 잰다.</li>
+<li><a href="../2405.01535/index.html">Prometheus 2: An Open Source Language Model Specialized in Evaluating Other Language Models</a><br>점수 매기기와 둘 중 고르기를 모두 하는 공개 심판 모델이다.</li>
+<li><a href="../2408.02442/index.html">Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models</a><br>JSON처럼 형식을 강제하면 LLM의 추론 정답률이 떨어질 수 있다.</li>
+<li><a href="../2410.14872/index.html">How to Evaluate Reward Models for RLHF</a><br>보상 모델 시험 점수가 실제로 좋은 챗봇으로 이어지는지 끝까지 확인했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

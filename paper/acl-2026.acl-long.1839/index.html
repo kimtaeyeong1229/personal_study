@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DARM: Distribution-Aware Reward Modeling by Alleviating Biases from Low Preference-Context Dependency Data | personal_study</title>
+<meta name="description" content="문맥을 무시하는 reward model을 상호정보 규제로 바로잡는 DARM">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>DARM: Distribution-Aware Reward Modeling by Alleviating Biases from Low Preference-Context Dependency Data</h1>
+    <p class="one">문맥을 무시하는 reward model을 상호정보 규제로 바로잡는 DARM</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">ACL 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>답의 좋고 나쁨이 질문과 거의 상관없어 보이는 데이터로 reward model을 학습하면, 모델이 문맥을 무시하게 되어 정확도가 떨어진다. 이 점수는 RLHF의 방향을 직접 좌우한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DARM은 답이 주어졌을 때 문맥과 예측 보상 사이의 conditional mutual information(서로 알려 주는 정보량)을 키우는 regularizer를 학습 목표에 더한다. 보상이 질문에 민감하게 남도록 해 답 자체의 특징에만 기대지 않게 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="702" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>학습 분포 안팎에서 강한 기준 모델보다 정확하고 일관되게 점수를 매겼고, RLHF에서도 더 잘 정렬된 정책을 만들었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2026.acl-long.1729/index.html">DUAL RM: Beyond Rule-based Preference Reward Modeling via Meta-Reward</a><br>추론의 옳고 그름 대신 답 품질 변화로 reward model을 평가</li>
+<li><a href="../acl-2026.acl-long.1745/index.html">R3: End-to-End Reasoning-based Planning for Multi-step Retrosynthesis via Reinforcement Learning</a><br>탐색 트리 없이 합성 경로 전체를 추론으로 생성하는 R3</li>
+<li><a href="../acl-2026.acl-long.1993/index.html">ReActR: Reasoning through Error-Activated Reflection for LLM Post-Training</a><br>틀린 추론에서 반성하는 법을 배우게 하는 ReActR</li>
+<li><a href="../acl-2026.acl-long.505/index.html">Learning from Evolving Training Dynamics: An Entropy-Maximizing Data Curation Strategy for LLM Supervised Post-Training</a><br>모델 실력이 느는 것에 맞춰 학습 샘플을 다시 고르는 EVO-Curate</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

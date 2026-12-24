@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeva: System One Models from First Principles | personal_study</title>
+<meta name="description" content="질문과 선택지를 따로 읽는 구조로, 선택지 순서에 흔들리지 않고 답 없음도 구분하는 결정 모델을 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Jeva: System One Models from First Principles</h1>
+    <p class="one">질문과 선택지를 따로 읽는 구조로, 선택지 순서에 흔들리지 않고 답 없음도 구분하는 결정 모델을 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Qi Li,</span> <span class="author">Xinchao Wang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.18773;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Jev 같은 System One 모델은 글을 생성하지 않고 선택지마다 확률을 한 번에 내는 빠른 결정 모델이다. 공개된 비슷한 모델은 대개 질문과 선택지를 한 줄로 이어 붙여 읽는다. 그러면 선택지 순서만 바꿔도 답이 달라질 수 있고, 맞는 선택지가 아예 없는 경우를 잘 구분하지 못한다. 선택지가 수천 개로 늘면 처리하기 어렵고, 같은 선택지를 매번 다시 읽어야 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Jeva는 이력서 더미를 미리 요약 카드로 만들어 두고, 공고가 들어올 때마다 카드만 훑는 방식에 가깝다. 공유 인코더가 질문과 각 선택지를 따로 읽어 벡터로 만든다. 선택지 벡터는 질문과 상관없으므로 저장해 두고 다시 쓸 수 있다.</p>
+<p>그다음 작은 결정 모듈이 선택지 벡터들을 읽으면서 질문 쪽 상태만 고친다. 선택지를 모으는 계산이 순서와 무관하게 설계돼, 순서를 바꾸면 확률도 자리만 바뀐다. 이 구조 덕분에 옆에 어떤 선택지가 있는지에 따라 선호가 달라지는 것도 표현한다. 맞는 답이 있는지는 별도의 값으로 추정해, 답이 없는 경우와 후보끼리 비슷해 헷갈리는 경우를 나눈다. 바탕 모델은 Qwen3.5-4B다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1392" height="1222" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 위는 모두 이어 붙여 읽는 기존 구조와 Jeva의 비교, 아래는 답 없음, 순서 무관, 선택지 확장, 저장 재사용의 네 성질이다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>선택지 순서를 여러 번 바꾼 600문제에서 답이 바뀐 경우가 한 번도 없었다. 정답이 빠진 문제를 알아내는 AUROC는 98.66%로, 비교한 공개 모델 중 가장 높은 KEV-BF16의 93.61%보다 높았다. 선택지가 2,048개일 때 정확도는 69.88%로 JevK5의 67.47%보다 높았고, 걸린 시간은 12.040초로 JevK5의 28초보다 짧았다. 긴 문서 선택지를 모두 저장해 둔 경우 중간 응답 시간은 2,102.0ms에서 75.1ms로 줄었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1395" height="603" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 네 성질을 다른 모델과 비교한 결과. 답 없음 구분, 순서를 바꿨을 때의 확률 변화, 많은 선택지, 재사용 속도를 보여 준다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>모든 항목에서 앞선 것은 아니다. Typed Decisions 정확도는 78.30%로 InternDecision-4B의 78.70%보다 약간 낮았다. 큰 속도 이득은 선택지가 반복해서 쓰여 저장해 둔 값을 재사용할 수 있을 때 나온다. 논문에 한계를 따로 정리한 부분은 없다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.13092/index.html">When Faster Decisions Do Not Make Better Agents: An Empirical Study of Jev in Agent Workflows</a><br>결정을 빠르고 싸게 만들어도 에이전트의 일이 그만큼 잘 끝나지는 않는다는 것을 4,500번 실행으로 확인했다.</li>
+<li><a href="../2610.17205/index.html">Releasing the Inner Jev: A Simple Recipe for Open Decision Models</a><br>공개 언어 모델에서 보기 글자의 확률만 읽어도 Jev와 비슷했고, 가볍게 학습하면 앞섰다.</li>
+<li><a href="../2610.21244/index.html">System1-Arena: Which Decisions Can Be Left to System 1?</a><br>빠른 결정 모델에 맡겨도 되는 판단과 추론이 필요한 판단을 105개 과제로 갈라 봤다.</li>
+<li><a href="../2610.24929/index.html">What Can&#x27;t Jev Decide? Probing the Limits of One-Pass Decision Models</a><br>한 번에 답하는 판단 모델은 중간 계산을 적어 가며 풀어야 하는 결정을 못 한다는 한계를 짚었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

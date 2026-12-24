@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relaxed Recursive Transformers: Effective Parameter Sharing with Layer-wise LoRA | personal_study</title>
+<meta name="description" content="이미 학습된 모델의 층을 묶어 공유시키고 작은 차이만 덧붙여 크기를 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Relaxed Recursive Transformers: Effective Parameter Sharing with Layer-wise LoRA</h1>
+    <p class="one">이미 학습된 모델의 층을 묶어 공유시키고 작은 차이만 덧붙여 크기를 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sangmin Bae,</span> <span class="author">Adam Fisch,</span> <span class="author">Hrayr Harutyunyan,</span> <span class="author">Ziwei Ji,</span> <span class="author">Seungyeon Kim,</span> <span class="author">Tal Schuster</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.20672;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>큰 언어 모델은 메모리와 계산이 많이 들어 서비스 비용이 크다. 여러 층이 같은 가중치를 나눠 쓰면 크기를 줄일 수 있다. 하지만 최신 언어 모델에서는 성공 사례가 드물었다. 층마다 하는 일이 달라서 하나로 합치면 성능이 떨어지기 때문이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>처음부터 새로 학습하지 않고 이미 학습된 모델을 접는다. 예를 들어 18층 모델을 9층 묶음 하나로 줄이고 두 번 반복한다. 공유할 층의 첫 값은 원래 층 가운데 일부를 띄엄띄엄 골라 오거나(Stepwise), 겹치는 층들을 평균 내어(Average) 정한다. 그 뒤 짧게 추가 학습한다.</p>
+<p>그래도 부족한 부분은 반복 차례마다 다른 작은 보정값 LoRA로 메운다. LoRA는 큰 행렬에 더하는 얇은 행렬로, 파라미터가 적게 든다. 원래 층과 공유 층의 차이를 SVD로 압축해 LoRA의 첫 값으로 삼는다. 이것이 Relaxed Recursive Transformer다. 또 먼저 끝난 요청의 빈자리를 다른 단계의 요청으로 채우는 continuous depth-wise batching도 제안했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="632" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 보통 모델을 K층 묶음의 반복으로 접고, 여기에 층별 LoRA를 붙여 느슨하게 만드는 과정.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Gemma 2B를 접어 만든 1B급 모델은 처음부터 학습한 같은 크기 Gemma 1B보다 few-shot 정확도가 최대 13.5%포인트 높았다. 지식 증류를 더해 600억 토큰으로 추가 학습하자 3조 토큰으로 학습한 원래 Gemma 2B와 비슷한 수준이 되었다. 일찍 끝내기를 함께 쓰면 처리량이 이론상 2~3배 는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1401" height="203" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 모델 크기별 few-shot 정확도. 접은 모델과 LoRA를 붙인 모델이 같은 크기의 작은 모델보다 높다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>처리량 수치는 언제 끝낼지 완벽히 안다고 가정한 이론 계산과 시뮬레이션이며, 실제 서비스에서 잰 값이 아니다. 실험은 Gemma 2B, TinyLlama 1.1B, Pythia 1B 같은 작은 모델에서 했다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/looped-transformer/index.html">Looped Transformer: 같은 층을 여러 번 돌려 깊이를 만드는 법</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2409.15647/index.html">Looped Transformers for Length Generalization</a><br>문제 길이에 맞춰 반복 횟수를 늘리면 배운 것보다 긴 문제도 풀 수 있었다</li>
+<li><a href="../2410.08292/index.html">Can Looped Transformers Learn to Implement Multi-step Gradient Descent for In-context Learning?</a><br>반복 Transformer가 여러 단계 경사하강법을 스스로 배운다는 것을 증명했다</li>
+<li><a href="../2410.21698/index.html">On the Role of Depth and Looping for In-Context Learning with Task Diversity</a><br>다양한 과제의 문맥 내 학습에 필요한 층 수를 밝히고, 루프 트랜스포머가 더 강건함을 증명했다.</li>
+<li><a href="../2412.06769/index.html">Training Large Language Models to Reason in a Continuous Latent Space</a><br>생각을 글 대신 내부 벡터로 이어 가게 하니 탐색이 필요한 문제에 강해졌다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

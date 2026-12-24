@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dual-Stream Diffusion for World-Model Augmented Vision-Language-Action Model | personal_study</title>
+<meta name="description" content="로봇의 다음 동작과 다음 장면을 함께 예측하되, 둘을 따로 된 통로에서 다루게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Dual-Stream Diffusion for World-Model Augmented Vision-Language-Action Model</h1>
+    <p class="one">로봇의 다음 동작과 다음 장면을 함께 예측하되, 둘을 따로 된 통로에서 다루게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">John Won,</span> <span class="author">Kyungmin Lee,</span> <span class="author">Huiwon Jang,</span> <span class="author">Dongyoung Kim,</span> <span class="author">Jinwoo Shin</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.27607;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇 모델이 &quot;이렇게 움직이면 무엇이 보일까&quot;까지 배우면 물리 감각이 좋아진다. 이를 월드 모델이라고 한다. 하지만 동작은 숫자 몇 개이고 장면은 아주 많은 정보다. 성격이 다른 둘을 한 통로에 섞으면 서로 방해하고, 완전히 나누면 도움을 주고받지 못한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="538" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 월드 모델을 붙인 구조들의 비교. 한데 섞기, 나누기, 그리고 두 통로를 잇는 방식이다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DUST는 두 개의 차선을 놓고 중간중간 연결로를 만든 도로와 같다. 동작과 미래 장면은 각자의 통로로 흐르고, 어텐션을 함께 하는 곳에서만 정보를 주고받는다. 이 모델은 잡음에서 결과를 다듬어 가는 확산 방식이다. 학습할 때 동작과 장면에 서로 다른 세기의 잡음을 넣어, 한쪽을 보고 다른 쪽을 맞히는 관계를 양쪽으로 배운다.</p>
+<p>실행할 때는 장면 쪽을 더 여러 번 다듬을 수 있다. 정보가 많은 장면은 시간이 더 걸리고 동작은 적은 횟수로 충분하기 때문이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="677" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> DUST의 구조. 동작 통로와 장면 통로가 어텐션에서 만난다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>사람 모양 로봇 GR-1 시뮬레이션에서 시범 1,000개로 학습했을 때 평균 42.0%였다. 미래 장면을 가볍게 맞히는 FLARE는 36.3%, 바탕 모델 GR00T-N1.5는 30.8%였다. 실제 Franka 로봇에서는 59.9%로 FLARE의 49.5%보다 높았다. 장면을 더 여러 번 다듬으면 RoboCasa 성공률이 50.1%에서 51.8%로 더 올랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="787" height="378" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 3:</b> 실제 Franka 로봇의 일곱 과제 성공률.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>장면을 다듬는 횟수를 늘리면 시간이 더 걸리고, 늘린다고 계속 좋아지지도 않는다. GR-1에서는 32번일 때 47.1%로 가장 높았고 64번에서는 45.0%로 내려갔다. 실제 로봇 실험은 로봇 한 종류의 일곱 과제다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.05681/index.html">Verifier-free Test-Time Sampling for Vision-Language-Action Models</a><br>로봇 모델이 동작을 여러 개 뽑고 스스로 가장 확실한 것을 고르게 했다. 따로 채점 모델은 없다.</li>
+<li><a href="../2510.22201/index.html">ACG: Action Coherence Guidance for Flow-based Vision-Language-Action models</a><br>로봇 동작의 떨림을 줄이기 위해, 일부러 뒤죽박죽인 동작을 만들고 그 반대쪽으로 이끌었다.</li>
+<li><a href="../2511.00091/index.html">Self-Improving Vision-Language-Action Models with Data Generation via Residual RL</a><br>작은 보조 모델이 로봇의 실수를 고치는 법을 스스로 익히고, 그 기록을 큰 모델에 다시 가르쳤다.</li>
+<li><a href="../2511.05275/index.html">TwinVLA: Data-Efficient Bimanual Manipulation with Twin Single-Arm Vision-Language-Action Models</a><br>한 팔 로봇 모델을 두 개 복사해 이어 붙여, 두 팔 자료가 적어도 두 팔 일을 하게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

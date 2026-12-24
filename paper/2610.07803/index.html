@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThinkFuse: Trajectory-Aware Test-Time Fusion for Small Reasoning Models | personal_study</title>
+<meta name="description" content="작은 추론 모델이 흔들리는 순간에만 다른 모델의 풀이를 끼워 넣어 정답률을 높였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>ThinkFuse: Trajectory-Aware Test-Time Fusion for Small Reasoning Models</h1>
+    <p class="one">작은 추론 모델이 흔들리는 순간에만 다른 모델의 풀이를 끼워 넣어 정답률을 높였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Myunghoon Kang,</span> <span class="author">Jungseob Lee,</span> <span class="author">Jaehyung Seo,</span> <span class="author">Heuiseok Lim</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>Findings of EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.07803;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>작은 추론 모델은 풀이가 한번 잘못된 길로 들어서면 잘 빠져나오지 못한다. 추가 학습 없이 두 모델의 풀이를 섞는 방법이 있지만, 언제 섞을지가 문제다. 단어 하나의 확신이 잠깐 낮아졌다고 끼어들면 멀쩡한 풀이를 망칠 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>주식의 하루 등락이 아니라 추세를 보고 판단하는 것과 비슷하다. ThinkFuse는 풀이를 &quot;wait&quot;나 &quot;alternatively&quot; 같은 말로 나뉘는 조각 단위로 본다. 지금 조각의 불확실성이 그동안의 추세보다 뚜렷이 높을 때만 개입한다.</p>
+<p>개입할 때는 주 모델이 쓴 조각과 보조 모델이 쓴 조각을 나란히 놓고, 주 모델이 보기에 앞 내용과 더 자연스럽게 이어지는 쪽을 골라 붙인다. 보조 모델의 조각이 더 어색하면 원래 풀이를 그대로 둔다. 학습은 필요 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1394" height="923" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> ThinkFuse의 흐름. 불확실한 구간에서만 두 모델의 조각을 비교해 더 잘 맞는 쪽을 잇는다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen3-4B에 Ministral을 보조로 붙이자 AIME24 정답률이 53.3에서 73.3으로, 전문 과학 문제 GPQA는 54.0에서 64.6으로 올랐다. 같은 조합에서 매번 섞는 Cool-Fusion은 GPQA가 11.6까지 떨어졌다. 다섯 벤치마크 평균은 ThinkFuse 72.9, AdaFuse 43.7이었다. 같은 모델로 여러 번 풀어 다수결을 하는 방법은 AIME24를 올리지 못했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="684" height="371" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> 융합 방법들의 시간, 계산량, 평균 정답률 비교.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>보조 모델을 함께 띄워야 해서 메모리와 시간이 더 든다. 문제당 걸린 시간은 68.7초로 AdaFuse의 33.9초보다 길었다. 1.2B~4B 크기의 모델이 중심이고, 각 벤치마크에서 뽑은 일부 문제로 평가했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.38997/index.html">Settle: Learning When to Stop Reasoning</a><br>답이 더 바뀌지 않는 지점을 배워 추론 모델의 토큰을 40% 줄였다.</li>
+<li><a href="../2610.02762/index.html">Dynamic LLM Routers are Often Misguided</a><br>상용 LLM 라우터 여섯 개가 두 모델을 무작위로 고르는 방식보다 못함을 보였다.</li>
+<li><a href="../2610.12061/index.html">When Should Agents Think? Adaptive Reasoning via Cross-Turn Estimation</a><br>에이전트가 매 차례 생각할 필요가 없는 순간을 배우게 해 추론 토큰을 줄였다.</li>
+<li><a href="../2610.12242/index.html">TokenRouter: Efficient Serving System for Token-Level LLM Routing</a><br>토큰마다 모델을 바꾸는 라우팅을 빠르게 서빙하는 시스템을 만들어 처리량을 크게 높였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

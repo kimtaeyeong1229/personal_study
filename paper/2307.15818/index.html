@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control | personal_study</title>
+<meta name="description" content="로봇 동작을 글자처럼 다뤄, 웹에서 배운 지식을 로봇 제어로 옮겼다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control</h1>
+    <p class="one">로봇 동작을 글자처럼 다뤄, 웹에서 배운 지식을 로봇 제어로 옮겼다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Anthony Brohan,</span> <span class="author">Noah Brown,</span> <span class="author">Justice Carbajal,</span> <span class="author">Yevgen Chebotar,</span> <span class="author">Xi Chen,</span> <span class="author">Krzysztof Choromanski,</span> <span class="author">Tianli Ding,</span> <span class="author">Danny Driess</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CoRL 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2307.15818;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇 데이터는 모으기 어려워서, 학습에 없던 물건이나 말이 나오면 로봇이 당황한다. 반면 그림과 글을 함께 배운 비전 언어 모델(VLM)은 인터넷에서 배운 상식이 풍부하다. 하지만 VLM은 글을 내놓을 뿐, 팔을 몇 센티미터 움직이라는 명령은 내지 못한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>RT-2의 생각은 단순하다. 로봇 동작도 하나의 언어로 본다. 팔의 이동, 회전, 집게 상태를 구간으로 나눠 &quot;1 128 91 ...&quot; 같은 숫자 글자로 적는다. 그러면 &quot;이 그림에 뭐가 있나&quot;에 답하던 모델이 같은 방식으로 &quot;어떻게 움직일까&quot;에도 답할 수 있다. 저자들은 이런 모델을 vision-language-action 모델(VLA)이라고 불렀다.</p>
+<p>이미 학습된 VLM인 PaLI-X와 PaLM-E를 로봇 데이터로 미세조정했다. 이때 웹 데이터도 계속 섞어서 배웠다. 로봇 데이터만 쓰면 원래 알던 개념을 잊기 때문이다. 가장 큰 모델은 파라미터가 55B개라 로봇에 직접 싣지 못하고, 클라우드에서 계산해 1~3Hz로 제어한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="728" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> RT-2의 개념도. 웹의 질문 답변 데이터와 로봇 동작을 같은 글자 형식으로 함께 학습한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>로봇으로 약 6천 번 시험했다. 처음 보는 물건, 배경, 환경에서 RT-2는 이전 모델 RT-1과 MOO보다 평균 약 2배, 다른 기준보다 약 6배 잘했다. 기호 이해, 추론, 사람 알아보기처럼 로봇 데이터에 없던 능력을 묻는 시험에서는 RT-2-PaLI-X가 평균 60%, RT-1이 17% 성공했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1401" height="484" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 본 작업과 처음 보는 물건, 배경, 환경에서의 성공률 비교다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig6.webp" width="1401" height="587" loading="lazy" alt="Figure 6"></div>
+    <figcaption><b>Figure 3:</b> 로봇 데이터에 없던 능력을 묻는 시험과, 모델 크기와 학습 방식에 따른 차이다.</figcaption>
+    <div class="src">Figure 6, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>새로운 몸동작을 배우는 것은 아니다. 로봇 데이터에 있던 동작을 새로운 상황에 쓸 뿐이다. 큰 모델이라 계산 비용이 크고, 빠른 제어가 필요한 곳에서는 속도가 걸림돌이 된다고 저자들은 밝혔다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/vla-rt2-to-pi0/index.html">RT-2에서 π0까지: 로봇의 행동을 무엇으로 표현할 것인가</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2304.13705/index.html">Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware</a><br>동작을 묶음으로 예측해, 값싼 두 팔 로봇이 10분 시범으로 정밀한 일을 배웠다.</li>
+<li><a href="../2306.03310/index.html">LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning</a><br>로봇이 새 일을 배우며 옛 일을 잊는지 재는 130개 작업 시험대를 만들었다.</li>
+<li><a href="../2308.12952/index.html">BridgeData V2: A Dataset for Robot Learning at Scale</a><br>싼 로봇 팔로 24개 환경에서 6만 개 동작을 모아 공개했다.</li>
+<li><a href="../2310.08864/index.html">Open X-Embodiment: Robotic Learning Datasets and RT-X Models</a><br>로봇 22종의 데이터를 한데 모으니 서로의 경험이 도움이 됐다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

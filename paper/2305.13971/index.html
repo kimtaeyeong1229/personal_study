@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar-Constrained Decoding for Structured NLP Tasks without Finetuning | personal_study</title>
+<meta name="description" content="문법에 맞는 토큰만 고르게 막아, 미세조정 없이도 정해진 형식의 답을 얻는다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Grammar-Constrained Decoding for Structured NLP Tasks without Finetuning</h1>
+    <p class="one">문법에 맞는 토큰만 고르게 막아, 미세조정 없이도 정해진 형식의 답을 얻는다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Saibo Geng,</span> <span class="author">Martin Josifoski,</span> <span class="author">Maxime Peyrard,</span> <span class="author">Robert West</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2305.13971;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM에게 “주어, 관계, 목적어” 형식의 목록이나 문장 구조 나무를 쓰게 하면 형식을 어기거나 없는 항목을 지어내기 쉽다. 프로그램이 이어서 처리해야 하는 답이라면 작은 형식 오류도 문제가 된다. 과제마다 미세조정하려면 데이터와 비용이 든다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>글을 쓸 때 매 순간 쓸 수 있는 다음 토큰만 남기고 나머지는 고르지 못하게 막는다. 규칙은 문법으로 적는다. “[s] 뒤에는 정해진 개체 이름, [r] 뒤에는 정해진 관계 이름만 온다”는 식이다. 자동 완성 목록에 있는 것만 누를 수 있는 키보드를 떠올리면 된다. 모델 자체는 바뀌지 않는다.</p>
+<p>저자들은 이 방법이 특정 과제만이 아니라 구조가 있는 언어 과제에 두루 쓰인다고 보고, 입력마다 달라지는 문법을 더했다. 예를 들어 문장 구조를 분석할 때는 입력 문장의 단어만 순서대로 쓰게 한다. 정보 추출, 개체 구분, 구문 분석 세 과제에 LLaMA와 Vicuna를 예시 몇 개만 주고 시험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="1050" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 문법 제한의 원리. 정보 추출에서 문법에 맞지 않는 토큰은 막고 맞는 길로만 이어 간다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>정보 추출에서 LLaMA-33B의 F1은 제한이 없을 때 17.5, 문법으로 제한하면 36.0이었다. 이 과제용으로 학습된 GenIE는 34.8이었다. 개체 구분의 평균 정확도는 54.1에서 80.3으로 올랐다. 구문 분석에서는 올바른 형식의 비율이 64.2에서 100.0이 됐지만 F1은 42.9에서 54.6으로, 전용 모델의 95 이상에 크게 못 미쳤다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="686" height="791" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 정보 추출 결과. 같은 LLaMA라도 제한을 걸면 F1이 크게 오른다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>형식은 보장하지만 내용이 맞는지는 보장하지 않는다. 문장 구조를 이해해야 하는 과제에는 덜 맞는다. 토큰 선택에 끼어들 수 없는 API 모델에는 쓸 수 없고, 규칙이 수백만 개면 토큰마다 시간이 더 든다(정보 추출에서 69밀리초).</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/jev-decision-models/index.html">Jev와 판단 모델: 글을 쓰지 않고 확률만 답하는 모델</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2303.16634/index.html">G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment</a><br>GPT-4가 채점 절차를 먼저 쓰고 점수를 매기게 해 사람 평가와 더 비슷해졌다.</li>
+<li><a href="../2305.08377/index.html">Text Classification via Large Language Models</a><br>단서 찾기, 추론, 판정 순서로 묻고 비슷한 예시를 골라 글 분류 정확도를 높였다.</li>
+<li><a href="../2305.14975/index.html">Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback</a><br>사람 피드백으로 학습한 모델은 확률보다 말로 답한 확신도가 더 믿을 만했다.</li>
+<li><a href="../2305.17926/index.html">Large Language Models are not Fair Evaluators</a><br>두 답의 순서만 바꿔도 LLM 심판의 판정이 뒤집힘을 보이고 줄이는 법을 냈다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

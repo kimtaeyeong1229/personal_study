@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Causal Analysis of Robot Foundation Models Enables Efficiency Gains | personal_study</title>
+<meta name="description" content="VLA에서 행동 생성을 좌우하는 좁은 층 구간을 찾아 계산량을 33% 줄였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Causal Analysis of Robot Foundation Models Enables Efficiency Gains</h1>
+    <p class="one">VLA에서 행동 생성을 좌우하는 좁은 층 구간을 찾아 계산량을 33% 줄였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Aiden Swann,</span> <span class="author">Mathilde Papillon,</span> <span class="author">Mozes Jacobs,</span> <span class="author">Siddharth Boppana,</span> <span class="author">Tal Haklay,</span> <span class="author">Eric Bigelow,</span> <span class="author">Andrew Lee,</span> <span class="author">Conor Watts</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.20750;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>VLA 모델은 비전-언어 백본과 행동을 만드는 action expert로 이뤄진다. 비전-언어 모델의 내부는 많이 연구됐지만, 그 지각과 의미 표현이 어떻게 행동으로 바뀌는지는 잘 모른다. 저자들은 π0.5, MolmoAct2, MolmoBot 세 모델에서 이 경로를 인과적으로 추적했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>activation patching을 썼다. 두 물체의 좌우 위치만 바꾼 장면처럼 조건 하나만 다른 에피소드 쌍을 만들고, 한쪽의 내부 활성값을 다른 쪽에 복사해 로봇 궤적이 얼마나 옮겨 가는지 잰다. 156개가 넘는 반사실 쌍과 775,000번이 넘는 개입을 썼다.</p>
+<p>어느 층의 백본 표현이 action expert에 영향을 주는지, 그리고 그 정보가 이미지 토큰, 목표 명사 토큰, 뒤쪽 텍스트 위치 중 어디에 담기는지 나눠 봤다. 찾은 구간만 남긴 정책도 학습해 성능을 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1225" height="753" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> activation patching으로 VLA가 지각을 행동으로 바꾸는 경로를 찾는 방법.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>세 모델 모두 인과적으로 중요한 정보가 중간에서 늦은 층의 좁은 cross-attention 구간으로만 action expert에 들어갔다. 저자들은 이를 행동 조건 인터페이스라 불렀다. 앞쪽 층의 목표 명사 표현은 어떤 물체를 고를지를, 뒤쪽 층의 텍스트 표현은 공간 정보를 담았다. MolmoBot에서 36개 연결 중 24층 하나만 읽게 학습해도 전체 모델과 1.3점 이내였다. 이 구간만 남기면 계산량이 11.93에서 7.96 TFLOPs로 33% 줄고, 처리량은 44% 늘었다. 실제 로봇 π0.5에서는 성공한 시도의 중앙 소요 시간이 34.9초에서 26.5초로 줄었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1218" height="648" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 행동 조건 정보는 모델마다 정해진 좁은 층 구간에 몰려 있다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>patching은 두 물체가 모두 보이는 에피소드 시작 시점에서만 했으므로, 잡기 같은 이후 단계의 계산은 놓칠 수 있다. 데이터셋은 13개 물체 쌍과 두 위치로 이뤄졌다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.11248/index.html">SimVLA: Zero-Shot Sim-to-Real VLA Learning for Mobile Manipulation</a><br>실제 시범 없이 시뮬레이션 자료만으로 가르친 이동 로봇이 진짜 부엌에서 일하게 했다.</li>
+<li><a href="../2610.19495/index.html">Robota-Embed: Unified VLA Embeddings for Robot In-Context Learning and Evolution</a><br>로봇의 지난 경험에서 지금 상황에 맞는 장면을 찾아 주는 검색기를 만들었다.</li>
+<li><a href="../2610.21211/index.html">An Agentic Framework for Proactive Robots with Procedural Assistance Memory</a><br>사용자의 습관을 매일 기억해, 부탁하기 전에 알맞은 도움을 주는 로봇을 만들었다.</li>
+<li><a href="../2611.03815/index.html">AIRoA-0: Long-Horizon, Precise, Cross-Embodiment Manipulation from Handheld Data</a><br>로봇 없이 손에 드는 그리퍼로 모은 16,151시간 시연만으로 양팔 조작 시스템을 학습했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

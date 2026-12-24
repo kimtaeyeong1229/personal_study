@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic Large Concept Models: Latent Reasoning in an Adaptive Semantic Space | personal_study</title>
+<meta name="description" content="토큰을 의미 단위 개념으로 묶어, 압축된 공간에서 주로 계산하는 언어 모델을 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Dynamic Large Concept Models: Latent Reasoning in an Adaptive Semantic Space</h1>
+    <p class="one">토큰을 의미 단위 개념으로 묶어, 압축된 공간에서 주로 계산하는 언어 모델을 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xingwei Qu,</span> <span class="author">Shaowen Wang,</span> <span class="author">Zihao Huang,</span> <span class="author">Kai Hua,</span> <span class="author">Fan Yin,</span> <span class="author">Rui-Jie Zhu,</span> <span class="author">Jundong Zhou,</span> <span class="author">Qiyang Min</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2512.24617;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델은 모든 토큰에 같은 양의 계산을 쓴다. 하지만 예측하기 쉬운 토큰과 새 생각이 시작되는 토큰은 필요한 계산이 다르다. 그래서 쉬운 부분에는 계산이 낭비되고, 중요한 전환 부분에는 부족하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>글을 읽을 때 한 글자씩이 아니라 의미 덩어리로 끊어 이해하는 것과 같다. DLCM은 가벼운 인코더가 토큰을 처리한 뒤, 이웃 토큰 표현의 차이를 보고 의미 경계를 스스로 찾아 토큰을 길이가 다른 &#x27;개념&#x27;으로 묶는다.</p>
+<p>큰 트랜스포머는 압축된 개념 시퀀스에서 주된 계산을 하고, 디코더가 교차 주의로 개념을 참고해 다시 토큰을 예측한다. 압축 비율까지 넣은 스케일링 법칙과, 너비와 압축 비율이 달라도 하이퍼파라미터를 옮겨 쓸 수 있는 μP 변형도 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="968" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> DLCM 구조. 인코딩, 경계 찾기, 개념 수준 추론, 토큰 디코딩.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>개념당 평균 4토큰(R=4) 설정에서 추론 계산의 약 3분의 1을 개념 백본으로 옮겼다. 같은 추론 FLOPs에서 12개 제로샷 벤치마크 평균이 41.23%에서 43.92%로 2.69% 올랐다. OpenBookQA는 3.00, PIQA는 2.42 올랐다. 전체 파라미터는 2.3B로 기준 1.3B보다 많지만, 4배 압축된 시퀀스에서 돌아 계산량은 비슷하다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1401" height="900" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 12개 벤치마크에서 DLCM과 기준 모델의 정확도.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>BoolQ는 1.47, RACE는 0.72 떨어졌다. 저자들은 개념 안쪽에서 토큰 단위 세밀함이 줄어, 미묘한 문장 단서가 중요한 과제에 불리하다고 설명했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.25741/index.html">Scaling Latent Reasoning via Looped Language Models</a><br>층을 네 번 반복하는 언어 모델을 7.7조 토큰으로 학습해 큰 모델에 맞섰다</li>
+<li><a href="../2511.07384/index.html">Teaching Pretrained Language Models to Think Deeper with Retrofitted Recurrence</a><br>이미 학습된 언어 모델의 일부 층을 반복 블록으로 바꿔 수학 추론 성능을 높였다.</li>
+<li><a href="../2602.04476/index.html">Vision-aligned Latent Reasoning for Multi-modal Large Language Model</a><br>추론 단계마다 시각 특징에 맞춘 잠재 토큰을 넣어, 긴 추론에서도 이미지 정보를 붙잡게 했다.</li>
+<li><a href="../2602.10097/index.html">Step-resolved data attribution for looped transformers</a><br>루프 트랜스포머에서 학습 데이터의 영향이 몇 번째 반복에서 나타나는지 나눠 보는 방법을 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

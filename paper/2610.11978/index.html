@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specialized Decision Models vs. General-Purpose LLMs: Benchmarking Jev Across Knowledge, Reasoning, and Multilingual Tasks | personal_study</title>
+<meta name="description" content="판단 전용 모델 Jev를 언어 모델 19개와 비교해, 지식은 강하고 여러 단계 계산은 약함을 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Specialized Decision Models vs. General-Purpose LLMs: Benchmarking Jev Across Knowledge, Reasoning, and Multilingual Tasks</h1>
+    <p class="one">판단 전용 모델 Jev를 언어 모델 19개와 비교해, 지식은 강하고 여러 단계 계산은 약함을 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xing Li,</span> <span class="author">Qingcheng Chang,</span> <span class="author">Jinzhong Ning,</span> <span class="author">Changfeng Xu,</span> <span class="author">Shenlong Zhang,</span> <span class="author">Yijia Zhang,</span> <span class="author">Ling Luo,</span> <span class="author">Hongfei Lin</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.11978;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Jev는 글을 쓰지 않고 주어진 선택지 중 하나를 고르는 모델이다. 선택지가 있는 문제라면 비싼 범용 언어 모델 대신 쓸 수 있을지 모른다. 하지만 앞선 연구는 특정 응용만 보거나 비교 모델이 두 개뿐이어서, 어디까지 대신할 수 있는지 알기 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>객관식 시험 13개를 모았다. 지식과 상식 시험 8개, 추론 시험 3개, 여러 언어로 된 시험 2개다. 비교 상대는 언어 모델 19개로, 최신 최상위 모델 6개와 대표 모델, 작은 모델의 세 묶음으로 나눴다.</p>
+<p>최상위 모델과 비교할 때는 여섯 모델 점수의 중앙값을 기준으로 삼았다. 이렇게 하면 어느 한 모델이 유난히 잘하거나 못한 영향을 줄일 수 있다. 시험마다 Jev가 기준보다 몇 점 높거나 낮은지를 보고, 어떤 성격의 문제에서 차이가 벌어지는지 살폈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1394" height="728" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 13개 시험에서 Jev(검은 선)와 세 묶음의 언어 모델 점수를 함께 놓은 그림이다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Jev는 MMLU-Redux와 ARC-Challenge에서 비교한 모든 모델보다 점수가 높았다. TruthfulQA에서도 최상위 모델 중앙값보다 4.5점 높았다. 반면 수학 문장제인 MathQA에서는 중앙값보다 17.7점 낮았고 19개 모델 모두에게 졌다. 다른 시험에서는 Jev보다 13점 이상 낮은 Mistral-7B-v0.3도 MathQA에서는 조금 앞섰다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="692" height="818" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 시험별로 Jev가 최상위 모델 중앙값보다 얼마나 높거나 낮은지 보여 준다. MathQA의 차이가 가장 크다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>대표 모델과 작은 모델의 점수 중 상당수는 다른 곳에서 발표한 값을 가져온 것이다. 169개 비교 쌍 중 104개가 그렇다. 문제를 내는 방식이 서로 달라 대략적인 비교로만 봐야 한다고 저자들이 밝혔다. 수학에 약한 이유를 글로 풀이할 수 없어서라고 본 것은 저자들의 추정이다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.02076/index.html">LLM-as-Jev: LLMs Are Already Jev-Style Decision Models -- When and How to Fine-Tune Them</a><br>평범한 언어 모델도 추가 학습 없이 선택지 확률을 돌려주는 판단 모델로 쓸 수 있음을 보였다.</li>
+<li><a href="../2610.03935/index.html">General Decision Models: Benchmarking and Insights Beyond Jev</a><br>판단 모델 25개 설정을 36개 데이터로 시험해, 잘하는 결정과 못하는 결정을 갈라냈다.</li>
+<li><a href="../2610.13092/index.html">When Faster Decisions Do Not Make Better Agents: An Empirical Study of Jev in Agent Workflows</a><br>결정을 빠르고 싸게 만들어도 에이전트의 일이 그만큼 잘 끝나지는 않는다는 것을 4,500번 실행으로 확인했다.</li>
+<li><a href="../2610.17205/index.html">Releasing the Inner Jev: A Simple Recipe for Open Decision Models</a><br>공개 언어 모델에서 보기 글자의 확률만 읽어도 Jev와 비슷했고, 가볍게 학습하면 앞섰다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

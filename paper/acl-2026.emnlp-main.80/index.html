@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibrated Tree-Structured Speculative Decoding: Mitigating Overconfidence via Path-Level Calibration | personal_study</title>
+<meta name="description" content="초안 모델의 과신을 바로잡아 speculative decoding을 더 빠르게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Calibrated Tree-Structured Speculative Decoding: Mitigating Overconfidence via Path-Level Calibration</h1>
+    <p class="one">초안 모델의 과신을 바로잡아 speculative decoding을 더 빠르게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author"></span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">EMNLP 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>tree 구조의 speculative decoding(작은 모델이 후보를 여럿 내고 큰 모델이 검증)은 초안 모델의 확신도로 가지를 친다. 그런데 초안 모델은 곧 거절될 token에도 높은 확률을 줘 계산이 낭비됐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>CATS-SD는 두 수준에서 확신도를 보정하도록 학습한다. token 단위로는 순위를 큰 모델과 맞추고, 경로 단위로는 tree 전체 경로의 확신도를 지도한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="624" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen2.5-3B-Instruct에서 baseline보다 수락 길이가 최대 11.3%, 확신도와 수락의 상관이 4.0% 좋아졌다. GSM8K의 속도 향상은 2.51배에서 2.71배가 됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2026.emnlp-main.2609/index.html">SCOPE: Stepwise Calibration of Reasoning Confidence with Outcome-Grounded Prefix Evidence</a><br>추론 단계마다 정답에 대한 확신도를 말하도록 학습</li>
+<li><a href="../acl-2026.emnlp-main.2680/index.html">Deconstructing Memorization and Generalization: Dual-Level Calibration of Membership Inference Attacks for Large Vision-Language Models</a><br>보조 모델로 쉬워서 맞힌 것과 외운 것을 갈라 학습 데이터 추론</li>
+<li><a href="../cvf-2025-Chen_Generalized_Zero-Shot_Classification_via_Semantics-Free/index.html">Generalized Zero-Shot Classification via Semantics-Free Inter-Class Feature Generation</a><br>질병 단계의 순서를 이용해 의미 설명 없이 처음 보는 유형을 분류</li>
+<li><a href="../cvf-2025-Lu_Think_Twice_Test-Time_Reasoning_for_Robust_CLIP_Zero-Shot/index.html">Think Twice: Test-Time Reasoning for Robust CLIP Zero-Shot Classification</a><br>CLIP이 물체를 먼저 찾고 다시 분류해 배경에 덜 속게 했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

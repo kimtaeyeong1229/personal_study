@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIRoA-0: Long-Horizon, Precise, Cross-Embodiment Manipulation from Handheld Data | personal_study</title>
+<meta name="description" content="로봇 없이 손에 드는 그리퍼로 모은 16,151시간 시연만으로 양팔 조작 시스템을 학습했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>AIRoA-0: Long-Horizon, Precise, Cross-Embodiment Manipulation from Handheld Data</h1>
+    <p class="one">로봇 없이 손에 드는 그리퍼로 모은 16,151시간 시연만으로 양팔 조작 시스템을 학습했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yueh-Hua Wu,</span> <span class="author">Kei Ota,</span> <span class="author">Hanlong Li,</span> <span class="author">Hayata Yuasa,</span> <span class="author">Jason Wang,</span> <span class="author">Kengo Ikeuchi,</span> <span class="author">Kensuke Chiyoma,</span> <span class="author">Makoto Sugiura</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.03815;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇 원격 조종으로 데이터를 모으면 로봇 대수만큼만 데이터가 늘어난다. 사람이 손에 드는 그리퍼로 시연하면 로봇 없이 어디서나 기록할 수 있어 데이터를 크게 늘릴 수 있다. 하지만 이런 데이터만으로 길고 정밀한 양팔 작업을 처음 가는 장소에서 해낼 수 있는지는 보여지지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 공개 손잡이형 그리퍼 YUBI로 16,151시간의 양팔 시연을 모았다. 작업과 세부 단계 지시문이 붙은 1,065만 개의 구간이다. 어느 단계에서도 로봇 데이터, 원격 조종, 강화학습을 쓰지 않았고 로봇은 시험 때만 등장한다.</p>
+<p>모델 A-0은 π0.5 백본을 바탕으로 손목 카메라 두 대의 영상만 입력으로 쓴다. 과제에 중요한 영상 영역을 고르는 시각 예산 게이트, 지금 몇 번째 단계인지 예측하는 단계 헤드, 행동을 끊김 없이 이어 내는 스트리밍 디코딩을 더했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="1156" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> A-0 개요. 손잡이형 그리퍼 시연만 모으고, 이를 처리와 학습을 거쳐 로봇 정책으로 바꾼다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>학습 데이터를 하나도 기록하지 않은 장소에서 열 가지 양팔 과제를 시험했다. A-0의 평균 성공률은 78%로, 같은 시연으로 사후학습한 다른 VLA 네 개의 14%~27%보다 높았고 모든 과제에서 가장 높았다. 작은 부품 십여 개를 번호 칸에 분류하거나 로봇 청소기의 걸레와 브러시를 바꾸는 긴 작업도 지시문 하나로 해냈다. 같은 그리퍼를 단 Franka, TX-G2, OpenArm, UR 로봇에서 동작했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="1291" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 열 가지 평가 과제의 사후학습 시연 시간과 성공률.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>별도 한계 절은 없다. 과제마다 15회 시도로 평가했고, 과제별로 사후학습을 따로 했다. 그리퍼를 끝단으로 다는 로봇에서만 동작한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.20750/index.html">Causal Analysis of Robot Foundation Models Enables Efficiency Gains</a><br>VLA에서 행동 생성을 좌우하는 좁은 층 구간을 찾아 계산량을 33% 줄였다.</li>
+<li><a href="../2610.21211/index.html">An Agentic Framework for Proactive Robots with Procedural Assistance Memory</a><br>사용자의 습관을 매일 기억해, 부탁하기 전에 알맞은 도움을 주는 로봇을 만들었다.</li>
+<li><a href="../2611.04166/index.html">Say the Same, Act Differently: Diagnosing and Steering Text-Action Divergence in Reasoning VLAs</a><br>추론형 VLA에서 설명 문장은 그대로 두고 행동만 바꾸는 영상 공격이 가능함을 보였다.</li>
+<li><a href="../2611.04391/index.html">Human-to-Robot Transfer via Bridging Representation and Action Space in VLAs</a><br>사람이 손으로 보여 준 시범을, 로봇 시범이 없는 새 과제에도 옮겨 쓸 수 있게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

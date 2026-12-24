@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemma Scope: Open Sparse Autoencoders Everywhere All At Once on Gemma 2 | personal_study</title>
+<meta name="description" content="Gemma 2의 모든 층을 들여다볼 수 있는 SAE 400개 이상을 무료로 공개했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Gemma Scope: Open Sparse Autoencoders Everywhere All At Once on Gemma 2</h1>
+    <p class="one">Gemma 2의 모든 층을 들여다볼 수 있는 SAE 400개 이상을 무료로 공개했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Tom Lieberum,</span> <span class="author">Senthooran Rajamanoharan,</span> <span class="author">Arthur Conmy,</span> <span class="author">Lewis Smith,</span> <span class="author">Nicolas Sonnerat,</span> <span class="author">Vikrant Varma,</span> <span class="author">János Kramár,</span> <span class="author">Anca Dragan</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2408.05147;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>sparse autoencoder(SAE)는 모델 내부의 값을 사람이 읽을 만한 특징으로 풀어 주는 도구다. 하지만 큰 모델의 모든 층에 SAE를 학습시키려면 계산과 저장 공간이 많이 든다. 그래서 회사 밖의 연구자들은 작은 모델이나 일부 층만 살펴볼 수 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>구글 딥마인드는 이 비용을 대신 치르고 결과를 나눴다. Gemma 2의 2B와 9B는 모든 층에서, 27B는 일부 층에서 SAE를 학습시켰다. 층마다 attention 출력, MLP 출력, 층 사이를 흐르는 값의 세 곳을 봤다. 현미경을 만드는 대신 이미 만든 현미경을 층마다 달아 준 셈이다.</p>
+<p>SAE의 종류는 문턱을 넘은 특징만 통과시키는 JumpReLU다. 켜지는 특징 수를 다르게 한 것도 여러 개씩 만들어, 읽기 쉬움과 정확함 중 무엇을 챙길지 고를 수 있다. 대화용으로 다시 학습한 9B 모델의 SAE도 비교용으로 넣었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="720" height="1278" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> Gemma 2의 층 안에서 SAE를 붙인 위치.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>주요 공개분은 SAE 400개 이상, 특징 3,000만개 이상이다. 설정을 다르게 한 것까지 세면 2,000개가 넘는다. 학습에는 GPT-3 학습 계산의 20% 이상이 들었고, 내부 값을 저장하는 데 약 20PiB를 썼다. 기본 모델로 학습한 SAE는 대화용 모델의 내부 값도 꽤 잘 복원했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="756" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 켜지는 특징 수와 모델 예측이 나빠지는 정도의 관계.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>특징들 가운데 서로 겹치는 것이 많을 수 있다고 저자들은 적었다. SAE를 끼우면 모델의 예측은 여전히 나빠진다. SAE가 실제 문제에 얼마나 쓸모 있는지, 품질을 어떻게 재야 하는지도 아직 풀리지 않은 물음으로 남겼다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.11944/index.html">Transcoders Find Interpretable LLM Feature Circuits</a><br>MLP 층을 읽기 쉬운 층으로 바꿔 끼워 모델의 회로를 특징 단위로 추적했다.</li>
+<li><a href="../2407.14435/index.html">Jumping Ahead: Improving Reconstruction Fidelity with JumpReLU Sparse Autoencoders</a><br>문턱을 넘는 값만 그대로 통과시켜 SAE의 복원 품질을 높였다.</li>
+<li><a href="../2411.00066/index.html">Interpretable Next-token Prediction via the Generalized Induction Head</a><br>LLM 속 유도 헤드의 원리를 따로 떼어, 근거를 짚을 수 있는 다음 단어 예측기를 만들었다.</li>
+<li><a href="../2412.05276/index.html">Sparse autoencoders reveal selective remapping of visual concepts during adaptation</a><br>CLIP이 새 과제에 적응할 때 새 개념을 배우기보다 있던 개념의 연결을 바꾼다는 것을 보였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

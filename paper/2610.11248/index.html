@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SimVLA: Zero-Shot Sim-to-Real VLA Learning for Mobile Manipulation | personal_study</title>
+<meta name="description" content="실제 시범 없이 시뮬레이션 자료만으로 가르친 이동 로봇이 진짜 부엌에서 일하게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>SimVLA: Zero-Shot Sim-to-Real VLA Learning for Mobile Manipulation</h1>
+    <p class="one">실제 시범 없이 시뮬레이션 자료만으로 가르친 이동 로봇이 진짜 부엌에서 일하게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Kyoungin Baik,</span> <span class="author">Youngwoon Lee</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2027</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.11248;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>움직이면서 물건을 다루는 로봇을 가르치려면 아주 다양한 집과 위치의 시범이 필요하다. 사람이 조종해 모으기에는 너무 비싸다. 시뮬레이션은 싸지만, 거기서 배운 로봇이 현실에서도 잘되는지는 별로 확인되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SimVLA는 시뮬레이션에서 세 가지 교재를 만든다. 첫째는 동작 교재다. &quot;잡기&quot;, &quot;이동하기&quot; 같은 기본 동작을 조립해 35가지 과제의 시범을 자동으로 만든다. 부엌의 모양과 물건도 계속 바꾼다.</p>
+<p>둘째는 질문 교재다. 시뮬레이터는 물건의 정확한 위치를 알고 있으므로 &quot;컵은 어디 있나&quot;, &quot;다음 할 일은 무엇인가&quot; 같은 문제와 정답을 만들 수 있다. 셋째는 실전 교재로, 학습한 로봇이 여러 가상 환경에서 스스로 해 본 기록이다. 앞의 두 가지로 기초를 배우고, 동작 교재와 실전 교재로 마무리한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="912" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> SimVLA의 전체 흐름. 시뮬레이션에서 만든 세 가지 교재로 배운다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>실제 모의 부엌에서 평균 54.4%의 진행률을 냈다. 같은 곳에서 모은 실제 시범 50개로 학습한 π0.5보다 높았다. 시범 200개를 쓴 π0.5는 모의 부엌에서 67.8%로 더 높았지만, 식료품 저장실과 실제 집에서는 21.3%와 29%로 크게 떨어졌다. SimVLA는 새로운 장소에서도 비교적 잘 버텼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1401" height="651" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 2:</b> 모의 부엌, 저장실, 실제 집에서의 평균 진행률.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>부엌과 비슷한 곳에서 단단한 물건을 다루는 과제에 한정된다. 화면과 물리 조건을 다양하게 바꾼 것 중 무엇이 효과를 냈는지는 따로 나누어 보지 않았다. 기본 동작은 사람이 정해 준 것이라고 저자들이 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.00575/index.html">Token-World: World Modeling in Vision-Language Model Token Space for Robot Manipulation</a><br>로봇 모델이 연습할 가상 세계를 그림이 아니라 모델이 읽는 숫자 토큰으로 직접 예측했다.</li>
+<li><a href="../2610.10846/index.html">Cross-Embodiment Robot Foundation World Models with Latent Actions</a><br>여러 로봇이 공유하는 잠재 행동 공간에서 학습한 세계 모델이 새 로봇에 더 잘 적응함을 보였다.</li>
+<li><a href="../2610.19495/index.html">Robota-Embed: Unified VLA Embeddings for Robot In-Context Learning and Evolution</a><br>로봇의 지난 경험에서 지금 상황에 맞는 장면을 찾아 주는 검색기를 만들었다.</li>
+<li><a href="../2610.20750/index.html">Causal Analysis of Robot Foundation Models Enables Efficiency Gains</a><br>VLA에서 행동 생성을 좌우하는 좁은 층 구간을 찾아 계산량을 33% 줄였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

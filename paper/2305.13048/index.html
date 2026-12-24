@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RWKV: Reinventing RNNs for the Transformer Era | personal_study</title>
+<meta name="description" content="Transformer처럼 학습하고 RNN처럼 가볍게 실행하는 모델을 14B까지 키웠다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>RWKV: Reinventing RNNs for the Transformer Era</h1>
+    <p class="one">Transformer처럼 학습하고 RNN처럼 가볍게 실행하는 모델을 14B까지 키웠다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Bo Peng,</span> <span class="author">Eric Alcaide,</span> <span class="author">Quentin Anthony,</span> <span class="author">Alon Albalak,</span> <span class="author">Samuel Arcadinho,</span> <span class="author">Stella Biderman,</span> <span class="author">Huanqi Cao,</span> <span class="author">Xin Cheng</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2305.13048;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Transformer는 새 단어를 쓸 때마다 앞의 모든 단어를 다시 살핀다. 글이 길어지면 계산과 메모리가 빠르게 늘어난다. RNN은 지금까지의 내용을 고정된 크기의 상태로 요약해 가볍지만, 순서대로 계산해야 해서 학습이 느리고 큰 규모에서 성능이 뒤처졌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>RWKV는 둘의 장점을 합치려 한다. 단어끼리 일일이 비교하는 대신, 오래된 단어일수록 영향이 줄어드는 가중 평균을 쓴다. 이 평균은 한 단어씩 더해 가며 고칠 수 있다. 그래서 실행할 때는 RNN처럼 상태 하나만 들고 다니고, 학습할 때는 Transformer처럼 여러 위치를 한꺼번에 계산한다.</p>
+<p>한 층은 두 부분이다. time-mixing은 앞 단어들의 정보를 줄어드는 비중으로 모은다. channel-mixing은 한 위치 안에서 특징을 섞는다. 두 부분 모두 현재 단어와 바로 앞 단어의 벡터를 섞어 입력으로 쓴다. Pile 데이터로 169M부터 14B까지 여섯 크기를 학습했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="678" height="750" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> RWKV의 전체 구조. time-mixing과 channel-mixing이 층마다 번갈아 나온다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>ARC, HellaSwag, LAMBADA 같은 열두 가지 과제에서 같은 계산량의 Pythia, OPT, BLOOM과 겨룰 만한 성능을 냈다. 실행할 때 필요한 메모리는 글 길이와 상관없이 일정하다. 입력 길이를 8192까지 늘려 추가 학습하자 Pile 시험 손실도 낮아졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1389" height="917" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 2:</b> 계산량에 따른 zero-shot 정확도. RWKV가 같은 계산량의 Transformer들과 비슷한 선을 따른다.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>긴 글의 세세한 내용을 다시 떠올리는 일에는 약할 수 있다. 모든 정보를 벡터 하나에 눌러 담기 때문이다. 질문을 적는 순서에도 민감하다. 한 비교에서는 순서를 RWKV에 맞게 바꾸자 F1이 44.2%에서 74.8%로 올랐다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/linear-attention/index.html">Attention의 비용을 줄이는 두 길: Mamba와 Linear Attention, 그리고 Sparse Attention</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2304.01373/index.html">Pythia: A Suite for Analyzing Large Language Models Across Training and Scaling</a><br>같은 데이터를 같은 순서로 배운 모델 16개로 학습 과정을 들여다보게 했다</li>
+<li><a href="../2305.10429/index.html">DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining</a><br>작은 모델로 데이터를 섞는 비율을 먼저 찾은 뒤 큰 모델 학습에 쓴다</li>
+<li><a href="../2305.13245/index.html">GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints</a><br>여러 질의 머리가 키와 값을 나눠 쓰게 해, 품질을 거의 지키며 빠르게 만들었다</li>
+<li><a href="../2305.14342/index.html">Sophia: A Scalable Stochastic Second-order Optimizer for Language Model Pre-training</a><br>가벼운 대각 헤시안 추정과 클리핑을 쓰는 2차 최적화기 Sophia로, 사전학습을 AdamW보다 2배 빠르게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

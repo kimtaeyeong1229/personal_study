@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Makes Recurrence Effective in Looped Language Models? | personal_study</title>
+<meta name="description" content="루프를 더 돌리면 추론은 좋아지고 지식은 나빠진다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>What Makes Recurrence Effective in Looped Language Models?</h1>
+    <p class="one">루프를 더 돌리면 추론은 좋아지고 지식은 나빠진다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xinlin Zhuang,</span> <span class="author">Siyuan Wang,</span> <span class="author">Imran Razzak,</span> <span class="author">Weiyang Liu</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.36636;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>루프 모델은 훈련 때보다 반복을 더 돌려 테스트 시점에 계산을 늘릴 수 있다는 기대를 받는다. 하지만 어떤 과제에서 반복이 도움이 되는지, 층 수와 반복 횟수를 어떻게 나눠야 하는지는 통제된 비교가 부족했다. 이 논문은 같은 조건에서 여러 루프 설계를 처음부터 사전학습해 이 질문을 정리한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>약 1B 크기의 모델(Llama3.1-1B, Qwen3-0.6B 구성)을 같은 토큰 예산으로 훈련한다. 모델은 앞쪽 고유 층(prelude), 반복되는 핵심 층(core), 뒤쪽 고유 층(coda)으로 나뉜다. 실제로 존재하는 층 수를 물리적 깊이, 반복까지 펼친 층 수를 유효 깊이라 부른다. 예를 들어 4층 핵심을 5번 돌리면 유효 깊이는 20이다.</p>
+<p>유효 깊이 20을 2×10, 4×5, 5×4, 10×2처럼 다르게 나눈 모델을 비교하고, 추론 때 반복을 훈련 깊이의 몇 배까지 늘려 본다. 처음 입력을 매 반복에 다시 넣는 방식과, 저자들이 제안한 채널별 과거 상태 주입 및 반복 번호(timestep) 조건화도 비교한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1223" height="581" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> prelude, core, coda 구성과 상태 주입 방식 비교</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>훈련 범위를 넘겨 반복을 늘리면 추론 점수는 유효 깊이 20의 28.52에서 40의 31.49로 올랐지만, 지식 점수는 62.80에서 52.11로 떨어졌다. 어려운 문제일수록 반복의 이득이 커지지는 않았다. 같은 유효 깊이라도 2×10은 일찍 정점을 찍고 무너졌고 10×2는 거의 변하지 않아 균형 잡힌 배분이 나았다. 반복하지 않는 출력 층을 두면 반복이 적을 때 더 안정적이었고, 제안한 주입 방식은 지식 성능을 더 잘 지켰다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1222" height="493" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 반복을 늘릴 때 지식과 추론 점수의 변화, 층과 반복 배분별 차이</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 약 1B 이하 모델, 고정된 토큰 예산, 수동으로 정한 반복 횟수에서만 실험했다고 밝힌다. 표현 기하 분석은 보조 근거일 뿐이다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.20831/index.html">Recursive Language Models Generalize Out of Domain</a><br>하위 문제를 새 맥락에서 푸는 재귀 모델이 긴 입력에서도 버틴다</li>
+<li><a href="../2609.24196/index.html">LoopCD: Loop-wise Contrastive Decoding for Improving Reasoning in Looped Language Models</a><br>앞쪽 반복의 예측을 빼서 루프 모델의 추론을 훈련 없이 높인다</li>
+<li><a href="../2609.39967/index.html">What Limits Recursive Reasoning Models: Optimization, Architecture and Test-Time Scaling</a><br>작은 재귀 추론 모델의 성능은 구조보다 훈련법이 좌우한다</li>
+<li><a href="../2609.40316/index.html">Scaling Laws for Looped Mixture of Experts</a><br>MoE 루프 모델의 반복 이득은 포화되며 전문가가 많을수록 커진다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

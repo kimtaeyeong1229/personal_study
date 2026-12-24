@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rethinking Offline On-Policy Distillation: From Scalar Advantages to Distributional Supervision | personal_study</title>
+<meta name="description" content="오프라인 증류에서 토큰 하나 점수 대신 후보 분포를 저장한다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Rethinking Offline On-Policy Distillation: From Scalar Advantages to Distributional Supervision</h1>
+    <p class="one">오프라인 증류에서 토큰 하나 점수 대신 후보 분포를 저장한다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Qi Sun,</span> <span class="author">Siyue Zhang,</span> <span class="author">Tingyu Song,</span> <span class="author">Yilun Zhao,</span> <span class="author">Chen Zhao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.18648;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>on-policy 증류(OPD)는 학생이 만든 궤적에 교사가 토큰 단위 피드백을 주지만, 매번 교사를 돌리는 비용이 크다. Lightning OPD는 고정된 참조 궤적에서 기록된 토큰의 교사 log-probability만 미리 저장해 이 비용을 줄인다. 그런데 이를 여러 턴의 에이전트 검색 과제로 넓히면, 같은 교사로 만든 SFT 시작점보다도 성능이 낮아졌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 원인을 두 가지로 본다. 에이전트 검색에서는 교사와 참조 정책의 차이가 수학보다 크다. 또 기록된 토큰 하나의 점수만 맞추면 되므로, 학생은 교사 쪽으로 가지 않고 출력 분포를 평평하게 만드는 방식으로도 목표를 만족할 수 있다. 저자들은 이런 평평한 해가 생길 수 있음을 이론으로도 보인다.</p>
+<p>DistOPD는 선택한 위치에서 참조 정책과 교사의 후보 토큰 확률 몇 개를 저장하고, 나머지 확률은 residual 토큰 하나로 묶는다. 학생은 이 작은 분포를 forward KL로 따라간다. 고정 궤적과 저장 방식은 그대로라 추가 교사 추론이 필요 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1391" height="755" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> 토큰 하나 점수를 저장하는 Lightning OPD와 후보 분포를 저장하는 DistOPD 비교</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>학생은 Qwen3-4B-Base다. 에이전트 검색 2Wiki F1에서 SFT는 62.0, online OPD는 63.6, Lightning OPD는 57.5, DistOPD는 66.3이었다. FRAMES에서도 DistOPD가 25.3으로 online OPD(24.5)보다 높았다. 훈련 GPU 시간은 Lightning OPD와 비슷했고, online OPD보다 에이전트 검색에서 10.6배, 수학에서 11.5배 적었다. 학생과 교사의 분포도 더 가까워졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1391" height="720" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 에이전트 검색에서 방법별 EM, F1과 훈련 GPU 시간</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 4B 학생 하나로만 실험했다고 밝힌다. 이론 분석은 logit 수축이라는 한 가지 메커니즘만 다루며, 다른 형태의 퇴화가 있는지는 열린 질문이다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.15404/index.html">Is the Importance Ratio Necessary for Stable Reinforcement Learning in LLMs?</a><br>importance ratio 없이 likelihood로 걸러도 RL이 안정적이다</li>
+<li><a href="../2611.18627/index.html">FlashREINFORCE: Critic-Free Single-Rollout Asynchronous RL for Agentic Language Models</a><br>프롬프트당 rollout 하나로도 비동기 에이전트 RL을 안정적으로 돌린다</li>
+<li><a href="../2611.21020/index.html">SWE-OPD: On-Policy Distillation for Agentic Coding</a><br>실행 가능한 저장소에서 on-policy 증류로 코딩 에이전트 능력을 옮긴다</li>
+<li><a href="../2611.30325/index.html">Verifiable On-Policy Distillation</a><br>정답 확인기의 드문 신호를 교사의 암묵 보상 방향으로 옮겨, 모든 토큰에 닿는 촘촘한 지도로 바꿨다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

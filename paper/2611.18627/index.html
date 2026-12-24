@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlashREINFORCE: Critic-Free Single-Rollout Asynchronous RL for Agentic Language Models | personal_study</title>
+<meta name="description" content="프롬프트당 rollout 하나로도 비동기 에이전트 RL을 안정적으로 돌린다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>FlashREINFORCE: Critic-Free Single-Rollout Asynchronous RL for Agentic Language Models</h1>
+    <p class="one">프롬프트당 rollout 하나로도 비동기 에이전트 RL을 안정적으로 돌린다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jian Hu,</span> <span class="author">Yifan Zhang,</span> <span class="author">Hao Zhang,</span> <span class="author">Binfeng Xu,</span> <span class="author">Shaokun Zhang,</span> <span class="author">Hongqing Peng,</span> <span class="author">Zhiding Yu,</span> <span class="author">Pavlo Molchanov</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.18627;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>긴 에이전트 작업은 rollout마다 걸리는 시간이 크게 달라 비동기 RL이 잘 맞는다. 하지만 GRPO는 같은 프롬프트로 rollout 여러 개를 만들어 서로 비교해야 하므로, 그룹이 다 끝날 때까지 기다려야 하고 같은 예산으로 다룰 수 있는 프롬프트도 줄어든다. rollout 하나만 쓰면 비교 대상 없이 오래되고 길이가 제각각인 궤적에서 배워야 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>FlashREINFORCE는 critic 없이 프롬프트당 rollout 하나만 쓴다. 세 가지를 함께 쓴다. 첫째, 같은 배치 안의 다른 프롬프트들의 평균 보상을 기준선으로 삼아 보상을 가운데로 맞춘다. 그러면 실패한 궤적도 음의 신호로 학습에 쓰인다.</p>
+<p>둘째, sequence 단위 trust region으로 정책이 너무 많이 바뀐 뒤의 궤적은 통째로 거른다. 셋째, 손실을 토큰 수가 아니라 샘플 수로 평균해, 긴 실패 궤적이 음의 갱신을 지나치게 키우지 않게 한다. 저자들은 각 요소를 흔한 대안으로 바꾸면 훈련이 나빠지거나 무너진다고 보고한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="403" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 배치 평균 기준선, 궤적 단위 수용, 샘플 평균 손실로 이루어진 FlashREINFORCE</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>DeepSeek-R1-Distill-Qwen-1.5B에서 정책 지연(policy lag) 4로 6,000번 갱신까지, 30B MoE인 Qwen3-30B-A3B에서 지연 8로 1,450번 갱신까지 안정적이었다. 같은 손실, 데이터, 지연 조건에서 강화된 그룹 기준선과 0.5 포인트 이내로 같았다. Qwen2.5-Math-1.5B에서는 rollout을 절반만 쓰고도 다섯 벤치마크 평균 38.0으로 동기식 공개 기준선(36.3)을 넘었다. Qwen2.5-7B-Instruct에서는 GRPO가 도구 호출을 멈출 때도 도구를 계속 썼고, ALFWorld 성공률은 98.3%와 96.5%였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table4.webp" width="1401" height="407" loading="lazy" alt="Table 4"></div>
+    <figcaption><b>Figure 2:</b> Qwen2.5-Math-1.5B에서 동기식 공개 기준선과의 다섯 벤치마크 비교</figcaption>
+    <div class="src">Table 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 계산 효율을 위한 처방이지 모든 설정에서 최고는 아니라고 밝힌다. 궤적의 모든 토큰에 같은 advantage를 주므로, 학습된 value model은 여러 턴 과제에서 더 정밀한 credit assignment를 할 수 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.13560/index.html">Are Dense Rewards Worth Their Tokens in GRPO?</a><br>계산량을 맞추면 dense reward는 GRPO보다 못하다</li>
+<li><a href="../2611.15404/index.html">Is the Importance Ratio Necessary for Stable Reinforcement Learning in LLMs?</a><br>importance ratio 없이 likelihood로 걸러도 RL이 안정적이다</li>
+<li><a href="../2611.18648/index.html">Rethinking Offline On-Policy Distillation: From Scalar Advantages to Distributional Supervision</a><br>오프라인 증류에서 토큰 하나 점수 대신 후보 분포를 저장한다</li>
+<li><a href="../2611.21020/index.html">SWE-OPD: On-Policy Distillation for Agentic Coding</a><br>실행 가능한 저장소에서 on-policy 증류로 코딩 에이전트 능력을 옮긴다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

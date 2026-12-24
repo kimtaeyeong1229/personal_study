@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAVE: Sparse Autoencoder-Driven Visual Information Enhancement for Mitigating Object Hallucination | personal_study</title>
+<meta name="description" content="이미지를 제대로 볼 때 켜지는 내부 특징을 키워, 없는 물체를 말하는 실수를 줄였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>SAVE: Sparse Autoencoder-Driven Visual Information Enhancement for Mitigating Object Hallucination</h1>
+    <p class="one">이미지를 제대로 볼 때 켜지는 내부 특징을 키워, 없는 물체를 말하는 실수를 줄였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sangha Park,</span> <span class="author">Seungryong Yoo,</span> <span class="author">Jisoo Mok,</span> <span class="author">Sungroh Yoon</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>WACV 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2512.07730;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>이미지를 보고 답하는 모델은 사진에 없는 물체를 있다고 말하곤 한다. 이를 물체 환각이라고 한다. 식탁 사진이면 컵도 있을 것이라는 말의 습관에 끌리고, 답을 쓰는 동안 이미지 정보가 약해지기 때문이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>먼저 &quot;이미지에 아이스크림이 있나요?&quot; 같은 예, 아니오 질문을 많이 던진다. 바르게 답할 때와 환각을 일으킬 때 SAE(희소 오토인코더) 특징이 어떻게 다르게 켜지는지 비교한다. 바르게 볼 때 유독 켜지는 특징을 시각 이해 특징이라고 부른다.</p>
+<p>답을 만들 때 이 특징의 방향으로 내부 값을 조금 밀어 준다. 모델에게 &quot;이미지를 잘 봐&quot;라고 안쪽에서 일러 주는 셈이다. 모델을 다시 학습할 필요는 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="741" height="991" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> SAVE의 구조. 예, 아니오 질문으로 특징을 찾고 답할 때 그 방향으로 민다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>사진 설명에서 없는 물체가 섞인 비율(CHAIR_S, 낮을수록 좋음)은 LLaVA-1.6에서 31.2가 21.4로, Qwen2-VL에서 40.0이 20.2로 줄었다. 반대로 환각 때 켜지는 특징을 키우면 38.0으로 늘어, 특징이 실제로 환각과 이어져 있음을 보여 준다. 분석해 보니 답을 쓸 때 이미지를 바라보는 정도가 늘어났다. 물체 유무를 묻는 POPE 등에서도 원래 모델보다 대체로 좋아졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="781" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 환각 벤치마크 세 가지의 결과. 학습 없는 다른 방법들과 비교했다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>LLaVA-NeXT의 CHAIR_S에서는 28.0으로, 21.4를 얻은 기존 방법 Devils보다 뒤졌다. 미는 세기는 층마다 맞는 값이 달라 조정해야 한다. 물체가 있는지를 기준으로 찾은 특징이고, 실험은 LLaVA 계열과 Qwen2-VL에서 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.26186/index.html">ConceptScope: Characterizing Dataset Bias via Disentangled Visual Concepts</a><br>이미지 데이터셋에서 특정 클래스에 붙어 다니는 배경이나 물체를 사람 표시 없이 찾아냈다.</li>
+<li><a href="../2510.26784/index.html">LLMs Process Lists With General Filter Heads</a><br>&quot;과일만 골라라&quot; 같은 조건을 담아 두는 어텐션 헤드를 찾고, 다른 목록에 옮겨도 작동함을 보였다.</li>
+<li><a href="../2602.06020/index.html">Two Stages of Folding: Convergent Mechanisms in AI Protein Folding Trunks</a><br>단백질 구조를 예측하는 AI 세 종류가 모두 두 단계로 접힘을 계산한다는 것을 밝혔다.</li>
+<li><a href="../2603.00029/index.html">Embracing Anisotropy: Turning Massive Activations into Interpretable Control Knobs for Large Language Models</a><br>값이 유난히 큰 소수의 내부 차원이 분야별 지식을 담는다고 보고, 그 차원만 밀어 모델을 조종했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

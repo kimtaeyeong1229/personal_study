@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NumericJev: Jev-like LLM Numerical Decoding with Multiway Decision Trees | personal_study</title>
+<meta name="description" content="고르기만 하는 모델에게 스무고개처럼 물어 숫자를 얻는다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>NumericJev: Jev-like LLM Numerical Decoding with Multiway Decision Trees</h1>
+    <p class="one">고르기만 하는 모델에게 스무고개처럼 물어 숫자를 얻는다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Weiwei Ye,</span> <span class="author">Hangchen Liu,</span> <span class="author">Renhe Jiang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.28587;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Jev 같은 모델은 주어진 보기 가운데 하나를 고르고 확률을 낸다. 그래서 &quot;답은 12&quot;처럼 숫자를 직접 쓰지 못한다. 보기로 숫자 100개를 늘어놓을 수도 있지만, 보기가 많으면 틀리기 쉽다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>숫자 맞히기 놀이에서는 &quot;50보다 큰가?&quot;를 되풀이하며 범위를 좁힌다. NumericJev도 같은 방법을 쓴다. 전체 범위를 10칸으로 나누어 답이 어느 칸에 있는지 고르게 하고, 고른 칸을 다시 10칸으로 나눈다. 질문 내용은 매번 함께 보여 준다. 숫자 100개짜리 눈금이라면 두 번이면 끝난다. 2칸씩 나누면 6~7번을 물어야 한다.</p>
+<p>추가 학습도, 모델 속을 들여다보는 일도 필요 없다. 저자들은 간단한 계산 문제로 한 번에 고르는 방식, 자릿수를 따로 묻는 방식 등과 비교했다. 답을 문제에 미리 적어 준 조건도 두어, 계산을 틀린 것인지 숫자를 읽어 내다 틀린 것인지 구분했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="834" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 10 + 1의 답을 네 번의 고르기로 좁혀 가는 예다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>범위의 크기로 나눈 평균 오차가 1.84%로, 100개 가운데 바로 고르는 방식의 5.18%보다 작았다. 계산식 256개에서 정답의 5% 안에 든 비율은 83.40%로 바로 고르기의 80.47%보다 높았다. 과거 지수 값 세 개를 떠올리게 했을 때 평균 상대 오차는 4.58%였고, 값을 문제에 적어 주면 0%였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="674" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 계산식 256개에서 정답의 5% 안에 든 비율을 방식별로 비교했다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="391" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 3:</b> 방식별 오차와 필요한 질문 횟수다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>서비스 하나와 만들어 낸 단순한 계산 문제로만 시험했다. 답이 들어 있을 범위를 미리 정해 줘야 한다. 처음에 칸을 잘못 고르면 뒤에서 되돌릴 수 없다. 상대 오차로 재면 방식 사이의 차이가 뚜렷하지 않았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.25845/index.html">Visual Jev: Accurate and Efficient Decisions from Shared Visual Context</a><br>사진 한 장에 대한 여러 객관식 질문을 한 번에 싸게 답한다.</li>
+<li><a href="../2609.26550/index.html">JEV-as-a-Judge: Accept When Confident, Escalate When Unsure</a><br>이유 없이 답만 고르는 모델이 싼 채점자로 쓸 만한지 쟀다.</li>
+<li><a href="../2609.28613/index.html">Decision Hijacking: Prompt Injection Attacks on Jev&#x27;s Typed Probabilistic Decisions</a><br>고르기만 하는 모델도 악성 문장에 흔들리는지 시험했다.</li>
+<li><a href="../2609.29769/index.html">Decision Models vs. LLMs as Rubric Judges: Cheaper, Faster, and Wrong in the Same Places</a><br>싼 결정 모델이 채점에서 언어 모델을 대신할 수 있는지 견줬다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LACIE: Listener-Aware Finetuning for Calibration in Large Language Models | personal_study</title>
+<meta name="description" content="듣는 사람이 속지 않도록 확신 표현을 보정하는 미세조정">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>LACIE: Listener-Aware Finetuning for Calibration in Large Language Models</h1>
+    <p class="one">듣는 사람이 속지 않도록 확신 표현을 보정하는 미세조정</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Elias Stengel-Eskin et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">NeurIPS 2024;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM은 숫자뿐 아니라 단정적인 말투나 덧붙이는 설명으로도 확신을 전한다. 대부분 실제 실력보다 과신한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>LACIE는 답이 맞는지와 함께 듣는 쪽이 받아들일지를 본다. 말하는 모델과 듣는 모델의 게임으로 데이터를 만들고 선호 최적화로 Mistral-7B, Llama3-8B, Llama3-70B를 미세조정했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="519" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>TriviaQA에서 보정이 좋아졌다. 사람 평가에서는 맞는 답을 받아들이는 비율은 유지하면서 틀린 답을 받아들이는 경우가 47% 줄었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../eccv-2026-3412/index.html">AlphaRad: Grounded Zero-Shot Classification in Chest Radiology via α-Corrected Binary Cross Entropy and Factorized Latent Supervision</a><br>판독문에서 뽑은 의학 개념으로 흉부 영상 제로샷 판독을 개선</li>
+<li><a href="../eccv-2026-4427/index.html">Unmasking-Time Visual Calibration for Hallucination Mitigation in Multimodal Discrete Diffusion Language Models</a><br>확산형 멀티모달 LLM의 환각을 가려진 위치에서 바로 교정</li>
+<li><a href="../neurips-2024-f36ad694/index.html">Membership Inference Attacks against Fine-tuned Large Language Models via Self-prompt Calibration</a><br>대상 LLM이 만든 데이터로 기준 모델을 세워 학습 데이터 추론</li>
+<li><a href="../pmlr-v202-hou23b/index.html">PromptBoosting: Black-Box Text Classification with Ten Forward Passes</a><br>모델 내부를 보지 않고 약한 분류기를 모아 텍스트 분류</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

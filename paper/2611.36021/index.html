@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Error-Guided Bellman Calibration for Semi-Offline Value Estimation | personal_study</title>
+<meta name="description" content="오차를 예측하는 모델을 축으로 가치 추정을 보정하는 GBC">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Error-Guided Bellman Calibration for Semi-Offline Value Estimation</h1>
+    <p class="one">오차를 예측하는 모델을 축으로 가치 추정을 보정하는 GBC</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Tetsuro Morimura</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.36021;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>많은 과거 데이터와 적은 현재 정책 데이터가 있을 때, 가치 예측기의 체계적 편향을 적은 데이터로 고쳐야 한다. 추천 시스템과 A/B 테스트에서 흔하다. 이런 상황을 semi-offline 가치 추정이라 부른다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>현재 정책 표본으로 오차 모델을 학습하고, 예측값 대신 이 오차 축을 따라 Bellman 보정을 한다. 남는 오차의 상한도 이론으로 보였다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>합성 MDP, 고객 관계 관리 모의환경, D4RL에서 원래 예측기의 오차를 안정적으로 줄였고 기존 BC보다 꾸준히 나았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.17107/index.html">Disentangling Spurious Correlations: How IRM Handles Diverse Shortcuts in Text Classification</a><br>IRM이 여러 종류의 지름길 학습을 막는지 시험했다</li>
+<li><a href="../2611.35167/index.html">Large Language Model Failures from Hallucination to Homogenization Are Different Facets of Miscalibration</a><br>환각부터 획일화까지를 모두 보정 실패로 보자는 주장</li>
+<li><a href="../2612.02065/index.html">Not All Evidence Is Equal: Source-Sensitive Calibration in Large Language Models</a><br>출처의 믿음직함을 LLM이 사람처럼 반영하는지 시험해 약함을 확인</li>
+<li><a href="../2612.03206/index.html">DoG: Sniffing Out Overconfidence in LLM Agents via Post-hoc Trajectory Restructuring</a><br>에이전트의 실행 기록을 근거 그래프로 바꿔 과신 잡아내기</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

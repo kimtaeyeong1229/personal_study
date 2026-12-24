@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rethinking Reasoning Effort Training in Large Language Models: On-Policy Distillation or Reinforcement Learning? | personal_study</title>
+<meta name="description" content="추론 노력 단계를 나누는 데는 강화학습보다 온폴리시 증류가 낫고, 이유는 신호의 밀도임을 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Rethinking Reasoning Effort Training in Large Language Models: On-Policy Distillation or Reinforcement Learning?</h1>
+    <p class="one">추론 노력 단계를 나누는 데는 강화학습보다 온폴리시 증류가 낫고, 이유는 신호의 밀도임을 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Tianliang Lv,</span> <span class="author">Hao Li,</span> <span class="author">Xinran He,</span> <span class="author">Xinchao Xu,</span> <span class="author">Zhengkun Zhang,</span> <span class="author">Ju Huo</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.32131;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론 모델은 쉬운 질문에도 길게 생각해 비용이 크다. 그래서 low, medium, high처럼 노력 단계를 골라 생각의 양을 조절하게 만드는 방법이 쓰인다. 이를 학습하는 방법으로 길이에 벌점을 주는 강화학습과, 교사 모델을 따라 하는 온폴리시 증류(OPD)가 있다. 두 방법이 어떤 경우에 잘 되고 왜 다른지는 체계적으로 비교되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 하나의 정책을 짧게 압축하는 일, 여러 노력 단계를 한 모델에 나누는 일, 처음 보는 형식(여러 차례 에이전트 과제)으로 옮기는 일 세 가지를 비교했다. 강화학습은 답 전체에 대한 보상 하나를 받는다. OPD는 매 토큰마다 단계별 교사가 정해 준 목표를 받으며, 언제 멈출지도 토큰 단위로 배운다.</p>
+<p>분석을 바탕으로 두 가지를 섞은 방법도 만들었다. low와 medium은 길이 벌점 강화학습으로 줄이고, high 단계에만 토큰 단위 KL 제약을 걸어 원래 정책을 지키게 했다. 여기에 자연어로 노력 단계를 지시하는 문구를 더했다. 이 결과는 ERNIE-5.5-Flash-Preview의 학습에 쓰였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1397" height="587" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 연구 개요. 답 단위 강화학습과 토큰 단위 OPD를 압축, 단계 구분, 형식 전이에서 비교한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>길이 벌점 강화학습은 단일 정책을 잘 압축해, GLM-4.5-Air의 AIME25 생각 길이를 15.4k에서 4.6k 토큰으로 70% 줄이면서 정확도는 92.4%에서 93.0%였다. 하지만 여러 단계를 함께 학습하면 단계들이 하나로 뭉쳤다. 여러 교사 OPD는 33개 벤치마크에서 low와 medium이 high보다 생각 토큰을 58%, 43% 덜 쓰게 나눴고, high는 기준 정책보다 3.1점 높았다. 자연어 지시를 더한 혼합 방법은 DeepSeek-V4-Flash에서 비슷한 길이의 OPD보다 모든 단계에서 점수가 높았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1394" height="551" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> OPD로 학습한 GLM-4.5-Air의 노력 단계별 정확도와 계산량.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>OPD로 만든 단계 구분은 학습 때 본 상태에서만 유지돼, 처음 보는 에이전트 과제에서는 무너지거나 뒤집혔다. 노력 단계는 사용자가 밖에서 세 가지 중 골라 줘야 한다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/adaptive-thinking/index.html">Adaptive Thinking: 바로 답할지, 얼마나 생각할지 정하는 법</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.10848/index.html">MultiTurnRoute: A Platform for Building and Evaluating Multi-Turn LLM Routers</a><br>여러 차례 대화에서 문맥과 캐시를 함께 고려해 모델을 고르는 라우터 플랫폼을 만들었다.</li>
+<li><a href="../2611.16961/index.html">The Value of Thinking: Learning When to Reason in Hybrid Decision Models</a><br>토큰 없이 바로 답할지 길게 생각할지를 은닉 상태로 판단해 비용을 크게 줄였다.</li>
+<li><a href="../2611.34825/index.html">Routeability Before Routing: Routeability Audit Protocol (RAP) and RouteabilityBench for Audited LLM Model Selection</a><br>LLM 라우팅이 의미 있는 문제인지부터 점검하는 감사 절차를 제안했다.</li>
+<li><a href="../2612.02867/index.html">A Brief Write Induces Sustained Reasoning: Jacobian Steering of Reasoning Modes</a><br>한 층에 짧게 신호를 써 넣어 생각 모드를 끈 모델이 계속 추론하게 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

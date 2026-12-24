@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bienenelfe-Mini: A Small Open-Weight Mixture-of-Experts Model | personal_study</title>
+<meta name="description" content="활성 파라미터 0.65B의 작은 영어 독일어 MoE 모델을 만들고 모든 단계를 공개했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Bienenelfe-Mini: A Small Open-Weight Mixture-of-Experts Model</h1>
+    <p class="one">활성 파라미터 0.65B의 작은 영어 독일어 MoE 모델을 만들고 모든 단계를 공개했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Aleph Alpha,</span> <span class="author">Moritz Althaus,</span> <span class="author">Artur Baranowski,</span> <span class="author">Michael Barlow,</span> <span class="author">Fabien C. Y. Benureau,</span> <span class="author">Felix Berkenkamp,</span> <span class="author">Amrita Bhattacherjee,</span> <span class="author">et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2612.24263;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>학습 방법을 연구하려면 여러 학습 단계의 체크포인트가 공개된 작은 모델이 필요하다. 큰 모델로는 실험 비용이 너무 크기 때문이다. 하지만 공개된 작은 모델은 대부분 밀집 모델이고, 실제로 쓸 만큼 성능이 좋은 작은 MoE는 드물다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Bienenelfe-Mini는 같은 팀의 Bienenelfe 1.0 구조를 작게 줄인 MoE다. 전체 11.9B, 토큰당 0.65B 파라미터를 쓴다. 영어와 독일어용 토크나이저를 쓰고 사전학습 데이터의 21.3%가 독일어다. 사전학습, 중간 학습, 긴 문맥 확장에 걸쳐 12T 토큰을 학습했고, 가장 긴 학습 시퀀스는 256k 토큰이다.</p>
+<p>그다음 SFT와 강화학습을 거쳤고, 큰 모델 Bienenelfe 1.1을 교사로 둔 온폴리시 증류를 더한 판도 만들었다. 저자들은 이 작은 모델을 큰 모델 개발의 대리 실험용으로도 썼다. 18가지 SFT 데이터 구성을 작은 모델과 큰 모델에서 각각 학습해 결과가 같은 방향으로 움직이는지 비교했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>사후학습을 마친 Bienenelfe-Mini는 Overall 점수 65.5로, 활성 파라미터가 여섯 배 이상 많은 Qwen3.5 4B(59.4)와 MiniCPM5 2B(57.7)보다 높았다. 강화학습은 SFT 모델의 Overall을 51.6에서 65.5로 올렸고, 독일어 수학은 38.1에서 76.6으로 올랐다. 기본 모델은 RULER에서 학습 길이의 네 배인 100만 토큰에서도 55.6점을 유지했다. 모델은 A100 GPU 한 장으로 서빙할 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1392" height="761" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 토큰당 활성 파라미터 수와 Overall 점수. 왼쪽은 기본 모델, 오른쪽은 사후학습 모델이다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>대리 실험에서 작은 모델은 큰 모델의 학습 흐름을 대체로 따라갔지만, 규모가 커야 나타나는 복잡한 행동은 잡아내지 못했다. 비교 점수는 저자들의 평가 규칙으로 계산한 값이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1392" height="963" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 18가지 SFT 데이터 구성에서 큰 모델 점수와 작은 모델 점수의 관계. 작은 모델이 대리 실험으로 쓸 만한지 보여 준다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2612.07395/index.html">MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale</a><br>GPU 하드웨어 제약에 맞춰 설계한 희소 어텐션으로 KV 캐시를 4배 줄이고 커널을 빠르게 했다.</li>
+<li><a href="../2612.19608/index.html">Nex N3-266B-Base Technical Report: Scaling Human Supervision to the Full Pre-training Corpus</a><br>데이터 파이프라인마다 사람의 품질 기준과 에이전트 검증을 넣어 266B 기본 모델을 학습했다.</li>
+<li><a href="../2401.00448/index.html">Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws</a><br>추론 비용까지 넣으면 더 작은 모델을 더 오래 학습해야 함을 보였다</li>
+<li><a href="../neurips-2023-fe51de4e/index.html">Neural Data Transformer 2: Multi-context Pretraining for Neural Spiking Activity</a><br>여러 실험의 뇌 신호를 모아 pretraining해 새 상황에 빨리 적응시켰다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

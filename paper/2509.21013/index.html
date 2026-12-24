@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicting LLM Reasoning Performance with Small Proxy Model | personal_study</title>
+<meta name="description" content="앞선 모델의 풀이를 정답으로 삼아 손실을 재면 1B 모델로도 큰 모델의 추론 성능을 예측할 수 있음을 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Predicting LLM Reasoning Performance with Small Proxy Model</h1>
+    <p class="one">앞선 모델의 풀이를 정답으로 삼아 손실을 재면 1B 모델로도 큰 모델의 추론 성능을 예측할 수 있음을 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Woosung Koh et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2509.21013;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>큰 모델을 사전학습하기 전에 작은 모델로 데이터셋을 미리 비교하는 것이 보통이다. 그런데 추론 능력은 모델이 7B 이상은 되어야 제대로 나타난다. 작은 모델은 수학 문제 정확도가 거의 무작위 수준이라, 어느 데이터가 더 나은지 정확도로는 판단할 수 없다. 실제로 MATH500 정확도가 학습량에 따라 얼마나 일정하게 오르는지를 보면 1B 모델은 R²가 0.074에 그쳤다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>rBridge는 작은 모델의 평가를 두 방향으로 맞춘다. 첫째, 정확도 대신 사전학습 목표와 같은 NLL(정답을 얼마나 높은 확률로 내놓는지)을 본다. 정답을 맞히지 못해도 정답에 얼마나 가까워졌는지는 잴 수 있다. 둘째, 벤치마크의 짧은 정답 대신 앞선 대형 모델이 쓴 풀이 과정을 정답으로 쓴다. 이런 풀이 글은 사전학습 데이터와 더 닮아 작은 모델이 자연스럽게 읽을 수 있다.</p>
+<p>여기에 토큰마다 대형 모델이 그 토큰에 얼마나 확신했는지를 가중치로 곱한다. 중요한 토큰의 손실은 크게, 덜 중요한 토큰은 작게 반영하는 셈이다. 두 모델의 토크나이저가 달라도 되도록 가중치는 글자 단위로 계산해 토큰 안에서 평균 낸다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1298" height="615" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> rBridge 개요. 대형 모델의 풀이를 정답으로 쓰고, 토큰마다 대형 모델의 확신도로 작은 모델의 손실에 가중치를 준다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>1B 모델의 점수로 13B 모델의 성능을 예측했을 때, 6개 추론 벤치마크 평균 R²가 rBridge는 0.874였다. 정확도로 예측하면 0.304, 일반 NLL은 0.485였다. 데이터셋 순위를 매기는 비용은 가장 좋은 기존 방법보다 100배 넘게 줄었다. 한 데이터셋에서 찾은 관계를 새 데이터셋에 그대로 옮겨도 1B에서 7B로의 예측이 맞아, 5개 벤치마크 모두에서 두 데이터셋의 순위를 바르게 맞혔다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1222" height="630" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 1B 모델 점수로 13B와 32B 성능을 예측한 결과. rBridge의 R²가 가장 높고 오차가 가장 작다.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>대형 모델의 풀이도 틀릴 수 있고, 가끔 요구한 형식으로 답하지 못해 그 문제를 빼야 했다. 1B와 7B 모델을 1T 토큰씩 추가로 학습하는 데 H100 수천 시간이 들어, 데이터셋 간 이전 실험은 한 쌍만 했다고 저자들이 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2507.20534/index.html">Kimi K2: Open Agentic Intelligence</a><br>1조 파라미터 모델을 손실 급등 없이 학습하고 도구 쓰는 능력을 키웠다.</li>
+<li><a href="../2508.09148/index.html">Motif 2.6B Technical Report</a><br>Differential Attention과 PolyNorm을 넣은 2.6B 모델로 비슷한 크기의 공개 모델과 겨뤘다.</li>
+<li><a href="../2510.06949/index.html">Grouped Differential Attention</a><br>잡음 제거용 헤드를 줄이고 신호용 헤드를 늘린 Differential Attention으로 같은 계산에서 성능을 높였다.</li>
+<li><a href="../2510.26692/index.html">Kimi Linear: An Expressive, Efficient Attention Architecture</a><br>선형 attention을 섞어 메모리를 줄이고도 일반 attention보다 높은 점수를 얻었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tulu 3: Pushing Frontiers in Open Language Model Post-Training | personal_study</title>
+<meta name="description" content="언어 모델을 다듬는 전 과정을 데이터와 코드까지 모두 공개하고 성능도 끌어올렸다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Tulu 3: Pushing Frontiers in Open Language Model Post-Training</h1>
+    <p class="one">언어 모델을 다듬는 전 과정을 데이터와 코드까지 모두 공개하고 성능도 끌어올렸다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Nathan Lambert,</span> <span class="author">Jacob Morrison,</span> <span class="author">Valentina Pyatkin,</span> <span class="author">Shengyi Huang,</span> <span class="author">Hamish Ivison,</span> <span class="author">Faeze Brahman,</span> <span class="author">Lester James V. Miranda,</span> <span class="author">Alisa Liu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2411.15124;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사전학습을 마친 모델은 글을 이어 쓸 뿐이어서, 지시를 따르고 문제를 풀게 하는 후속 학습이 필요하다. 큰 회사들은 이 과정의 데이터와 방법을 거의 공개하지 않는다. 공개된 방법은 오래되거나 단순해서 성능 차이가 났고, 무엇이 성능을 올리는지도 알기 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Tülu 3은 Llama 3.1 기본 모델에서 출발하는 세 단계 조리법이다. 1단계는 939,344개의 질문과 답으로 하는 지도학습이다. 2단계는 좋은 답과 나쁜 답을 비교해 배우는 DPO로, 답 길이의 영향을 줄인 변형을 쓴다. 비교 데이터에는 학습 중인 모델이 직접 쓴 답도 넣는다.</p>
+<p>3단계가 새로 이름 붙인 RLVR(검증 가능한 보상 강화학습)이다. 사람의 취향을 흉내 낸 점수 대신, 수학 답이 맞았는지나 지시한 형식을 지켰는지를 프로그램으로 확인한다. 맞으면 점수를 주고 틀리면 주지 않는다. 학습 데이터에 시험 문제가 섞이지 않도록 걸러내고, 개발 때 보지 않은 시험을 따로 두어 평가했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="595" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 데이터 준비, 지도학습, 선호 학습, RLVR로 이어지는 Tülu 3의 전체 과정이다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>70B 모델은 12개 시험 평균이 76.2점으로 Llama 3.1 70B Instruct의 74.1점과 GPT-4o Mini의 69.6점보다 높았다. 8B 모델은 65.1점으로 Llama 3.1 8B Instruct의 62.9점보다 높았지만 Qwen 2.5 7B Instruct의 66.5점보다는 낮았다. 8B 모델에서 RLVR 단계는 수학 시험 GSM8K를 84.3점에서 87.6점으로, 지시 형식 시험 IFEval을 81.1점에서 82.4점으로 올렸다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1401" height="946" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 8B와 70B 모델의 시험별 점수를 공개 및 비공개 모델과 비교했다.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>데이터가 비교적 짧고 영어 중심이라 긴 문맥, 여러 차례의 대화, 다른 언어는 앞으로의 과제라고 저자들이 밝혔다. RLVR은 답을 자동으로 확인할 수 있는 문제에만 쓸 수 있다. 405B 모델은 GPU 256개가 필요했다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/preference-learning/index.html">SFT에서 DPO까지: 사람의 선호를 가르치는 법</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.09279/index.html">Unpacking DPO and PPO: Disentangling Best Practices for Learning from Preference Feedback</a><br>선호 학습의 네 요소를 하나씩 바꿔 보며 무엇이 성능에 가장 중요한지 순서를 매겼다.</li>
+<li><a href="../2410.08847/index.html">Unintentional Unalignment: Likelihood Displacement in Direct Preference Optimization</a><br>DPO가 좋은 답의 확률까지 떨어뜨리는 현상의 원인을 밝히고, 원인이 되는 데이터를 거르는 점수를 만들었다.</li>
+<li><a href="../2412.01981/index.html">Free Process Rewards without Process Labels</a><br>최종 답 정오만으로 학습한 보상 모델에서 단계별 점수를 공짜로 얻었다.</li>
+<li><a href="../2501.12599/index.html">Kimi k1.5: Scaling Reinforcement Learning with LLMs</a><br>긴 풀이를 쓰도록 강화학습을 키워, 글과 그림을 함께 다루는 모델을 o1 수준으로 올렸다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

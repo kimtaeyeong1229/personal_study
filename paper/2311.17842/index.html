@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Look Before You Leap: Unveiling the Power of GPT-4V in Robotic Vision-Language Planning | personal_study</title>
+<meta name="description" content="GPT-4V가 장면을 직접 보며 다음 할 일을 정해, 글만 읽는 계획법을 크게 앞섰다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>Look Before You Leap: Unveiling the Power of GPT-4V in Robotic Vision-Language Planning</h1>
+    <p class="one">GPT-4V가 장면을 직접 보며 다음 할 일을 정해, 글만 읽는 계획법을 크게 앞섰다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yingdong Hu,</span> <span class="author">Fanqi Lin,</span> <span class="author">Tong Zhang,</span> <span class="author">Li Yi,</span> <span class="author">Yang Gao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2311.17842;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM으로 로봇 계획을 짤 때는 보통 검출기가 “접시, 컵이 있음”처럼 물체 목록을 글로 알려 준다. 저자들은 이를 눈먼 사람이 안내자의 짧은 설명만 듣는 상황에 비유한다. 접시 위에 사과가 얹혀 있다는 중요한 사실이 목록에는 빠지기 쉽다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ViLa는 설명을 거치지 않고 현재 사진과 지시를 GPT-4V에 함께 준다. “빈 접시를 가져와”라고 하면 모델은 접시 위에 물건이 있는 것을 보고, 먼저 그 물건을 치우는 단계를 넣는다. 모델은 장면을 설명하고 생각한 뒤 단계별 계획을 쓴다.</p>
+<p>로봇은 계획의 첫 단계만 실행한다. 그다음 새 사진을 찍어 다시 계획한다. 그래서 물건이 떨어지거나 서랍 안에 찾는 것이 없어도 계획을 바꿀 수 있다. 목표도 말뿐 아니라 완성 사진, 그림, 손가락으로 가리키기로 줄 수 있다. 프롬프트에 풀이 예시는 넣지 않았다. 각 동작은 준비된 기본 기술이 맡는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="868" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> ‘빈 접시 가져오기’ 비교. ViLa는 접시 위 물건을 먼저 치우지만 SayCan은 그 상황을 놓친다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>공간 배치와 물체 속성에 대한 상식이 필요한 실제 과제 8개에서 평균 성공률은 80%였다. 글로 물체 정보를 받는 SayCan은 13%, Grounded Decoding은 20%였다. 매 단계 새 사진을 보는 방식의 효과도 컸다. 스테이플러 찾기는 처음 사진만 볼 때 30%, 매번 다시 볼 때 90%였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="787" height="551" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 실패 원인 분석. 장면을 잘못 이해해서 생기는 오류가 ViLa에서 크게 줄었다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>잡기와 놓기 같은 기본 기술은 이미 있다고 가정한다. 내부를 볼 수 없는 GPT-4V에 의존해 특정 실수의 이유를 설명하거나 고치기 어렵다. 실제 과제마다 시험 횟수는 10번이다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2310.12931/index.html">Eureka: Human-Level Reward Design via Coding Large Language Models</a><br>GPT-4가 강화학습 보상 함수를 코드로 쓰고 고쳐 사람 전문가의 보상을 넘었다.</li>
+<li><a href="../2311.12015/index.html">GPT-4V(ision) for Robotics: Multimodal Task Planning from Human Demonstration</a><br>사람의 시범 영상 하나를 GPT-4V가 읽어 로봇이 실행할 작업 순서로 바꾼다.</li>
+<li><a href="../2401.12963/index.html">AutoRT: Embodied Foundation Models for Large Scale Orchestration of Robotic Agents</a><br>LLM이 로봇 20여 대에 할 일을 내주어 실제 건물에서 7만 7천 건을 모았다.</li>
+<li><a href="../2402.01183/index.html">LINGO-Space: Language-Conditioned Incremental Grounding for Space</a><br>왼쪽, 가까이 같은 말이 가리키는 빈 공간을 확률 분포로 찾고 말이 이어질 때마다 좁혀 간다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

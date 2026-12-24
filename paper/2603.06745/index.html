@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enhancing Instruction Following of LLMs via Activation Steering with Dynamic Rejection | personal_study</title>
+<meta name="description" content="지시를 강조하되 문장이 어색해지면 바로 힘을 빼는 방식으로, 지시 따르기와 정답률을 함께 높였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Enhancing Instruction Following of LLMs via Activation Steering with Dynamic Rejection</h1>
+    <p class="one">지시를 강조하되 문장이 어색해지면 바로 힘을 빼는 방식으로, 지시 따르기와 정답률을 함께 높였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Minjae Kang,</span> <span class="author">Jaehyung Kim</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.06745;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>&quot;JSON으로 답해&quot;, &quot;세 문단으로 써&quot; 같은 조건을 LLM은 자주 어긴다. 답을 만들 때 모델 내부에서 지시문을 더 강조하는 방법(활성값 조종)이 있다. 그런데 너무 강조하면 형식만 맞고 문제는 틀리거나 글이 망가진다. 이것이 과잉 조종이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DIRECTER는 운전 연습의 보조 브레이크와 비슷하다. 단어를 하나 만들 때마다 지시를 강조한 결과와 원래 결과를 나란히 비교한다. 강조한 쪽이 고른 단어가 원래 모델이 보기에도 그럴듯하면 받아들인다.</p>
+<p>너무 엉뚱하면 강조하는 층의 수를 줄여 힘을 빼고 다시 시도한다. 어떤 층부터 뺄지는 처음에 한 번 각 층의 영향력을 재서 순서를 정해 둔다. 지시문에 해당하는 저장된 계산값(KV 캐시)의 크기를 키우는 방식이라 추가 데이터나 학습이 필요 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1222" height="755" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> DIRECTER의 동작. 강조한 결과가 그럴듯하지 않으면 강조하는 층을 줄인다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>지시 따르기 시험 IFEval에서 모든 조건을 지킨 비율이 73.5에서 78.8로 올랐다. 세 벤치마크 평균은 70.0에서 76.5가 됐다. 형식을 지키며 수학을 푸는 시험에서는 형식 99.1, 정답 86.9였다. 비교 방법 PASTA는 형식이 98.9였지만 정답률이 원래 82.7에서 62.7로 떨어졌다. 1B~14B 크기의 여러 모델에서도 대체로 좋아졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1221" height="560" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 세 벤치마크의 결과. 형식과 정답률을 함께 봐야 과잉 조종을 알 수 있다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>어느 부분이 지시이고 어느 부분이 과제인지 미리 나뉘어 있다고 가정한다. 실제 대화에서는 둘이 섞이는 경우가 많다. 층의 순서를 정하는 기준은 실험으로 효과를 확인했을 뿐 이론적 근거는 없다고 저자들이 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.00029/index.html">Embracing Anisotropy: Turning Massive Activations into Interpretable Control Knobs for Large Language Models</a><br>값이 유난히 큰 소수의 내부 차원이 분야별 지식을 담는다고 보고, 그 차원만 밀어 모델을 조종했다.</li>
+<li><a href="../2603.02919/index.html">Interpretable Motion-Attentive Maps: Spatio-Temporally Localizing Concepts in Video Diffusion Transformers</a><br>영상 생성 모델 안에서 &quot;달린다&quot; 같은 움직임이 언제 어디서 일어나는지 보여 주는 지도를 만들었다.</li>
+<li><a href="../2603.07335/index.html">VisualScratchpad: Inference-time Visual Concepts Analysis in Vision Language Models</a><br>이미지 질문에 모델이 틀렸을 때 어떤 시각 개념을 보고 있었는지 눈으로 확인하는 도구를 만들었다.</li>
+<li><a href="../2604.24302/index.html">Differentiable Faithfulness Alignment for Cross-Model Circuit Transfer</a><br>작은 모델에서 찾은 회로를 큰 모델에 옮겨, 큰 모델에서 처음부터 찾는 비용을 줄이려 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embodied Agents Meet Personalization: Investigating Challenges and Solutions Through the Lens of Memory Utilization | personal_study</title>
+<meta name="description" content="내가 좋아하는 컵, 내 아침 습관처럼 개인적인 기억을 로봇이 잘 쓰는지 시험하고 개선했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>Embodied Agents Meet Personalization: Investigating Challenges and Solutions Through the Lens of Memory Utilization</h1>
+    <p class="one">내가 좋아하는 컵, 내 아침 습관처럼 개인적인 기억을 로봇이 잘 쓰는지 시험하고 개선했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Taeyoon Kwon,</span> <span class="author">Dongwook Choi,</span> <span class="author">Hyojun Kim,</span> <span class="author">Sunghwan Kim,</span> <span class="author">Seungjun Moon,</span> <span class="author">Beong-woo Kwak,</span> <span class="author">Kuan-Hao Huang,</span> <span class="author">Jinyoung Yeo</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.16348;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇에게 내가 제일 좋아하는 컵을 가져와 아침을 차려 달라고 하면, 로봇은 어떤 컵인지와 아침을 어떻게 차리는지를 예전 대화에서 기억해 내야 한다. 기존 시험은 대부분 컵을 식탁에 놓으라는 분명한 지시만 다뤄 이런 능력을 재지 못했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MEMENTO는 같은 일을 두 번 시켜 기억력을 잰다. 처음에는 자세히 알려 주며 시킨다. 나중에는 내가 좋아하는 컵이라고만 말한다. 목표는 같고 말만 다르므로, 성공률이 떨어진 만큼이 기억을 못 쓴 정도다. 기억의 종류는 물건에 붙은 개인적 의미와, 순서가 있는 생활 습관 두 가지다. 기억 하나만 필요한 과제와 둘을 합쳐야 하는 과제로 나눴다.</p>
+<p>분석 결과를 바탕으로 새 기억 장치도 만들었다. 지난 일을 통째로 저장한 기록은 그대로 두고, 사용자에 대한 지식만 따로 그래프로 정리한다. 내 아침 습관은 이 물건, 다음에 저 물건이라는 식의 순서와 관계를 선으로 잇는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1320" height="704" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> MEMENTO의 두 단계. 목표는 같지만 두 번째 지시는 기억이 있어야 알아들을 수 있다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GPT-4o의 성공률은 자세한 지시에서 95.0%였지만 기억 하나가 필요하면 85.1%, 둘을 합쳐야 하면 63.9%로 떨어졌다. Llama-3.1-70b는 90.0%에서 8.3%까지 떨어졌다. 모델들은 좋아하는 물건은 대체로 기억했지만 순서가 있는 습관에는 약했다. 기억을 많이 꺼내 줄수록 오히려 헷갈리는 문제도 있었다. 새 기억 장치는 두 종류의 과제 모두에서 성능을 높였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1128" height="701" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 기억을 만들 때와 써야 할 때의 성능 차이. Joint는 기억 두 개를 합쳐야 하는 과제다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>시뮬레이터에서 물체 인식과 동작은 완벽하다고 가정하고 기억 능력만 쟀다. 저자들은 실제 환경의 복잡함을 다 담지 못한다고 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2503.00870/index.html">NeSyC: A Neuro-symbolic Continual Learner For Complex Embodied Tasks In Open Domains</a><br>로봇이 겪은 성공과 실패에서 규칙을 세우고 검증하며 낯선 환경에 맞춰 지식을 고쳐 간다.</li>
+<li><a href="../2503.20020/index.html">Gemini Robotics: Bringing AI into the Physical World</a><br>Gemini 2.0에 공간 이해와 로봇 동작을 가르쳐 섬세한 양손 작업까지 하게 했다.</li>
+<li><a href="../2505.19510/index.html">LLM Meets Scene Graph: Can Large Language Models Understand and Generate Scene Graphs? A Benchmark and Empirical Study</a><br>언어 모델 11개가 장면 그래프를 읽기는 잘하지만 글에서 만들기는 못한다는 것을 보였다.</li>
+<li><a href="../2507.12644/index.html">VLMgineer: Vision Language Models as Robotic Toolsmiths</a><br>시각언어 모델이 로봇에게 필요한 도구를 직접 설계하고 쓰는 방법까지 함께 찾게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

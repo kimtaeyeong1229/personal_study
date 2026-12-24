@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MixReasoning: Switching Modes to Think | personal_study</title>
+<meta name="description" content="한 응답 안에서 어려운 단계는 자세히, 쉬운 단계는 짧게 생각하도록 추론 모드를 오가게 한다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>MixReasoning: Switching Modes to Think</h1>
+    <p class="one">한 응답 안에서 어려운 단계는 자세히, 쉬운 단계는 짧게 생각하도록 추론 모드를 오가게 한다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Haiquan Lu,</span> <span class="author">Gongfan Fang,</span> <span class="author">Xinyin Ma,</span> <span class="author">Qi Li,</span> <span class="author">Xinchao Wang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.06052;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론 모델은 문제를 작은 단계로 나눠 긴 chain-of-thought로 푼다. 그런데 모든 단계를 똑같이 자세히 풀면 중복이 크다. 실제로는 몇 개의 핵심 단계만 정말 어렵고 답을 좌우하며, 나머지는 단순 계산이나 간단한 수정이다. 기존 방법은 응답 전체를 짧게 압축하거나, 질문 단위로 생각 모드를 켜고 끌 뿐이었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MixReasoning은 한 응답 안에서 추론 깊이를 바꾼다. 먼저 짧은 추론 데이터로 학습한 간결 모드 LoRA 어댑터를 기본 추론 모델에 붙인다. 어댑터의 세기 α를 조절하면 자세한 추론과 간결한 추론 사이를 오갈 수 있다.</p>
+<p>어디가 어려운지는 모델의 토큰 확신도로 판단한다. 최근 일정 구간의 토큰 확률이 낮아지면 어려운 부분으로 보고, 그 구간을 되돌려 생각 모드로 다시 생성한다. 확신도가 회복되면 다시 간결 모드로 돌아간다. 너무 자주 바뀌지 않게 켜는 기준과 끄는 기준을 다르게 둔다(hysteresis). 모델 구조와 상관없이 쓸 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="508" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> MixReasoning 개요. 토큰 확신도가 낮은 구간에서 생각 모드로 바꾸고, 확신도가 회복되면 간결 모드로 돌아간다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen3-8B에서 네 벤치마크 평균 정확도는 77.44에서 78.29로 올랐고 평균 토큰은 7027에서 5120으로 28% 줄었다. AIME 2024는 64.67에서 67.33으로 올랐다. 반면 응답 전체를 간결 모드로 돌리면(α = 32) 평균 정확도가 70.38로 떨어졌다. DeepSeek-R1-7B에서도 평균 정확도 67.76으로 원래(67.33)와 비슷하면서 토큰이 23% 줄었다. 저자들은 난이도에 따라 토큰이 13~49% 줄었다고 보고했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="759" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 네 벤치마크에서 원래 모델, 응답 전체 간결 모드, MixReasoning의 정확도와 토큰 수 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>논문에 별도 한계 절은 없다. 간결 모드용 LoRA를 따로 학습해야 하고, 전환 기준의 하이퍼파라미터를 정해야 한다. 평가는 수학과 과학 문제 중심이고, 코드와 상식 추론은 부록에 추가 결과가 있다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2508.10925/index.html">gpt-oss-120b &amp; gpt-oss-20b Model Card</a><br>OpenAI가 GPU 한 장에도 올라가는 추론 모델 두 개의 가중치를 공개했다.</li>
+<li><a href="../2508.12631/index.html">Beyond GPT-5: Making LLMs Cheaper and Better via Performance-Efficiency Optimized Routing</a><br>질문을 종류별로 묶고 묶음마다 맞는 모델로 보내 GPT-5보다 싸고 정확해졌다.</li>
+<li><a href="../2510.06750/index.html">Gold-Switch: Training-Free Superposition of Slow- and Fast- Thinking LLMs</a><br>추론 모델에서 과잉 사고에 해당하는 저차원 가중치 차이를 뽑아, 쉬운 입력에서만 꺼서 빠르게 답하게 한다.</li>
+<li><a href="../2510.09719/index.html">ICL-Router: In-Context Learned Model Representations for LLM Routing</a><br>각 LLM이 어려운 질문들에 어떻게 답했는지를 in-context 벡터로 요약해, 재학습 없이 새 모델도 라우팅한다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

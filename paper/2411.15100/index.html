@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XGrammar: Flexible and Efficient Structured Generation Engine for Large Language Models | personal_study</title>
+<meta name="description" content="문맥 없이 판정되는 토큰을 미리 걸러 JSON 형식 강제를 거의 공짜로 만든다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>XGrammar: Flexible and Efficient Structured Generation Engine for Large Language Models</h1>
+    <p class="one">문맥 없이 판정되는 토큰을 미리 걸러 JSON 형식 강제를 거의 공짜로 만든다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yixin Dong,</span> <span class="author">Charlie F. Ruan,</span> <span class="author">Yaxing Cai,</span> <span class="author">Ruihang Lai,</span> <span class="author">Ziyi Xu,</span> <span class="author">Yilong Zhao,</span> <span class="author">Tianqi Chen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>MLSys 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2411.15100;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM이 JSON이나 코드 문법을 꼭 지키게 하려면 토큰을 하나 낼 때마다 쓸 수 있는 토큰을 모두 가려내야 한다. Llama 3.1은 토큰이 12만 개가 넘는다. JSON처럼 괄호가 겹겹이 들어가는 문법은 지금 몇 겹 안에 있는지도 기억해야 해서 미리 계산하기가 더 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>XGrammar는 토큰을 두 무리로 나눈다. 대부분의 토큰은 바깥에 괄호가 몇 겹 있든 지금 위치만 보고 되는지 안 되는지 알 수 있다. 이런 판정은 미리 해서 저장해 둔다. 바깥 상황을 봐야 하는 소수의 토큰만 생성 중에 검사한다.</p>
+<p>검사할 토큰이 적으므로 남은 일도 빨라진다. 괄호 상태는 여러 갈래를 나무 모양으로 함께 저장해 복사하지 않고 되돌아갈 수 있게 했다. 또 GPU가 다음 토큰을 계산하는 동안 CPU가 문법 검사를 겹쳐서 하게 해 기다리는 시간을 없앴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="973" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 전체 구조. 미리 판정한 토큰 저장소와 생성 중 검사할 소수의 토큰을 나눠 다룬다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="738" height="605" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 토큰을 세 무리로 나눈 예. 항상 허용, 항상 거절, 바깥 상황을 봐야 하는 것이다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Llama 3.1에 JSON 문법을 쓰면 생성 중에 검사할 토큰은 전체의 1% 미만(1134개)이었다. 토큰 하나당 검사 시간은 JSON에서 40 µs 미만으로, 비교한 도구 중 가장 빨랐다. 가장 좋은 기존 도구보다 JSON 항목 규칙에서는 최대 3배, 일반 문법에서는 100배 넘게 빨랐다. 문법 검사를 켜도 토큰당 생성 시간은 6.2 ms에서 6.3 ms로 거의 같았다. 함수 호출 형식이 맞는 비율은 62%에서 100%가 됐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig9.webp" width="738" height="562" loading="lazy" alt="Figure 9"></div>
+    <figcaption><b>Figure 3:</b> 토큰당 검사 시간. XGrammar가 네 가지 형식 모두에서 가장 짧다.</figcaption>
+    <div class="src">Figure 9, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>보장하는 것은 문법이 맞는지이고 내용이 맞는지는 아니다. 핵심 실험은 주로 Llama 3.1 8B로 했고, XML과 Python 형식은 만들어 낸 데이터로 시험했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.20774/index.html">Are LLM-Judges Robust to Expressions of Uncertainty? Investigating the effect of Epistemic Markers on LLM-based Evaluation</a><br>잘 모르겠다는 말 한마디가 붙으면 AI 채점자는 맞는 답도 틀렸다고 한다.</li>
+<li><a href="../2411.08891/index.html">Reliable Decision Making via Calibration Oriented Retrieval Augmented Generation</a><br>찾아온 문서가 정말 옳은 결정으로 이어질지 예측해 문서를 고르고 확신도 알려 준다.</li>
+<li><a href="../2412.13663/index.html">Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference</a><br>BERT를 요즘 기술로 다시 만들어 더 빠르고 긴 글도 읽게 했다.</li>
+<li><a href="../2505.14489/index.html">Reasoning Models Better Express Their Confidence</a><br>오래 생각하는 추론 모델은 문제만 잘 푸는 게 아니라 자기 확신도 더 정확히 말한다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

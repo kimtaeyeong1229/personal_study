@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Glimpse of Training VLMs as Foundation Models for Robotic Manipulation | personal_study</title>
+<meta name="description" content="로봇 동작을 짧은 말로 바꿔 배워 작은 모델도 새 환경에서 움직인다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>A Glimpse of Training VLMs as Foundation Models for Robotic Manipulation</h1>
+    <p class="one">로봇 동작을 짧은 말로 바꿔 배워 작은 모델도 새 환경에서 움직인다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Meng-Hao Guo,</span> <span class="author">Yi Zhang,</span> <span class="author">Zhe-Han Mo,</span> <span class="author">Han-Zheng Wang,</span> <span class="author">Jia-Jun Wang,</span> <span class="author">Xin-Sheng Chen,</span> <span class="author">Jiaxi Song,</span> <span class="author">Yi-Xuan Deng</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.29338;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇 정책은 보통 아주 촘촘한 숫자로 동작을 배운다. 이렇게 하면 언어 모델이 원래 가진 지식과 연결되기 어렵고, 환경이 바뀌면 쉽게 무너진다. 큰 범용 모델은 이런 점에서 낫지만 공개되지 않았거나 느리다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>길을 알려 줄 때 발목 각도를 말하지 않고 &quot;앞으로 다섯 걸음&quot;이라고 한다. nanoAstra도 로봇 데이터를 &quot;x 방향으로 5.0 이동&quot;, &quot;집게 닫기&quot; 같은 짧은 말로 바꾼다. 여기에 &quot;지금 어디까지 했는지&quot;를 적은 진행 상황을 함께 쓰게 한다. 5,000시간이 넘는 로봇 데이터를 이렇게 정리했다.</p>
+<p>로봇만 가르치면 원래의 그림 이해 능력을 잊기 쉽다. 그래서 로봇 일을 할 때는 전용 안내문을 붙이고, 일반적인 그림 질문도 섞어 가르친다. 실행할 때는 앞 동작이 끝나기 전에 다음 답을 미리 만들어 기다리는 시간을 줄인다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="738" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 여러 로봇 데이터를 거르고 맞춘 뒤 짧은 말로 된 동작으로 바꾸는 과정이다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>학습에 없던 RoboTwin 2.0의 무작위 환경에서 nanoAstra-9B의 성공률은 17.8%였다. 로봇 전용 모델 π0.5는 1.4%, 출발점인 Qwen3.5-9B는 생각하는 모드로 8.2%였다. 미리 만들기를 쓰자 멈춰 있는 시간의 비율이 35.0%에서 6.9%로 줄었다. 생각하는 모드를 켠 훨씬 큰 Qwen3.5-397B-A17B도 9.0%였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="740" height="797" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 처음 보는 무작위 환경에서 다른 모델들과 비교한 성공률이다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>비교 대상보다 높지만 절대 성공률은 낮다. RoboDojo Open에서는 4.75%였다. 전자레인지 문을 끝까지 못 열거나 어디까지 했는지 착각하는 실패가 있었고, 원래의 일반 능력도 조금 떨어졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig8.webp" width="1401" height="825" loading="lazy" alt="Figure 8"></div>
+    <figcaption><b>Figure 3:</b> 실패 사례. 문을 덜 열거나 진행 상황을 잘못 판단했다.</figcaption>
+    <div class="src">Figure 8, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.34527/index.html">LLM4Robot-Bench: How Far Can GPT-6 Astra Go in Robotic Manipulation? A Hierarchical, Paired Sim-Real Benchmark</a><br>물건에 닿는 일을 세 단계로 나눠 GPT-6 Astra의 한계를 쟀다.</li>
+<li><a href="../2611.16009/index.html">JustRUA: A Controlled Study of GPT-6 Robot-Use Agents</a><br>로봇 AI에 붙이는 장치를 하나씩 시험해 꼭 필요한 것만 남겼다.</li>
+<li><a href="../2611.41846/index.html">Harness$^2$: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation</a><br>모자란 눈과 손재주를 AI가 시뮬레이션에서 스스로 만들어 붙인다.</li>
+<li><a href="../2612.10080/index.html">PhysicalHarm: Safety Testing of Foundation Models for Robotics</a><br>로봇 AI는 위험한 부탁을 거절할 줄 알면서도 시키면 절반 넘게 한다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

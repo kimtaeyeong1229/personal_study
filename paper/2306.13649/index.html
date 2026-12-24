@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes | personal_study</title>
+<meta name="description" content="작은 모델이 스스로 쓴 글에 큰 모델이 의견을 주는 방식으로 지식을 옮겨 성능을 높였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes</h1>
+    <p class="one">작은 모델이 스스로 쓴 글에 큰 모델이 의견을 주는 방식으로 지식을 옮겨 성능을 높였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Rishabh Agarwal,</span> <span class="author">Nino Vieillard,</span> <span class="author">Yongchao Zhou,</span> <span class="author">Piotr Stanczyk,</span> <span class="author">Sabela Ramos,</span> <span class="author">Matthieu Geist,</span> <span class="author">Olivier Bachem</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2306.13649;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>지식 증류는 큰 모델(교사)의 능력을 작은 모델(학생)에게 옮겨 비용을 줄이는 방법이다. 보통은 정답이나 교사가 쓴 문장을 학생이 따라 하게 한다. 그런데 실제로 쓸 때 학생은 자기가 방금 쓴 단어에 이어서 쓴다. 학습 때 본 적 없는 자기 실수가 나오면 거기서부터 계속 어긋난다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>운전을 배울 때 강사의 운전 영상만 보는 것과, 직접 운전하면서 옆에서 지적을 받는 것의 차이와 비슷하다. GKD는 뒤쪽을 택한다. 학생이 직접 문장을 생성하고, 교사는 그 문장의 매 단어 자리에서 자기라면 어떤 단어에 얼마의 확률을 줄지 알려 준다. 학생은 그 확률에 가까워지도록 학습한다.</p>
+<p>학생이 쓴 글과 정해진 데이터를 섞는 비율은 조절할 수 있다. 두 확률의 차이를 재는 방법도 여러 가지 중에서 고를 수 있게 했다. 학생이 작아 교사를 다 흉내 낼 수 없을 때는 이 선택이 결과를 바꾼다. 강화학습의 보상과 함께 쓰는 것도 가능하다. 실험에는 T5 계열 모델을 썼고, 교사는 약 3B 크기의 T5-XL이다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>기존 증류 방법이 얻는 향상 폭과 비교하면, GKD의 향상 폭은 여러 학생 크기 평균으로 요약에서 2.1배, 번역에서 1.7배, 산수 문제에서 1.9배였다. 지시 따르기용으로 증류했을 때는 학습에 쓰지 않은 BBH와 MMLU 시험에서 정확도가 각각 2%, 1% 올랐다. 산수 문제에서는 학생이 직접 쓴 데이터의 비율이 25%를 넘으면 비율을 높일수록 대체로 성능이 좋아졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1220" height="671" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 학생 크기별 요약, 번역, 산수 성능. 가로선은 교사의 성능이고, GKD가 다른 증류 방법보다 교사에 가깝다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig8.webp" width="628" height="494" loading="lazy" alt="Figure 8"></div>
+    <figcaption><b>Figure 2:</b> 산수 문제에서 학생이 직접 쓴 데이터의 비율을 바꾼 결과다.</figcaption>
+    <div class="src">Figure 8, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>학생이 매번 글을 생성해야 하므로 학습이 느려진다. GSM8K에서는 고정 데이터를 쓸 때보다 1.8~2.2배의 계산이 들었다. 차이를 재는 방법 중 무엇이 가장 좋은지는 과제마다 달랐고, 실험은 T5 계열의 비교적 작은 모델에서 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2305.18290/index.html">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a><br>보상 모델과 강화학습 없이, 두 답의 선호 비교만으로 언어 모델을 바로 학습시켰다.</li>
+<li><a href="../2305.20050/index.html">Let&#x27;s Verify Step by Step</a><br>풀이의 최종 답이 아니라 단계마다 맞고 틀림을 가르쳐, 더 믿을 만한 채점 모델을 만들었다.</li>
+<li><a href="../2309.00267/index.html">RLAIF vs. RLHF: Scaling Reinforcement Learning from Human Feedback with AI Feedback</a><br>사람 대신 AI가 답의 우열을 매겨도 사람이 매긴 것과 비슷한 성능이 나온다는 것을 보였다.</li>
+<li><a href="../2310.01377/index.html">UltraFeedback: Boosting Language Models with Scaled AI Feedback</a><br>GPT-4의 채점을 100만 건 넘게 모아, 공개 모델도 쓸 수 있는 대규모 선호 데이터를 만들었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

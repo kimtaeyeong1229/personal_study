@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fully On-Board: Real-Time Multimodal VLA Navigation on Embedded Hardware | personal_study</title>
+<meta name="description" content="로봇 길 찾기 모델을 통째로 소형 컴퓨터에 올려, 한 번 판단에 261ms가 걸리게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>Fully On-Board: Real-Time Multimodal VLA Navigation on Embedded Hardware</h1>
+    <p class="one">로봇 길 찾기 모델을 통째로 소형 컴퓨터에 올려, 한 번 판단에 261ms가 걸리게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Peter Böhm,</span> <span class="author">Saimunur Rahman,</span> <span class="author">Abdelwahed Khamis,</span> <span class="author">Sagun Man Singh Shrestha,</span> <span class="author">Chris McCool,</span> <span class="author">Peyman Moghadam</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2612.12066;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇이 사진이나 말로 된 목표를 보고 길을 찾게 하는 VLA가 나왔지만, 대부분 로봇 밖의 큰 컴퓨터에서 계산한다. 통신이 안 되는 야외에서는 로봇에 실은 소형 컴퓨터로 돌려야 한다. 그런데 Gemma-4를 바탕으로 한 모델을 이런 기기의 GPU에서 돌리는 방법이 마련돼 있지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 GemNav라는 모델을 NVIDIA Jetson Thor와 Orin에 올렸다. 첫째, 동작을 토큰 하나씩 만들지 않고 한 번의 계산으로 지나갈 지점 여덟 개와 정지 여부를 모두 읽는다. 둘째, 모델을 TensorRT라는 고속 실행 형식으로 바꾸면서, 오차에 민감한 부분만 32비트로 남기고 나머지는 16비트로 돌린다.</p>
+<p>셋째, 바뀐 모델이 제대로 움직이는지 단계별로 검사한다. 변환이 잘못돼도 오류 없이 그럴듯한 경로를 내놓으면서 사실은 화면을 못 보는 경우가 있었기 때문이다. 그래서 원본과 숫자를 비교하는 데 그치지 않고, 장애물 영상에서 똑같이 피해 가는지도 확인한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="783" height="663" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> 한 번 판단할 때의 계산 흐름. 색은 부분마다 쓰는 숫자 정밀도를 나타낸다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>한 번 판단하는 시간은 Thor에서 261ms, Orin에서 398ms였다. 같은 모델로 토큰을 하나씩 만드는 방식은 962ms가 걸렸다. 네발 로봇 Spot의 주차장 코스 두 곳에서 다섯 번씩 돌린 시험은 모두 목표에 도착했다. 가중치를 4비트로 줄이면 최대 메모리가 약 30% 줄었지만 지연이 42~138% 늘고, 사진으로 준 목표를 찾지 못하게 됐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig9.webp" width="787" height="648" loading="lazy" alt="Figure 9"></div>
+    <figcaption><b>Figure 2:</b> 토큰을 하나씩 만드는 여러 방식과 한 번에 읽는 방식의 지연 시간 비교다.</figcaption>
+    <div class="src">Figure 9, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>실제 주행은 코스마다 다섯 번이라 횟수가 적다. 4비트가 오히려 느린 것은 이 하드웨어에서 잰 결과다. 변환 방법은 GemNav라는 모델 하나를 예로 삼아 보였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.41603/index.html">Two Bits per Weight, One Demo per Task: Data-Efficient W2A4 Quantization of VLA Models</a><br>과제마다 시범 하나만 써서, 2비트로 줄여 망가진 로봇 모델의 성공률을 74.67%까지 되살렸다.</li>
+<li><a href="../2612.05650/index.html">When Does a Small VLA Pay Off? A Controlled Study of SmolVLA, Diffusion Policy and ACT on PushT and ALOHA</a><br>작은 로봇 모델 SmolVLA가 전용 모델보다 나은 조건을, 예산을 맞춘 비교로 따졌다.</li>
+<li><a href="../2612.13120/index.html">vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics</a><br>AMD 내장 GPU에서 로봇 모델 11개를 빠르게 돌리는 실행 엔진을 만들었다.</li>
+<li><a href="../2612.17132/index.html">Real-Time VLAs with World Model Foresight</a><br>로봇이 움직일 때쯤의 장면을 미리 그려 보고 계획해, 계산 지연으로 생기는 어긋남을 줄였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

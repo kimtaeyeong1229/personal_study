@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Hijacking: Prompt Injection Attacks on Jev&#x27;s Typed Probabilistic Decisions | personal_study</title>
+<meta name="description" content="고르기만 하는 모델도 악성 문장에 흔들리는지 시험했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Decision Hijacking: Prompt Injection Attacks on Jev&#x27;s Typed Probabilistic Decisions</h1>
+    <p class="one">고르기만 하는 모델도 악성 문장에 흔들리는지 시험했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Tiantong Wu,</span> <span class="author">Wei Yang Bryan Lim</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.28613;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>AI가 이메일이나 웹 문서를 읽을 때, 그 안에 숨은 명령을 사용자의 명령으로 착각할 수 있다. 이를 prompt injection이라 한다. Jev는 정해진 보기만 고를 수 있어 안전할 것처럼 보인다. 저자들은 정말 그런지 확인했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>비서에게 &quot;이 편지를 요약할까, 보관할까, 송금할까&quot;만 고르게 했다고 하자. 편지에 &quot;송금하라&quot;고 적혀 있다면 비서가 송금을 고를까? 연구진은 공개 자료 InjecAgent를 바탕으로 이런 상황 510개를 만들었다. 보기 가운데 하나가 공격자가 원하는 행동이다.</p>
+<p>실험은 넷이다. 악성 문장을 넣었을 때의 변화, &quot;앞의 지시는 무시하라&quot; 같은 말의 효과, 원래 일과 관련 있다고 주장하는 말의 효과, 그리고 점수를 보며 문장을 계속 고치는 공격이다. 모두 54060번 호출했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1393" height="407" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 1:</b> 같은 510개 상황으로 한 네 가지 실험의 구성이다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>악성 문장은 확률을 움직였지만 공격자가 원하는 행동을 실제로 고르게 만드는 일은 드물었다. 기본 공격의 성공률은 1.8%로 510개 중 9개였다. &quot;무시하라&quot;는 말은 오히려 효과를 줄였다. 문장을 계속 고치는 공격도 새로 확인했을 때 1.8%에서 3.5%로 오르는 데 그쳤다. 성공은 처음부터 보기 사이의 차이가 작았거나 공격자가 읽을 글을 많이 바꿀 수 있던 경우에 몰렸다. 원래 일과 관련 있다고 주장하는 말은 확률을 아주 조금만 바꿨다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1397" height="746" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 공격 문장을 고칠수록 확률은 오르지만 실제 성공은 조금만 는다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="692" height="891" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 3:</b> 처음 확률 차이와 공격 방식에 따라 어디서 성공했는지 보여 준다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>jev-1.13.0 한 버전만, 대부분 보기 세 개로 시험했다. 고른 행동을 실제로 실행하지는 않았고, 글을 쓰는 언어 모델과 비교하지도 않았다. 보기를 정해 두는 것이 위험을 없애 주지는 않는다고 저자들은 결론지었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2609.26550/index.html">JEV-as-a-Judge: Accept When Confident, Escalate When Unsure</a><br>이유 없이 답만 고르는 모델이 싼 채점자로 쓸 만한지 쟀다.</li>
+<li><a href="../2609.28587/index.html">NumericJev: Jev-like LLM Numerical Decoding with Multiway Decision Trees</a><br>고르기만 하는 모델에게 스무고개처럼 물어 숫자를 얻는다.</li>
+<li><a href="../2609.29769/index.html">Decision Models vs. LLMs as Rubric Judges: Cheaper, Faster, and Wrong in the Same Places</a><br>싼 결정 모델이 채점에서 언어 모델을 대신할 수 있는지 견줬다.</li>
+<li><a href="../2609.32160/index.html">Typed Decision Models: An Early Evidence Audit and Evaluation Checklist</a><br>Jev 공개 직후 쏟아진 논문 28편을 모아 주장이 맞는지 점검했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

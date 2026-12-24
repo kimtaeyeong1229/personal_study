@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AsyncOPD: How Stale Can On-Policy Distillation Be? | personal_study</title>
+<meta name="description" content="on-policy distillation을 비동기로 돌릴 때 낡은 데이터의 영향">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>AsyncOPD: How Stale Can On-Policy Distillation Be?</h1>
+    <p class="one">on-policy distillation을 비동기로 돌릴 때 낡은 데이터의 영향</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wonjun Kang,</span> <span class="author">Kevin Galim,</span> <span class="author">Seunghyuk Oh,</span> <span class="author">Minjun Kang,</span> <span class="author">Sanghyun Park,</span> <span class="author">Donghoon Kim,</span> <span class="author">Minjae Lee,</span> <span class="author">Minseo Kim</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.24143;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>on-policy distillation은 학생의 생성 시간이 병목이다. 비동기로 돌리면 빨라지지만 예전 정책이 만든 데이터를 쓰게 되고, 그 영향은 덜 연구됐다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>선생 점수를 제한된 크기로 저장하는 현실적 조건에서 분석했다. 손실 방향, 비동기 RL의 안정화 기법, 저장량에 따른 편향과 분산을 살피고 AsyncOPD를 공개했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="900" height="482" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>forward KL은 낡은 데이터에 강하고 reverse KL은 약했다. AsyncOPD는 동기 학습과 비슷한 정확도로 처리량을 1.6배에서 3.8배 높였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.13054/index.html">TWLA: Achieving Ternary Weights and Low-Bit Activations for LLMs via Post-Training Quantization</a><br>가중치 1.58비트, 활성값 4비트까지 줄이는 TWLA</li>
+<li><a href="../2606.19607/index.html">Which Pairs to Compare for LLM Post-Training?</a><br>어떤 답 쌍에 사람 라벨을 붙일지 고르는 설계를 제안했다</li>
+<li><a href="../2606.27739/index.html">The Weakest Link Tells It All: Outcome-Supervised Process Reward Modeling via Learnable Credit Assignment</a><br>가장 약한 고리에 책임을 묻는 과정 reward model 학습</li>
+<li><a href="../2606.30923/index.html">Behavior Cloning is Not All You Need: The Optimality of On-Policy Distillation for Noisy Expert Feedback</a><br>잡음 섞인 선생에게서는 on-policy distillation이 SFT보다 유리하다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

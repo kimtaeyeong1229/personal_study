@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLARE: Robot Learning with Implicit World Modeling | personal_study</title>
+<meta name="description" content="로봇이 동작을 정하면서 앞으로 보일 장면의 요약도 함께 떠올리게 해 성공률을 높였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>FLARE: Robot Learning with Implicit World Modeling</h1>
+    <p class="one">로봇이 동작을 정하면서 앞으로 보일 장면의 요약도 함께 떠올리게 해 성공률을 높였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ruijie Zheng,</span> <span class="author">Jing Wang,</span> <span class="author">Scott Reed,</span> <span class="author">Johan Bjorck,</span> <span class="author">Yu Fang,</span> <span class="author">Fengyuan Hu,</span> <span class="author">Joel Jang,</span> <span class="author">Kaushil Kundalia</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CoRL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.15659;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇이 앞일을 예측하면 더 잘 움직일 수 있다. 그래서 미래 화면을 통째로 그려 보는 방법이 있지만 계산이 무겁고 동작과 상관없는 세세한 부분까지 맞춰야 한다. 예측의 장점만 가볍게 얻는 방법이 필요했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>바둑을 둘 때 몇 수 뒤의 판을 세세히 그리기보다 대략의 형세를 떠올리는 것과 같다. FLARE는 동작을 만드는 모델에 &quot;미래 토큰&quot;을 몇 개 끼워 넣는다. 그리고 이 토큰이 잠시 뒤 실제로 보일 장면의 요약 벡터와 같아지도록 학습한다. 화면을 그리지는 않는다.</p>
+<p>기존 모델의 구조를 거의 바꾸지 않아도 된다. 동작 기록이 없는 사람 1인칭 영상도 미래 장면 맞히기 학습에는 쓸 수 있다. 그래서 로봇 시범이 적을 때 도움이 된다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1232" height="690" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> FLARE의 구조. 미래 토큰을 앞으로 볼 장면의 요약에 맞춘다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 과제를 한 모델로 푸는 시뮬레이션에서 RoboCasa 24개 과제 평균은 70.1%로, 미래 맞히기를 뺀 같은 모델의 61.9%보다 높았다. 사람 모양 로봇 GR1의 24개 과제에서는 55.0% 대 44.0%였다. 실제 GR1 로봇에서는 최대 95.1%를 냈다. 처음 보는 모양의 물체는 물체당 시범 하나로 최대 60%, 시범 열 개와 사람 영상을 함께 쓰면 80%를 성공했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1226" height="473" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> RoboCasa와 GR1 시뮬레이션의 성공률.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig7.webp" width="1220" height="434" loading="lazy" alt="Figure 7"></div>
+    <figcaption><b>Figure 3:</b> 처음 보는 물체에 대한 결과. 사람 영상을 더한 효과를 보여 준다.</figcaption>
+    <div class="src">Figure 7, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>주로 집어서 옮기는 과제를 다뤘다. 사람 영상은 머리에 GoPro를 쓰고 정해진 환경에서 찍은 것이라, 자연스러운 환경의 다양한 영상으로 넓히는 일이 남아 있다. 새 물체에도 로봇 시범이 조금은 필요하다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.06111/index.html">UniVLA: Learning to Act Anywhere with Task-centric Latent Actions</a><br>동작 기록이 없는 영상에서도 할 일과 관련된 움직임만 골라 배운다.</li>
+<li><a href="../2505.08787/index.html">UniSkill: Imitating Human Videos via Cross-Embodiment Skill Representations</a><br>사람 영상과 로봇 영상에서 몸의 생김새와 무관한 동작 표현을 배워, 사람 시범을 로봇이 따라 하게 했다.</li>
+<li><a href="../2506.21539/index.html">WorldVLA: Towards Autoregressive Action World Model</a><br>한 모델이 동작도 만들고 그 동작 뒤의 장면도 예측한다.</li>
+<li><a href="../2510.00695/index.html">HAMLET: Switch your Vision-Language-Action Model into a History-Aware Policy</a><br>지금 화면만 보던 로봇 모델에 가벼운 기억 장치를 붙여, 앞 상황을 알아야 하는 일을 하게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

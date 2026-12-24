@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynin-Robotics: Omnimodal Unified Diffusion Vision-Language-Action Model | personal_study</title>
+<meta name="description" content="하나의 마스크 확산 모델로 행동, 미래 장면, 목표 상태를 함께 예측하는 VLA를 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Dynin-Robotics: Omnimodal Unified Diffusion Vision-Language-Action Model</h1>
+    <p class="one">하나의 마스크 확산 모델로 행동, 미래 장면, 목표 상태를 함께 예측하는 VLA를 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hoeun Lee,</span> <span class="author">Jaeik Kim,</span> <span class="author">Jusang Oh,</span> <span class="author">Jinhyeok Kim,</span> <span class="author">Geon Choi,</span> <span class="author">Hyeonggeun Kim,</span> <span class="author">Jaeyoung Do</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.13053;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇 정책이 목표 장면과 행동에 따른 장면 변화를 미리 예측할 수 있으면 행동을 고르는 데 도움이 된다. 하지만 기존 VLA는 보통 행동 전용 모듈을 따로 두거나, 영상 생성 모델과 행동 모델을 따로 연결한다. 이 예측들을 한 모델 안에서 함께 배우고 실행 중에 조합하는 방법이 필요하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Dynin-Robotics는 omnimodal 마스크 확산 모델 Dynin-Omni 위에 만들었다. 마스크 확산은 일부 토큰을 가린 뒤 보이는 문맥으로 가려진 토큰을 복원하는 방식이다. 언어, 영상 관측, 목표, 행동을 모두 이산 토큰으로 바꿔 한 시퀀스에 넣는다.</p>
+<p>무엇을 보여 주고 무엇을 가리느냐만 바꿔, 같은 모델이 행동 예측, 행동에 따른 다음 장면 예측, 최종 목표 장면 예측, 궤적에서 지시문 복원을 배운다. 실행 때는 목표 예측으로 행동을 안내하거나 행동과 다음 장면을 함께 다듬을 수 있다. Open X-Embodiment의 48개 데이터셋, 약 133만 개 궤적으로 계속 사전학습했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="695" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> Dynin-Robotics 개요. 하나의 마스크 확산 모델이 언어, 영상, 행동 토큰을 한 시퀀스에서 다룬다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LIBERO 평균 성공률은 98.1%였고, 추가 학습 없이 옮긴 LIBERO-Plus에서는 73.0%였다. Franka Research 3 실제 로봇의 네 조건 평균은 78.4%로 π0.5의 76.9%보다 높았다. 로봇 사전학습 없이 시작하면 VLABench 성공률이 3.26%에 그쳤지만, 사전학습 뒤에는 49.61%였다. 행동 단독 학습 대신 전체 목표 혼합으로 학습하면 바뀐 지시문에서의 성공률이 33.88%에서 47.28%로 올랐다. 블록 병렬 디코딩으로 행동 디코딩이 최대 29.2배 빨라졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1401" height="1074" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 2:</b> 같은 확산 인터페이스로 만드는 여섯 가지 추론 조합. 행동 단독부터 목표 안내와 장면 예측 결합까지.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>보조 예측이 도움이 되는지는 예측을 어떻게 조합하느냐에 달려 있었고, 일부 조합은 행동 단독보다 낮았다. 진단 실험은 VLABench 두 과제에서 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2607.00666/index.html">Domain Arithmetic: One-Shot VLA Adaptation under Environmental Shifts</a><br>시범 한 번만으로, 환경이 바뀐 만큼의 변화만 뽑아 로봇 모델에 더해 주었다.</li>
+<li><a href="../2607.11498/index.html">See like a Robot: Robot-Centric Pointmaps for VLA Models</a><br>로봇 눈에 보이는 점마다 손끝에서 얼마나 떨어졌는지를 알려 주어 정확히 잡게 했다.</li>
+<li><a href="../2609.18259/index.html">M2Tok: Multi-head Multi-codebook Discrete Action Tokenization for Vision-Language-Action Models</a><br>여러 헤드와 코드북으로 행동을 토큰화해 재구성 오차를 줄인 M2Tok을 제안했다.</li>
+<li><a href="../2609.25558/index.html">HABILIS Brain 0: Geometry-Change Supervision for Vision-Language-Action and Residual Flow Recovery</a><br>지금 모습이 아니라 잠시 뒤 공간이 어떻게 달라질지를 맞히게 해서 로봇 모델을 가르쳤다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QUART-Online: Latency-Free Large Multimodal Language Model for Quadruped Robot Learning | personal_study</title>
+<meta name="description" content="행동 여러 개를 짧은 코드로 묶어 내게 해, 네발 로봇용 대형 모델을 2Hz에서 50Hz로 끌어올렸다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>QUART-Online: Latency-Free Large Multimodal Language Model for Quadruped Robot Learning</h1>
+    <p class="one">행동 여러 개를 짧은 코드로 묶어 내게 해, 네발 로봇용 대형 모델을 2Hz에서 50Hz로 끌어올렸다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xinyang Tong,</span> <span class="author">Pengxiang Ding,</span> <span class="author">Yiguo Fan,</span> <span class="author">Donglin Wang,</span> <span class="author">Wenjie Zhang,</span> <span class="author">Can Cui,</span> <span class="author">Mingyang Sun,</span> <span class="author">Han Zhao</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICRA 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2412.15576;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>이미지와 말을 이해하는 큰 모델로 네발 로봇을 움직이면 새로운 지시에도 잘 대응한다. 하지만 8B 크기의 기존 모델 QUART는 1초에 2번만 행동을 낼 수 있어, 50Hz로 움직이는 로봇 제어기를 따라가지 못한다. 장애물이 나타나도 반응이 늦어 부딪친다. 모델을 줄이면 빨라지지만, 2.7B로 줄였을 때 처음 보는 과제 성공률이 0.74에서 0.11로 무너졌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>QUART-Online은 모델은 그대로 두고 행동을 표현하는 방법을 바꿨다. 악보를 음표 하나씩 부르는 대신 자주 쓰는 마디에 번호를 붙여 번호만 부르는 식이다. 연속된 행동 여러 개를 한 묶음으로 보고, 비슷한 묶음을 대표하는 코드 몇 개로 바꾼다.</p>
+<p>먼저 행동 묶음을 코드로 바꾸고 다시 되돌리는 작은 변환기를 학습한다. 그다음 큰 모델이 이미지와 지시를 보고 이 코드를 내도록 미세조정한다. 코드 몇 개만 만들면 행동 10개가 한꺼번에 나오므로 로봇 제어기와 같은 속도로 움직인다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="639" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 기존 QUART와 QUART-Online 비교. 짧은 코드를 내고 한 번에 여러 행동으로 풀어 속도를 맞춘다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>행동 10개씩 묶은 QUART-Online은 50Hz로 동작했다. 처음 보는 물체와 장면에서 평균 성공률은 0.68로 QUART의 0.37보다 높았고, 처음 보는 지시문에서는 0.79로 0.52보다 높았다. 장애물을 피해 가는 과제에서는 각각 0.58과 0.80으로, QUART의 0.2와 0.41보다 크게 좋았다. 논문은 평균 성공률이 65% 올랐다고 정리했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1401" height="421" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 위쪽 QUART는 반응이 늦어 빨간 막대에 부딪치고, 아래쪽 QUART-Online은 제때 방향을 바꿔 피한다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>모델이 관절 각도까지 직접 내지는 않고 큰 움직임 명령만 내며, 관절 제어는 따로 있는 제어기가 한다. 복잡한 지형에서는 아직 시험하지 않았다고 저자들이 밝혔다. 짐을 내리는 과제의 성공률은 0.18과 0.24로 여전히 낮다. 정량 평가는 시뮬레이션에서 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2412.01034/index.html">Quantization-Aware Imitation-Learning for Resource-Efficient Robotic Control</a><br>로봇 정책을 4비트로 줄이면서 원래 모델의 동작을 따라 하게 학습한다.</li>
+<li><a href="../2412.11499/index.html">Embodied CoT Distillation From LLM To Off-the-shelf Agents</a><br>큰 언어 모델의 추론을 생각하는 작은 모델과 계획하는 작은 모델로 나눠 옮겨, 작은 기기에서도 집안일 계획을 세웠다.</li>
+<li><a href="../2502.02175/index.html">VLA-Cache: Efficient Vision-Language-Action Manipulation via Adaptive Token Caching</a><br>로봇 화면에서 안 변한 부분의 계산 결과를 다음 순간에 다시 쓴다.</li>
+<li><a href="../2503.02310/index.html">PD-VLA: Accelerating Vision-Language-Action Model Integrated with Action Chunking via Parallel Decoding</a><br>로봇 동작의 숫자들을 한 개씩이 아니라 한꺼번에 추측하고 고쳐 나간다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

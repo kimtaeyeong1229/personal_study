@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muon is Scalable for LLM Training | personal_study</title>
+<meta name="description" content="새 최적화 방법 Muon을 큰 모델에 맞게 고쳐 학습 계산을 절반쯤으로 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Muon is Scalable for LLM Training</h1>
+    <p class="one">새 최적화 방법 Muon을 큰 모델에 맞게 고쳐 학습 계산을 절반쯤으로 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jingyuan Liu,</span> <span class="author">Jianlin Su,</span> <span class="author">Xingcheng Yao,</span> <span class="author">Zhejun Jiang,</span> <span class="author">Guokun Lai,</span> <span class="author">Yulun Du,</span> <span class="author">Yidao Qin,</span> <span class="author">Weixin Xu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.16982;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모델을 학습할 때 가중치를 어느 방향으로 얼마나 고칠지 정하는 규칙을 optimizer라 한다. 큰 언어 모델은 대부분 AdamW를 쓴다. Muon은 작은 모델에서 더 빨리 배우는 것으로 주목받았지만, 수십억 파라미터와 수조 토큰 규모에서도 통하는지는 확인되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Muon은 수정 방향을 고르게 편다. 보통의 수정값은 몇 가지 큰 방향에 쏠려 작은 방향의 배움이 묻힌다. Muon은 수정 행렬을 직교화해 모든 방향의 크기를 비슷하게 맞춘다. 덕분에 드러나지 않던 방향도 함께 배운다.</p>
+<p>큰 모델에 쓰려고 두 가지를 고쳤다. 가중치가 계속 커지지 않게 조금씩 줄이는 weight decay를 더했고, 행렬 모양에 따라 달라지던 수정 크기를 맞췄다. 여러 GPU에 나눠 계산하는 구현도 만들었다. 이를 써서 전체 16B 중 3B를 골라 쓰는 MoE 모델 Moonlight를 5.7조 토큰으로 학습했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1385" height="638" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> weight decay를 더하기 전과 후의 검증 손실. 더해야 오래 학습해도 좋은 상태가 유지된다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>크기를 바꿔 가며 비교했을 때 Muon은 AdamW와 같은 성능에 약 52%의 계산만 필요했다. 같은 모델을 1.2조 토큰까지 학습한 비교에서는 HumanEval이 37.2 대 29.3, MATH가 19.8 대 16.1로 높았고 MMLU는 60.4 대 60.2로 비슷했다. 다 학습한 Moonlight의 MMLU는 70.0으로, 구조와 토큰 수가 비슷한 모델의 58.3보다 높았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="720" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 왼쪽은 Muon과 Adam의 계산량별 손실, 오른쪽은 Moonlight와 다른 모델의 비용 대비 성능.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table4.webp" width="1012" height="672" loading="lazy" alt="Table 4"></div>
+    <figcaption><b>Figure 3:</b> AdamW와 Muon으로 같은 모델을 1.2조 토큰까지 학습한 비교.</figcaption>
+    <div class="src">Table 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>행렬이 아닌 일부 파라미터에는 아직 Adam을 함께 쓴다. 이미 공개된 Qwen2.5-7B를 Muon으로 미세 조정했을 때는 Adam보다 나은 점이 없었다. 사전학습과 미세 조정에 서로 다른 방법을 쓰면 성능이 떨어지는 현상도 남은 과제로 꼽았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.02732/index.html">Peri-LN: Revisiting Normalization Layer in the Transformer Architecture</a><br>부분 층의 입력과 출력 양쪽을 정규화하는 Peri-LN이 Pre-LN보다 안정적이고 성능도 높음을 보였다.</li>
+<li><a href="../2502.11089/index.html">Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention</a><br>긴 글에서 볼 곳만 골라 보는 attention을 처음부터 학습시켜 빠르게 만들었다</li>
+<li><a href="../2505.06708/index.html">Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free</a><br>주의 출력 뒤에 헤드별 시그모이드 게이트 하나를 붙여 성능과 안정성을 높이고 attention sink를 없앴다.</li>
+<li><a href="../2505.09388/index.html">Qwen3 Technical Report</a><br>한 모델이 오래 생각하기와 바로 답하기를 모두 하도록 만든 공개 모델군이다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

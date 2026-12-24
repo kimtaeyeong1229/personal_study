@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluating Gemini Robotics Policies in a Veo World Simulator | personal_study</title>
+<meta name="description" content="로봇을 직접 돌리지 않고, 영상 생성 모델이 만든 가상 장면에서 로봇 모델의 실력과 위험을 평가했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>Evaluating Gemini Robotics Policies in a Veo World Simulator</h1>
+    <p class="one">로봇을 직접 돌리지 않고, 영상 생성 모델이 만든 가상 장면에서 로봇 모델의 실력과 위험을 평가했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Gemini Robotics Team,</span> <span class="author">Krzysztof Choromanski,</span> <span class="author">Coline Devin,</span> <span class="author">Yilun Du,</span> <span class="author">Debidatta Dwibedi,</span> <span class="author">Ruiqi Gao,</span> <span class="author">Abhishek Jindal,</span> <span class="author">Thomas Kipf</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2512.10675;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇 모델이 얼마나 잘하는지 알려면 실제 로봇으로 많이 시험해야 한다. 시간이 오래 걸리고, 위험한 상황은 일부러 만들기 어렵다. 물리 시뮬레이터는 물건과 환경을 사람이 하나하나 만들어야 하고 실제 화면과도 다르다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>비행 훈련을 모의 조종석에서 하듯, 로봇이 볼 장면을 영상 모델이 그려 주게 한다. 저자들은 구글의 영상 생성 모델 Veo2를 로봇 자료로 추가 학습시켰다. 로봇이 할 동작을 넣으면 여러 카메라에서 보일 다음 장면을 만든다.</p>
+<p>로봇 모델은 그려진 장면을 보고 다음 동작을 정하고, 영상 모델이 다시 그 결과를 그린다. 이미지 편집으로 새 물건, 다른 배경, 방해물을 넣어 처음 보는 상황도 만든다. 깨지기 쉬운 물건 옆에서 위험한 행동을 하는지도 살핀다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="843" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 영상 예측으로 평소 실력, 새로운 상황, 안전을 평가하는 흐름.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Gemini Robotics 모델 여덟 개를 두 팔 로봇의 다섯 과제로 1600번 넘게 실제로 시험해 비교했다. 평소 상황에서 가상 성공률과 실제 성공률의 상관은 0.88이었다. 1이면 완전히 같이 움직인다는 뜻이다. 새 배경이나 새 물건처럼 바뀐 조건들이 성능을 얼마나 떨어뜨리는지도 상관 0.86으로 맞혔다. 어떤 모델이 더 나은지 고르는 데 쓸 수 있다는 결과다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="761" height="816" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 가상 장면의 성공률과 실제 성공률이 함께 움직인다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>가상 성공률의 값 자체는 실제보다 낮게 나온다. 작은 물건을 만지는 장면에서는 물건이 갑자기 나타나는 오류가 있다. 한 번에 8초 길이만 만들고, 성공 여부는 사람이 영상을 보고 매겼다고 저자들이 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2511.14759/index.html">π*0.6: a VLA That Learns From Experience</a><br>로봇이 직접 일하며 겪은 성공과 실패로 스스로 나아지게 했다.</li>
+<li><a href="../2511.17366/index.html">METIS: Multi-Source Egocentric Training for Integrated Dexterous Vision-Language-Action Model</a><br>사람과 로봇의 1인칭 영상을 한 가지 형식으로 모아, 손가락을 쓰는 로봇을 가르쳤다.</li>
+<li><a href="../2601.05248/index.html">LaST0: Latent Spatio-Temporal Chain-of-Thought for Robotic Vision-Language-Action Model</a><br>로봇이 글로 길게 생각하는 대신, 앞으로의 장면과 자세를 짧은 숫자 묶음으로 떠올리고 움직이게 했다.</li>
+<li><a href="../2602.01166/index.html">Latent Reasoning VLA: Latent Thinking and Prediction for Vision-Language-Action Models</a><br>로봇이 글로 쓰던 추론을 학습 중에 조금씩 숨은 벡터로 바꿔, 빠르면서도 잘 움직이게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

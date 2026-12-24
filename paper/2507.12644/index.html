@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VLMgineer: Vision Language Models as Robotic Toolsmiths | personal_study</title>
+<meta name="description" content="시각언어 모델이 로봇에게 필요한 도구를 직접 설계하고 쓰는 방법까지 함께 찾게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>VLMgineer: Vision Language Models as Robotic Toolsmiths</h1>
+    <p class="one">시각언어 모델이 로봇에게 필요한 도구를 직접 설계하고 쓰는 방법까지 함께 찾게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">George Jiayuan Gao,</span> <span class="author">Tianyu Li,</span> <span class="author">Junyao Shi,</span> <span class="author">Yihan Li,</span> <span class="author">Zizhe Zhang,</span> <span class="author">Nadia Figueroa,</span> <span class="author">Dinesh Jayaraman</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2507.12644;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇 연구는 대개 정해진 집게를 더 정교하게 움직이는 데 집중한다. 하지만 사람은 선반 위 물건에 손이 안 닿으면 갈고리를 만든다. 도구가 좋으면 움직임은 단순해진다. 문제는 도구의 모양과 쓰는 동작을 함께 정해야 해서 가능한 조합이 너무 많다는 점이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>VLMgineer는 시각언어 모델의 상식을 출발점으로 삼아 진화하듯 설계를 고친다. 모델에 환경 사진과 코드, 할 일을 주면 도구 모양을 로봇 설계 파일(URDF) 코드로 쓰고, 그 도구로 할 동작도 함께 제안한다.</p>
+<p>여러 후보를 시뮬레이터에서 실행해 점수를 매긴다. 점수가 좋은 후보를 골라 다시 모델에 보여 주고, 일부를 바꾸거나 서로 섞어 다음 세대를 만들게 한다. 생물의 변이와 교배를 흉내 낸 것이다. 작업마다 틀이나 예시를 따로 만들어 줄 필요가 없다. 평가용으로 공 모으기, 높은 곳 물건 꺼내기 등 12개 작업이 담긴 RoboToolBench도 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="786" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 환경 정보로 도구와 동작을 함께 제안하고, 시뮬레이터 점수로 골라 다음 세대를 만드는 흐름.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>12개 작업에서 사람이 말로 설명한 설계를 모델이 만들게 한 경우보다 정규화한 보상이 평균 64.7% 높았다. RLBench에 있는 사람이 만든 도구와 네 작업에서 비교하면 평균 24.3% 높았다. 도구 없이 기본 집게만 쓴 경우는 대부분의 작업을 제대로 해내지 못했는데, 애초에 도구 없이는 어렵게 만든 작업들이다. 진화 과정을 거치면 처음 제안보다 점수가 올랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="1027" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 12개 작업에서 만들어 낸 도구와 사용 동작의 예.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>모든 결과가 시뮬레이션이라 실제로 만들어도 잘 되는지는 확인하지 않았다. 도구는 단순한 모양과 재질로 제한되고, 동작은 몇 개의 손끝 위치로만 표현해 빠르고 정교한 움직임은 어렵다. 한 도구로 여러 작업을 하는 설계도 다루지 않았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.16348/index.html">Embodied Agents Meet Personalization: Investigating Challenges and Solutions Through the Lens of Memory Utilization</a><br>내가 좋아하는 컵, 내 아침 습관처럼 개인적인 기억을 로봇이 잘 쓰는지 시험하고 개선했다.</li>
+<li><a href="../2505.19510/index.html">LLM Meets Scene Graph: Can Large Language Models Understand and Generate Scene Graphs? A Benchmark and Empirical Study</a><br>언어 모델 11개가 장면 그래프를 읽기는 잘하지만 글에서 만들기는 못한다는 것을 보였다.</li>
+<li><a href="../2509.08222/index.html">Exploratory Retrieval-Augmented Planning For Continual Embodied Instruction Following</a><br>조건이 붙은 여러 지시를 계속 수행하는 로봇이 필요한 곳만 다시 살피게 했다.</li>
+<li><a href="../2510.03342/index.html">Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer</a><br>생각하며 움직이는 VLA와 계획을 맡는 ER 모델을 묶어 긴 로봇 작업을 해낸다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

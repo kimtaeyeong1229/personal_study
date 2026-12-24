@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efficiently Scaling LLM Reasoning with Certaindex | personal_study</title>
+<meta name="description" content="추론 중간에 답이 더 이상 안 바뀌는지를 재는 지표로 일찍 멈춰, 같은 정확도에 계산을 최대 50% 아꼈다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Efficiently Scaling LLM Reasoning with Certaindex</h1>
+    <p class="one">추론 중간에 답이 더 이상 안 바뀌는지를 재는 지표로 일찍 멈춰, 같은 정확도에 계산을 최대 50% 아꼈다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yichao Fu et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2412.20993;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>chain-of-thought, self-consistency, MCTS 같은 추론 방법은 계산을 더 쓸수록 정확도를 높인다. 하지만 정확도가 더 오르지 않는데도 토큰을 계속 만든다. 예를 들어 DeepSeek R1은 AMC23 문제에서 중간값 2.7K 토큰을 쓰지만, 대개 830 토큰쯤이면 이미 맞는 답을 낼 수 있다. 맞는 답에 도달한 뒤에도 스스로 의심하며 다시 검토하는 탓이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="847" height="531" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> DeepSeek R1의 토큰 예산별 정확도. 일반 추론(왼쪽)보다 중간 답 추출(오른쪽)이 훨씬 적은 토큰에서 정답에 도달한다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 추론 중간에 &#x27;갑자기 답이 떠올랐다, 최종 답:&#x27; 같은 문구를 끼워 넣어 현재 답을 강제로 꺼내는 Probe-In-The-Middle을 썼다. 이렇게 꺼낸 중간 답들이 일정 시점 이후 더는 바뀌지 않는 현상을 답 안정화라고 불렀다.</p>
+<p>Certaindex는 이 안정성을 재는 지표다. 여러 추론 경로의 답을 같은 답끼리 묶고, 묶음이 하나로 모일수록 1에 가까운 값을 준다(semantic entropy를 정규화). 보상 모델 점수를 쓸 수도 있다. 값이 기준을 넘으면 더 생각해도 답이 바뀌지 않을 것으로 보고 멈춘다. 저자들은 이를 스케줄러로 넣은 서빙 시스템 Dynasor를 만들어, 확실한 요청에서 아낀 토큰을 어려운 요청에 돌리고 같은 프로그램의 요청을 묶어 처리하게 했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1218" height="746" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> CoT에서 Dynasor 작동 방식. 중간 답을 꺼내 확실하면 멈추고, &#x27;잠깐&#x27; 같은 망설임 단어가 있으면 계속한다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>배치 추론에서 Dynasor는 같은 전체 정확도에 도달하는 계산을 최대 50% 줄였다. 온라인 서빙에서는 같은 목표 달성률에서 처리할 수 있는 요청이 최대 3.3배 많았고, 지연 시간 목표를 4.7배 더 빡빡하게 잡을 수 있었다. 저자들은 실제 작업 부하에서 정확도 손실이 없었다고 보고했다.</p>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 prefill과 decode를 다른 장비에서 처리하는 PD 분리나 chunked prefill 같은 최신 서빙 기법과의 결합은 다루지 않았다고 밝혔다. 이들과 결합했을 때 지연과 정확도의 균형은 앞으로의 과제다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.10347/index.html">A Unified Approach to Routing and Cascading for LLMs</a><br>모델을 한 번 고르는 방식과 차례로 시도하는 방식을 합쳐 최적 전략을 만들었다.</li>
+<li><a href="../2412.18547/index.html">Token-Budget-Aware LLM Reasoning</a><br>문제마다 알맞은 토큰 예산을 프롬프트에 적어 추론 길이를 크게 줄였다.</li>
+<li><a href="../2412.21187/index.html">Do NOT Think That Much for 2+3=? On the Overthinking of o1-Like LLMs</a><br>추론 모델이 쉬운 문제에 답을 찾고도 계속 푸는 과잉 생각을 재고 줄였다.</li>
+<li><a href="../2502.08235/index.html">The Danger of Overthinking: Examining the Reasoning-Action Dilemma in Agentic Tasks</a><br>추론 모델이 에이전트 작업에서 환경을 확인하지 않고 머릿속으로만 생각하는 과잉 사고를 분석했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

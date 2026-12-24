@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal Model Routing for Efficient LLM Inference | personal_study</title>
+<meta name="description" content="처음 보는 LLM도 다시 학습하지 않고 바로 쓸 수 있는 라우터를 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>Universal Model Routing for Efficient LLM Inference</h1>
+    <p class="one">처음 보는 LLM도 다시 학습하지 않고 바로 쓸 수 있는 라우터를 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wittawat Jitkrittum,</span> <span class="author">Harikrishna Narasimhan,</span> <span class="author">Ankit Singh Rawat,</span> <span class="author">Jeevesh Juneja,</span> <span class="author">Congchao Wang,</span> <span class="author">Zifeng Wang,</span> <span class="author">Alec Go,</span> <span class="author">Chen-Yu Lee</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.08773;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모델 라우팅은 질문마다 충분히 잘 답할 가장 싼 LLM을 고르는 기술이다. 기존 라우터는 정해진 모델 목록으로 학습한다. 그런데 새 LLM은 계속 나오고 옛 모델은 사라진다. 그때마다 라우터를 다시 학습하면 번거롭고, 새 모델의 데이터가 적어 잘 배우기도 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>UniRoute는 LLM을 성적표로 나타낸다. 대표 질문들을 정해 두고 각 LLM이 어디서 틀리는지 적으면, 그 목록이 곧 그 모델의 특징이 된다. 새 모델이 나오면 대표 질문만 풀게 해서 성적표를 만들면 된다. 라우터 자체는 고칠 필요가 없다.</p>
+<p>구체적으로는 질문을 비슷한 것끼리 K개 묶음으로 나누고, 모델마다 묶음별 오답률을 구한다. 새 질문이 오면 어느 묶음에 드는지 보고, 그 묶음의 오답률에 가격을 더한 값이 가장 작은 모델로 보낸다. 묶음을 나누는 방식 자체를 학습하는 변형도 있다. 저자들은 이 방식이 이론상 최적 규칙의 추정이라는 것과 오차의 한계를 증명했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1332" height="932" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 묶음별 오답률로 LLM을 나타내고, 새 질문이 속한 묶음에서 가격까지 따져 모델을 고르는 과정.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>라우터가 학습 때 못 본 LLM들로 시험했다. 가장 정확한 모델과 같은 성능을 내는 데 드는 상대 비용을 비교했다. 낮을수록 좋다. EmbedLLM에서는 기존 K-NN 방식이 46.1%, UniRoute가 33.2%였다. SPROUT o3-mini에서는 29.6% 대 19.6%였다. 시험용 LLM까지 학습에 쓴 이상적인 라우터는 각각 26.9%와 4.5%였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1328" height="720" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 네 데이터에서 라우터별 성능표와, 대표 질문 수에 따른 변화.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>RouterBench에서는 비용이 99.4%로 거의 줄지 않았다. 새 모델마다 대표 질문을 풀려 봐야 하고, 그 질문을 잘 골라야 한다. 저자들은 질문의 종류가 달라질 때 견디는 능력을 앞으로의 과제로 남겼다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/model-routing/index.html">Model Routing: 이 질문을 어느 모델에게 맡길 것인가</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2412.21187/index.html">Do NOT Think That Much for 2+3=? On the Overthinking of o1-Like LLMs</a><br>추론 모델이 쉬운 문제에 답을 찾고도 계속 푸는 과잉 생각을 재고 줄였다.</li>
+<li><a href="../2502.08235/index.html">The Danger of Overthinking: Examining the Reasoning-Action Dilemma in Agentic Tasks</a><br>추론 모델이 에이전트 작업에서 환경을 확인하지 않고 머릿속으로만 생각하는 과잉 사고를 분석했다.</li>
+<li><a href="../2502.12464/index.html">SafeRoute: Adaptive Model Selection for Efficient and Accurate Safety Guardrails in Large Language Models</a><br>어려운 입력만 큰 안전 가드 모델로 보내는 라우터로, 작은 모델의 속도와 큰 모델의 정확도를 함께 노렸다.</li>
+<li><a href="../2502.18080/index.html">Towards Thinking-Optimal Scaling of Test-Time Compute for LLM Reasoning</a><br>CoT를 무조건 길게 늘리면 오히려 성능이 떨어질 수 있음을 보이고, 문제마다 가장 짧은 정답으로 스스로 학습시켰다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

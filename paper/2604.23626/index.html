@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GraphPlanner: Graph Memory-Augmented Agentic Routing for Multi-Agent LLMs | personal_study</title>
+<meta name="description" content="질문마다 어떤 역할에 어떤 모델을 쓸지 차례로 정하는 작은 라우터를 강화학습으로 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>GraphPlanner: Graph Memory-Augmented Agentic Routing for Multi-Agent LLMs</h1>
+    <p class="one">질문마다 어떤 역할에 어떤 모델을 쓸지 차례로 정하는 작은 라우터를 강화학습으로 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Tao Feng,</span> <span class="author">Haozhen Zhang,</span> <span class="author">Zijie Lei,</span> <span class="author">Peixuan Han,</span> <span class="author">Jiaxuan You</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2604.23626;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM 라우팅은 질문에 맞는 모델을 골라 주는 일이다. 기존 라우터는 대부분 질문 하나에 모델 하나를 고르고 끝난다. 하지만 요즘은 계획하는 모델, 실행하는 모델, 정리하는 모델이 협력하는 방식이 많다. 이때는 모델뿐 아니라 역할도 골라야 하고, 앞선 경험도 활용해야 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1290" height="608" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 한 번 고르는 라우터, 여러 번 고르는 라우터, 역할까지 정하는 에이전트형 라우터의 비교.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>GraphPlanner는 팀장이 일을 나눠 주는 것과 비슷하다. 매 단계에서 두 가지를 정한다. 하나는 역할로, 계획(Planner), 실행(Executor), 요약(Summarizer) 중에서 고른다. 다른 하나는 그 역할을 맡을 모델이다. 이렇게 고른 순서가 그 질문의 작업 흐름이 된다.</p>
+<p>판단 근거는 GARNet이라는 그래프에 담는다. 질문, 에이전트, 답변을 점으로 두고 관계를 선으로 잇는다. 지금 진행 중인 흐름의 기억과 과거 질문들의 기억을 함께 넣는다. 전체는 정확도를 높이고 비용을 줄이도록 강화학습으로 훈련한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1224" height="672" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> GraphPlanner의 구조. 그래프에 담긴 기억을 보고 매 단계 역할과 모델을 정한다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>6개 분야 14개 과제에서 평가했다. 정해진 작업 흐름 안에서 모델만 고를 때는 가장 강한 비교 방법보다 평균 정확도가 3.8% 높았고, 작업 흐름까지 직접 만들 때는 9.3% 높았다. 학습에 쓰는 GPU 메모리는 Router-R1의 186.26GiB에 비해 1.04GiB였다. 저자들은 학습에 없던 과제에서도 평균 78% 정확도를 얻었다고 보고했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="570" height="689" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 3:</b> 정확도와 비용의 관계. GraphPlanner가 같은 비용에서 더 높은 정확도를 낸다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>역할은 계획, 실행, 요약 세 가지뿐이며 저자들은 더 다양한 역할을 넣는 것을 다음 과제로 꼽았다. 질문 하나에 모델을 평균 4.25번 부르므로, 한 번만 부르는 라우터보다 호출 수가 많다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2603.23971/index.html">The Price Reversal Phenomenon: When Cheaper Reasoning Models Cost More</a><br>API 단가가 더 싼 추론 모델이 실제 총비용은 더 비싼 가격 역전 현상을 8개 모델, 12개 과제에서 측정했다.</li>
+<li><a href="../2604.23530/index.html">MTRouter: Cost-Aware Multi-Turn LLM Routing with History-Model Joint Embeddings</a><br>대화 차례마다 어떤 모델을 부를지 골라, GPT-5만 쓸 때보다 적은 비용으로 더 높은 점수를 냈다.</li>
+<li><a href="../2605.00180/index.html">RouteProfile: Graph-Based Profiling for Cold-Start LLM Routing</a><br>새로 나온 모델을 공개 정보만으로 소개하는 프로필을 만들어, 학습 없이도 라우팅에 쓸 수 있게 했다.</li>
+<li><a href="../2606.22716/index.html">Beyond Penalizing Mistakes: Stabilizing Efficiency Training in Large Reasoning Models via Adaptive Correct-Only Rewards</a><br>맞힌 답에만 짧을수록 점수를 주어, 추론 모델이 무너지지 않고 토큰을 절반 넘게 줄이게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

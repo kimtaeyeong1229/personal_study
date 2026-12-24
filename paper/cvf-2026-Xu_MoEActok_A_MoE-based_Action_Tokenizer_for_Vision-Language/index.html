@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoEActok: A MoE-based Action Tokenizer for Vision-Language-Action Models | personal_study</title>
+<meta name="description" content="기술별 전문가를 둔 action tokenizer로 VLA 성능을 높였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>MoEActok: A MoE-based Action Tokenizer for Vision-Language-Action Models</h1>
+    <p class="one">기술별 전문가를 둔 action tokenizer로 VLA 성능을 높였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chunpu Xu et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CVPR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">CVPR 2026;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>VLA는 연속적인 로봇 제어 신호를 token으로 바꿔 쓴다. 여러 기술이 섞인 전체 동작을 tokenizer 하나로 학습하다 보니 최적화가 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MoEActok은 mixture-of-experts 구조를 써서 전문가마다 한 가지 기술을 맡긴다. k-means로 비슷한 동작 조각을 묶고, adapter가 기술별 공간에서 양자화한 뒤 다시 하나로 합친다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="741" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>RoboTwin과 Simpler-Env 시뮬레이터, 실제 작업 3개에서 기존 이산 tokenization 방법들을 크게 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2612.23995/index.html">STAR: Stratified Invariance and Action Refinement Empower Tiny Policies to Rival Billion-Parameter VLAs</a><br>파라미터 59만개짜리 작은 로봇 모델이 수십억 개짜리 모델만큼 화면 변화에 버티게 했다.</li>
+<li><a href="../acl-2026.emnlp-main.1782/index.html">Does VLA Even Know the Basics? Limitations in Commonsense and World Knowledge of VLA Models</a><br>VLA 모델이 상식을 얼마나 간직하는지 행동으로 묻는 Act2Answer</li>
+<li><a href="../eccv-2026-4634/index.html">Towards More Efficient Decoding for Autoregressive Vision-language-action Models</a><br>한 번에 여러 행동 토큰을 맞히도록 가르쳐 VLA를 4배 넘게 가속</li>
+<li><a href="../eccv-2026-5429/index.html">PARL-VLA: Pruning-Aware On-Policy Reinforcement Learning for Vision-Language-Action Model</a><br>토큰 가지치기를 고려한 강화학습으로 VLA를 빠르고 튼튼하게</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

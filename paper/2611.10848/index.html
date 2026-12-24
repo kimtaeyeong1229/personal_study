@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MultiTurnRoute: A Platform for Building and Evaluating Multi-Turn LLM Routers | personal_study</title>
+<meta name="description" content="여러 차례 대화에서 문맥과 캐시를 함께 고려해 모델을 고르는 라우터 플랫폼을 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>MultiTurnRoute: A Platform for Building and Evaluating Multi-Turn LLM Routers</h1>
+    <p class="one">여러 차례 대화에서 문맥과 캐시를 함께 고려해 모델을 고르는 라우터 플랫폼을 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jiaqi Xue,</span> <span class="author">Mengxin Zheng,</span> <span class="author">Heng Huang,</span> <span class="author">Qian Lou</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.10848;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>여러 차례 이어지는 대화에서는 한 차례에 고른 모델이 다음 선택에 영향을 준다. 그 모델의 답이 다음 질문의 문맥이 되고, 그 모델에 이미 저장된 프롬프트 캐시를 다시 쓰면 비용이 싸진다. 그런데 기존 라우터는 질문 하나만 보고 고르도록 만들어져 대화 문맥과 캐시 상태를 무시했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MultiTurnRoute는 다중 차례 라우터를 만들고 평가하는 플랫폼이다. 라우터는 현재 질문, 대화 기록, 모델마다 재사용할 수 있는 캐시 길이를 같은 인터페이스로 받는다. 기록된 대화로 순위를 매기는 방식과, 가상 사용자가 답에 반응하며 대화를 이어 가는 방식으로 평가한다.</p>
+<p>저자들의 라우터 CoR(Chain-of-Route)는 두 부분으로 된다. DSP는 현재 질문이 이전 대화에 얼마나 기대는지를 학습된 문(gate)으로 정해, 필요한 만큼만 대화 상태를 반영해 답의 품질을 예측한다. SST는 모델마다 캐시된 앞부분 길이를 추적해 비용을 추정한다. 후보 모델은 Qwen3 계열 다섯 개이고, 차례마다 DeepSeek-V3.1이 1~10점으로 품질을 매겼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1221" height="818" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 1:</b> CoR의 구성. 차례마다 현재 질문, 대화 상태, 캐시 상태를 받아 품질과 비용을 추정해 모델을 고른다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>WildChat과 LMSYS-Chat-1M에서 CoR은 가장 강한 모델의 품질을 맞추는 데 필요한 정규화 비용을 가장 강한 라우팅 기준선보다 최대 20.3% 줄였고, 최고 품질은 같거나 더 높았다. 대화가 길어질수록 CoR의 지표 AUDC는 2차례 대화의 0.71에서 8차례 이상의 0.78로 올랐지만, 기준선 CSCR은 0.69에서 0.63으로 떨어졌다. 한 데이터셋으로 학습하고 다른 데이터셋으로 평가해도 성능 차이는 0.02~0.03에 그쳤다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig7.webp" width="1226" height="496" loading="lazy" alt="Figure 7"></div>
+    <figcaption><b>Figure 2:</b> 비용 민감도를 바꿀 때의 품질과 비용 곡선, 기록 활용 방식별 품질 예측 오차, 차례별 비용 추정 오차.</figcaption>
+    <div class="src">Figure 7, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>품질 점수는 사람이 아니라 판정 모델이 매겼다. 평가 데이터는 모든 경로를 다 돌릴 수 없어 원래 대화의 문맥을 공유하는 오프라인 방식으로 만들었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.31428/index.html">Predictable performance is suboptimal, and what it means for model routing</a><br>모델이 이미 잘 학습돼 있으면 별도의 성능 예측기가 자기 확신도보다 크게 낫지 않음을 증명했다.</li>
+<li><a href="../2611.00166/index.html">Early Stopping in Large Reasoning Models: A Survey and Empirical Audit of Efficiency and Reliability</a><br>추론 조기 종료 방법 10개를 같은 조건에서 비교해, 어느 것도 늘 낫지 않음을 보였다.</li>
+<li><a href="../2611.16961/index.html">The Value of Thinking: Learning When to Reason in Hybrid Decision Models</a><br>토큰 없이 바로 답할지 길게 생각할지를 은닉 상태로 판단해 비용을 크게 줄였다.</li>
+<li><a href="../2611.32131/index.html">Rethinking Reasoning Effort Training in Large Language Models: On-Policy Distillation or Reinforcement Learning?</a><br>추론 노력 단계를 나누는 데는 강화학습보다 온폴리시 증류가 낫고, 이유는 신호의 밀도임을 보였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

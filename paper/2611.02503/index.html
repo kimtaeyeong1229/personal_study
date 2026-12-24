@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Towards Multi-Value Alignment via Value Localization in LLMs | personal_study</title>
+<meta name="description" content="가치에 민감한 attention head를 찾아 학습 없이 조절했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Towards Multi-Value Alignment via Value Localization in LLMs</h1>
+    <p class="one">가치에 민감한 attention head를 찾아 학습 없이 조절했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Xueqi Ma,</span> <span class="author">Yanbei Jiang,</span> <span class="author">Xingjun Ma,</span> <span class="author">James Bailey,</span> <span class="author">Sarah M. Erfani</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.02503;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>서로 충돌할 수 있는 여러 가치에 맞추는 기존 방법은 비싼 미세조정이 필요하고, 모델 내부에서 무슨 일이 일어나는지 알려 주지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>probe로 무해성, 정직성, 일관성 같은 차원에 반응하는 소수의 head를 찾고, 이를 끄는 실험으로 인과 역할을 확인했다. 그 head의 활성값을 추론 중에 밀어 조절한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="361" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>가치마다 특화된 head가 있고 일부 가치는 서로 충돌했다. 다른 성능은 대체로 지키면서 하나 또는 여러 가치를 조절할 수 있었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.09554/index.html">Reliability of LLM Judges for Evaluating Entity Alignment</a><br>LLM 심판은 시스템의 판정 라벨이 보이면 그대로 끌려갔다</li>
+<li><a href="../2610.40998/index.html">Steering Vectors as a Training Signal in LLM Post-Training</a><br>steering vector를 추론 때가 아니라 학습 신호로 썼다</li>
+<li><a href="../2611.04491/index.html">SPA-Q: Structure-Preserving Adaptive Post-Training Quantization for Monocular Depth Estimation</a><br>attention 분포를 보존하는 4비트 깊이 추정 양자화</li>
+<li><a href="../2611.07375/index.html">When Scores Conflict with Preferences: Pre-Alignment Diagnosis and Adaptive Correction of Constraint Drift in DPO</a><br>선호와 점수 기준이 충돌하는 쌍이 DPO를 엇나가게 했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

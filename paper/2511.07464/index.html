@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motif 2 12.7B technical report | personal_study</title>
+<meta name="description" content="2.6B 모델을 복제해 12.7B로 키우고 GDA와 학습 최적화로 더 큰 모델과 겨루는 성능을 냈다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Motif 2 12.7B technical report</h1>
+    <p class="one">2.6B 모델을 복제해 12.7B로 키우고 GDA와 학습 최적화로 더 큰 모델과 겨루는 성능을 냈다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Junghwan Lim et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2511.07464;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>최근 최고 수준의 모델은 파라미터와 학습 데이터가 엄청나게 크다. 제한된 계산 예산으로도 더 큰 모델과 겨룰 수 있는 모델을 만들려면 구조와 학습 시스템을 함께 효율적으로 다듬어야 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Motif-2-12.7B는 처음부터 학습하지 않고 Motif-2.6B를 키워 만들었다. 먼저 hypercloning으로 가중치를 복사해 모델을 넓히되 출력은 그대로 유지했고, 이때 신호 헤드와 잡음 헤드를 4:1로 나눈 GDA를 넣었다. 그다음 LLaMA-Pro 방식으로 층을 끼워 넣어 40층으로 깊게 만들었다.</p>
+<p>5.5T 토큰으로 사전학습하면서 데이터 비율을 처음에는 영어 웹 위주로, 점차 수학, 과학, 코드 비중을 높였다. 마지막 약 1T 토큰에서는 추론 데이터를 10% 미만으로 제한하며 늘리고 문맥 길이를 4,096에서 16,384로 키웠다. 학습에는 MuonClip 옵티마이저를 쓰고, 이를 여러 GPU에 효율적으로 나눠 계산하는 Parallel Muon과 PolyNorm 전용 커널을 직접 만들었다. 사후 학습은 3단계 SFT로만 했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="740" height="542" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 1:</b> Motif-2-12.7B 구조 설정. 층 40개, 헤드 40개 중 잡음 헤드 8개인 GDA를 쓴다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>기본 모델은 MMLU-Pro 66.38로 Qwen3 32B(65.54)보다 높았고, MATH 73.62, GSM8K(8-shot) 94.92를 얻었다. 공통 항목 평균은 71.53으로 Gemma3 27B의 67.96보다 높았다. 강화학습 없이 SFT만 한 지시 모델이 AIME25에서 63.6을 얻어 생각 모드가 꺼진 Qwen3 14B(23.3)보다 크게 높았다. 다만 생각 모드를 켠 Qwen3 14B(70.4)보다는 낮았다. 직접 만든 PolyNorm 커널은 torch.compile 대비 순전파 1.53배, 역전파 4.77배 빨랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1218" height="1084" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 기본 모델 성능 비교. Gemma3, Qwen2.5, Qwen3 계열과 지식, 수학, 코드, 상식 항목을 비교했다.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>비교 모델 점수는 각 보고서의 공식 값을 가져왔다. 지시 모델의 10개 항목 평균은 67.08로, 생각 모드를 켠 Qwen3 14B(77.82)에 뒤졌다. 강화학습으로 추론을 강화한 버전은 다음 공개로 미뤘다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.06949/index.html">Grouped Differential Attention</a><br>잡음 제거용 헤드를 줄이고 신호용 헤드를 늘린 Differential Attention으로 같은 계산에서 성능을 높였다.</li>
+<li><a href="../2510.26692/index.html">Kimi Linear: An Expressive, Efficient Attention Architecture</a><br>선형 attention을 섞어 메모리를 줄이고도 일반 attention보다 높은 점수를 얻었다.</li>
+<li><a href="../2512.02556/index.html">DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models</a><br>필요한 토큰만 골라 보는 attention과 큰 규모의 강화학습으로 GPT-5에 가까워졌다.</li>
+<li><a href="../2512.13961/index.html">Olmo 3</a><br>개발 전 단계를 공개한 7B·32B 모델로, 32B 추론 모델이 완전 공개 모델 중 가장 강하다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

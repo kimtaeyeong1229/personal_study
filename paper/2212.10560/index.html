@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Instruct: Aligning Language Models with Self-Generated Instructions | personal_study</title>
+<meta name="description" content="사람 대신 언어 모델이 직접 만든 지시문 데이터로 GPT-3를 가르쳤다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Self-Instruct: Aligning Language Models with Self-Generated Instructions</h1>
+    <p class="one">사람 대신 언어 모델이 직접 만든 지시문 데이터로 GPT-3를 가르쳤다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yizhong Wang,</span> <span class="author">Yeganeh Kordi,</span> <span class="author">Swaroop Mishra,</span> <span class="author">Alisa Liu,</span> <span class="author">Noah A. Smith,</span> <span class="author">Daniel Khashabi,</span> <span class="author">Hannaneh Hajishirzi</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2022</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2212.10560;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델이 사람의 지시를 잘 따르게 하려면 지시와 답이 짝지어진 데이터로 미세 조정해야 한다. 그런데 사람이 이런 데이터를 쓰면 비용이 크고, 번역이나 요약처럼 익숙한 과제에 몰려 다양성이 떨어진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Self-Instruct는 모델에게 스스로 문제집을 만들게 한다. 사람이 쓴 씨앗 과제 175개로 시작한다. 그중 몇 개를 예시로 보여 주고 새 지시문을 쓰게 한다. 분류 문제인지 판단하게 한 뒤, 지시문에 맞는 입력과 출력을 만들게 한다.</p>
+<p>만든 지시문이 기존 것과 너무 비슷하거나(ROUGE-L 유사도 0.7 이상) 형식이 잘못되면 버린다. 통과한 것은 과제 모음에 넣고 다시 예시로 쓴다. 이렇게 GPT-3로 지시문 52,445개와 사례 82,439개를 만들었고, 같은 GPT-3를 이 데이터로 미세 조정했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1392" height="800" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 씨앗 과제에서 시작해 지시문 만들기, 분류 여부 판단, 사례 만들기, 걸러내기를 되풀이하는 과정.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>처음 보는 과제 모음 SuperNI에서 ROUGE-L 점수가 6.8에서 39.9로 올랐다. 사람의 데이터로 가르친 InstructGPT-001의 40.8에 가깝다. 새로 만든 지시문 252개를 사람이 채점했을 때도, 공개 지시 데이터로 학습한 모델들보다 크게 나았고 InstructGPT-001과의 차이는 5% 정도였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="708" height="714" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> 처음 보는 과제에서의 점수. 원래 GPT-3와 InstructGPT-001, 공개 데이터로 학습한 모델과 비교했다.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig6.webp" width="1401" height="772" loading="lazy" alt="Figure 6"></div>
+    <figcaption><b>Figure 3:</b> 사람이 매긴 네 등급의 분포. A가 가장 좋은 답, D가 엉뚱한 답이다.</figcaption>
+    <div class="src">Figure 6, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>만든 데이터에는 잡음이 많다. 표본 검사에서 출력이 맞는 것은 58%, 모든 항목이 올바른 것은 54%였다. 모델이 가진 편향이 되풀이되며 커질 수 있고, 큰 모델일수록 이득이 클 수 있다고 저자들은 우려했다. 더 나중에 나온 InstructGPT 버전에는 미치지 못한다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/preference-learning/index.html">SFT에서 DPO까지: 사람의 선호를 가르치는 법</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2304.12244/index.html">WizardLM: Empowering large pre-trained language models to follow complex instructions</a><br>쉬운 지시문을 모델이 점점 어렵게 고쳐 쓰게 해 복잡한 지시에 강하게 만들었다</li>
+<li><a href="../2305.11206/index.html">LIMA: Less Is More for Alignment</a><br>잘 고른 예시 1,000개만으로 65B 모델을 쓸 만한 비서로 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entropy-Aware On-Policy Distillation of Language Models | personal_study</title>
+<meta name="description" content="교사가 망설이는 토큰에서만 forward KL을 더해, 온폴리시 증류가 다양성을 잃지 않게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Entropy-Aware On-Policy Distillation of Language Models</h1>
+    <p class="one">교사가 망설이는 토큰에서만 forward KL을 더해, 온폴리시 증류가 다양성을 잃지 않게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Woogyeol Jin,</span> <span class="author">Taywon Min,</span> <span class="author">Yongjin Yang,</span> <span class="author">Dennis Wei,</span> <span class="author">Yi Zhou,</span> <span class="author">Swanand Ravindra Kadhe,</span> <span class="author">Nathalie Baracaldo,</span> <span class="author">Kimin Lee</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.07079;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>온폴리시 증류는 학생 모델이 직접 답을 만들고, 교사 모델이 그 답의 토큰마다 바로잡아 주는 방식이다. 보통 reverse KL을 손실로 쓰는데, 이 손실은 교사가 가장 확신하는 답 하나를 따라가는 성질이 있다. 교사가 여러 토큰을 비슷하게 고려하는 지점, 즉 엔트로피가 높은 지점에서 학생은 하나만 골라 다양성을 잃는다. 저자들은 학생에게 높은 엔트로피 토큰이 6.8%만 남아, 교사의 18.5%보다 크게 줄었다고 보고했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="738" height="608" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> 교사, 기존 온폴리시 증류 학생, EOPD 학생의 토큰 엔트로피 분포. EOPD가 교사와 더 비슷하다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>EOPD는 토큰마다 교사의 엔트로피를 본다. 교사가 확신하는 곳에서는 기존처럼 reverse KL로 효율적으로 따라 한다. 교사가 망설이는 곳, 엔트로피가 기준값 0.8을 넘는 곳에서는 forward KL을 더한다. forward KL은 교사가 고려한 여러 후보를 고루 덮도록 학생을 이끈다.</p>
+<p>저자들은 작은 실험으로 교사의 엔트로피가 높을 때 reverse KL의 기울기가 매번 크게 바뀌어 불안정하다는 것도 보였다. 교사는 Qwen3-8B, 학생은 Qwen3 0.6B, 1.7B, 4B의 Base 모델이고, 수학 문제로 학습했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여섯 수학 벤치마크에서 기존 온폴리시 증류 대비 pass@8 정확도가 Qwen3-0.6B-Base에서 1.37, 1.7B에서 2.39, 4B에서 5.05 올랐다. 예를 들어 4B 학생의 AIME24 pass@8은 26.67에서 36.67이 됐다. 학습 중 엔트로피가 유지됐고, 높은 엔트로피 토큰에서 교사와의 forward KL도 더 낮았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1401" height="506" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 세 학생 크기에서 KD, GRPO, 온폴리시 증류, EOPD의 여섯 수학 벤치마크 결과.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>실험은 Qwen3 계열 교사와 학생, 수학 추론 중심이었다. 0.6B 학생의 일부 벤치마크에서는 기존 방법보다 조금 낮은 경우도 있었다. 엔트로피 기준값과 상위 k 토큰 수를 정해야 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.01685/index.html">Semantic-aware Wasserstein Policy Regularization for Large Language Model Alignment</a><br>RLHF의 KL 규제를 토큰 뜻의 거리를 반영하는 Wasserstein 거리로 바꿔, 정렬 성능을 높였다.</li>
+<li><a href="../2602.23116/index.html">Provably Efficient Regularized Online RLHF with Generalized Bilinear Preferences</a><br>KL이 아닌 일반적인 규제를 써도 온라인 RLHF에서 빠른 후회 한계를 얻을 수 있음을 이론으로 보였다.</li>
+<li><a href="../2603.18444/index.html">Discounted Beta-Bernoulli Reward Estimation for Sample-Efficient Reinforcement Learning with Verifiable Rewards</a><br>문제마다 과거 정답률을 할인해 누적한 베타 분포로 보상을 추정해, 적은 답으로도 GRPO를 안정시켰다.</li>
+<li><a href="../2605.27355/index.html">Alignment Tampering: How Reinforcement Learning from Human Feedback Is Exploited to Optimize Misaligned Biases</a><br>학습 중인 모델이 선호 데이터에 영향을 줘, RLHF가 숨은 편향을 오히려 키울 수 있음을 보였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

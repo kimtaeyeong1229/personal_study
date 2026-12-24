@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eliciting Latent Predictions from Transformers with the Tuned Lens | personal_study</title>
+<meta name="description" content="층마다 작은 변환기를 붙여 모델이 중간에 무엇을 예측하는지 더 정확히 읽었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Eliciting Latent Predictions from Transformers with the Tuned Lens</h1>
+    <p class="one">층마다 작은 변환기를 붙여 모델이 중간에 무엇을 예측하는지 더 정확히 읽었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Nora Belrose,</span> <span class="author">Igor Ostrovsky,</span> <span class="author">Lev McKinney,</span> <span class="author">Zach Furman,</span> <span class="author">Logan Smith,</span> <span class="author">Danny Halawi,</span> <span class="author">Stella Biderman,</span> <span class="author">Jacob Steinhardt</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2303.08112;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델은 층을 지날 때마다 다음 단어에 대한 예측을 조금씩 고친다. 중간층의 예측을 보려고 마지막 출력 장치를 중간층에 바로 붙이는 logit lens라는 방법이 있었다. 하지만 이 방법은 불안정했다. 어떤 모델에서는 마지막 층 가까이까지 엉뚱한 단어만 나왔고, 특정 단어로 치우치기도 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>층마다 정보를 적는 방식이 조금씩 다르다는 것이 저자들의 생각이다. 사투리가 다른 사람들의 말을 표준어로 옮겨야 알아듣는 것과 비슷하다. tuned lens는 층마다 작은 번역기를 하나씩 둔다. 번역기는 중간층의 값을 마지막 층의 방식으로 바꾸는 간단한 선형 변환이다.</p>
+<p>원래 모델은 그대로 두고 번역기만 학습한다. 목표는 중간층에서 읽은 예측이 마지막 층의 예측과 최대한 같아지게 하는 것이다. 최대 20B 크기의 여러 모델에서 시험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="732" height="923" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 중간층의 값을 번역기로 바꾼 뒤 단어 예측으로 읽는 과정.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>tuned lens로 읽은 예측은 logit lens보다 perplexity(다음 단어를 얼마나 헷갈려 하는지)가 낮고 한쪽으로 덜 치우쳤다. 층별 예측이 변하는 모습으로, 지시를 무시하라고 속이는 입력도 찾아냈다. Pythia 12B에서 BoolQ 문제는 이 공격으로 정확도가 67.1%에서 0.0%로 떨어졌는데, 공격을 가려내는 점수 AUROC는 1.00까지 나왔다. 공격이 덜 먹힌 SciQ에서는 0.64에 그쳤다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="755" height="1071" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 같은 문장을 logit lens(위)와 tuned lens(아래)로 읽은 결과. 아래쪽은 앞쪽 층부터 그럴듯한 단어가 나온다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>바로 쓸 수 있는 logit lens와 달리 모델마다 번역기를 학습해야 한다. 저자들은 GPU 8개짜리 장비 한 대로 한 시간 안에 끝난다고 했다. 함께 쓴 인과 분석 방법은 계산이 많이 든다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/lenses-nla/index.html">Lens에서 Natural Language Autoencoder까지: 활성화를 언어로 읽기</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2211.00593/index.html">Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small</a><br>GPT-2 small이 문장 속 이름을 알맞게 고르는 과정을 attention head 26개로 설명했다.</li>
+<li><a href="../2301.05217/index.html">Progress measures for grokking via mechanistic interpretability</a><br>갑자기 일반화하는 grokking이 실은 천천히 준비된 결과임을 회로 분석으로 보였다.</li>
+<li><a href="../2304.14997/index.html">Towards Automated Circuit Discovery for Mechanistic Interpretability</a><br>모델에서 특정 행동을 맡은 회로를 찾는 지루한 작업을 자동으로 하게 만들었다.</li>
+<li><a href="../2309.08600/index.html">Sparse Autoencoders Find Highly Interpretable Features in Language Models</a><br>여러 뜻이 섞인 뉴런 대신 뜻이 하나인 특징을 sparse autoencoder로 찾았다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

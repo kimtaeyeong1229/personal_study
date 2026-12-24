@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demons in the Detail: On Implementing Load Balancing Loss for Training Specialized Mixture-of-Expert Models | personal_study</title>
+<meta name="description" content="MoE 부하 균형 손실을 작은 배치가 아닌 전체 배치 기준으로 계산해 성능과 전문가 분화를 함께 높였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Demons in the Detail: On Implementing Load Balancing Loss for Training Specialized Mixture-of-Expert Models</h1>
+    <p class="one">MoE 부하 균형 손실을 작은 배치가 아닌 전체 배치 기준으로 계산해 성능과 전문가 분화를 함께 높였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zihan Qiu et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2501.11873;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE 모델은 토큰마다 일부 전문가만 쓰기 때문에, 특정 전문가에 토큰이 몰리지 않도록 부하 균형 손실(LBL)을 더한다. LBL은 전문가별로 선택된 빈도와 평균 점수를 곱해 더한 값이다. 그런데 기존 학습 프레임워크는 이 값을 GPU 하나가 처리하는 마이크로 배치 안에서 계산한다. 마이크로 배치에는 문장이 몇 개뿐이라, 사실상 문장 하나하나 안에서도 전문가를 고르게 쓰라고 강요하는 셈이다. 코드만 담긴 문장도 모든 전문가에 고르게 퍼져야 하니 전문가가 분야별로 나뉘기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>해법은 균형을 따지는 범위를 넓히는 것이다. 전체 배치에는 여러 분야의 문장이 섞여 있으므로, 거기서 고르게 쓰이기만 하면 코드 문장은 코드 전문가에 몰려도 된다. 저자들은 GPU들 사이에 전문가 선택 빈도를 한 번 더 주고받는 통신 단계를 넣어 전체 배치 기준의 LBL을 계산했다.</p>
+<p>GPU가 부족해 그래디언트 누적(여러 번 나눠 계산한 뒤 한꺼번에 업데이트)을 쓰는 경우에는 누적하는 동안 선택 횟수를 버퍼에 모아 전체 배치를 근사했다. 3.4B(활성 0.6B), 15B(활성 2.54B), 43B(활성 6.6B) MoE를 최대 400B 토큰으로 학습해 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1394" height="879" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> (a) 균형 범위에 따른 성능. (b) 분야별 전문가 선택 빈도. 전체 배치 균형(오른쪽)에서 분야별로 자주 쓰이는 전문가가 뚜렷하다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>3.4B 모델을 400B 토큰으로 학습했을 때, 균형 범위를 4에서 512로 넓히자 perplexity가 7.347에서 7.198로, GSM8k가 21.30에서 25.40으로 좋아졌다. 15B 모델에서는 perplexity 5.778에서 5.603, GSM8k 48.07에서 54.28이었다. 활성 전문가를 4개에서 6개로 늘려 계산량을 50% 더 쓴 효과가 범위를 2에서 8로만 넓힌 효과보다 작았다. 전체 배치 방식에서는 수학 데이터에서 선택 빈도가 0.2를 넘는 전문가가 여럿 나타났다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1392" height="771" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 모델 크기와 균형 방식별 벤치마크와 perplexity. 균형 범위가 넓을수록 대체로 좋아진다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>사전학습만 다뤘고 미세조정이나 비전, 멀티모달은 확인하지 않았다. 전문가 분화는 선택 빈도로만 분석했다. 43B 모델에서 학습 속도가 5.8% 느려졌는데, 작은 마이크로 배치 손실을 함께 쓰면 2.6%로 줄었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2412.09871/index.html">Byte Latent Transformer: Patches Scale Better Than Tokens</a><br>토큰 사전 없이, 예측하기 어려운 곳에 계산을 더 쓰는 바이트 모델이다</li>
+<li><a href="../2412.19437/index.html">DeepSeek-V3 Technical Report</a><br>새 설계와 저정밀 학습으로 적은 비용에 최고 수준의 공개 모델을 만들었다</li>
+<li><a href="../2502.02732/index.html">Peri-LN: Revisiting Normalization Layer in the Transformer Architecture</a><br>부분 층의 입력과 출력 양쪽을 정규화하는 Peri-LN이 Pre-LN보다 안정적이고 성능도 높음을 보였다.</li>
+<li><a href="../2502.11089/index.html">Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention</a><br>긴 글에서 볼 곳만 골라 보는 attention을 처음부터 학습시켜 빠르게 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

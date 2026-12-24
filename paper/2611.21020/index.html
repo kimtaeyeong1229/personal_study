@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWE-OPD: On-Policy Distillation for Agentic Coding | personal_study</title>
+<meta name="description" content="실행 가능한 저장소에서 on-policy 증류로 코딩 에이전트 능력을 옮긴다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>SWE-OPD: On-Policy Distillation for Agentic Coding</h1>
+    <p class="one">실행 가능한 저장소에서 on-policy 증류로 코딩 에이전트 능력을 옮긴다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuhang He,</span> <span class="author">Yanyu Chen,</span> <span class="author">Chuanzhe Guo,</span> <span class="author">Jie Zhu,</span> <span class="author">Zichen Tian,</span> <span class="author">Hongyu Ge,</span> <span class="author">Zixuan Ren,</span> <span class="author">Huang He</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.21020;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>on-policy 증류(OPD)는 학생이 직접 만든 궤적에 교사가 점수를 매겨 주는 방식으로, 추론이나 짧은 에이전트 과제에서 주로 연구되었다. 실제 저장소를 고치는 소프트웨어 공학(SWE) 에이전트처럼 길고 도구 출력이 섞인 과제에서도 통하는지는 확인되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SWE-OPD에서 학생은 실행 가능한 저장소와 상호작용하며 궤적을 만든다. 도구 출력은 맥락에만 들어가고, 교사는 학생이 생성한 토큰들에 점수를 매긴다. 과제 성공 여부로 궤적을 거르지 않는다. 손실은 학생 상위 K개 후보에 대한 reverse KL과, 뽑힌 토큰의 교사 점수만 쓰는 ST 두 가지를 비교한다.</p>
+<p>오프라인 변형은 처음 학생의 궤적에 교사 점수를 한 번만 매겨 저장하고, 훈련 중 궤적을 새로 만들지 않는다. 이 방식은 tokenizer가 다른 교사에도 적용할 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1395" height="711" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 학생이 저장소와 상호작용하고 교사가 학생 토큰에 점수를 매기는 SWE-OPD</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen3.6-27B의 지도를 받은 Qwen3.5-9B는 SWE-bench Pro 해결률이 35.9%에서 39.4%로 올랐다. 오프라인 변형도 학생 기준선보다 나았고, 전체 GPU 시간을 59.4%~72.6% 줄이고 최대 GPU 할당을 절반으로 줄였다. 다만 정확도 이득은 벤치마크마다 달랐다. tokenizer가 다른 DeepSeek-V4-Flash-0731로 GLM-4.5-Air를 증류하자 Pro는 35.8%에서 39.7%로, Multilingual은 41.8%에서 46.2%로 올랐다. 반면 top-K reverse KL에서는 손실이 줄어도 GLM이 같은 말을 반복하는 실패가 생겼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1394" height="680" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> 온라인과 오프라인 SWE-OPD의 벤치마크별 해결률 변화</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 이 반복 실패의 원인으로 support-mass 기울기 항을 가능한 메커니즘으로 제시할 뿐 확정하지 않는다. 실험은 세 쌍의 교사와 학생, 세 SWE 벤치마크에 한정된다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.18627/index.html">FlashREINFORCE: Critic-Free Single-Rollout Asynchronous RL for Agentic Language Models</a><br>프롬프트당 rollout 하나로도 비동기 에이전트 RL을 안정적으로 돌린다</li>
+<li><a href="../2611.18648/index.html">Rethinking Offline On-Policy Distillation: From Scalar Advantages to Distributional Supervision</a><br>오프라인 증류에서 토큰 하나 점수 대신 후보 분포를 저장한다</li>
+<li><a href="../2611.30325/index.html">Verifiable On-Policy Distillation</a><br>정답 확인기의 드문 신호를 교사의 암묵 보상 방향으로 옮겨, 모든 토큰에 닿는 촘촘한 지도로 바꿨다.</li>
+<li><a href="../2612.02821/index.html">DR Tulu 2: Scaling Simulated Environments for Deep Research Agents</a><br>문서 모음에서 질문, 정답 확인기, 모의 검색 환경을 자동으로 만들어 딥리서치 에이전트를 싸고 빠르게 강화학습했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

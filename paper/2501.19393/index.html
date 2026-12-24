@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>s1: Simple test-time scaling | personal_study</title>
+<meta name="description" content="풀이 예시 1,000개와 &quot;Wait&quot; 한 단어로, 더 오래 생각할수록 잘 푸는 모델을 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>s1: Simple test-time scaling</h1>
+    <p class="one">풀이 예시 1,000개와 &quot;Wait&quot; 한 단어로, 더 오래 생각할수록 잘 푸는 모델을 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Niklas Muennighoff,</span> <span class="author">Zitong Yang,</span> <span class="author">Weijia Shi,</span> <span class="author">Xiang Lisa Li,</span> <span class="author">Li Fei-Fei,</span> <span class="author">Hannaneh Hajishirzi,</span> <span class="author">Luke Zettlemoyer,</span> <span class="author">Percy Liang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2501.19393;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>OpenAI o1은 답하기 전에 오래 생각할수록 성능이 오르는 모습을 보였다. 하지만 만드는 방법은 공개하지 않았다. 이를 따라 한 연구들은 대규모 강화학습이나 수많은 데이터를 썼다. 저자들은 가장 단순한 방법이 무엇인지 물었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>첫째는 적지만 좋은 데이터다. 질문 5만 9천 개를 모으고 구글 Gemini가 쓴 풀이를 붙였다. 여기서 너무 쉬운 문제를 빼고 분야가 고르게 섞이도록 1,000개만 골랐다. 이 s1K로 Qwen2.5-32B-Instruct를 지도학습했고, H100 GPU 16장으로 26분이 걸렸다.</p>
+<p>둘째는 예산 강제(budget forcing)다. 생각이 너무 길면 강제로 끝내고 답을 쓰게 한다. 반대로 모델이 생각을 끝내려 하면 막고 Wait(잠깐)라는 단어를 붙인다. 그러면 모델은 앞의 풀이를 다시 살피고 틀린 곳을 고치기도 한다. 시험 시간이 남은 학생에게 검산해 보라고 말하는 것과 같다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="739" height="680" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> 모델이 답을 2로 끝내려 할 때 Wait를 붙이자 다시 세어 보고 답을 고친 예다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>s1-32B는 수학 시험 AIME24에서 56.7%, MATH500에서 93.0%를 맞혔다. OpenAI o1-preview는 44.6%와 85.5%, 학습 전 Qwen 모델은 26.7%와 84.0%였다. 예산 강제를 쓰지 않으면 AIME24가 50.0%였다. 5만 9천 개를 모두 학습해도 1,000개만 쓴 것보다 크게 나아지지 않았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="736" height="465" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 평균 생각 길이를 늘릴 때 세 시험의 정답률 변화다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="739" height="1030" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 3:</b> 여러 추론 모델과의 점수 비교. BF는 예산 강제를 뜻한다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>생각을 여섯 번까지 늘리면 성능이 더 오르지 않았고, 너무 자주 막으면 같은 말을 되풀이했다. o1의 74.4%나 DeepSeek r1의 79.8%에는 못 미친다. AIME24는 문제가 30개뿐이고, 학습용 풀이는 이미 뛰어난 모델인 Gemini에게서 가져온 것이다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/adaptive-thinking/index.html">Adaptive Thinking: 바로 답할지, 얼마나 생각할지 정하는 법</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2501.12599/index.html">Kimi k1.5: Scaling Reinforcement Learning with LLMs</a><br>긴 풀이를 쓰도록 강화학습을 키워, 글과 그림을 함께 다루는 모델을 o1 수준으로 올렸다.</li>
+<li><a href="../2501.12948/index.html">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a><br>사람의 풀이 예시 없이 정답 여부만 보상으로 주어, 모델이 스스로 깊이 추론하게 만들었다.</li>
+<li><a href="../2502.13177/index.html">KL Penalty Control via Perturbation for Direct Preference Optimization</a><br>DPO의 KL 벌점 세기를 선호 쌍마다 따로 조절해, 고정값을 쓸 때보다 정렬 성능을 높였다.</li>
+<li><a href="../2503.07067/index.html">DistiLLM-2: A Contrastive Approach Boosts the Distillation of LLMs</a><br>교사의 답 확률은 높이고 학생의 답 확률은 낮추는 대조 손실로 언어 모델 증류를 강화했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

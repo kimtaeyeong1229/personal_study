@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOLAR 10.7B: Scaling Large Language Models with Simple yet Effective Depth Up-Scaling | personal_study</title>
+<meta name="description" content="작은 모델의 층을 복사해 이어 붙인 뒤 추가 사전학습하는 깊이 확장으로, 10.7B 모델 SOLAR를 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>SOLAR 10.7B: Scaling Large Language Models with Simple yet Effective Depth Up-Scaling</h1>
+    <p class="one">작은 모델의 층을 복사해 이어 붙인 뒤 추가 사전학습하는 깊이 확장으로, 10.7B 모델 SOLAR를 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Dahyun Kim et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NAACL 2024 Industry Track</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2312.15166;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>큰 언어 모델을 처음부터 학습하는 것은 비싸다. 이미 학습된 작은 모델의 가중치로 큰 모델을 만드는 확장 방법이 연구됐다. 대표적인 mixture-of-experts 방식은 학습과 추론에 복잡한 구조 변경과 별도 프레임워크가 필요하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>깊이 확장(DUS)은 단순하다. 32층짜리 Mistral 7B를 두 벌 준비해, 한 벌에서는 마지막 8층을, 다른 한 벌에서는 처음 8층을 잘라 낸다. 둘을 이어 붙이면 48층 모델이 된다. 층을 그대로 두 번 반복하지 않고 겹치는 부분을 잘라 내, 이음매에서 층 사이 차이를 줄였다.</p>
+<p>이어 붙인 직후에는 성능이 원래 모델보다 떨어지지만, 저자들은 추가 사전학습을 하면 빠르게 회복된다고 밝혔다. 그다음 지시 따르기 튜닝, DPO 정렬, 모델 병합을 거쳐 SOLAR 10.7B-Instruct를 만들었다. 구조는 Llama 2와 같아 기존 도구를 그대로 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1389" height="521" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 깊이 확장 과정. 32층 모델 두 벌에서 8층씩 잘라 48층으로 이은 뒤 추가 사전학습한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Open LLM Leaderboard의 여섯 과제 평균(H6)에서 SOLAR 10.7B 사전학습 모델은 66.04로, Mistral 7B의 60.97과 Qwen 14B의 65.86보다 높았다. SOLAR 10.7B-Instruct는 74.20으로, Mixtral 8x7B-Instruct의 72.62와 Qwen 72B의 73.60을 넘었다. 데이터 오염 검사 결과도 함께 공개했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1389" height="585" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> Open LLM Leaderboard에서 SOLAR 10.7B와 다른 상위 모델들의 점수.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 하드웨어 제약 때문에 잘라 낸 층 수를 8로 정했고, 이 값이 최적인지 확인하지 못했다고 밝혔다. 추가 사전학습의 시간과 비용 때문에 더 폭넓은 비교 실험도 하지 못했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2309.00071/index.html">YaRN: Efficient Context Window Extension of Large Language Models</a><br>위치 신호를 주파수별로 다르게 늘려, 적은 학습으로 긴 글을 읽게 했다</li>
+<li><a href="../2312.00752/index.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a><br>무엇을 기억하고 버릴지 입력에 따라 고르는, 길이에 비례하는 모델을 만들었다</li>
+<li><a href="../2401.04088/index.html">Mixtral of Experts</a><br>전문가 여덟 중 둘만 골라 쓰는 공개 모델로 훨씬 큰 모델과 맞섰다</li>
+<li><a href="../2401.06066/index.html">DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models</a><br>전문가를 잘게 쪼개고 공통 지식은 따로 맡겨 전문성을 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KTO: Model Alignment as Prospect Theoretic Optimization | personal_study</title>
+<meta name="description" content="두 답의 비교 없이 좋아요와 싫어요 표시만으로도 언어 모델을 잘 다듬을 수 있음을 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>KTO: Model Alignment as Prospect Theoretic Optimization</h1>
+    <p class="one">두 답의 비교 없이 좋아요와 싫어요 표시만으로도 언어 모델을 잘 다듬을 수 있음을 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Kawin Ethayarajh,</span> <span class="author">Winnie Xu,</span> <span class="author">Niklas Muennighoff,</span> <span class="author">Dan Jurafsky,</span> <span class="author">Douwe Kiela</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2402.01306;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>RLHF나 DPO로 언어 모델을 다듬으려면 같은 질문에 대한 두 답을 비교한 데이터가 필요하다. 이런 데이터는 드물고 모으기 비싸다. 반면 답 하나에 좋다, 나쁘다만 표시한 데이터는 구하기 쉽지만 기존 방법에는 바로 쓸 수 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 행동경제학의 전망 이론에서 힌트를 얻었다. 사람은 결과를 절댓값이 아니라 어떤 기준점과 비교해 이득이나 손해로 느끼고, 손해에 더 민감하다는 이론이다. 분석해 보니 DPO 같은 방법의 손실 함수에도 이런 모양이 숨어 있었다. 저자들은 이런 손실을 묶어 HALO라고 불렀다.</p>
+<p>KTO는 이 생각을 바로 적용한다. 답마다 원래 모델보다 확률이 얼마나 높아졌는지를 구하고, 모델이 평소 내놓는 답들의 평균을 기준점으로 삼는다. 좋은 답은 기준점보다 위로, 나쁜 답은 아래로 가도록 학습한다. 너무 쉽거나 너무 어긋난 예시는 거의 반영하지 않으므로, 잘못 표시된 데이터에도 덜 끌려간다. 비교 쌍 하나는 좋은 답과 나쁜 답 예시 두 개로 쪼개 쓸 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="660" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 방법별로 이득과 손해를 어떻게 평가하는지 그린 곡선. 전망 이론의 사람 곡선과 비교했다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Pythia와 Llama 계열 1B~30B 모델에서 GPT-4가 평가한 승률이 DPO와 같거나 더 높았다. 지도학습을 마친 Zephyr 모델을 UltraFeedback으로 더 학습하면 GSM8K 수학 점수는 KTO 53.5, DPO 40.0이었다. 질문마다 답을 하나만 남겨 데이터를 절반으로 줄여도 50.0이었다. 좋은 답의 예시를 최대 90%까지 줄여도 DPO와 비슷한 성능을 유지했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="590" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 모델 크기별 승률. KTO가 DPO와 같거나 높고, 큰 Llama 모델에서는 지도학습을 건너뛰어도 잘 된다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 모든 상황에서 가장 좋은 손실 함수는 없다고 강조한다. 좋은 답과 나쁜 답의 비율에 따라 가중치를 다시 맞춰야 할 수 있다. 원래 모델을 메모리에 올리지 않는 변형도 되지만 기본 KTO보다는 성능이 낮았다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/preference-learning/index.html">SFT에서 DPO까지: 사람의 선호를 가르치는 법</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2312.09390/index.html">Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision</a><br>약한 모델이 가르친 강한 모델이 스승보다 잘할 수 있음을 GPT-4 계열로 실험했다.</li>
+<li><a href="../2401.10020/index.html">Self-Rewarding Language Models</a><br>모델이 스스로 문제를 내고 답을 채점해, 그 결과로 다시 학습하는 과정을 반복했다.</li>
+<li><a href="../2402.03300/index.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a><br>웹에서 모은 수학 데이터와 새 강화학습 GRPO로, 7B 모델의 수학 실력을 크게 올렸다.</li>
+<li><a href="../2402.03898/index.html">DistiLLM: Towards Streamlined Distillation for Large Language Models</a><br>치우친 KL 손실과 학생 출력의 효율적 재사용으로, 언어 모델 증류를 더 정확하고 빠르게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

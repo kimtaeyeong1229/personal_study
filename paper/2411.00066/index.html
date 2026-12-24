@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interpretable Next-token Prediction via the Generalized Induction Head | personal_study</title>
+<meta name="description" content="LLM 속 유도 헤드의 원리를 따로 떼어, 근거를 짚을 수 있는 다음 단어 예측기를 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Interpretable Next-token Prediction via the Generalized Induction Head</h1>
+    <p class="one">LLM 속 유도 헤드의 원리를 따로 떼어, 근거를 짚을 수 있는 다음 단어 예측기를 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Eunji Kim,</span> <span class="author">Sriya Mantena,</span> <span class="author">Weiwei Yang,</span> <span class="author">Chandan Singh,</span> <span class="author">Sungroh Yoon,</span> <span class="author">Jianfeng Gao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2411.00066;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM은 다음 단어를 잘 맞히지만 왜 그렇게 답했는지 설명하기 어렵다. 과정이 투명한 모델도 있다. Infini-gram은 큰 글 모음에서 똑같은 구절을 찾아 그다음 단어를 답한다. 하지만 BabyLM 데이터에서 GPT-2보다 30%p 낮았다. 새로운 문맥이나 오타, 바꿔 쓴 표현에 약하기 때문이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>유도 헤드는 LLM 안에서 발견된 부품이다. 앞에 &quot;A 다음 B&quot;가 나왔고 지금 다시 A가 나오면 B를 예측한다. 저자들은 이 원리를 투명한 모듈로 직접 구현해 GIM이라고 불렀다. 입력 문맥의 끝부분과 비슷한 구절을 앞에서 찾고, 그 구절 다음에 온 단어를 답으로 낸다.</p>
+<p>똑같은 구절이 없으면 비슷한 구절을 찾는다. 두 구절이 비슷한지는 다음에 올 단어의 분포가 비슷한지로 판단하며, 이 기준은 기존 LLM에서 배운 작은 모델이 계산한다. 이렇게 찾은 결과를 Infini-gram과 합친다. 어느 구절을 보고 답했는지 항상 짚어 볼 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1218" height="357" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> GIM의 예측 과정. 문맥에서 같은 구절이나 비슷한 구절을 찾아 그다음 단어를 답으로 쓴다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GPT-2 토크나이저와 OpenWebText를 쓴 실험에서 Infini-gram의 BabyLM 정확도는 16.7%였고, GIM을 더하면 41.8%가 됐다. 같은 시험에서 GPT-2는 46.9%다. 문맥만 보는 GIM 하나로도 41.1%를 얻었다. 이야기를 듣는 사람의 뇌 활동(fMRI)을 예측하는 실험에서는 해석 가능한 기존 방법보다 평균 상관이 20% 높은 0.087이었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1218" height="895" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 다음 단어 정확도. 어떤 글 모음을 쓰든 GIM을 더하면 대부분 오른다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>GIM은 반복되는 패턴을 찾는 능력 하나만 구현한 것으로, 일반 LLM을 대신하지 않는다. LLaMA2-7B는 BabyLM에서 62.2%로 여전히 차이가 크다. 뇌 활동 예측에서는 비슷한 구절 찾기가 거의 도움이 되지 않았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2407.14435/index.html">Jumping Ahead: Improving Reconstruction Fidelity with JumpReLU Sparse Autoencoders</a><br>문턱을 넘는 값만 그대로 통과시켜 SAE의 복원 품질을 높였다.</li>
+<li><a href="../2408.05147/index.html">Gemma Scope: Open Sparse Autoencoders Everywhere All At Once on Gemma 2</a><br>Gemma 2의 모든 층을 들여다볼 수 있는 SAE 400개 이상을 무료로 공개했다.</li>
+<li><a href="../2412.05276/index.html">Sparse autoencoders reveal selective remapping of visual concepts during adaptation</a><br>CLIP이 새 과제에 적응할 때 새 개념을 배우기보다 있던 개념의 연결을 바꾼다는 것을 보였다.</li>
+<li><a href="../2412.06410/index.html">BatchTopK Sparse Autoencoders</a><br>특징 개수를 샘플마다가 아니라 묶음 단위로 정해 SAE의 복원력을 높였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

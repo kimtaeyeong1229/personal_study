@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math-Shepherd: Verify and Reinforce LLMs Step-by-step without Human Annotations | personal_study</title>
+<meta name="description" content="풀이의 단계별 채점 데이터를 사람 없이 자동으로 만들어 수학 정답률을 높였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Math-Shepherd: Verify and Reinforce LLMs Step-by-step without Human Annotations</h1>
+    <p class="one">풀이의 단계별 채점 데이터를 사람 없이 자동으로 만들어 수학 정답률을 높였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Peiyi Wang,</span> <span class="author">Lei Li,</span> <span class="author">Zhihong Shao,</span> <span class="author">R. X. Xu,</span> <span class="author">Damai Dai,</span> <span class="author">Yifei Li,</span> <span class="author">Deli Chen,</span> <span class="author">Y. Wu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2312.08935;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>수학 풀이를 단계마다 채점하는 모델(PRM)은 최종 답만 보는 모델보다 틀린 곳을 정확히 짚는다. 하지만 이 모델을 가르치려면 사람이 풀이의 모든 단계에 맞음과 틀림을 표시해야 한다. 어려운 수학일수록 그럴 수 있는 사람이 드물고 비싸다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>아이디어는 단계의 좋고 나쁨을 거기서 이어 풀었을 때 정답에 닿을 가능성으로 정의하는 것이다. 바둑에서 어떤 수가 좋은지 보려고 그 뒤를 여러 번 두어 보는 것과 같다. 풀이의 어떤 단계까지를 주고 다른 모델이 나머지를 여러 번 이어 쓰게 한다. 그중 정답이 하나라도 나오면 좋은 단계로 보거나, 정답이 나온 비율을 점수로 쓴다.</p>
+<p>이렇게 자동으로 만든 데이터로 채점 모델 Math-Shepherd를 학습했다. 쓰임새는 두 가지다. 하나는 한 문제에 풀이를 256개 만들고 가장 좋은 것을 고르는 검증이다. 다른 하나는 강화학습으로, 풀이가 끝난 뒤 한 번이 아니라 단계마다 보상을 준다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1223" height="699" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> (a)는 최종 답만 보고 표시하는 방식, (b)는 중간 단계에서 여러 번 이어 풀어 표시하는 방식이다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>검증에서는 DeepSeek-67B의 풀이를 골라 GSM8K 93.3%를 얻었고, 최종 답만 보는 채점 모델은 92.6%였다. MATH500에서는 다수결과 함께 쓸 때 48.1%였다. 강화학습에서는 Mistral-7B의 정답률이 GSM8K에서 77.9%에서 84.1%로, MATH에서 28.6%에서 33.0%로 올랐다. 최종 답에만 보상을 주면 각각 81.8%와 31.3%였다. 자동 표시가 사람의 표시와 일치한 비율은 이어 풀기를 4번 할 때 86%였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1224" height="728" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 풀이 256개 중 하나를 고를 때 검증 방법별 정답률이다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1218" height="554" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 3:</b> 7B 모델을 강화학습한 뒤의 정답률 비교다.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>단계마다 여러 번 이어 풀어야 해서 계산이 많이 들고, 자동 표시에는 오류가 섞인다고 저자들이 밝혔다. 채점 모델이 풀이 모델보다 작으면 오히려 다수결보다 나빠졌다. 실험은 두 수학 시험에 한정된다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/reasoning-rl/index.html">추론을 가르치는 RL: Process Reward에서 GRPO 이후까지</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2310.12036/index.html">A General Theoretical Paradigm to Understand Learning from Human Preferences</a><br>DPO가 데이터에 과하게 맞춰지는 이유를 이론으로 밝히고, 이를 막는 IPO를 제안했다.</li>
+<li><a href="../2310.16944/index.html">Zephyr: Direct Distillation of LM Alignment</a><br>사람의 판단 없이 AI가 만든 데이터만으로 7B 모델을 70B급 대화 모델 수준으로 다듬었다.</li>
+<li><a href="../2312.09390/index.html">Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision</a><br>약한 모델이 가르친 강한 모델이 스승보다 잘할 수 있음을 GPT-4 계열로 실험했다.</li>
+<li><a href="../2401.10020/index.html">Self-Rewarding Language Models</a><br>모델이 스스로 문제를 내고 답을 채점해, 그 결과로 다시 학습하는 과정을 반복했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

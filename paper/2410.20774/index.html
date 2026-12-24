@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Are LLM-Judges Robust to Expressions of Uncertainty? Investigating the effect of Epistemic Markers on LLM-based Evaluation | personal_study</title>
+<meta name="description" content="잘 모르겠다는 말 한마디가 붙으면 AI 채점자는 맞는 답도 틀렸다고 한다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Are LLM-Judges Robust to Expressions of Uncertainty? Investigating the effect of Epistemic Markers on LLM-based Evaluation</h1>
+    <p class="one">잘 모르겠다는 말 한마디가 붙으면 AI 채점자는 맞는 답도 틀렸다고 한다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Dongryeol Lee et al.</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NAACL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.20774;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델의 답을 다른 언어 모델이 채점하는 일이 흔해졌다. 한편 모델이 확신이 없을 때 그렇다고 말하게 하는 것도 정직한 태도로 권장된다. 그런데 답은 같은데 앞에 잘 모르겠지만이라는 말이 붙었다고 점수가 깎인다면, 정직한 모델이 손해를 본다. 이런 확신이나 망설임을 나타내는 말을 epistemic marker라 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="684" height="897" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 같은 답에 망설이는 말을 붙이자 채점 모델의 판정이 바뀌는 예.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>논문은 같은 답을 세 벌 만든다. 원래 답, 확실히 같은 말을 붙인 답, 잘 모르겠지만 같은 말을 붙인 답이다. 내용은 같으므로 공정한 채점자라면 세 벌에 같은 판정을 내려야 한다.</p>
+<p>이렇게 만든 시험이 EMBER다. 질문에 답하는 문제 2,000개와 지시를 따르는 문제 823개로 이뤄졌다. 말투는 실제 모델이 자주 쓰는 표현의 분포에 맞춰 GPT-4o로 덧붙였다. GPT-4o를 포함한 채점 모델 다섯 개를 시험하고 사람 채점과도 비교했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>채점 모델은 모두 말투에 흔들렸고, 망설이는 말에 특히 엄했다. Llama3-8B-Instruct는 GPT-4가 낸 맞는 답을 채점할 때 망설이는 말이 붙자 정확도가 47.2% 떨어졌다. GPT-4o와 GPT-3.5-turbo의 답을 비교시키면 원래 58.6%가 GPT-4o를 골랐지만, GPT-4o의 답에 망설이는 말을 붙이자 22.8%로 줄었다. 사람의 채점 정확도는 87.3%에서 87.0%로 거의 그대로였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table2.webp" width="1395" height="818" loading="lazy" alt="Table 2"></div>
+    <figcaption><b>Figure 2:</b> 다섯 채점 모델이 확신하는 말과 망설이는 말에 흔들린 정도.</figcaption>
+    <div class="src">Table 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="690" height="424" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 3:</b> 더 좋은 모델의 답에 망설이는 말을 붙였을 때 선호가 뒤집히는 모습.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>질문 답변과 지시 따르기 두 가지 일만 다뤘고, 대화 평가 등에서는 확인하지 않았다. 숫자로 적은 확신은 빼고 말로 된 표현만 시험했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2408.02442/index.html">Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models</a><br>JSON처럼 형식을 강제하면 LLM의 추론 정답률이 떨어질 수 있다.</li>
+<li><a href="../2410.14872/index.html">How to Evaluate Reward Models for RLHF</a><br>보상 모델 시험 점수가 실제로 좋은 챗봇으로 이어지는지 끝까지 확인했다.</li>
+<li><a href="../2411.08891/index.html">Reliable Decision Making via Calibration Oriented Retrieval Augmented Generation</a><br>찾아온 문서가 정말 옳은 결정으로 이어질지 예측해 문서를 고르고 확신도 알려 준다.</li>
+<li><a href="../2411.15100/index.html">XGrammar: Flexible and Efficient Structured Generation Engine for Large Language Models</a><br>문맥 없이 판정되는 토큰을 미리 걸러 JSON 형식 강제를 거의 공짜로 만든다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

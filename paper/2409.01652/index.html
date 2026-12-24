@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation | personal_study</title>
+<meta name="description" content="물체 위 점들의 관계를 Python 함수로 적고 초당 약 10번 풀어 로봇을 움직인다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation</h1>
+    <p class="one">물체 위 점들의 관계를 Python 함수로 적고 초당 약 10번 풀어 로봇을 움직인다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wenlong Huang,</span> <span class="author">Chen Wang,</span> <span class="author">Yunzhu Li,</span> <span class="author">Ruohan Zhang,</span> <span class="author">Li Fei-Fei</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CoRL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2409.01652;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>차를 따르려면 주전자를 세워 들고, 주둥이를 컵 위에 맞추고, 기울여야 한다. 이런 단계마다의 조건을 정확히 적어 주면 로봇이 계산으로 동작을 찾을 수 있다. 하지만 과제마다 사람이 조건을 적는 것은 번거롭고, 물체 모형이 미리 있어야 하는 경우도 많다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ReKep은 조건을 물체 위의 점 몇 개로 적는다. 손잡이, 주둥이, 컵 중심에 점을 찍고 “주둥이 점이 컵 점보다 위에 있을 것”을 거리 계산 함수로 쓴다. 조건을 잘 지킬수록 값이 작아진다.</p>
+<p>이 함수도 자동으로 만든다. 시각 모델 DINOv2가 의미 있는 점을 찾아 사진에 번호를 붙이면, GPT-4o가 지시를 읽고 단계별 조건을 Python 코드로 쓴다.</p>
+<p>그다음 일반 최적화 프로그램이 두 문제를 푼다. 각 단계 끝의 목표 자세를 정하고, 거기까지 가는 경로를 구한다. 점의 위치를 계속 추적하며 약 10 Hz로 다시 풀기 때문에 누가 컵을 옮겨도 따라간다. 조건을 어기면 앞 단계로 돌아간다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1222" height="733" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 전체 흐름. DINOv2가 점을 제안하고 GPT-4o가 조건 코드를 쓰면, 최적화가 로봇 동작을 구한다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>한 팔 이동 로봇과 두 팔 고정 로봇으로 과제 7개를 10번씩 시험했다. 전 과정을 자동으로 했을 때 평균 성공률은 44.3%, 사람이 조건을 적어 주면 68.6%였고 VoxPoser는 10.0%였다. 실행 중 물체를 옮기는 방해가 있으면 각각 26.7%, 46.7%, 6.7%였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="495" height="588" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 과제별 성공 횟수. VoxPoser, 자동 방식(Auto), 사람이 조건을 적은 방식(Annot.)을 비교한다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>점들이 물체와 함께 딱딱하게 움직인다고 가정한다. 점 추적이 가려지면 쉽게 틀리며 정확한 추적에 크게 의존한다. 단계의 순서는 처음에 정해져 실행 중에 바꾸지 못한다. 자동 방식의 성공률은 아직 절반에 못 미친다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/frontier-llm-robots/index.html">큰 모델이 계획하고 로봇이 움직인다: PaLM-E에서 GPT-6 로봇 에이전트까지</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2405.07162/index.html">Learning Reward for Robot Skills Using Large Language Models via Self-Alignment</a><br>언어 모델이 매긴 순위에 맞춰 로봇 강화학습의 보상 함수를 사람 없이 고쳐 간다.</li>
+<li><a href="../2406.01967/index.html">DrEureka: Language Model Guided Sim-To-Real Transfer</a><br>언어 모델이 보상 함수와 시뮬레이터 설정을 함께 정해, 배운 동작이 실제 로봇에서도 통하게 했다.</li>
+<li><a href="../2410.07166/index.html">Embodied Agent Interface: Benchmarking LLMs for Embodied Decision Making</a><br>언어 모델의 로봇 계획 능력을 네 가지로 쪼개 어디서 틀리는지까지 채점하는 시험을 만들었다.</li>
+<li><a href="../2410.22662/index.html">EMOS: Embodiment-aware Heterogeneous Multi-robot Operating System with LLM Agents</a><br>로봇마다 자기 몸의 이력서를 쓰게 해, 서로 다른 로봇들이 일을 알맞게 나누게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

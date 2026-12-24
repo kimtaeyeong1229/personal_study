@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When and What to Prune? Stage-Aware Visual Token Pruning for Efficient VLA | personal_study</title>
+<meta name="description" content="로봇 모델이 볼 곳을 정한 뒤에 이미지 토큰을 버려, 87.5%를 줄이고도 성공률을 거의 지켰다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>When and What to Prune? Stage-Aware Visual Token Pruning for Efficient VLA</h1>
+    <p class="one">로봇 모델이 볼 곳을 정한 뒤에 이미지 토큰을 버려, 87.5%를 줄이고도 성공률을 거의 지켰다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Tianjun Shi,</span> <span class="author">Haotian Xiong,</span> <span class="author">Ziyu Gong,</span> <span class="author">Qi Lu,</span> <span class="author">Li Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.05273;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>VLA는 카메라 이미지와 지시문을 받아 로봇 동작을 내는 모델이다. 이미지는 수백 개의 토큰으로 쪼개져 모든 층을 지나므로 느리다. 필요 없는 이미지 토큰을 버리면 빨라진다. 문제는 너무 일찍 버리는 경우다. 앞쪽 층에서는 모델이 아직 어디가 중요한지 몰라서, 나중에 필요할 토큰을 버릴 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1166" height="507" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 층이 깊어질수록 모델의 시선이 과제와 관련된 곳으로 모인다. 앞쪽 층에서 버리면 위험한 이유다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SAPrune은 언제 버릴지와 무엇을 버릴지를 나눠 정한다. 언제 버릴지는 적은 양의 예시를 돌려 보고 정한다. 동작을 만드는 쪽이 이미지의 어디를 보는지 층마다 살펴서, 시선이 몇 군데로 모여 안정된 뒤의 층을 고른다. OpenVLA에서는 2, 16, 26번째 층이 뽑혔다.</p>
+<p>무엇을 버릴지는 두 갈래로 정한다. 하나는 강하게 주목받는 토큰을 지키고, 다른 하나는 주목은 덜 받지만 주변 상황을 알려 주는 토큰이 모두 사라지지 않게 한다. 모델을 다시 학습할 필요는 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1220" height="621" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 버릴 층을 고르는 단계와, 두 갈래로 토큰을 지키는 단계로 이루어진 전체 구조다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LIBERO 시뮬레이션에서 이미지 토큰 256개를 32개로 줄였다. OpenVLA의 평균 성공률은 74.9%에서 74.0%로 조금 내렸고, 한 번 계산하는 시간은 178.46ms에서 110.96ms로 줄었다. OpenVLA-OFT에서는 1.718배 빨라졌고 성공률은 95.4%에서 94.5%가 되었다. 실제 로봇 팔의 네 과제에서도 평균 성공률이 55.5%에서 54.0%로 비슷했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1222" height="996" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 3:</b> LIBERO에서 다른 토큰 줄이기 방법과 비교한 성공률과 지연 시간이다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>어느 층에서 버릴지가 결과를 크게 좌우한다. 같은 모델에서 무작위로 고른 세 층에서 버리면 성공률이 60.2%까지 떨어졌다. 다른 방법과의 주요 비교는 방법마다 남기는 토큰 수가 달라, 같은 32개로 맞춘 비교는 부록에 따로 있다. 실제 로봇 실험은 한 종류의 팔에서 했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.00317/index.html">DriftOPD: Sequence-Level Reverse-KL Distillation for One-Step VLA Policies</a><br>교사 모델 없이 시범 데이터만으로, 한 번에 행동을 만드는 VLA를 학습했다.</li>
+<li><a href="../2610.02832/index.html">FastOPD: On-Policy Distillation for Lightweight VLA Deployment</a><br>큰 VLA 교사를 한 지점에서만 불러, 작은 SmolVLA를 적은 단계로 빠르게 증류했다.</li>
+<li><a href="../2610.12936/index.html">Evo-World: A Lightweight Vision-Language-Action Model with Future Motion Prediction via Optical-Flow Supervision</a><br>미래 이미지 대신 미래 움직임을 잠재 공간에서 예측하도록 작은 VLA를 학습했다.</li>
+<li><a href="../2610.15675/index.html">Recovering Low-Bit Failures in Vision-Language-Action Policies via Quantization-Conditioned Reinforcement Learning</a><br>양자화로 작아진 VLA를 오프라인 강화학습으로 다듬어, 원래 정밀도 성능에 가깝게 되돌렸다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

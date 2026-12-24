@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small | personal_study</title>
+<meta name="description" content="GPT-2 small이 문장 속 이름을 알맞게 고르는 과정을 attention head 26개로 설명했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small</h1>
+    <p class="one">GPT-2 small이 문장 속 이름을 알맞게 고르는 과정을 attention head 26개로 설명했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Kevin Wang,</span> <span class="author">Alexandre Variengien,</span> <span class="author">Arthur Conmy,</span> <span class="author">Buck Shlegeris,</span> <span class="author">Jacob Steinhardt</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2022</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2211.00593;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델은 글을 잘 쓰지만 안에서 어떻게 답을 만드는지는 거의 알 수 없다. 이전 연구는 아주 작은 모델의 단순한 동작을 설명하거나, 큰 모델의 동작을 대강 묘사하는 데 그쳤다. 저자들은 실제로 쓰이던 모델이 자연스러운 문장을 처리하는 과정을 처음부터 끝까지 밝히려 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>고른 과제는 간단하다. Mary와 John이 가게에 갔고 John이 음료를 누구에게 주었다는 문장을 영어로 주면 답은 Mary다. 두 이름 중 뒤에서 되풀이되지 않은 쪽을 고르면 된다. 모델 안의 부품을 찾으려고, 한 부품의 값을 다른 문장에서 나온 값으로 바꿔 끼우고 답이 얼마나 변하는지 봤다. 이를 path patching이라 한다.</p>
+<p>출력에서 거꾸로 따라가며 찾은 회로는 세 단계로 움직인다. 첫 무리의 head가 John이 두 번 나왔다는 것을 알아챈다. 둘째 무리가 되풀이된 이름을 보지 말라는 신호를 보낸다. 셋째 무리가 남은 이름 Mary를 베껴 출력으로 옮긴다. 평소에는 쉬다가 셋째 무리를 끄면 대신 나서는 예비 head도 있었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1218" height="576" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 찾아낸 회로. 되풀이 감지, 억제, 이름 옮기기를 맡은 head들이 어떻게 이어지는지 보여 준다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>회로는 7종류로 나뉜 attention head 26개로, 전체 head와 위치 조합의 1.1%다. 두 이름의 점수 차로 재면 이 회로만으로 전체 모델 성능의 87%를 냈다. GPT-2 small 자체는 이 과제에서 99.3%의 경우 옳은 이름에 더 높은 점수를 준다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1218" height="780" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 어느 head가 출력에 직접 영향을 주는지 바꿔 끼우기로 찾은 결과.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>저자들은 일부 head가 왜 그곳을 보는지와 MLP 층의 역할은 설명하지 못했다고 밝혔다. 회로에 빠진 부품이 없는지 보는 가장 어려운 검사는 통과하지 못했다. GPT-2 small은 최신 모델보다 훨씬 작고, 다룬 과제도 하나다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/activation-patching/index.html">Activation Patching과 Ablation: 인과적 개입으로 회로 찾기</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2301.05217/index.html">Progress measures for grokking via mechanistic interpretability</a><br>갑자기 일반화하는 grokking이 실은 천천히 준비된 결과임을 회로 분석으로 보였다.</li>
+<li><a href="../2303.08112/index.html">Eliciting Latent Predictions from Transformers with the Tuned Lens</a><br>층마다 작은 변환기를 붙여 모델이 중간에 무엇을 예측하는지 더 정확히 읽었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniSkill: Imitating Human Videos via Cross-Embodiment Skill Representations | personal_study</title>
+<meta name="description" content="사람 영상과 로봇 영상에서 몸의 생김새와 무관한 동작 표현을 배워, 사람 시범을 로봇이 따라 하게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>UniSkill: Imitating Human Videos via Cross-Embodiment Skill Representations</h1>
+    <p class="one">사람 영상과 로봇 영상에서 몸의 생김새와 무관한 동작 표현을 배워, 사람 시범을 로봇이 따라 하게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hanjung Kim,</span> <span class="author">Jaehyun Kang,</span> <span class="author">Hyolim Kang,</span> <span class="author">Meedeum Cho,</span> <span class="author">Seon Joo Kim,</span> <span class="author">Youngwoon Lee</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CoRL 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.08787;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사람이 물건을 옮기는 영상은 많지만 로봇은 그대로 배우기 어렵다. 손과 로봇 팔은 생김새도 움직임도 다르다. 이전 방법은 사람과 로봇이 같은 일을 하는 짝 영상이나 이름표가 필요했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>누가 했느냐는 잊고 &quot;무엇이 어떻게 바뀌었나&quot;만 기억하게 하는 것이 핵심이다. UniSkill은 영상에서 시간이 떨어진 두 장면을 보고 그 사이의 변화를 짧은 코드로 줄인다. 이것이 스킬이다. 그리고 첫 장면과 스킬만으로 나중 장면을 그려 보게 해서, 스킬에 변화 정보가 꼭 담기도록 학습한다.</p>
+<p>이름표 없는 사람 영상과 여러 로봇 영상을 모두 쓸 수 있다. 로봇 정책은 로봇 자료로 &quot;이 스킬이 주어지면 이렇게 움직인다&quot;를 배운다. 실행할 때 사람 영상에서 뽑은 스킬을 넣으면 로봇이 같은 일을 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1236" height="731" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> UniSkill의 구조. 두 장면에서 스킬을 뽑고 그 스킬로 나중 장면을 그려 보게 한다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>탁자 위 과제에서 로봇 영상을 시범으로 주면 평균 0.81을 성공했고, 스킬 없이 목표 장면만 쓰는 GCBC는 0.60이었다. 사람 영상을 시범으로 주면 0.36 대 0.11이었다. 사람과 로봇의 스킬을 맞추는 이전 방법 XSkill은 사람 시범에서 0.00이었다. 시뮬레이션 LIBERO에서도 사람 시범으로 0.48을 냈고 GCBC는 0.09였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1255" height="737" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 탁자 위 과제의 결과. 로봇 시범과 사람 시범을 나누어 비교했다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>사람 시범의 성공률은 로봇 시범보다 여전히 훨씬 낮고, 수건을 집어 그릇에 넣는 과제는 사람 시범으로 한 번도 성공하지 못했다. 스킬을 뽑는 두 장면의 간격이 고정돼 있어 속도 차이에 약하고, 카메라 시점이 갑자기 바뀌는 영상에서도 어려움이 있다고 저자들이 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2504.16054/index.html">π0.5: a Vision-Language-Action Model with Open-World Generalization</a><br>온갖 데이터를 섞어 배워, 처음 가 본 집에서도 부엌과 침실을 치웠다.</li>
+<li><a href="../2505.06111/index.html">UniVLA: Learning to Act Anywhere with Task-centric Latent Actions</a><br>동작 기록이 없는 영상에서도 할 일과 관련된 움직임만 골라 배운다.</li>
+<li><a href="../2505.15659/index.html">FLARE: Robot Learning with Implicit World Modeling</a><br>로봇이 동작을 정하면서 앞으로 보일 장면의 요약도 함께 떠올리게 해 성공률을 높였다.</li>
+<li><a href="../2506.21539/index.html">WorldVLA: Towards Autoregressive Action World Model</a><br>한 모델이 동작도 만들고 그 동작 뒤의 장면도 예측한다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

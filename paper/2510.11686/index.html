@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Representation-Based Exploration for Language Models: From Test-Time to Post-Training | personal_study</title>
+<meta name="description" content="pretraining 모델의 표현을 이용한 탐색 보너스로 새 풀이를 찾았다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>Representation-Based Exploration for Language Models: From Test-Time to Post-Training</h1>
+    <p class="one">pretraining 모델의 표현을 이용한 탐색 보너스로 새 풀이를 찾았다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jens Tuyls,</span> <span class="author">Dylan J. Foster,</span> <span class="author">Akshay Krishnamurthy,</span> <span class="author">Jordan T. Ash</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.11686;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>지금의 RL이 새로운 행동을 찾게 하는지, base 모델에 있던 것을 선명하게 할 뿐인지 불분명했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>pretraining LLM의 hidden state에서 다양성 보너스를 계산해, 새롭고 다른 풀이를 명시적으로 장려했다. 추론 시점 탐색과 RL 학습 양쪽에 적용했다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Qwen-2.5-14b-Instruct는 검증기 효율이 거의 모든 과제에서 50% 넘게 올랐다. 학습 뒤 7b의 AIME 2024 pass@80이 GRPO의 pass@256과 같았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.08141/index.html">SCOPE-RL: Stable and Quantitative Control of Policy Entropy in RL Post-Training</a><br>높은 temperature의 정답 샘플로 정책 entropy 붕괴를 막았다</li>
+<li><a href="../2510.09259/index.html">Detecting Data Contamination from Reinforcement Learning Post-training for Large Language Models</a><br>RL 학습에 섞인 benchmark 오염을 탐지하는 방법을 냈다</li>
+<li><a href="../2510.13212/index.html">Towards Understanding Valuable Preference Data for Large Language Model Alignment</a><br>선호 데이터의 가치가 모델마다 다름을 보이고 고르는 규칙을 만들었다</li>
+<li><a href="../2510.14943/index.html">LaSeR: Reinforcement Learning with Last-Token Self-Rewarding</a><br>마지막 토큰의 확률로 스스로 채점하는 RL을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Linear Representation Hypothesis and the Geometry of Large Language Models | personal_study</title>
+<meta name="description" content="개념이 모델 안에서 방향으로 나타난다는 말의 뜻을 수학으로 정리했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>The Linear Representation Hypothesis and the Geometry of Large Language Models</h1>
+    <p class="one">개념이 모델 안에서 방향으로 나타난다는 말의 뜻을 수학으로 정리했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Kiho Park,</span> <span class="author">Yo Joong Choe,</span> <span class="author">Victor Veitch</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2311.03658;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>남성에서 여성으로, 영어에서 프랑스어로 같은 개념이 모델 안에서 한 방향의 화살표로 나타난다는 생각이 널리 퍼져 있다. 그런데 이 말이 정확히 무엇을 뜻하는지는 연구마다 달랐다. 또 두 방향이 비슷한지 재는 각도 계산이 모델 안에서 의미가 있는지도 분명하지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 다른 것은 그대로 두고 개념 하나만 바꾼 단어 짝을 썼다. king과 queen이 그런 짝이다. 이를 이용해 출력 단어 쪽과 입력 문장 쪽에서 각각 개념의 방향을 정의했다. 앞의 것은 문장이 어떤 개념을 담았는지 읽는 일과, 뒤의 것은 모델의 답을 바꾸는 일과 이어진다는 것을 증명했다.</p>
+<p>각도를 재는 자도 새로 정했다. 언어와 성별처럼 따로 바꿀 수 있는 개념은 서로 직각이어야 한다는 원칙이다. 이 원칙을 지키는 자를 causal inner product라 부른다. 이 자를 쓰면 읽는 방향과 바꾸는 방향이 하나로 이어지고, 단어 짝만으로 둘 다 만들 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="644" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 개념을 나타내는 방향들과, 새 자로 재면 서로 다른 개념이 직각이 되는 모습.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LLaMA-2로 개념 27개를 시험했다. 거의 모든 개념에서 단어 짝들이 같은 방향을 가리켰고, 상관없는 개념은 새 자로 재면 대체로 직각에 가까웠다. Long live the 뒤에 올 단어는 원래 king이 1위였다. 남성에서 여성으로 가는 방향을 더하면 queen이 1위가 됐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="738" height="629" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 방향을 더하는 세기를 키울수록 king 대신 queen이 나올 확률이 오른다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>전체에서 부분으로 가는 thing과 part 관계 하나는 방향으로 나타나지 않았다. 토큰 하나로 된 단어만 썼고, 실험은 LLaMA-2로 했다. 직각 원칙이 정확히 맞는지는 어림해서 확인했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2310.10348/index.html">Attribution Patching Outperforms Automated Circuit Discovery</a><br>연결을 하나씩 바꿔 보지 않고 기울기로 한 번에 어림해 회로를 더 잘 찾았다.</li>
+<li><a href="../2310.15213/index.html">Function Vectors in Large Language Models</a><br>예시 몇 개로 배운 과제가 모델 안에서 벡터 하나로 옮겨 다님을 보였다.</li>
+<li><a href="../2312.17285/index.html">Understanding Distributed Representations of Concepts in Deep Neural Networks without Supervision</a><br>이미지 분류 모델에서 함께 켜지고 꺼지는 뉴런 묶음을 찾아, 사람의 표시 없이 개념을 찾아냈다.</li>
+<li><a href="../2403.00745/index.html">AtP*: An efficient and scalable method for localizing LLM behaviour to components</a><br>모델 부품의 중요도를 빠르게 어림하는 방법의 약점을 찾아 고쳤다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

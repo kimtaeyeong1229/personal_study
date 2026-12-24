@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prometheus: Inducing Fine-grained Evaluation Capability in Language Models | personal_study</title>
+<meta name="description" content="채점 기준표를 받아 GPT-4처럼 채점하는 공개 모델을 만들었다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Prometheus: Inducing Fine-grained Evaluation Capability in Language Models</h1>
+    <p class="one">채점 기준표를 받아 GPT-4처럼 채점하는 공개 모델을 만들었다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Seungone Kim,</span> <span class="author">Jamin Shin,</span> <span class="author">Yejin Cho,</span> <span class="author">Joel Jang,</span> <span class="author">Shayne Longpre,</span> <span class="author">Hwaran Lee,</span> <span class="author">Sangdoo Yun,</span> <span class="author">Seongjin Shin</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2310.08491;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>긴 글을 GPT-4로 채점하는 방식이 흔하지만, 비공개 모델이라 비용이 들고 버전이 예고 없이 바뀔 수 있다. 또 흔히 쓰는 ‘도움이 되는가’ 같은 뭉뚱그린 기준은 사용자마다 다른 요구를 담지 못한다. 어떤 사람은 어린이가 이해하기 쉬운지를, 어떤 사람은 문화적 배려를 보고 싶어 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Prometheus는 네 가지를 받는다. 원래 질문, 채점할 답, 사용자가 쓴 채점 기준(1점부터 5점까지의 설명), 그리고 5점짜리 모범 답안이다. 이를 읽고 먼저 평가 글을 쓴 뒤 1~5점을 매긴다. 시험 감독이 모범 답안과 기준표를 들고 채점하는 것과 같다.</p>
+<p>학습 자료인 Feedback Collection은 GPT-4로 만들었다. 채점 기준 1천 개, 질문 2만 개, 점수별로 다른 답과 평가 글 10만 개로 이뤄진다. 점수마다 답의 개수와 길이를 비슷하게 맞춰, 긴 답에 높은 점수를 주는 버릇이 생기지 않게 했다. 이 자료로 Llama-2-Chat 7B와 13B를 추가 학습시켰다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1218" height="839" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 모델이 받는 것과 내놓는 것. 기준표와 모범 답안을 함께 읽고 평가 글과 점수를 쓴다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>채점 기준 45개로 사람 점수와의 상관을 재니 Prometheus 13B가 0.897, GPT-4가 0.882, GPT-3.5-Turbo가 0.392였다. 1에 가까울수록 사람과 비슷하게 매긴다는 뜻이다. 평가 글을 나란히 보여 주자 사람들은 58.62%의 경우 GPT-4보다 Prometheus의 글을 골랐다. 모범 답안을 빼고 학습하면 성능이 가장 크게 떨어졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1218" height="689" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 사람 점수와의 상관. Prometheus가 GPT-4와 비슷하고 GPT-3.5-Turbo는 크게 낮다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>평가 글이 지나치게 비판적이라는 지적을 받았다. 학습 자료와 성격이 다른 짧은 질문의 시험에서는 GPT-4에 못 미쳤다. 코드나 수학처럼 분야별로 특화한 평가 모델은 앞으로의 과제로 남겼다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2307.09702/index.html">Efficient Guided Generation for Large Language Models</a><br>정해진 형식만 나오도록, 다음에 쓸 수 있는 토큰을 미리 표로 만들어 둔다.</li>
+<li><a href="../2307.10928/index.html">FLASK: Fine-grained Language Model Evaluation based on Alignment Skill Sets</a><br>답변에 총점 하나를 주는 대신, 12가지 능력으로 나눠 채점한다.</li>
+<li><a href="../2402.13904/index.html">Calibrating Large Language Models with Sample Consistency</a><br>같은 질문을 여러 번 물어 답이 얼마나 모이는지로 모델의 확신을 잰다.</li>
+<li><a href="../2405.01535/index.html">Prometheus 2: An Open Source Language Model Specialized in Evaluating Other Language Models</a><br>점수 매기기와 둘 중 고르기를 모두 하는 공개 심판 모델이다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

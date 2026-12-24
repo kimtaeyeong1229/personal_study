@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenVLA: An Open-Source Vision-Language-Action Model | personal_study</title>
+<meta name="description" content="누구나 쓸 수 있는 7B 로봇 모델이 55B 비공개 모델을 앞섰다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>OpenVLA: An Open-Source Vision-Language-Action Model</h1>
+    <p class="one">누구나 쓸 수 있는 7B 로봇 모델이 55B 비공개 모델을 앞섰다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Moo Jin Kim,</span> <span class="author">Karl Pertsch,</span> <span class="author">Siddharth Karamcheti,</span> <span class="author">Ted Xiao,</span> <span class="author">Ashwin Balakrishna,</span> <span class="author">Suraj Nair,</span> <span class="author">Rafael Rafailov,</span> <span class="author">Ethan Foster</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CoRL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2406.09246;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>그림과 글을 배운 큰 모델에 로봇 동작을 가르친 것을 VLA라고 한다. RT-2 같은 VLA는 처음 보는 물건도 잘 다뤘지만 공개되지 않았다. 새 로봇에 맞춰 고치는 방법이나, 흔한 그래픽카드로 돌리는 방법도 알려져 있지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>OpenVLA는 이미 공개된 부품을 조립해 만들었다. 눈 역할은 두 시각 모델이 맡는다. SigLIP은 무엇인지를, DINOv2는 어디에 어떤 모양으로 있는지를 잘 잡는다. 두 결과를 합쳐 언어 모델 Llama 2에 넣는다. 로봇 동작 7개 값은 각각 256칸으로 나눠 글자처럼 적고, 모델은 다음 단어를 맞히듯 동작을 맞힌다.</p>
+<p>학습에는 Open X-Embodiment의 실제 로봇 기록 97만 개를 썼고, A100 그래픽카드 64개로 14일이 걸렸다. 저자들은 일부 파라미터만 고치는 LoRA와, 숫자를 적은 비트로 줄이는 양자화도 시험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1286" height="603" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> OpenVLA의 구조. 두 시각 모델과 Llama 2를 이어 동작 7개 값을 낸다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>두 로봇의 29개 작업에서 RT-2-X(55B)보다 성공률이 16.5%포인트 높았다. 파라미터는 7분의 1 수준이다. 새 로봇에 미세조정하면, 여러 물건 중 말로 고르는 작업 등에서 처음부터 배운 Diffusion Policy보다 20.4% 앞섰다. LoRA는 파라미터의 1.4%만 고치고도 68.2%로, 전부 고친 69.7%와 비슷했다. 4비트로 줄여도 성능이 유지되고 메모리는 7.0GB면 됐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="684" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> WidowX 로봇에서 배경, 위치, 물건, 개념을 바꿔 가며 잰 성공률이다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="743" height="423" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 3:</b> 미세조정 방법별 성공률과 메모리. LoRA가 적은 비용으로 전체 미세조정과 비슷하다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>사진 한 장만 입력으로 받는다. 속도는 RTX 4090에서 약 6Hz라, 50Hz로 움직이는 ALOHA 같은 로봇에는 느리다. 시험한 작업에서도 성공률이 대체로 90%에 못 미쳐 아직 믿고 맡기기 어렵다고 저자들은 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2405.05941/index.html">Evaluating Real-World Robot Manipulation Policies in Simulation</a><br>실제 로봇의 실력 순위를 시뮬레이션으로 미리 알아낼 수 있음을 보였다.</li>
+<li><a href="../2405.12213/index.html">Octo: An Open-Source Generalist Robot Policy</a><br>여러 로봇의 기록 80만 개로 배워, 새 로봇에 쉽게 맞춰 쓰는 공개 모델을 만들었다.</li>
+<li><a href="../2407.08693/index.html">Robotic Control via Embodied Chain-of-Thought Reasoning</a><br>로봇이 움직이기 전에 계획과 물체 위치를 글로 먼저 적게 했다.</li>
+<li><a href="../2410.07864/index.html">RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation</a><br>두 팔 로봇용 diffusion 모델을 12억 파라미터까지 키워 적은 시범으로 새 일을 배우게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

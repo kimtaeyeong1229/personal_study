@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Large Language Models are not Fair Evaluators | personal_study</title>
+<meta name="description" content="두 답의 순서만 바꿔도 LLM 심판의 판정이 뒤집힘을 보이고 줄이는 법을 냈다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Large Language Models are not Fair Evaluators</h1>
+    <p class="one">두 답의 순서만 바꿔도 LLM 심판의 판정이 뒤집힘을 보이고 줄이는 법을 냈다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Peiyi Wang,</span> <span class="author">Lei Li,</span> <span class="author">Liang Chen,</span> <span class="author">Zefan Cai,</span> <span class="author">Dawei Zhu,</span> <span class="author">Binghuai Lin,</span> <span class="author">Yunbo Cao,</span> <span class="author">Qi Liu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACL 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2305.17926;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모델 두 개의 답을 GPT-4에게 보여 주고 누가 나은지 묻는 평가가 널리 쓰인다. 사람보다 싸고 빠르기 때문이다. 그런데 심판이 답의 내용이 아니라 보여 준 순서에 끌린다면 그 결과를 믿을 수 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="543" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 순서만 바꿨는데 판정이 뒤집힌 예. 순서에 영향받지 말라고 적어도 소용이 없었다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>먼저 문제를 확인했다. 질문 80개에서 Vicuna-13B와 ChatGPT의 답을 비교시키고, 답의 자리만 바꿔 다시 물었다. 두 판정이 서로 어긋난 비율을 셌다.</p>
+<p>그다음 세 가지 보정을 제안했다. 첫째, 점수보다 근거를 먼저 쓰게 하고 이를 여러 번 되풀이해 평균 낸다(MEC). 둘째, 두 답의 자리를 바꾼 결과를 함께 평균 낸다(BPC). 셋째, 이렇게 얻은 판정들이 서로 많이 어긋나는 문제만 골라 사람에게 맡긴다(HITLC). 어려운 문제에만 사람의 손을 쓰는 셈이다. 사람이 직접 80개의 승패를 매겨 기준으로 삼았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1392" height="642" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 세 가지 보정의 흐름. 근거를 여러 번 쓰고, 자리를 바꿔 평균 내고, 애매한 문제는 사람에게 보낸다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>ChatGPT가 심판일 때 순서를 바꾸면 80개 중 66개(82.5%)의 판정이 어긋났고, GPT-4도 46.3%였다. 앞의 두 보정을 쓰면 사람 판정과의 일치율이 GPT-4는 52.7%에서 62.5%로, ChatGPT는 44.4%에서 58.7%로 올랐다. 문제의 20%를 사람에게 맡기면 각각 73.8%와 71.3%로, 사람 평가자 평균 71.7%와 비슷해졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table4.webp" width="1392" height="1005" loading="lazy" alt="Table 4"></div>
+    <figcaption><b>Figure 3:</b> 사람 판정과의 일치율과 비용. 보정을 더할수록 일치율이 오른다.</figcaption>
+    <div class="src">Table 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>질문 80개와 주로 한 쌍의 모델로 실험한 작은 연구다. 자동 보정만으로는 사람 수준에 못 미친다. 여러 번 묻는 만큼 비용이 늘며, GPT-4의 경우 2.00달러가 6.38달러가 됐다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/jev-decision-models/index.html">Jev와 판단 모델: 글을 쓰지 않고 확률만 답하는 모델</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2305.13971/index.html">Grammar-Constrained Decoding for Structured NLP Tasks without Finetuning</a><br>문법에 맞는 토큰만 고르게 막아, 미세조정 없이도 정해진 형식의 답을 얻는다.</li>
+<li><a href="../2305.14975/index.html">Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback</a><br>사람 피드백으로 학습한 모델은 확률보다 말로 답한 확신도가 더 믿을 만했다.</li>
+<li><a href="../2306.05685/index.html">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a><br>GPT-4를 심판으로 쓰면 사람 평가와 80% 넘게 일치함을 확인했다.</li>
+<li><a href="../2306.13063/index.html">Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs</a><br>LLM에게 확신도를 물으면 대개 80~100%라고 답해 실제보다 자신만만하다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

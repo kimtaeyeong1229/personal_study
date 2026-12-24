@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation | personal_study</title>
+<meta name="description" content="두 팔 로봇용 diffusion 모델을 12억 파라미터까지 키워 적은 시범으로 새 일을 배우게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation</h1>
+    <p class="one">두 팔 로봇용 diffusion 모델을 12억 파라미터까지 키워 적은 시범으로 새 일을 배우게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Songming Liu,</span> <span class="author">Lingxuan Wu,</span> <span class="author">Bangguo Li,</span> <span class="author">Hengkai Tan,</span> <span class="author">Huayu Chen,</span> <span class="author">Zhengyi Wang,</span> <span class="author">Ke Xu,</span> <span class="author">Hang Su</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.07864;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>두 팔로 하는 일은 한 팔보다 훨씬 까다롭다. 두 팔이 맞춰 움직여야 하고, 같은 일을 하는 방법도 여러 가지다. 게다가 두 팔 로봇은 비싸서 데이터가 적다. 다른 로봇의 데이터를 빌려 오고 싶어도 관절 수와 명령 방식이 제각각이라 섞기 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>RDT는 두 가지로 이 문제를 푼다. 첫째는 공통 양식이다. 모든 로봇의 동작을 칸이 정해진 큰 표에 적는다. &quot;오른팔 관절 1번&quot;, &quot;왼손 집게&quot; 같은 칸이 있고, 해당하는 칸만 채운다. 칸마다 물리적 뜻이 같으므로 서로 다른 로봇의 경험이 섞여도 헷갈리지 않는다.</p>
+<p>둘째는 표현력이다. 잡음에서 동작을 다듬어 내는 diffusion과 큰 Transformer를 합쳐, 여러 갈래의 동작을 표현한다. 로봇 데이터 46종, 약 100만 개 기록으로 먼저 배우고, 직접 모은 두 팔 시범 6천여 개로 다시 다듬었다. 파라미터는 1.2B개다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1221" height="770" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> RDT의 구조. 여러 로봇의 동작을 공통 양식에 적고, 화면과 지시를 보며 잡음을 걷어 낸다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>실제 두 팔 로봇(ALOHA)의 작업 7개에서 ACT, OpenVLA, Octo보다 성공률이 56% 향상됐다고 보고했다. 처음 보는 컵을 씻는 작업에서 RDT는 50%, ACT와 OpenVLA는 0%였다. 시범 하나만 보고 반바지를 접는 작업은 68%, 사전학습을 안 한 RDT는 40%였다. 모델을 줄이거나 diffusion을 빼면 성능이 떨어졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1223" height="892" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> 7개 작업의 세부 단계별 성공률이다.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>작업마다 8번 또는 25번 시험한 값이라 우연의 영향이 있을 수 있다. 시범 5개로 배운 펜 건네기는 최종 성공률이 40%였다. 사전학습에 H100 그래픽카드 48개로 한 달이 걸려 따라 하기 어렵다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.09246/index.html">OpenVLA: An Open-Source Vision-Language-Action Model</a><br>누구나 쓸 수 있는 7B 로봇 모델이 55B 비공개 모델을 앞섰다.</li>
+<li><a href="../2407.08693/index.html">Robotic Control via Embodied Chain-of-Thought Reasoning</a><br>로봇이 움직이기 전에 계획과 물체 위치를 글로 먼저 적게 했다.</li>
+<li><a href="../2410.11758/index.html">Latent Action Pretraining from Videos</a><br>동작 기록이 없는 영상만 보고 로봇 모델을 사전학습하는 길을 열었다.</li>
+<li><a href="../2410.24164/index.html">π0: A Vision-Language-Action Flow Model for General Robot Control</a><br>언어와 그림을 아는 모델에 빠른 동작 전문가를 붙여 빨래 개기까지 해냈다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

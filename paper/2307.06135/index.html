@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SayPlan: Grounding Large Language Models using 3D Scene Graphs for Scalable Robot Task Planning | personal_study</title>
+<meta name="description" content="건물 전체를 층, 방, 물건의 그래프로 접어 두고 LLM이 필요한 방만 펼쳐 계획한다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>SayPlan: Grounding Large Language Models using 3D Scene Graphs for Scalable Robot Task Planning</h1>
+    <p class="one">건물 전체를 층, 방, 물건의 그래프로 접어 두고 LLM이 필요한 방만 펼쳐 계획한다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Krishan Rana,</span> <span class="author">Jesse Haviland,</span> <span class="author">Sourav Garg,</span> <span class="author">Jad Abou-Chakra,</span> <span class="author">Ian Reid,</span> <span class="author">Niko Suenderhauf</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CoRL 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2307.06135;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>“커피를 타서 내 책상에 놓아 줘”를 수행하려면 로봇은 여러 방과 층을 알아야 한다. 기존 LLM 계획법은 방 하나 정도의 작은 공간에서만 시험됐다. 큰 건물의 정보를 모두 글로 넣으면 LLM이 받을 수 있는 길이를 넘고, 계획도 길어져 실수가 늘어난다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>건물을 3D 장면 그래프로 나타낸다. 층 아래 방, 방 아래 가구와 물건이 매달린 나무 모양 자료다. 처음에는 방 이름까지만 보여 주고 나머지는 접어 둔다. LLM은 커피라면 주방을 펼쳐 보고, 관련이 없으면 다시 접는다. 폴더를 열고 닫으며 파일을 찾는 것과 비슷하다.</p>
+<p>필요한 부분을 찾으면 LLM이 할 일의 순서를 짠다. 방 사이를 이동하는 경로는 LLM이 아니라 기존 경로 계획기(Dijkstra)가 채운다. 만든 계획은 그래프 시뮬레이터에서 먼저 돌려 본다. 문이 닫힌 냉장고에서 물건을 꺼내려 하면 오류를 알려 주고, LLM이 고친다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="981" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> SayPlan의 두 단계. 접힌 그래프에서 필요한 부분을 찾고, 시뮬레이터의 지적을 받아 계획을 고친다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>방 36개와 물체 140개가 있는 사무실 등에서 시험했다. 긴 과제에서 실행 가능한 계획의 비율은 SayPlan이 86.6%였고, 다시 고치는 과정이 없는 LLM-As-Planner는 13.3%, LLM+P는 0.0%였다. 접힌 그래프로 시작하면 사무실의 초기 입력 토큰이 82.1% 줄었다. 필요한 방 찾기는 GPT-4로 쉬운 검색 86.7%, 어려운 검색 73.3%를 성공했고 GPT-3.5는 거의 실패했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1219" height="346" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> 계획의 정확성과 실행 가능성. 긴 과제에서 SayPlan의 실행 가능 비율(Exec)이 크게 높다.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>3D 그래프를 미리 만들어 두어야 하고, 그 뒤로 물건이 움직이지 않는다고 가정한다. 거리 비교, 개수 세기, “캐비닛이 없는 사무실” 같은 부정 조건에서는 자주 틀렸다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2307.01928/index.html">Robots That Ask For Help: Uncertainty Alignment for Large Language Model Planners</a><br>LLM 로봇이 확신이 없을 때만 사람에게 묻도록 통계적으로 기준을 정한다.</li>
+<li><a href="../2307.05973/index.html">VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models</a><br>LLM이 쓴 코드로 3D 가치 지도를 그려 학습 데이터 없이 로봇 팔을 움직인다.</li>
+<li><a href="../2309.13937/index.html">SPOTS: Stable Placement of Objects with Reasoning in Semi-Autonomous Teleoperation Systems</a><br>물건을 놓을 자리를 시뮬레이터로 안정성, 언어 모델로 적절함을 따져 추천한다.</li>
+<li><a href="../2310.12931/index.html">Eureka: Human-Level Reward Design via Coding Large Language Models</a><br>GPT-4가 강화학습 보상 함수를 코드로 쓰고 고쳐 사람 전문가의 보상을 넘었다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy-Based Transformers are Scalable Learners and Thinkers | personal_study</title>
+<meta name="description" content="답을 채점하는 모델을 학습해, 점수가 좋아지는 쪽으로 답을 고치게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Energy-Based Transformers are Scalable Learners and Thinkers</h1>
+    <p class="one">답을 채점하는 모델을 학습해, 점수가 좋아지는 쪽으로 답을 고치게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Alexi Gladstone,</span> <span class="author">Ganesh Nanduru,</span> <span class="author">Md Mofijul Islam,</span> <span class="author">Peixuan Han,</span> <span class="author">Hyeonjeong Ha,</span> <span class="author">Aman Chadha,</span> <span class="author">Yilun Du,</span> <span class="author">Heng Ji</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2507.02092;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>어려운 문제에서 더 오래 생각하게 하는 방법은 많지만 대개 수학이나 코딩처럼 정답을 쉽게 확인할 수 있는 분야에 묶여 있다. 따로 채점 모델을 만들거나 보상을 설계해야 하기도 한다. 저자들은 아무 표시가 없는 데이터만으로 생각하는 법을 배울 수 있는지 물었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>답을 바로 내는 것보다 주어진 답이 맞는지 보는 것이 대개 쉽다. Energy-Based Transformer(EBT)는 입력과 후보 답을 함께 받아 둘이 얼마나 안 어울리는지를 숫자 하나(energy)로 낸다. 낮을수록 잘 맞는다. 예측할 때는 무작위 답에서 시작해 energy가 낮아지는 방향으로 답을 조금씩 고친다. 골짜기를 따라 내려가는 것과 같다.</p>
+<p>고치는 횟수를 늘리면 더 오래 생각하는 것이고, 답을 여러 개 만들어 energy가 가장 낮은 것을 고르면 스스로 검증하는 것이다. energy 지형이 울퉁불퉁하면 길을 잃으므로, 잡음을 섞거나 이전 답을 다시 써서 지형을 매끈하게 만드는 학습 기법을 썼다. 글, 영상, 이미지에 적용했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1218" height="806" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> energy 지형을 따라 내려가며 무작위 분포에서 정답 분포로 답을 고쳐 가는 모습.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>학습 규모를 키울 때 성능이 좋아지는 속도가 기준 모델 Transformer++보다 최대 35% 빨랐다. 생각을 더 하게 했을 때 언어 과제의 성능 개선은 Transformer++보다 29% 더 컸다. 이미지 잡음 제거에서는 Diffusion Transformer보다 품질이 좋으면서(PSNR 27.25 대 26.58) 모델 계산 횟수는 99% 적었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="1220" height="588" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 데이터 양, batch 크기, 깊이를 키울 때의 성능. EBT의 기울기가 더 가파르다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig6.webp" width="1226" height="775" loading="lazy" alt="Figure 6"></div>
+    <figcaption><b>Figure 3:</b> 학습 때와 다른 데이터에서 더 오래 생각하거나 스스로 검증할 때 성능이 좋아지는 모습.</figcaption>
+    <div class="src">Figure 6, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>기울기의 기울기를 계산해야 해서 학습과 추론이 보통 모델보다 비싸고, 고치는 폭 같은 설정을 잘못 고르면 학습이 불안정하다. 800M보다 큰 모델은 확인하지 못했다. 정답 후보가 여러 갈래인 데이터, 예를 들어 종류를 지정한 이미지 생성에서는 약하다고 밝혔다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/latent-reasoning/index.html">글자 없이 생각하기: Pause Token에서 Coconut, HRM, TRM까지</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2505.12514/index.html">Reasoning by Superposition: A Theoretical Perspective on Chain of Continuous Thought</a><br>벡터로 생각하면 여러 길을 동시에 탐색할 수 있다는 이유를 수학으로 밝혔다</li>
+<li><a href="../2506.21734/index.html">Hierarchical Reasoning Model</a><br>느린 모듈과 빠른 모듈이 번갈아 도는 27M 모델로 어려운 퍼즐을 풀었다</li>
+<li><a href="../2507.10524/index.html">Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation</a><br>층을 공유하면서 쉬운 토큰은 일찍 내보내 크기와 계산을 함께 줄였다</li>
+<li><a href="../2510.04871/index.html">Less is More: Recursive Reasoning with Tiny Networks</a><br>HRM을 단순하게 줄인 7M짜리 2층 모델이 퍼즐에서 더 높은 점수를 냈다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

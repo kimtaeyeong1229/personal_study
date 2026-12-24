@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXAONE 4.0: Unified Large Language Models Integrating Non-reasoning and Reasoning Modes | personal_study</title>
+<meta name="description" content="일반 답변 모드와 추론 모드를 한 모델에 합치고, 에이전트 도구 사용과 스페인어를 더한 32B, 1.2B 모델이다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>EXAONE 4.0: Unified Large Language Models Integrating Non-reasoning and Reasoning Modes</h1>
+    <p class="one">일반 답변 모드와 추론 모드를 한 모델에 합치고, 에이전트 도구 사용과 스페인어를 더한 32B, 1.2B 모델이다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Kyunghoon Bae,</span> <span class="author">Eunbi Choi,</span> <span class="author">Kibong Choi,</span> <span class="author">Stanley Jungkyu Choi,</span> <span class="author">Yemuk Choi,</span> <span class="author">Kyubeen Han,</span> <span class="author">Seokhee Hong,</span> <span class="author">Junwon Hwang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2507.11407;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LG AI연구원은 쓰기 편한 일반 모델 EXAONE 3.5와 추론에 강한 EXAONE Deep을 따로 갖고 있었다. 사용자는 질문에 따라 빠른 답과 깊은 추론을 모두 원하므로, 두 능력을 한 모델로 합칠 필요가 있었다. 에이전트 시대를 대비한 도구 사용 능력과 긴 문맥 처리도 필요했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>EXAONE 4.0은 한 모델 안에서 일반 모드와 추론 모드를 고를 수 있다. 32B 모델과 기기 탑재용 1.2B 모델 두 가지다. 구조에서는 앞 일부 토큰만 보는 local 주의(sliding window)와 전체를 보는 global 주의를 3:1로 섞어 긴 문맥 계산을 줄였고, 문맥을 128K 토큰까지 늘렸다. 층이 깊어질수록 출력 분산이 커지는 Pre-LN 대신 query와 key 뒤, 주의 출력 뒤에 정규화를 두는 QK-Reorder-LN을 썼다.</p>
+<p>32B 모델은 EXAONE 3.5의 6.5T 토큰보다 두 배 많은 14T 토큰으로 사전학습했다. 사후 학습은 SFT, 강화학습, 선호 학습 순서다. 강화학습에는 PPO의 clipping을 없애 성찰과 관련된 드문 토큰도 학습에 반영하고, 모두 틀린 답 묶음도 버리지 않고 쓰는 AGAPO라는 새 알고리즘을 썼다. 지원 언어에 스페인어를 더했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="610" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> local 주의와 global 주의를 섞은 hybrid 주의에서 문맥 토큰이 층을 지나며 처리되는 모습.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>32B 추론 모드는 AIME 2025에서 85.3으로 Qwen 3 235B(81.5)보다 높았고 DeepSeek R1-0528(87.5)보다 조금 낮았다. MMLU-Redux 92.3, LiveCodeBench v6 66.7이었다. 한국어 KMMLU-Pro는 67.7로 Qwen 3 32B(61.4)보다 높았다. 도구 사용 평가 TAU-Bench(Airline)는 51.5로 Qwen 3 235B(37.5)보다 높았다. 추론에 쓰는 토큰 예산을 줄이면 성능이 일부 떨어지지만 여전히 경쟁력이 있었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1401" height="1153" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> EXAONE 4.0 32B 추론 모드의 주요 평가 결과. 비슷한 크기와 최상위급 공개 모델과 비교했다.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>보고서에 기술적 한계 절은 없고, 라이선스의 책임 제한 조항만 있다. 일부 비교 점수는 각 모델의 공식 보고 값이고, 한국어 긴 문맥 평가 KO-LongBench는 자체 벤치마크다. MMLU-Pro(81.8)는 DeepSeek R1-0528(85.0)보다 낮았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2507.02076/index.html">Reasoning on a Budget: A Survey of Adaptive and Controllable Test-Time Compute in LLMs</a><br>LLM의 생각 양을 사람이 정하는 방법과 스스로 정하는 방법으로 나눠 정리했다.</li>
+<li><a href="../2507.08297/index.html">KAT-V1: Kwai-AutoThink Technical Report</a><br>40B 모델이 질문을 보고 생각할지 말지 먼저 판단하게 해 토큰을 아꼈다.</li>
+<li><a href="../2508.10925/index.html">gpt-oss-120b &amp; gpt-oss-20b Model Card</a><br>OpenAI가 GPU 한 장에도 올라가는 추론 모델 두 개의 가중치를 공개했다.</li>
+<li><a href="../2508.12631/index.html">Beyond GPT-5: Making LLMs Cheaper and Better via Performance-Efficiency Optimized Routing</a><br>질문을 종류별로 묶고 묶음마다 맞는 모델로 보내 GPT-5보다 싸고 정확해졌다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

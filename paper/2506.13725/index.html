@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEED-VLA: Consistency Vision-Language-Action Model with Early-Exit Decoding | personal_study</title>
+<meta name="description" content="한꺼번에 동작을 추측하도록 학습시키고, 덜 끝나도 일찍 멈춘다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>CEED-VLA: Consistency Vision-Language-Action Model with Early-Exit Decoding</h1>
+    <p class="one">한꺼번에 동작을 추측하도록 학습시키고, 덜 끝나도 일찍 멈춘다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wenxuan Song,</span> <span class="author">Jiayi Chen,</span> <span class="author">Pengxiang Ding,</span> <span class="author">Yuxin Huang,</span> <span class="author">Han Zhao,</span> <span class="author">Donglin Wang,</span> <span class="author">Haoang Li</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2506.13725;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>동작의 숫자를 하나씩 내면 느리므로 모든 자리를 한꺼번에 추측하고 고쳐 가는 방법(야코비 디코딩)이 나왔다. 그런데 모델은 앞 숫자가 모두 맞을 때만 배웠기 때문에, 앞이 틀린 상태에서는 다음을 잘 맞히지 못한다. 그래서 반복이 많아지고 기대만큼 빨라지지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>CEED-VLA는 두 가지를 더한다. 첫째는 학습이다. 원래 모델로 한꺼번에 푸는 과정을 돌려 중간에 틀린 답들까지 모두 기록한다. 학생 모델은 어떤 중간 답을 봐도 최종 답을 바로 내도록 배운다(일관성 증류). 원래 모델의 답이 실제 시연과 많이 다를 때는 시연을 정답으로 쓴다.</p>
+<p>둘째는 일찍 멈추기다. 마지막 몇 번의 반복은 숫자 한두 개만 조금 바꿀 뿐이었다. 로봇은 대부분의 순간에 아주 정확할 필요가 없으므로, 정해 둔 횟수에 이르면 답이 다 굳지 않았어도 멈춘다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1224" height="776" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 학습과 실행의 흐름. 원래 모델의 풀이 과정을 모아 학생 모델을 가르친다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LIBERO-Long에서 OpenVLA에 적용하자 초당 토큰 수가 54.4에서 225.0으로 4.1배, 동작 횟수는 5.95 Hz에서 25.60 Hz로 4.3배가 됐다. 성공률은 62.2%로, 같은 동작 묶음을 하나씩 순서대로 낸 경우의 60.4%와 비슷했다. CALVIN에서 LLaVA-VLA에 적용했을 때는 토큰 속도가 2.0배였다. 학습 없이 한꺼번에 풀기만 한 PD-VLA는 각각 1.6배와 1.3배였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1221" height="608" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 두 바탕 모델에서 필요한 반복 횟수와 속도의 비교. CEED-VLA의 반복이 가장 적다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>효과가 바탕 모델과 과제에 따라 달라, 길고 복잡한 CALVIN에서는 덜 빨라졌다. 너무 일찍 멈추면 성공률이 크게 떨어진다. 원래 모델로 자료를 만들고 다시 학습하는 비용도 든다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.10100/index.html">EfficientVLA: Training-Free Acceleration and Compression for Vision-Language-Action Models</a><br>학습 없이 층, 사진 조각, 반복 계산을 한꺼번에 줄여 VLA를 빠르게 한다.</li>
+<li><a href="../2506.12723/index.html">SP-VLA: A Joint Model Scheduling and Token Pruning Approach for VLA Model Acceleration</a><br>빠르게 이동할 때는 가벼운 계산으로, 집을 때는 큰 모델로 움직인다.</li>
+<li><a href="../2507.14049/index.html">EdgeVLA: Efficient Vision-Language-Action Models</a><br>동작을 한 번에 예측하는 작은 VLA로 계산 시간과 메모리를 크게 줄였다.</li>
+<li><a href="../2507.23318/index.html">FastDriveVLA: Efficient End-to-End Driving via Plug-and-Play Reconstruction-based Token Pruning</a><br>운전에 필요한 전경 조각만 남기고 이미지 토큰을 버려, 자율주행 모델의 계산을 크게 줄였다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

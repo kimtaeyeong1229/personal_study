@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mamba: Linear-Time Sequence Modeling with Selective State Spaces | personal_study</title>
+<meta name="description" content="무엇을 기억하고 버릴지 입력에 따라 고르는, 길이에 비례하는 모델을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Mamba: Linear-Time Sequence Modeling with Selective State Spaces</h1>
+    <p class="one">무엇을 기억하고 버릴지 입력에 따라 고르는, 길이에 비례하는 모델을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Albert Gu,</span> <span class="author">Tri Dao</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2312.00752;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>Transformer는 글이 두 배 길어지면 계산이 네 배쯤 는다. 상태 공간 모델(SSM)은 지금까지 읽은 것을 고정된 크기의 상태에 담아 길이에 비례하는 계산만 한다. 하지만 언어에서는 성적이 나빴다. 저자들은 모든 단어를 똑같은 규칙으로 처리해 중요한 것을 골라내지 못한 탓이라고 보았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Mamba는 메모하는 사람처럼 움직인다. 중요한 단어가 오면 공책에 크게 적고, 필요 없는 단어는 흘려보낸다. 이를 위해 상태를 고치는 규칙 자체를 현재 입력에 따라 바꾼다. 이것을 선택적 SSM이라 부른다.</p>
+<p>규칙이 단어마다 바뀌면 예전처럼 합성곱으로 빠르게 계산할 수 없다. 그래서 GPU의 빠른 메모리 안에서 병렬로 훑는 알고리즘을 새로 만들었다. 모델은 이 층을 쌓기만 하며 attention도, 별도의 MLP 층도 쓰지 않는다. 언어, DNA, 음성에서 시험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="667" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 기존 SSM과 선택적 SSM의 비교. 입력이 상태를 고치는 규칙에 직접 영향을 준다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="678" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> Mamba 블록의 구조. 이 블록 한 가지만 되풀이해 모델을 만든다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>2.8B 모델의 상식 문제 평균 정확도는 63.3%였다. 비슷한 크기인 Pythia 2.8B의 59.1%보다 높고, 두 배 넘게 큰 Pythia 6.9B의 61.7%도 앞섰다. 글을 쓰는 처리량은 비슷한 크기 Transformer의 5배였다. 중요한 토큰만 외워 옮겨 쓰는 합성 과제에서는 99.8%를 맞혔고, 같은 구조에 입력에 따라 고르지 않는 S4 층을 넣으면 56.4%였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1401" height="1011" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 3:</b> 크기별 zero-shot 점수. Mamba와 Pythia, RWKV 등을 비교했다.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>언어 모델 실험은 약 3B까지였고, 더 큰 규모에서도 앞설지는 확인하지 않았다. 음성처럼 연속적인 신호에서는 입력에 따라 고르는 방식이 오히려 손해일 수 있다고 저자들은 적었다. 미세 조정이나 지시 따르기 같은 활용도 남은 과제다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/linear-attention/index.html">Attention의 비용을 줄이는 두 길: Mamba와 Linear Attention, 그리고 Sparse Attention</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2307.09288/index.html">Llama 2: Open Foundation and Fine-Tuned Chat Models</a><br>공개 대화 모델을 사람 선호로 다듬어 ChatGPT와 겨룰 수준까지 올렸다</li>
+<li><a href="../2309.00071/index.html">YaRN: Efficient Context Window Extension of Large Language Models</a><br>위치 신호를 주파수별로 다르게 늘려, 적은 학습으로 긴 글을 읽게 했다</li>
+<li><a href="../2312.15166/index.html">SOLAR 10.7B: Scaling Large Language Models with Simple yet Effective Depth Up-Scaling</a><br>작은 모델의 층을 복사해 이어 붙인 뒤 추가 사전학습하는 깊이 확장으로, 10.7B 모델 SOLAR를 만들었다.</li>
+<li><a href="../2401.04088/index.html">Mixtral of Experts</a><br>전문가 여덟 중 둘만 골라 쓰는 공개 모델로 훨씬 큰 모델과 맞섰다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

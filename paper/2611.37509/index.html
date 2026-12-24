@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Much Has Embodied AI Progressed? A Meta-Analysis on Robot Manipulation Benchmarks vs. VLA, WAM, and LLM Agents | personal_study</title>
+<meta name="description" content="서로 다른 로봇 시험의 점수를 하나의 Elo 눈금으로 이어 발전 속도를 쟀다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>How Much Has Embodied AI Progressed? A Meta-Analysis on Robot Manipulation Benchmarks vs. VLA, WAM, and LLM Agents</h1>
+    <p class="one">서로 다른 로봇 시험의 점수를 하나의 Elo 눈금으로 이어 발전 속도를 쟀다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Gang Yang,</span> <span class="author">Nigel Jian Wei Goh,</span> <span class="author">Shuo Sun,</span> <span class="author">Christina Dao Wen Lee,</span> <span class="author">Xinru Wang,</span> <span class="author">Alok Prakash,</span> <span class="author">Chee Leong Teo,</span> <span class="author">Marcelo H. Ang</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.37509;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇 정책의 실력은 벤치마크마다 따로 잰다. 오래된 시험은 다들 100점에 가까워 차이가 안 보이고, 새 시험은 대부분 한 자릿수 점수라 역시 구분이 안 된다. 그래서 서로 다른 시험을 본 두 정책을 비교하거나, 이 분야가 얼마나 빨리 발전하는지 잴 방법이 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>학년마다 다른 수학 시험을 본 학생들을 비교하려면, 두 시험을 모두 본 학생을 다리로 삼으면 된다. 이 논문은 같은 방법을 로봇에 썼다. 여러 벤치마크를 함께 치른 정책이 시험들을 이어 준다.</p>
+<p>정책의 능력과 작업의 난이도를 체스 등급 같은 Elo 점수 하나로 나타낸다. 정책의 능력이 작업의 난이도와 같으면 성공 확률이 절반이라고 보는 모델이다. 2022년 12월부터 2026년 10월까지 나온 정책 44개, LIBERO, SimplerEnv, RoboTwin 2.0, RoboDojo의 시험 항목 212개, 시행 395,092회의 결과를 모아 맞췄다. 새 실험을 돌린 것이 아니라 이미 발표된 작업별 결과를 분석했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig5.webp" width="1401" height="574" loading="lazy" alt="Figure 5"></div>
+    <figcaption><b>Figure 1:</b> 작업별 점수가 하나의 Elo 눈금으로 바뀌는 과정. 빈칸은 능력과 난이도로 예측해 채운다.</figcaption>
+    <div class="src">Figure 5, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>한 벤치마크의 결과를 숨기고 예측했을 때 평균 점수 오차가 6.8점으로, 작업 평균을 쓰는 방법의 11.9점보다 작았다. 이 눈금에서 가장 좋은 정책은 RT-1보다 약 18배 유능하다. 정책 능력은 평균 8.5개월마다 두 배가 됐고, 2026년 6월 이후 최고 정책은 그전보다 약 열 배 빠르게 좋아졌다. RoboDojo를 뺀 벤치마크는 이미 포화 상태이고, 지금 속도라면 RoboDojo도 2027년 9월쯤 포화한다고 예측했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="1215" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 2:</b> 정책의 능력과 벤치마크 난이도를 같은 눈금에 놓은 그림. 2026년 6월 이후 정책 쪽이 가파르게 오른다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>시뮬레이션 벤치마크 네 개만 다룬다. 실제 로봇에서도 같은 속도로 발전했는지는 앞으로 확인할 일로 남겼다. 새 벤치마크의 난이도가 한 해 8.5배씩 커졌다는 추정은 95% 신뢰구간이 2~36배로 매우 넓다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.18372/index.html">Vision-Language-Action Models: A Life-Cycle Survey of Design, Training and Deployment</a><br>VLA 연구 89편을 설계, 학습, 배치의 일곱 가지 기준으로 정리한 조사 논문이다.</li>
+<li><a href="../2611.24940/index.html">$Z$-sight: Unifying Vision-Language-Action and Latent World Modeling</a><br>로봇 모델이 자기 시각 표현 안에서 미래를 함께 그리며 움직이게 해 휴머노이드 작업 성공률을 높였다.</li>
+<li><a href="../2611.37948/index.html">CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation</a><br>단순한 2.4B 모델도 정지 사진에서 만든 동작 연습 문제로 사전학습하면 큰 모델과 겨룬다는 것을 보였다.</li>
+<li><a href="../2612.03534/index.html">LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning</a><br>로봇이 지난 화면 수백 장을 기억하고, 그것을 되짚어 생각한 뒤 움직이게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

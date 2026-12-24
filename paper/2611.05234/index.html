@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARLoop: Fully-Open Pre-trained Looped Transformers with Attention Residuals | personal_study</title>
+<meta name="description" content="각 층이 이전 반복의 출력을 골라 보게 해 루프 모델을 키운다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>ARLoop: Fully-Open Pre-trained Looped Transformers with Attention Residuals</h1>
+    <p class="one">각 층이 이전 반복의 출력을 골라 보게 해 루프 모델을 키운다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yuekun Yao,</span> <span class="author">Yupei Du,</span> <span class="author">Dawei Zhu,</span> <span class="author">Huan Sun</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.05234;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>일반 Transformer는 층마다 결과를 잔차(residual)로 더해 다음 층에 넘긴다. 루프 모델에서는 같은 층이 여러 번 반복되면서 이 합이 계속 쌓여, 앞쪽 정보가 묻히고 반복의 이득이 줄 수 있다. 이 논문은 층이 어떤 이전 출력을 쓸지 스스로 고르게 하면 이 문제가 풀리는지 본다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ARLoop는 깊이 방향으로 attention residual을 둔다. 각 층은 앞선 층과 반복의 출력들을 그냥 더하지 않고, attention으로 가중치를 매겨 필요한 것을 골라 쓴다. 루프에서는 모든 과거 출력을 볼 필요 없이 최근 몇 개만 보는 sliding window로도 충분했다.</p>
+<p>140M과 370M 모델에서 반복 R을 1~5로 바꿔 기본 루프(PreNormLoop)와 비교하고, 0.6B를 180B 토큰으로, 1.2B를 0.5T 토큰으로 훈련해 공개 모델과 비교한다. 코드와 모델은 모두 공개했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1223" height="946" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> 각 층이 이전 출력들을 attention으로 골라 쓰는 ARLoop 구조</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>140M, R=3에서 검증 perplexity는 16.38로 PreNormLoop(16.91)보다 낮았고, 370M에서도 12.17 대 12.48이었다. 0.6B에서는 GSM8K 40.9 대 35.7, MATH 26.3 대 20.9로 앞섰지만 ARC-C는 45.5 대 46.3으로 조금 낮았다. 1.2B는 GSM8K 63.1, MATH 37.8로 Huginn-3.5B(26.1, 14.1)보다 높았고, 36T 토큰으로 훈련한 Qwen3.5-2B(60.6, 35.8)와도 비슷하거나 높았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1222" height="555" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> 1.2B ARLoop와 공개 루프 모델, 일반 모델의 벤치마크 비교</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>sliding window를 써도 훈련 처리량이 약 10% 느려진다. 훈련 때보다 반복을 더 늘리면 이득이 없고, 7.7T 토큰으로 훈련한 Ouro-1.4B(GSM8K 78.2)에는 여전히 못 미친다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2610.23036/index.html">Towards Looped Models Done Right, Part I: Topology, Input Injection, Recurrent-State Design</a><br>루프는 전체 층보다 가운데 묶음만 돌리는 편이 낫다</li>
+<li><a href="../2610.42149/index.html">Latent Reasoning in Continuous Space for Unified Multimodal Models</a><br>통합 멀티모달 모델이 글자 대신 연속 벡터로 생각한 뒤 그림을 그리게 해 생성 품질을 높였다.</li>
+<li><a href="../2611.33896/index.html">Looped Models are Fast Multi-Token Predictors</a><br>루프 한 번으로 여러 토큰을 미리 쓰고 전체 루프로 검증해 빨라진다</li>
+<li><a href="../2611.35712/index.html">Looped Transformers: Architecture, Training, and Inference</a><br>루프 Transformer 연구를 구조, 훈련, 추론으로 나눠 정리한다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

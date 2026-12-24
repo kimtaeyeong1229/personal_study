@@ -9,11 +9,11 @@ window.REFS = {
   besiroglu2024: { title: "Chinchilla Scaling: A Replication Attempt", authors: "T. Besiroglu, E. Erdil, M. Barnett, J. You", venue: "arXiv:2404.10102, 2024", url: "https://arxiv.org/abs/2404.10102" },
   pearce2024: { title: "Reconciling Kaplan and Chinchilla Scaling Laws", authors: "T. Pearce, J. Song", venue: "TMLR, 2024", url: "https://arxiv.org/abs/2406.12907" },
   porian2024: { title: "Resolving Discrepancies in Compute-Optimal Scaling of Language Models", authors: "T. Porian, M. Wortsman, J. Jitsev, L. Schmidt, Y. Carmon", venue: "NeurIPS, 2024", url: "https://arxiv.org/abs/2406.19146" },
-  touvron2023: { title: "LLaMA: Open and Efficient Foundation Language Models", authors: "H. Touvron, T. Lavril, G. Izacard, X. Martinet, M.-A. Lachaux, T. Lacroix, et al.", venue: "arXiv:2302.13971, 2023", url: "https://arxiv.org/abs/2302.13971" },
-  touvron2023b: { title: "Llama 2: Open Foundation and Fine-Tuned Chat Models", authors: "H. Touvron, L. Martin, K. Stone, et al.", venue: "arXiv:2307.09288, 2023", url: "https://arxiv.org/abs/2307.09288" },
-  meta2024: { title: "The Llama 3 Herd of Models", authors: "A. Dubey, A. Jauhri, A. Pandey, et al.", venue: "arXiv:2407.21783, 2024", url: "https://arxiv.org/abs/2407.21783" },
-  sardana2024: { title: "Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws", authors: "N. Sardana, J. Portes, S. Doubov, J. Frankle", venue: "ICML, 2024", url: "https://arxiv.org/abs/2401.00448" },
-  muennighoff2023: { title: "Scaling Data-Constrained Language Models", authors: "N. Muennighoff, A.M. Rush, B. Barak, T. Le Scao, A. Piktus, N. Tazi, S. Pyysalo, T. Wolf, C. Raffel", venue: "NeurIPS, 2023", url: "https://arxiv.org/abs/2305.16264" },
+  touvron2023: { title: "LLaMA: Open and Efficient Foundation Language Models", authors: "H. Touvron, T. Lavril, G. Izacard, X. Martinet, M.-A. Lachaux, T. Lacroix, et al.", venue: "arXiv:2302.13971, 2023", url: "../../paper/2302.13971/index.html" },
+  touvron2023b: { title: "Llama 2: Open Foundation and Fine-Tuned Chat Models", authors: "H. Touvron, L. Martin, K. Stone, et al.", venue: "arXiv:2307.09288, 2023", url: "../../paper/2307.09288/index.html" },
+  meta2024: { title: "The Llama 3 Herd of Models", authors: "A. Dubey, A. Jauhri, A. Pandey, et al.", venue: "arXiv:2407.21783, 2024", url: "../../paper/2407.21783/index.html" },
+  sardana2024: { title: "Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws", authors: "N. Sardana, J. Portes, S. Doubov, J. Frankle", venue: "ICML, 2024", url: "../../paper/2401.00448/index.html" },
+  muennighoff2023: { title: "Scaling Data-Constrained Language Models", authors: "N. Muennighoff, A.M. Rush, B. Barak, T. Le Scao, A. Piktus, N. Tazi, S. Pyysalo, T. Wolf, C. Raffel", venue: "NeurIPS, 2023", url: "../../paper/2305.16264/index.html" },
   power2022: { title: "Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets", authors: "A. Power, Y. Burda, H. Edwards, I. Babuschkin, V. Misra", venue: "arXiv:2201.02177, 2022", url: "https://arxiv.org/abs/2201.02177" },
   wei2022: { title: "Emergent Abilities of Large Language Models", authors: "J. Wei, Y. Tay, R. Bommasani, C. Raffel, B. Zoph, et al.", venue: "TMLR, 2022", url: "https://arxiv.org/abs/2206.07682" }
 };

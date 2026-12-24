@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1: Controlling How Long A Reasoning Model Thinks With Reinforcement Learning | personal_study</title>
+<meta name="description" content="프롬프트에 적은 길이만큼만 생각하도록 강화학습으로 가르쳤다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/query/index.html">Query</a>
+</div>
+
+<d-title>
+    <h1>L1: Controlling How Long A Reasoning Model Thinks With Reinforcement Learning</h1>
+    <p class="one">프롬프트에 적은 길이만큼만 생각하도록 강화학습으로 가르쳤다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Pranjal Aggarwal,</span> <span class="author">Sean Welleck</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>COLM 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2503.04697;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론 모델은 길게 생각할수록 정확해지지만, 얼마나 길게 쓸지 사용자가 정할 수 없다. 어떤 때는 수만 토큰을 쓰고 어떤 때는 너무 일찍 멈춘다. 기존 S1은 길이가 넘치면 강제로 끊고 모자라면 더 쓰게 하는 방식이라 성능이 크게 떨어졌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>LCPO는 상을 주는 규칙을 바꾼 강화학습이다. 프롬프트에 예를 들어 1024 토큰 동안 생각하라고 적고, 답이 맞으면 상을 준다. 여기에 적힌 길이와 실제 길이의 차이만큼 점수를 깎는다. 모델은 맞히는 것과 길이를 지키는 것을 함께 배운다.</p>
+<p>두 가지 모델을 만들었다. L1-Exact는 정한 길이에 정확히 맞추고, L1-Max는 정한 길이를 넘지 않되 쉬우면 더 짧게 끝낸다. 1.5B 크기의 추론 모델 DeepScaleR-1.5B-Preview를 수학 문제 40K개로 학습시켰다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>같은 조건의 수학 문제에서 S1보다 정답률이 최대 20%포인트 높았다. 수학 데이터에서는 요청한 길이와의 평균 오차가 3% 정도였다. 짧게 생각하게 해도 강해서, 평균 816토큰을 쓴 L1-Max의 네 데이터 평균 정답률은 47.8%로 840토큰을 쓴 GPT-4o의 45.6%보다 높았다. AIME에서는 11.9% 대 10.0%였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="631" height="624" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 쓴 토큰 수(가로)와 정답률(세로). L1은 같은 길이에서 S1보다 높다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="608" height="624" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 요청한 길이별로 실제 답 길이가 어떻게 퍼져 있는지 보여 준다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1224" height="461" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 3:</b> 짧게 생각할 때 L1과 GPT-4o 같은 큰 모델의 정답률 비교.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>학습하지 않은 분야에서는 길이 오차가 20~40%로 커진다. 저자들은 학습 때보다 긴 길이를 요청하면 잘 따르지 못할 수 있다고 밝혔다. 실험은 1.5B 크기 모델 중심이다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/adaptive-thinking/index.html">Adaptive Thinking: 바로 답할지, 얼마나 생각할지 정하는 법</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.18080/index.html">Towards Thinking-Optimal Scaling of Test-Time Compute for LLM Reasoning</a><br>CoT를 무조건 길게 늘리면 오히려 성능이 떨어질 수 있음을 보이고, 문제마다 가장 짧은 정답으로 스스로 학습시켰다.</li>
+<li><a href="../2502.20122/index.html">Self-Training Elicits Concise Reasoning in Large Language Models</a><br>모델이 스스로 만든 짧은 정답 풀이로 다시 학습시켜, 정확도를 유지하며 출력 토큰을 평균 30% 줄였다.</li>
+<li><a href="../2503.05179/index.html">Sketch-of-Thought: Efficient LLM Reasoning with Adaptive Cognitive-Inspired Sketching</a><br>사람의 메모 방식에서 따온 세 가지 짧은 추론 형식을 문제마다 골라 써, CoT 토큰을 최대 84% 줄였다.</li>
+<li><a href="../2503.16419/index.html">Stop Overthinking: A Survey on Efficient Reasoning for Large Language Models</a><br>추론 모델의 지나치게 긴 생각을 줄이는 연구들을 세 갈래로 정리한 조사 논문이다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

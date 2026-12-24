@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeSyPr: Neurosymbolic Proceduralization For Efficient Embodied Reasoning | personal_study</title>
+<meta name="description" content="계획 프로그램이 찾은 절차를 작은 언어 모델의 기억에 새겨, 한 번의 추론으로 계획을 세우게 했다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a>
+    <a class="home-link" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a>
+</div>
+
+<d-title>
+    <h1>NeSyPr: Neurosymbolic Proceduralization For Efficient Embodied Reasoning</h1>
+    <p class="one">계획 프로그램이 찾은 절차를 작은 언어 모델의 기억에 새겨, 한 번의 추론으로 계획을 세우게 했다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wonje Choi,</span> <span class="author">Jooyoung Kim,</span> <span class="author">Honguk Woo</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.19429;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇이 여러 단계의 일을 계획하려면 큰 추론 모델이나, 규칙으로 길을 찾는 기호 계획기를 쓸 수 있다. 큰 모델은 느리고 인터넷 연결이 필요하다. 기호 계획기는 정확하지만 어려운 문제에서 오래 걸리고, 정보가 빠지거나 상황이 바뀌면 실패한다. 작은 기기에서 빠르게 돌릴 방법이 필요하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>사람도 운전을 처음 배울 때는 규칙을 하나하나 떠올리지만, 익숙해지면 몸이 알아서 한다. 심리학의 ACT 이론은 이를 지식이 절차로 굳는 과정으로 설명한다. NeSyPr은 이 과정을 작은 언어 모델에서 흉내 낸다.</p>
+<p>학습 때는 기호 계획기가 정답 계획을 만들고, 모델은 그 계획에 숨은 규칙을 정해진 수의 벡터 조각으로 기억에 저장한다. 조각은 새 문제에서 조합해 쓸 수 있다. 실제로 쓸 때는 계획기 없이 이 기억만으로 한 번에 계획을 낸다. 실행이 잘되거나 실패한 경험을 비교해 기억 조각의 조합을 바로 고쳐 상황 변화에 맞춘다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1227" height="516" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 전체 구조. 기호 계획기의 계획을 절차 기억으로 바꿔 학습하고, 쓸 때는 기억만으로 계획한다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>PDDLGym, VirtualHome, ALFWorld의 가상 과제에서 평가했다. 절차를 배우는 방법끼리 비교한 실험에서 1B 모델의 NeSyPr은 성공률이 73.2%로, 70배 큰 추론 모델 DeepSeek-R1-Distill 70B의 26.5%보다 높았다. 같은 8B 모델로 맞추면 89.0%에 5.2초였고, 단계를 거듭 묻는 BoT는 53.0%에 59.5초였다. 기호 계획기가 10초 넘게 걸리는 문제도 5초 제한 안에서 50.6%를 풀었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table3.webp" width="1224" height="524" loading="lazy" alt="Table 3"></div>
+    <figcaption><b>Figure 2:</b> 절차를 배우는 방법들의 성공률(CSR), 시간, 토큰 수 비교. NeSyPr은 작은 모델로 짧은 시간에 높은 성공률을 낸다.</figcaption>
+    <div class="src">Table 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>바탕 언어 모델이 원래 가진 지식에 성능이 일부 달려 있다고 저자들이 밝혔다. GPT-4.1에 BoT를 쓴 경우는 92.1%로 NeSyPr보다 높아, 큰 모델의 정확도를 넘어선 것은 아니다. 실험은 글과 기호로 된 가상 환경에서 했고 실제 로봇은 쓰지 않았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.04246/index.html">ContextVLA: Vision-Language-Action Model with Amortized Multi-Frame Context</a><br>지난 장면들을 토큰 하나로 압축해, 로봇이 과거를 기억하면서도 빠르게 움직이게 했다.</li>
+<li><a href="../2510.10274/index.html">X-VLA: Soft-Prompted Transformer as Scalable Cross-Embodiment Vision-Language-Action Model</a><br>로봇 종류마다 작은 학습용 토큰을 붙여 서로 다른 자료를 함께 배운다.</li>
+<li><a href="../2510.26742/index.html">Running VLAs at Real-time Speed</a><br>큰 VLA 모델의 계산 낭비를 줄여 게이밍 GPU 한 장에서 초당 30번 돌렸다</li>
+<li><a href="../2511.04555/index.html">Evo-1: Lightweight Vision-Language-Action Model with Preserved Semantic Alignment</a><br>로봇 데이터 사전학습 없이 0.77B 크기로 큰 VLA보다 높은 성공률을 냈다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pretraining Data Statistics Shape the Phases of Learning Entity Comparison in Language Models | personal_study</title>
+<meta name="description" content="개체 비교를 배우는 세 단계가 사전학습 데이터 통계로 정해진다는 것을 보였다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Pretraining Data Statistics Shape the Phases of Learning Entity Comparison in Language Models</h1>
+    <p class="one">개체 비교를 배우는 세 단계가 사전학습 데이터 통계로 정해진다는 것을 보였다.</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yik Siu Chan,</span> <span class="author">Jing Huang,</span> <span class="author">Yanai Elazar,</span> <span class="author">Atticus Geiger</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2611.16882;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>프랑스와 브라질 중 어느 나라가 더 큰가라는 질문에 답하려면 두 나라의 면적을 떠올려 비교해야 한다. 하지만 모델은 더 자주 본 이름이나 먼저 나온 이름을 고르는 지름길을 쓸 수도 있다. 저자들은 사전학습 동안 이런 전략들이 언제 나타나고 사라지는지, 그리고 데이터의 어떤 성질이 이를 좌우하는지 알고자 했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 163M 파라미터 GPT-2 크기 모델을 자연 텍스트와 합성 비교 문제를 섞어 처음부터 학습했다. 다섯 종류 개체에 걸친 아홉 가지 비교 과제를 썼다. 체크포인트마다 모델의 답을 세 특징, 곧 개체 빈도, 질문 속 위치, 실제 값의 차이로 예측하는 회귀를 맞췄다. 특징 하나를 뺐을 때 예측 정확도가 얼마나 떨어지는지로 어떤 전략을 쓰는지 판단했다.</p>
+<p>그다음 데이터를 바꿨다. 합성 문제 비율을 0%, 0.01%, 0.1%, 1%로 달리하고, 개체 빈도 분포를 자연스러운 Zipf 분포에서 균등 분포로 바꿨다. Zipf 분포에서는 소수의 개체가 매우 자주 나온다. OLMo-2 말뭉치에서 China는 441M번, Luxembourg는 6.8M번 나온다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1329" height="893" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 개체 비교 문제의 예와, 학습이 진행되며 빈도, 위치, 정답 전략의 중요도가 바뀌는 모습.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>학습은 빈도로 고르는 단계, 위치로 고르는 단계, 정답을 고르는 단계 순서로 진행됐다. 합성 데이터가 0%와 0.01%일 때는 정답 단계가 오지 않고 위치 편향에 머물렀다. 0.1%에서는 약 2.5K 단계에 정답 단계가 나타났고, 1%에서는 1K 단계 안에 나타나며 위치 단계를 건너뛰었다. 빈도를 균등하게 바꾸면 빈도 단계가 약해지고 학습이 빨라졌다. OLMo-2에서도 같은 순서가 보였는데, 정답 단계는 13B와 32B에만 나타났다. 32B의 첫 체크포인트에서는 18개 과제 변형 중 15개에서 빈도가 가장 강했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1221" height="872" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 합성 문제 비율(0%, 0.01%, 0.1%, 1%)에 따른 학습 궤적.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>개체 비교 과제 하나만 다뤘다. 데이터를 바꾸는 인과 실험은 163M 규모에서만 했고, OLMo-2 분석은 같은 현상을 관찰했을 뿐 인과를 보이지 못한다. 빈도 분포를 바꾸려고 문서를 다시 고르면서 주제 분포가 달라졌을 수 있다고 저자들이 밝혔다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2611.11027/index.html">MoTo: Mixture of Tokenizers Towards Fair Multilingual Language Modeling</a><br>언어별 토크나이저를 합친 어휘로, 영어 성능을 지키며 21개 중 18개 언어를 개선했다.</li>
+<li><a href="../2611.16560/index.html">When and How SignSGD Outperforms SGD: A Functional Scaling Law Perspective</a><br>SignSGD가 SGD보다 나은 조건을 기울기 잡음의 역할로 이론적으로 설명했다.</li>
+<li><a href="../2611.16905/index.html">Factored One-sided Adam-Moment for Practical and Scalable SOAP</a><br>SOAP 옵티마이저의 한쪽 행렬을 버리고 2차 모멘트를 행과 열 통계로 근사해, 메모리를 절반으로 줄였다.</li>
+<li><a href="../2611.18956/index.html">Supercharging Olmo-core for Efficient and Scalable MoE Training</a><br>Olmo-core 학습 시스템을 MoE에 맞게 다시 짜서 1.2T 모델까지 학습할 수 있게 했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

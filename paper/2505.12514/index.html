@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reasoning by Superposition: A Theoretical Perspective on Chain of Continuous Thought | personal_study</title>
+<meta name="description" content="벡터로 생각하면 여러 길을 동시에 탐색할 수 있다는 이유를 수학으로 밝혔다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Reasoning by Superposition: A Theoretical Perspective on Chain of Continuous Thought</h1>
+    <p class="one">벡터로 생각하면 여러 길을 동시에 탐색할 수 있다는 이유를 수학으로 밝혔다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hanlin Zhu,</span> <span class="author">Shibo Hao,</span> <span class="author">Zhiting Hu,</span> <span class="author">Jiantao Jiao,</span> <span class="author">Stuart Russell,</span> <span class="author">Yuandong Tian</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2505.12514;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>앞선 연구 Coconut은 생각을 단어 대신 연속 벡터로 이어 가면 일부 추론을 더 잘한다는 것을 보였다. 그런데 왜 더 나은지는 설명되지 않았다. 이 논문은 화살표로 이어진 그래프에서 출발점에서 목적지까지 갈 수 있는지 묻는 문제로 그 이유를 따졌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>미로에서 단어로 생각하는 모델은 갈림길마다 한 길을 골라야 한다. 틀리면 돌아와야 하니 걸음이 많아진다. 벡터로 생각하는 모델은 지금까지 갈 수 있는 모든 지점을 한 벡터에 겹쳐 담을 수 있다. 저자들은 이를 중첩(superposition)이라 부른다. 한 걸음마다 닿을 수 있는 범위가 사방으로 한 칸씩 넓어지는 너비 우선 탐색이 된다.</p>
+<p>저자들은 2층 Transformer의 가중치를 직접 구성해 이것이 가능함을 증명했다. 그다음 GPT-2 방식의 작은 모델을 실제로 학습시켜, 학습된 모델도 같은 방식으로 움직이는지 attention과 벡터를 뜯어보았다. 시험 문제는 3~4번 이동해야 풀리는 ProsQA 문제다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1218" height="399" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 1:</b> 두 번째 층이 이미 닿은 지점에서 나가는 화살표를 모아 다음 생각 벡터를 만드는 과정.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>그래프의 지름이 D일 때 벡터 방식은 D걸음이면 충분하다. 단어 방식으로 알려진 가장 좋은 결과는 정점 수 n의 제곱에 비례하는 걸음이 든다. 실험에서도 2층 Coconut이 12층짜리 단어 방식 모델보다 정확했다. 정답 경로 하나만 보고 배웠는데도 여러 후보를 겹쳐 담는 상태가 저절로 생겼다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig4.webp" width="386" height="493" loading="lazy" alt="Figure 4"></div>
+    <figcaption><b>Figure 2:</b> 정확도 비교. 2층 Coconut이 12층 CoT 모델(CoT*)보다 높다.</figcaption>
+    <div class="src">Figure 4, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig6.webp" width="1225" height="636" loading="lazy" alt="Figure 6"></div>
+    <figcaption><b>Figure 3:</b> 생각 벡터와 각 지점의 유사도. 닿을 수 있는 지점과 그렇지 않은 지점이 갈린다.</figcaption>
+    <div class="src">Figure 6, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>단어 방식에 꼭 그만큼의 걸음이 필요하다는 하한은 증명하지 못했다. 지금까지 알려진 방법과 비교한 것이다. 문제도 그래프 도달 가능성 하나이고 모델도 작다. 더 일반적인 추론에서의 장점은 앞으로의 과제로 남겼다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2502.12632/index.html">MALT Diffusion: Memory-Augmented Latent Transformers for Any-Length Video Generation</a><br>짧은 구간을 차례로 만들며 과거를 압축한 기억 벡터를 이어받아 긴 영상을 생성했다.</li>
+<li><a href="../2502.17416/index.html">Reasoning with Latent Thoughts: On the Power of Looped Transformers</a><br>추론에는 파라미터보다 깊이가 중요하며 층 반복으로 충분하다는 것을 보였다</li>
+<li><a href="../2506.21734/index.html">Hierarchical Reasoning Model</a><br>느린 모듈과 빠른 모듈이 번갈아 도는 27M 모델로 어려운 퍼즐을 풀었다</li>
+<li><a href="../2507.02092/index.html">Energy-Based Transformers are Scalable Learners and Thinkers</a><br>답을 채점하는 모델을 학습해, 점수가 좋아지는 쪽으로 답을 고치게 했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

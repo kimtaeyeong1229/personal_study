@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ODESteer: A Unified ODE-Based Steering Framework for LLM Alignment | personal_study</title>
+<meta name="description" content="activation steering을 ODE로 다시 보고 여러 걸음 조향을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>ODESteer: A Unified ODE-Based Steering Framework for LLM Alignment</h1>
+    <p class="one">activation steering을 ODE로 다시 보고 여러 걸음 조향을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hongjue Zhao,</span> <span class="author">Haosen Sun,</span> <span class="author">Jiangtao Kong,</span> <span class="author">Xiaochang Li,</span> <span class="author">Qineng Wang,</span> <span class="author">Liwei Jiang,</span> <span class="author">Qi Zhu,</span> <span class="author">Tarek Abdelzaher</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2602.17560;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>추론 때 내부 활성값을 밀어 정렬하는 방법은 방향을 정하는 통일된 이론이 없었다. 한 번에 미는 방식이라 복잡한 분포를 따라가지 못했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>흔히 쓰는 벡터 더하기가 ODE(상미분방정식) 해의 1차 근사임을 보였다. ODESteer는 긍정과 부정 활성값의 로그 밀도비를 제어 이론의 barrier function으로 삼아 여러 단계에 걸쳐 상황에 맞게 조향한다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>최신 조향 방법들보다 TruthfulQA에서 5.7%, UltraFeedback에서 2.5%, RealToxicityPrompts에서 2.4% 개선됐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2602.12714/index.html">ADEPT: RL-Aligned Agentic Decoding of Emotion via Evidence Probing Tools — From Consensus Learning to Ambiguity-Driven Emotion Reasoning</a><br>도구로 음성 증거를 캐며 감정을 판단하는 agent, ADEPT</li>
+<li><a href="../2602.16802/index.html">References Improve LLM Alignment in Non-Verifiable Domains</a><br>모범 답안을 쥔 LLM 심판이 정답 없는 영역에서도 검증자 노릇을 했다</li>
+<li><a href="../2602.17930/index.html">MIRA: Memory-Integrated Reinforcement Learning Agent with Limited LLM Guidance</a><br>LLM의 조언을 기억 그래프에 쌓아 RL 초반 학습을 돕는 MIRA</li>
+<li><a href="../2602.21346/index.html">Alignment-Weighted DPO: A principled reasoning approach to improve safety alignment</a><br>추론 과정과 최종 답에 선호 가중을 따로 주는 안전 정렬</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

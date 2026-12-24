@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HiPRAG: Hierarchical Process Rewards for Efficient Agentic Retrieval Augmented Generation | personal_study</title>
+<meta name="description" content="검색 결정 하나하나에 보상을 주어 agentic RAG의 낭비를 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>HiPRAG: Hierarchical Process Rewards for Efficient Agentic Retrieval Augmented Generation</h1>
+    <p class="one">검색 결정 하나하나에 보상을 주어 agentic RAG의 낭비를 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Peilin Wu,</span> <span class="author">Mian Zhang,</span> <span class="author">Kun Wan,</span> <span class="author">Wentian Zhao,</span> <span class="author">Kaiyu He,</span> <span class="author">Xinya Du,</span> <span class="author">Zhiyu Chen</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2510.07794;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>agentic RAG는 이미 아는 것을 또 검색하거나 필요한 검색을 빼먹는데, 최종 결과만 보는 RL로는 바로잡기 어렵다. 그 결과 비용이 늘고 답도 덜 믿을 만해진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>HiPRAG는 추론 경로를 단계로 나눠 각 검색이 필요했는지 지식을 근거로 판단한다. 결과와 형식 보상에, 올바른 검색 및 비검색 단계 비율만큼 가산점을 준다.</p>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>QA benchmark 일곱 개에서 평균 정확도 65.4%(3B), 67.2%(7B)였고, 불필요한 검색 비율은 2.3%로 줄었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2510.06214/index.html">Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning of LLM Search Agents</a><br>검색 행동이 비슷한 경로끼리 비교하는 Stratified GRPO를 만들었다</li>
+<li><a href="../2510.07312/index.html">h1: Bootstrapping LLMs to Reason over Longer Horizons via Reinforcement Learning</a><br>쉬운 문제를 이어 붙인 사슬로 긴 추론 능력을 RL했다</li>
+<li><a href="../2510.08141/index.html">SCOPE-RL: Stable and Quantitative Control of Policy Entropy in RL Post-Training</a><br>높은 temperature의 정답 샘플로 정책 entropy 붕괴를 막았다</li>
+<li><a href="../2510.09259/index.html">Detecting Data Contamination from Reinforcement Learning Post-training for Large Language Models</a><br>RL 학습에 섞인 benchmark 오염을 탐지하는 방법을 냈다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

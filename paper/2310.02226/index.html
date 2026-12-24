@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Think before you speak: Training Language Models With Pause Tokens | personal_study</title>
+<meta name="description" content="답하기 전에 빈 토큰을 넣어 계산할 시간을 주니 여러 과제 점수가 올랐다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Think before you speak: Training Language Models With Pause Tokens</h1>
+    <p class="one">답하기 전에 빈 토큰을 넣어 계산할 시간을 주니 여러 과제 점수가 올랐다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sachin Goyal,</span> <span class="author">Ziwei Ji,</span> <span class="author">Ankit Singh Rawat,</span> <span class="author">Aditya Krishna Menon,</span> <span class="author">Sanjiv Kumar,</span> <span class="author">Vaishnavh Nagarajan</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2310.02226;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델은 토큰을 받자마자 곧바로 다음 토큰을 낸다. 그래서 답을 만드는 데 쓸 수 있는 계산량이 지금까지 본 토큰 수에 묶인다. 어려운 질문이라면 답하기 전에 더 계산하고 싶어도 그럴 자리가 없다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>사람이 &quot;음...&quot; 하고 뜸을 들이는 것과 비슷하다. 뜻이 없는 특수 토큰 &lt;pause&gt;를 질문 뒤에 10개나 50개 붙인다. 모델이 이 토큰들을 지나는 동안 내는 출력은 버리고, 마지막 &lt;pause&gt;를 지난 뒤부터 답을 읽는다. 글자를 더 쓰는 것이 아니라 내부 계산만 더 하는 셈이다.</p>
+<p>사전학습 때는 문장 곳곳에 &lt;pause&gt;를 무작위로 끼워 넣고, 이 토큰을 맞히는 손실은 무시했다. 미세 조정 때는 질문 뒤에 붙였다. 1B와 130M 크기 모델로, 사전학습과 미세 조정 각각에서 &lt;pause&gt;를 쓴 경우와 안 쓴 경우를 모두 비교했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1218" height="903" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 왼쪽은 보통 추론, 오른쪽은 &lt;pause&gt;를 붙인 추론. 빈 토큰을 지나며 새로운 계산 경로가 생긴다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>두 단계 모두에서 &lt;pause&gt;를 쓴 1B 모델은 9개 과제 중 8개에서 보통 학습보다 좋았다. 질의응답 SQuAD의 정답 일치율은 36.4에서 55.9로, CommonSenseQA는 26.9에서 34.8로 올랐다. 수학 GSM8k는 7.5에서 8.5로 조금 올랐다. 미세 조정에서만 쓰면 이득이 작거나 오히려 나빠졌다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1222" height="662" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 2:</b> 1B 모델의 9개 과제 점수. 사전학습과 미세 조정 모두에 &lt;pause&gt;를 쓴 막대가 대체로 가장 높다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>처음부터 &lt;pause&gt;를 넣어 사전학습해야 효과가 뚜렷한데 그 비용이 크다. 그래서 1B와 130M보다 큰 모델은 확인하지 못했다. 적당한 토큰 개수는 과제마다 다르고, 저자들도 모든 과제에 도움이 된다고 주장하지 않는다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/latent-reasoning/index.html">글자 없이 생각하기: Pause Token에서 Coconut, HRM, TRM까지</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2301.13196/index.html">Looped Transformers as Programmable Computers</a><br>얕은 Transformer를 반복해 돌리면 프로그램을 실행하는 컴퓨터가 됨을 보였다</li>
+<li><a href="../2310.05424/index.html">Fast and Robust Early-Exiting Framework for Autoregressive Language Models with Synchronized Parallel Decoding</a><br>얕은 모델과 깊은 모델 두 출구만 두고, 병렬 디코딩으로 조기 종료의 품질 저하를 막았다.</li>
+<li><a href="../2310.07096/index.html">Sparse Universal Transformer</a><br>층을 공유하는 Transformer에 전문가 선택과 조기 종료를 넣어 계산을 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining | personal_study</title>
+<meta name="description" content="작은 모델로 데이터를 섞는 비율을 먼저 찾은 뒤 큰 모델 학습에 쓴다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining</h1>
+    <p class="one">작은 모델로 데이터를 섞는 비율을 먼저 찾은 뒤 큰 모델 학습에 쓴다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sang Michael Xie,</span> <span class="author">Hieu Pham,</span> <span class="author">Xuanyi Dong,</span> <span class="author">Nan Du,</span> <span class="author">Hanxiao Liu,</span> <span class="author">Yifeng Lu,</span> <span class="author">Percy Liang,</span> <span class="author">Quoc V. Le</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2305.10429;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델은 웹, Wikipedia, 코드, 논문 같은 여러 출처의 글을 섞어 배운다. 섞는 비율에 따라 성능이 크게 달라진다. 그런데 보통은 감으로 정하거나, 여러 비율로 모델을 학습해 시험 점수를 비교했다. 뒤의 방법은 비싸고 특정 시험에 맞춰질 위험도 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DoReMi는 요리의 간을 작은 냄비에서 먼저 보는 것과 비슷하다. 280M짜리 작은 모델로 비율을 찾고, 그 비율로 30배 큰 8B 모델을 학습한다. 시험 문제는 쓰지 않는다.</p>
+<p>먼저 기본 비율로 작은 기준 모델을 학습한다. 그다음 같은 크기의 대리 모델을 학습하면서, 기준 모델보다 손실이 많이 큰 출처의 비중을 늘린다. 이 차이는 &quot;아직 더 배울 수 있는 양&quot;으로 볼 수 있다. 원래 어려워서 안 줄어드는 출처와 덜 배운 출처를 구분하려는 것이다. 가장 뒤처진 출처를 챙기는 이 방식은 Group DRO라는 최적화 방법에서 왔다. 학습 중의 비율을 평균 내어 최종 비율로 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="680" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> 작은 대리 모델로 출처별 비율을 찾고, 그 비율로 큰 모델을 학습하는 과정.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>The Pile에서 기본 비율로 학습한 8B 모델보다 few-shot 정확도가 평균 6.5%포인트 높았고, 같은 정확도에 2.6배 빨리 도달했다. 비중을 줄인 출처까지 포함해 모든 출처에서 perplexity가 좋아졌다. 비율을 찾는 데 든 계산은 큰 모델 학습의 8%였다. GLaM 데이터에서는 시험 점수에 맞춰 고른 비율과 비슷한 성능을 냈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="442" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 2:</b> 기본 비율과 DoReMi가 찾은 비율. 웹 문서인 Pile-CC가 0.1121에서 0.6057로 크게 늘었다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig3.webp" width="1401" height="724" loading="lazy" alt="Figure 3"></div>
+    <figcaption><b>Figure 3:</b> 학습이 진행될 때의 few-shot 정확도. DoReMi가 기본 비율보다 앞선다.</figcaption>
+    <div class="src">Figure 3, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>결과가 기준 모델을 무엇으로 정하느냐에 영향을 받는다. 작은 모델을 끝까지 학습하는 비용도 아직 남아 있다. 또 출처 이름으로 나눈 구분은 거칠어서, 더 잘게 나누면 이득이 커질 수 있다고 저자들은 보았다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/pretraining-data/index.html">Pre-Training 데이터: 무엇을 읽힐 것인가</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2302.13971/index.html">LLaMA: Open and Efficient Foundation Language Models</a><br>공개된 데이터만으로도 작은 모델이 훨씬 큰 GPT-3를 앞설 수 있음을 보였다</li>
+<li><a href="../2304.01373/index.html">Pythia: A Suite for Analyzing Large Language Models Across Training and Scaling</a><br>같은 데이터를 같은 순서로 배운 모델 16개로 학습 과정을 들여다보게 했다</li>
+<li><a href="../2305.13048/index.html">RWKV: Reinventing RNNs for the Transformer Era</a><br>Transformer처럼 학습하고 RNN처럼 가볍게 실행하는 모델을 14B까지 키웠다</li>
+<li><a href="../2305.13245/index.html">GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints</a><br>여러 질의 머리가 키와 값을 나눠 쓰게 해, 품질을 거의 지키며 빠르게 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

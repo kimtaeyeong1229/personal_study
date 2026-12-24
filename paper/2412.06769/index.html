@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training Large Language Models to Reason in a Continuous Latent Space | personal_study</title>
+<meta name="description" content="생각을 글 대신 내부 벡터로 이어 가게 하니 탐색이 필요한 문제에 강해졌다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>Training Large Language Models to Reason in a Continuous Latent Space</h1>
+    <p class="one">생각을 글 대신 내부 벡터로 이어 가게 하니 탐색이 필요한 문제에 강해졌다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Shibo Hao,</span> <span class="author">Sainbayar Sukhbaatar,</span> <span class="author">DiJia Su,</span> <span class="author">Xian Li,</span> <span class="author">Zhiting Hu,</span> <span class="author">Jason Weston,</span> <span class="author">Yuandong Tian</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>COLM 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2412.06769;</span>
+                <span>논문 본문을 읽고 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#limit">주의할 점</a></div>
+        <div><a href="#more">이 논문을 다룬 글</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델은 풀이를 글로 쓰며 생각한다(Chain-of-Thought, CoT). 그런데 글자 대부분은 문장을 매끄럽게 만드는 데 쓰이고 추론에는 별로 필요 없다. 게다가 글로 쓰는 순간 여러 가능성 중 하나를 골라야 해서, 처음에 잘못 고르면 막다른 길에 빠진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Coconut은 생각을 단어로 바꾸지 않는다. 모델 마지막 층의 벡터를 그대로 다음 입력으로 다시 넣는다. 이를 연속적 생각(continuous thought)이라 부른다. 단어 하나로 확정하지 않으니 여러 갈래를 한 벡터에 함께 담아 둘 수 있다. 길을 하나씩 가 보는 것이 아니라 갈림길을 동시에 넓게 살피는 셈이다.</p>
+<p>처음부터 이렇게 학습하면 잘 안 된다. 그래서 글로 쓴 풀이가 있는 데이터로 시작해, 단계가 지날수록 풀이의 앞쪽 문장을 하나씩 지우고 그 자리를 연속적 생각으로 바꾼다. 기본 모델은 GPT-2다. 갈림길이 많은 새 논리 문제 ProsQA도 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="1401" height="565" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> CoT는 단어를 골라 다시 넣고, Coconut은 마지막 벡터를 그대로 다시 넣는다.</figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="1401" height="725" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 2:</b> 학습 단계가 지날수록 글로 쓴 풀이를 앞에서부터 연속적 생각으로 바꾼다.</figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>계획이 필요한 ProsQA에서 정확도 97.0%로 CoT의 77.5%보다 높았고, 생성 토큰은 14.2개로 CoT의 49.4개보다 적었다. 반면 초등 수학 GSM8k에서는 34.1%로, 풀이를 안 쓴 16.5%보다는 높지만 CoT의 42.9%에는 못 미쳤다. 분석해 보니 첫 생각들이 실제로 여러 후보를 함께 담고 있었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="table1.webp" width="1401" height="529" loading="lazy" alt="Table 1"></div>
+    <figcaption><b>Figure 3:</b> 세 데이터의 정확도와 생성 토큰 수. 논리 문제에서는 앞서고 수학에서는 CoT보다 낮다.</figcaption>
+    <div class="src">Table 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="limit"><a href="#limit">주의할 점</a></h2>
+<p>작은 GPT-2 위주의 실험이다. Llama 3-8B에서는 풀이 없는 방식 대비 42.2에서 43.6으로 이득이 작았다. 단계별로 바꿔 가는 학습이 없으면 GSM8k가 14.4%로 떨어진다. 저자들은 CoT를 전반적으로 넘으려면 사전학습 단계의 연구가 더 필요하다고 했다.</p>
+
+<h2 id="more"><a href="#more">이 논문을 다룬 글</a></h2>
+<ul>
+<li><a href="../../2026/latent-reasoning/index.html">글자 없이 생각하기: Pause Token에서 Coconut, HRM, TRM까지</a></li>
+</ul>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.20672/index.html">Relaxed Recursive Transformers: Effective Parameter Sharing with Layer-wise LoRA</a><br>이미 학습된 모델의 층을 묶어 공유시키고 작은 차이만 덧붙여 크기를 줄였다</li>
+<li><a href="../2410.21698/index.html">On the Role of Depth and Looping for In-Context Learning with Task Diversity</a><br>다양한 과제의 문맥 내 학습에 필요한 층 수를 밝히고, 루프 트랜스포머가 더 강건함을 증명했다.</li>
+<li><a href="../2502.05171/index.html">Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach</a><br>같은 층 묶음을 원하는 만큼 더 돌려 답을 개선하는 3.5B 모델을 학습했다</li>
+<li><a href="../2502.12632/index.html">MALT Diffusion: Memory-Augmented Latent Transformers for Any-Length Video Generation</a><br>짧은 구간을 차례로 만들며 과거를 압축한 기억 벡터를 이어받아 긴 영상을 생성했다.</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>
