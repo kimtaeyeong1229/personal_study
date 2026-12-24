@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Transformers Don’t Need LayerNorm at Inference Time: Scaling LayerNorm Removal to GPT-2 XL and Implications for Mechanistic Interpretability | personal_study</title>
+<meta name="description" content="GPT-2에서 LayerNorm을 모두 빼도 추론 성능이 거의 그대로였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../transformer-circuits/index.html">Transformer Circuits</a>
+</div>
+
+<d-title>
+    <h1>Small Transformers Don’t Need LayerNorm at Inference Time: Scaling LayerNorm Removal to GPT-2 XL and Implications for Mechanistic Interpretability</h1>
+    <p class="one">GPT-2에서 LayerNorm을 모두 빼도 추론 성능이 거의 그대로였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Luca Baroni,</span> <span class="author">Galvin Khara,</span> <span class="author">Joachim Schaeffer,</span> <span class="author">Marat Subkhankulov,</span> <span class="author">Stefan Heimersheim</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2507.02559;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LayerNorm은 거의 모든 Transformer에 들어간다. 학습을 안정시키는 역할은 알려졌지만 추론할 때 무슨 일을 하는지는 분명하지 않다. 비선형성을 더해 모델 내부 해석을 어렵게 만들기도 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>파인튜닝을 하면서 GPT-2 계열의 모든 LayerNorm을 없앴다. 그리고 LayerNorm이 없는 모델에서 해석 도구들이 더 정확해지는지 시험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="900" height="607" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GPT-2 XL에서도 검증 손실은 0.03만 늘었다. direct logit attribution은 각 부품의 직접 효과를 정확히 알려 주게 됐지만, attribution patching의 정확도는 뚜렷이 좋아지지 않았다. 제거에 필요한 데이터는 모델 크기보다 느리게 늘었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2506.19708/index.html">Uncovering Conceptual Blindspots in Generative Image Models Using Sparse Autoencoders</a><br>SAE로 이미지 생성 모델이 잘 못 그리는 개념을 체계적으로 찾았다</li>
+<li><a href="../2506.23845/index.html">Position: Use Sparse Autoencoders to Discover Unknowns</a><br>SAE는 모르는 개념을 발견하는 데 쓰라는 제안</li>
+<li><a href="../2507.08802/index.html">The Non-Linear Representation Dilemma: Is Causal Abstraction Enough for Mechanistic Interpretability?</a><br>직선 제약을 없애면 causal abstraction은 아무 알고리즘이나 맞출 수 있다</li>
+<li><a href="../2507.22928/index.html">How Does Chain of Thought Think? Mechanistic Interpretability of Chain-of-Thought Reasoning with Sparse Autoencoding</a><br>SAE와 patching으로 CoT가 내부 추론을 바꾸는지 확인</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

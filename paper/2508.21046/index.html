@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CogVLA: Cognition-Aligned Vision-Language-Action Models via Instruction-Driven Routing &amp; Sparsification | personal_study</title>
+<meta name="description" content="지시에 필요한 시각 토큰만 남겨 VLA를 가볍게 한 CogVLA">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+</head>
+<body class="paper-note">
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>CogVLA: Cognition-Aligned Vision-Language-Action Models via Instruction-Driven Routing &amp; Sparsification</h1>
+    <p class="one">지시에 필요한 시각 토큰만 남겨 VLA를 가볍게 한 CogVLA</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wei Li,</span> <span class="author">Renshan Zhang,</span> <span class="author">Rui Shao,</span> <span class="author">Jie He,</span> <span class="author">Liqiang Nie</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2508.21046;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>VLA는 계산이 많아 널리 쓰기 어렵다. 층을 건너뛰는 식의 기존 절약법은 LLM 안쪽만 줄이고, 시각과 언어와 행동이 이어지는 관계를 살피지 못했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>CogVLA는 세 단계로 줄인다. 비전 인코더에서 지시를 참고해 시각 토큰을 모아 압축하고, 언어 모델에서 지시와 상관없는 토큰을 잘라 낸다. 마지막으로 시각, 언어, 행동을 묶는 attention으로 줄어든 입력에서도 행동이 일관되게 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="900" height="1167" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>성공률이 LIBERO에서 97.4%, 실제 로봇 과제에서 70.0%였다. 저자들은 가장 좋은 수준이라고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2508.19958/index.html">Long-VLA: Unleashing Long-Horizon Capability of Vision Language Action Model for Robot Manipulation</a><br>부분 과제를 이동 단계와 접촉 단계로 나눠 긴 작업을 하는 Long-VLA</li>
+<li><a href="../2508.20072/index.html">Discrete Diffusion VLA: Bringing Discrete Diffusion to Action Decoding in Vision-Language-Action Policies</a><br>동작 토큰을 이산 확산으로 생성해 쉬운 것부터 채우는 VLA</li>
+<li><a href="../2509.01819/index.html">ManiFlow: A General Robot Manipulation Policy via Consistency Flow Training</a><br>1~2단계 추론으로 정교한 손 동작을 내는 ManiFlow</li>
+<li><a href="../2509.09674/index.html">SimpleVLA-RL: Scaling VLA Training via Reinforcement Learning</a><br>VLA를 강화학습으로 훈련하는 효율적인 틀을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>
