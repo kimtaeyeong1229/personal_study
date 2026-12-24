@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RT-2에서 π0까지: 로봇의 행동을 무엇으로 표현할 것인가</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/viz.css?v=1">
+</head>
+<body>
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../robotics/vla/index.html">Vision-Language-Action</a>
+</div>
+
+<d-title>
+    <h1>RT-2에서 π0까지:<br>로봇의 행동을 무엇으로 표현할 것인가</h1>
+    <div class="hero">
+        <div id="hero-viz" class="viz-root"></div>
+        <div class="hero-hint">같은 움직임을 세 가지로 적는다. 정수 토큰의 나열, 노이즈에서 다듬어 낸 곡선, 그리고 몇 개의 주파수 성분이다.</div>
+    </div>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Taeyeong Kim</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Affiliations</h3>
+            <div>Independent Study</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 24, 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Timeline</h3>
+            <div>March 2023 –<br>February 2025</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px; white-space: nowrap;">VLA · Part 1;</span>
+                <span style="margin-right: 10px; white-space: nowrap;">논문 그림은 모두 원 논문 PDF에서 직접 캡처</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#part1">Part 1: 시범을 흉내 내면 왜 평균에서 실패하는가</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#imitation">로봇 학습의 기본 단어들</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#act">ACT: 한 걸음 대신 한 묶음</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#diffusion">Diffusion Policy: 평균 대신 하나를 뽑는다</a></div>
+        <div><a href="#part2">Part 2: 행동을 글자로 적는다</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#rt2">RT-2: 행동도 또 하나의 언어</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#oxe">Open X-Embodiment: 남의 로봇에서도 배울 수 있는가</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#open">Octo와 OpenVLA: 공개된 두 갈래</a></div>
+        <div><a href="#part3">Part 3: π0, 행동만 맡는 모듈을 붙이다</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#flow">Flow matching: 노이즈에서 곡선까지 곧장</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#pi0-result">무엇이 달라졌나</a></div>
+        <div><a href="#part4">Part 4: 연속값이 꼭 필요했을까</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#fast">FAST: 토큰이 나빴던 것이지 토큰이라서 나쁜 것이 아니다</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#oft">OFT: 그냥 한 번에 회귀하면</a></div>
+        <div><a href="#conclusion">정리</a></div>
+    </nav>
+</d-contents>
+
+<p>“컵을 집어서 접시에 올려 줘.” 언어 모델은 이 문장에 어울리는 다음 단어를 정해진 어휘에서 하나 고르면 된다. 로봇은 다르다. 두 팔 로봇이라면 관절과 집게를 합쳐 숫자 14개를 내야 하고, 그것을 1초에 50번 되풀이해야 한다. 고를 어휘도 없고, 늦게 답하면 컵은 이미 넘어져 있다.</p>
+
+<p>그래도 언어 모델을 로봇에 쓰고 싶은 이유가 있다. “떨어지려는 봉지를 잡아”라는 말을 로봇 데이터만으로 배우려면 떨어지려는 봉지의 시범이 필요하지만, 웹의 글과 사진으로 학습한 모델은 그 장면이 무엇인지 이미 안다. 이미지와 지시문을 받아 행동을 내도록 이런 모델을 다시 학습시킨 것이 vision-language-action(VLA) 모델이다. 이 글은 그 출발점에 놓인 질문 하나를 따라간다. 로봇의 행동은 무엇으로 적어야 하는가?</p>
+
+<div class="callout">
+<ul>
+<li>사람의 시범은 같은 상황에서도 갈린다. 평균을 내면 아무도 하지 않은 행동이 나오므로, 여러 행동을 한 묶음으로 뽑는 방법이 필요했다.</li>
+<li>RT-2는 행동을 정수 토큰으로 적어 웹 지식을 로봇에 옮겼다. 대신 느렸고, 빠르고 섬세한 동작에는 맞지 않았다.</li>
+<li>π0는 행동만 맡는 작은 모듈로 연속된 곡선을 만들었다. 뒤이은 FAST와 OFT는 더 나은 토큰이나 단순한 회귀로도 비슷한 성능이 나올 수 있음을 보였다.</li>
+</ul>
+</div>
+
+<h2 id="part1"><a href="#part1">Part 1: 시범을 흉내 내면 왜 평균에서 실패하는가</a></h2>
+
+<h3 id="imitation"><a href="#imitation">로봇 학습의 기본 단어들</a></h3>
+
+<p>로봇이 매 순간 받는 카메라 이미지와 관절 각도를 observation(관측)이라 하고, 그때 내보내는 명령을 action(행동)이라 한다. 관측을 받아 행동을 내는 함수가 policy(정책)다. 언어 모델로 치면 관측은 프롬프트, 행동은 다음 토큰, policy는 모델 자체다.</p>
+
+<p>행동의 크기는 자유도(degrees of freedom, DoF)로 말한다. 따로 움직일 수 있는 축의 수다. 손끝의 위치 3개, 회전 3개에 집게 하나를 더하면 숫자 7개가 된다. 이 명령을 1초에 몇 번 새로 내는지가 제어 주파수(control frequency)이고, 단위는 Hz다.</p>
+
+<p>가장 흔한 학습법은 imitation learning(모방 학습)이다. 사람이 로봇을 원격으로 조종해 시범(demonstration)을 남기면, policy는 “이 관측에서 사람은 이 행동을 했다”는 쌍을 지도 학습으로 배운다. 여기에는 두 가지 함정이 있다. 첫째, 작은 오차가 쌓인다. 조금 빗나가면 시범에 없던 장면을 보게 되고, 그 장면에서는 더 크게 빗나간다. 둘째, 시범이 한 갈래가 아니다. 장애물을 왼쪽으로 돈 사람과 오른쪽으로 돈 사람의 기록을 평균 내면 장애물로 곧장 들어가는 경로가 나온다.</p>
+
+<h3 id="act"><a href="#act">ACT: 한 걸음 대신 한 묶음</a></h3>
+
+<p>2023년 4월의 ACT는 첫 번째 함정을 겨냥했다<span class="cite" data-cite="a2304_13705"></span>. 한 번 볼 때마다 행동 하나를 내는 대신, 앞으로 k번의 행동을 한꺼번에 낸다. 이 묶음을 action chunk라고 한다. 단순하게 계산해 보자. 한 번의 판단이 맞을 확률이 99%라도 400번을 모두 맞힐 확률은 2%가 안 된다. 100걸음씩 묶어 4번만 판단하면 96%가 된다. 실제로는 판단 하나가 어려워지므로 이렇게까지 좋아지지는 않지만, 묶음이 노리는 효과는 이것이다.</p>
+
+<p>효과는 컸다. 시뮬레이션 설정 4개의 평균 성공률이 k=1에서 1%였는데 k=100에서는 44%였다. 더 늘리면 다시 조금 떨어졌다. 저자들은 묶음이 너무 길면 도중에 일어난 변화에 반응하지 못하고, 긴 동작 자체를 배우기도 어렵다고 설명했다. 실제 로봇에서는 총 2만 달러가 안 되는 두 팔 장비와 과제당 시범 50개로 건전지 끼우기 96%, 양념 컵 열기 84%를 기록했다. 벨크로 케이블 타이를 꿰는 과제는 시범을 100개 썼는데도 20%에 그쳤다.</p>
+
+<p>ACT는 시범이 갈리는 문제도 건드렸다. 사람은 같은 일을 할 때마다 조금씩 다르게 한다. 그래서 학습 중에는 “이번 시범은 어떤 방식이었나”를 요약한 변수를 따로 주고, 실행할 때는 그 값을 0으로 고정해 한 가지 방식만 쓰게 했다. 스크립트로 만든 시범에서는 이 장치가 거의 쓸모없었지만, 사람의 시범에서는 빼는 순간 성공률이 35.3%에서 2%로 떨어졌다. 사람 데이터가 어려운 까닭이 바로 이 갈림에 있다는 뜻이다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2304.13705-fig8.png" width="1575" height="545" loading="lazy" alt="Zhao et al. Figure 8"></div>
+    <figcaption><span class="fignum"></span>맨 왼쪽 그래프가 묶음 크기 k와 성공률이다. 다른 두 방법도 묶음으로 바꾸자 함께 좋아졌으므로, 이득은 특정 모델보다 묶음이라는 형식에서 왔다. 맨 오른쪽은 사람이 조종할 때도 5Hz가 50Hz보다 느리다는 실험이다.
+        <span class="src">원 논문 Figure 8 캡처 — Zhao et al., 2023, <i>Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware</i>, p.10</span></figcaption>
+</figure>
+
+<h3 id="diffusion"><a href="#diffusion">Diffusion Policy: 평균 대신 하나를 뽑는다</a></h3>
+
+<p>두 번째 함정은 한 달 앞서 나온 Diffusion Policy가 정면으로 다뤘다<span class="cite" data-cite="a2303_04137"></span>. 이미지를 노이즈에서 만들어 내는 diffusion 모델을 행동에 적용한 것이다. 무작위 숫자로 채운 행동 묶음에서 시작해, 관측을 참고하며 노이즈를 조금씩 걷어 낸다. 출발점이 다르면 도착점도 다르다. 어떤 때는 왼쪽 경로가, 어떤 때는 오른쪽 경로가 나오지만 그 중간은 거의 나오지 않는다. 행동도 묶음으로 만들되 앞부분만 실행하고, 새 관측을 받아 다시 만든다. 한번 정한 길을 유지하면서 변화에도 반응하려는 절충이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/2303.04137-fig3c.png" width="741" height="555" loading="lazy" alt="Chi et al. Figure 3"></div>
+    <figcaption><span class="fignum"></span>파란 점은 왼쪽이나 오른쪽으로 돌아 T자 블록을 밀 수 있다. Diffusion Policy만 두 길을 모두 배우면서 한 번 시작하면 한 길을 끝까지 간다.
+        <span class="src">원 논문 Figure 3 캡처 — Chi et al., 2023, <i>Diffusion Policy: Visuomotor Policy Learning via Action Diffusion</i>, p.5</span></figcaption>
+</figure>
+
+<p>저자들은 네 벤치마크의 15개 과제에서 기존 방법보다 평균 46.9% 좋았다고 보고했다. 대가는 계산이다. 노이즈를 걷어 내는 횟수만큼 신경망을 다시 돌려야 해서, 학습 때 100단계를 추론 때 10단계로 줄여 0.1초를 맞췄다. 아래 그림에서 평균과 뽑기의 차이를 직접 볼 수 있다.</p>
+
+<figure class="figure l-page" id="fig-avg-viz">
+    <div class="viz-head"><span class="pill">Interactive</span> 평균 내기와 뽑기</div>
+    <div id="avg-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>시범 가운데 위쪽으로 돈 비율을 바꾸고 두 방법을 비교해 보라. 뽑기에서는 노이즈 제거 단계를 0에서 10까지 옮기면 점들이 두 길로 갈라진다. 빨간 경로는 장애물에 부딪힌 것이다. 개념을 보이기 위한 예시 계산으로, 점의 이동은 두 봉우리 분포에 대한 flow matching 식을 그대로 푼 것이다.</figcaption>
+</figure>
+
+<hr>
+
+<h2 id="part2"><a href="#part2">Part 2: 행동을 글자로 적는다</a></h2>
+
+<h3 id="rt2"><a href="#rt2">RT-2: 행동도 또 하나의 언어</a></h3>
+
+<p>ACT와 Diffusion Policy는 과제마다 새로 학습하는 작은 모델이다. 처음 듣는 지시나 처음 보는 물건은 알지 못한다. 2023년 7월 RT-2는 반대쪽에서 출발했다<span class="cite" data-cite="a2307_15818"></span>. 이미 웹을 배운 큰 비전-언어 모델을 가져와, 행동을 그 모델이 아는 형식인 글자로 바꿔 주었다.</p>
+
+<p>방법은 놀랄 만큼 단순하다. 손끝의 이동과 회전, 집게의 값을 각각 256칸으로 나누고 몇 번째 칸인지를 정수로 적는다. 여기에 과제가 끝났는지를 알리는 값까지 합치면 행동 하나가 “1 128 91 241 5 101 127” 같은 짧은 문자열이 된다. 예를 들어 한 걸음의 이동 범위가 앞뒤 5cm라면 한 칸은 약 0.4mm다. 칸은 충분히 촘촘하다. 문제는 뒤에서 보듯 이런 숫자를 1초에 몇 번이나 써야 하는가에 있다. 모델은 질문에 답하듯 이 문자열을 쓰고, 로봇은 숫자를 다시 움직임으로 푼다. 실행 중에는 행동에 해당하는 토큰만 고르도록 출력을 제한해, 로봇이 읽을 수 없는 문장이 나오지 않게 한다. 학습할 때는 로봇 데이터와 웹 데이터를 섞었다. 로봇 데이터만 쓰면 웹에서 배운 것을 잊기 때문이다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2307.15818-fig1.png" width="1488" height="774" loading="lazy" alt="Brohan et al. Figure 1"></div>
+    <figcaption><span class="fignum"></span>왼쪽은 학습 데이터다. 사진에 대한 질문과 로봇의 다음 행동이 같은 질문과 답 형식으로 적혀 있다. 가운데 아래에서 정수들이 이동량과 회전량으로 풀린다.
+        <span class="src">원 논문 Figure 1 캡처 — Brohan et al., 2023, <i>RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control</i>, p.2</span></figcaption>
+</figure>
+
+<p>약 6,000번의 평가에서 처음 보는 물건, 배경, 환경에 대한 성공률은 앞선 두 기준 모델의 약 2배였다. “가장 작은 물건을 집어”처럼 로봇 데이터에 없던 지시도 일부 따랐다. 그러나 새로운 동작이 생긴 것은 아니다. 저자들은 RT-2가 이미 아는 동작을 새로운 상황에 맞게 골라 쓸 뿐이라고 적었다. 속도도 문제였다. 550억 파라미터 모델은 클라우드의 TPU 여러 대로도 1초에 1~3번만 행동을 냈다.</p>
+
+<h3 id="oxe"><a href="#oxe">Open X-Embodiment: 남의 로봇에서도 배울 수 있는가</a></h3>
+
+<p>로봇 데이터는 연구실마다 흩어져 있고 로봇의 모양도 제각각이다. Open X-Embodiment는 34개 연구실의 데이터셋 60개를 한 형식으로 모았다<span class="cite" data-cite="a2310_08864"></span>. 로봇 22종의 실제 궤적이 100만 개가 넘는다. 다만 맞춘 것은 형식뿐이다. 행동을 숫자 7개로 통일했지만 좌표계는 맞추지 않아서, 같은 숫자라도 로봇에 따라 다르게 움직인다.</p>
+
+<p>그래도 섞은 효과는 있었다. 구글 로봇에게 다른 로봇의 데이터에만 있던 기술을 시키자, RT-2는 27.3%를 성공했고 데이터를 섞은 RT-2-X는 75.8%를 성공했다. 여기에는 조건이 붙는다. 데이터가 많은 환경에서는 3,500만 파라미터짜리 RT-1-X가 섞지 않은 모델보다 못했다. 데이터를 다 담으려면 모델도 커야 했다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2310.08864-table2.png" width="1536" height="302" loading="lazy" alt="Open X-Embodiment Collaboration et al. Table II"></div>
+    <figcaption><span class="fignum"></span>1행과 2행이 섞기 전과 후다. 3행처럼 해당 기술이 담긴 Bridge 데이터를 빼면 42.8%로 떨어진다. 6행은 웹으로 미리 학습하지 않은 경우이고 0%다.
+        <span class="src">원 논문 Table II 캡처 — Open X-Embodiment Collaboration et al., 2023, <i>Open X-Embodiment: Robotic Learning Datasets and RT-X Models</i>, p.6</span></figcaption>
+</figure>
+
+<h3 id="open"><a href="#open">Octo와 OpenVLA: 공개된 두 갈래</a></h3>
+
+<p>이 데이터를 바탕으로 누구나 받아 쓸 수 있는 모델이 2024년에 둘 나왔는데, 행동을 적는 방식이 달랐다. Octo는 9,300만 파라미터 이하의 작은 Transformer에 diffusion으로 행동을 내는 머리를 붙였다<span class="cite" data-cite="a2405_12213"></span>. 80만 궤적으로 학습했고, 새 로봇에는 시범 약 100개와 GPU 한 대로 약 5시간이면 맞출 수 있었다. 이 논문에서는 행동을 내는 방식만 바꾼 비교가 특히 쓸모 있다. 연속값을 diffusion으로 뽑으면 83%, 평균으로 회귀하면 35%, 칸으로 나눠 토큰으로 내면 18%였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/2405.12213-table2.png" width="777" height="570" loading="lazy" alt="Octo Model Team et al. Table II"></div>
+    <figcaption><span class="fignum"></span>가운데 두 줄이 행동을 내는 방식을 바꾼 결과다. 로봇 한 종류에서 40번씩 시험한 값이라 크기보다 방향을 볼 자료다.
+        <span class="src">원 논문 Table II 캡처 — Octo Model Team et al., 2024, <i>Octo: An Open-Source Generalist Robot Policy</i>, p.7</span></figcaption>
+</figure>
+
+<p>OpenVLA는 RT-2의 길을 이었다<span class="cite" data-cite="a2406_09246"></span>. 70억 파라미터의 공개 비전-언어 모델이 256칸 토큰을 쓰고, 97만 개의 시범으로 배웠다. 29개 과제에서 7배 큰 RT-2-X보다 성공률이 16.5%포인트 높았고, RTX 4090 한 장에서 약 6Hz로 돌았다. 다만 웹 지식이 필요한 낯선 개념의 지시에서는 여전히 RT-2-X가 앞섰다. 더 많은 웹 데이터로 사전학습했고, 로봇을 배우는 동안에도 웹 데이터를 계속 섞었기 때문이라고 저자들은 보았다. 소비자용 GPU에서 가중치 일부만 고쳐 새 로봇에 맞추는 방법도 함께 공개했다. 약점도 있다. 한 가지 지시만 반복하는 섬세한 작업에서는 Diffusion Policy의 움직임이 더 매끄럽고 정확했다. OpenVLA는 행동을 한 걸음씩 냈고, 저자들은 묶음을 도입하면 이 차이를 줄일 수 있으리라 보았다.</p>
+
+<hr>
+
+<h2 id="part3"><a href="#part3">Part 3: π0, 행동만 맡는 모듈을 붙이다</a></h2>
+
+<h3 id="flow"><a href="#flow">Flow matching: 노이즈에서 곡선까지 곧장</a></h3>
+
+<p>여기까지의 결과를 합치면 원하는 모습이 보인다. 웹 지식을 가진 큰 모델, 한 번에 내는 긴 묶음, 평균이 아닌 뽑기가 모두 필요하다. 2024년 10월의 π0는 셋을 한 모델에 넣었다<span class="cite" data-cite="a2410_24164"></span>. 30억 파라미터의 비전-언어 모델 PaliGemma 옆에 3억 파라미터짜리 action expert를 붙였다. 둘은 같은 attention 안에서 정보를 주고받지만 가중치는 따로 쓴다. 큰 쪽은 장면과 지시를 읽고, 작은 쪽은 행동만 만든다.</p>
+
+<p>행동은 flow matching으로 만든다. diffusion의 친척으로, 노이즈 \(\epsilon\)과 실제 행동 묶음 \(A\)를 직선으로 잇고 그 위의 중간 지점에서 어느 방향으로 가야 하는지를 배운다.</p>
+
+<p>\[ A^{\tau} = \tau A + (1-\tau)\,\epsilon, \qquad v_\theta(A^{\tau}, o) \approx A - \epsilon \]</p>
+
+<p>\(\tau\)는 0(노이즈)에서 1(행동)까지의 진행도, \(o\)는 관측, \(v_\theta\)는 신경망이 예측하는 방향이다. 추론할 때는 노이즈에서 출발해 이 방향으로 10걸음을 간다. 이미지와 지시문은 한 번만 읽어 KV cache에 두고, 10번 반복하는 것은 작은 action expert뿐이다. 그래서 행동 50개를 한 묶음으로 내며 최대 50Hz의 로봇을 다룰 수 있다.</p>
+
+<p>이 구조는 팔이 하나인 로봇과 둘인 로봇을 함께 배우기에도 편하다. 행동을 가장 큰 자유도인 18칸에 맞추고, 칸이 남는 로봇은 0으로 채운다. RT-2처럼 어휘를 빌려 쓸 필요가 없으니 값을 256칸으로 자르면서 생기는 거친 오차도 없다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2410.24164-fig3.png" width="1581" height="654" loading="lazy" alt="Black et al. Figure 3"></div>
+    <figcaption><span class="fignum"></span>가운데 파란 쪽이 비전-언어 모델이고 초록 쪽이 action expert다. 아래에서 노이즈가 들어가 위로 행동 묶음이 나온다. 오른쪽처럼 자유도가 다른 로봇도 한 모델이 맡는다.
+        <span class="src">원 논문 Figure 3 캡처 — Black et al., 2024, <i>π0: A Vision-Language-Action Flow Model for General Robot Control</i>, p.4</span></figcaption>
+</figure>
+
+<h3 id="pi0-result"><a href="#pi0-result">무엇이 달라졌나</a></h3>
+
+<p>학습에는 공개 데이터와 함께 로봇 7종으로 직접 모은 약 1만 시간의 시범을 썼다. 추가 학습 없이 시킨 다섯 과제에서 OpenVLA와 Octo를 모두 앞섰다. 셔츠 접기에서는 두 모델이 진척을 거의 내지 못했다. 저자들은 OpenVLA가 행동을 묶음으로 내지 못하는 점을 원인으로 꼽았다. 빨래 개기나 식탁 치우기처럼 5분에서 20분이 걸리는 과제는 따로 미세조정했고, 쉬운 과제에는 5시간, 어려운 과제에는 100시간이 넘는 데이터가 들었다. 사전학습이 시범을 없애 주는 것은 아니고, 필요한 양을 줄여 주는 셈이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/2410.24164-fig7.png" width="793" height="851" loading="lazy" alt="Black et al. Figure 7"></div>
+    <figcaption><span class="fignum"></span>진한 막대가 π0, 흰 막대가 비교 모델과 학습 횟수를 맞춘 π0다. 세로축은 성공률이 아니라 과제를 얼마나 진행했는지다. 저자들이 모은 데이터와 과제로 잰 값이다.
+        <span class="src">원 논문 Figure 7 캡처 — Black et al., 2024, p.8</span></figcaption>
+</figure>
+
+<p>한계도 적혀 있다. 모든 과제에서 믿을 만하게 움직이지는 않았고, 어떤 데이터를 얼마나 섞어야 하는지도 모른다고 했다. 무엇보다 구조, 데이터, 묶음을 함께 바꿨기 때문에 이득이 flow matching에서 왔는지 이 실험만으로는 가를 수 없다. 이 질문을 몇 달 뒤의 두 논문이 파고들었다.</p>
+
+<hr>
+
+<h2 id="part4"><a href="#part4">Part 4: 연속값이 꼭 필요했을까</a></h2>
+
+<h3 id="fast"><a href="#fast">FAST: 토큰이 나빴던 것이지 토큰이라서 나쁜 것이 아니다</a></h3>
+
+<p>50Hz로 움직이는 두 팔의 1초를 256칸 방식으로 적으면 14×50, 곧 700개의 토큰이 된다. 게다가 0.02초 사이에 팔은 거의 움직이지 않으니 이웃한 값이 비슷하다. 모델은 앞 토큰을 베끼기만 해도 손실을 낮출 수 있어서, 정작 배워야 할 움직임을 놓친다. FAST는 토큰 방식의 실패를 이렇게 설명했다<span class="cite" data-cite="a2501_09747"></span>.</p>
+
+<p>해법은 사진 압축에서 빌려 왔다. JPEG이 쓰는 이산 코사인 변환(DCT)으로 묶음을 느린 흔들림과 빠른 흔들림의 합으로 나눈다. 로봇의 움직임은 매끄러워서 느린 성분 몇 개에 정보가 몰린다. 작은 값은 반올림으로 0이 되고, 남은 숫자들을 언어 모델의 토크나이저처럼 BPE로 다시 묶는다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2501.09747-fig4.png" width="1574" height="729" loading="lazy" alt="Pertsch et al. Figure 4"></div>
+    <figcaption><span class="fignum"></span>1번의 곡선이 3번에서는 왼쪽 몇 칸에만 숫자가 남은 표가 된다. 느린 성분부터 읽어 적으므로 모델은 전체 모양을 먼저 정하고 세부를 뒤에 채운다.
+        <span class="src">원 논문 Figure 4 캡처 — Pertsch et al., 2025, <i>FAST: Efficient Action Tokenization for Vision-Language-Action Models</i>, p.5</span></figcaption>
+</figure>
+
+<figure class="figure l-page" id="fig-dct-viz">
+    <div class="viz-head"><span class="pill">Interactive</span> 곡선을 몇 개의 숫자로 적기</div>
+    <div id="dct-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>제어 주파수를 5Hz에서 50Hz로 올리면 적어야 할 숫자는 10배가 되지만, 0이 아닌 계수는 4개에서 8개로 늘 뿐이다. 반올림을 거칠게 하면 숫자는 줄지만 복원한 곡선이 원래 곡선에서 벗어난다. 개념을 보이기 위한 예시 계산으로, 관절 하나의 1초를 DCT로 바꾼 것이다. BPE 단계는 뺐다.</figcaption>
+</figure>
+
+<p>옷을 접는 두 팔 데이터의 1초는 700토큰에서 53토큰이 되었다. 주파수가 5Hz로 낮은 BridgeV2에서는 35개가 20개로 줄어 차이가 작다. 이 토큰으로 학습한 π0-FAST는 원래 π0와 비슷한 성능을 5배 적은 GPU 시간으로 얻었다. DROID라는 데이터셋의 평가에서는 지시도 더 잘 따랐다. diffusion 방식의 π0는 지시를 무시하는 일이 잦았는데, 저자들은 이유를 밝히는 일을 뒤로 미뤘다. 약점은 추론이다. 토큰을 하나씩 써야 해서 1초 분량을 만드는 데 약 750밀리초가 걸렸고, π0는 약 100밀리초였다. 저자들은 어느 구조가 최선인지 아직 결론이 나지 않았다고 적었다.</p>
+
+<h3 id="oft"><a href="#oft">OFT: 그냥 한 번에 회귀하면</a></h3>
+
+<p>2025년 2월의 OFT는 OpenVLA를 새 로봇에 맞추는 방법을 하나씩 바꿔 보았다<span class="cite" data-cite="a2502_19645"></span>. 빈 행동 자리를 여러 개 넣고 한 번의 계산으로 모두 채우게 하면(parallel decoding) 묶음을 내도 느려지지 않는다. 행동 8개를 묶자 초당 행동 수가 4.2개에서 108.8개로 늘었고, 긴 과제 모음인 LIBERO-Long의 성공률도 53.7%에서 86.5%로 올랐다. LIBERO는 로봇 팔 하나로 하는 시뮬레이션 벤치마크다.</p>
+
+<p>마지막으로 토큰을 버리고 연속값을 L1 손실로 바로 맞히게 했다. 뜻밖에도 이 단순한 회귀가 diffusion과 비슷했다. LIBERO 네 묶음의 평균은 각각 95.3%와 95.4%였다. 손목 카메라와 관절 상태까지 입력하면 회귀 방식은 97.1%까지 올랐다. 같은 표에서 미세조정한 π0는 94.2%, 출발점인 OpenVLA는 76.5%였다. 입력을 늘리지 않은 95.3%와 비교해도, 행동을 내는 방식만 바꿔 19%포인트 가까이 올린 셈이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/2502.19645-table2.png" width="792" height="624" loading="lazy" alt="Kim et al. Table II"></div>
+    <figcaption><span class="fignum"></span>위에서 아래로 기법을 하나씩 더했다. diffusion은 노이즈 제거를 50번 하면 4.2Hz로 다시 느려지고, 1번으로 줄이면 성공률이 0%가 된다.
+        <span class="src">원 논문 Table II 캡처 — Kim et al., 2025, <i>Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success</i>, p.6</span></figcaption>
+</figure>
+
+<p>실제 두 팔 로봇에서는 다른 문제가 드러났다. 카메라가 많아지자 모델이 지시문을 무시하고 화면만 보고 움직였다. 이미지 처리 단계마다 지시문을 섞어 넣는 장치(FiLM)를 더하지 않으면, 지시를 맞게 따른 비율이 33%로 우연과 같았다. 행동을 적는 방식을 고친다고 언어 이해까지 저절로 유지되지는 않았다.</p>
+
+<p>그렇다면 Part 1의 이야기는 틀린 것일까? 그렇지는 않다. L1은 평균 대신 중앙값에 가까운 행동을 배우고, 이 실험의 시범은 비교적 한 갈래로 모여 있었다. 저자들도 시범이 정말로 여러 갈래면 L1이 실패할 수 있다고 적었다. 또한 이 결과는 이미 학습된 모델을 한 로봇에 맞추는 단계에서 나왔다. 여러 로봇을 섞어 사전학습할 때도 통하는지는 시험하지 않았다.</p>
+
+<hr>
+
+<h2 id="conclusion"><a href="#conclusion">정리</a></h2>
+
+<table>
+<tr><th>논문</th><th>행동을 적는 방법</th><th>남은 문제</th></tr>
+<tr><td>ACT<span class="cite" data-cite="a2304_13705"></span></td><td>관절 위치 묶음을 한 번에</td><td>과제마다 새로 학습</td></tr>
+<tr><td>Diffusion Policy<span class="cite" data-cite="a2303_04137"></span></td><td>노이즈를 걷어 낸 묶음</td><td>반복 계산, 언어 지식 없음</td></tr>
+<tr><td>RT-2<span class="cite" data-cite="a2307_15818"></span>, OpenVLA<span class="cite" data-cite="a2406_09246"></span></td><td>256칸 정수 토큰</td><td>느리고 한 걸음씩</td></tr>
+<tr><td>Octo<span class="cite" data-cite="a2405_12213"></span></td><td>작은 모델과 diffusion 머리</td><td>언어 지시에 약함</td></tr>
+<tr><td>π0<span class="cite" data-cite="a2410_24164"></span></td><td>flow matching과 action expert</td><td>데이터 배합과 신뢰성</td></tr>
+<tr><td>FAST<span class="cite" data-cite="a2501_09747"></span></td><td>DCT와 BPE로 압축한 토큰</td><td>추론이 느림</td></tr>
+<tr><td>OFT<span class="cite" data-cite="a2502_19645"></span></td><td>빈자리를 한 번에 회귀</td><td>갈래가 많은 시범</td></tr>
+</table>
+
+<p>비교적 분명해진 것은 두 가지다. 행동은 하나씩보다 묶음으로 내는 편이 좋았고, 이 결론은 ACT, π0, OFT에서 되풀이해 나왔다. 웹으로 미리 학습한 큰 모델은 처음 보는 물건과 지시에 도움이 되었다. 반면 토큰, flow, 회귀 가운데 무엇이 나은지는 갈렸다. 데이터가 얼마나 여러 갈래인지, 학습 시간과 추론 시간 중 무엇이 급한지에 따라 답이 달랐다.</p>
+
+<p>숫자를 읽을 때 주의할 점도 있다. 실제 로봇 시험은 사람이 매번 물건을 제자리에 놓아야 해서 횟수가 적다. ACT는 과제마다 25번, Octo의 방식 비교는 40번이었다. 25번 가운데 한 번만 달라져도 성공률은 4%포인트 움직인다. 로봇, 물건, 채점 기준도 논문마다 다르므로 서로 다른 논문의 성공률을 나란히 놓고 비교할 수는 없다.</p>
+
+<p>남은 문제는 행동의 표기법 바깥에 있다. 여기 나온 시험은 대부분 연구실의 작업대나 시범을 모은 곳과 비슷한 환경에서 이루어졌다. 처음 가는 집에서도 움직이려면 어떤 데이터가 더 필요할까? 그 이야기는 <a href="../vla-after-pi0/index.html">다음 글</a>에서 이어진다. 로봇에 올릴 만큼 모델을 줄이는 문제는 <a href="../small-vla/index.html">작은 VLA</a>에서 따로 다룬다.</p>
+
+</d-article>
+
+<d-appendix>
+    <h3>Footnotes</h3>
+    <ol id="footnote-list"></ol>
+
+    <h3>References</h3>
+    <ol id="reference-list"></ol>
+
+    <h3>원 논문 캡처에 대하여</h3>
+    <p>이 글의 논문 그림과 표는 모두 원 논문 PDF를 내려받아 캡션까지 포함해 직접 잘라낸 것이고, 내용은 수정하지 않았다. 사용한 PDF는 Zhao et al.(arXiv:2304.13705), Chi et al.(arXiv:2303.04137), Brohan et al.(arXiv:2307.15818), Open X-Embodiment Collaboration et al.(arXiv:2310.08864), Octo Model Team et al.(arXiv:2405.12213), Black et al.(arXiv:2410.24164), Pertsch et al.(arXiv:2501.09747), Kim et al.(arXiv:2502.19645)이다.</p>
+
+    <h3>Citation Information</h3>
+    <pre class="citation-block">@article{kim2026vlart2topi0,
+  title  = {RT-2에서 π0까지: 로봇의 행동을 무엇으로 표현할 것인가},
+  author = {Kim, Taeyeong},
+  year   = {2026},
+  note   = {personal_study, VLA Part 1}
+}</pre>
+</d-appendix>
+
+<script src="refs.js?v=1"></script>
+<script src="../../assets/thread.js?v=3"></script>
+<script src="../../assets/viz.js?v=1"></script>
+<script src="figures.js?v=1"></script>
+</body>
+</html>

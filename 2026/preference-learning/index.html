@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SFT에서 DPO까지: 사람의 선호를 가르치는 법</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/viz.css?v=1">
+</head>
+<body>
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>SFT에서 DPO까지:<br>사람의 선호를 가르치는 법</h1>
+    <div class="hero">
+        <div id="hero-viz" class="viz-root"></div>
+        <div class="hero-hint">고른 답은 위로, 버린 답은 아래로 민다. 가운데 줄은 원래 모델에서 너무 멀어지지 않게 붙잡는 힘이다.</div>
+    </div>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Taeyeong Kim</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Affiliations</h3>
+            <div>Independent Study</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 24, 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Timeline</h3>
+            <div>December 2022 –<br>November 2024</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px; white-space: nowrap;">LLM · Part 10;</span>
+                <span style="margin-right: 10px; white-space: nowrap;">논문 그림은 모두 원 논문 PDF에서 직접 캡처</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#part1">Part 1: 지시 데이터는 어디서 오는가</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#self-instruct">Self-Instruct: 모델이 문제를 낸다</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#lima">LIMA: 1,000개면 된다는 주장</a></div>
+        <div><a href="#part2">Part 2: 두 답을 비교해서 배우기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#dpo">DPO: 보상 모델을 없애다</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#ipo">IPO: 멈출 곳을 정해 준다</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#kto">KTO: 짝이 없어도 된다</a></div>
+        <div><a href="#part3">Part 3: 기준 모델을 떼어 내다</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#orpo">ORPO: SFT와 선호 학습을 한 번에</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#simpo">SimPO: 길이로 나누고 간격을 둔다</a></div>
+        <div><a href="#part4">Part 4: 사람 대신 AI가 고른다</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#rlaif">RLAIF와 Zephyr: 채점을 큰 모델에 맡기기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#self-reward">Self-Rewarding: 스스로 채점하며 자라기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#rewardbench">RewardBench: 채점자를 채점하기</a></div>
+        <div><a href="#part5">Part 5: 전체 조리법을 공개한 Tulu 3</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#tulu">SFT, DPO, 그리고 검산</a></div>
+        <div><a href="#conclusion">정리</a></div>
+    </nav>
+</d-contents>
+
+<p>인터넷 글로 사전학습만 마친 모델에게 "한국의 수도는?"이라고 물으면, 답 대신 "일본의 수도는? 중국의 수도는?" 하고 문제를 이어 쓰기도 한다. 모델은 글을 이어 쓰는 법만 배웠기 때문이다. 질문에는 답해야 한다는 것, 그리고 여러 답 중 사람이 더 좋아하는 답이 있다는 것은 따로 가르쳐야 한다.</p>
+
+<p>이 과정이 사후학습(post-training)이다. 처음에는 사람이 답을 쓰고, 사람이 답을 비교하고, 강화학습으로 모델을 고쳤다. 비싸고 다루기 어려웠다. 2022년 말부터 연구자들은 이 과정을 한 조각씩 더 싼 것으로 바꿨다. 이 글은 무엇을 바꿨고, 바꾼 자리에서 어떤 문제가 새로 생겼는지를 따라간다.</p>
+
+<div class="callout">
+<ul>
+<li>지시를 따르는 법은 비교적 적은 예시로도 배운다. 예시는 모델이 만들 수도 있지만, 양보다 질과 다양성이 중요했다.</li>
+<li>DPO는 보상 모델과 강화학습을 손실 함수 하나로 바꿨다. IPO, KTO, ORPO, SimPO는 각각 그 손실의 항 하나를 고친 것이다.</li>
+<li>채점은 AI에게 맡길 수 있게 되었다. 대신 채점자의 치우침과 한계가 모델에 그대로 옮겨 온다.</li>
+</ul>
+</div>
+
+<h2 id="part1"><a href="#part1">Part 1: 지시 데이터는 어디서 오는가</a></h2>
+
+<h3 id="self-instruct"><a href="#self-instruct">Self-Instruct: 모델이 문제를 낸다</a></h3>
+
+<p>첫 단계는 지시와 좋은 답의 짝을 보여 주고 따라 쓰게 하는 것이다. 이것을 SFT(supervised fine-tuning)라고 한다. 문제는 짝을 누가 쓰느냐이다. Self-Instruct는 모델에게 시켰다<span class="cite" data-cite="a2212_10560"></span>. 저자들이 직접 쓴 과제는 175개뿐이다. 여기서 몇 개를 골라 GPT-3에게 보여 주고 "이런 과제를 더 만들어 보라"고 한다. 나온 과제 중 기존 것과 너무 비슷하거나 형식이 깨진 것은 버리고, 나머지를 다시 과제 모음에 넣는다. 이렇게 반복하면 모음이 눈덩이처럼 불어난다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2212.10560-fig2.png" width="1393" height="802" loading="lazy" alt="Wang et al. Figure 2"></div>
+    <figcaption><span class="fignum"></span>과제 모음에서 몇 개를 뽑아 새 과제를 만들고, 답을 붙이고, 걸러서 다시 모음에 넣는다. 분류 과제는 답을 먼저 정하고 문제를 나중에 쓴다. 문제를 먼저 쓰면 한쪽 답으로 쏠리기 때문이다.
+        <span class="src">원 논문 Figure 2 캡처 — Wang et al., 2022, <i>Self-Instruct: Aligning Language Models with Self-Generated Instructions</i>, p.2</span></figcaption>
+</figure>
+
+<p>이렇게 지시 52,445개를 얻었다. 품질은 고르지 않았다. 200개를 뽑아 검사하니 과제로서 말이 되는 것은 92%였지만 답까지 맞은 것은 58%였다. 그래도 이 데이터로 GPT-3를 다시 학습하자 처음 보는 과제(SuperNI)의 점수가 33.1%포인트 올랐고, 사람이 쓴 데이터와 사용자 기록으로 학습한 InstructGPT<sub>001</sub>에 거의 닿았다. 저자들은 양을 늘리는 효과가 지시 16,000개 뒤로는 거의 멈춘다는 것도 확인했다. 같은 지시에 더 좋은 모델로 답만 새로 붙이자 점수가 다시 올랐다. 남은 병목은 질이었다.</p>
+
+<h3 id="lima"><a href="#lima">LIMA: 1,000개면 된다는 주장</a></h3>
+
+<p>그렇다면 질만 아주 좋으면 몇 개가 필요할까? LIMA는 극단까지 줄여 보았다<span class="cite" data-cite="a2305_11206"></span>. 고른 예시 1,000개로 LLaMA 65B를 SFT하고, 강화학습은 하지 않았다. 사람에게 300개 질문의 답을 비교하게 하니 LIMA의 답이 GPT-4와 같거나 낫다고 평가된 경우가 43%였다. 뒤집어 말하면 GPT-4가 이긴 경우가 57%다. 비슷한 방식으로 52,000개를 학습한 Alpaca 65B보다는 좋은 평가를 받았다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2305.11206-fig5-6.png" width="1227" height="654" loading="lazy" alt="Zhou et al. Figure 5, 6"></div>
+    <figcaption><span class="fignum"></span>왼쪽은 LLaMA 7B로 데이터의 질과 양을 바꿔 본 실험이다. 걸러낸 Stack Exchange가 거르지 않은 것보다 좋고, 2,000개를 32,000개로 늘려도 점수는 거의 그대로다.
+        <span class="src">원 논문 Figure 5, 6 캡처 — Zhou et al., 2023, <i>LIMA: Less Is More for Alignment</i>, p.8</span></figcaption>
+</figure>
+
+<p>저자들은 여기서 가설을 세웠다. 지식과 능력은 거의 모두 사전학습에서 생기고, 정렬은 어떤 형식과 말투로 꺼낼지를 가르칠 뿐이라는 것이다. 다만 이것은 일상 질문에 대한 사람의 선호로 확인한 이야기다. 뒤에서 볼 Tulu 3는 수학과 코딩까지 노리면서 90만 개가 넘는 프롬프트를 썼다. 데이터를 쌓는 문제는 <a href="../pretraining-data/index.html">사전학습 데이터 글</a>에서 따로 다룬다.</p>
+
+<hr>
+
+<h2 id="part2"><a href="#part2">Part 2: 두 답을 비교해서 배우기</a></h2>
+
+<h3 id="dpo"><a href="#dpo">DPO: 보상 모델을 없애다</a></h3>
+
+<p>SFT는 좋은 답만 보여 준다. 무엇이 나쁜 답인지는 알려 주지 않는다. RLHF는 사람이 두 답 중 하나를 고른 기록으로 보상 모델을 만들고, 그 점수가 오르도록 PPO로 언어 모델을 고친다. DPO는 이 두 단계를 손실 함수 하나로 합쳤다<span class="cite" data-cite="a2305_18290"></span>. 유도 과정은 <a href="../deepseek-v4-post-training/index.html#dpo">DeepSeek-V4 사후학습 글</a>에 있으니 결과만 보자.</p>
+
+<p>고른 답을 \(y_w\), 버린 답을 \(y_l\)이라 하자. 학습 전의 모델을 복사해 고정한 것이 기준 모델 \(\pi_{\text{ref}}\)이다. DPO가 보는 값은 하나다. 기준 모델에 비해 고른 답의 확률이 버린 답보다 얼마나 더 올랐는가? 이 값을 마진 \(m\)이라 부르자.</p>
+
+\[ m = \log\frac{\pi_\theta(y_w|x)}{\pi_{\text{ref}}(y_w|x)} - \log\frac{\pi_\theta(y_l|x)}{\pi_{\text{ref}}(y_l|x)}, \qquad L_{\text{DPO}} = -\log\sigma(\beta m) \]
+
+<p>마진이 커질수록 손실이 줄고, 미는 힘도 약해진다. \(\beta\)는 그 힘이 얼마나 빨리 약해지는지 정한다. 저자들의 요약 실험에서 DPO는 GPT-4 채점으로 약 61%의 승률을 얻었고, PPO는 가장 좋은 설정에서 57%였다. 보상 모델도, 학습 중에 답을 새로 뽑는 일도 필요 없으니 빠르게 퍼졌다. 그리고 쓰는 사람이 늘면서 약점도 드러났다.</p>
+
+<h3 id="ipo"><a href="#ipo">IPO: 멈출 곳을 정해 준다</a></h3>
+
+<p>첫 번째 약점은 힘이 0이 되지 않는다는 것이다. 두 답을 비교한 기록이 딱 하나 있다고 하자. 데이터만 보면 \(y_w\)가 100% 이긴다. 이 말을 그대로 믿으면 마진은 무한히 커져야 한다. IPO의 저자들은 이때 DPO의 최적해가 \(\beta\)와 상관없이 버린 답의 확률을 0으로 만든다는 것을 보였다<span class="cite" data-cite="a2310_12036"></span>. 기준 모델 근처에 머물게 하려던 장치가 풀리는 것이다. 실제로는 진짜 선호가 80%여도 비교 횟수가 적으면 우연히 전부 이긴 것으로 기록되기 쉽다. RLHF에도 같은 약점이 있지만, 저자들은 보상 모델이 완벽히 학습되지 않는 덕분에 무한대의 보상을 피한다고 설명한다. 보상 모델을 없애면서 이 완충 장치도 함께 사라졌다.</p>
+
+<p>IPO는 \(-\log\sigma\)를 제곱 오차로 바꿨다.</p>
+
+\[ L_{\text{IPO}} = \left(m - \frac{1}{2\tau}\right)^2 \]
+
+<p>이제 마진에는 도착점 \(1/(2\tau)\)가 있다. 못 미치면 밀고, 지나치면 거꾸로 당긴다. \(\tau\)가 크면 도착점이 가까워 기준 모델 곁에 머문다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2310.12036-fig1.png" width="733" height="794" loading="lazy" alt="Azar et al. Figure 1"></div>
+    <figcaption><span class="fignum"></span>행동이 세 개뿐인 작은 실험이다. 오른쪽 IPO는 \(\tau\)에 따라 서로 다른 확률에 멈춘다. 왼쪽 DPO는 \(\tau\)를 바꿔도 한 행동으로 쏠린다. 이 논문의 \(\tau\)는 위 식의 \(\beta\) 자리에 있다.
+        <span class="src">원 논문 Figure 1 캡처 — Azar et al., 2023, <i>A General Theoretical Paradigm to Understand Learning from Human Preferences</i>, p.8</span></figcaption>
+</figure>
+
+<p>이 증거는 답이 세 개뿐인 장난감 문제에서 나왔고, 저자들도 언어 모델 실험은 다음 과제로 남겼다. 나중에 SimPO의 저자들이 7B 모델로 여러 방법을 같은 조건에서 비교했을 때 IPO는 DPO를 넘지 못한 경우가 있었다. 이론의 약점을 고친 것과 실제 점수가 오르는 것은 다른 일이다.</p>
+
+<figure class="figure l-page" id="fig-loss-viz">
+    <div class="viz-head"><span class="pill">Interactive</span> 마진에 따른 손실과 미는 힘</div>
+    <div id="loss-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>세 논문의 식을 그대로 계산했다. 비교하기 쉽게 마진 0에서의 값을 1로 맞췄다. 오른쪽 그래프가 0보다 크면 마진을 더 벌리고, 0보다 작으면 도로 좁힌다. DPO와 IPO의 마진은 기준 모델과 비교한 로그 확률의 차이이고, SimPO의 마진은 토큰당 평균 로그 확률의 차이라 눈금의 뜻이 다르다. 모양만 비교하자.</figcaption>
+</figure>
+
+<h3 id="kto"><a href="#kto">KTO: 짝이 없어도 된다</a></h3>
+
+<p>두 번째 약점은 데이터다. 실제 서비스에 쌓이는 기록은 비교가 아니라 '좋아요'와 '싫어요'다. 같은 질문에 답이 두 개 있는 경우는 드물다. KTO는 답 하나와 좋음 또는 나쁨이라는 표시만으로 학습한다<span class="cite" data-cite="a2402_01306"></span>.</p>
+
+<p>비교할 상대가 없으니 기준점이 필요하다. KTO는 기준 모델에서 평균적으로 얼마나 멀어졌는지(KL divergence)를 기준점 \(z_0\)로 쓴다. 좋은 답은 \(\log\frac{\pi_\theta}{\pi_{\text{ref}}}\)가 \(z_0\)보다 높아지게, 나쁜 답은 낮아지게 민다. 두 힘의 크기는 따로 정할 수 있다. 저자들은 이 모양을 이득과 손실을 기준점에서 따지고 손실에 더 민감한 사람의 판단 이론(prospect theory)에서 가져왔다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/2402.01306-table3.png" width="739" height="386" loading="lazy" alt="Ethayarajh et al. Table 3"></div>
+    <figcaption><span class="fignum"></span>Mistral 7B를 OpenAssistant로 학습한 결과다. 숫자는 GPT-4가 채점한 승률이다. 질문마다 답을 하나만 남겨 데이터를 72% 줄여도 정렬 전보다 크게 높다.
+        <span class="src">원 논문 Table 3 캡처 — Ethayarajh et al., 2024, <i>KTO: Model Alignment as Prospect Theoretic Optimization</i>, p.9</span></figcaption>
+</figure>
+
+<p>표에서 KTO는 0.652, DPO는 0.600이다. 답을 하나만 남긴 KTO도 0.631이지만, 오차 범위가 겹치므로 DPO보다 낫다고 단정할 수는 없다. 저자들은 한계도 적었다. KTO는 지금 모델이 보기에 너무 어렵거나 너무 쉬운 예시를 거의 무시한다. 잘못 붙은 표시에는 강해지지만, 꼭 배워야 할 어려운 예시까지 지나칠 수 있다.</p>
+
+<p>짝을 버린 것이 과제에 따라 크게 유리하기도 했다. 같은 Zephyr용 SFT 모델을 UltraFeedback으로 학습했을 때, 수학 문제 GSM8K의 점수는 DPO가 40.0, KTO가 53.5였다. 저자들은 비교 기록을 쪼개 좋음과 나쁨 표시로 바꿔 썼을 뿐, 새 데이터를 더하지 않았다.</p>
+
+<hr>
+
+<h2 id="part3"><a href="#part3">Part 3: 기준 모델을 떼어 내다</a></h2>
+
+<h3 id="orpo"><a href="#orpo">ORPO: SFT와 선호 학습을 한 번에</a></h3>
+
+<p>DPO를 쓰려면 먼저 SFT를 하고, 그 모델을 복사해 기준으로 삼아야 한다. 학습 내내 모델 두 개가 돌아간다. ORPO는 이 순서를 의심했다<span class="cite" data-cite="a2403_07691"></span>. 저자들이 고른 답만으로 SFT를 해 보니 버린 답의 확률도 함께 올라갔다. 두 답은 주제도 말투도 비슷하기 때문이다. 그래서 SFT를 하면서 동시에 버린 답을 누르면 된다고 보았다.</p>
+
+\[ L_{\text{ORPO}} = L_{\text{SFT}}(y_w) - \lambda \log\sigma\!\left(\log\frac{\text{odds}(y_w)}{\text{odds}(y_l)}\right), \qquad \text{odds}(y) = \frac{P(y|x)}{1-P(y|x)} \]
+
+<p>odds는 어떤 일이 일어날 확률을 일어나지 않을 확률로 나눈 값이다. 여기서 \(P\)는 토큰 확률의 평균(기하평균)이다. 기준 모델이 사라진 자리는 SFT 손실이 채운다. 좋은 답을 직접 따라 쓰게 하는 힘이 모델이 엉뚱한 곳으로 가지 않게 잡아 준다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2403.07691-fig2.png" width="1393" height="571" loading="lazy" alt="Hong et al. Figure 2"></div>
+    <figcaption><span class="fignum"></span>RLHF는 세 단계에 모델 여러 개, DPO는 두 단계에 기준 모델 하나가 필요하다. ORPO는 사전학습 모델에서 한 단계로 끝난다.
+        <span class="src">원 논문 Figure 2 캡처 — Hong et al., 2024, <i>ORPO: Monolithic Preference Optimization without Reference Model</i>, p.2</span></figcaption>
+</figure>
+
+<p>Mistral 7B로 만든 ORPO 모델은 AlpacaEval 2.0에서 12.20%를 얻어, SFT와 DPO를 거친 Zephyr의 10.99%보다 조금 높았다. 다만 작은 모델에서는 달랐다. OPT-125M에서는 DPO와 붙은 비교에서 41.7%만 이겼고, OPT-1.3B에서는 70.9%를 이겼다.</p>
+
+<h3 id="simpo"><a href="#simpo">SimPO: 길이로 나누고 간격을 둔다</a></h3>
+
+<p>SimPO는 SFT를 따로 두되 기준 모델만 없앴다<span class="cite" data-cite="a2405_14734"></span>. 출발점은 배울 때와 쓸 때의 불일치다. DPO는 기준 모델에 대한 비율을 키우지만, 실제로 답을 만들 때 기준 모델은 없다. 저자들이 DPO 모델을 살펴보니, 학습 데이터 가운데 모델이 고른 답에 더 높은 평균 확률을 준 경우가 절반 정도뿐이었다. 그래서 SimPO는 토큰당 평균 로그 확률을 바로 점수로 쓴다.</p>
+
+\[ L_{\text{SimPO}} = -\log\sigma\!\left(\frac{\beta}{|y_w|}\log\pi_\theta(y_w|x) - \frac{\beta}{|y_l|}\log\pi_\theta(y_l|x) - \gamma\right) \]
+
+<p>바뀐 항은 둘이다. 첫째는 길이 \(|y|\)로 나누는 것이다. 로그 확률은 음수라서 토큰이 많을수록 합이 낮아진다. 고른 답이 길면 합은 버린 답보다 낮게 나오고, 손실은 이것을 만회하려고 긴 답의 확률을 억지로 끌어올린다. 그 결과 모델이 말이 많아진다.</p>
+
+<figure class="figure l-page" id="fig-length-viz">
+    <div class="viz-head"><span class="pill">Interactive</span> 합으로 볼 때와 평균으로 볼 때</div>
+    <div id="length-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>개념을 보이기 위한 예시 계산이다. 버린 답은 100토큰에 토큰당 평균 로그 확률이 −1.0이고, 고른 답은 토큰마다 더 자연스러워 −0.8이다. 고른 답의 길이만 바꿔 보자. 합으로 보면 길어지는 순간 순위가 뒤집힌다. 기준 모델 없이 합을 쓰는 경우이고, DPO의 비율은 이 문제를 일부 줄여 준다.</figcaption>
+</figure>
+
+<p>둘째는 간격 \(\gamma\)다. 고른 답이 이기기만 해서는 안 되고 \(\gamma\)만큼 앞서야 한다. \(\gamma\)를 키우면 데이터의 선호를 맞히는 비율은 계속 오르지만, 답의 질은 오르다가 떨어진다. 둘 중 더 중요한 것은 길이였다. Mistral 7B에서 AlpacaEval 2의 승률은 SimPO가 21.5%인데, 길이로 나누지 않으면 11.9%로 떨어져 DPO의 15.1%보다 낮아진다. 간격만 없애면 16.8%다. 저자들은 점수와 답 길이가 얼마나 함께 움직이는지도 쟀다. 상관이 가장 강하면 1인데, 길이로 나누지 않은 SimPO는 0.82, DPO는 0.59, SimPO는 0.34였다. DPO도 길이의 영향에서 벗어나지 못했다는 뜻이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/2405.14734-table3-right.png" width="762" height="690" loading="lazy" alt="Meng et al. Table 3"></div>
+    <figcaption><span class="fignum"></span>지금까지 나온 손실이 한 표에 있다. 어떤 방법은 짝이 필요 없고, 어떤 방법은 \(\pi_{\text{ref}}\)가 없다. 식을 비교하면 저마다 바꾼 자리가 보인다.
+        <span class="src">원 논문 Table 3 캡처 — Meng et al., 2024, <i>SimPO: Simple Preference Optimization with a Reference-Free Reward</i>, p.5</span></figcaption>
+</figure>
+
+<p>공짜는 아니다. SimPO에는 원래 모델에 붙잡아 두는 항이 없다. 저자들은 작은 학습률 같은 설정이 이 일을 대신한다고 보면서도, 보상만 좇다 모델이 망가질 이론적 가능성을 인정했다. 또 여러 변형을 같은 조건에서 비교한 뒤, 많은 변형이 평범한 DPO보다 낫지 않았다고 적었다.</p>
+
+<hr>
+
+<h2 id="part4"><a href="#part4">Part 4: 사람 대신 AI가 고른다</a></h2>
+
+<h3 id="rlaif"><a href="#rlaif">RLAIF와 Zephyr: 채점을 큰 모델에 맡기기</a></h3>
+
+<p>손실이 간단해지자 남은 비용은 사람의 비교 기록이었다. Google의 RLAIF 연구는 그 자리에 언어 모델을 넣었다<span class="cite" data-cite="a2309_00267"></span>. 두 답을 보여 주고 어느 쪽이 나은지 묻되, 1과 2라는 토큰의 확률을 읽어 0.6 대 0.4처럼 부드러운 표시를 얻는다. 모델은 먼저 나온 답을 편드는 버릇이 있어서, 순서를 바꿔 두 번 묻고 평균했다. 저자들은 이렇게 표시를 만드는 비용이 사람에게 맡길 때의 10분의 1보다 적다고 추정했다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2309.00267-table1.png" width="1490" height="457" loading="lazy" alt="Lee et al. Table 1"></div>
+    <figcaption><span class="fignum"></span>사람이 평가한 승률이다. 요약과 도움말 대화에서 RLAIF와 RLHF는 통계적으로 구별되지 않았고, 무해한 답의 비율은 RLAIF가 더 높았다.
+        <span class="src">원 논문 Table 1 캡처 — Lee et al., 2023, <i>RLAIF vs. RLHF: Scaling Reinforcement Learning from Human Feedback with AI Feedback</i>, p.6</span></figcaption>
+</figure>
+
+<p>비슷한 시기의 Zephyr는 같은 생각을 DPO와 묶었다<span class="cite" data-cite="a2310_16944"></span>. 질문마다 여러 모델의 답을 GPT-4가 채점해 둔 UltraFeedback에서 최고점 답과 나머지 중 하나를 짝지어 Mistral 7B를 학습했다. MT-Bench 7.34점으로 열 배 큰 Llama2-Chat-70B를 넘었다. SFT를 건너뛰고 DPO만 하면 4.76점에 그쳤으니, 앞 단계도 필요했다. 저자들은 GPT-4로 채점하면 GPT-4를 닮은 모델이 유리하다는 점을 한계로 적었다. 가르친 선생이 시험도 채점하는 셈이다.</p>
+
+<h3 id="self-reward"><a href="#self-reward">Self-Rewarding: 스스로 채점하며 자라기</a></h3>
+
+<p>채점자를 고정해 두면 모델은 그 채점자의 수준을 넘기 어렵다. Self-Rewarding은 채점자와 학생을 같은 모델로 두었다<span class="cite" data-cite="a2401_10020"></span>. Llama 2 70B가 질문을 만들고, 답 4개를 쓰고, 스스로 5점 만점으로 채점한다. 최고점과 최저점을 짝지어 DPO를 하고, 나아진 모델로 다시 시작한다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2401.10020-fig1.png" width="1229" height="552" loading="lazy" alt="Yuan et al. Figure 1"></div>
+    <figcaption><span class="fignum"></span>한 바퀴 돌 때마다 답하는 능력과 채점하는 능력이 같은 가중치 안에서 함께 바뀐다.
+        <span class="src">원 논문 Figure 1 캡처 — Yuan et al., 2024, <i>Self-Rewarding Language Models</i>, p.2</span></figcaption>
+</figure>
+
+<p>세 바퀴 동안 AlpacaEval 2.0 승률은 9.94%, 15.38%, 20.44%로 올랐다. 사람의 선호를 맞히는 비율도 SFT 뒤의 65.1%에서 81.7%로 올랐다. 그러나 수학과 논리 추론은 좋아지지 않았다. 저자들은 이 방식이 이미 있는 지식을 잘 꺼내게 한다고 해석했고, 세 바퀴 뒤에도 계속될지는 확인하지 않았다.</p>
+
+<h3 id="rewardbench"><a href="#rewardbench">RewardBench: 채점자를 채점하기</a></h3>
+
+<p>채점자가 이렇게 중요하다면 채점자는 누가 확인할까? RewardBench는 좋은 답과 나쁜 답의 짝을 모아 보상 모델이 좋은 쪽에 높은 점수를 주는지 센다<span class="cite" data-cite="a2403_13787"></span>. 아무렇게나 찍으면 50%다. 이런 시험이 필요했던 까닭은 보상 모델이 학습의 중심에 있으면서도 공개되거나 따로 평가되는 일이 드물었기 때문이다. 논문 당시 1위 모델은 평범한 대화에서 96.9%였지만, 겉모습은 그럴듯하고 내용이 틀린 답을 섞은 어려운 대화에서는 76.8%였다. 상위권에도 이 항목이 찍기 수준인 모델이 있었다. 보상 모델은 말투에 잘 속는다는 뜻이다. 다만 이 점수가 높은 보상 모델로 학습하면 실제로 더 좋은 모델이 나오는지는 저자들도 다음 과제로 남겼다.</p>
+
+<hr>
+
+<h2 id="part5"><a href="#part5">Part 5: 전체 조리법을 공개한 Tulu 3</a></h2>
+
+<h3 id="tulu"><a href="#tulu">SFT, DPO, 그리고 검산</a></h3>
+
+<p>지금까지의 조각을 실제 모델에 어떻게 조합할까? 성능이 좋은 회사들은 대개 데이터와 설정을 공개하지 않는다. AI2의 Tulu 3는 데이터, 코드, 평가까지 모두 공개했다<span class="cite" data-cite="a2411_15124"></span>. 순서는 세 단계다. 약 94만 개 프롬프트로 SFT를 하고, 약 35만 개 비교로 선호 학습을 하고, 마지막에 검산할 수 있는 문제로 강화학습을 한다.</p>
+
+<p>선호 학습에는 길이로 나눈 DPO를 골랐다. 기준 모델은 DPO처럼 남기고 길이 나누기는 SimPO에서 가져온 것이다. 저자들의 초기 비교에서는 이 방법만 출발 모델보다 전체 점수가 올랐고, 평범한 DPO와 SimPO는 그러지 못했다. 앞의 논문들과 순위가 다르다. 어떤 손실이 최고인지는 데이터와 출발 모델에 따라 바뀐다.</p>
+
+<p>마지막 단계가 새롭다. 수학 문제의 답이 맞거나 "세 문단으로 써라" 같은 조건을 지켰으면 10점, 아니면 0점을 준다. 저자들은 이것을 RLVR(reinforcement learning with verifiable rewards)이라고 불렀다. 보상 모델 대신 검산기를 쓰므로 말투로 속이기 어렵다. 저자들은 검산 점수에 보상 모델의 점수를 더해 보기도 했는데, GSM8K에서는 검산 점수만 쓴 쪽이 나았다. 그렇다고 검산이 완벽한 것은 아니다. 원래 모델에서 멀어지도록 풀어 주면 조건은 지키지만 답이 이상해지는 경우가 나왔다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2411.15124-table6.png" width="1452" height="813" loading="lazy" alt="Lambert et al. Table 6"></div>
+    <figcaption><span class="fignum"></span>8B 모델이 단계마다 얻고 잃은 것이다. 대화 평가(AlpacaEval 2)는 DPO에서 크게 뛰고, GSM8K와 IFEval은 두 단계 모두에서 오른다.
+        <span class="src">원 논문 Table 6 캡처 — Lambert et al., 2024, <i>Tulu 3: Pushing Frontiers in Open Language Model Post-Training</i>, p.10</span></figcaption>
+</figure>
+
+<p>표에는 내려간 숫자도 있다. 안전 점수는 93.1에서 87.2, 85.5로 떨어졌고, 코딩(HumanEval)도 86.2에서 83.9로 내려갔다. 선호를 가르치는 일은 모든 능력을 함께 올려 주지 않는다. 단계마다 무엇을 잃는지 재야 한다.</p>
+
+<hr>
+
+<h2 id="conclusion"><a href="#conclusion">정리</a></h2>
+
+<table>
+<tr><th>논문</th><th>바꾼 것</th></tr>
+<tr><td>Self-Instruct, LIMA</td><td>지시 데이터를 모델이 만들거나, 적게 골라 쓴다</td></tr>
+<tr><td>DPO</td><td>보상 모델과 PPO를 손실 하나로</td></tr>
+<tr><td>IPO</td><td>\(-\log\sigma\)를 제곱으로: 멈출 곳이 생긴다</td></tr>
+<tr><td>KTO</td><td>짝 대신 좋음/나쁨 표시와 기준점</td></tr>
+<tr><td>ORPO</td><td>기준 모델 대신 SFT 손실</td></tr>
+<tr><td>SimPO</td><td>기준 모델 대신 길이 평균과 간격 \(\gamma\)</td></tr>
+<tr><td>RLAIF, Zephyr, Self-Rewarding</td><td>사람 대신 AI가, 끝내는 자기 자신이 채점</td></tr>
+<tr><td>RewardBench</td><td>보상 모델을 재는 공통 시험</td></tr>
+<tr><td>Tulu 3</td><td>공개된 전체 순서와 검산 보상</td></tr>
+</table>
+
+<p>비교적 분명해진 것이 있다. 선호 학습은 강화학습 없이도 된다. 답의 길이는 거의 모든 방법에서 숨은 변수이므로, 승률이 올랐다는 결과를 보면 답이 길어지기만 한 것은 아닌지 먼저 물어야 한다. 그리고 이 분야의 점수 대부분은 GPT-4 같은 모델이 매겼다. 채점자가 좋아하는 것과 사람이 좋아하는 것은 겹치지만 같지 않다.</p>
+
+<p>아직 열린 것은 능력이다. Self-Rewarding에서 수학이 늘지 않았고, Tulu 3는 수학을 위해 검산 보상을 따로 붙였다. 말투를 넘어 문제를 푸는 힘을 키우려면 '어느 답이 더 좋은가'보다 '답이 맞았는가'를 물어야 했다. 그 이야기는 <a href="../reasoning-rl/index.html">추론을 가르치는 RL 글</a>에서 이어진다.</p>
+
+</d-article>
+
+<d-appendix>
+    <h3>Footnotes</h3>
+    <ol id="footnote-list"></ol>
+
+    <h3>References</h3>
+    <ol id="reference-list"></ol>
+
+    <h3>원 논문 캡처에 대하여</h3>
+    <p>이 글의 논문 그림과 표는 모두 원 논문 PDF를 내려받아 캡션까지 포함해 직접 잘라낸 것이고, 내용은 수정하지 않았다. 사용한 PDF는 Wang et al.(arXiv:2212.10560), Zhou et al.(arXiv:2305.11206), Azar et al.(arXiv:2310.12036), Ethayarajh et al.(arXiv:2402.01306), Hong et al.(arXiv:2403.07691), Meng et al.(arXiv:2405.14734), Lee et al.(arXiv:2309.00267), Yuan et al.(arXiv:2401.10020), Lambert et al.(arXiv:2411.15124)이다.</p>
+
+    <h3>Citation Information</h3>
+    <pre class="citation-block">@article{kim2026preferencelearning,
+  title  = {SFT에서 DPO까지: 사람의 선호를 가르치는 법},
+  author = {Kim, Taeyeong},
+  year   = {2026},
+  note   = {personal_study, LLM Part 10}
+}</pre>
+</d-appendix>
+
+<script src="refs.js?v=1"></script>
+<script src="../../assets/thread.js?v=3"></script>
+<script src="../../assets/viz.js?v=1"></script>
+<script src="figures.js?v=1"></script>
+</body>
+</html>

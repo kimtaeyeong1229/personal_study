@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글자 없이 생각하기: Pause Token에서 Coconut, HRM, TRM까지</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/viz.css?v=1">
+</head>
+<body>
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/looped-transformer/index.html">Looped Transformer</a>
+</div>
+
+<d-title>
+    <h1>글자 없이 생각하기:<br>Pause Token에서 Coconut, HRM, TRM까지</h1>
+    <div class="hero">
+        <div id="hero-viz" class="viz-root"></div>
+        <div class="hero-hint">위: 생각을 글자로 모두 적은 뒤 답한다. 아래: 글자 대신 벡터를 다시 입력으로 넣어 몇 번 돌린 뒤 답한다.</div>
+    </div>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Taeyeong Kim</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Affiliations</h3>
+            <div>Independent Study</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 24, 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Timeline</h3>
+            <div>October 2023 –<br>September 2026</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px; white-space: nowrap;">Looped Transformer · Part 2;</span>
+                <span style="margin-right: 10px; white-space: nowrap;">논문 그림은 모두 원 논문 PDF에서 직접 캡처</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#part1">Part 1: 답하기 전에 시간을 준다</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#pause">Pause token: 아무 뜻 없는 토큰의 효과</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#quiet">Quiet-STaR: 모든 단어 사이에서 혼자 생각하기</a></div>
+        <div><a href="#part2">Part 2: 글자를 거치지 않는 생각</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#coconut">Coconut: 마지막 벡터를 그대로 다시 넣는다</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#superposition">왜 도움이 되는가: 여러 갈래를 겹쳐 들고 가기</a></div>
+        <div><a href="#part3">Part 3: 퍼즐만 푸는 작은 모델, HRM과 TRM</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#hrm">HRM: 느린 상태와 빠른 상태</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#trm">TRM: 무엇을 덜어 냈나</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#questions">HRM의 설명은 얼마나 맞았나</a></div>
+        <div><a href="#part4">Part 4: 스스로 채점하며 고치기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#ebt">Energy-Based Transformer</a></div>
+        <div><a href="#conclusion">정리</a></div>
+    </nav>
+</d-contents>
+
+<p>“사과 3개를 사고 2개를 더 받았다. 몇 개인가?”라는 질문에 추론 모델은 “먼저 3개가 있고…”로 시작하는 글을 쓴 뒤 답한다. 이렇게 중간 과정을 글로 적는 방식을 chain-of-thought(CoT)라고 한다. CoT는 효과가 크지만 낭비도 있다. 적힌 토큰 가운데 상당수는 문장을 매끄럽게 잇는 말이고, 정작 어려운 판단은 몇 군데에 몰려 있다.</p>
+
+<p>그래서 다른 질문이 나왔다. 답하기 전에 계산은 더 하되, 그 과정을 글자로 적지 않으면 어떨까? 이것을 latent reasoning이라고 부른다. latent는 겉으로 드러나지 않는 모델 내부의 벡터를 가리킨다. 이 글은 언어 모델에서 시작해, 같은 이름으로 불리지만 성격이 다른 퍼즐 전용 소형 모델까지 따라간다.</p>
+
+<div class="callout">
+<ul>
+<li>답을 늦추는 토큰을 넣거나 숨은 벡터를 다시 입력하면 글로 적는 생각을 일부 줄일 수 있다. 다만 수학 문제에서는 아직 CoT보다 정확도가 낮았다.</li>
+<li>HRM과 TRM은 LLM이 아니다. 스도쿠, 미로, ARC-AGI를 과제마다 따로 학습하는 작은 풀이기다.</li>
+<li>HRM이 내세운 계층 구조는 뒤이은 연구들에서 꼭 필요하지 않은 것으로 나왔다. 성능을 좌우한 것은 반복 자체와 그 반복을 학습시키는 방법이었다.</li>
+</ul>
+</div>
+
+<h2 id="part1"><a href="#part1">Part 1: 답하기 전에 시간을 준다</a></h2>
+
+<h3 id="pause"><a href="#pause">Pause token: 아무 뜻 없는 토큰의 효과</a></h3>
+
+<p>Transformer는 토큰 하나를 읽을 때마다 층마다 벡터를 하나씩 만든다. 입력이 10토큰이면 답의 첫 토큰은 층마다 벡터 10개를 써서 계산된다. 문제가 어려워도 입력이 짧으면 쓸 수 있는 중간 계산이 적다는 뜻이다. 2023년 10월 Goyal 등은 이 수를 억지로 늘려 보았다<span class="cite" data-cite="a2310_02226"></span>. 입력 뒤에 <code>&lt;pause&gt;</code>라는 뜻 없는 토큰을 여러 개 붙이고, 마지막 pause를 지날 때까지 출력을 무시한다. 새로운 정보는 없지만 계산할 자리는 늘어난다.</p>
+
+<p>결과는 학습 방법에 달려 있었다. 10억 파라미터 모델을 사전학습과 미세조정 모두에서 pause와 함께 학습하면, 과제 9개 중 8개에서 표준 학습보다 좋았다. 지문에서 답을 찾는 SQuAD의 정답 일치율은 18%포인트 올랐다. 수학 문제 GSM8K는 7.5%에서 8.5%로 조금 올랐다. 반면 미세조정에서만 넣으면 이득이 작았고 GSM8K는 오히려 떨어졌다. 이미 학습된 모델에 마침표(…)만 붙이는 방법도 효과가 없었다. 빈자리를 준다고 바로 쓰는 것이 아니라 쓰는 법을 배워야 한다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2310.02226-fig3.png" width="1222" height="663" loading="lazy" alt="Goyal et al. Figure 3"></div>
+    <figcaption><span class="fignum"></span>막대 네 개는 pause를 어느 단계에 넣었는지를 나타낸다. 파란 막대가 사전학습과 미세조정에 모두 넣은 경우다. HellaSwag만 이득이 없다.
+        <span class="src">원 논문 Figure 3 캡처 — Goyal et al., 2023, <i>Think before you speak: Training Language Models With Pause Tokens</i>, p.6</span></figcaption>
+</figure>
+
+<p>한계도 분명하다. Pause는 나란히 놓인 계산 자리를 늘린다. 앞 단계의 결과를 받아 다음 단계를 이어 가는 순차 계산이 길어지는 것은 아니다<span class="cite" data-cite="a2409_15647"></span>. “A를 구해야 B를 구할 수 있는” 문제에는 다른 방법이 필요하다.</p>
+
+<h3 id="quiet"><a href="#quiet">Quiet-STaR: 모든 단어 사이에서 혼자 생각하기</a></h3>
+
+<p>Quiet-STaR는 빈 토큰 대신 진짜 문장을 넣었다<span class="cite" data-cite="a2403_09629"></span>. 인터넷 글을 읽으면서 토큰마다 짧은 속생각을 만든다. 그 생각을 거쳤을 때 이어질 글을 더 잘 맞히면 보상을 준다. 생각을 섞는 비율도 모델이 정하므로 쓸모없는 생각은 무시할 수 있다. 정답이 있는 문제집 없이 보통 글로 생각하는 법을 가르친다는 점이 새롭다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2403.09629-fig1.png" width="1226" height="684" loading="lazy" alt="Zelikman et al. Figure 1"></div>
+    <figcaption><span class="fignum"></span>속생각을 만들고(think), 생각한 예측과 안 한 예측을 섞고(talk), 도움이 된 생각만 강화한다(learn).
+        <span class="src">원 논문 Figure 1 캡처 — Zelikman et al., 2024, <i>Quiet-STaR: Language Models Can Teach Themselves to Think Before Speaking</i>, p.2</span></figcaption>
+</figure>
+
+<p>Mistral 7B를 이렇게 추가 학습하자, 해당 과제로 미세조정하지 않고도 GSM8K 정답률이 5.9%에서 10.9%로, 상식 문제 CommonsenseQA는 36.3%에서 47.2%로 올랐다. 그런데 평균적인 토큰의 예측은 거의 좋아지지 않았고, 이득은 맞히기 어려운 토큰에 몰렸다. 생각이 필요한 자리는 일부라는 뜻이고, 글머리에서 말한 CoT의 낭비와도 맞는 관찰이다. 비용도 크다. 저자들도 밝혔듯 토큰 하나를 내기 전에 속으로 여러 토큰을 만들어야 한다. 게다가 이 생각은 숨겨져 있을 뿐 여전히 글자다.</p>
+
+<hr>
+
+<h2 id="part2"><a href="#part2">Part 2: 글자를 거치지 않는 생각</a></h2>
+
+<h3 id="coconut"><a href="#coconut">Coconut: 마지막 벡터를 그대로 다시 넣는다</a></h3>
+
+<p>CoT에서는 모델이 계산한 벡터를 단어 하나로 바꾼 다음, 그 단어를 다시 입력으로 읽는다. 벡터에 여러 가능성이 담겨 있어도 단어를 고르는 순간 하나만 남는다. 2024년 12월 Meta의 Coconut은 이 변환을 뺐다<span class="cite" data-cite="a2412_06769"></span>. 마지막 층의 벡터(hidden state)를 단어로 바꾸지 않고 다음 입력 자리에 그대로 넣는다. 이 벡터를 연속적인 생각(continuous thought)이라고 부른다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2412.06769-fig1.png" width="1444" height="583" loading="lazy" alt="Hao et al. Figure 1"></div>
+    <figcaption><span class="fignum"></span>왼쪽 CoT는 매번 단어를 뽑아 다시 읽는다. 오른쪽 Coconut은 단어 대신 벡터를 다시 입력한다.
+        <span class="src">원 논문 Figure 1 캡처 — Hao et al., 2024, <i>Training Large Language Models to Reason in a Continuous Latent Space</i>, p.2</span></figcaption>
+</figure>
+
+<p>학습은 단계적으로 한다. 처음에는 글로 된 풀이로 배우고, 단계가 올라갈 때마다 앞쪽 풀이 한 줄을 연속적인 생각 몇 개로 바꾼다. 마지막에는 풀이 글이 모두 사라진다. 이 순서가 결정적이었다. 처음부터 벡터만으로 학습하면 GSM8K 정답률이 14.4%로, 풀이 없이 바로 답하는 모델(16.5%)보다도 낮았다. 단계를 밟으면 34.1%였다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2412.06769-table1.png" width="1443" height="544" loading="lazy" alt="Hao et al. Table 1"></div>
+    <figcaption><span class="fignum"></span>GPT-2로 비교한 결과. # Tokens는 답까지 생성한 토큰 수다.
+        <span class="src">원 논문 Table 1 캡처 — Hao et al., 2024, p.9</span></figcaption>
+</figure>
+
+<p>이 표는 조심해서 읽어야 한다. GSM8K에서는 CoT가 42.9%로 더 높다. Coconut의 장점은 생성 토큰이 25.0개에서 8.2개로 준다는 데 있다. 여러 갈래를 탐색해야 하는 논리 문제 ProsQA에서는 97.0% 대 77.5%로 CoT를 앞섰다. 그런데 같은 단계별 학습을 하면서 벡터 대신 pause token을 넣은 모델도 96.6%였다. 저자들도 이 과제에서는 계산 능력이 병목이 아닐 수 있다고 적었다. 벡터가 실제로 차이를 낸 곳은 GSM8K(34.1% 대 24.1%)다. 풀이 한 줄을 대신하는 벡터 수를 0개, 1개, 2개로 늘릴수록 정확도도 꾸준히 올랐다. 더 큰 Llama 3-8B에서는 풀이 없는 모델 대비 42.2%에서 43.6%로 이득이 작았다.</p>
+
+<h3 id="superposition"><a href="#superposition">왜 도움이 되는가: 여러 갈래를 겹쳐 들고 가기</a></h3>
+
+<p>미로의 갈림길을 생각해 보자. 글로 생각하면 “왼쪽으로 간다”고 적어야 한다. 틀렸으면 되돌아와 다시 적는다. 벡터는 “왼쪽도 오른쪽도 아직 가능하다”는 상태를 한 번에 담을 수 있다. 이렇게 여러 후보가 한 벡터에 겹쳐 있는 것을 superposition이라고 한다. Zhu 등은 이것을 그래프에서 증명했다<span class="cite" data-cite="a2505_12514"></span>. 출발점에서 어느 목적지에 닿을 수 있는지 묻는 문제다. 2층 Transformer가 연속적인 생각을 쓰면 그래프의 지름 \(D\)만큼의 단계로 풀 수 있다. 층수가 고정된 모델이 글자 CoT로 푸는 방법 중 지금까지 알려진 최선은 점의 수 \(n\)에 대해 \(O(n^2)\) 단계다.</p>
+
+<figure class="figure l-page" id="fig-frontier-viz">
+    <div class="viz-head"><span class="pill">Interactive</span> 한 갈래씩 적기와 여러 갈래 겹치기</div>
+    <div id="frontier-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>단계를 옮겨 보자. 왼쪽은 한 번에 점 하나만 골라 막히면 되돌아온다. 오른쪽은 현재까지 닿을 수 있는 점을 모두 한 벡터에 겹쳐 둔다. 진한 점이 지금 막 닿은 점이다. 개념을 보이기 위한 예시 그래프다.</figcaption>
+</figure>
+
+<p>실험도 이 그림과 맞았다. 3~4단계 추론이 필요한 ProsQA 문제에서 2층 Coconut은 거의 모두 맞혔다. 같은 크기의 CoT 모델은 약 75%, 12층으로 키운 CoT 모델은 83%였다(찍으면 50%). 학습된 벡터를 들여다보면 갈 수 있는 점들과 특히 비슷했고, 이런 겹침은 정답 경로만 보여 주었는데도 저절로 생겼다. 다만 어디까지나 작은 모델과 그래프 문제에서 얻은 결과다.</p>
+
+<p>대가도 있다. 연속적인 생각은 앞 벡터가 나와야 다음 벡터를 만들 수 있어 학습할 때 한꺼번에 계산하기 어렵다. 벡터로 바꿔 갈 글 풀이도 먼저 있어야 한다. 그리고 벡터는 사람이 바로 읽을 수 없다. Coconut 저자들은 중간에 멈추고 글자로 이어 쓰게 해서 간접적으로 들여다보았다. 한 예에서 첫 생각 뒤에는 후보 네 개가 0.33, 0.32, 0.16, 0.01의 확률로 퍼져 있었고, 두 번째 생각 뒤에는 정답 쪽 후보 하나에 0.87이 몰렸다. 여러 갈래를 넓게 보다가 좁혀 가는 모습이다.</p>
+
+<p>연속적인 생각은 토큰 방향으로 벡터를 하나씩 늘린다. 반면 같은 층을 깊이 방향으로 여러 번 돌려 벡터를 다듬는 방법도 있다. 이 방법과 그 언어 모델은 <a href="../looped-transformer/index.html">Looped Transformer 글</a>에서 다룬다. 다음에 볼 HRM과 TRM은 그 반복을 퍼즐에 극단적으로 밀어붙인 경우다.</p>
+
+<hr>
+
+<h2 id="part3"><a href="#part3">Part 3: 퍼즐만 푸는 작은 모델, HRM과 TRM</a></h2>
+
+<p>스도쿠를 한 번 훑어보고 81칸을 동시에 채우는 사람은 없다. 확실한 칸을 채우고, 그 결과로 다음 칸을 좁히고, 틀린 곳을 고친다. 층수가 정해진 모델은 이렇게 할 기회가 층수만큼뿐이다. HRM 논문에서 같은 크기의 모델이 한 번에 답을 내게 하자 어려운 스도쿠를 하나도 맞히지 못했다. HRM과 TRM은 작은 네트워크를 여러 번 돌려 이 기회를 늘린다.</p>
+
+<h3 id="hrm"><a href="#hrm">HRM: 느린 상태와 빠른 상태</a></h3>
+
+<p>먼저 정체를 분명히 하자. HRM(Hierarchical Reasoning Model)은 대화도 번역도 하지 못한다<span class="cite" data-cite="a2506_21734"></span>. 문제 격자를 넣으면 답 격자를 내놓는 지도학습 모델이고, 스도쿠용과 미로용을 따로 학습한다. 파라미터는 2,700만 개, 학습 예제는 과제당 약 1,000개다. 인터넷 글로 사전학습하지 않는다. 답을 단어로 하나씩 쓰지도 않고 모든 칸을 한꺼번에 낸다. 앞의 Coconut과 같은 점은 중간 계산을 글자가 아닌 벡터로 이어 간다는 것뿐이다.</p>
+
+<p>HRM은 상태 벡터를 둘 가진다. 빠른 상태는 자주 갱신되며 세부 계산을 하고, 느린 상태는 가끔 갱신되며 큰 방향을 잡는다는 설명이다. 저자들은 뇌의 계층 구조에서 착안했다고 말한다. 한 번의 순전파가 끝나면 답을 채점하고, 상태를 이어받아 다시 푼다. 이렇게 매번 채점하는 방식을 deep supervision이라고 한다. 언제 멈출지도 따로 학습해서 쉬운 문제는 일찍 끝낸다.</p>
+
+<p>반복이 길면 학습이 어려워진다. gradient는 “답이 틀린 책임을 각 계산에 나눠 주는 신호”인데, 이를 모든 반복에 거슬러 보내려면 중간 상태를 전부 기억해야 한다. HRM은 메모리를 아끼려고 마지막 두 번의 갱신에만 신호를 보낸다. 이 선택이 뒤에서 문제가 된다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2506.21734-fig7.png" width="1586" height="1099" loading="lazy" alt="Wang et al. Figure 7"></div>
+    <figcaption><span class="fignum"></span>HRM이 답을 고쳐 가는 과정. 위는 미로, 가운데는 스도쿠, 아래는 ARC 문제다. 스도쿠의 빨간 숫자는 규칙을 어긴 칸으로, 단계가 지나며 바뀐다.
+        <span class="src">원 논문 Figure 7 캡처 — Wang et al., 2025, <i>Hierarchical Reasoning Model</i>, p.13</span></figcaption>
+</figure>
+
+<p>저자들이 보고한 정확도는 어려운 스도쿠 모음인 Sudoku-Extreme 55.0%, 30×30 미로 74.5%, 규칙을 추측하는 ARC-AGI-1 40.3%다. 스도쿠와 미로에서 o3-mini-high나 DeepSeek R1 같은 LLM은 0%였다. 하지만 “작은 모델이 LLM보다 똑똑하다”는 뜻은 아니다. 한쪽은 그 퍼즐만 배운 모델이고, 다른 쪽은 그 퍼즐로 따로 학습하지 않은 범용 모델이다. TRM 논문의 표에서는 Grok-4-thinking이 ARC-AGI-1에서 66.7%로 HRM보다 훨씬 높다. ARC에서는 평가용 문제에 딸린 예시 쌍도 학습에 쓰고, 시험 때 문제를 1,000가지로 변형해 푼 뒤 가장 많이 나온 답을 고른다.</p>
+
+<h3 id="trm"><a href="#trm">TRM: 무엇을 덜어 냈나</a></h3>
+
+<p>2025년 10월 삼성의 TRM(Tiny Recursive Model)은 HRM의 설명을 의심하는 데서 출발했다<span class="cite" data-cite="a2510_04871"></span>. 핵심은 상태 두 개를 다시 해석한 것이다. 느린 상태는 추상적 계획이 아니라 <b>지금까지의 답</b> \(y\)이고, 빠른 상태는 답을 고치기 위한 <b>메모</b> \(z\)다. 문제 \(x\)를 보며 메모를 여러 번 고치고, 메모를 보고 답을 한 번 고친다. 이 일을 반복한다. 그러면 계층이라는 말이 필요 없어지고, 다음 네 가지를 덜어 낼 수 있다.</p>
+
+<ul>
+<li><b>네트워크 둘 → 하나.</b> 메모를 고칠 때와 답을 고칠 때 같은 네트워크를 쓴다.</li>
+<li><b>4층 → 2층.</b> 층을 줄이고 반복을 늘렸다. 데이터가 적어 큰 모델은 과적합했다.</li>
+<li><b>고정점 가정 삭제.</b> 마지막 두 번이 아니라 마지막 반복 한 묶음 전체에 gradient를 보낸다.</li>
+<li><b>멈춤 학습 단순화.</b> 언제 멈출지 배우려고 순전파를 한 번 더 하던 과정을 없앴다.</li>
+</ul>
+
+<figure class="figure l-page" id="fig-trm-viz">
+    <div class="viz-head"><span class="pill">Interactive</span> 무엇을 바꾸면 스도쿠 정확도가 달라지나</div>
+    <div id="trm-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>버튼을 눌러 구성을 바꿔 보자. 칸 하나가 네트워크 한 번 실행이고, 진한 칸에만 gradient가 흐른다. 정확도, 깊이, 파라미터 수는 TRM 논문 Table 1의 Sudoku-Extreme 값이다.</figcaption>
+</figure>
+
+<p>메모가 왜 따로 필요한지도 생각해 볼 만하다. 답 \(y\)만 남기면 다음 반복에서 어떤 추론을 거쳐 그 답이 나왔는지 알 수 없다. 메모 \(z\)만 남기면 메모가 답까지 떠안는다. 실제로 상태를 하나로 합치면 71.9%, 일곱 개로 쪼개면 77.6%로, 둘일 때가 가장 좋았다.</p>
+
+<p>네 가지 중 가장 큰 차이는 세 번째에서 나왔다. gradient를 HRM처럼 마지막 두 번에만 보내면 56.5%, 한 묶음 전체에 보내면 87.4%다. 전체로는 스도쿠 55.0%에서 87.4%, 미로 74.5%에서 85.3%, ARC-AGI-1 40.3%에서 44.6%로 올랐고 파라미터는 500만~700만 개로 줄었다. 다만 스도쿠의 87.4%는 attention을 단순한 MLP로 바꾼 판의 값이다. 이 판은 미로에서 0%였고, attention을 쓴 판은 스도쿠에서 74.7%였다. 과제마다 맞는 구조가 달랐다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/2510.04871-table1.png" width="740" height="522" loading="lazy" alt="Jolicoeur-Martineau Table 1"></div>
+    <figcaption><span class="fignum"></span>TRM에서 요소를 하나씩 되돌렸을 때의 스도쿠 정확도. 맨 아래 1-step gradient 행이 가장 크게 떨어진다.
+        <span class="src">원 논문 Table 1 캡처 — Jolicoeur-Martineau, 2025, <i>Less is More: Recursive Reasoning with Tiny Networks</i>, p.5</span></figcaption>
+</figure>
+
+<h3 id="questions"><a href="#questions">HRM의 설명은 얼마나 맞았나</a></h3>
+
+<p>TRM 논문은 HRM에 세 가지를 물었다. 첫째, 마지막 두 번에만 gradient를 보내도 된다는 근거는 상태가 고정점에 수렴한다는 가정인데, 실제 실험에서는 갱신을 몇 번만 하고 멈추므로 수렴했을 가능성이 낮다. 둘째, 구성 요소를 하나씩 빼 본 표가 없어 무엇이 효과를 냈는지 알기 어렵다. 셋째, ARC Prize 재단의 독립 분석을 인용해, 정확도를 끌어올린 주된 요인은 반복 채점(19%→39%)이고 계층적 반복의 몫은 작다(35.7%→39.0%)고 전했다.</p>
+
+<p>2026년 9월에 나온 두 논문도 비슷한 답을 냈다. Rodrigues와 Kang은 비슷한 크기의 모델 다섯을 같은 스도쿠로 비교했다<span class="cite" data-cite="a2609_22197"></span>. 상태가 하나뿐인 반복 Transformer도 HRM과 거의 같은 곡선을 그렸다. 반복하지 않는 Transformer는 퍼즐을 거의 하나도 완성하지 못했다(최고 0.4%). 차이를 만든 것은 계층이 아니라 반복이었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/2609.22197-fig1.png" width="746" height="604" loading="lazy" alt="Rodrigues &amp; Kang Figure 1"></div>
+    <figcaption><span class="fignum"></span>반복하는 세 모델(HRM, Recurrent, Universal Transformer)의 곡선이 거의 겹친다. 반복하지 않는 두 모델은 수평선이다.
+        <span class="src">원 논문 Figure 1 캡처 — Rodrigues &amp; Kang, 2026, <i>Dissecting Hierarchical Reasoning Models: A Mechanistic Study</i>, p.3</span></figcaption>
+</figure>
+
+<p>Shakhvalieva 등은 HRM, TRM, URM을 한 코드에서 다시 학습하고 요소를 하나씩 바꾸었다<span class="cite" data-cite="a2609_39967"></span>. 높은 상태와 낮은 상태에 모듈을 따로 두는 것이 항상 이기지는 않았다. 스도쿠와 Game of Life에서는 조금 낫고, 미로와 ARC-AGI-1에서는 하나로 합친 쪽이 나았다. 반복이 언제나 큰 차이를 내는 것도 아니었다. 스도쿠와 미로에서는 반복하지 않는 모델을 크게 앞섰지만, ARC-AGI-1에서는 반복하지 않는 모델도 이미 경쟁력이 있었다.</p>
+
+<p>더 중요했던 것은 gradient를 보내는 길이였다. 산술 문제에서 너무 짧아도, 끝까지 보내도 나빠졌고 중간 길이가 학습 때 못 본 유형에 가장 강했다. 학습과 같은 유형에서 가장 좋았던 설정(99.60%)은 못 본 유형에서 17.88%에 그쳤다. 시험 때 반복을 늘리는 효과도 스도쿠(+2.00%포인트)와 산술 문제(최대 +3.02%포인트)에 그쳤고 나머지는 거의 없었다. 이 논문은 심사 중인 원고이며, 자신들의 모델이 가장 좋다는 결과도 저자들의 측정이다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2609.39967-fig6.png" width="1222" height="541" loading="lazy" alt="Shakhvalieva et al. Figure 6"></div>
+    <figcaption><span class="fignum"></span>왼쪽: 모듈을 공유할 때와 나눌 때의 점수. 오른쪽: 시험 때 반복을 더 늘렸을 때의 변화(%포인트).
+        <span class="src">원 논문 Figure 6 캡처 — Shakhvalieva et al., 2026, <i>What Limits Recursive Reasoning Models: Optimization, Architecture and Test-Time Scaling</i>, p.9</span></figcaption>
+</figure>
+
+<hr>
+
+<h2 id="part4"><a href="#part4">Part 4: 스스로 채점하며 고치기</a></h2>
+
+<h3 id="ebt"><a href="#ebt">Energy-Based Transformer</a></h3>
+
+<p>지금까지의 모델은 상태를 정해진 방식으로 고쳤다. Energy-Based Transformer(EBT)는 다르게 접근한다<span class="cite" data-cite="a2507_02092"></span>. 모델은 답을 내놓지 않고, 문맥과 답 후보가 얼마나 잘 맞는지를 점수 하나로 매긴다. 이 점수를 energy라 하고 낮을수록 잘 맞는다. 예측은 무작위 후보에서 시작해 energy가 낮아지는 방향으로 후보를 조금씩 옮기는 일이다. 어려우면 더 오래 옮기고, 여러 후보를 만들어 energy가 가장 낮은 것을 고를 수도 있다. 채점기와 풀이기가 한 모델인 셈이다. 틀린 답을 알아보는 일이 정답을 바로 만드는 일보다 쉬울 때가 많다는 생각에서 나온 설계다. 완성된 미로 풀이가 맞는지 확인하는 편이 직접 푸는 것보다 쉬운 것과 같다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2507.02092-fig2.png" width="1222" height="668" loading="lazy" alt="Gladstone et al. Figure 2"></div>
+    <figcaption><span class="fignum"></span>답 후보(파란 칸)를 energy가 낮아지는 쪽으로 단계마다 고친다. 왼쪽은 다음 단어, 오른쪽은 다음 영상 프레임 예측이다.
+        <span class="src">원 논문 Figure 2 캡처 — Gladstone et al., 2025, <i>Energy-Based Transformers are Scalable Learners and Thinkers</i>, p.4</span></figcaption>
+</figure>
+
+<p>저자들은 학습 때와 다른 분포의 글에서 순전파를 늘리면 성능이 최대 29% 좋아졌다고 보고했다. 비교한 일반 Transformer는 토큰 하나에 계산을 더 쓸 방법이 없어 그대로였다. 논문의 예문에서는 “the” 같은 뻔한 단어의 energy가 낮고 “research”처럼 맞히기 어려운 단어의 energy가 높아, 모델이 어디서 헷갈리는지도 보였다. 단, 여기서 잰 것은 정답률이 아니라 다음 단어 예측의 불확실함을 나타내는 perplexity다. 저자들은 작은 모델이라 여러 과제에서 정답률이 높지 않다고 밝혔다. 예측 하나에 순전파를 여러 번 쓰므로 계산도 그만큼 더 든다. 큰 규모에서 일반 Transformer를 앞설 것이라는 말은 추세를 연장한 예상이지 측정한 결과가 아니다.</p>
+
+<hr>
+
+<h2 id="conclusion"><a href="#conclusion">정리</a></h2>
+
+<table>
+<tr><th>방법</th><th>생각을 담는 곳</th><th>핵심 결과와 주의점</th></tr>
+<tr><td>Pause token<span class="cite" data-cite="a2310_02226"></span></td><td>뜻 없는 토큰</td><td>9개 중 8개 과제 향상. 사전학습부터 필요</td></tr>
+<tr><td>Quiet-STaR<span class="cite" data-cite="a2403_09629"></span></td><td>숨긴 글자</td><td>GSM8K 5.9→10.9%. 생성 비용이 큼</td></tr>
+<tr><td>Coconut<span class="cite" data-cite="a2412_06769"></span></td><td>다시 넣는 벡터</td><td>토큰은 크게 줄지만 GSM8K는 CoT보다 낮음</td></tr>
+<tr><td>Zhu 등의 이론<span class="cite" data-cite="a2505_12514"></span></td><td>겹쳐 둔 후보들</td><td>그래프 탐색을 지름만큼의 단계로 풂</td></tr>
+<tr><td>HRM<span class="cite" data-cite="a2506_21734"></span></td><td>상태 두 개</td><td>퍼즐별 학습. 계층의 효과는 의문</td></tr>
+<tr><td>TRM<span class="cite" data-cite="a2510_04871"></span></td><td>답 하나, 메모 하나</td><td>스도쿠 87.4%. 더 작고 단순함</td></tr>
+<tr><td>Shakhvalieva 등<span class="cite" data-cite="a2609_39967"></span></td><td>하나 또는 두 개</td><td>모듈 분리보다 gradient 길이가 중요</td></tr>
+<tr><td>EBT<span class="cite" data-cite="a2507_02092"></span></td><td>고쳐 가는 답 후보</td><td>작은 모델의 perplexity로만 확인</td></tr>
+</table>
+
+<p>비교적 분명해진 것은 두 가지다. 글자를 거치지 않아도 계산을 이어 갈 수 있고, 그 능력은 저절로 생기지 않으며 학습 순서와 gradient를 보내는 방법에 크게 좌우된다. 반대로 범용 언어 모델에서 글로 적는 CoT를 대신할 수 있는지는 이 글의 논문들로는 답할 수 없다. TRM 저자들도 이런 모델은 질문마다 답을 하나만 내는 지도학습 모델이며, 왜 큰 네트워크보다 반복이 나은지 설명할 이론이 없다고 적었다.</p>
+
+<p>Shakhvalieva 등은 다른 길을 제안한다. 이런 소형 풀이기를 LLM의 대체물로 보지 않고, LLM이 필요할 때 부르는 도구로 쓰자는 것이다<span class="cite" data-cite="a2609_39967"></span>. LLM은 문제를 이해해 격자로 옮기고, 반복 계산은 작은 모델이 맡는다. 아직 제안 단계다.</p>
+
+<p>감시 문제도 남는다. 글로 적은 생각은 불완전하더라도 읽을 수는 있다. Rodrigues와 Kang은 HRM의 상태에서 스도쿠 규칙 위반 같은 정보를 약 90% 정확도로 읽어 냈다<span class="cite" data-cite="a2609_22197"></span>. 그런데 그 정보를 담은 방향을 지워도 결과는 아무 방향이나 지운 것과 다르지 않았다. 읽힌다고 해서 모델이 그것을 쓴다는 보장은 없다. 생각을 숨길수록 이 확인은 더 어려워진다. 이런 분석 도구의 한계는 <a href="../probes/index.html">Probe 글</a>에서 자세히 다룬다.</p>
+
+</d-article>
+
+<d-appendix>
+    <h3>Footnotes</h3>
+    <ol id="footnote-list"></ol>
+
+    <h3>References</h3>
+    <ol id="reference-list"></ol>
+
+    <h3>원 논문 캡처에 대하여</h3>
+    <p>이 글의 논문 그림과 표는 모두 원 논문 PDF를 내려받아 캡션까지 포함해 직접 잘라낸 것이고, 내용은 수정하지 않았다. 사용한 PDF는 Goyal et al.(arXiv:2310.02226), Zelikman et al.(arXiv:2403.09629), Hao et al.(arXiv:2412.06769), Wang et al.(arXiv:2506.21734), Jolicoeur-Martineau(arXiv:2510.04871), Rodrigues & Kang(arXiv:2609.22197), Shakhvalieva et al.(arXiv:2609.39967), Gladstone et al.(arXiv:2507.02092)이다.</p>
+
+    <h3>Citation Information</h3>
+    <pre class="citation-block">@article{kim2026latentreasoning,
+  title  = {글자 없이 생각하기: Pause Token에서 Coconut, HRM, TRM까지},
+  author = {Kim, Taeyeong},
+  year   = {2026},
+  note   = {personal_study, Looped Transformer Part 2}
+}</pre>
+</d-appendix>
+
+<script src="refs.js?v=1"></script>
+<script src="../../assets/thread.js?v=3"></script>
+<script src="../../assets/viz.js?v=1"></script>
+<script src="figures.js?v=1"></script>
+</body>
+</html>

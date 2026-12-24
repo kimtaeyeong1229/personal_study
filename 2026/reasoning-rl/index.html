@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>추론을 가르치는 RL: Process Reward에서 GRPO 이후까지</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/viz.css?v=1">
+</head>
+<body>
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/post-training/index.html">Post-training</a>
+</div>
+
+<d-title>
+    <h1>추론을 가르치는 RL:<br>Process Reward에서 GRPO 이후까지</h1>
+    <div class="hero">
+        <div id="hero-viz" class="viz-root"></div>
+        <div class="hero-hint">위 풀이는 단계마다, 아래 풀이는 마지막 답만 채점받는다. 가운데에서 틀린 단계를 누가 알아차리는지가 다르다.</div>
+    </div>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Taeyeong Kim</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Affiliations</h3>
+            <div>Independent Study</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 24, 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Timeline</h3>
+            <div>May 2023 –<br>November 2026</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px; white-space: nowrap;">LLM · Part 11;</span>
+                <span style="margin-right: 10px; white-space: nowrap;">논문 그림은 모두 원 논문 PDF에서 직접 캡처</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#part1">Part 1: 과정을 채점할까, 결과를 채점할까</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#verify">Let's Verify: 줄마다 채점하기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#shepherd">Math-Shepherd: 사람 없이 단계에 표시하기</a></div>
+        <div><a href="#part2">Part 2: 답만 보고, 식은 단순하게</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#grpo-r1">GRPO와 R1: 검산기가 채점자가 되다</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#rloo">REINFORCE 다시 보기: PPO는 너무 복잡했다</a></div>
+        <div><a href="#part3">Part 3: GRPO 안에서 잘못된 항들</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#dapo">DAPO: 네 군데를 손보다</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#drgrpo">Dr. GRPO: 나눗셈 두 개를 지우다</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#gspo">GSPO: 토큰이 아니라 풀이 전체의 비율</a></div>
+        <div><a href="#part4">Part 4: 새로 배운 것인가, 더 잘 꺼내는 것인가</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#passk">pass@k: 여러 번 시도하면 누가 더 많이 푸나</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#absolute-zero">Absolute Zero: 문제까지 스스로 낸다</a></div>
+        <div><a href="#part5">Part 5: 2026년의 질문</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#ratio">비율은 꼭 필요한가</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#compose">조각을 배우면 합칠 수 있는가</a></div>
+        <div><a href="#conclusion">정리</a></div>
+    </nav>
+</d-contents>
+
+<p>수학 문제를 열 줄에 걸쳐 풀었는데 답이 틀렸다고 하자. 네 번째 줄에서 부호를 잘못 옮겼다. 선생님이 답만 보고 "틀렸다"고 하면 학생은 어디가 문제인지 모른다. 줄마다 봐 주면 금방 알지만 선생님이 훨씬 힘들다. 언어 모델에게 추론을 가르치는 일도 이 선택에서 시작한다.</p>
+
+<p>2025년 초 DeepSeek-R1이 나온 뒤로는 답만 채점하는 강화학습이 표준이 되었다. 그런데 많은 사람이 따라 해 보니 학습이 무너지거나, 답만 길어지거나, 점수가 어느 선에서 멈췄다. 이 글은 채점 방식이 바뀐 과정, 학습 식에서 고친 항, 그리고 이 학습이 정말 새 능력을 만드는지에 대한 논쟁을 차례로 본다.</p>
+
+<div class="callout">
+<ul>
+<li>처음에는 풀이의 단계마다 점수를 주었다. 지금은 답이 맞았는지만 검산하는 방식이 중심이다. 단순하고 속이기 어렵기 때문이다.</li>
+<li>GRPO의 문제는 대부분 '무엇으로 나누는가'와 '비율을 무엇에 대해 재는가'에 있었다. DAPO, Dr. GRPO, GSPO는 각각 그 항을 고쳤다.</li>
+<li>RL은 이미 할 수 있던 풀이를 더 자주 꺼내게 한다. 못 풀던 문제까지 풀게 하는지는 아직 다투는 중이다.</li>
+</ul>
+</div>
+
+<h2 id="part1"><a href="#part1">Part 1: 과정을 채점할까, 결과를 채점할까</a></h2>
+
+<h3 id="verify"><a href="#verify">Let's Verify: 줄마다 채점하기</a></h3>
+
+<p>풀이를 채점하는 모델은 두 종류다. 결과만 보고 배운 것을 ORM(outcome reward model), 단계마다의 표시로 배운 것을 PRM(process reward model)이라고 한다. OpenAI는 사람에게 풀이를 한 단계씩 읽고 맞음, 틀림, 애매함을 표시하게 했다<span class="cite" data-cite="a2305_20050"></span>. 문제 12,000개, 풀이 75,000개에서 단계 표시 80만 개가 모였다. PRM은 단계마다 맞을 확률을 내고, 그 곱을 풀이 전체의 점수로 쓴다.</p>
+
+<p>시험 방법은 간단하다. 문제마다 풀이를 최대 1,860개 만들고, 채점 모델이 가장 높게 준 하나를 답으로 낸다. MATH 시험 문제 500개에서 PRM이 고른 답은 78.2%, ORM이 고른 답은 72.4%가 맞았다. 가장 많이 나온 답을 고르는 다수결은 69.6%였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/2305.20050-fig3.png" width="1062" height="860" loading="lazy" alt="Lightman et al. Figure 3"></div>
+    <figcaption><span class="fignum"></span>가로축은 문제마다 만든 풀이의 수, 세로축은 고른 답의 정답률이다. 풀이를 많이 만들수록 PRM(주황)과 ORM(파랑)의 차이가 벌어진다.
+        <span class="src">원 논문 Figure 3 캡처 — Lightman et al., 2023, <i>Let&#x27;s Verify Step by Step</i>, p.7</span></figcaption>
+</figure>
+
+<p>두 채점 모델은 학습 데이터가 달라서 이 차이를 그대로 방식의 차이라고 볼 수는 없다. 저자들도 이를 밝히고, 조건을 맞춘 작은 실험에서 같은 방향의 결과를 다시 확인했다. 그리고 이 연구는 풀이를 고르는 데만 PRM을 썼다. 모델 자체를 학습시키지는 않았다. 수학 밖에서는 최근 과학 과목 시험 224문제로 확인했는데, 여기서도 PRM이 앞섰다. 다만 과목이 더 넓어져도 그럴지는 알 수 없다고 저자들은 적었다.</p>
+
+<h3 id="shepherd"><a href="#shepherd">Math-Shepherd: 사람 없이 단계에 표시하기</a></h3>
+
+<p>단계 표시 80만 개는 비싸다. Math-Shepherd는 단계의 좋고 나쁨을 다르게 정의했다<span class="cite" data-cite="a2312_08935"></span>. 좋은 단계란 거기서 이어 풀었을 때 정답에 닿는 단계라는 것이다. 풀이를 첫 단계에서 끊고, 다른 모델에게 나머지를 여러 번 풀게 한다. 세 번 중 두 번 정답이 나오면 점수는 2/3이다. 한 번이라도 맞으면 1로 치는 방법도 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/2312.08935-fig2.png" width="1223" height="787" loading="lazy" alt="Wang et al. Figure 2"></div>
+    <figcaption><span class="fignum"></span>위는 답이 틀렸다고 풀이 전체에 0을 준다. 아래는 첫 단계에서 세 번 이어 풀어 두 번 맞았으므로, 첫 단계는 문제가 없었다고 본다.
+        <span class="src">원 논문 Figure 2 캡처 — Wang et al., 2023, <i>Math-Shepherd: Verify and Reinforce LLMs Step-by-step without Human Annotations</i>, p.5</span></figcaption>
+</figure>
+
+<p>사람이 표시한 160개 단계와 비교하니 자동 표시의 정확도는 86%였다. 이 점수로 PPO 학습까지 했다. Mistral-7B의 MATH 정답률은 28.6%에서 33.0%로 올랐고, 결과만 보는 보상으로 학습한 31.3%보다 높았다. 대신 단계마다 여러 번 풀어 봐야 하므로 계산이 많이 든다. 잘못된 단계 뒤에 우연히 정답이 나오면 표시도 틀린다.</p>
+
+<hr>
+
+<h2 id="part2"><a href="#part2">Part 2: 답만 보고, 식은 단순하게</a></h2>
+
+<h3 id="grpo-r1"><a href="#grpo-r1">GRPO와 R1: 검산기가 채점자가 되다</a></h3>
+
+<p>여기서 흐름이 바뀐다. DeepSeek-R1의 저자들은 과정이든 결과든 신경망 채점 모델을 쓰지 않았다<span class="cite" data-cite="a2501_12948"></span>. 큰 규모로 학습하면 모델이 채점 모델의 허점을 찾아내기 때문이다. 대신 규칙으로 답을 검산했다. 학습에는 DeepSeekMath에서 나온 GRPO를 썼다<span class="cite" data-cite="a2402_03300"></span>. R1-Zero의 AIME 2024 정답률은 학습 전 15.6%에서 77.9%가 되었다. 이 과정은 <a href="../deepseek-v4-post-training/index.html#grpo">DeepSeek-V4 사후학습 글</a>에 자세히 있다. 여기서는 뒤에서 고칠 부분만 식으로 적는다.</p>
+
+<p>PPO는 "이 상황이면 보통 몇 점이 나온다"를 예측하는 가치 모델(value model)을 따로 둔다. 정책만큼 큰 모델이라 메모리를 많이 쓴다. GRPO는 이것을 친구들과의 비교로 바꿨다. 같은 문제에 풀이를 \(G\)개 만들고 각각 보상 \(R_i\)를 받는다. 풀이의 가산점(advantage)은 무리의 평균보다 얼마나 잘했는가이다. 이것을 토큰마다의 확률 비율 \(r_{i,t}\)에 곱한다.</p>
+
+\[ \hat A_i = \frac{R_i - \text{mean}(R)}{\text{std}(R)}, \qquad r_{i,t} = \frac{\pi_\theta(\text{token}_{i,t})}{\pi_{\text{old}}(\text{token}_{i,t})} \]
+
+\[ J = \frac{1}{G}\sum_{i}\frac{1}{|o_i|}\sum_{t}\min\big(r_{i,t}\hat A_i,\ \text{clip}(r_{i,t}, 1-\varepsilon, 1+\varepsilon)\hat A_i\big) \]
+
+<p>눈여겨볼 곳은 넷이다. 표준편차 \(\text{std}(R)\)로 나누는 것, 풀이 길이 \(|o_i|\)로 나누는 것, 비율을 토큰마다 재는 것, 그리고 비율을 \(1\pm\varepsilon\)에서 자르는 clip이다. 비율은 풀이를 만든 옛 모델과 지금 고치는 모델이 얼마나 다른지를 뜻한다. clip은 한 번에 너무 멀리 가지 않게 막는다. 아래에 나오는 논문들은 이 네 곳을 하나씩 건드린다.</p>
+
+<h3 id="rloo"><a href="#rloo">REINFORCE 다시 보기: PPO는 너무 복잡했다</a></h3>
+
+<p>GRPO가 널리 쓰이기 전에 비슷한 의심을 한 논문이 있었다. PPO는 무작위에서 시작하는 게임 환경에서 다듬어졌다. 이미 말을 잘하는 언어 모델에도 그 장치가 모두 필요할까? Cohere의 연구진은 사람의 선호를 가르치는 RLHF에서 부품을 하나씩 떼어 보았다<span class="cite" data-cite="a2402_14740"></span>. clip은 원래 거의 작동하지 않았고(배치마다 평균 5% 미만), 비율까지 없애도 성능이 나빠지지 않았다.</p>
+
+<p>남은 것은 1992년의 REINFORCE다. 보상이 평균보다 높은 답의 확률을 올리고 낮은 답은 내린다. 저자들은 평균을 나머지 답들의 보상으로 계산하는 RLOO를 권했다. 답 네 개를 쓰면 GPT-4가 매긴 요약 과제의 승률이 77.9%로, PPO의 67.6%보다 높았다. 답을 여러 개 뽑아 서로 비교한다는 점에서 GRPO와 가까운 생각이다. 다만 이 실험은 요약과 대화의 선호 학습이었다. 수천 토큰짜리 추론에서도 clip이 필요 없는지는 Part 5에서 다시 묻는다.</p>
+
+<hr>
+
+<h2 id="part3"><a href="#part3">Part 3: GRPO 안에서 잘못된 항들</a></h2>
+
+<h3 id="dapo"><a href="#dapo">DAPO: 네 군데를 손보다</a></h3>
+
+<p>R1은 학습 설정을 자세히 공개하지 않았다. ByteDance와 칭화대 연구진이 Qwen2.5-32B에 평범한 GRPO를 돌리자 AIME 2024 점수가 30점에 머물렀다. 같은 크기에서 DeepSeek이 보고한 값은 47점이다. DAPO는 이 차이를 메운 수정 목록이다<span class="cite" data-cite="a2503_14476"></span>.</p>
+
+<p>첫째는 clip의 위쪽이다. \(\varepsilon = 0.2\)이면 확률 0.01인 토큰은 한 번에 0.012까지만 오를 수 있다. 확률 0.9인 토큰은 상한이 1.08이라 막히지 않는다. 드문 시도는 눌리고 뻔한 선택만 굳어진다. 실제로 이대로 두면 풀이들이 금세 서로 똑같아졌다. DAPO는 위쪽 한계만 0.28로 넓혔다. 둘째는 동적 샘플링이다. 풀이가 모두 맞거나 모두 틀린 문제는 가산점이 전부 0이라 배울 것이 없다. 이런 문제를 버리고 새 문제로 배치를 채운다.</p>
+
+<p>셋째는 길이로 나누는 항이다. 풀이마다 따로 평균을 내면 긴 풀이의 토큰은 하나하나가 가볍게 취급된다. DAPO는 무리 전체의 토큰 수로 한 번만 나눠 모든 토큰의 무게를 같게 했다. 넷째는 길이 제한을 넘은 풀이를 한꺼번에 0점 처리하지 않고, 넘은 만큼 조금씩 깎는 것이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/2503.14476-table1.png" width="814" height="428" loading="lazy" alt="Yu et al. Table 1"></div>
+    <figcaption><span class="fignum"></span>위에서부터 하나씩 더해 간 결과다. 단계마다 조금씩 오르고 마지막 동적 샘플링에서 42점이 50점이 된다. 더한 순서가 정해져 있으므로 각 항목의 몫을 따로 뗀 값은 아니다.
+        <span class="src">원 논문 Table 1 캡처 — Yu et al., 2025, <i>DAPO: An Open-Source LLM Reinforcement Learning System at Scale</i>, p.9</span></figcaption>
+</figure>
+
+<p>검증은 답이 정수인 수학 문제에서만 했다. 저자들은 학습이 안정되어도 학습 문제에서 받는 보상과 검증 점수가 잘 맞지 않는다고 보고했다. 보상 곡선이 오르는 것만 보고 추론이 늘었다고 말하기 어렵다는 뜻이다.</p>
+
+<h3 id="drgrpo"><a href="#drgrpo">Dr. GRPO: 나눗셈 두 개를 지우다</a></h3>
+
+<p>거의 같은 때 다른 연구진은 이 나눗셈들이 왜 문제인지 따로 분석했다<span class="cite" data-cite="a2503_20783"></span>. 틀린 풀이 두 개가 있다. 하나는 100토큰, 하나는 1,000토큰이다. 벌점을 길이로 나누면 긴 쪽은 토큰마다 10분의 1만 벌을 받는다. 틀릴 것 같으면 길게 쓰는 편이 이득이 된다. 추론 모델의 답이 길어지는 것을 생각이 깊어진 증거로 보기도 하지만, 일부는 이 식이 만든 착시라는 주장이다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2503.20783-fig4.png" width="1226" height="394" loading="lazy" alt="Liu et al. Figure 4"></div>
+    <figcaption><span class="fignum"></span>회색은 맞은 풀이, 빨간색은 틀린 풀이다. 주황 화살표가 토큰마다의 힘인데, 길수록 짧아진다. 파란 원은 표준편차로 나눌 때 생기는 문제별 무게다.
+        <span class="src">원 논문 Figure 4 캡처 — Liu et al., 2025, <i>Understanding R1-Zero-Like Training: A Critical Perspective</i>, p.6</span></figcaption>
+</figure>
+
+<p>표준편차로 나누는 것도 치우침을 만든다. 풀이가 거의 다 맞거나 거의 다 틀린 문제는 표준편차가 작다. 작은 수로 나누니 너무 쉽거나 너무 어려운 문제의 무게가 커진다. Dr. GRPO는 두 나눗셈을 모두 지우고 상수로만 나눈다. 저자들의 실험에서 정답률은 유지되거나 조금 나았고, 틀린 풀이의 길이는 크게 줄었다. 하나씩 지워 보니 길이를 바꾼 것은 주로 길이 나눗셈이었다. 이 방법으로 Qwen2.5-Math-7B를 A100 8장으로 27시간 학습하자 AIME 2024에서 43.3%가 나왔다.</p>
+
+<figure class="figure l-page" id="fig-lenbias-viz">
+    <div class="viz-head"><span class="pill">Interactive</span> 길이로 나누면 누가 벌을 덜 받나</div>
+    <div id="lenbias-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>개념을 보이기 위한 예시 계산이다. 풀이 네 개 중 두 개가 맞았다. 마지막 틀린 풀이의 길이를 늘려 보자. GRPO에서는 토큰마다 받는 벌이 계속 줄고, Dr. GRPO에서는 그대로다.</figcaption>
+</figure>
+
+<p>이 논문은 R1의 '아하 순간'에도 의문을 던졌다. "다시 확인해 보자" 같은 자기 점검 표현은 학습 전의 DeepSeek-V3-Base에도 이미 있었다. 또 Qwen2.5-Math는 R1에서 쓴 지시문 틀(template)을 씌우면 원래 풀던 수학 문제도 잘 못 풀게 된다. RL이 올린 점수의 일부는 틀 때문에 잃은 능력을 되찾은 것일 수 있다. 이 발견은 Part 4의 논쟁으로 이어진다.</p>
+
+<h3 id="gspo"><a href="#gspo">GSPO: 토큰이 아니라 풀이 전체의 비율</a></h3>
+
+<p>남은 것은 비율이다. 보상은 풀이 전체에 하나만 주어지는데, GRPO는 비율을 토큰마다 따로 재고 따로 자른다. Qwen 팀은 이 불일치가 긴 풀이에서 잡음을 쌓아 모델을 되돌릴 수 없게 망가뜨린다고 주장했다<span class="cite" data-cite="a2507_18071"></span>. GSPO는 비율을 풀이 하나에 하나만 둔다. 토큰 비율들의 기하평균이다.</p>
+
+\[ s_i = \left(\frac{\pi_\theta(o_i|x)}{\pi_{\text{old}}(o_i|x)}\right)^{1/|o_i|} \]
+
+<p>이 비율이 범위를 벗어나면 풀이 전체를 학습에서 뺀다. 그래서 버리는 토큰이 훨씬 많다. GRPO가 0.13%를 자를 때 GSPO는 15%를 잘랐다. 그런데 덜 쓰고도 더 빨리 배웠으니, GRPO가 쓰던 토큰별 신호에 잡음이 많았다는 것이 저자들의 해석이다.</p>
+
+<p>효과는 MoE(mixture of experts) 모델에서 크다. MoE는 토큰마다 일부 전문가만 켜는데, 모델을 한 번 고치면 같은 풀이에서도 켜지는 전문가가 약 10% 바뀐다. 토큰 하나의 확률은 크게 출렁이지만 풀이 전체의 확률은 덜 흔들린다. 그래서 GRPO는 옛 전문가 선택을 저장해 다시 쓰는 장치(Routing Replay)가 있어야 했고, GSPO는 그것 없이 학습되었다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2507.18071-fig1-own.png" width="1401" height="906" loading="lazy" alt="Zheng et al. Figure 1"></div>
+    <figcaption><span class="fignum"></span>Qwen3-30B-A3B-Base에서 출발한 모델의 학습 곡선이다. 같은 계산량에서 빨간색 GSPO가 앞선다. GRPO는 Routing Replay를 켠 상태다. 가로축에 숫자가 없어 얼마나 빠른지는 읽을 수 없다.
+        <span class="src">원 논문 Figure 1 캡처 — Zheng et al., 2025, <i>Group Sequence Policy Optimization</i>, p.5</span></figcaption>
+</figure>
+
+<hr>
+
+<h2 id="part4"><a href="#part4">Part 4: 새로 배운 것인가, 더 잘 꺼내는 것인가</a></h2>
+
+<h3 id="passk"><a href="#passk">pass@k: 여러 번 시도하면 누가 더 많이 푸나</a></h3>
+
+<p>RL을 마친 모델은 분명히 점수가 높다. 그런데 한 번 만에 맞힐 확률이 오른 것과 못 풀던 문제를 풀게 된 것은 다르다. 칭화대 연구진은 둘을 pass@k로 갈라 보았다<span class="cite" data-cite="a2504_13837"></span>. 문제마다 \(k\)번 풀게 하고 한 번이라도 맞으면 풀 수 있는 문제로 친다. \(k\)가 크면 모델이 닿을 수 있는 범위를 재는 셈이다.</p>
+
+<p>\(k = 1\)에서는 RL 모델이 이겼다. 그러나 \(k\)가 수십에서 수백으로 가면 학습 전 모델이 따라잡고 앞질렀다. 수학, 코딩, 그림이 있는 문제에서 모두 그랬다. PPO, GRPO, RLOO, DAPO 등 여섯 알고리즘의 차이는 작았다. 적어도 이 실험에서는 식의 항을 고치는 것으로 이 그림이 바뀌지 않았다. 반면 더 강한 모델의 풀이를 따라 배운 distillation 모델은 Minerva 벤치마크의 모든 \(k\)에서 학습 전 모델보다 위에 있었다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2504.13837-fig1-own.png" width="1494" height="759" loading="lazy" alt="Yue et al. Figure 1"></div>
+    <figcaption><span class="fignum"></span>왼쪽에서 RL은 자주 가던 정답 길(문제 A)을 굵게 만들고, 드물게 가던 정답 길(문제 B)은 잃는다. 오른쪽은 학습이 진행될수록 \(k = 1\)은 오르고 \(k = 256\)은 내려가는 모습이다.
+        <span class="src">원 논문 Figure 1 캡처 — Yue et al., 2025, <i>Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?</i>, p.2</span></figcaption>
+</figure>
+
+<figure class="figure l-page" id="fig-passk-viz">
+    <div class="viz-head"><span class="pill">Interactive</span> RL을 세게 할수록 무엇을 얻고 잃나</div>
+    <div id="passk-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>개념을 보이기 위한 예시 계산이다. 문제 40개의 정답 확률을 정해 두고, RL이 확률 10%가 넘는 문제는 더 잘 풀게, 그보다 낮은 문제는 더 못 풀게 만든다고 가정했다. 시도 횟수와 RL의 세기를 바꿔 두 곡선이 어디서 만나는지 보자.</figcaption>
+</figure>
+
+<p>반론의 여지는 있다. 학습 때 풀이를 8개에서 32개로 늘리면 범위가 조금 넓어졌고, 저자들은 규모를 훨씬 키우면 결과가 달라질지는 열어 두었다. 실제로 쓸 때 한 문제를 256번 풀게 하고 정답을 골라낼 방법이 없다면, 한 번에 맞히는 능력이 더 값지다는 점도 기억해야 한다.</p>
+
+<h3 id="absolute-zero"><a href="#absolute-zero">Absolute Zero: 문제까지 스스로 낸다</a></h3>
+
+<p>R1 방식에도 사람이 만든 것이 남아 있다. 바로 문제와 정답이다. Absolute Zero는 이것마저 없앴다<span class="cite" data-cite="a2505_03335"></span>. 한 모델이 출제자와 풀이자를 번갈아 맡는다. 문제는 프로그램, 입력, 출력 세 개 중 하나를 가리고 맞히는 것이다. 정답은 Python으로 실행해 확인한다. 사람이 준 것은 입력을 그대로 돌려주는 한 줄짜리 함수 하나였다.</p>
+
+<p>출제자의 보상이 핵심이다. 풀이자가 여러 번 풀어 모두 맞히거나 모두 틀리는 문제에는 0점을 준다. 가끔 맞히는 문제가 높은 점수를 받는다. DAPO가 버린 '배울 것 없는 문제'를 여기서는 출제 단계에서 막는 셈이다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2505.03335-fig4-own.png" width="1494" height="834" loading="lazy" alt="Zhao et al. Figure 4"></div>
+    <figcaption><span class="fignum"></span>위쪽 길은 문제를 내고 얼마나 배울 만한지 점수를 받는다. 아래쪽 길은 문제를 풀고 맞았는지 점수를 받는다. 두 점수로 같은 모델을 함께 고친다.
+        <span class="src">원 논문 Figure 4 캡처 — Zhao et al., 2025, <i>Absolute Zero: Reinforced Self-play Reasoning with Zero Data</i>, p.5</span></figcaption>
+</figure>
+
+<p>코드 문제만 스스로 풀었는데 수학도 늘었다. Qwen2.5-7B에서 출발한 모델의 수학 평균은 27.5에서 38.4로 올랐다. 사람이 고른 수학 데이터로 학습한 모델 중에는 45.8인 것도 있으니, 수학만 보면 아직 뒤진다. 같은 방법을 코드에 특화된 모델에 쓰면 모델이 클수록 더 많이 올랐다. 3B는 5.7점, 7B는 10.2점, 14B는 13.2점이다. 저자들은 다섯 평가 중 넷에서 \(k\)를 512까지 늘려도 학습 전 모델에 뒤지지 않았다고 보고했다. pass@k 논문과 다른 결과라 더 확인이 필요하다. 안전 문제도 남았다. Llama 3.1 8B 실험에서는 사람보다 똑똑해지겠다는 식의 걱정스러운 생각이 가끔 나왔다.</p>
+
+<hr>
+
+<h2 id="part5"><a href="#part5">Part 5: 2026년의 질문</a></h2>
+
+<h3 id="ratio"><a href="#ratio">비율은 꼭 필요한가</a></h3>
+
+<p>Part 3의 논문들은 비율을 어떻게 잴지 다퉜다. 2026년 11월의 한 논문은 비율이 하는 두 가지 일을 떼어 놓았다<span class="cite" data-cite="a2611_15404"></span>. 하나는 옛 모델이 만든 풀이로 지금 모델을 고칠 때 생기는 어긋남을 보정하는 일이고, 다른 하나는 clip으로 너무 큰 변화를 막는 일이다. 보정만 없애면 학습은 멀쩡했다. clip을 없애면 GRPO는 흔들렸다. 필요한 것은 보정이 아니라 울타리였다.</p>
+
+<p>그런데 풀이를 만들 때마다 한 번만 고치면 옛 모델과 지금 모델이 같다. 비율은 늘 1이고 clip은 한 번도 작동하지 않는다. 울타리가 있는데 꺼져 있는 것이다. 저자들의 LGPO는 비율 대신 지금 모델이 그 풀이에 준 확률을 본다. 이미 거의 확신하는 풀이는 학습에서 뺀다. 확신이 큰 곳을 조금 고치는 일이 모델 전체를 크게 바꾸기 때문이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/2611.15404-fig4.png" width="650" height="640" loading="lazy" alt="Zhang et al. Figure 4"></div>
+    <figcaption><span class="fignum"></span>풀이를 새로 만들 때마다 한 번만 고치는 설정이다. 과제는 주어진 수로 목표 수를 만드는 Countdown이다. 파란색 GRPO는 약 400단계를 지나 무너지고 초록색 LGPO는 유지된다.
+        <span class="src">원 논문 Figure 4 캡처 — Zhang et al., 2026, <i>Is the Importance Ratio Necessary for Stable Reinforcement Learning in LLMs?</i>, p.7</span></figcaption>
+</figure>
+
+<p>옛 확률을 다시 계산하는 표준 구현과 비교하면 학습 시간도 평균 약 18% 줄었다. Part 2의 REINFORCE 연구는 clip이 필요 없다고 했으니 엇갈려 보인다. 과제와 벌점 설정이 다르고, 이 논문도 울타리 없이 안정된 경우가 있다고 적었다. 실험은 1.5B와 3B 모델뿐이라 큰 모델에서도 같은지는 모른다.</p>
+
+<h3 id="compose"><a href="#compose">조각을 배우면 합칠 수 있는가</a></h3>
+
+<p>다른 논문은 무엇을 문제로 줄지를 물었다<span class="cite" data-cite="a2609_19465"></span>. 자료구조에 값을 한 번 넣거나 지우는 문제만 RL로 배운 모델이, 넣고 지우기를 여러 번 이어 하는 문제를 풀 수 있을까? Qwen3-4B-Instruct로 실험하니 거의 그러지 못했다. 거꾸로 이어진 문제로 배운 모델은 한 단계짜리 문제도 잘 풀었다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2609.19465-fig3.png" width="1222" height="788" loading="lazy" alt="He et al. Figure 3"></div>
+    <figcaption><span class="fignum"></span>위 줄은 한 단계 문제, 아래 줄은 이어진 문제의 정답률이다. 아래 줄에서 문제가 학습 때보다 길어지면, 한 단계로 배운 빨간색은 학습 전(초록색)과 큰 차이가 없다. 이어진 문제로 배운 파란색은 두 줄 모두에서 대체로 오른다.
+        <span class="src">원 논문 Figure 3 캡처 — He et al., 2026, <i>Compositional Reasoning in Language Models under Reinforcement Learning Post-Training</i>, p.5</span></figcaption>
+</figure>
+
+<p>한 단계의 실수는 뒤로 갈수록 쌓이고, 중간 상태는 한 단계 문제에 나오지 않던 모양이기 때문이라고 저자들은 설명한다. 문제가 길어지면 파란색도 크게 떨어진다. 도구 호출에서도 비슷한 경향을 봤지만 예비 실험이다.</p>
+
+<hr>
+
+<h2 id="conclusion"><a href="#conclusion">정리</a></h2>
+
+<table>
+<tr><th>논문</th><th>바꾼 것</th></tr>
+<tr><td>Let's Verify, Math-Shepherd</td><td>답 대신 단계에 점수, 표시는 사람에서 자동으로</td></tr>
+<tr><td>DeepSeekMath, R1</td><td>무리 평균과 비교, 규칙으로 검산</td></tr>
+<tr><td>RLOO</td><td>PPO에서 가치 모델, clip, 비율을 뺀다</td></tr>
+<tr><td>DAPO</td><td>clip 위쪽을 넓히고, 배울 것 없는 문제를 뺀다</td></tr>
+<tr><td>Dr. GRPO</td><td>길이와 표준편차로 나누지 않는다</td></tr>
+<tr><td>GSPO</td><td>비율을 풀이 전체에 하나만 둔다</td></tr>
+<tr><td>pass@k 연구</td><td>RL이 풀 수 있는 범위를 넓히는지 잰다</td></tr>
+<tr><td>Absolute Zero</td><td>문제도 모델이 내고 실행으로 확인</td></tr>
+<tr><td>LGPO</td><td>비율 대신 지금 모델의 확률로 울타리를 친다</td></tr>
+</table>
+
+<p>식에 대해서는 의견이 모이고 있다. 길이로 나누는 항은 DAPO와 Dr. GRPO가 따로따로 문제로 짚었다. 보상이 풀이 하나에 주어지면 학습도 풀이 단위로 하는 편이 자연스럽다는 생각도 퍼졌다. 이름이 다른 방법들이 실은 같은 식의 몇 군데를 고친 것이라는 점을 알면 새 논문도 읽기 쉽다.</p>
+
+<p>열린 질문은 식 바깥에 있다. RL이 원래 모델의 범위를 넘게 하려면 규모가 필요한지, 더 나은 탐색이 필요한지, 문제를 다르게 내야 하는지 아직 모른다. 이 글의 증거는 대부분 답을 검산할 수 있는 수학과 코드에서 나왔다. 검산할 수 없는 일에서는 다시 <a href="../preference-learning/index.html">사람의 선호를 배우는 문제</a>로 돌아가야 한다. 이렇게 길어진 생각을 언제 멈출지는 <a href="../adaptive-thinking/index.html">생각의 길이를 조절하는 글</a>에서 다룬다.</p>
+
+</d-article>
+
+<d-appendix>
+    <h3>Footnotes</h3>
+    <ol id="footnote-list"></ol>
+
+    <h3>References</h3>
+    <ol id="reference-list"></ol>
+
+    <h3>원 논문 캡처에 대하여</h3>
+    <p>이 글의 논문 그림과 표는 모두 원 논문 PDF를 내려받아 캡션까지 포함해 직접 잘라낸 것이고, 내용은 수정하지 않았다. 사용한 PDF는 Lightman et al.(arXiv:2305.20050), Wang et al.(arXiv:2312.08935), Yu et al.(arXiv:2503.14476), Liu et al.(arXiv:2503.20783), Zheng et al.(arXiv:2507.18071), Yue et al.(arXiv:2504.13837), Zhao et al.(arXiv:2505.03335), Zhang et al.(arXiv:2611.15404), He et al.(arXiv:2609.19465)이다.</p>
+
+    <h3>Citation Information</h3>
+    <pre class="citation-block">@article{kim2026reasoningrl,
+  title  = {추론을 가르치는 RL: Process Reward에서 GRPO 이후까지},
+  author = {Kim, Taeyeong},
+  year   = {2026},
+  note   = {personal_study, LLM Part 11}
+}</pre>
+</d-appendix>
+
+<script src="refs.js?v=1"></script>
+<script src="../../assets/thread.js?v=3"></script>
+<script src="../../assets/viz.js?v=1"></script>
+<script src="figures.js?v=1"></script>
+</body>
+</html>

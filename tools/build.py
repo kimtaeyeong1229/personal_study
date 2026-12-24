@@ -244,7 +244,7 @@ def home(D):
         <div class="toc">
 {body}
             <div class="date">최근 글</div>
-{''.join(article(a, '') for a in D['articles'][:3])}        </div>
+{''.join(article(a, '') for a in sorted(D['articles'], key=lambda a: (a.get('added', ''), a['date']), reverse=True)[:4])}        </div>
     </div>
 
 {footer()}</body>

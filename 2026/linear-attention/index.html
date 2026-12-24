@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attention의 비용을 줄이는 두 길: Mamba와 Linear Attention, 그리고 Sparse Attention</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/viz.css?v=1">
+</head>
+<body>
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../llm/pre-training/index.html">Pre-training</a>
+</div>
+
+<d-title>
+    <h1>Attention의 비용을 줄이는 두 길:<br>Mamba와 Linear Attention, 그리고 Sparse Attention</h1>
+    <div class="hero">
+        <div id="hero-viz" class="viz-root"></div>
+        <div class="hero-hint">위는 읽은 내용을 크기가 정해진 메모장에 옮겨 적는 길, 아래는 원문을 모두 두고 필요한 블록만 다시 펴 보는 길이다.</div>
+    </div>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Taeyeong Kim</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Affiliations</h3>
+            <div>Independent Study</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 24, 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Timeline</h3>
+            <div>May 2023 –<br>October 2025</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px; white-space: nowrap;">LLM · Part 9;</span>
+                <span style="margin-right: 10px; white-space: nowrap;">논문 그림은 모두 원 논문 PDF에서 직접 캡처</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#part1">Part 1: 과거를 메모장 하나에 담기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#toy">칸이 두 개뿐인 메모장</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#linear">Softmax를 빼면 순서를 바꿀 수 있다</a></div>
+        <div><a href="#part2">Part 2: 흐리게 하기에서 골라 적기로</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#rwkv-retnet">RWKV와 RetNet: 학습은 한꺼번에, 생성은 한 칸씩</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#mamba">Mamba: 무엇을 적을지 내용을 보고 정한다</a></div>
+        <div><a href="#part3">Part 3: 좁은 메모장이 잃는 것</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#recall">정확히 꺼내기가 어렵다</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#delta">Gated DeltaNet: 틀린 만큼 고치고, 필요하면 지운다</a></div>
+        <div><a href="#part4">Part 4: Hybrid, 그리고 골라 읽기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#hybrid">Attention 몇 층이면 충분하다</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#nsa">NSA: 원문은 두고 필요한 블록만 읽는다</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#when">짧은 글에서는 이득이 작다</a></div>
+        <div><a href="#conclusion">정리</a></div>
+    </nav>
+</d-contents>
+
+<p>Attention은 새 토큰을 하나 만들 때마다 앞의 모든 토큰을 다시 읽는다. 1,000토큰짜리 글이면 토큰 쌍을 약 50만 번 비교한다. 글이 10배 길어지면 비교는 약 5,000만 번, 즉 100배가 된다. 비용이 길이의 제곱으로 커지는 것이다.</p>
+<p>짧은 대화에서는 견딜 만했다. 하지만 코드 저장소를 통째로 읽거나 도구를 쓰며 오래 일하는 모델에게는 이 비용이 곧 한계가 된다. 2023년부터 이어진 연구는 크게 두 길로 나뉜다. 하나는 과거를 크기가 정해진 메모장에 요약하는 길이고, 다른 하나는 과거를 그대로 두되 필요한 곳만 골라 읽는 길이다.</p>
+
+<div class="callout">
+<ul>
+<li><b>요약하는 길.</b> RWKV, RetNet, Mamba, Gated DeltaNet은 고정 크기의 상태만 들고 다닌다. 길이가 늘어도 토큰당 비용이 그대로다.</li>
+<li><b>잃는 것.</b> 메모장이 좁으면 앞에서 본 값을 정확히 꺼내지 못한다. 그래서 Attention 층을 몇 개 섞은 Hybrid가 자리를 잡았다.</li>
+<li><b>골라 읽는 길.</b> NSA는 원문을 버리지 않고, 거친 요약으로 훑은 뒤 중요한 블록만 원문으로 읽는다.</li>
+</ul>
+</div>
+
+<h2 id="part1"><a href="#part1">Part 1: 과거를 메모장 하나에 담기</a></h2>
+<p>Attention의 비용에는 두 얼굴이 있다. 학습이나 긴 입력을 처리할 때는 계산량이 문제다. 한 토큰씩 답을 생성할 때는 메모리가 문제다. 모델은 앞 토큰들의 Key와 Value를 KV Cache에 쌓아 두고, 토큰을 하나 만들 때마다 그것을 전부 다시 불러온다. 문맥이 길수록 쌓이는 양도, 불러오는 양도 늘어난다. Attention의 기본 구조가 낯설다면 <a href="../transformer-gpt2/index.html">Transformer 글</a>을 먼저 보면 좋다.</p>
+<h3 id="toy"><a href="#toy">칸이 두 개뿐인 메모장</a></h3>
+<p>수식 전에 아주 작은 예를 보자. 메모장에 칸이 두 개 있다. 글에서 “A는 3, B는 5”를 읽으면 칸은 [3, 5]가 된다. 나중에 A를 물으면 첫 칸을 보고 3이라고 답한다. 원문을 다시 읽을 필요가 없다. 글이 천 줄로 늘어도 메모장은 여전히 두 칸이다. 이렇게 과거를 대신하는 고정 크기의 메모를 <b>상태(state)</b>라고 부른다.</p>
+<p>이제 “A는 7로 바뀌었다”가 나온다. 메모장을 고치는 방법에 따라 결과가 달라진다.</p>
+<ul>
+<li><b>더하기만 하면</b> [10, 5]가 된다. A를 물으면 3과 7이 섞인 10이 나온다.</li>
+<li><b>먼저 전체를 절반으로 흐리게 하면</b> [8.5, 2.5]가 된다. 옛 A는 덜 섞이지만 멀쩡하던 B까지 망가진다.</li>
+<li><b>틀린 만큼만 고치면</b> 지금 적힌 3과 새 값 7의 차이인 4만 첫 칸에 더한다. [7, 5]가 되어 둘 다 맞는다. 이것이 <b>Delta Rule</b>이다.</li>
+</ul>
+<p>한계도 바로 보인다. 칸이 둘인데 C까지 적어야 하면 C는 A와 B의 칸을 나눠 쓸 수밖에 없다. 어떤 규칙을 써도 서로 번진다. 이 글의 절반은 “무엇을 적고, 언제 흐리게 하고, 어떻게 고칠 것인가”에 대한 이야기다.</p>
+
+<figure class="figure l-page" id="fig-memory-viz">
+    <div class="viz-head"><span class="pill">Interactive</span> 두 칸짜리 메모장에 적어 보기</div>
+    <div id="memory-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>단계를 옮기며 규칙과 감쇠를 바꿔 보자. 마지막 단계의 C는 A, B와 칸을 나눠 쓰는 Key라서 어떤 규칙으로도 셋을 모두 맞힐 수 없다. 개념을 보이기 위한 예시 계산이며, 실제 모델은 감쇠와 쓰는 세기를 토큰마다 스스로 정한다.</figcaption>
+</figure>
+
+<h3 id="linear"><a href="#linear">Softmax를 빼면 순서를 바꿀 수 있다</a></h3>
+<p>예시를 식으로 옮기면 Linear Attention이 된다. 앞의 “A”는 Key \(k\), “3”은 Value \(v\), 질문은 Query \(q\)다. Softmax를 빼면 출력은 과거 토큰들의 단순한 합이라 묶는 순서를 바꿀 수 있다.</p>
+\[ o_t = \sum_{i \le t} v_i\,(k_i^\top q_t) = \Big(\sum_{i \le t} v_i k_i^\top\Big) q_t = S_t\, q_t,\qquad S_t = S_{t-1} + v_t k_t^\top \]
+<p>왼쪽은 과거 토큰을 모두 다시 본다. 오른쪽은 행렬 \(S_t\) 하나만 보면 된다. \(S_t\)가 메모장이고, 새 토큰은 “더하기만 하는” 규칙으로 적힌다. 이 단순한 형태는 언어 모델링에서 Transformer에 크게 뒤졌다<span class="cite" data-cite="a2412_06464"></span>. Part 2와 3의 논문들은 이 메모장을 고치는 규칙을 하나씩 바꿔 간다.</p>
+<p>대가도 분명하다. \(S_t\)의 크기는 Key와 Value의 차원으로 정해진다. 서로 완전히 구별되는 Key는 그 차원 수만큼만 존재한다. 글이 그보다 길어지면 메모가 겹치기 시작한다. Gated DeltaNet 논문은 이를 기억 충돌(memory collision)이라고 부르며, 정확한 검색을 방해하는 원인으로 꼽는다.</p>
+
+<hr>
+
+<h2 id="part2"><a href="#part2">Part 2: 흐리게 하기에서 골라 적기로</a></h2>
+<h3 id="rwkv-retnet"><a href="#rwkv-retnet">RWKV와 RetNet: 학습은 한꺼번에, 생성은 한 칸씩</a></h3>
+<p>상태를 들고 다니는 모델은 예전에도 있었다. RNN이다. 문제는 앞 단계가 끝나야 다음을 계산할 수 있어 학습을 병렬로 돌리기 어렵다는 점이었다. RWKV<span class="cite" data-cite="a2305_13048"></span>는 단계마다 이어지는 계산을 가벼운 원소별 연산만 남기고, 무거운 행렬 곱은 모든 위치에서 한꺼번에 처리했다. 과거 정보는 채널마다 배운 속도로 흐려진다. 저자들은 이 구조를 14B 파라미터까지 키웠고, 비슷한 크기의 Transformer와 견줄 만한 성능을 보고했다.</p>
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/2305.13048-fig7c.png" width="690" height="528" loading="lazy" alt="Peng et al. Figure 7"></div>
+    <figcaption><span class="fignum"></span>글을 생성하는 데 걸린 누적 시간. Transformer들은 토큰이 늘수록 곡선이 가팔라지고, 3B 크기의 RWKV(보라색)는 직선으로 늘어난다.
+        <span class="src">원 논문 Figure 7 캡처 — Peng et al., 2023, <i>RWKV: Reinventing RNNs for the Transformer Era</i>, p.8</span></figcaption>
+</figure>
+<p>RetNet<span class="cite" data-cite="a2307_08621"></span>의 저자들은 병렬 학습, 싼 추론, 좋은 성능을 동시에 얻기 어려운 “불가능한 삼각형”을 목표로 삼았다. 이들은 같은 계산을 두 모양으로 쓸 수 있음을 보였다. 학습할 때는 Attention처럼 행렬로 한꺼번에 계산하고, 생성할 때는 상태 하나만 갱신한다. 두 식의 결과는 같다. 흐려지는 비율 \(\gamma\)는 Head마다 다르게 정해 두어, 어떤 Head는 최근을, 어떤 Head는 먼 과거를 맡는다.</p>
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/2307.08621-fig3.png" width="1077" height="507" loading="lazy" alt="Sun et al. Figure 3"></div>
+    <figcaption><span class="fignum"></span>같은 층의 두 얼굴. 왼쪽은 학습에 쓰는 병렬 형태, 오른쪽은 생성에 쓰는 순환 형태다. 오른쪽에서 이전 상태에 \(\gamma\)를 곱해 흐리게 한 뒤 새 정보를 더한다.
+        <span class="src">원 논문 Figure 3 캡처 — Sun et al., 2023, <i>Retentive Network: A Successor to Transformer for Large Language Models</i>, p.4</span></figcaption>
+</figure>
+<p>저자들은 6.7B 모델, 입력 8k 조건에서 Transformer보다 메모리는 3.4배 적고 처리량은 8.4배 많다고 보고했다. 다만 뒤에 나온 다른 팀의 비교에서는 품질이 Transformer에 못 미친 경우가 있다. Part 3에서 그 숫자를 본다.</p>
+
+<h3 id="mamba"><a href="#mamba">Mamba: 무엇을 적을지 내용을 보고 정한다</a></h3>
+<p>RetNet의 \(\gamma\)는 고정값이다. 중요한 전화번호든 “음, 그러니까”든 똑같은 속도로 흐려진다. Mamba<span class="cite" data-cite="a2312_00752"></span>는 여기를 문제로 짚었다. 적은 칸에 긴 글을 담으려면 필요한 토큰만 적고 나머지는 흘려보내야 한다. 이것이 <b>선택(selection)</b>이다.</p>
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2312.00752-fig2.png" width="1507" height="565" loading="lazy" alt="Gu &amp; Dao Figure 2"></div>
+    <figcaption><span class="fignum"></span>왼쪽 Copying은 간격이 일정해 시간만 세면 풀린다. 오른쪽 위 Selective Copying은 색칠된 토큰이 아무 데나 나와서, 내용을 보고 골라 적어야 한다. 오른쪽 아래는 앞에서 본 짝을 찾아오는 Induction Heads 과제다.
+        <span class="src">원 논문 Figure 2 캡처 — Gu &amp; Dao, 2023, <i>Mamba: Linear-Time Sequence Modeling with Selective State Spaces</i>, p.6</span></figcaption>
+</figure>
+<p>Mamba는 State Space Model(SSM)이라는 계열에서 나왔다. 상태 \(h\)를 갱신하고 읽는 식은 짧다.</p>
+\[ h_t = \bar{A}_t\, h_{t-1} + \bar{B}_t\, x_t, \qquad y_t = C_t\, h_t \]
+<p>이전 SSM은 세 행렬이 모든 위치에서 같았다. Mamba는 이 값들을 현재 토큰 \(x_t\)에서 계산한다. 그중 핵심은 보폭 \(\Delta\)다. \(\Delta\)가 크면 옛 상태를 지우고 현재 입력에 집중하며, 작으면 상태를 지키고 현재 입력을 무시한다.</p>
+<p>효과는 분명했다. Selective Copying 정확도는 선택이 없는 S4 층이 18.3%, 같은 자리에 선택을 넣은 층이 97.0%였다. 언어 모델에서는 Mamba-2.8B의 과제 평균이 63.3으로, 같은 데이터로 학습한 두 배 이상 큰 Pythia-6.9B의 61.7을 넘었다.</p>
+<p>짝을 찾아오는 Induction Heads 과제도 인상적이다. 길이 256으로만 학습한 2층 모델이 100만 토큰이 넘는 길이에서도 완벽하게 답했다. 다만 이 과제는 어휘가 16개뿐이고, 답에 필요한 토큰만 기억한 채 사이의 글은 모두 무시하면 된다. 필요한 것을 골라 오래 지키는 능력을 보여 줄 뿐, 많은 것을 외우는 능력까지 보여 주지는 않는다. 이 차이가 Part 3의 주제다.</p>
+<p>후속인 Mamba-2<span class="cite" data-cite="a2405_21060"></span>는 이 계산이 Attention과 얼마나 가까운지 따졌다. 상태의 모든 칸이 같은 비율로 흐려지도록 단순화하면, SSM은 감쇠가 붙은 Linear Attention과 같은 식이 된다. 그러면 GPU가 잘하는 행렬 곱으로 계산할 수 있다. 상태 크기 64에서 Mamba의 구현보다 2~8배 빨라졌고, 덕분에 상태를 더 크게 쓸 수 있게 되었다.</p>
+
+<hr>
+
+<h2 id="part3"><a href="#part3">Part 3: 좁은 메모장이 잃는 것</a></h2>
+<h3 id="recall"><a href="#recall">정확히 꺼내기가 어렵다</a></h3>
+<p>평균 점수만 보면 문제가 풀린 듯했다. 약점은 “앞에서 본 값을 그대로 말하라”고 할 때 드러난다. RWKV 저자들도 한계로 적었다. 긴 과거를 벡터 하나로 흘려보내므로, 아주 긴 문맥 속의 사소한 정보를 떠올리는 과제에서 불리할 수 있다는 것이다.</p>
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/2405.21060-fig8.png" width="1510" height="527" loading="lazy" alt="Dao &amp; Gu Figure 8"></div>
+    <figcaption><span class="fignum"></span>Key와 Value 짝을 여러 개 외웠다가 답하는 과제(MQAR). 길이 1,024에서 Mamba(초록)는 거의 0이고, Mamba-2는 상태 크기 N을 키울수록 좋아진다.
+        <span class="src">원 논문 Figure 8 캡처 — Dao &amp; Gu, 2024, <i>Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality</i>, p.28</span></figcaption>
+</figure>
+<p>이 그림은 메모장 크기가 곧 기억력임을 보여 준다. 저자들은 이 과제에서 큰 상태의 Mamba-2가 일반 Attention보다도 낫다고 보고했다. 그러나 이것은 작은 모델로 한 합성 실험이다. 실제 문서로 옮기면 그림이 달라진다.</p>
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/2412.06464-table4c.png" width="693" height="495" loading="lazy" alt="Yang et al. Table 4"></div>
+    <figcaption><span class="fignum"></span>2K 토큰으로 자른 실제 문서에서 정보를 찾는 과제. 위 묶음은 상태만 쓰는 모델, 아래 묶음은 Attention을 쓰거나 섞은 모델이다. 모두 같은 1.3B 크기와 같은 학습 데이터다.
+        <span class="src">원 논문 Table 4 캡처 — Yang et al., 2024, <i>Gated Delta Networks: Improving Mamba2 with Delta Rule</i>, p.7</span></figcaption>
+</figure>
+<p>상태만 쓰는 모델은 가장 나은 것도 평균 30.6이고 Transformer는 37.0이다. RetNet은 22.9에 머문다. 같은 논문의 상식 추론 평균에서는 순서가 거꾸로다. Transformer가 52.25, Mamba-2가 54.89다. 즉 언어를 이해하는 점수로는 이 손실이 보이지 않는다.</p>
+<p>합성 실험의 결론도 설정에 따라 달라진다. Kimi Linear 논문<span class="cite" data-cite="a2510_26692"></span>은 같은 종류의 짝 외우기, 글자열을 거꾸로 옮겨 적기, 상태 추적의 세 과제를 2층 모델로 시험했다. 저자들은 Mamba-2가 이 설정에서 세 과제 모두 실패했다고 적었다. 앞 그림의 성공과 모순처럼 보이지만 상태 크기, 길이, 학습 방법이 서로 다르다. “이 구조는 기억을 잘한다”는 말에는 늘 어떤 조건이었는지가 따라붙어야 한다.</p>
+
+<h3 id="delta"><a href="#delta">Gated DeltaNet: 틀린 만큼 고치고, 필요하면 지운다</a></h3>
+<p>Mamba-2의 감쇠는 모든 기억을 한꺼번에 흐리게 한다. A 하나를 고치려다 B도 잃는다. 반대로 Delta Rule만 쓰는 DeltaNet은 한 짝씩 정확히 고치지만, 주제가 바뀌어도 메모장을 한 번에 비울 수 없다. Gated DeltaNet<span class="cite" data-cite="a2412_06464"></span>은 둘을 한 식에 넣었다.</p>
+\[ S_t = \alpha_t\, S_{t-1}\,(I - \beta_t k_t k_t^\top) + \beta_t\, v_t k_t^\top \]
+<p>\(\alpha_t\)는 전체를 얼마나 남길지, \(\beta_t\)는 해당 Key를 얼마나 세게 고칠지 정한다. \(\alpha_t\)가 0에 가까우면 메모장을 비우고, 1에 가까우면 순수한 Delta Rule이 된다. 둘 다 토큰을 보고 계산한다.</p>
+<p>이 식에는 다른 해석도 있다. 메모장 \(S\)를 작은 모델의 가중치로 보면, Delta Rule은 “Key를 넣었을 때 Value가 나오도록” 경사하강을 한 걸음 하는 것과 같다. 글을 읽는 동안 작은 학습이 계속 일어나는 셈이다. 이때 \(\beta_t\)는 학습률, \(\alpha_t\)는 Weight Decay에 해당한다.</p>
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2412.06464-table2.png" width="1211" height="234" loading="lazy" alt="Yang et al. Table 2"></div>
+    <figcaption><span class="fignum"></span>긴 글 속에 숨긴 값 하나를 찾는 과제. S-NIAH-1은 반복되는 단순한 글, 2와 3은 실제 에세이 속에서 찾는다. 3은 값이 숫자가 아니라 긴 문자열(UUID)이다.
+        <span class="src">원 논문 Table 2 캡처 — Yang et al., 2024, p.5</span></figcaption>
+</figure>
+<p>표를 가로로 읽으면 두 도구의 역할이 갈린다. 배경이 단순한 첫 과제에서 Mamba-2는 8K 길이에 30.4까지 떨어지지만 DeltaNet은 98.8을 지킨다. 감쇠가 기억을 너무 빨리 지운 탓이다. 실제 에세이가 배경인 둘째 과제에서는 DeltaNet이 4K에서 18.6으로 무너진다. 필요 없는 내용을 치우지 못해 메모가 겹쳤기 때문이다. 둘을 합친 모델은 같은 조건에서 92.2다. 그래도 8K에서는 29.6이다. 좋은 규칙도 메모장의 크기를 이기지는 못한다.</p>
+
+<hr>
+
+<h2 id="part4"><a href="#part4">Part 4: Hybrid, 그리고 골라 읽기</a></h2>
+<h3 id="hybrid"><a href="#hybrid">Attention 몇 층이면 충분하다</a></h3>
+<p>그렇다면 대부분의 층은 싼 메모장으로 두고, 정확한 검색은 소수의 Attention 층에 맡기면 어떨까. Mamba-2 논문이 48층짜리 350M 모델에서 Attention 층의 수를 바꿔 보았다.</p>
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2405.21060-table2.png" width="1504" height="234" loading="lazy" alt="Dao &amp; Gu Table 2"></div>
+    <figcaption><span class="fignum"></span>Attention 층 수에 따른 Perplexity(낮을수록 좋다). 양 끝의 순수한 모델보다 가운데의 섞은 모델이 낫다.
+        <span class="src">원 논문 Table 2 캡처 — Dao &amp; Gu, 2024, p.31</span></figcaption>
+</figure>
+<p>0개일 때 8.60, 전부 Transformer일 때 8.68인데 6개만 넣으면 8.26이다. 앞의 검색 표에서도 Gated DeltaNet에 Attention을 섞은 모델이 39.0과 40.1로 Transformer의 37.0을 넘었다. 다만 그 Attention은 최근 2K 토큰만 보는 창이고 입력도 2K로 잘랐으므로, 훨씬 긴 문맥의 검색까지 보증하지는 않는다.</p>
+<p>Kimi Linear<span class="cite" data-cite="a2510_26692"></span>는 이 구성을 전체 48B, 활성 3B 파라미터의 모델에서 시험했다. 메모장 쪽은 Gated DeltaNet의 \(\alpha_t\)를 Head당 하나에서 채널마다 하나로 잘게 나눈 Kimi Delta Attention(KDA)이다. KDA 세 층마다 전체를 보는 Attention 한 층을 둔다. 저자들의 비교에서 이 3:1 비율의 검증 성적이 가장 좋았다.<span class="fn">검증 Perplexity는 3:1이 5.65, 1:1이 5.66으로 거의 같고, 7:1은 5.70, 15:1은 5.82로 나빠진다.</span></p>
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2510.26692-fig1.png" width="1438" height="692" loading="lazy" alt="Kimi Team et al. Figure 1"></div>
+    <figcaption><span class="fignum"></span>왼쪽은 성능과 생성 속도, 오른쪽은 문맥 길이에 따른 토큰당 생성 시간이다. MLA는 모든 층이 Attention인 기준 모델, GDN-H는 KDA 대신 Gated DeltaNet을 넣은 Hybrid다.
+        <span class="src">원 논문 Figure 1 캡처 — Kimi Team et al., 2025, <i>Kimi Linear: An Expressive, Efficient Attention Architecture</i>, p.1</span></figcaption>
+</figure>
+<p>저자들은 100만 토큰 문맥에서 토큰당 생성 시간이 11.48ms에서 1.84ms로 줄었다고 보고한다. 과거 토큰을 저장하는 KV Cache도 최대 75% 줄어든다. 네 층 중 세 층이 KV를 쌓지 않으니 자연스러운 숫자다. 128K 길이 벤치마크 평균은 54.5로 MLA의 52.2보다 높다. 모든 항목에서 이긴 것은 아니다. LongBench V2와 Frames에서는 MLA가 앞서고, GDN-H는 평균 51.2로 MLA보다 낮다. 섞기만 하면 저절로 좋아지는 것이 아니라는 뜻이다.</p>
+
+<h3 id="nsa"><a href="#nsa">NSA: 원문은 두고 필요한 블록만 읽는다</a></h3>
+<p>다른 길은 요약의 손실을 아예 피한다. 책을 외우는 대신 책장에 두고, 목차를 훑어 필요한 쪽만 펴는 방식이다. 이런 Sparse Attention은 전에도 많았지만 대개 다 학습한 모델에 나중에 얹었다. 모델은 모든 것을 읽는 데 맞춰 배웠는데 실전에서 갑자기 일부를 가리는 것이다. NSA<span class="cite" data-cite="a2502_11089"></span>는 처음부터 골라 읽으며 학습한다.</p>
+<p>고르는 단위도 바꿨다. 흩어진 토큰을 낱개로 뽑으면 계산은 줄어도 메모리 곳곳을 뒤져야 해서 GPU에서는 별로 빨라지지 않는다. 저자들은 학습된 모델의 Attention을 그려 보고, 점수가 높은 토큰들이 이웃끼리 뭉쳐 있음을 확인했다. 그래서 연속된 블록을 통째로 고른다.</p>
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2502.11089-fig2.png" width="1397" height="688" loading="lazy" alt="Yuan et al. Figure 2"></div>
+    <figcaption><span class="fignum"></span>세 갈래로 읽는다. 과거 전체를 블록 단위로 압축해 훑고(Compression), 그 점수가 높은 블록만 원문으로 읽고(Selection), 바로 앞 토큰은 모두 읽는다(Sliding).
+        <span class="src">원 논문 Figure 2 캡처 — Yuan et al., 2025, <i>Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention</i>, p.3</span></figcaption>
+</figure>
+<p>논문의 설정에서 하나의 Query는 32토큰 블록을 16토큰 간격으로 압축한 요약, 64토큰짜리 블록 16개, 최근 512토큰을 읽는다. 64K 길이에서 읽는 양은 65,536토큰에서 5,632토큰분으로 줄어 12분의 1쯤 된다. 논문이 내세우는 생성 속도 11.6배는 이 읽기량으로 계산한 기대값이다. 학습 쪽에서는 64K 길이의 순전파 최대 9.0배, 역전파 최대 6.0배를 측정했다.</p>
+<p>27B 모델에서 품질은 떨어지지 않았다. LongBench 평균은 0.469로 전체 Attention의 0.437보다 높았고, 64K 길이의 바늘 찾기 과제는 모두 맞혔다. 저자들의 자체 비교지만, 눈에 띄는 줄이 하나 있다. 전체 Attention 점수를 다 계산한 뒤 가장 높은 토큰만 남긴 방식(Exact-Top)은 0.423으로 오히려 전체 Attention보다 낮았다. 정답에 가깝게 골라도, 다 배운 뒤에 가리면 손해라는 것이다. 처음부터 골라 읽도록 학습한 이유가 여기에 있다.</p>
+
+<figure class="figure l-page" id="fig-cost-viz">
+    <div class="viz-head"><span class="pill">Interactive</span> 저장하는 양과 읽는 양은 다르다</div>
+    <div id="cost-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>문맥 길이를 움직여 층 하나가 평균적으로 저장하고 읽는 양을 비교해 보자. NSA의 읽기량은 논문 Table 4의 설정(압축 간격 16, 블록 64토큰 16개, 창 512)을 그대로 계산했다. 상태의 크기는 Head 차원을 128로 놓고 토큰 64개분으로 환산한 예시 계산이다.</figcaption>
+</figure>
+
+<p>위 그림에서 두 길의 성격이 갈린다. 상태를 쓰는 층은 저장과 읽기가 모두 상수다. NSA는 읽기를 크게 줄이지만, 어느 블록이 뽑힐지 모르니 과거는 계속 보관해야 한다. 대신 원문이 남아 있어 정확한 값을 꺼낼 수 있다.</p>
+<h3 id="when"><a href="#when">짧은 글에서는 이득이 작다</a></h3>
+<p>두 길 모두 긴 문맥을 위한 도구다. NSA의 읽기량은 8K 길이에서 4분의 1로 줄지만 64K에서는 12분의 1 가까이 준다. Mamba-2 저자들도 2K 정도의 짧은 길이에서는 모델 전체의 학습이 Transformer보다 느릴 수 있다고 적었다. Transformer는 층의 절반이 GPU에서 아주 빠른 MLP인데, Mamba-2는 같은 파라미터 수를 모두 SSM 층으로 채우기 때문이다. Kimi Linear의 입력 처리 속도 역시 4K~16K에서는 기준 모델과 비슷하고, 128K부터 차이가 벌어져 100만 토큰에서 2.9배가 된다.</p>
+<p>그래서 “몇 배 빠르다”는 문장을 읽을 때는 길이를 함께 확인해야 한다. Transformer와 비교한 큰 배수는 대부분 문맥이 길 때의 값이다. 그 배수가 학습인지 입력 처리인지 생성인지도 논문마다 다르다.</p>
+
+<hr>
+
+<h2 id="conclusion"><a href="#conclusion">정리</a></h2>
+<table>
+<thead><tr><th>논문</th><th>한 줄 기여</th></tr></thead>
+<tbody>
+<tr><td>RWKV</td><td>RNN 방식을 14B까지 병렬로 학습</td></tr>
+<tr><td>RetNet</td><td>같은 층을 병렬과 순환, 두 형태로 계산</td></tr>
+<tr><td>Mamba</td><td>내용을 보고 적을 것을 고르는 선택</td></tr>
+<tr><td>Mamba-2</td><td>SSM과 Linear Attention을 잇고 상태 확대</td></tr>
+<tr><td>Gated DeltaNet</td><td>전체 감쇠와 부분 수정을 한 식으로 결합</td></tr>
+<tr><td>Kimi Linear</td><td>3:1 Hybrid를 48B 규모에서 비교</td></tr>
+<tr><td>NSA</td><td>골라 읽기를 사전학습부터 적용</td></tr>
+</tbody>
+</table>
+<p>지금까지의 결과가 가리키는 방향은 “하나로 통일”보다 “나눠 맡기기”다. 메모장은 흐름을 싸게 이어 가고, 드문 Attention 층이 정확한 검색을 맡는다. 두 길은 서로 배타적이지도 않다. <a href="../qwen-next-architecture/index.html">Qwen 글</a>에서 본 모델은 네 층 중 세 층을 Gated DeltaNet으로 두고, 남은 Attention 층마저 Sparse Attention으로 바꿨다. 반대로 <a href="../minimax-pipeline/index.html">MiniMax 글</a>의 모델들은 감쇠가 고정된 Lightning Attention으로 시작했다가 Sparse Attention으로 옮겨 갔다.</p>
+<p>아직 열린 질문도 있다. 섞는 비율은 논문마다 다르다. Mamba-2의 작은 실험에서는 약 10%, Kimi Linear에서는 25%가 가장 좋았다. 여기 실린 속도와 품질은 대부분 저자들이 직접 잰 값이고, 모델 크기와 데이터가 달라 서로 바로 비교할 수 없다. 메모장이 얼마나 커야 충분한지, 그 답이 과제에 따라 얼마나 달라지는지는 아직 정해진 법칙이 없다.</p>
+
+</d-article>
+
+<d-appendix>
+    <h3>Footnotes</h3>
+    <ol id="footnote-list"></ol>
+
+    <h3>References</h3>
+    <ol id="reference-list"></ol>
+
+    <h3>원 논문 캡처에 대하여</h3>
+    <p>이 글의 논문 그림과 표는 모두 원 논문 PDF를 내려받아 캡션까지 포함해 직접 잘라낸 것이고, 내용은 수정하지 않았다. 사용한 PDF는 Peng et al.(arXiv:2305.13048), Sun et al.(arXiv:2307.08621), Gu & Dao(arXiv:2312.00752), Dao & Gu(arXiv:2405.21060), Yang et al.(arXiv:2412.06464), Kimi Team et al.(arXiv:2510.26692), Yuan et al.(arXiv:2502.11089)이다.</p>
+
+    <h3>Citation Information</h3>
+    <pre class="citation-block">@article{kim2026linearattention,
+  title  = {Attention의 비용을 줄이는 두 길: Mamba와 Linear Attention, 그리고 Sparse Attention},
+  author = {Kim, Taeyeong},
+  year   = {2026},
+  note   = {personal_study, LLM Part 9}
+}</pre>
+</d-appendix>
+
+<script src="refs.js?v=1"></script>
+<script src="../../assets/thread.js?v=3"></script>
+<script src="../../assets/viz.js?v=1"></script>
+<script src="figures.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jev와 판단 모델: 글을 쓰지 않고 확률만 답하는 모델</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/viz.css?v=1">
+</head>
+<body>
+
+<div class="article-header">
+    <a class="home-link" href="../../index.html">personal_study</a>
+    <a class="home-link" href="../../ml/jev/index.html">Jev</a>
+</div>
+
+<d-title>
+    <h1>Jev와 판단 모델:<br>글을 쓰지 않고 확률만 답하는 모델</h1>
+    <div class="hero">
+        <div id="hero-viz" class="viz-root"></div>
+        <div class="hero-hint">같은 문의를 두고 LLM은 토큰을 하나씩 쓰고, 판단 모델은 보기마다 확률을 한 번에 돌려준다.</div>
+    </div>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Taeyeong Kim</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Affiliations</h3>
+            <div>Independent Study</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 24, 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Timeline</h3>
+            <div>February 2023 –<br>December 2026</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px; white-space: nowrap;">Jev · Part 1;</span>
+                <span style="margin-right: 10px; white-space: nowrap;">논문 그림은 모두 원 논문 PDF에서 직접 캡처</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#part1">Part 1: LLM에게 판정을 맡기면 생기는 일</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#judge">심판이 된 LLM</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#calibration">"얼마나 확신하나요?"라는 질문</a></div>
+        <div><a href="#part2">Part 2: 답을 보기 안에 가두는 두 방법</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#constrained">생성하는 모델에 울타리 치기</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#encoder">처음부터 분류기를 쓰기</a></div>
+        <div><a href="#part3">Part 3: Jev, 글을 쓰지 않는 모델</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#interface">무엇을 넣고 무엇을 받는가</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#claims">회사가 주장하는 것</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#undisclosed">공개하지 않은 것, 짐작할 수 있는 것</a></div>
+        <div><a href="#part4">Part 4: 외부 연구가 확인한 것</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#simple">단순한 판단은 싸고 정확하다</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#onepass">중간 과정을 적어야 풀리는 문제</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#missing">정답이 없을 때, 순서가 바뀔 때</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#trust">이 확률은 언제 믿을 수 있나</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#disagree">결과가 엇갈리는 곳</a></div>
+        <div><a href="#part5">Part 5: 언제 쓰고 언제 넘길까</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#rivals">같은 일을 하는 다른 선택지</a></div>
+        <div class="sub" style="margin-left: 1.5em;"><a href="#cascade">확신하면 받고, 아니면 넘긴다</a></div>
+        <div><a href="#conclusion">정리</a></div>
+    </nav>
+</d-contents>
+
+<p>고객 문의가 하루에 만 건 들어온다고 하자. 문의마다 환불, 배송, 기술 지원 중 한 팀으로 보내야 한다. 여기서 필요한 것은 긴 글이 아니라 셋 중 하나를 고르는 일이다. 그리고 그 선택을 얼마나 믿어도 되는지 알려 주는 숫자다.</p>
+
+<p>지금까지는 이런 일도 글을 쓰는 LLM에게 맡겼다. TypeSafe AI가 2026년 9월 15일에 공개한 Jev는 다른 길을 택했다<span class="cite" data-cite="jev2026"></span>. 글을 전혀 쓰지 않고, 미리 정한 보기마다 확률만 돌려준다. 이런 모델을 이 글에서는 판단 모델이라고 부른다. 왜 이런 모델이 나왔는지, 그 확률을 어디까지 믿을 수 있는지 차례로 살펴본다.</p>
+
+<div class="callout">
+<ul>
+<li>LLM에게 판정을 맡기면 보기 순서에 흔들리고, 확신도도 묻는 방법에 따라 크게 달라진다.</li>
+<li>Jev가 빠르고 싸다는 점은 외부 연구에서도 확인됐다. 하지만 중간 계산이 필요한 문제와 정답이 보기에 없는 문제에는 약하다.</li>
+<li>확률을 믿을 수 있는 정도는 과제마다 다르다. 자기 데이터로 문턱값을 정하고, 확신이 낮은 문제는 더 강한 모델이나 사람에게 넘겨야 한다.</li>
+</ul>
+</div>
+
+<h2 id="part1"><a href="#part1">Part 1: LLM에게 판정을 맡기면 생기는 일</a></h2>
+
+<h3 id="judge"><a href="#judge">심판이 된 LLM</a></h3>
+
+<p>챗봇 두 개의 답 중 어느 쪽이 나은지 사람이 모두 읽고 고르려면 비싸다. 2023년 MT-Bench 논문은 이 일을 LLM에게 맡기는 방법을 LLM-as-a-Judge라는 이름으로 정리했다<span class="cite" data-cite="a2306_05685"></span>. GPT-4의 판정은 사람의 선호와 80% 넘게 일치했다. 사람끼리 일치하는 정도와 비슷한 수준이다.</p>
+
+<p>문제도 함께 드러났다. 비슷한 두 답의 순서를 바꿔 다시 물었더니, 기본 프롬프트에서 같은 판정을 유지한 비율이 GPT-4는 65.0%, GPT-3.5는 46.2%였다<span class="cite" data-cite="a2306_05685"></span>. 내용이 아니라 자리에 끌리는 이 현상을 position bias라고 한다. 다른 연구에서는 ChatGPT를 심판으로 세우고 Vicuna-13B와 ChatGPT의 답을 비교했다. 순서만 바꿨는데 80문항 중 66개의 판정이 엇갈렸다<span class="cite" data-cite="a2305_17926"></span>. 이 연구가 제안한 기본 처방은 단순하다. 두 순서로 모두 채점한 뒤 점수를 평균한다. 대신 호출 비용이 두 배가 된다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/2305.17926-fig1.png" width="692" height="545" loading="lazy" alt="Wang et al. Figure 1"></div>
+    <figcaption><span class="fignum"></span>"순서에 영향받지 말라"고 적어도 GPT-4의 판정이 순서에 따라 뒤집힌 예다.
+        <span class="src">원 논문 Figure 1 캡처 — Wang et al., 2023, <i>Large Language Models are not Fair Evaluators</i>, p.1</span></figcaption>
+</figure>
+
+<h3 id="calibration"><a href="#calibration">"얼마나 확신하나요?"라는 질문</a></h3>
+
+<p>판정이 흔들린다면 확신이 낮은 것만 골라 사람이 다시 보면 된다. 그러려면 확신도가 정직해야 한다. 일기예보를 떠올려 보자. "비 올 확률 80%"라고 한 날이 100일 있고, 그중 80일쯤 실제로 비가 왔다면 믿을 만한 예보다. 모델도 같다. 확신도 0.9로 답한 100문제 중 90개쯤 맞으면 <b>보정(calibration)</b>이 잘된 것이다. 70개만 맞으면 지나친 확신이다. 확신도와 실제 정답률의 차이를 구간별로 재서 평균한 값이 ECE이고, 0에 가까울수록 좋다.</p>
+
+<p>LLM의 확신도는 묻는 방법에 따라 크게 달라진다. gpt-3.5-turbo에게 과학 문제(SciQ)를 풀게 한 실험을 보자<span class="cite" data-cite="a2305_14975"></span>. 답을 여러 번 뽑아 계산한 확률의 ECE는 0.256이었다. 답 하나와 확신도를 말로 적게 하면 0.234로 별 차이가 없었다. 후보 답 네 개를 각각의 확률과 함께 적게 하자 0.065까지 내려갔다. 사람의 선호에 맞추는 학습(RLHF)이 모델 내부 확률의 보정을 대체로 나쁘게 만든다는 점도 같은 연구에서 나왔다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/2305.14975-fig1.png" width="691" height="880" loading="lazy" alt="Tian et al. Figure 1"></div>
+    <figcaption><span class="fignum"></span>막대가 점선보다 낮으면 말한 확신도보다 실제로 덜 맞았다는 뜻이다. 오른쪽 아래가 후보 네 개를 적게 한 경우다.
+        <span class="src">원 논문 Figure 1 캡처 — Tian et al., 2023, <i>Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback</i>, p.1</span></figcaption>
+</figure>
+
+<p>자유롭게 쓴 글에는 어려움이 하나 더 있다. "파리가 프랑스의 수도다"와 "프랑스의 수도는 파리다"는 글자가 다르지만 뜻은 같다. 글자의 확률만 보면 모델이 망설이는 것처럼 보인다. Semantic entropy는 답을 여러 번 뽑아 뜻이 같은 것끼리 묶고, 뜻이 얼마나 갈리는지를 잰다<span class="cite" data-cite="a2302_09664"></span>. 질의응답에서 정답 여부를 기존 방법보다 잘 예측했지만, 문제마다 답을 여러 번 생성해야 한다.</p>
+
+<figure class="figure l-page" id="fig-calib-viz">
+    <div class="viz-head"><span class="pill">Interactive</span> 부풀린 확신도는 문턱값을 속인다</div>
+    <div id="calib-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>개념을 보이기 위한 예시 계산이다. 실제 정답률이 다른 문제 묶음 다섯 개가 100개씩 있다. 확신도를 부풀리면 정답은 그대로인데 확신도가 문턱값 0.9 이상인 문제가 늘고, 그 안에 오답이 섞인다. 묶음의 순서는 바뀌지 않으므로 AUROC도 변하지 않는다.</figcaption>
+</figure>
+
+<p>위 그림의 AUROC는 맞은 답의 확신도가 틀린 답의 확신도보다 높을 확률이다. 0.5면 동전 던지기와 같다. ECE는 숫자의 크기가 맞는지를, AUROC는 순서가 맞는지를 본다. 이 구분은 Jev를 평가할 때 다시 필요하다.</p>
+
+<hr>
+
+<h2 id="part2"><a href="#part2">Part 2: 답을 보기 안에 가두는 두 방법</a></h2>
+
+<h3 id="constrained"><a href="#constrained">생성하는 모델에 울타리 치기</a></h3>
+
+<p>LLM이 "환불 팀입니다!"처럼 엉뚱한 형식으로 답하면 프로그램이 읽지 못한다. Constrained decoding은 토큰을 고를 때마다 규칙에 맞는 토큰만 남기고 나머지는 확률을 0으로 만든다. 문법으로 규칙을 적으면 별도 학습 없이 여러 과제에 쓸 수 있다<span class="cite" data-cite="a2305_13971"></span>. 매번 어휘 전체를 검사하면 느린데, 허용되는 토큰을 미리 표로 만들어 두면 토큰당 비용을 평균적으로 일정하게 유지할 수 있다<span class="cite" data-cite="a2307_09702"></span>.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/2305.13971-fig1.png" width="691" height="1052" loading="lazy" alt="Geng et al. Figure 1"></div>
+    <figcaption><span class="fignum"></span>초록색 토큰만 고를 수 있다. 문장에서 (대상, 관계, 값)을 뽑는 과제의 예다.
+        <span class="src">원 논문 Figure 1 캡처 — Geng et al., 2023, <i>Grammar-Constrained Decoding for Structured NLP Tasks without Finetuning</i>, p.1</span></figcaption>
+</figure>
+
+<p>이 방법은 형식을 보장할 뿐 내용까지 보장하지는 않는다. 앞의 문법 연구에서도 LLaMA가 정보 추출 과제에서 가장 가능성 높은 답으로 빈 문자열을 내놓는 문제가 나타났다. 문법에는 맞지만 쓸모없는 답이다. 또 여전히 토큰을 하나씩 만든다.</p>
+
+<h3 id="encoder"><a href="#encoder">처음부터 분류기를 쓰기</a></h3>
+
+<p>반대쪽에는 BERT 같은 encoder가 있다. 입력 전체를 한 번에 읽고 정해진 범주의 점수를 낸다. ModernBERT는 이 계열을 다시 다듬은 모델이다. 2조 토큰으로 학습했고 8,192토큰까지 읽는다<span class="cite" data-cite="a2412_13663"></span>. 빠르고 가볍지만, 과제마다 정답이 붙은 데이터로 파인튜닝해야 한다. 보기가 바뀌면 다시 가르쳐야 한다.</p>
+
+<p>두 방법 사이에 빈자리가 있다. LLM처럼 보기를 그때그때 글로 정할 수 있고, 분류기처럼 한 번에 확률을 주는 모델이다. Jev가 겨냥한 자리가 여기다.</p>
+
+<hr>
+
+<h2 id="part3"><a href="#part3">Part 3: Jev, 글을 쓰지 않는 모델</a></h2>
+
+<h3 id="interface"><a href="#interface">무엇을 넣고 무엇을 받는가</a></h3>
+
+<p>요청은 두 부분이다. 하나는 판단할 내용인 state이고, 다른 하나는 질문 목록이다. 질문은 세 종류다<span class="cite" data-cite="a2609_37647"></span>. Choice는 최대 255개 보기 중 하나를 고른다. Score는 2~10단계 척도에서 위치를 정한다. Noul은 어떤 문장이 참일 확률을 준다. 질문이 여러 개여도 서로의 답을 보지 않고 한꺼번에 처리한다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2609.34024-fig1.png" width="1428" height="712" loading="lazy" alt="Madrid-García &amp; Merino-Barbancho Figure 1"></div>
+    <figcaption><span class="fignum"></span>의료 평가 논문이 그린 사용 흐름이다. 확률이 문턱값을 넘으면 받아들이고, 못 넘으면 의사에게 넘긴다.
+        <span class="src">원 논문 Figure 1 캡처 — Madrid-García &amp; Merino-Barbancho, 2026, <i>Jev in Medicine: A Benchmark Evaluation</i>, p.2</span></figcaption>
+</figure>
+
+<h3 id="claims"><a href="#claims">회사가 주장하는 것</a></h3>
+
+<p>아래 수치는 모두 TypeSafe AI가 직접 발표한 것이다<span class="cite" data-cite="jev2026"></span>.</p>
+
+<table>
+<tr><th>항목</th><th>회사의 주장</th><th>함께 읽을 점</th></tr>
+<tr><td>속도</td><td>응답 70~500ms, 최상위 LLM보다 40~200배 빠름</td><td>주로 회사 노트북에서 직접 측정</td></tr>
+<tr><td>가격</td><td>입력 100만 토큰당 0.042달러, 출력 무료</td><td>보조금이 아님을 증명할 수는 없다고 인정</td></tr>
+<tr><td>정확도</td><td>빠른 판단 과제에서 기존 LLM과 비슷함</td><td>정답이 아니라 대형 모델 두 개의 평균 답과 비교</td></tr>
+<tr><td>환각</td><td>환각이 없음, 형식 오류 0%</td><td>측정값이 아니라 구조에서 나온 보장</td></tr>
+</table>
+
+<p>홈페이지에는 193.6배 빠르고 444.6배 싸다는 숫자도 있다. 회사는 이 값이 실제 사용에서 얻을 이득의 높은 쪽일 것이라고 적었다. "환각이 없다"는 말도 좁게 읽어야 한다. 보기에 없는 답을 지어내지 않는다는 뜻이지, 틀린 보기를 고르지 않는다는 뜻이 아니다.</p>
+
+<h3 id="undisclosed"><a href="#undisclosed">공개하지 않은 것, 짐작할 수 있는 것</a></h3>
+
+<p>회사는 새 구조와 RLCD(보정된 판단을 위한 강화학습)라는 학습법을 썼다고 한다. 하지만 구조, 크기, 학습 데이터, 보상 설계는 밝히지 않았다. 모델에 대해서는 "작지도 않고 LLM도 아니다"라고만 답한다. 공개 벤치마크 점수는 일부러 싣지 않았다고 설명한다<span class="cite" data-cite="jev2026"></span>. 그래서 성능은 바깥에서 재 보는 수밖에 없다.</p>
+
+<p>다만 보기마다 확률을 내는 일 자체는 새롭지 않다. 보통의 LLM도 다음 토큰의 점수를 어휘 전체에 매긴다. "A. 환불, B. 배송, C. 기술 지원"을 보여 준 뒤 A, B, C의 점수만 꺼내 합이 1이 되게 나누면, 글을 한 자도 쓰지 않고 세 보기의 확률을 얻는다. 이 방법을 restricted readout이라고 한다<span class="cite" data-cite="a2612_07552"></span>. Jev의 내부가 이런지는 알 수 없다. 그래도 이 간단한 방법과 비교하면 Jev의 새로움이 어디까지인지 따져 볼 수 있다. 결과는 Part 5에서 본다.</p>
+
+<hr>
+
+<h2 id="part4"><a href="#part4">Part 4: 외부 연구가 확인한 것</a></h2>
+
+<p>여기서부터 나오는 Jev 연구는 모두 2026년 9월 이후 arXiv에 올라온 최신 preprint다. 결과가 바뀔 수 있다는 점을 염두에 두고 읽자. 대부분 버전 1.13을 시험했다.</p>
+
+<h3 id="simple"><a href="#simple">단순한 판단은 싸고 정확하다</a></h3>
+
+<p>독일 본 대학교 등의 연구진은 공개 데이터셋 37개로 요청 346,009건을 보냈다<span class="cite" data-cite="a2609_37647"></span>. 비용은 10달러가 안 됐다. Jev는 영화평 감성 분류(SST-2)에서 96.4%를 맞혔고, 37개 중 27개에서 공개 모델 Qwen3.8-27B보다 점수가 높았다. 다만 통계적으로 분명히 앞선 것은 11개다. 감정을 여섯 가지로 나누는 과제에서는 58.5%에 그쳤다. 언어에 따라서도 차이가 크다. 같은 독해 문제(Belebele)를 영어로 풀면 97.2%지만, 나이지리아 풀풀데어로 풀면 37.4%다.</p>
+
+<p>확률의 질은 질문 종류에 따라 갈렸다. Choice 확률의 ECE는 0.028로 좋았다. 반면 한 글에 붙을 수 있는 이름표를 하나씩 참인지 묻자 ECE가 0.168로 나빠졌다. 실제로는 4.1%만 참인데 평균 20.9%라고 답했다. 이름표마다 따로 답하므로, 한 글에 보통 몇 개가 붙는지 알 길이 없기 때문이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/2609.37647-fig2.png" width="1442" height="859" loading="lazy" alt="Deußer et al. Figure 2"></div>
+    <figcaption><span class="fignum"></span>파란 선이 Jev다. 왼쪽 Choice는 점선에 가깝지만, 오른쪽처럼 여러 이름표를 한꺼번에 물으면 "참"의 확률을 크게 부풀린다.
+        <span class="src">원 논문 Figure 2 캡처 — Deußer et al., 2026, <i>Evaluating and Benchmarking the System One Model Jev</i>, p.8</span></figcaption>
+</figure>
+
+<p>LLM 19개와 비교한 연구에서는 지식 문제와 계산 문제가 뚜렷이 갈렸다<span class="cite" data-cite="a2610_11978"></span>. MMLU-Redux와 ARC-Challenge에서는 Jev가 가장 높았다. 수학 문장제 MathQA에서는 최신 LLM 여섯 개의 중앙값보다 17.7점 낮았고, 비교한 19개 모두에게 뒤졌다. 의료 평가도 비슷하다<span class="cite" data-cite="a2609_34024"></span>. 논문 초록을 읽고 답하는 PubMedQA에서는 78.4%로, 추론을 켠 GPT-6 Sol의 78.2%와 비슷했다. 까다로운 진단 사례에서는 59.8% 대 82.4%로 크게 밀렸다.</p>
+
+<h3 id="onepass"><a href="#onepass">중간 과정을 적어야 풀리는 문제</a></h3>
+
+<p>한 사용자가 프로젝트에 들어갔다 나갔다 한 기록이 있다고 하자. "38일째에 무엇을 했나?"는 한 줄만 찾으면 된다. "지금 속한 프로젝트는?"은 기록을 모두 합쳐야 한다. 8천 토큰 이하의 기록에서 Jev는 앞의 질문을 전부 맞혔지만, 변경이 열여섯 번이면 뒤의 질문은 64%만 맞혔다<span class="cite" data-cite="a2610_24929"></span>. 생각을 글로 적는 Qwen3.8-27B는 100%였다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/2610.24929-fig1.png" width="688" height="722" loading="lazy" alt="Yang et al. Figure 1"></div>
+    <figcaption><span class="fignum"></span>왼쪽은 기록 하나를 찾는 문제, 가운데는 여러 기록을 합치는 문제, 오른쪽은 주어진 요약이 최신인지 확인하는 문제다.
+        <span class="src">원 논문 Figure 1 캡처 — Yang et al., 2026, <i>What Can&#x27;t Jev Decide? Probing the Limits of One-Pass Decision Models</i>, p.1</span></figcaption>
+</figure>
+
+<p>원인은 기록의 길이가 아니었다. 그 사용자의 기록만 남기면 Jev도 전부 맞혔다. 비슷한 다른 사용자의 기록이 섞여 있을 때, 누구의 것인지 가려내면서 합치는 일을 한 번에 하지 못한 것이다.</p>
+
+<p>실제 판단 문제 738개에서도 비슷한 경계가 보였다. Qwen3.8-27B가 한 번에 푸는 문제는 Jev도 97.5%를 맞혔고, 나머지는 74%에 머물렀다. 다만 중간 과정이 없다는 점만으로 모든 차이가 설명되지는 않는다. 의료 평가에서는 추론을 끈 GPT-6 Sol도 진단 사례에서 Jev보다 19.5점 높았다<span class="cite" data-cite="a2609_34024"></span>. 연구진은 의학 지식이나 긴 사례를 종합하는 능력의 차이일 수 있다고 본다.</p>
+
+<h3 id="missing"><a href="#missing">정답이 없을 때, 순서가 바뀔 때</a></h3>
+
+<p>674 + 27 − 60의 답은 641이다. 보기에 642, 639, 644와 "없음"만 있다면 "없음"을 골라야 한다. Jev는 이런 계산에서 정답이 보기에 있으면 99%를 맞혔지만, 정답이 없으면 7%만 "없음"을 골랐다<span class="cite" data-cite="a2609_39496"></span>. 그런데 보기마다 맞는지 참·거짓으로 따로 물으면 99%를 제대로 거절했다. "없음"의 확률이 0.03만 넘어도 거절하도록 규칙을 바꾸자 거절 성공률이 79%로 올랐고, 정답이 있는 문제의 정확도는 97%를 유지했다. 같은 모델이라도 묻는 방식과 문턱값에 따라 결과가 크게 달라진다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/2609.39496-fig1.png" width="695" height="927" loading="lazy" alt="Zhong et al. Figure 1"></div>
+    <figcaption><span class="fignum"></span>청록색은 정답이 보기에 있을 때, 주황색은 없을 때다. (d)가 문턱값을 바꾼 결과다.
+        <span class="src">원 논문 Figure 1 캡처 — Zhong et al., 2026, <i>When the Right Answer Is Missing: An Arithmetic-Dependent Rejection Bottleneck in Jev</i>, p.1</span></figcaption>
+</figure>
+
+<p>보기 순서에 흔들리는 문제도 사라지지 않았다. 어려운 객관식 1,700문제를 여덟 가지 순서로 물었더니, 전체 정확도의 변화는 2점 안쪽이었다. 그러나 처음에 맞힌 문제 중 27.0~27.8%를 다른 순서에서 한 번 이상 틀렸다<span class="cite" data-cite="a2610_35826"></span>. 비교한 LLM 여섯 개 중 네 개는 Jev보다 잘 버텼고 두 개는 더 흔들렸다. 확률을 바로 내는 구조라고 해서 순서에 강해지지는 않은 셈이다.</p>
+
+<figure class="paper-capture wide">
+    <div class="capture"><img src="paper-figures/2610.35826-fig1.png" width="1222" height="637" loading="lazy" alt="Song et al. Figure 1"></div>
+    <figcaption><span class="fignum"></span>(a)에서 Jev의 정확도는 거의 평평하다. 그런데 (d)를 보면 처음 맞힌 문제가 순서를 바꿀 때마다 줄어든다.
+        <span class="src">원 논문 Figure 1 캡처 — Song et al., 2026, <i>Understanding Jev-Style System One Models: Does Structure Reduce Selection Bias?</i>, p.1</span></figcaption>
+</figure>
+
+<h3 id="trust"><a href="#trust">이 확률은 언제 믿을 수 있나</a></h3>
+
+<p>Jev의 학습법은 비공개라서, 한 연구는 작은 공개 모델로 학습 목표의 영향을 실험했다<span class="cite" data-cite="a2612_07552"></span>. 맞히면 보상을 주는 방식만 쓰면 확률이 한 답에 몰렸다. 정답일 가능성이 0.6, 0.3, 0.1인 세 답이 있을 때, 보상을 가장 많이 받으려면 언제나 첫째 답만 골라야 하기 때문이다. 0.6이라는 정보는 사라진다. 학습 뒤에 확률을 일괄로 누그러뜨리는 temperature scaling을 하면 ECE는 대체로 회복됐다. 그러나 맞은 답과 틀린 답을 구별하는 능력은 돌아오지 않았다. 앞에서 본 대로, 크기는 고쳐도 순서는 고치지 못한 것이다.</p>
+
+<p>같은 논문은 Jev도 직접 시험했다. 글의 단어를 조금씩 가려 근거를 없앤 것이다. 단어를 모두 가리면 정확도는 찍기 수준이 되므로 확신도도 함께 내려가야 한다. Jev는 정상적인 영화평에서는 보정이 거의 완벽했지만, 다 가린 글에도 높은 확신을 유지했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="paper-figures/2612.07552-fig2.png" width="1440" height="1053" loading="lazy" alt="Sifa et al. Figure 2"></div>
+    <figcaption><span class="fignum"></span>회색 점선이 Jev다. 근거를 모두 지우면 별표로 가야 하는데, (a)~(c)에서 Jev는 그보다 훨씬 위에 머문다.
+        <span class="src">원 논문 Figure 2 캡처 — Sifa et al., 2026, <i>When Can You Trust a Jev Probability? Typed Decision Models as Measurements</i>, p.16</span></figcaption>
+</figure>
+
+<p>실무에서 이 결과는 이렇게 읽을 수 있다. 빈칸이거나 주제에서 벗어난 입력이 섞이면, 평소 잘 맞던 확률도 믿기 어렵다. 보정은 모델만의 성질이 아니라 모델과 데이터가 만나 정해지는 성질이다.</p>
+
+<h3 id="disagree"><a href="#disagree">결과가 엇갈리는 곳</a></h3>
+
+<table>
+<tr><th>쟁점</th><th>한쪽 결과</th><th>다른 쪽 결과</th></tr>
+<tr><td>HellaSwag 정확도</td><td>95.5%<span class="cite" data-cite="a2609_37647"></span></td><td>89.3%, 질문 양식 차이로 추정<span class="cite" data-cite="a2610_11978"></span></td></tr>
+<tr><td>계산 문제</td><td>MMLU 계산 과목 94.3%, 학습 때 본 문제일 가능성<span class="cite" data-cite="a2609_37647"></span></td><td>MathQA 75.0%로 20개 모델 중 최하위<span class="cite" data-cite="a2610_11978"></span></td></tr>
+<tr><td>응답 시간</td><td>회사 발표 70~500ms<span class="cite" data-cite="jev2026"></span></td><td>의료 0.27~0.31초<span class="cite" data-cite="a2609_34024"></span>, 금융 약 0.8초<span class="cite" data-cite="a2611_38951"></span></td></tr>
+<tr><td>공개 모델과의 차이</td><td>37개 중 27개에서 Qwen에 앞섬<span class="cite" data-cite="a2609_37647"></span></td><td>공개 모델 두 개가 학습 없이 비슷함<span class="cite" data-cite="a2610_17205"></span></td></tr>
+</table>
+
+<hr>
+
+<h2 id="part5"><a href="#part5">Part 5: 언제 쓰고 언제 넘길까</a></h2>
+
+<h3 id="rivals"><a href="#rivals">같은 일을 하는 다른 선택지</a></h3>
+
+<p>OpenAI도 Decisions API로 같은 방식의 서비스를 내놓았다. 금융 과제 21개에서 Jev와 이 API의 GPT-6 Luna를 비교한 연구가 있다<span class="cite" data-cite="a2611_38951"></span>. 글 하나를 분류하는 13개 과제 중 12개에서는 둘 중 하나가 임베딩 기반 분류기보다 정확했다. 하지만 그 과제에 맞춰 파인튜닝한 FinBERT에는 둘 다 졌다. 금융 문장의 감성을 나누는 과제에서 FinBERT는 0.93, Jev는 0.79, GPT-6 Luna는 0.81이었다. 앞선 5일의 트윗만 보고 주가 방향을 맞히는 과제에서는 두 모델의 AUROC가 0.49~0.53으로 찍기와 다르지 않았다.</p>
+
+<p>공개 모델로 재현한 연구도 있다<span class="cite" data-cite="a2610_17205"></span>. 객관식으로 묻고 A, B, C 같은 글자의 확률만 읽는 방법이다. Gemma 4 31B는 학습 없이 확률의 크기만 조정해 자체 지표에서 79.6점을 얻었다. Jev는 80.1점이다. 파인튜닝하면 89.0점으로 올랐다. 다만 이 시험은 저자들이 만들었고 학습 방법을 고를 때도 썼다. 지식 위주의 객관식에서는 Jev가 평균 92.9%로 89.5%인 이 모델을 앞섰다.</p>
+
+<p>출시 직후 나온 논문 28편을 검토한 감사 논문의 결론도 비슷하다<span class="cite" data-cite="a2609_32160"></span>. 가장 분명한 이득은 속도와 비용이다. 확률을 바로 읽는 방식 자체가 정확도를 높인다는 증거는 아직 없다. 게다가 이 검토는 출시 후 9일 동안의 자료만 다뤘다.</p>
+
+<h3 id="cascade"><a href="#cascade">확신하면 받고, 아니면 넘긴다</a></h3>
+
+<p>그래서 자주 쓰이는 구조가 cascade다. 싼 모델이 먼저 답하고, 확신도가 문턱값보다 낮은 문제만 비싼 모델이나 사람에게 넘긴다. 원리는 <a href="../model-routing/index.html">Model Routing 글</a>에서 자세히 다룬다. Jev를 심판으로 쓴 한 연구는 문턱값을 미리 고정하고 새 문제 1,610쌍을 시험했다. 확신이 낮은 문제만 넘겼더니 GPT-6에 모두 맡길 때보다 0.9점 정확했고 비용은 41%였다고 보고했다<span class="cite" data-cite="a2609_26550"></span>. 감사 논문은 같은 연구에서 정확도 92.5 대 93.1, 비용 57%라는 결과를 인용한다<span class="cite" data-cite="a2609_32160"></span>. 이긴다기보다 비슷한 정확도를 더 싸게 얻는다고 읽는 편이 안전하다.</p>
+
+<p>이 구조는 확신도가 어려운 문제를 골라낼 때만 통한다. 은행 문의를 77가지로 나누는 과제에서는 잘 통했다. 모두 받으면 정확도가 79.7%인데, 확신이 높은 절반만 받으면 96.3%로 올랐다<span class="cite" data-cite="a2609_37647"></span>. 모든 과제가 이렇지는 않다. 의료 평가의 실제 수치로 확인해 보자.</p>
+
+<figure class="figure l-page" id="fig-gate-viz">
+    <div class="viz-head"><span class="pill">Interactive</span> 문턱값을 올리면 믿을 만해지는가</div>
+    <div id="gate-viz" class="viz-root"></div>
+    <figcaption><span class="fignum"></span>의료 평가 논문<span class="cite" data-cite="a2609_34024"></span>의 Table 2와 Table S4에 있는 Jev 수치를 100문제로 환산해 반올림했다. MetaMedQA에서는 문턱값을 올릴수록 받아들인 답이 정확해진다. DiagnosisArena에서는 0.9 이상인 답도 넷 중 하나꼴로 틀린다.</figcaption>
+</figure>
+
+<p>MetaMedQA에서 Jev는 GPT-6 Sol보다 보정이 좋았다. 그런데 비슷한 비율의 문제를 받아들이면 정확도는 GPT-6 Sol이 같거나 더 높았다<span class="cite" data-cite="a2609_34024"></span>. 확률이 정직하다고 해서 자동으로 처리할 수 있는 문제가 더 많아지는 것은 아니다.</p>
+
+<p>모델이 스스로 넘기기를 기대하기도 어렵다. "더 강한 모델에게 넘기기"라는 보기를 추가해도 Jev는 틀린 40문제 중 3개에서만 그것을 골랐다<span class="cite" data-cite="a2610_24929"></span>. 넘기는 규칙은 확률을 받는 쪽의 코드에 두는 편이 낫다. 낡은 요약을 믿고 틀린 답은 확신도로도 걸러지지 않았다. 이때 AUROC는 0.53이었다. 넘겨받는 모델이 같은 문제를 똑같이 틀린다면 넘겨도 얻는 것이 적다는 점도 기억해야 한다<span class="cite" data-cite="a2609_32160"></span>.</p>
+
+<ul>
+<li><b>맡기기 좋은 일:</b> 글 하나를 읽으면 답이 보이는 분류, 라우팅, 걸러 내기.</li>
+<li><b>피할 일:</b> 여러 단계 계산, 흩어진 기록의 종합, 미래 예측.</li>
+<li><b>먼저 할 일:</b> 정답을 아는 자기 데이터로 문턱값을 정한다. 정답이 없는 문제, 빈 입력, 순서를 바꾼 보기도 넣어 시험한다.</li>
+</ul>
+
+<hr>
+
+<h2 id="conclusion"><a href="#conclusion">정리</a></h2>
+
+<table>
+<tr><th>연구</th><th>한 줄 요약</th></tr>
+<tr><td>LLM-as-a-Judge<span class="cite" data-cite="a2306_05685,a2305_17926"></span></td><td>LLM은 쓸 만한 심판이지만 순서에 흔들린다</td></tr>
+<tr><td>확신도 재기<span class="cite" data-cite="a2305_14975,a2302_09664"></span></td><td>말로 묻기, 뜻으로 묶어 재기</td></tr>
+<tr><td>답을 가두기<span class="cite" data-cite="a2305_13971,a2307_09702,a2412_13663"></span></td><td>문법으로 제한하거나 분류기를 쓴다</td></tr>
+<tr><td>성능 평가<span class="cite" data-cite="a2609_37647,a2610_11978,a2609_34024"></span></td><td>단순한 판단에 강하고 계산과 진단에 약하다</td></tr>
+<tr><td>한계 분석<span class="cite" data-cite="a2610_24929,a2609_39496,a2610_35826"></span></td><td>중간 과정, 정답 없음, 순서 변화에 약하다</td></tr>
+<tr><td>확률의 신뢰<span class="cite" data-cite="a2612_07552"></span></td><td>근거를 지워도 확신이 남는다</td></tr>
+<tr><td>대안과 검토<span class="cite" data-cite="a2611_38951,a2610_17205,a2609_32160"></span></td><td>경쟁 서비스와 공개 모델도 비슷한 일을 한다</td></tr>
+</table>
+
+<p>여러 연구가 함께 가리키는 점은 분명하다. 읽으면 바로 답이 나오는 판단에서 Jev는 싸고 빠르며 쓸 만하다. 중간 과정이 필요한 판단에서는 글로 생각하는 LLM이 낫다.</p>
+
+<p>아직 모르는 것도 많다. 구조와 학습 데이터가 비공개라서 성능이 어디서 오는지, 벤치마크 문제를 미리 봤는지 확인할 수 없다. 처음 보는 질문에서 확률이 맞는지를 적은 예시만으로 점검하는 방법도 정해지지 않았다<span class="cite" data-cite="a2612_07552"></span>. 그때까지 Jev의 0.9는 정답률 90%라는 약속이 아니라, 자기 데이터로 확인해야 할 숫자다.</p>
+
+</d-article>
+
+<d-appendix>
+    <h3>Footnotes</h3>
+    <ol id="footnote-list"></ol>
+
+    <h3>References</h3>
+    <ol id="reference-list"></ol>
+
+    <h3>원 논문 캡처에 대하여</h3>
+    <p>이 글의 논문 그림과 표는 모두 원 논문 PDF를 내려받아 캡션까지 포함해 직접 잘라낸 것이고, 내용은 수정하지 않았다. 사용한 PDF는 Wang et al.(arXiv:2305.17926), Tian et al.(arXiv:2305.14975), Geng et al.(arXiv:2305.13971), Madrid-García & Merino-Barbancho(arXiv:2609.34024), Deußer et al.(arXiv:2609.37647), Yang et al.(arXiv:2610.24929), Zhong et al.(arXiv:2609.39496), Song et al.(arXiv:2610.35826), Sifa et al.(arXiv:2612.07552)이다.</p>
+
+    <h3>Citation Information</h3>
+    <pre class="citation-block">@article{kim2026jevdecisionmodels,
+  title  = {Jev와 판단 모델: 글을 쓰지 않고 확률만 답하는 모델},
+  author = {Kim, Taeyeong},
+  year   = {2026},
+  note   = {personal_study, Jev Part 1}
+}</pre>
+</d-appendix>
+
+<script src="refs.js?v=1"></script>
+<script src="../../assets/thread.js?v=3"></script>
+<script src="../../assets/viz.js?v=1"></script>
+<script src="figures.js?v=1"></script>
+</body>
+</html>
