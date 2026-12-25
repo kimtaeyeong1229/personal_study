@@ -1,0 +1,24 @@
+/* 모든 쪽이 함께 쓰는 위쪽 메뉴. 글 페이지에는 이 파일만 얹는다 */
+.nav { display: flex; flex-wrap: wrap; gap: 2px 20px; align-items: center; padding: 14px clamp(16px, 4vw, 48px); font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif; }
+.nav b { margin-right: auto; font-weight: 700; color: var(--ink, #1d2330); }
+.nav b a { color: inherit; text-decoration: none; }
+.nav b .in { font-weight: 500; color: var(--mute, #7a6d56); }
+.nav b .in::before { content: "/"; margin: 0 8px; opacity: .55; }
+.nav > a { color: var(--ink2, #4a5163); text-decoration: none; padding: 5px 0; border: 0; }
+.nav > a:hover, .nav > a[aria-current], .nav b .in:hover { color: var(--acc, #a8530a); }
+.nav a:focus-visible { outline: 2px solid var(--acc, #a8530a); outline-offset: 2px; border-radius: 4px; }
+.nav.over { position: absolute; z-index: 3; top: 0; left: 0; right: 0; }
+.nav.over b { color: #fff; }
+.nav.over > a { color: #c9cfdd; }
+.nav.over > a:hover { color: #fff; }
+.nav.page { background: #faf5e8; border-bottom: 1px solid #e8dcc2; }
+.nav.page + d-title { border-top: 0; }
+@media (max-width: 759px) {
+    .nav { gap: 0 14px; padding-top: 10px; padding-bottom: 8px; }
+    .nav b { flex: 1 0 100%; }
+    .nav > a { font-size: 14px; padding: 6px 0; }
+}
+@media (max-width: 430px) {
+    .nav { gap: 0 8px; justify-content: space-between; }
+    .nav > a { font-size: 13px; }
+}

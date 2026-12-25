@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept2Robot: Learning Manipulation Concepts from Instructions and Human Demonstrations | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="사람 동작 영상으로 보상을 만들어 말로 지시받는 로봇 정책을 배웠다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html" aria-current="true">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Concept2Robot: Learning Manipulation Concepts from Instructions and Human Demonstrations</h1>
+    <p class="one">사람 동작 영상으로 보상을 만들어 말로 지시받는 로봇 정책을 배웠다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Lin Shao,</span> <span class="author">Toki Migimatsu,</span> <span class="author">Qiang Zhang,</span> <span class="author">Karen Yang,</span> <span class="author">Jeannette Bohg</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>RSS 2020</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2020</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">RSS 2020;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>자연어 지시를 로봇의 동작으로 잇는 정책을 가르치려면 보통 원격 조종으로 시연을 모으거나 과제마다 보상을 손으로 짜야 한다. 둘 다 품이 많이 든다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>사람의 행동을 담은 대규모 영상 데이터를 활용한다. 이 데이터로 배운 행동 분류기가 로봇의 동작이 그 과제처럼 보이는지 채점하고, 이 점수를 보상 삼아 과제별 정책을 강화학습으로 익힌다. 그다음 이 정책들을 모방해 지시문과 첫 장면을 받아 움직이는 하나의 정책으로 합친다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="813" height="870" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>시뮬레이션에서 학습한 78개 조작 과제 중 많은 비율을 수행했다. 환경이 달라져도 통했고, 새롭지만 비슷한 지시에 성공한 예도 보였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.13232/index.html">Web Agents with World Models: Learning and Leveraging Environment Dynamics in Web Navigation</a><br>행동하기 전에 결과를 그려 보게 해 웹 에이전트의 선택을 개선했다</li>
+<li><a href="../1910.10900/index.html">UniGrasp: Learning a Unified Model to Grasp with Multifingered Robotic Hands</a><br>물체와 로봇 손을 함께 입력받아 처음 보는 손으로도 물체를 잡는다</li>
+<li><a href="../2410.01702/index.html">D(R,O) Grasp: A Unified Representation of Robot and Object Interaction for Cross-Embodiment Dexterous Grasping</a><br>로봇 손과 물체의 관계를 표현해 여러 손에서 빠르게 잡는 자세를 찾았다</li>
+<li><a href="../1905.11979/index.html">Causal Confusion in Imitation Learning</a><br>모방 학습에서 정보를 더 주면 오히려 나빠지는 까닭을 인과 혼동으로 설명하고 고쳤다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

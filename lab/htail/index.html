@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Human-Centered Transformative AI Lab (HTAIL) | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="루프 언어 모델에서 반복 한 번이 주는 이득과 비용을 재고, 그 이득을 실제 추론 속도로 바꾸는 연구실이다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">해외 · Hasso Plattner Institute, 독일</p>
+    <h1>Human-Centered Transformative AI Lab (HTAIL)</h1>
+    <p class="lede">루프 언어 모델에서 반복 한 번이 주는 이득과 비용을 재고, 그 이득을 실제 추론 속도로 바꾸는 연구실이다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Georgios Kaissis</small></span><a class="pill" href="../../llm/looped-transformer/index.html#labs">Looped Transformer</a><a class="pill" href="https://hpi.de/en/kaissis/">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>반복의 가치 재기</h3><p>같은 블록을 r번 돌리는 것이 새 블록 몇 개만큼의 효과인지 스케일링 법칙으로 잰다. 계산량을 맞춰 비교해 지수 0.46을 얻었다. 0이면 이득이 없고 1이면 새 블록과 같다는 뜻이다.</p><ul class="refs"><li><a href="../../paper/2604.21106/index.html">How Much Is One Recurrence Worth? Iso-Depth Scaling Laws for Looped Language Models</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+            <div class="card text"><h3>반복별 데이터 영향</h3><p>SDI는 학습 예시 하나가 예측에 준 영향을 몇 번째 반복에서 생겼는지까지 나눠 보여 준다.</p><ul class="refs"><li><a href="../../paper/2602.10097/index.html">Step-resolved data attribution for looped transformers</a> <span class="muted">ICML 2026</span></li></ul></div>
+            <div class="card text"><h3>깊이가 다른 토큰의 서빙</h3><p>토큰마다 반복 횟수가 달라도 빨라지도록, 반복 단계 사이마다 배치를 다시 짠다.</p><ul class="refs"><li><a href="../../paper/2608.09444/index.html">Depth-adaptive Inference of Looped Language Models via Continuous Depth Batching</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2023</div><div><h3><a href="../../paper/2305.02942/index.html">Incentivising the federation: gradient-based metrics for data selection and valuation in private decentralised training</a></h3><div class="muted">Dmitrii Usynin, Daniel Rueckert, Georgios Kaissis · EICC 2024</div><p>여러 기관이 데이터를 내놓지 않고 함께 학습할 때, 어떤 데이터가 쓸모 있는지 gradient로 재는 방법을 살폈다. gradient로 데이터의 값을 잰다는 점이 SDI로 이어진다. SDI가 직접 넓힌 방법은 다른 연구진의 TracIn이다.</p></div></li>
+            <li><div class="y">2024</div><div><h3><a href="../../paper/2406.08918/index.html">Beyond the Calibration Point: Mechanism Comparison in Differential Privacy</a></h3><div class="muted">Georgios Kaissis, Stefan Kolek, Borja Balle, Jamie Hayes, Daniel Rueckert · ICML 2024</div><p>연구실이 새로 생겨 Kaissis의 이전 연구를 뿌리로 골랐다. 차등 정보보호(개인 정보가 새는 정도를 수학으로 제한하는 방법)에서 설정값 하나가 같아도 실제 위험은 다를 수 있음을 보이고, 두 방법의 차이를 재는 척도를 만들었다. 조건을 맞춘 뒤 숨은 차이를 재는 태도가 지금의 iso-depth 비교(층 계산 수를 맞춘 비교)와 닮았다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">하나로 뭉쳐 있던 값을 반복 단계별로 쪼개거나 새 변수로 떼어 내 재는 방식이 두드러져 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>합쳐진 점수가 가리는 것을 드러낸다. SDI는 영향 점수를 반복별로 나누고, 스케일링 법칙 논문은 반복되는 파라미터의 몫을 따로 떼어 지수로 나타낸다.</p><ul class="refs"><li><a href="../../paper/2602.10097/index.html">Step-resolved data attribution for looped transformers</a> <span class="muted">ICML 2026</span></li><li><a href="../../paper/2604.21106/index.html">How Much Is One Recurrence Worth? Iso-Depth Scaling Laws for Looped Language Models</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+            <div class="card text"><p>비교 조건을 엄격히 맞춘다. 토큰당 층 계산 수를 똑같이 둔 채 반복 횟수만 1, 2, 4, 8로 바꿔 파라미터 공유의 대가를 쟀다.</p><ul class="refs"><li><a href="../../paper/2604.21106/index.html">How Much Is One Recurrence Worth? Iso-Depth Scaling Laws for Looped Language Models</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+            <div class="card text"><p>이론에서만 성립하는 절약을 실제로 돌아가게 만든다. 연속 깊이 배칭은 줄어든 계산을 속도로 바꾸고, SDI는 gradient를 압축해 메모리 부담을 줄인다.</p><ul class="refs"><li><a href="../../paper/2608.09444/index.html">Depth-adaptive Inference of Looped Language Models via Continuous Depth Batching</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2602.10097/index.html">Step-resolved data attribution for looped transformers</a> <span class="muted">ICML 2026</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag hi">가능성 높음</span><h3>추론 비용까지 넣은 루프 스케일링 법칙</h3><p>반복의 가치, 멈춤 장치의 학습 비용, 토큰마다 다른 추론 비용을 한 식에 넣어 어떤 루프 모델이 가장 싼지 정하는 연구가 나올 가능성이 크다.</p><p class="why">근거: 스케일링 법칙 논문이 이 결합을 중요한 다음 방향으로 적었고, 2026년 8월의 연속 깊이 배칭이 서빙 쪽 재료를 마련했다.</p><ul class="refs"><li><a href="../../paper/2604.21106/index.html">How Much Is One Recurrence Worth? Iso-Depth Scaling Laws for Looped Language Models</a> <span class="muted">NeurIPS 2026</span></li><li><a href="../../paper/2608.09444/index.html">Depth-adaptive Inference of Looped Language Models via Continuous Depth Batching</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>반복별 영향으로 학습 데이터 고르기</h3><p>SDI가 만든 예시별, 반복별 벡터를 검색용 색인으로 쌓아, 깊은 반복에서만 도움이 되는 추론 데이터를 찾아 쓰는 연구를 할 법하다.</p><p class="why">근거: SDI 논문이 압축한 gradient를 색인할 수 있는 embedding 공간으로 쓰는 일을 자연스러운 다음 단계로 꼽았다.</p><ul class="refs"><li><a href="../../paper/2602.10097/index.html">Step-resolved data attribution for looped transformers</a> <span class="muted">ICML 2026</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>일하면서 배우는 에이전트</h3><p>에이전트가 겪은 일 가운데 무엇이 오래가는 능력으로 남는지 재고, 검증할 수 있는 학습 환경에서 시험하는 연구로 넓힐 수 있다. SDI 같은 영향 측정이 쓰일 만하다.</p><p class="why">근거: 연구실 홈페이지가 경험으로 배우는 에이전트, 검증 가능한 학습 환경, 평가 방법을 주제로 내세우지만 이에 맞는 논문은 아직 확인하지 못했다.</p><ul class="refs"><li><a href="../../paper/2602.10097/index.html">Step-resolved data attribution for looped transformers</a> <span class="muted">ICML 2026</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2608.09444/index.html" class="card pp f"><div><h3>Depth-adaptive Inference of Looped Language Models via Continuous Depth Batching</h3><div class="muted">arXiv · K et al. · 2026-08</div><p>반복 횟수가 토큰마다 다른 루프 모델을, 반복 단계 사이마다 배치를 다시 짜서 빠르게 서빙했다.</p></div><img src="../../paper/2608.09444/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2604.21106/index.html" class="card pp f"><div><h3>How Much Is One Recurrence Worth? Iso-Depth Scaling Laws for Looped Language Models</h3><div class="muted">NeurIPS 2026 · K et al. · 2026-04</div><p>루프 한 번이 고유 파라미터 몇 개 분량의 가치인지 스케일링 법칙으로 쟀다.</p></div><img src="../../paper/2604.21106/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2602.10097/index.html" class="card pp f"><div><h3>Step-resolved data attribution for looped transformers</h3><div class="muted">ICML 2026 · G et al. · 2026-02</div><p>루프 트랜스포머에서 학습 데이터의 영향이 몇 번째 반복에서 나타나는지 나눠 보는 방법을 만들었다.</p></div><img src="../../paper/2602.10097/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://hpi.de/en/kaissis/">hpi.de</a> · <a href="https://www.uni-potsdam.de/en/headlines-and-featured-stories/detail/2025-11-03-digital-engineering-faculty-continues-its-growth-trajectory-prof-dr-med-georg-kaissis">uni-potsdam.de</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

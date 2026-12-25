@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Hardware and Algorithm Lab (AIHA) | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="신경망을 4비트 안팎으로 줄여도 원래 성능을 지키는 학습법을 만들고, 이를 LLM과 로봇용 VLA에 적용하는 곳이다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">국내 · 한양대학교</p>
+    <h1>AI Hardware and Algorithm Lab (AIHA)</h1>
+    <p class="lede">신경망을 4비트 안팎으로 줄여도 원래 성능을 지키는 학습법을 만들고, 이를 LLM과 로봇용 VLA에 적용하는 곳이다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Jungwook Choi</small></span><a class="pill" href="../../robotics/local-llm-vla/index.html#labs">Local LLM + VLA</a><a class="pill" href="https://sites.google.com/view/aihalab">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>VLA 양자화</h3><p>로봇 정책의 숫자 정밀도를 낮추는 양자화를 다룬다. 줄인 모델이 원래 모델의 행동을 따라 하게 학습시켜 엣지 GPU에서 돌린다.</p><ul class="refs"><li><a href="../../paper/2412.01034/index.html">Quantization-Aware Imitation-Learning for Resource-Efficient Robotic Control</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2505.15304/index.html">Saliency-Aware Quantized Imitation Learning for Efficient Robotic Control</a> <span class="muted">ICCV 2025</span></li></ul></div>
+            <div class="card text"><h3>저비트 실패 복구</h3><p>양자화한 VLA가 긴 작업과 처음 보는 환경에서 겪는 실패를 오프라인 강화학습으로 고친다.</p><ul class="refs"><li><a href="../../paper/2610.15675/index.html">Recovering Low-Bit Failures in Vision-Language-Action Policies via Quantization-Conditioned Reinforcement Learning</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>LLM 양자화</h3><p>양자화로 떨어진 LLM의 대화 능력을 선호 정렬로 되살리는 연구를 했다. 2026년에는 추론 모델의 4비트 학습과 KV 캐시 압축도 발표했다.</p><ul class="refs"><li><a href="../../paper/2407.03051/index.html">Improving Conversational Abilities of Quantized Large Language Models via Direct Preference Alignment</a> <span class="muted">ACL 2024</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2018</div><div><h3><a href="../../paper/1805.06085/index.html">PACT: Parameterized Clipping Activation for Quantized Neural Networks</a></h3><div class="muted">Jungwook Choi, ..., Kailash Gopalakrishnan · arXiv 2018</div><p>Jungwook Choi가 IBM Research에 있을 때 제1저자로 쓴 논문이다. 활성값을 어디서 자를지 정하는 값을 학습하게 해, 가중치와 활성값을 4비트까지 줄여도 정확도를 거의 지켰다. 양자화를 학습 과정에 넣는 이 방식(QAT)이 지금 VLA 연구의 바탕이다.</p></div></li>
+            <li><div class="y">2023</div><div><h3><a href="../../paper/2308.06744/index.html">Token-Scaled Logit Distillation for Ternary Weight Generative Language Models</a></h3><div class="muted">Minsoo Kim, ..., Jungwook Choi · NeurIPS 2023</div><p>언어 모델의 가중치를 세 값으로 줄이면서, 토큰마다 다른 비중으로 원래 모델의 출력을 따라 하게 했다. 모든 위치를 똑같이 다루지 않는다는 생각이, 중요한 순간에 더 큰 벌점을 주는 SQIL과 닮았다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">양자화 오차가 결과를 망치는 지점을 먼저 찾고, 원래 정밀도 모델을 기준으로 그 지점을 집중해서 고치는 것으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>오차의 평균보다 오차가 몰리는 곳을 본다. SQIL은 잡기와 놓기 같은 소수의 순간에 행동이 크게 틀어진다는 것을 확인해 손실의 비중을 바꿨고, QCRL은 실제 로봇 시험 4,050번으로 QAT가 못 고친 실패를 먼저 정리했다.</p><ul class="refs"><li><a href="../../paper/2505.15304/index.html">Saliency-Aware Quantized Imitation Learning for Efficient Robotic Control</a> <span class="muted">ICCV 2025</span></li><li><a href="../../paper/2610.15675/index.html">Recovering Low-Bit Failures in Vision-Language-Action Policies via Quantization-Conditioned Reinforcement Learning</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>줄이기 전 모델을 가장 가까운 교사로 쓴다. QAIL과 SQIL은 그 행동을 따라 하고, QDPO는 그 출력에 맞춰 선호 정렬을 하며, QCRL은 그 실행 기록을 학습 자료에 넣는다.</p><ul class="refs"><li><a href="../../paper/2412.01034/index.html">Quantization-Aware Imitation-Learning for Resource-Efficient Robotic Control</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2505.15304/index.html">Saliency-Aware Quantized Imitation Learning for Efficient Robotic Control</a> <span class="muted">ICCV 2025</span></li><li><a href="../../paper/2407.03051/index.html">Improving Conversational Abilities of Quantized Large Language Models via Direct Preference Alignment</a> <span class="muted">ACL 2024</span></li><li><a href="../../paper/2610.15675/index.html">Recovering Low-Bit Failures in Vision-Language-Action Policies via Quantization-Conditioned Reinforcement Learning</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>모방만으로 부족하면 다른 분야의 학습 목표를 양자화에 맞게 바꿔 쓴다. LLM에는 선호 정렬(DPO)을, VLA에는 어드밴티지 조건을 붙인 오프라인 강화학습을 가져왔다.</p><ul class="refs"><li><a href="../../paper/2407.03051/index.html">Improving Conversational Abilities of Quantized Large Language Models via Direct Preference Alignment</a> <span class="muted">ACL 2024</span></li><li><a href="../../paper/2610.15675/index.html">Recovering Low-Bit Failures in Vision-Language-Action Policies via Quantization-Conditioned Reinforcement Learning</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag hi">가능성 높음</span><h3>물체와 지시가 바뀌어도 버티는 4비트 VLA</h3><p>QCRL의 학습 자료를 새 물체와 새 지시로 넓히고, 가중치와 활성값을 모두 4비트로 줄인 GR00T 계열까지 복구하는 연구를 할 가능성이 크다.</p><p class="why">근거: QCRL은 2026년 10월에 나왔고, 물체나 지시가 바뀌는 조건과 GR00T의 긴 작업에서 차이가 남는다고 밝혔다.</p><ul class="refs"><li><a href="../../paper/2610.15675/index.html">Recovering Low-Bit Failures in Vision-Language-Action Policies via Quantization-Conditioned Reinforcement Learning</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>VLA의 시각 토큰과 KV 캐시 압축</h3><p>VLM 추론에서 쌓은 KV 캐시 압축을 VLA로 옮겨, 여러 프레임을 보는 로봇 정책의 메모리를 줄이는 연구를 할 법하다.</p><p class="why">근거: 연구실 홈페이지에 KV 캐시 압축 논문 BeaconKV의 ICML 2026 채택과 VLM 추론 최적화 대회 1위가 올라와 있고, SQIL도 Jetson에서 한 번 계산에 374.7ms가 걸렸다.</p><ul class="refs"><li><a href="../../paper/2505.15304/index.html">Saliency-Aware Quantized Imitation Learning for Efficient Robotic Control</a> <span class="muted">ICCV 2025</span></li><li><a href="../../paper/2609.04971/index.html">BeaconKV: Key-Value Cache Compression Guided by Beacon Queries for Efficient Large Reasoning Model Inference</a> <span class="muted">ICML 2026</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 낮음</span><h3>순간마다 정밀도를 바꾸는 실행</h3><p>SQIL의 중요도 점수를 실행 중에 계산해, 이동할 때는 낮은 비트를 쓰고 물체를 잡을 때는 높은 비트를 쓰는 정책을 시도할 수 있다.</p><p class="why">근거: SQIL은 대부분의 순간에 양자화 오차가 작고 일부 순간에만 크게 튄다고 보고했지만, 아직 이를 학습 손실에만 썼다.</p><ul class="refs"><li><a href="../../paper/2505.15304/index.html">Saliency-Aware Quantized Imitation Learning for Efficient Robotic Control</a> <span class="muted">ICCV 2025</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2505.15304/index.html" class="card pp f"><div><h3>Saliency-Aware Quantized Imitation Learning for Efficient Robotic Control</h3><div class="muted">ICCV 2025 · S et al. · 2025-05</div><p>로봇이 실수하면 안 되는 순간을 찾아 더 세게 학습시켜, 4비트로 줄인 모델의 성공률을 되살렸다.</p></div><img src="../../paper/2505.15304/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2412.01034/index.html" class="card pp f"><div><h3>Quantization-Aware Imitation-Learning for Resource-Efficient Robotic Control</h3><div class="muted">arXiv · S et al. · 2024-12</div><p>로봇 정책을 4비트로 줄이면서 원래 모델의 동작을 따라 하게 학습한다.</p></div><img src="../../paper/2412.01034/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2610.15675/index.html" class="card pp f"><div><h3>Recovering Low-Bit Failures in Vision-Language-Action Policies via Quantization-Conditioned Reinforcement Learning</h3><div class="muted">arXiv · S et al. · 2026-10</div><p>양자화로 작아진 VLA를 오프라인 강화학습으로 다듬어, 원래 정밀도 성능에 가깝게 되돌렸다.</p></div><img src="../../paper/2610.15675/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://sites.google.com/view/aihalab">sites.google.com</a> · <a href="https://sites.google.com/view/aihalab/research/efficient-algo-tsld">sites.google.com</a> · <a href="https://proceedings.mlr.press/v306/lee26an.html">proceedings.mlr.press</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

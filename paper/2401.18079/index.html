@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="KV cache를 3비트로 줄여 GPU 한 대에서 100만 토큰 문맥을 다뤘다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/looped-transformer/index.html">Looped Transformer</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization</h1>
+    <p class="one">KV cache를 3비트로 줄여 GPU 한 대에서 100만 토큰 문맥을 다뤘다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Coleman Hooper,</span> <span class="author">Sehoon Kim,</span> <span class="author">Hiva Mohammadzadeh,</span> <span class="author">...,</span> <span class="author">Kurt Keutzer,</span> <span class="author">Amir Gholami</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2401.18079;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>문맥이 길어지면 이전 토큰 정보를 저장하는 KV cache가 메모리를 가장 많이 차지한다. 기존 양자화 방법은 4비트보다 낮추면 값을 정확히 나타내지 못했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>KVQuant는 KV cache 값의 분포에 맞춰 양자화 방식을 다듬었다. Key는 채널별로, 회전 위치 임베딩을 적용하기 전에 양자화한다. 층마다 간격이 고르지 않은 자료형을 쓰고, 튀는 값은 벡터별로 따로 떼어 둔다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="510" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>LLaMA 계열과 Mistral에서 3비트로도 perplexity 저하가 0.1 미만이었다. LLaMA-7B를 A100-80GB 한 대로 100만, GPU 8대로 1000만 토큰 문맥까지 돌렸다. 전용 커널은 fp16 행렬-벡터 곱보다 최대 1.7배 빨랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2001.02407/index.html">SPACE: Unsupervised Object-Oriented Scene Representation via Spatial Attention and Decomposition</a><br>앞쪽 물체와 복잡한 배경을 한 모델로 라벨 없이 나누었다</li>
+<li><a href="../2302.07863/index.html">Speculative Decoding with Big Little Decoder</a><br>작은 모델이 쓰고 큰 모델이 가끔 고치는 방식으로 텍스트 생성을 최대 2.12배 빠르게 했다</li>
+<li><a href="../2312.04511/index.html">An LLM Compiler for Parallel Function Calling</a><br>컴파일러처럼 계획을 세워 LLM의 함수 호출을 동시에 실행하게 했다</li>
+<li><a href="../2610.02840/index.html">PointWAM: 3D World Action Modeling for Dexterous Robotic Manipulation</a><br>장면과 손의 움직임을 3D 점 궤적으로 함께 예측해 정교한 손 조작을 배웠다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

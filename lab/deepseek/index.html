@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DeepSeek-AI | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="DeepSeek은 MoE, 희소 어텐션, 잔차 연결 같은 Transformer의 기본 부품을 다시 설계하고, 추론 강화학습으로 적은 비용에 최상위권 공개 모델을 만드는 곳이다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">해외 · DeepSeek, 중국</p>
+    <h1>DeepSeek-AI</h1>
+    <p class="lede">DeepSeek은 MoE, 희소 어텐션, 잔차 연결 같은 Transformer의 기본 부품을 다시 설계하고, 추론 강화학습으로 적은 비용에 최상위권 공개 모델을 만드는 곳이다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Wenfeng Liang</small></span><a class="pill" href="../../llm/pre-training/index.html#labs">Pre-training</a><a class="pill" href="../../llm/post-training/index.html#labs">Post-training</a><a class="pill" href="https://huggingface.co/deepseek-ai">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>MoE 구조와 부하 균형</h3><p>전문가를 잘게 쪼개고 공통 지식용 전문가를 따로 두는 DeepSeekMoE에서 출발해, V2의 압축 어텐션과 V3의 보조 손실 없는 부하 균형(전문가에 일이 고르게 가도록 하는 장치)으로 이어졌다. 2026년 4월 V4 보고서는 이미 회사를 떠난 기여자 10명을 따로 표시했다.</p><ul class="refs"><li><a href="../../paper/2401.06066/index.html">DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models</a> <span class="muted">ACL 2024</span></li><li><a href="../../paper/2405.04434/index.html">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2412.19437/index.html">DeepSeek-V3 Technical Report</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>긴 문맥용 희소 어텐션</h3><p>NSA는 볼 토큰만 골라 보는 어텐션을 처음부터 학습하고 GPU 메모리 접근에 맞췄다. V3.2는 토큰 단위로 고르는 DSA로 긴 문맥 비용을 줄이고 사후학습 계산을 크게 늘렸다.</p><ul class="refs"><li><a href="../../paper/2502.11089/index.html">Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention</a> <span class="muted">ACL 2025</span></li><li><a href="../../paper/2512.02556/index.html">DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>새 희소성 축과 잔차 구조</h3><p>mHC는 여러 갈래 잔차 연결의 섞는 행렬을 이중 확률 행렬로 묶어 신호 폭발을 막았다. Engram은 앞 토큰 몇 개로 큰 임베딩 표를 바로 조회하는 조건부 메모리를 MoE 옆에 두었다.</p><ul class="refs"><li><a href="../../paper/2512.24880/index.html">mHC: Manifold-Constrained Hyper-Connections</a> <span class="muted">ICML 2026</span></li><li><a href="../../paper/2601.07372/index.html">Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models</a> <span class="muted">ACL 2026</span></li></ul></div>
+            <div class="card text"><h3>추론 강화학습과 보상 모델</h3><p>DeepSeekMath에서 가치 모델 없이 그룹 평균과 비교하는 GRPO를 제안했고, R1은 정답 여부만 보상으로 추론 능력을 끌어냈다. 정답이 없는 일반 질문용으로는 원칙과 비평을 스스로 쓰는 생성형 보상 모델을 만들었다.</p><ul class="refs"><li><a href="../../paper/2402.03300/index.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2501.12948/index.html">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a> <span class="muted">Nature 2025</span></li><li><a href="../../paper/2504.02495/index.html">Inference-Time Scaling for Generalist Reward Modeling</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2312.08935/index.html">Math-Shepherd: Verify and Reinforce LLMs Step-by-step without Human Annotations</a> <span class="muted">ACL 2024</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2024</div><div><h3><a href="../../paper/2401.02954/index.html">DeepSeek LLM: Scaling Open-Source Language Models with Longtermism</a></h3><div class="muted">DeepSeek-AI (Xiao Bi, Deli Chen, ..., Wenfeng Liang 등) · arXiv 2024</div><p>7B와 67B 밀집 모델을 2조 토큰으로 학습하며 하이퍼파라미터와 모델, 데이터 배분의 스케일링 법칙을 직접 쟀다. 공개 모델을 오래 끌고 가겠다는 노선과 작은 실험으로 큰 학습을 설계하는 습관이 여기서 시작돼 이후 MoE 계열로 넘어갔다.</p></div></li>
+            <li><div class="y">2024</div><div><h3><a href="../../paper/2408.14158/index.html">Fire-Flyer AI-HPC: A Cost-Effective Software-Hardware Co-Design for Deep Learning</a></h3><div class="muted">Wei An, Xiao Bi, ..., Wenfeng Liang, ..., Yuheng Zou · SC 2024</div><p>PCIe A100 1만 장 클러스터를 통신 라이브러리 HFReduce와 학습 도구 HaiScale까지 함께 설계해 비용을 낮췄다. 알고리즘을 하드웨어 사정에 맞춰 짜는 태도가 V3의 FP8 학습과 DualPipe, NSA와 mHC의 커널 설계로 이어졌다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">당연하게 쓰던 부품 하나를 다시 문제 삼고, 오래된 아이디어를 현대 MoE에 맞게 고친 뒤 GPU 커널까지 직접 맞춰 큰 모델에서 검증하는 방식으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>10년 가까이 그대로였던 잔차 연결, 고전 N-gram 임베딩, 부하 균형 손실을 각각 다시 연다. mHC는 Hyper-Connections의 불안정을 다양체 제약으로 고쳤고, Engram은 N-gram 조회를 MoE와 나눠 쓰는 희소성 축으로 되살렸다.</p><ul class="refs"><li><a href="../../paper/2512.24880/index.html">mHC: Manifold-Constrained Hyper-Connections</a> <span class="muted">ICML 2026</span></li><li><a href="../../paper/2601.07372/index.html">Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models</a> <span class="muted">ACL 2026</span></li><li><a href="../../paper/2412.19437/index.html">DeepSeek-V3 Technical Report</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>새 구조를 제안할 때 이론 속도보다 실제 하드웨어 속도를 먼저 따진다. NSA는 블록 단위 선택으로 GPU 활용을 맞췄고, V3는 하드웨어 설계 제안까지 보고서에 적었다.</p><ul class="refs"><li><a href="../../paper/2502.11089/index.html">Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention</a> <span class="muted">ACL 2025</span></li><li><a href="../../paper/2412.19437/index.html">DeepSeek-V3 Technical Report</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>사람이 쓴 풀이나 과정 채점에 기대지 않고 규칙 기반 보상과 그룹 비교로 학습 신호를 만든다. Math-Shepherd의 자동 과정 라벨, GRPO, R1-Zero가 같은 방향이다.</p><ul class="refs"><li><a href="../../paper/2312.08935/index.html">Math-Shepherd: Verify and Reinforce LLMs Step-by-step without Human Annotations</a> <span class="muted">ACL 2024</span></li><li><a href="../../paper/2402.03300/index.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2501.12948/index.html">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a> <span class="muted">Nature 2025</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag hi">가능성 높음</span><h3>Engram 메모리의 대형 모델 적용</h3><p>Engram 표를 V4 계열 큰 모델에 넣고, MoE 전문가와 메모리에 나눠 줄 파라미터 비율을 큰 규모에서 다시 재며 호스트 메모리에서 미리 불러오는 추론 방식을 다듬는 연구가 이어질 가능성이 크다.</p><p class="why">근거: Engram 논문이 U자형 배분 법칙을 보였고, 2026년 9월 V4.1-Flash 보고서가 196B 규모 Engram을 두 층에 넣었다.</p><ul class="refs"><li><a href="../../paper/2601.07372/index.html">Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models</a> <span class="muted">ACL 2026</span></li><li><a href="../../paper/2412.19437/index.html">DeepSeek-V3 Technical Report</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2609.19969/index.html">DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>구조 단순화와 학습 안정성의 원리</h3><p>mHC의 이중 확률 행렬 대신 다른 기하 제약을 비교하고, 층을 지날 때 신호가 커지는 정도 같은 지표로 학습 붕괴를 미리 잡으며 쌓인 부품을 덜어 내는 연구를 할 것으로 보인다.</p><p class="why">근거: mHC 결론이 다른 다양체 제약을 다음 과제로 들었고, V4 보고서도 구조를 핵심만 남기고 안정화 기법이 왜 통하는지 밝히겠다고 적었다.</p><ul class="refs"><li><a href="../../paper/2512.24880/index.html">mHC: Manifold-Constrained Hyper-Connections</a> <span class="muted">ICML 2026</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 낮음</span><h3>도구를 쓰는 생성형 보상 모델</h3><p>원칙과 비평을 쓰는 생성형 보상 모델에 검색과 코드 실행을 붙여, 정답 확인이 어려운 여러 단계 에이전트 과제를 채점하고 그 점수로 강화학습하는 연구가 나올 수 있다.</p><p class="why">근거: 생성형 보상 모델 논문이 도구 결합과 과정 보상을 다음 방향으로 꼽았고, V3.2는 대규모 에이전트 과제 합성을 시작했다.</p><ul class="refs"><li><a href="../../paper/2504.02495/index.html">Inference-Time Scaling for Generalist Reward Modeling</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2512.02556/index.html">DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2512.24880/index.html" class="card pp f"><div><h3>mHC: Manifold-Constrained Hyper-Connections</h3><div class="muted">ICML 2026 · Z et al. · 2025-12</div><p>층 사이 연결을 넓히면서도 신호가 폭발하지 않게 묶어 큰 모델까지 학습했다.</p></div><img src="../../paper/2512.24880/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2601.07372/index.html" class="card pp f"><div><h3>Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models</h3><div class="muted">ACL 2026 · X et al. · 2026-01</div><p>앞 토큰 몇 개로 거대한 표를 바로 조회하는 메모리를 MoE에 더해, 같은 파라미터와 계산량에서 성능을 높였다.</p></div><img src="../../paper/2601.07372/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2502.11089/index.html" class="card pp f"><div><h3>Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention</h3><div class="muted">ACL 2025 · J et al. · 2025-02</div><p>긴 글에서 볼 곳만 골라 보는 attention을 처음부터 학습시켜 빠르게 만들었다</p></div><img src="../../paper/2502.11089/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2412.19437/index.html" class="card pp f"><div><h3>DeepSeek-V3 Technical Report</h3><div class="muted">arXiv · D et al. · 2024-12</div><p>새 설계와 저정밀 학습으로 적은 비용에 최고 수준의 공개 모델을 만들었다</p></div><img src="../../paper/2412.19437/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2401.06066/index.html" class="card pp f"><div><h3>DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models</h3><div class="muted">ACL 2024 · D et al. · 2024-01</div><p>전문가를 잘게 쪼개고 공통 지식은 따로 맡겨 전문성을 높였다</p></div><img src="../../paper/2401.06066/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2512.02556/index.html" class="card pp f"><div><h3>DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models</h3><div class="muted">arXiv · D et al. · 2025-12</div><p>필요한 토큰만 골라 보는 attention과 큰 규모의 강화학습으로 GPT-5에 가까워졌다.</p></div><img src="../../paper/2512.02556/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2504.02495/index.html" class="card pp f"><div><h3>Inference-Time Scaling for Generalist Reward Modeling</h3><div class="muted">arXiv · Z et al. · 2025-04</div><p>채점 원칙과 비평을 스스로 쓰는 보상 모델을 학습해, 여러 번 뽑을수록 채점이 정확해지게 했다.</p></div><img src="../../paper/2504.02495/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2501.12948/index.html" class="card pp f"><div><h3>DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</h3><div class="muted">Nature 2025 · D et al. · 2025-01</div><p>사람의 풀이 예시 없이 정답 여부만 보상으로 주어, 모델이 스스로 깊이 추론하게 만들었다.</p></div><img src="../../paper/2501.12948/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2402.03300/index.html" class="card pp f"><div><h3>DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</h3><div class="muted">arXiv · Z et al. · 2024-02</div><p>웹에서 모은 수학 데이터와 새 강화학습 GRPO로, 7B 모델의 수학 실력을 크게 올렸다.</p></div><img src="../../paper/2402.03300/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://huggingface.co/deepseek-ai">huggingface.co</a> · <a href="https://technode.com/2026/04/28/deepseek-v4-report-shows-multiple-rd-staff-departures/">technode.com</a> · <a href="https://api-docs.deepseek.com/news/news260424">api-docs.deepseek.com</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

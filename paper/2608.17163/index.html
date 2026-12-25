@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q-Learning With World Models | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="Q-learning에 world model의 미리 보기를 더해 로봇 학습의 표본 효율을 높였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../robotics/vla/index.html">Vision-Language-Action</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html" aria-current="true">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Q-Learning With World Models</h1>
+    <p class="one">Q-learning에 world model의 미리 보기를 더해 로봇 학습의 표본 효율을 높였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Perry Dong,</span> <span class="author">Yueru Jia,</span> <span class="author">Chelsea Finn,</span> <span class="author">Dorsa Sadigh</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2608.17163;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>world model은 행동의 결과를 예측해 적은 경험으로 배우게 도와줄 수 있다. 그러나 상상한 경험으로 정책이나 가치 함수를 직접 학습하면 오차가 쌓이고, 실제 로봇처럼 크고 복잡한 문제로 키우기 어렵다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>QWM은 정책과 가치 함수를 실제 경험으로만 학습한다. world model은 행동을 고를 때만 쓴다. 여러 행동 뒤에 벌어질 일을 상상해 보고, 그중 가치가 높은 행동을 찾아 실행한다. 이 탐색은 학습 중 데이터를 모을 때와 평가할 때 모두 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="522" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>조작 벤치마크 Robomimic과 LIBERO에서 기존 최고 방법들보다 표본 효율과 성능이 모두 크게 좋았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2010.11944/index.html">Accelerating Reinforcement Learning with Learned Skill Priors</a><br>지금 상황에서 쓸 만한 기술이 무엇인지 미리 배워 새 과제의 강화 학습을 앞당겼다</li>
+<li><a href="../2305.12821/index.html">FurnitureBench: Reproducible Real-World Benchmark for Long-Horizon Complex Manipulation</a><br>누구나 재현할 수 있는 실제 가구 조립 로봇 벤치마크를 만들었다</li>
+<li><a href="../2604.01985/index.html">World Action Verifier: Self-Improving World Models via Forward-Inverse Asymmetry</a><br>world model이 자기 예측의 오류를 스스로 찾아 고치게 해 표본 효율을 2배로 높였다</li>
+<li><a href="../2606.32027/index.html">Freeform Preference Learning for Robotic Manipulation</a><br>속도, 안전 같은 기준을 사람이 말로 정하게 해 로봇 정책을 더 잘 가르쳤다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

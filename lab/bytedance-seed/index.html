@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ByteDance Seed | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="ByteDance Seed의 이 연구 줄기는 같은 층을 여러 번 되풀이하는 루프 언어 모델을 조 단위 토큰으로 사전학습하고, 그 학습 규칙과 스케일링 법칙을 정리하는 곳이다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">해외 · ByteDance, 중국</p>
+    <h1>ByteDance Seed</h1>
+    <p class="lede">ByteDance Seed의 이 연구 줄기는 같은 층을 여러 번 되풀이하는 루프 언어 모델을 조 단위 토큰으로 사전학습하고, 그 학습 규칙과 스케일링 법칙을 정리하는 곳이다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Wenhao Huang, Ge Zhang (논문 교신 저자 기준)</small></span><a class="pill" href="../../llm/looped-transformer/index.html#labs">Looped Transformer</a><a class="pill" href="https://seed.bytedance.com/en/">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>루프 언어 모델의 대규모 사전학습</h3><p>Ouro는 층 묶음을 네 번 되풀이하는 1.4B, 2.6B 모델을 7.7조 토큰으로 학습해 4B, 8B 일반 모델과 비슷한 성능을 냈다. 엔트로피 정규화로 입력 난도에 따라 일찍 빠져나오는 깊이를 학습했다. Seed 쪽에서는 2026년 8월 기초 모델 팀이 사전학습 데이터, 장기 RL 등 네 부서로 재편됐고, 12월에는 CEO Liang Rubo가 Seed를 직접 맡고 기존 책임자 Wu Yonghui가 그에게 보고하게 됐다고 TechNode가 보도했다.</p><ul class="refs"><li><a href="../../paper/2510.25741/index.html">Scaling Latent Reasoning via Looped Language Models</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>루프 모델의 학습 규칙과 스케일링 법칙</h3><p>Loop-μP는 루프 횟수 N이 늘어도 같은 학습률이 최적이 되도록 잔차 배율을 1/N으로 정했다. SMELT는 계산량, 전체 파라미터, KV 캐시를 모두 맞춘 채 가운데 층만 두 번 도는 MoE가 더 효율적임을 보였다.</p><ul class="refs"><li><a href="../../paper/2606.18524/index.html">Loop-μP: Residual Scaling and Hyperparameter Transfer in Looped Transformers</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2609.01343/index.html">SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>토큰보다 큰 단위의 잠재 추론</h3><p>DLCM은 표현 공간에서 의미 경계를 배워 토큰을 가변 길이 개념으로 묶고, 압축된 개념 공간에서 주로 계산하게 했다. 압축을 고려한 스케일링 법칙과 분리된 µP도 함께 제시했다.</p><ul class="refs"><li><a href="../../paper/2512.24617/index.html">Dynamic Large Concept Models: Latent Reasoning in an Adaptive Semantic Space</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2024</div><div><h3><a href="../../paper/2405.19327/index.html">MAP-Neo: Highly Capable and Transparent Bilingual Large Language Model Series</a></h3><div class="muted">Ge Zhang, Scott Qu, Jiaheng Liu, ..., Wenhao Huang, Wenhu Chen · arXiv 2024</div><p>Seed 합류 전 M-A-P와 01.AI 시절 Ge Zhang이 팀을 이끌고 Wenhao Huang이 자문한 작업으로, 7B 이중 언어 모델을 4.5T 토큰으로 학습하고 데이터와 체크포인트를 모두 공개했다. 대규모 사전학습을 직접 하고 공개하는 경험이 Ouro의 공개 루프 모델로 이어졌다.</p></div></li>
+            <li><div class="y">2024</div><div><h3><a href="../../paper/2409.19606/index.html">Hyper-Connections</a></h3><div class="muted">Defa Zhu, Hongzhi Huang, Zihao Huang, Yutao Zeng, Yunyao Mao, Banggu Wu, Qiyang Min, Xun Zhou · ICLR 2025</div><p>Seed 기초 모델 팀이 잔차 연결을 여러 갈래로 넓혀 기울기 소실과 표현 붕괴 사이의 균형을 다뤘다. Ouro 공저자이기도 한 이 팀의 잔차 흐름 연구가, 루프에서 잔차가 어떻게 쌓이는지 따지는 Loop-μP의 문제의식과 맞닿아 있다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">비교 조건을 엄격히 맞춰 루프가 주는 이득의 원인을 가르고, 깊은 네트워크용 이론 규칙을 루프 구조에 맞게 다시 유도하는 방식으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>루프가 좋아 보이는 이유가 구조인지 계산을 더 써서인지 가른다. SMELT는 계산량, 파라미터, KV 캐시 세 예산을 동시에 맞췄고, Ouro는 통제 실험으로 이득이 지식 저장량이 아니라 지식 조작 능력에서 온다고 가렸다.</p><ul class="refs"><li><a href="../../paper/2609.01343/index.html">SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2510.25741/index.html">Scaling Latent Reasoning via Looped Language Models</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>기존 하이퍼파라미터 이전 이론을 새 구조에 맞게 다시 푼다. Loop-μP는 Depth-µP를 루프에 그대로 쓰면 안 되는 이유를 잔차 합의 성장 속도로 설명했고, DLCM은 이질적 구조용 µP를 따로 만들었다.</p><ul class="refs"><li><a href="../../paper/2606.18524/index.html">Loop-μP: Residual Scaling and Hyperparameter Transfer in Looped Transformers</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2512.24617/index.html">Dynamic Large Concept Models: Latent Reasoning in an Adaptive Semantic Space</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>모든 토큰에 같은 계산을 쓰지 않게 한다. Ouro는 학습된 조기 종료로, DLCM은 개념 경계로 계산을 필요한 곳에 몰았다.</p><ul class="refs"><li><a href="../../paper/2510.25741/index.html">Scaling Latent Reasoning via Looped Language Models</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2512.24617/index.html">Dynamic Large Concept Models: Latent Reasoning in an Adaptive Semantic Space</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag hi">가능성 높음</span><h3>Loop-μP를 쓴 대형 MoE 루프 모델</h3><p>Loop-μP의 1/N 잔차 배율과 학습률 이전을 SMELT식 MoE 루프 구조에 적용해, 54B를 넘는 규모에서 루프 횟수마다 학습률을 다시 찾지 않고 학습하는 연구가 이어질 가능성이 크다.</p><p class="why">근거: 2026년의 두 논문이 각각 438M 규모의 이론 검증과 54B까지의 예산 맞춤 스케일링 법칙을 냈고, Loop-μP는 더 큰 규모를 다음 과제로 남겼다.</p><ul class="refs"><li><a href="../../paper/2606.18524/index.html">Loop-μP: Residual Scaling and Hyperparameter Transfer in Looped Transformers</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2609.01343/index.html">SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>학습보다 깊은 루프에서의 성능 유지</h3><p>학습 때보다 루프를 더 많이 돌려도 성능이 떨어지지 않게 하는 깊이 외삽 기법과, 루프마다 바뀌는 잠재 상태에 직접 보상을 주는 강화학습을 Ouro 위에서 시험하는 연구가 예상된다.</p><p class="why">근거: Ouro 결론이 더 깊은 반복에서의 성능 외삽 개선과 더 복잡한 반복 구조를 다음 과제로 적었다.</p><ul class="refs"><li><a href="../../paper/2510.25741/index.html">Scaling Latent Reasoning via Looped Language Models</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 낮음</span><h3>개념 단위로만 도는 루프</h3><p>DLCM처럼 토큰을 개념으로 묶은 뒤 개념 수준 층에서만 루프를 돌려, 같은 계산으로 추론 깊이를 늘리는 혼합 구조를 내놓을 수 있다.</p><p class="why">근거: DLCM 결론이 적응적 추상화와 다층 추론을 열린 방향으로 들었고, 같은 팀이 루프 연구를 이어 가고 있다.</p><ul class="refs"><li><a href="../../paper/2512.24617/index.html">Dynamic Large Concept Models: Latent Reasoning in an Adaptive Semantic Space</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2510.25741/index.html">Scaling Latent Reasoning via Looped Language Models</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2609.01343/index.html" class="card pp f"><div><h3>SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers</h3><div class="muted">arXiv · S et al. · 2026-09</div><p>계산량과 크기를 똑같이 맞춰도, 가운데 층을 두 번 도는 트랜스포머가 더 효율적임을 보였다.</p></div><img src="../../paper/2609.01343/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2606.18524/index.html" class="card pp f"><div><h3>Loop-μP: Residual Scaling and Hyperparameter Transfer in Looped Transformers</h3><div class="muted">arXiv · S et al. · 2026-06</div><p>루프 횟수가 늘어도 같은 학습률이 최적이 되도록 잔차 배율을 1/N으로 정했다.</p></div><img src="../../paper/2606.18524/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2512.24617/index.html" class="card pp f"><div><h3>Dynamic Large Concept Models: Latent Reasoning in an Adaptive Semantic Space</h3><div class="muted">arXiv · X et al. · 2025-12</div><p>토큰을 의미 단위 개념으로 묶어, 압축된 공간에서 주로 계산하는 언어 모델을 만들었다.</p></div><img src="../../paper/2512.24617/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2510.25741/index.html" class="card pp f"><div><h3>Scaling Latent Reasoning via Looped Language Models</h3><div class="muted">arXiv · R et al. · 2025-10</div><p>층을 네 번 반복하는 언어 모델을 7.7조 토큰으로 학습해 큰 모델에 맞섰다</p></div><img src="../../paper/2510.25741/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://seed.bytedance.com/en/">seed.bytedance.com</a> · <a href="https://technode.com/2026/12/09/bytedance-ceo-liang-rubo-takes-charge-of-ai-models-in-major-restructuring/">technode.com</a> · <a href="https://technode.com/2026/08/20/bytedance-reorganizes-seed-foundation-model-team-amid-reported-5-trillion-parameter-model-plans/">technode.com</a> · <a href="https://ouro-llm.github.io">ouro-llm.github.io</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

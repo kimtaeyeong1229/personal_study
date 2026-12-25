@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cluster-Promoting Quantization with Bit-Drop for Minimizing Network Quantization Loss | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="가중치가 양자화 눈금 근처로 모이게 학습해 양자화 손실을 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/post-training/index.html">Post-training</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Cluster-Promoting Quantization with Bit-Drop for Minimizing Network Quantization Loss</h1>
+    <p class="one">가중치가 양자화 눈금 근처로 모이게 학습해 양자화 손실을 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jung Hyun Lee,</span> <span class="author">Jihun Yun,</span> <span class="author">Sung Ju Hwang,</span> <span class="author">Eunho Yang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICCV 2021</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2021</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2109.02100;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>가중치와 활성값의 비트를 줄이는 양자화는 작은 기기에 모델을 올릴 때 쓰인다. 하지만 학습이 끝난 뒤에도 양자화 오차가 커서 full precision 모델과 성능 차이가 났다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>CPQ는 알맞은 눈금을 찾으면서 원래 가중치가 그 눈금 주위로 뭉치게 한다. forward에서는 범주형 분포를, backward에서는 multi-class straight-through estimator를 써서 미분할 수 있게 했다. 이 추정기의 치우침은 뉴런 대신 비트를 무작위로 버리는 DropBits로 다룬다. DropBits를 넓혀 층마다 알맞은 비트 수도 배운다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="740" height="762" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 벤치마크와 구조에서 방법을 검증했다. 층별 비트 수를 배우는 편이, 같은 비트 수를 고정해 처음부터 학습하는 것보다 낫다는 가설도 뒷받침했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2302.12192/index.html">Aligning Text-to-Image Models using Human Feedback</a><br>사람 평가로 만든 보상으로 그림이 글의 지시를 더 잘 따르게 했다</li>
+<li><a href="../1805.10896/index.html">Adaptive Network Sparsification with Dependent Variational Beta-Bernoulli Dropout</a><br>입력마다 다른 뉴런을 끄는 dropout으로 신경망을 더 작게 만들었다</li>
+<li><a href="../2407.12863/index.html">Token-Supervised Value Models for Enhancing Mathematical Problem-Solving Capabilities of Large Language Models</a><br>토큰마다 정답에 이를 확률을 매겨 수학 풀이의 트리 탐색을 개선했다</li>
+<li><a href="../1905.13655/index.html">Implicit Regularization in Deep Matrix Factorization</a><br>행렬 분해를 깊게 쌓으면 저랭크 해로 더 기우는 것을 이론과 실험으로 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

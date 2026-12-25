@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Kernel-Based View of Language Model Fine-Tuning | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="언어 모델 미세 조정을 커널 이론 NTK로 설명할 수 있는지 살폈다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/post-training/index.html">Post-training</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>A Kernel-Based View of Language Model Fine-Tuning</h1>
+    <p class="one">언어 모델 미세 조정을 커널 이론 NTK로 설명할 수 있는지 살폈다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sadhika Malladi,</span> <span class="author">Alexander Wettig,</span> <span class="author">Dingli Yu,</span> <span class="author">Danqi Chen,</span> <span class="author">Sanjeev Arora</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2022</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2210.05643;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>파라미터가 아주 많은 언어 모델을 겨우 수십 개 예제로 미세 조정해도 과적합하지 않는다. 왜 그런지 설명하는 이론은 거의 없었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>폭이 무한한 신경망의 학습을 커널 방법으로 설명하는 NTK 이론이 사전 학습 모델에도 맞는지 따졌다. 이를 위해 NTK를 Adam에도 쓸 수 있게 넓히고, Tensor Programs로 이 관점이 성립하는 조건을 밝혔다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="256" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>NLP 과제 14개의 실험이 이론을 뒷받침했다. 특히 과제를 프롬프트로 빈칸 채우기 문제로 바꾸면 커널처럼 움직이는 경우가 많았다. 이 관점으로 일부 부분공간만 고치는 효율적 미세 조정이 왜 잘되는지도 설명한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2407.12863/index.html">Token-Supervised Value Models for Enhancing Mathematical Problem-Solving Capabilities of Large Language Models</a><br>토큰마다 정답에 이를 확률을 매겨 수학 풀이의 트리 탐색을 개선했다</li>
+<li><a href="../1905.13655/index.html">Implicit Regularization in Deep Matrix Factorization</a><br>행렬 분해를 깊게 쌓으면 저랭크 해로 더 기우는 것을 이론과 실험으로 보였다</li>
+<li><a href="../2307.15936/index.html">A Theory for Emergence of Complex Skills in Language Models</a><br>규모를 키우면 복합 능력이 나타나는 현상을 scaling law와 통계 틀로 설명했다</li>
+<li><a href="../1606.03476/index.html">Generative Adversarial Imitation Learning</a><br>GAN처럼 전문가와 겨루게 해 시범에서 정책을 바로 배우는 GAIL을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

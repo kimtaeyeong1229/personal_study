@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuantSpec: Self-Speculative Decoding with Hierarchical Quantized KV Cache | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="4비트로 줄인 자기 자신을 초안 모델로 써서 긴 문맥 생성을 최대 2.5배 빠르게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/looped-transformer/index.html">Looped Transformer</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>QuantSpec: Self-Speculative Decoding with Hierarchical Quantized KV Cache</h1>
+    <p class="one">4비트로 줄인 자기 자신을 초안 모델로 써서 긴 문맥 생성을 최대 2.5배 빠르게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Rishabh Tiwari,</span> <span class="author">Haocheng Xi,</span> <span class="author">Aditya Tomar,</span> <span class="author">Coleman Hooper,</span> <span class="author">Sehoon Kim,</span> <span class="author">Maxwell Horton,</span> <span class="author">Mahyar Najibi,</span> <span class="author">Michael W. Mahoney</span> <span class="author">외 2명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.10424;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>긴 문맥에서는 매 단계 KV cache 전체를 읽어야 해서 메모리와 속도가 막힌다. 초안을 먼저 쓰고 검사하는 speculative decoding도 cache를 비효율적으로 줄여 초안이 자주 거절되었고, 속도가 잘 오르지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>QuantSpec은 초안 모델로 원래 모델과 같은 구조를 쓰되, 가중치와 KV cache를 4비트로 줄여 가볍게 만든다. KV cache는 계층 구조로 양자화한다. 토큰 일부를 버리는 대신 값의 정밀도만 낮추는 셈이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="738" height="609" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>초안이 받아들여지는 비율이 90%를 넘었고 속도는 최대 약 2.5배 빨라졌다. KV cache 일부만 남기는 다른 자기 초안 방식들보다 빨랐고, 메모리도 그들보다 약 1.3배 적게 썼다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2612.09925/index.html">ConAct: Contact as Action for Multi-Fingered Robot Hand Policies from Human Videos</a><br>사람 영상에서 접촉 세기까지 배워 적은 시범으로 양손 로봇의 성공률을 높였다</li>
+<li><a href="../2605.03413/index.html">Learning to Theorize the World from Observation</a><br>관찰만 보고 세상의 작동 원리를 프로그램 형태의 이론으로 배우게 했다</li>
+<li><a href="../2606.21633/index.html">HERALD: High-Throughput Block Diffusion LLM Inference via CPU-GPU Cooperative KV Cache Retrieval</a><br>다음 블록에 쓸 KV를 CPU가 미리 찾아 두어 block diffusion LLM을 최대 3.70배 빠르게 했다</li>
+<li><a href="../2610.04537/index.html">PhaseGate: Phase-Aware CPU Retrieval Scheduling for On-Device LLMs on Unified Memory</a><br>LLM의 단계에 따라 CPU 검색량을 조절해 기기 안에서 검색 처리량을 2.0배로 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

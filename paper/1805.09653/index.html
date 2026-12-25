@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uncertainty-Aware Attention for Reliable Interpretation and Prediction | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="attention에 불확실성을 넣어 모를 때는 모른다고 할 수 있게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../ml/query/index.html">Query</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html" aria-current="true">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Uncertainty-Aware Attention for Reliable Interpretation and Prediction</h1>
+    <p class="one">attention에 불확실성을 넣어 모를 때는 모른다고 할 수 있게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jay Heo,</span> <span class="author">Hae Beom Lee,</span> <span class="author">Saehoon Kim,</span> <span class="author">Juho Lee,</span> <span class="author">Kwang Joon Kim,</span> <span class="author">Eunho Yang,</span> <span class="author">Sung Ju Hwang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2018</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2018</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:1805.09653;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>attention은 중요한 특징을 골라 주고 모델 해석에도 쓰인다. 하지만 어디를 봐야 하는지 직접 가르치지 않는 약한 지도로 학습하는 일이 많아 믿기 어려울 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>attention 값에 입력마다 다른 크기의 노이즈를 넣는다. 모델이 확신하지 못하는 입력에서는 분산이 커지도록 변분 추론으로 학습한다. 이 방식을 전자 의무 기록으로 환자의 위험을 예측하는 여러 과제에 적용했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="368" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>기존 attention 모델보다 예측 성능이 크게 좋았다. attention이 짚은 부분은 의료진의 해석과 맞았고, 분산은 추가 단서가 되었다. 확신도의 정확성과 모른다고 답할 수 있게 한 평가에서도 신뢰도가 높았다고 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2303.04673/index.html">Cost-Effective Hyperparameter Optimization for Large Language Model Generation Inference</a><br>응답 개수나 temperature 같은 추론 설정을 적은 비용으로 최적화했다</li>
+<li><a href="../2305.18395/index.html">Knowledge-Augmented Reasoning Distillation for Small Language Models in Knowledge-Intensive Tasks</a><br>외부 지식을 찾아 주며 LLM의 추론을 작은 모델에 가르쳤다</li>
+<li><a href="../1708.01547/index.html">Lifelong Learning with Dynamically Expandable Networks</a><br>과제가 올 때마다 필요한 만큼만 커지는 평생 학습 신경망</li>
+<li><a href="../www.mdpi.com-2079-9292-9-10-1562/index.html">Decoding Strategies for Improving Low-Resource Machine Translation</a><br>모델은 그대로 두고 디코딩 설정만 바꿔 한국어-영어 번역 성능을 올렸다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

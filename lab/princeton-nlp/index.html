@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Princeton NLP Group / Princeton Language and Intelligence | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="언어 모델의 사후학습이 왜 잘 되고 왜 실패하는지를 이론과 실험으로 밝히고, 더 간단한 학습 방법을 만드는 곳이다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">해외 · Princeton University, 미국</p>
+    <h1>Princeton NLP Group / Princeton Language and Intelligence</h1>
+    <p class="lede">언어 모델의 사후학습이 왜 잘 되고 왜 실패하는지를 이론과 실험으로 밝히고, 더 간단한 학습 방법을 만드는 곳이다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Danqi Chen, Sanjeev Arora</small></span><a class="pill" href="../../llm/post-training/index.html#labs">Post-training</a><a class="pill" href="https://princeton-nlp.github.io">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>선호 최적화</h3><p>SimPO는 두 답의 비교로 배우는 DPO에서 기준 모델을 빼고 답 길이로 나눈 확률을 썼다. 뒤이은 분석은 DPO가 좋은 답의 확률까지 떨어뜨릴 수 있음을 보였다.</p><ul class="refs"><li><a href="../../paper/2405.14734/index.html">SimPO: Simple Preference Optimization with a Reference-Free Reward</a> <span class="muted">NeurIPS 2024</span></li><li><a href="../../paper/2410.08847/index.html">Unintentional Unalignment: Likelihood Displacement in Direct Preference Optimization</a> <span class="muted">ICLR 2025</span></li></ul></div>
+            <div class="card text"><h3>보상 모델의 성질</h3><p>보상 모델은 답에 점수를 주는 모델이다. 정확해도 점수의 분산이 작으면 가르치는 힘이 약하고, 언어 모델의 확률을 그대로 보상으로 쓰면 표면적인 토큰에 기대기 쉽다는 것을 보였다.</p><ul class="refs"><li><a href="../../paper/2503.15477/index.html">What Makes a Reward Model a Good Teacher? An Optimization Perspective</a> <span class="muted">NeurIPS 2025</span></li><li><a href="../../paper/2507.07981/index.html">Why is Your Language Model a Poor Implicit Reward Model?</a> <span class="muted">ICLR 2026</span></li></ul></div>
+            <div class="card text"><h3>데이터 고르기와 만들기</h3><p>LESS는 목표 과제에 도움이 되는 학습 예시를 5%만 골랐다. MeCo는 사전학습 글에 출처를 붙였고, Instruct-SkillMix는 두 능력을 합친 지시 데이터를 만들었다.</p><ul class="refs"><li><a href="../../paper/2402.04333/index.html">LESS: Selecting Influential Data for Targeted Instruction Tuning</a> <span class="muted">ICML 2024</span></li><li><a href="../../paper/2501.01956/index.html">Metadata Conditioning Accelerates Language Model Pre-training</a> <span class="muted">ICML 2025</span></li><li><a href="../../paper/2408.14774/index.html">Instruct-SkillMix: A Powerful Pipeline for LLM Instruction Tuning</a> <span class="muted">ICLR 2025</span></li></ul></div>
+            <div class="card text"><h3>강화학습과 생각 토큰 분석</h3><p>Countdown 연구는 강화학습(RL)이 어떤 기술 조합을 어떤 순서로 배우는지 따졌다. 안전성 연구는 추론 모델의 거절 여부가 생각하기 전에 이미 대부분 정해져 있음을 보였다.</p><ul class="refs"><li><a href="../../paper/2512.01775/index.html">How Does RL Post-training Induce Skill Composition? A Case Study on Countdown</a> <span class="muted">NeurIPS 2026</span></li><li><a href="../../paper/2606.25013/index.html">Do Thinking Tokens Help with Safety?</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2019</div><div><h3><a href="../../paper/1905.13655/index.html">Implicit Regularization in Deep Matrix Factorization</a></h3><div class="muted">Sanjeev Arora, Nadav Cohen, Wei Hu, Yuping Luo · NeurIPS 2019</div><p>따로 시키지 않아도 경사하강법이 단순한 해를 고르는 성질을 깊은 선형 신경망에서 분석했다. 손실 함수만 보지 않고 학습 과정이 어디로 흘러가는지 보는 시각이 DPO와 보상 모델 분석으로 이어졌다.</p></div></li>
+            <li><div class="y">2023</div><div><h3><a href="../../paper/2210.05643/index.html">A Kernel-Based View of Language Model Fine-Tuning</a></h3><div class="muted">Sadhika Malladi, Alexander Wettig, Dingli Yu, Danqi Chen, Sanjeev Arora · ICML 2023</div><p>미세조정에서 모델이 조금만 움직인다면 예시들의 기울기 유사도로 학습을 설명할 수 있다고 보고, 이 이론을 Adam 최적화까지 넓혔다. 두 교수의 팀이 함께한 연구로, 기울기로 좋은 예시를 고르는 LESS의 바탕이 됐다.</p></div></li>
+            <li><div class="y">2023</div><div><h3><a href="../../paper/2307.15936/index.html">A Theory for Emergence of Complex Skills in Language Models</a></h3><div class="muted">Sanjeev Arora, Anirudh Goyal · arXiv 2023</div><p>모델의 손실이 줄면 기본 기술뿐 아니라 여러 기술을 묶어 쓰는 능력도 비슷한 속도로 는다는 통계 이론을 세웠다. 기술을 조합 단위로 보는 틀이 Instruct-SkillMix와 Countdown 연구로 이어졌다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">널리 쓰는 방법이 이상하게 움직이는 지점을 골라, 단순한 이론으로 원인을 밝힌 뒤 데이터나 식을 조금 고치는 방식으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>작동하는 이유보다 어긋나는 이유를 먼저 묻는다. DPO에서 두 답의 확률이 함께 떨어지는 일, 정확한 보상 모델이 잘 못 가르치는 일을 학습 과정의 수식으로 풀고 큰 모델로 확인했다.</p><ul class="refs"><li><a href="../../paper/2410.08847/index.html">Unintentional Unalignment: Likelihood Displacement in Direct Preference Optimization</a> <span class="muted">ICLR 2025</span></li><li><a href="../../paper/2503.15477/index.html">What Makes a Reward Model a Good Teacher? An Optimization Perspective</a> <span class="muted">NeurIPS 2025</span></li><li><a href="../../paper/2507.07981/index.html">Why is Your Language Model a Poor Implicit Reward Model?</a> <span class="muted">ICLR 2026</span></li></ul></div>
+            <div class="card text"><p>덜어 내도 되는 것을 찾는다. SimPO는 기준 모델을, LESS는 학습 데이터의 95%를, Sheared LLaMA는 모델 구조의 일부를, Edge Pruning은 회로의 연결을 뺐다.</p><ul class="refs"><li><a href="../../paper/2405.14734/index.html">SimPO: Simple Preference Optimization with a Reference-Free Reward</a> <span class="muted">NeurIPS 2024</span></li><li><a href="../../paper/2402.04333/index.html">LESS: Selecting Influential Data for Targeted Instruction Tuning</a> <span class="muted">ICML 2024</span></li><li><a href="../../paper/2310.06694/index.html">Sheared LLaMA: Accelerating Language Model Pre-training via Structured Pruning</a> <span class="muted">ICLR 2024</span></li><li><a href="../../paper/2406.16778/index.html">Finding Transformer Circuits With Edge Pruning</a> <span class="muted">NeurIPS 2024</span></li></ul></div>
+            <div class="card text"><p>뒤섞인 능력을 따로 잰다. Countdown은 풀이를 나무로 그릴 수 있는 과제를 골라, 더 길게 푸는 능력과 새롭게 조합하는 능력을 갈랐다.</p><ul class="refs"><li><a href="../../paper/2512.01775/index.html">How Does RL Post-training Induce Skill Composition? A Case Study on Countdown</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>어려운 구조를 골라 넣는 학습 순서</h3><p>강화학습 초반에 일반화가 보이기 시작하면 구조가 어려운 문제를 조금만 섞는 방법을 만들고, Countdown에서 형식 수학 증명으로 옮겨 시험할 가능성이 크다.</p><p class="why">근거: Countdown 논문이 이 학습 순서를 가설로 세우고 검증을 핵심 후속 과제로 남겼으며, 형식 수학은 사후 분석만 했다고 밝혔다.</p><ul class="refs"><li><a href="../../paper/2512.01775/index.html">How Does RL Post-training Induce Skill Composition? A Case Study on Countdown</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>진짜로 따져 보는 안전 추론</h3><p>답을 먼저 정해 놓고 생각을 덧붙이는 대신, 생각하는 동안 판단이 실제로 바뀌는 풀이에 보상을 주는 강화학습을 설계할 수 있다.</p><p class="why">근거: Do Thinking Tokens Help with Safety?가 드물지만 그런 행동이 있다고 보고, 이를 보상하는 목적함수를 다음 방향으로 제시했다.</p><ul class="refs"><li><a href="../../paper/2606.25013/index.html">Do Thinking Tokens Help with Safety?</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>정확도 말고 가르치는 힘으로 고르는 보상 모델</h3><p>점수의 분산과 표면 토큰 의존도를 함께 재서, 특정 언어 모델을 가장 잘 가르칠 보상 모델을 미리 고르는 평가 방법이 나올 수 있다.</p><p class="why">근거: 좋은 스승 연구는 점수 분산이 배우는 모델에 따라 달라진다고 했고, 암묵 보상 모델 연구는 정확도 밖의 기준 비교를 남은 과제로 적었다.</p><ul class="refs"><li><a href="../../paper/2503.15477/index.html">What Makes a Reward Model a Good Teacher? An Optimization Perspective</a> <span class="muted">NeurIPS 2025</span></li><li><a href="../../paper/2507.07981/index.html">Why is Your Language Model a Poor Implicit Reward Model?</a> <span class="muted">ICLR 2026</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2512.01775/index.html" class="card pp f"><div><h3>How Does RL Post-training Induce Skill Composition? A Case Study on Countdown</h3><div class="muted">NeurIPS 2026 · S et al. · 2025-12</div><p>Countdown 문제의 풀이를 식 나무로 분석해, 강화학습이 어떤 기술 조합을 어떤 순서로 배우는지 보였다.</p></div><img src="../../paper/2512.01775/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2507.07981/index.html" class="card pp f"><div><h3>Why is Your Language Model a Poor Implicit Reward Model?</h3><div class="muted">ICLR 2026 · N et al. · 2025-07</div><p>언어 모델 자체를 보상 모델로 쓰면 표면적인 토큰에 더 기대서 일반화가 약해진다는 것을 보였다.</p></div><img src="../../paper/2507.07981/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2410.08847/index.html" class="card pp f"><div><h3>Unintentional Unalignment: Likelihood Displacement in Direct Preference Optimization</h3><div class="muted">ICLR 2025 · N et al. · 2024-10</div><p>DPO가 좋은 답의 확률까지 떨어뜨리는 현상의 원인을 밝히고, 원인이 되는 데이터를 거르는 점수를 만들었다.</p></div><img src="../../paper/2410.08847/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2405.14734/index.html" class="card pp f"><div><h3>SimPO: Simple Preference Optimization with a Reference-Free Reward</h3><div class="muted">NeurIPS 2024 · Y et al. · 2024-05</div><p>DPO에서 기준 모델을 없애고 답 길이로 나눈 확률을 써서, 더 가볍고 성능 좋게 만들었다.</p></div><img src="../../paper/2405.14734/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2402.04333/index.html" class="card pp f"><div><h3>LESS: Selecting Influential Data for Targeted Instruction Tuning</h3><div class="muted">ICML 2024 · M et al. · 2024-02</div><p>기울기 유사도로 목표 과제에 쓸모 있는 학습 예시만 5% 골라, 전체 데이터만큼 또는 더 좋게 학습했다.</p></div><img src="../../paper/2402.04333/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://www.cs.princeton.edu/~danqic/">cs.princeton.edu</a> · <a href="https://princeton-nlp.github.io">princeton-nlp.github.io</a> · <a href="https://collaborate.princeton.edu/en/publications/a-kernel-based-view-of-language-model-fine-tuning/">collaborate.princeton.edu</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

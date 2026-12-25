@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Language Model Interpretability Team | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="SAE 같은 해석 도구를 만들어 공개해 왔고, 최근에는 모델 내부를 읽어 안전 문제를 푸는 쪽으로 옮긴 Google DeepMind의 연구팀이다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">해외 · Google DeepMind, 영국</p>
+    <h1>Language Model Interpretability Team</h1>
+    <p class="lede">SAE 같은 해석 도구를 만들어 공개해 왔고, 최근에는 모델 내부를 읽어 안전 문제를 푸는 쪽으로 옮긴 Google DeepMind의 연구팀이다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Neel Nanda (2026년 12월까지, 후임 미확인)</small></span><a class="pill" href="../../transformer-circuits/index.html#labs">Transformer Circuits</a><a class="pill" href="https://deepmind.google/blog/gemma-scope-2-helping-the-ai-safety-community-deepen-understanding-of-complex-language-model-behavior/">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>SAE 개선과 공개</h3><p>내부 값을 feature로 푸는 SAE의 약점을 Gated SAE와 JumpReLU SAE로 고쳤다. Gemma Scope는 Gemma 2의 여러 층에 학습시킨 SAE 400개 이상을 공개했고, 2025년 12월에는 Gemma 3용 Gemma Scope 2가 나왔다.</p><ul class="refs"><li><a href="../../paper/2404.16014/index.html">Improving Dictionary Learning with Gated Sparse Autoencoders</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2407.14435/index.html">Jumping Ahead: Improving Reconstruction Fidelity with JumpReLU Sparse Autoencoders</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2408.05147/index.html">Gemma Scope: Open Sparse Autoencoders Everywhere All At Once on Gemma 2</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>회로 분석 방법</h3><p>모델의 행동을 맡은 부품을 찾고, 찾는 방법이 맞는지도 따진다. transcoder는 MLP 층을 읽기 쉬운 층으로 바꾸고, AtP*는 부품의 중요도를 빠르게 어림하는 방법의 약점을 고쳤다.</p><ul class="refs"><li><a href="../../paper/2406.11944/index.html">Transcoders Find Interpretable LLM Feature Circuits</a> <span class="muted">NeurIPS 2024</span></li><li><a href="../../paper/2403.00745/index.html">AtP*: An efficient and scalable method for localizing LLM behaviour to components</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2309.16042/index.html">Towards Best Practices of Activation Patching in Language Models: Metrics and Methods</a> <span class="muted">ICLR 2024</span></li></ul></div>
+            <div class="card text"><h3>안전과 학습 과정의 해석</h3><p>무해해 보이는 데이터로 모델의 취향이 옮겨 가는 현상을 조종 벡터(내부 값에 더하는 방향) 하나로 설명했다. RL 중에 보상 해킹(점수만 올리는 꼼수)을 감시자로 막을 때 생기는 문제도 실험했다.</p><ul class="refs"><li><a href="../../paper/2606.00995/index.html">Subliminal Learning Is Steering Vector Distillation</a> <span class="muted">NeurIPS 2026</span></li><li><a href="../../paper/2611.09828/index.html">Designing Effective Monitor-Based Interventions for Mitigating Reward Hacking During RL</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2023</div><div><h3><a href="../../paper/2301.05217/index.html">Progress measures for grokking via mechanistic interpretability</a></h3><div class="muted">Neel Nanda, Lawrence Chan, Tom Lieberum, Jess Smith, Jacob Steinhardt · ICLR 2023</div><p>팀을 이끌던 Neel Nanda가 이끈 앞선 연구다. 나머지 덧셈을 배우는 작은 모델의 계산을 끝까지 풀어, 갑작스러운 일반화가 안에서는 천천히 준비되었음을 보였다. 학습 중에 안에서 무엇이 자라는지 보는 관점이 잠재 학습 연구에도 이어진다.</p></div></li>
+            <li><div class="y">2023</div><div><h3><a href="../../paper/2307.09458/index.html">Does Circuit Analysis Interpretability Scale? Evidence from Multiple Choice Capabilities in Chinchilla</a></h3><div class="muted">Tom Lieberum, Matthew Rahtz, János Kramár, Neel Nanda, Geoffrey Irving, Rohin Shah, Vladimir Mikulik · arXiv</div><p>70B 모델 Chinchilla가 객관식 답을 고르는 회로를 분석했다. 기존 도구는 큰 모델에서도 작동했지만, 찾은 설명은 일부만 맞았다. 큰 모델에서 도구의 한계를 재는 태도가 AtP*와 Gemma Scope로 이어졌다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">도구를 직접 만들고 나서 단순한 방법과 겨루게 하고, 그 결과에 따라 연구 방향까지 바꾸는 방식으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>자기 도구에 불리한 시험도 낸다. SAE를 probing(내부 값에서 개념 읽기)에 써 보니 단순한 방법보다 꾸준히 낫지 않았고, SAE의 feature가 더 쪼개진다는 것도 보였다.</p><ul class="refs"><li><a href="../../paper/2502.16681/index.html">Are Sparse Autoencoders Useful? A Case Study in Sparse Probing</a> <span class="muted">ICML 2025</span></li><li><a href="../../paper/2502.04878/index.html">Sparse Autoencoders Do Not Find Canonical Units of Analysis</a> <span class="muted">ICLR 2025</span></li></ul></div>
+            <div class="card text"><p>문제를 정확히 나눈 뒤 작은 수정으로 고친다. Gated SAE는 특징을 고르는 일과 크기를 재는 일을 나누었고, JumpReLU는 문턱 하나를 더했다.</p><ul class="refs"><li><a href="../../paper/2404.16014/index.html">Improving Dictionary Learning with Gated Sparse Autoencoders</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2407.14435/index.html">Jumping Ahead: Improving Reconstruction Fidelity with JumpReLU Sparse Autoencoders</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>복잡해 보이는 행동을 방향 하나로 줄여 본다. 거절 행동과 잠재 학습을 각각 내부의 한 방향으로 설명하고, 더하거나 빼서 확인했다.</p><ul class="refs"><li><a href="../../paper/2406.11717/index.html">Refusal in Language Models Is Mediated by a Single Direction</a> <span class="muted">NeurIPS 2024</span></li><li><a href="../../paper/2606.00995/index.html">Subliminal Learning Is Steering Vector Distillation</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>실제 RL 환경의 보상 해킹 감시</h3><p>내부 값을 읽는 probe와 LLM 심판을 함께 붙이고, 모델이 감시를 피하는 법을 배우는 순간을 더 큰 모델과 실제에 가까운 RL 환경에서 재는 연구를 할 가능성이 크다.</p><p class="why">근거: 2026년 11월 논문이 이 방향을 시작했지만 Qwen3-4B 하나만 다뤘고, 공저자 Nanda가 2026년 12월 팀을 떠나 이어질지는 불확실하다.</p><ul class="refs"><li><a href="../../paper/2611.09828/index.html">Designing Effective Monitor-Based Interventions for Mitigating Reward Hacking During RL</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>글자 밖에서 생각하는 모델의 투명성</h3><p>확산 언어 모델처럼 중간 계산이 글자로 드러나지 않는 구조에서, 어떤 중간 상태를 읽을 수 있어야 감시가 되는지 재고 읽기 쉬운 병목을 설계하는 연구가 이어질 수 있다.</p><p class="why">근거: 팀 구성원들이 2026년 6월 DiffusionGemma의 투명성을 Gemma 4와 비교한 논문을 냈다.</p><ul class="refs"><li><a href="../../paper/2606.20560/index.html">How Transparent is DiffusionGemma?</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 낮음</span><h3>학습 데이터가 옮길 성향 미리 보기</h3><p>미세조정 데이터가 어떤 조종 벡터를 학습시킬지 학습 전에 예측하고, 위험한 성향이 옮겨 가는 데이터를 걸러 내는 연구를 할 수 있다.</p><p class="why">근거: 잠재 학습 논문이 조종 벡터로 흉내 낼 수 없는 지시는 옮겨 가지 않는다는 것을 보였지만, 사례가 적다고 밝혔다.</p><ul class="refs"><li><a href="../../paper/2606.00995/index.html">Subliminal Learning Is Steering Vector Distillation</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2606.00995/index.html" class="card pp f"><div><h3>Subliminal Learning Is Steering Vector Distillation</h3><div class="muted">NeurIPS 2026 · C et al. · 2026-05</div><p>숫자만 배운 모델이 선생 모델의 취향까지 물려받는 이유가 내부의 화살표 하나 때문임을 보였다.</p></div><img src="../../paper/2606.00995/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2408.05147/index.html" class="card pp f"><div><h3>Gemma Scope: Open Sparse Autoencoders Everywhere All At Once on Gemma 2</h3><div class="muted">arXiv · T et al. · 2024-08</div><p>Gemma 2의 모든 층을 들여다볼 수 있는 SAE 400개 이상을 무료로 공개했다.</p></div><img src="../../paper/2408.05147/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2407.14435/index.html" class="card pp f"><div><h3>Jumping Ahead: Improving Reconstruction Fidelity with JumpReLU Sparse Autoencoders</h3><div class="muted">arXiv · S et al. · 2024-07</div><p>문턱을 넘는 값만 그대로 통과시켜 SAE의 복원 품질을 높였다.</p></div><img src="../../paper/2407.14435/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2406.11944/index.html" class="card pp f"><div><h3>Transcoders Find Interpretable LLM Feature Circuits</h3><div class="muted">NeurIPS 2024 · J et al. · 2024-06</div><p>MLP 층을 읽기 쉬운 층으로 바꿔 끼워 모델의 회로를 특징 단위로 추적했다.</p></div><img src="../../paper/2406.11944/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2404.16014/index.html" class="card pp f"><div><h3>Improving Dictionary Learning with Gated Sparse Autoencoders</h3><div class="muted">NeurIPS 2024 · S et al. · 2024-04</div><p>특징을 고르는 일과 크기를 재는 일을 나눠 SAE가 값을 작게 재는 문제를 고쳤다.</p></div><img src="../../paper/2404.16014/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://deepmind.google/blog/gemma-scope-2-helping-the-ai-safety-community-deepen-understanding-of-complex-language-model-behavior/">deepmind.google</a> · <a href="https://www.lesswrong.com/posts/StENzDcD3kpfGJssR/a-pragmatic-vision-for-interpretability">lesswrong.com</a> · <a href="https://thenextweb.com/news/neel-nanda-deepmind-resigns-ai-chernobyl-metr">thenextweb.com</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GVCCI: Lifelong Learning of Visual Grounding for Language-Guided Robotic Manipulation | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="로봇이 스스로 지시문을 만들어 사람 라벨 없이 물체 찾기를 계속 배우게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../robotics/vla/index.html">Vision-Language-Action</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html" aria-current="true">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>GVCCI: Lifelong Learning of Visual Grounding for Language-Guided Robotic Manipulation</h1>
+    <p class="one">로봇이 스스로 지시문을 만들어 사람 라벨 없이 물체 찾기를 계속 배우게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Junghyun Kim,</span> <span class="author">Gi-Cheon Kang,</span> <span class="author">Jaein Kim,</span> <span class="author">Suyeon Shin,</span> <span class="author">Byoung-Tak Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>IROS 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2307.05963;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>말로 시키는 로봇 조작은 문장이 가리키는 물체를 찾는 visual grounding 모델에 기댄다. 그런데 사전 학습 데이터와 실제 환경이 달라 성능이 떨어지고, 사람이 라벨을 새로 붙이려면 돈이 많이 든다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>GVCCI는 물체 탐지 결과에서 지시문을 자동으로 만들고, 그 데이터로 grounding 모델을 다시 학습하는 일을 반복한다. 사람이 개입하지 않고 환경에 계속 적응하는 평생 학습 방식이다. 여러 환경과 여러 모델에서 오프라인과 온라인으로 시험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="765" height="945" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>합성 데이터가 쌓일수록 물체 찾기가 꾸준히 나아져 최대 56.7% 향상되었고, 로봇 조작은 최대 29.4% 좋아졌다. 이미지, 물체, 지시문 묶음 약 25.2만 개짜리 데이터셋도 내놓았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2202.02005/index.html">BC-Z: Zero-Shot Task Generalization with Robotic Imitation Learning</a><br>100개 넘는 과제로 모방 학습해 시범이 없던 새 과제 24개를 로봇이 시도하게 했다</li>
+<li><a href="../1703.08475/index.html">Overcoming Catastrophic Forgetting by Incremental Moment Matching</a><br>두 과제로 배운 신경망의 가중치 분포를 합쳐 앞 과제를 잊는 문제를 줄였다</li>
+<li><a href="../2012.03208/index.html">Factorizing Perception and Policy for Interactive Instruction Following</a><br>집안일 지시를 따르는 에이전트에서 보는 일과 움직이는 일을 나눠 성능을 높였다</li>
+<li><a href="../2103.17230/index.html">Rainbow Memory: Continual Learning with a Memory of Diverse Samples</a><br>다양한 표본을 골라 기억하게 해 과제 경계가 흐린 연속 학습의 정확도를 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

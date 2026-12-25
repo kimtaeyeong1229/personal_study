@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPACE: Unsupervised Object-Oriented Scene Representation via Spatial Attention and Decomposition | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="앞쪽 물체와 복잡한 배경을 한 모델로 라벨 없이 나누었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/looped-transformer/index.html">Looped Transformer</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>SPACE: Unsupervised Object-Oriented Scene Representation via Spatial Attention and Decomposition</h1>
+    <p class="one">앞쪽 물체와 복잡한 배경을 한 모델로 라벨 없이 나누었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zhixuan Lin,</span> <span class="author">Yi-Fu Wu,</span> <span class="author">...,</span> <span class="author">Sungjin Ahn</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2020</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2020</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2001.02407;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>여러 물체가 있는 장면을 라벨 없이 물체 단위로 나누는 방법은 spatial attention 계열과 scene mixture 계열로 갈려 있었다. 각각 물체나 배경 한쪽에만 강했고, 물체가 많아지면 감당하기 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SPACE는 두 계열의 장점을 하나의 확률 생성 모델로 합쳤다. 앞쪽 물체는 저마다 분리된 표현으로 나타내고, 모양이 복잡한 배경은 여러 조각으로 나눈다. spatial attention을 병렬로 처리해 물체가 많은 장면에서도 성능이 떨어지지 않게 했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="517" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Atari와 3D-Rooms 실험에서 SPAIR, IODINE, GENESIS와 비교해 이런 장점을 일관되게 보였다고 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../1609.01704/index.html">Hierarchical Multiscale Recurrent Neural Networks</a><br>경계를 알려 주지 않아도 시퀀스의 계층 구조를 찾아내는 RNN</li>
+<li><a href="../1910.00775/index.html">Variational Temporal Abstraction</a><br>시간을 덩어리로 묶는 법을 배워 미래를 건너뛰며 상상하게 했다</li>
+<li><a href="../2302.07863/index.html">Speculative Decoding with Big Little Decoder</a><br>작은 모델이 쓰고 큰 모델이 가끔 고치는 방식으로 텍스트 생성을 최대 2.12배 빠르게 했다</li>
+<li><a href="../2401.18079/index.html">KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization</a><br>KV cache를 3비트로 줄여 GPU 한 대에서 100만 토큰 문맥을 다뤘다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latent Policy Steering through One-Step Flow Policies | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="한 번에 행동을 만드는 정책을 거쳐 오프라인 RL을 안정적으로 개선했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../robotics/vla/index.html">Vision-Language-Action</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html" aria-current="true">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Latent Policy Steering through One-Step Flow Policies</h1>
+    <p class="one">한 번에 행동을 만드는 정책을 거쳐 오프라인 RL을 안정적으로 개선했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hokyun Im,</span> <span class="author">Andrey Kolobov,</span> <span class="author">Jianlong Fu,</span> <span class="author">Youngwoon Lee</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>RSS 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.05296;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>모아 둔 데이터로만 배우는 오프라인 RL은 보상을 좇다 보면 데이터에 없는 행동으로 벗어나기 쉽다. 이를 막는 제약은 세밀한 조정이 필요하다. 잠재 공간에서 조종하는 방법은 이를 피하지만, 가치 함수를 간접적으로 옮겨 배우느라 정보를 잃었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>LPS는 잠재 공간용 가치 함수를 따로 두지 않는다. 한 번의 계산으로 행동을 만드는 MeanFlow 정책이 미분 가능하므로, 실제 행동의 가치에서 나온 gradient를 그대로 거슬러 보내 잠재 공간의 actor를 고친다. MeanFlow 정책은 데이터 안의 행동에 머물게 하는 역할도 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="790" height="967" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>저자들은 OGBench와 실제 로봇 과제에서 최고 성능을 얻었다고 보고했다. 행동 복제와 강한 잠재 조종 방법들을 꾸준히 앞섰고, 조정도 거의 필요 없었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2604.01985/index.html">World Action Verifier: Self-Improving World Models via Forward-Inverse Asymmetry</a><br>world model이 자기 예측의 오류를 스스로 찾아 고치게 해 표본 효율을 2배로 높였다</li>
+<li><a href="../2606.32027/index.html">Freeform Preference Learning for Robotic Manipulation</a><br>속도, 안전 같은 기준을 사람이 말로 정하게 해 로봇 정책을 더 잘 가르쳤다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hierarchical Multiscale Recurrent Neural Networks | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="경계를 알려 주지 않아도 시퀀스의 계층 구조를 찾아내는 RNN">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/looped-transformer/index.html">Looped Transformer</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Hierarchical Multiscale Recurrent Neural Networks</h1>
+    <p class="one">경계를 알려 주지 않아도 시퀀스의 계층 구조를 찾아내는 RNN</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Junyoung Chung,</span> <span class="author">Sungjin Ahn,</span> <span class="author">Yoshua Bengio</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2017</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2016</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:1609.01704;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>RNN이 시간의 흐름과 계층 구조를 함께 배우는 일은 오래된 숙제다. 여러 시간 척도를 쓰는 RNN이 대안으로 꼽혔지만, 숨은 계층 구조를 실제로 찾아낸다는 실험 증거가 부족했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>hierarchical multiscale RNN은 층마다 다른 시간 척도로 정보를 담는다. 이를 위해 새로운 상태 갱신 방식을 도입했다. 단어 경계 같은 정보를 직접 알려 주지 않아도 시퀀스 안의 계층 구조를 스스로 잡아내는 것이 목표다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="352" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>경계 정보 없이도 숨은 계층 구조를 발견할 수 있다는 증거를 보였다. 글자 단위 언어 모델링과 손글씨 생성으로 평가했으며, 초록에 수치는 없다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2305.02942/index.html">Incentivising the federation: gradient-based metrics for data selection and valuation in private decentralised training</a><br>노이즈가 섞인 학습에서도 기울기로 쓸모 있는 데이터를 고를 수 있음을 보였다</li>
+<li><a href="../2307.03381/index.html">Teaching Arithmetic to Small Transformers</a><br>숫자 표기와 풀이 과정을 바꿔 작은 Transformer에 산술을 가르쳤다</li>
+<li><a href="../1910.00775/index.html">Variational Temporal Abstraction</a><br>시간을 덩어리로 묶는 법을 배워 미래를 건너뛰며 상상하게 했다</li>
+<li><a href="../2001.02407/index.html">SPACE: Unsupervised Object-Oriented Scene Representation via Spatial Attention and Decomposition</a><br>앞쪽 물체와 복잡한 배경을 한 모델로 라벨 없이 나누었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

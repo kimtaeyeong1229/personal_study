@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Delta Attention: Channel-Grouped Decay Gates for Chunkwise Delta-Rule Linear Attention | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="감쇠 gate를 채널 16개씩 묶어 KDA와 비슷한 손실로 더 빠른 linear attention을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/pre-training/index.html">Pre-training</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Solar Delta Attention: Channel-Grouped Decay Gates for Chunkwise Delta-Rule Linear Attention</h1>
+    <p class="one">감쇠 gate를 채널 16개씩 묶어 KDA와 비슷한 손실로 더 빠른 linear attention을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sanghoon Kim,</span> <span class="author">Han-Cheol Cho,</span> <span class="author">Sehwan Joo,</span> <span class="author">Seunggu Kang,</span> <span class="author">Taesung Kim,</span> <span class="author">Yunsu Kim,</span> <span class="author">Wonho Song,</span> <span class="author">Seonghoon Yang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2612.08728;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>linear attention은 과거를 크기가 정해진 상태에 담고, 감쇠 gate로 얼마나 남길지 정한다. 채널마다 gate를 두는 KDA는 성능이 좋다고 알려졌지만, 빠른 행렬 곱만으로 계산하려 하면 값이 넘칠 수 있어 일부를 느리게 처리했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SDA는 key 채널 16개를 한 묶음으로 보고 묶음마다 gate를 하나 둔다. 묶음 안에서는 감쇠가 같으므로 묶음별로 빠른 행렬 곱을 하고 결과를 더하면 된다. Blackwell GPU용 커널 FlashSDA도 만들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="739" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>13억 모델에서 학습 손실이 KDA와 0.1% 이내로 비슷했고, 350억 혼합 모델에서도 가까웠다. 커널은 참조 KDA 커널보다 8k 토큰에서 약 3배 빨랐고, 350억 모델의 8k 사전 학습 시간은 24.3% 짧았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2403.19270/index.html">sDPO: Don&#x27;t Use Your Data All at Once</a><br>DPO에 쓸 선호 데이터를 나눠 단계별로 학습해 정렬 성능을 높였다</li>
+<li><a href="../2601.01792/index.html">HyperCLOVA X 8B Omni</a><br>글, 소리, 이미지를 모두 입력과 출력으로 다루는 80억 규모 모델을 만들었다</li>
+<li><a href="../2609.19969/index.html">DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression</a><br>KV cache를 이전 모델의 약 4분의 1로 줄인 멀티모달 MoE 모델을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

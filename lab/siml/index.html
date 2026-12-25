@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Statistical Inference &amp; Machine Learning Lab (SIML) | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="모델이 자기 답을 얼마나 믿어도 되는지 확률로 정확히 말하게 하고, 그 확률로 더 나은 결정을 내리게 하는 법을 연구한다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">국내 · KAIST</p>
+    <h1>Statistical Inference &amp; Machine Learning Lab (SIML)</h1>
+    <p class="lede">모델이 자기 답을 얼마나 믿어도 되는지 확률로 정확히 말하게 하고, 그 확률로 더 나은 결정을 내리게 하는 법을 연구한다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Juho Lee</small></span><a class="pill" href="../../ml/jev/index.html#labs">Jev</a><a class="pill" href="https://siml.kaist.ac.kr/">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>말로 하는 확신도 맞추기</h3><p>보정(calibration)은 모델이 말한 확신을 실제 정답률에 맞추는 일이다. CalibRAG는 찾아온 문서가 옳은 결정으로 이어질 확률을 예측하고, CSFT는 확신 숫자만 가르쳐도 모델이 스스로 검산함을 보였다.</p><ul class="refs"><li><a href="../../paper/2411.08891/index.html">Reliable Decision Making via Calibration Oriented Retrieval Augmented Generation</a> <span class="muted">NeurIPS 2025</span></li><li><a href="../../paper/2506.03723/index.html">Verbalized Confidence Triggers Self-Verification: Emergent Behavior Without Explicit Reasoning Supervision</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>여러 풀이를 함께 보고 고르기</h3><p>MSV는 동시에 뽑은 풀이들을 서로 견주어 맞을 확률을 매기고, 확률이 충분히 높으면 일찍 멈춘다.</p><ul class="refs"><li><a href="../../paper/2603.03417/index.html">Parallel Test-Time Scaling with Multi-Sequence Verifiers</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>입력이 빠졌을 때의 확신</h3><p>시각언어 모델이 글만 받으면 지나치게 확신하는 문제를 찾고, 상상한 이미지 신호를 넣어 바로잡는 LIM을 냈다.</p><ul class="refs"><li><a href="../../paper/2605.12517/index.html">Bridging the Missing-Modality Gap: Improving Text-Only Calibration of Vision Language Models</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>불확실성으로 비용 아끼기</h3><p>SafeRoute는 어려운 입력만 큰 안전 모델로 보내고, 베이지안 외삽 연구는 큰 모델의 성능을 불확실성과 함께 예측한다.</p><ul class="refs"><li><a href="../../paper/2502.12464/index.html">SafeRoute: Adaptive Model Selection for Efficient and Accurate Safety Guardrails in Large Language Models</a> <span class="muted">Findings of ACL 2025</span></li><li><a href="../../paper/2505.23032/index.html">Bayesian Neural Scaling Law Extrapolation with Prior-Data Fitted Networks</a> <span class="muted">ICML 2025</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2018</div><div><h3><a href="../../paper/1805.09653/index.html">Uncertainty-Aware Attention for Reliable Interpretation and Prediction</a></h3><div class="muted">Jay Heo, ..., Juho Lee, ..., Sung Ju Hwang · NeurIPS 2018</div><p>입력에 따라 attention의 불확실성을 다르게 두어, 의료 기록 예측에서 확신이 실제와 더 잘 맞게 했다. Juho Lee가 공저자로 참여했다. 중요한 결정에서 과신을 줄인다는 목표가 CalibRAG로 이어졌다.</p></div></li>
+            <li><div class="y">2019</div><div><h3><a href="../../paper/1810.00825/index.html">Set Transformer: A Framework for Attention-based Permutation-Invariant Neural Networks</a></h3><div class="muted">Juho Lee, Yoonho Lee, Jungtaek Kim, Adam Kosiorek, Seungjin Choi, Yee Whye Teh · ICML 2019</div><p>순서가 없는 묶음의 원소들이 서로를 보게 하는 attention 구조다. 여러 풀이를 한 묶음으로 놓고 서로 견주는 MSV와 닮았다. 다만 MSV가 이 논문을 직접 인용하지는 않아, 이 연결은 우리의 추정이다.</p></div></li>
+            <li><div class="y">2023</div><div><h3><a href="../../paper/2304.09431/index.html">Martingale Posterior Neural Processes</a></h3><div class="muted">Hyungi Lee, ..., Juho Lee · ICLR 2023</div><p>적은 관측에서 함수를 예측하는 neural process에, 사전분포를 손으로 정하는 대신 앞으로 볼 데이터를 예측해 불확실성을 얻는 방법을 넣었다. 제1저자는 뒤에 CalibRAG, CSFT, MSV에도 참여했다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">확신도를 문서 고르기, 일찍 멈추기, 큰 모델에 넘기기 같은 결정의 기준으로 삼는 것으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>서로 달라 보이는 문제를 보정 하나로 묶는다. MSV는 맞는 풀이 고르기와 일찍 멈추기를, CalibRAG는 문서 고르기와 확신 말하기를 같은 확률로 풀었다.</p><ul class="refs"><li><a href="../../paper/2603.03417/index.html">Parallel Test-Time Scaling with Multi-Sequence Verifiers</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2411.08891/index.html">Reliable Decision Making via Calibration Oriented Retrieval Augmented Generation</a> <span class="muted">NeurIPS 2025</span></li></ul></div>
+            <div class="card text"><p>한 문제에 여러 번 답하게 한 뒤 그 묶음에서 신호를 얻는다. CSFT는 뽑은 답 가운데 맞은 비율을 확신 숫자로 가르치고, CalibRAG도 여러 번 뽑은 결정을 학습에 쓰며, MSV는 풀이들이 서로 모이는 모양을 본다.</p><ul class="refs"><li><a href="../../paper/2411.08891/index.html">Reliable Decision Making via Calibration Oriented Retrieval Augmented Generation</a> <span class="muted">NeurIPS 2025</span></li><li><a href="../../paper/2506.03723/index.html">Verbalized Confidence Triggers Self-Verification: Emergent Behavior Without Explicit Reasoning Supervision</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2603.03417/index.html">Parallel Test-Time Scaling with Multi-Sequence Verifiers</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>정확도만 봐서는 놓치기 쉬운, 확신이 망가지는 상황을 찾는다. 시각언어 모델에서 이미지를 뺀 경우가 그렇고, 글로 자세히 설명해도 과신이 남는다는 점까지 확인했다.</p><ul class="refs"><li><a href="../../paper/2605.12517/index.html">Bridging the Missing-Modality Gap: Improving Text-Only Calibration of Vision Language Models</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag hi">가능성 높음</span><h3>과제가 바뀌어도 맞는 확신도</h3><p>수학에서 배운 확신 말하기가 사실 질문이나 코드에서도 맞는지 따지고, 과제에 따라 다르게 보정한 확신으로 검색이나 도구 호출 여부를 정하는 연구를 할 가능성이 크다.</p><p class="why">근거: 연구실 구성원들은 보정이 과제에 따라 달라진다는 후속 논문을 ICML 2026에 냈고, CalibRAG는 이미 확신으로 문서를 고른다.</p><ul class="refs"><li><a href="../../paper/2506.03723/index.html">Verbalized Confidence Triggers Self-Verification: Emergent Behavior Without Explicit Reasoning Supervision</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2411.08891/index.html">Reliable Decision Making via Calibration Oriented Retrieval Augmented Generation</a> <span class="muted">NeurIPS 2025</span></li><li><a href="../../paper/pmlr-v306-jang26a/index.html">Confidence is Not Universal: Task-Dependent Calibration and Emergent Behavior in LLMs</a> <span class="muted">ICML 2026</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>수학 밖의 여러 풀이 비교</h3><p>답이 같은지 바로 확인하기 어려운 코드나 에이전트 기록에서도, 풀이의 내부 표현을 서로 견주어 고르는 MSV의 다음 판을 만들 만하다.</p><p class="why">근거: MSV는 수학 자료만 썼고, 답이 같은지 가리는 도구와 모델 내부 값이 필요하다는 점을 한계로 적었다.</p><ul class="refs"><li><a href="../../paper/2603.03417/index.html">Parallel Test-Time Scaling with Multi-Sequence Verifiers</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 낮음</span><h3>큰 모델을 흉내 낸 넘기기 판단</h3><p>SafeRoute의 라우터에 큰 모델이 무엇을 아는지 작게 흉내 낸 특징을 넣고 보정된 확률로 넘길지 정해, 처음 보는 공격에도 버티는 안전 검사를 시도할 수 있다.</p><p class="why">근거: SafeRoute는 큰 모델의 특징을 싸게 근사하는 일을 향후 과제로 적었다.</p><ul class="refs"><li><a href="../../paper/2502.12464/index.html">SafeRoute: Adaptive Model Selection for Efficient and Accurate Safety Guardrails in Large Language Models</a> <span class="muted">Findings of ACL 2025</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2605.12517/index.html" class="card pp f"><div><h3>Bridging the Missing-Modality Gap: Improving Text-Only Calibration of Vision Language Models</h3><div class="muted">arXiv · M et al. · 2026-05</div><p>이미지 없이 글만 받을 때 흔들리는 시각 언어 모델에, 상상한 이미지 신호를 넣어 정확도와 확신을 바로잡았다.</p></div><img src="../../paper/2605.12517/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2603.03417/index.html" class="card pp f"><div><h3>Parallel Test-Time Scaling with Multi-Sequence Verifiers</h3><div class="muted">arXiv · Y et al. · 2026-03</div><p>여러 풀이를 따로따로가 아니라 한꺼번에 견주어 보며 맞는 답을 고른다.</p></div><img src="../../paper/2603.03417/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2506.03723/index.html" class="card pp f"><div><h3>Verbalized Confidence Triggers Self-Verification: Emergent Behavior Without Explicit Reasoning Supervision</h3><div class="muted">arXiv · C et al. · 2025-06</div><p>확신 숫자만 가르쳤는데, 모델이 자신 없을 때 스스로 검산하기 시작했다.</p></div><img src="../../paper/2506.03723/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2411.08891/index.html" class="card pp f"><div><h3>Reliable Decision Making via Calibration Oriented Retrieval Augmented Generation</h3><div class="muted">NeurIPS 2025 · C et al. · 2024-11</div><p>찾아온 문서가 정말 옳은 결정으로 이어질지 예측해 문서를 고르고 확신도 알려 준다.</p></div><img src="../../paper/2411.08891/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://siml.kaist.ac.kr/">siml.kaist.ac.kr</a> · <a href="https://juho-lee.github.io/">juho-lee.github.io</a> · <a href="https://chaeyoon-jang.github.io/">chaeyoon-jang.github.io</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

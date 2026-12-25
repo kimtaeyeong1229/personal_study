@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overcoming Catastrophic Forgetting by Incremental Moment Matching | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="두 과제로 배운 신경망의 가중치 분포를 합쳐 앞 과제를 잊는 문제를 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../robotics/vla/index.html">Vision-Language-Action</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html" aria-current="true">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Overcoming Catastrophic Forgetting by Incremental Moment Matching</h1>
+    <p class="one">두 과제로 배운 신경망의 가중치 분포를 합쳐 앞 과제를 잊는 문제를 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sang-Woo Lee,</span> <span class="author">Jin-Hwa Kim,</span> <span class="author">Jaehyun Jun,</span> <span class="author">Jung-Woo Ha,</span> <span class="author">Byoung-Tak Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NIPS 2017</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2017</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:1703.08475;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>신경망은 두 번째 과제를 배우면 첫 번째 과제에서 배운 것을 잃어버린다. 이를 catastrophic forgetting이라 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>IMM은 각 과제로 학습한 신경망의 사후 분포에서 moment(평균 같은 통계량)를 맞춰 하나로 합친다. 두 신경망 사이가 매끄러워야 잘 합쳐지므로 여러 전이 학습 기법을 곁들인다. 이전 가중치에서 학습을 시작하고, 새 가중치가 이전 값에서 멀어지지 않게 벌점을 주고, 이전 가중치를 이용한 dropout 변형을 쓴다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="424" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>저자들은 MNIST, CIFAR-10, Caltech-UCSD Birds, Lifelog 등에서 이전 정보와 새 정보의 균형을 잡아 최고 수준의 성능을 얻었다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2104.08212/index.html">MT-Opt: Continuous Multi-Task Robotic Reinforcement Learning at Scale</a><br>로봇 여러 대가 경험을 나누며 12가지 실제 조작 과제를 함께 배우게 했다</li>
+<li><a href="../2202.02005/index.html">BC-Z: Zero-Shot Task Generalization with Robotic Imitation Learning</a><br>100개 넘는 과제로 모방 학습해 시범이 없던 새 과제 24개를 로봇이 시도하게 했다</li>
+<li><a href="../2307.05963/index.html">GVCCI: Lifelong Learning of Visual Grounding for Language-Guided Robotic Manipulation</a><br>로봇이 스스로 지시문을 만들어 사람 라벨 없이 물체 찾기를 계속 배우게 했다</li>
+<li><a href="../2012.03208/index.html">Factorizing Perception and Policy for Interactive Instruction Following</a><br>집안일 지시를 따르는 에이전트에서 보는 일과 움직이는 일을 나눠 성능을 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

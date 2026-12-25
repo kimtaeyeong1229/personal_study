@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ELLIS Institute Tübingen | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="같은 층을 반복하는 모델을 더 빠르고 안정되게 만들고, 그 밑에 있는 학습과 신호의 움직임을 이론으로 설명하는 두 그룹(Geiping, Orvieto)이다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">해외 · ELLIS Institute Tübingen / MPI for Intelligent Systems, 독일</p>
+    <h1>ELLIS Institute Tübingen</h1>
+    <p class="lede">같은 층을 반복하는 모델을 더 빠르고 안정되게 만들고, 그 밑에 있는 학습과 신호의 움직임을 이론으로 설명하는 두 그룹(Geiping, Orvieto)이다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Jonas Geiping, Antonio Orvieto</small></span><a class="pill" href="../../llm/looped-transformer/index.html#labs">Looped Transformer</a><a class="pill" href="https://jonasgeiping.github.io/">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>반복 깊이 언어 모델</h3><p>Geiping 그룹은 메릴랜드 대학과 3.5B 모델 Huginn을 만들었다. 이어 확산 모델의 샘플러를 빌려 추가 학습 없이 생성을 약 5배 빠르게 했다.</p><ul class="refs"><li><a href="../../paper/2502.05171/index.html">Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach</a> <span class="muted">NeurIPS 2025</span></li><li><a href="../../paper/2510.14961/index.html">Efficient Parallel Samplers for Recurrent-Depth Models and Their Connection to Diffusion Language Models</a> <span class="muted">ICML 2026</span></li><li><a href="../../paper/2511.07384/index.html">Teaching Pretrained Language Models to Think Deeper with Retrofitted Recurrence</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>안정된 루프와 멈춤</h3><p>Orvieto 그룹의 FPRM은 깊이 반복해도 신호가 커지거나 사라지지 않게 고치고, 내부 상태가 더 변하지 않으면 계산을 끝낸다.</p><ul class="refs"><li><a href="../../paper/2606.18206/index.html">Fixed-Point Reasoners: Stable and Adaptive Deep Looped Transformers</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+            <div class="card text"><h3>학습 설정의 이론과 실측</h3><p>최적화 이론에서 hyperparameter를 키우는 규칙을 이끌어 내고, 학습 설정이 나중의 양자화(가중치를 적은 비트로 줄이는 일)에 주는 영향을 잰다.</p><ul class="refs"><li><a href="../../paper/2603.15958/index.html">Deriving Hyperparameter Scaling Laws via Modern Optimization Theory</a> <span class="muted">NeurIPS 2026</span></li><li><a href="../../paper/2510.06213/index.html">Training Dynamics Impact Post-Training Quantization Robustness</a> <span class="muted">ICLR 2026</span></li></ul></div>
+            <div class="card text"><h3>시퀀스 구조 비교</h3><p>attention, SSM(고정 크기 상태로 긴 입력을 읽는 구조), RNN을 동역학계 하나의 틀로 놓고 비교한다.</p><ul class="refs"><li><a href="../../paper/2405.15731/index.html">Understanding the Differences in Foundation Models: Attention, State Space Models, and Recurrent Neural Networks</a> <span class="muted">NeurIPS 2024</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2022</div><div><h3><a href="../../paper/2206.03126/index.html">Signal Propagation in Transformers: Theoretical Perspectives and the Role of Rank Collapse</a></h3><div class="muted">Lorenzo Noci, Sotiris Anagnostidis, Luca Biggio, Antonio Orvieto, Sidak Pal Singh, Aurelien Lucchi · NeurIPS 2022</div><p>Transformer가 깊어지면 토큰 표현이 서로 같아져 학습이 막히는 현상을 분석했다. residual 가지를 깊이에 맞춰 줄이면 막을 수 있다고 했고, FPRM이 루프 모델에 쓴 residual scaling과 바로 통한다.</p></div></li>
+            <li><div class="y">2023</div><div><h3><a href="../../paper/2303.06349/index.html">Resurrecting Recurrent Neural Networks for Long Sequences</a></h3><div class="muted">Antonio Orvieto, Samuel L. Smith, Albert Gu, Anushan Fernando, Caglar Gulcehre, Razvan Pascanu, Soham De · ICML 2023</div><p>RNN의 순환을 선형으로 바꾸고 초기값과 정규화를 잘 정하면 긴 입력에서 SSM만큼 잘한다는 것을 보였다. 같은 계산을 오래 반복할 때의 안정성을 다룬 점이 FPRM으로 이어진다.</p></div></li>
+            <li><div class="y">2023</div><div><h3><a href="../../paper/2212.14034/index.html">Cramming: Training a Language Model on a Single GPU in One Day</a></h3><div class="muted">Jonas Geiping, Tom Goldstein · ICML 2023</div><p>GPU 한 장으로 하루 동안 언어 모델을 처음부터 학습하면 어디까지 되는지 실험했다. 적은 계산으로 구조와 학습법을 하나씩 따져 보는 방식이 Huginn 학습과 Geiping 그룹의 효율 연구로 이어진다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">층의 반복을 시간에 따라 변하는 하나의 계로 보고, 다른 분야의 도구를 가져와 속도와 안정성을 고치는 것으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>비슷한 구조의 다른 모델에서 방법을 빌린다. 반복 깊이 모델과 확산 모델이 둘 다 상태를 되풀이해 고친다는 점에 주목해 확산 샘플러를 그대로 적용했다.</p><ul class="refs"><li><a href="../../paper/2510.14961/index.html">Efficient Parallel Samplers for Recurrent-Depth Models and Their Connection to Diffusion Language Models</a> <span class="muted">ICML 2026</span></li></ul></div>
+            <div class="card text"><p>이론으로 불안정한 원인을 찾은 뒤 구조를 최소한만 고친다. FPRM은 계층 구조를 더하는 대신 정규화 위치와 residual 크기를 바꾸고, 고정점 수렴을 멈춤 신호로 썼다.</p><ul class="refs"><li><a href="../../paper/2606.18206/index.html">Fixed-Point Reasoners: Stable and Adaptive Deep Looped Transformers</a> <span class="muted">NeurIPS 2026</span></li><li><a href="../../paper/2405.15731/index.html">Understanding the Differences in Foundation Models: Attention, State Space Models, and Recurrent Neural Networks</a> <span class="muted">NeurIPS 2024</span></li></ul></div>
+            <div class="card text"><p>학습이 끝난 결과보다 학습 과정과 설정에서 답을 찾는다. 양자화에 약해지는 까닭을 학습률에서 찾았고, 설정값 규칙을 수렴 한계에서 유도했다.</p><ul class="refs"><li><a href="../../paper/2510.06213/index.html">Training Dynamics Impact Post-Training Quantization Robustness</a> <span class="muted">ICLR 2026</span></li><li><a href="../../paper/2603.15958/index.html">Deriving Hyperparameter Scaling Laws via Modern Optimization Theory</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>여러 요청을 함께 처리하는 병렬 샘플러</h3><p>확산식 샘플러를 배치 추론 엔진으로 넓히고, 토큰마다 상태가 수렴하면 자리를 비우게 해 처리량을 높이는 연구를 할 가능성이 크다.</p><p class="why">근거: 병렬 샘플러 논문은 배치 추론 엔진을, FPRM은 먼저 멈춘 샘플이 배치에 남아 계산이 줄지 않는 문제를 각각 남은 과제로 적었다.</p><ul class="refs"><li><a href="../../paper/2510.14961/index.html">Efficient Parallel Samplers for Recurrent-Depth Models and Their Connection to Diffusion Language Models</a> <span class="muted">ICML 2026</span></li><li><a href="../../paper/2606.18206/index.html">Fixed-Point Reasoners: Stable and Adaptive Deep Looped Transformers</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>고정점 멈춤을 큰 모델로</h3><p>스도쿠와 ARC에서 쓴 FPRM의 멈춤 방식을 더 큰 모델이나 언어 과제로 옮기면서, 수렴이 보장되도록 학습 중에 제약을 거는 연구가 나올 법하다.</p><p class="why">근거: FPRM은 두 블록보다 키우면 과적합이 심했고, 수렴 보장에 필요한 가정을 학습에서 강제하지 못한다고 적었다.</p><ul class="refs"><li><a href="../../paper/2606.18206/index.html">Fixed-Point Reasoners: Stable and Adaptive Deep Looped Transformers</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 낮음</span><h3>글로 드러나지 않는 추론의 안전성</h3><p>반복 깊이 모델에서 반복 수를 늘리면 오염 데이터나 공격에 더 약해지는지 재고, 중간 상태로 이를 알아채는 연구를 시도할 수 있다.</p><p class="why">근거: Geiping 그룹은 추론 능력과 계산 제약이 안전에 주는 영향을 함께 내세우고 오염 데이터 연구도 했지만, 루프 모델의 안전을 다룬 이 그룹의 논문은 찾지 못했다.</p><ul class="refs"><li><a href="../../paper/2502.05171/index.html">Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach</a> <span class="muted">NeurIPS 2025</span></li><li><a href="../../paper/2306.17194/index.html">On the Exploitability of Instruction Tuning</a> <span class="muted">NeurIPS 2023</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2606.18206/index.html" class="card pp f"><div><h3>Fixed-Point Reasoners: Stable and Adaptive Deep Looped Transformers</h3><div class="muted">NeurIPS 2026 · S et al. · 2026-06</div><p>신호가 깊이에 따라 망가지지 않게 고치고, 내부 상태가 멈추면 계산을 끝내는 루프 모델을 만들었다.</p></div><img src="../../paper/2606.18206/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2510.14961/index.html" class="card pp f"><div><h3>Efficient Parallel Samplers for Recurrent-Depth Models and Their Connection to Diffusion Language Models</h3><div class="muted">ICML 2026 · J et al. · 2025-10</div><p>순환 깊이 언어 모델에 확산 샘플러를 적용해, 추가 학습 없이 생성을 약 5배 빠르게 했다.</p></div><img src="../../paper/2510.14961/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2502.05171/index.html" class="card pp f"><div><h3>Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach</h3><div class="muted">NeurIPS 2025 · J et al. · 2025-02</div><p>같은 층 묶음을 원하는 만큼 더 돌려 답을 개선하는 3.5B 모델을 학습했다</p></div><img src="../../paper/2502.05171/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://institute-tue.ellis.eu/person/jgeiping">institute-tue.ellis.eu</a> · <a href="https://is.mpg.de/seal">is.mpg.de</a> · <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/148540">neurips.cc</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

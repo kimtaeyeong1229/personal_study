@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyper-Connections | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="residual connection을 대신해 층 사이 연결 세기를 배우는 연결 방식">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/looped-transformer/index.html">Looped Transformer</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Hyper-Connections</h1>
+    <p class="one">residual connection을 대신해 층 사이 연결 세기를 배우는 연결 방식</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Defa Zhu,</span> <span class="author">Hongzhi Huang,</span> <span class="author">Zihao Huang,</span> <span class="author">Yutao Zeng,</span> <span class="author">Yunyao Mao,</span> <span class="author">Banggu Wu,</span> <span class="author">Qiyang Min,</span> <span class="author">Xun Zhou</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2409.19606;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>residual connection의 변형들은 시소 같은 문제를 겪는다. 기울기가 사라지는 문제를 줄이면 표현이 비슷해지며 무너지고, 반대로 하면 다시 기울기가 사라진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>hyper-connections는 깊이가 다른 층의 특징끼리 얼마나 강하게 이을지 네트워크가 스스로 조절하게 한다. 이론상 층의 배열을 상황에 따라 바꾸는 효과도 난다. 저자들은 주로 대형 언어 모델의 사전학습에서 dense 모델과 sparse 모델을 시험했고 시각 과제도 추가로 실험했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="404" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>언어 모델 사전학습에서 residual connection보다 성능이 크게 좋았고 시각 과제에서도 비슷한 향상이 있었다고 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2410.06940/index.html">Representation Alignment for Generation: Training Diffusion Transformers Is Easier Than You Think</a><br>외부 시각 표현에 맞춰 학습시켜 diffusion transformer 학습을 크게 앞당겼다</li>
+<li><a href="../2405.19327/index.html">MAP-Neo: Highly Capable and Transparent Bilingual Large Language Model Series</a><br>학습 자료와 코드까지 모두 공개한 7B 이중 언어 모델</li>
+<li><a href="../2303.06349/index.html">Resurrecting Recurrent Neural Networks for Long Sequences</a><br>RNN을 세심하게 다시 설계해 상태 공간 모델과 같은 장기 기억 성능을 냈다</li>
+<li><a href="../2206.03126/index.html">Signal Propagation in Transformers: Theoretical Perspectives and the Role of Rank Collapse</a><br>토큰 표현이 비슷해지는 rank collapse가 왜 학습을 막는지 밝혔다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

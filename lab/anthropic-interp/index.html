@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Interpretability Team | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="Claude 같은 LLM의 내부 계산을 사람이 읽을 수 있는 형태로 바꾸고, 그 도구를 안전 점검에 쓰는 회사 연구팀이다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">해외 · Anthropic, 미국</p>
+    <h1>Interpretability Team</h1>
+    <p class="lede">Claude 같은 LLM의 내부 계산을 사람이 읽을 수 있는 형태로 바꾸고, 그 도구를 안전 점검에 쓰는 회사 연구팀이다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Chris Olah, Jack Lindsey</small></span><a class="pill" href="../../transformer-circuits/index.html#labs">Transformer Circuits</a><a class="pill" href="https://www.anthropic.com/research/team/interpretability">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>feature와 회로 추적</h3><p>SAE로 내부 값을 뜻이 있는 feature로 풀고, 어트리뷰션 그래프로 한 번의 답이 만들어지는 과정을 그린다. 2025년 &#x27;On the Biology of a Large Language Model&#x27;은 이 방법으로 Claude 3.5 Haiku를 살폈다.</p></div>
+            <div class="card text"><h3>활성값을 말로 읽기</h3><p>2026년 5월의 자연어 오토인코더(NLA)는 내부 값을 문장으로 설명하고, 그 문장만으로 원래 값을 되살리도록 학습한다. 설명에 사실이 아닌 내용이 섞이는 것이 큰 약점이며, 12월 개선판은 여러 층을 함께 읽어 이를 줄였다고 보고했다.</p></div>
+            <div class="card text"><h3>모델의 인지 구조</h3><p>2026년 7월 논문은 Jacobian lens로 모델이 말로 꺼낼 수 있는 소수의 표현을 찾고, 이를 전역 작업공간이라고 불렀다. 같은 해 감정 개념 논문은 Claude Sonnet 4.5 안의 감정 표현이 출력에 영향을 준다고 보고했다.</p></div>
+            <div class="card text"><h3>안전 감시</h3><p>내부를 읽어, 모델이 말하지 않은 잘못된 의도를 찾는다. 팀은 2026년 12월 글에서 이 방법을 실제 훈련과 내부 배포 감시에 쓰고 있지만, 아직 주된 방어 수단으로 삼을 만큼 믿을 만하지는 않다고 밝혔다.</p></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2021</div><div><h3><a href="https://transformer-circuits.pub/2021/framework/index.html">A Mathematical Framework for Transformer Circuits</a></h3><div class="muted">Nelson Elhage, Neel Nanda, Catherine Olsson, ..., Chris Olah · Transformer Circuits Thread</div><p>작은 Transformer의 계산을 어디를 볼지 정하는 QK 회로와 무엇을 옮길지 정하는 OV 회로로 나누었다. 이 구분은 2025년 어텐션 추적과 2026년 HeadVis에서 feature 단위로 다시 쓰였다. Olah가 OpenAI에서 낸 2020년 이미지 모델 회로 연구가 그 앞에 있다.</p></div></li>
+            <li><div class="y">2022</div><div><h3><a href="../../paper/2209.10652/index.html">Toy Models of Superposition</a></h3><div class="muted">Nelson Elhage, Tristan Hume, Catherine Olsson, ..., Chris Olah · Transformer Circuits Thread / arXiv</div><p>아주 작은 모델로, 차원보다 많은 개념을 겹쳐 담는 superposition 현상을 설명했다. 뉴런 하나가 여러 뜻을 갖는 이유를 보여 주어 SAE 연구의 출발점이 되었다.</p></div></li>
+            <li><div class="y">2023</div><div><h3><a href="../../2026/sparse-autoencoders/index.html">Towards Monosemanticity: Decomposing Language Models With Dictionary Learning</a></h3><div class="muted">Trenton Bricken, Adly Templeton, Joshua Batson, Brian Chen, Adam Jermyn, ..., Chris Olah · Transformer Circuits Thread</div><p>한 층짜리 Transformer에 SAE를 써서 뉴런보다 읽기 쉬운 feature를 얻었다. 이 방법이 Claude 3 Sonnet의 feature와 Claude 3.5 Haiku의 어트리뷰션 그래프로 이어졌다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">모델을 읽는 단위를 계속 바꾸어 가며, 새 도구를 만들 때마다 실제 Claude의 행동으로 쓸모를 시험하는 방식으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>앞 도구가 남긴 빈칸을 다음 연구의 질문으로 삼는다. 어트리뷰션 그래프가 고정해 둔 어텐션을 QK 추적이 설명했고, 사람이 뜻을 다시 붙여야 했던 SAE feature의 불편은 문장으로 바로 설명하는 NLA로 넘어갔다.</p></div>
+            <div class="card text"><p>작은 모델에서 원리를 먼저 가른다. superposition 장난감 모델에 이어, 2025년과 2026년에도 작은 모델로 간섭 가중치(뜻 없이 생긴 연결)를 따로 연구했다.</p></div>
+            <div class="card text"><p>한 방법의 결과를 다른 방법으로 다시 확인한다. NLA가 읽어 낸 내용을 조종 실험이나 어트리뷰션 그래프와 견주었고, 도구의 실패 사례도 함께 적었다.</p></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag hi">가능성 높음</span><h3>긴 문맥을 통째로 읽는 메타모델</h3><p>다른 모델의 내부 값을 읽어 주는 메타모델(NLA, oracle lens)이 문맥 전체의 KV 캐시를 받게 하고, 말하지 않은 잘못된 의도를 찾는 시험으로 견주는 연구를 할 가능성이 크다.</p><p class="why">근거: 2026년 12월 우선순위 글이 KV 캐시를 받는 변형을 시험하고 다양한 평가로 메타모델을 개선하겠다고 밝혔다.</p></div>
+            <div class="card text next"><span class="tag hi">가능성 높음</span><h3>문제 행동의 원인을 원래 부품에서 찾기</h3><p>특정한 문제 행동을 만든 문맥이나 학습 데이터를 자동으로 추적하고, 대체 모델 없이 원래 뉴런과 어텐션 헤드에서 담당 부품을 찾는 연구가 이어질 가능성이 크다.</p><p class="why">근거: 같은 글이 전체 분해 대신 행동별 위치 찾기와 원인 조사 자동화를 우선순위로 올렸다.</p></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>성격 훈련이 퍼지는 범위 예측</h3><p>정렬 훈련의 효과가 왜 좁은 상황에만 머무는지 내부 변화로 설명하고, 원하는 성격이 낯선 상황까지 이어지도록 학습 데이터를 고르는 연구를 할 수 있다.</p><p class="why">근거: 우선순위 글이 미세조정 실험의 결과를 내부 메커니즘과 잇겠다고 했지만, 구체적인 방법은 아직 적지 않았다.</p></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../2026/lenses-nla/index.html" class="card pp"><div><h3>Verbalizable Representations Form a Global Workspace in Language Models</h3><div class="muted">Transformer Circuits Thread · W et al. · 2026-07</div><p></p></div></a>
+            <a href="../../2026/attribution-graphs/index.html" class="card pp"><div><h3>Circuit Tracing: Revealing Computational Graphs in Language Models</h3><div class="muted">Transformer Circuits Thread · E et al. · 2025-03</div><p></p></div></a>
+            <a href="../../2026/sparse-autoencoders/index.html" class="card pp"><div><h3>Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet</h3><div class="muted">Transformer Circuits Thread · A et al. · 2024-05</div><p></p></div></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://transformer-circuits.pub/">transformer-circuits.pub</a> · <a href="https://transformer-circuits.pub/2026/priorities-update/index.html">transformer-circuits.pub</a> · <a href="https://transformer-circuits.pub/2026/december-update/index.html">transformer-circuits.pub</a> · <a href="https://transformer-circuits.pub/2026/nla/index.html">transformer-circuits.pub</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

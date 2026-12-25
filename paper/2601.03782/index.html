@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PointWorld: Scaling 3D World Models for In-The-Wild Robotic Manipulation | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="로봇 행동까지 3D 점의 움직임으로 나타내 여러 조작을 예측하는 world model을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../robotics/frontier-llm-vla/index.html">Frontier LLM + VLA</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html" aria-current="true">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>PointWorld: Scaling 3D World Models for In-The-Wild Robotic Manipulation</h1>
+    <p class="one">로봇 행동까지 3D 점의 움직임으로 나타내 여러 조작을 예측하는 world model을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wenlong Huang,</span> <span class="author">Yu-Wei Chao,</span> <span class="author">Arsalan Mousavian,</span> <span class="author">Ming-Yu Liu,</span> <span class="author">Dieter Fox,</span> <span class="author">Kaichun Mo,</span> <span class="author">Li Fei-Fei</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CVPR 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>January 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Frontier LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2601.03782;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사람은 한 번 보고도 내 행동에 물체가 어떻게 반응할지 짐작한다. 로봇이 물건을 다룰 때도 이런 3D 예측 능력이 필요하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>PointWorld는 RGB-D 이미지 한두 장과 로봇 명령을 받아, 화면의 각 점이 3D에서 어떻게 움직일지 예측한다. 관절 각도 대신 3D 점의 흐름으로 행동을 나타내므로 다른 로봇의 데이터도 함께 배운다. 실제와 시뮬레이션을 합쳐 약 200만 궤적, 500시간의 데이터로 학습했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="541" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>0.1초 만에 예측하므로 결과를 보며 동작을 고르는 MPC에 넣을 수 있다. 모델 하나로 실제 Franka 로봇이 밀기, 천이나 관절 있는 물체 다루기, 도구 사용을 시범이나 추가 학습 없이 해냈다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2409.14719/index.html">DiSPo: Diffusion-SSM based Policy Learning for Coarse-to-Fine Action Discretization</a><br>거친 시범으로도 배우고 필요한 만큼 세밀하게 움직이는 로봇 정책을 만들었다</li>
+<li><a href="../2602.06807/index.html">SuReNav: Superpixel Graph-based Constraint Relaxation for Navigation in Over-constrained Environments</a><br>막힌 길에서 덜 위험한 곳을 사람처럼 골라 지나가는 로봇 길 찾기를 만들었다</li>
+<li><a href="../2403.09227/index.html">BEHAVIOR-1K: A Human-Centered, Embodied AI Benchmark with 1,000 Everyday Activities and Realistic Simulation</a><br>사람들이 원하는 일을 설문으로 모아 활동 1,000가지짜리 로봇 벤치마크를 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

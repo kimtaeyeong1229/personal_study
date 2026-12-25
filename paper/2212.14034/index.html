@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cramming: Training a Language Model on a Single GPU in One Day | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="소비자용 GPU 한 장으로 하루만 학습해 BERT에 가까운 성능을 냈다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/looped-transformer/index.html">Looped Transformer</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Cramming: Training a Language Model on a Single GPU in One Day</h1>
+    <p class="one">소비자용 GPU 한 장으로 하루만 학습해 BERT에 가까운 성능을 냈다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jonas Geiping,</span> <span class="author">Tom Goldstein</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2022</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2212.14034;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델 연구가 규모를 키우는 쪽으로 가면서 대부분의 연구자는 모델을 직접 학습할 수 없게 되었다. 적은 자원으로 어디까지 갈 수 있는지는 덜 다루어졌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>소비자용 GPU 한 장, 하루라는 조건을 걸고 masked language modeling으로 처음부터 학습했다. 사전학습 과정의 거의 모든 요소를 이 조건에서 다시 따져 보고 수정한 절차를 내놓았다. 최근의 학습법과 구조 개선도 스케일링 법칙의 눈으로 나누어 평가했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="410" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>고친 절차는 BERT에 가까운 성능을 냈다. 이렇게 제한된 환경에서도 성능은 큰 규모에서 관찰된 스케일링 법칙을 잘 따랐다고 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2303.06349/index.html">Resurrecting Recurrent Neural Networks for Long Sequences</a><br>RNN을 세심하게 다시 설계해 상태 공간 모델과 같은 장기 기억 성능을 냈다</li>
+<li><a href="../2206.03126/index.html">Signal Propagation in Transformers: Theoretical Perspectives and the Role of Rank Collapse</a><br>토큰 표현이 비슷해지는 rank collapse가 왜 학습을 막는지 밝혔다</li>
+<li><a href="../2106.04537/index.html">Can You Learn an Algorithm? Generalizing from Easy to Hard Problems with Recurrent Networks</a><br>쉬운 문제로 배운 순환망이 더 오래 반복해 어려운 문제를 풀었다</li>
+<li><a href="../2202.05826/index.html">End-to-end Algorithm Synthesis with Recurrent Networks: Logical Extrapolation Without Overthinking</a><br>문제를 계속 다시 보여 주어 오래 반복해도 무너지지 않는 순환망을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

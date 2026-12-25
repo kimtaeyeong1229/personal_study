@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Moonshot AI (Kimi Team) | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="Moonshot AI의 Kimi 팀은 Muon 옵티마이저, 선형 어텐션 혼합 구조, 깊이 방향 잔차를 연구해 조 단위 파라미터 공개 에이전트 모델 Kimi에 바로 넣는 곳이다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">해외 · Moonshot AI, 중국</p>
+    <h1>Moonshot AI (Kimi Team)</h1>
+    <p class="lede">Moonshot AI의 Kimi 팀은 Muon 옵티마이저, 선형 어텐션 혼합 구조, 깊이 방향 잔차를 연구해 조 단위 파라미터 공개 에이전트 모델 Kimi에 바로 넣는 곳이다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Zhilin Yang</small></span><a class="pill" href="../../llm/pre-training/index.html#labs">Pre-training</a><a class="pill" href="https://www.moonshot.ai">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>Muon의 대규모 적용</h3><p>행렬 직교화로 업데이트하는 Muon에 weight decay와 업데이트 크기 조정을 더해 큰 모델에서도 그대로 쓰게 했다. Kimi K2는 어텐션 점수가 폭주하지 않게 QK-Clip을 붙인 MuonClip으로 1조 파라미터 MoE를 손실 급등 없이 학습했다.</p><ul class="refs"><li><a href="../../paper/2502.16982/index.html">Muon is Scalable for LLM Training</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2507.20534/index.html">Kimi K2: Open Agentic Intelligence</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>선형 어텐션 혼합 구조</h3><p>Kimi Linear는 Gated DeltaNet에 채널별 망각 게이트를 단 KDA를 전역 어텐션과 3:1로 섞어 KV 캐시를 줄이면서 전체 어텐션보다 높은 점수를 냈다. 2026년 7월 공개한 2.8T Kimi K3가 이 구조를 키운 모델이다.</p><ul class="refs"><li><a href="../../paper/2510.26692/index.html">Kimi Linear: An Expressive, Efficient Attention Architecture</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>깊이 방향 잔차</h3><p>Attention Residuals는 모든 층 출력을 같은 가중치로 더하던 잔차 연결을 이전 층 출력에 대한 softmax 주의로 바꾸고, 층을 블록으로 묶어 큰 학습에서도 쓸 수 있게 했다.</p><ul class="refs"><li><a href="../../paper/2603.15031/index.html">Attention Residuals</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>추론과 에이전트 강화학습</h3><p>k1.5는 긴 풀이를 쓰도록 RL을 키웠고, K2는 시뮬레이션과 실제 실행 환경으로 도구 사용 궤적을 대량 합성하고 검증 가능 보상과 자기 비평 채점 기준을 함께 썼다.</p><ul class="refs"><li><a href="../../paper/2501.12599/index.html">Kimi k1.5: Scaling Reinforcement Learning with LLMs</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2507.20534/index.html">Kimi K2: Open Agentic Intelligence</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2019</div><div><h3><a href="../../paper/1901.02860/index.html">Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context</a></h3><div class="muted">Zihang Dai, Zhilin Yang, Yiming Yang, Jaime Carbonell, Quoc V. Le, Ruslan Salakhutdinov · ACL 2019</div><p>창업자 Zhilin Yang이 박사 과정 때 공저한 논문으로, 구간 단위 순환과 상대 위치 표현으로 고정 길이를 넘는 문맥을 다뤘다. 긴 문맥을 싸게 다루는 문제의식이 Kimi의 긴 문맥 서비스와 상태를 들고 가는 KDA로 이어진 것으로 보인다.</p></div></li>
+            <li><div class="y">2025</div><div><h3><a href="../../paper/2501.12599/index.html">Kimi k1.5: Scaling Reinforcement Learning with LLMs</a></h3><div class="muted">Kimi Team · arXiv 2025</div><p>몬테카를로 트리 탐색이나 가치 함수 없이 128k 문맥까지 RL을 키우고 이전 궤적 조각을 재사용하는 방식으로 o1급 추론을 보고했다. 긴 궤적 RL이 추론 비용 병목을 만든다는 경험이 K2의 에이전트 RL과 Kimi Linear의 효율 설계 동기가 됐다.</p></div></li>
+            <li><div class="y">2025</div><div><h3><a href="../../paper/2502.13189/index.html">MoBA: Mixture of Block Attention for Long-Context LLMs</a></h3><div class="muted">Enzhe Lu, ..., Jianlin Su, ..., Zhilin Yang 등 · arXiv 2025</div><p>문맥을 블록으로 나누고 게이트가 질의마다 관련 블록만 고르게 해 MoE 발상을 어텐션에 옮겼고, Kimi 긴 문맥 요청에 실제로 배치했다. 희소 어텐션과 선형 어텐션을 함께 다루는 흐름이 Kimi Linear의 혼합 구조와 K3.1 Pro의 희소 전역 층으로 이어졌다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">작은 규모에서 유망하다고 알려진 공개 아이디어를 가져와 큰 규모에서 깨지는 지점을 찾아 고치고, 시퀀스 축의 발전을 깊이 축에 옮겨 보는 방식으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>남이 제안한 방법을 대규모로 키울 때 생기는 실패를 먼저 찾아 고친다. Muon에서는 weight decay가 확장에 결정적이라는 점을, K2는 MuonClip으로 어텐션 로짓 폭주를, Kimi Linear는 Gated DeltaNet의 거친 망각 게이트를 고쳤다.</p><ul class="refs"><li><a href="../../paper/2502.16982/index.html">Muon is Scalable for LLM Training</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2507.20534/index.html">Kimi K2: Open Agentic Intelligence</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2510.26692/index.html">Kimi Linear: An Expressive, Efficient Attention Architecture</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>시퀀스와 깊이 사이의 대칭을 쓴다. Attention Residuals는 RNN에서 어텐션으로 넘어간 변화를 층 방향 누적에 그대로 적용했다.</p><ul class="refs"><li><a href="../../paper/2603.15031/index.html">Attention Residuals</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>연구 논문의 부품을 곧바로 다음 대형 모델에 넣어 검증한다. Kimi Linear의 KDA와 Attention Residuals가 몇 달 뒤 Kimi K3의 핵심 구조가 됐다.</p><ul class="refs"><li><a href="../../paper/2510.26692/index.html">Kimi Linear: An Expressive, Efficient Attention Architecture</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2603.15031/index.html">Attention Residuals</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>모든 파라미터를 Muon으로</h3><p>지금은 일부 파라미터에 남아 있는 Adam 처리를 없애 모든 파라미터를 Muon 틀로 학습하거나, 스펙트럼 노름 대신 Schatten 노름 기준의 변형을 큰 모델에서 시험하는 연구가 예상된다.</p><p class="why">근거: Muon 논문 토론 절이 두 방향을 직접 다음 과제로 꼽았고, K3는 헤드별로 나눈 Per-Head Muon까지 확장했다.</p><ul class="refs"><li><a href="../../paper/2502.16982/index.html">Muon is Scalable for LLM Training</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2507.20534/index.html">Kimi K2: Open Agentic Intelligence</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text next"><span class="tag hi">가능성 높음</span><h3>KDA와 희소 전역 층의 조합</h3><p>KDA 층은 그대로 두고 전역 층에 토큰 선택형 희소 어텐션을 넣은 K3.1 Pro 구조를 분석해, 100만 토큰 에이전트 궤적에서 전역 층 비율과 선택 토큰 수를 줄이는 연구를 할 가능성이 크다.</p><p class="why">근거: 2026년 11월 공개된 K3.1 Pro가 K3의 전역 층 24개에 DeepSeek식 희소 어텐션 인덱서를 붙였다.</p><ul class="refs"><li><a href="../../paper/2510.26692/index.html">Kimi Linear: An Expressive, Efficient Attention Architecture</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>더 촘촘한 깊이 주의</h3><p>Block AttnRes의 블록 수를 늘리거나 블록 없이 모든 층을 보는 Full AttnRes를 큰 모델에서 다시 시도하고, 그 메모리 비용을 줄이는 통신 방식을 내는 연구가 나올 수 있다.</p><p class="why">근거: Attention Residuals 결론이 블록을 더 잘게 나누는 것을 하드웨어 제약이 풀릴 때의 과제로 남겼다.</p><ul class="refs"><li><a href="../../paper/2603.15031/index.html">Attention Residuals</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2603.15031/index.html" class="card pp f"><div><h3>Attention Residuals</h3><div class="muted">arXiv · K et al. · 2026-03</div><p>이전 층 출력을 똑같이 더하던 잔차 연결을 깊이 방향 주의로 바꿔, 1.25배 계산을 쓴 것과 같은 손실을 냈다.</p></div><img src="../../paper/2603.15031/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2510.26692/index.html" class="card pp f"><div><h3>Kimi Linear: An Expressive, Efficient Attention Architecture</h3><div class="muted">arXiv · K et al. · 2025-10</div><p>선형 attention을 섞어 메모리를 줄이고도 일반 attention보다 높은 점수를 얻었다.</p></div><img src="../../paper/2510.26692/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2507.20534/index.html" class="card pp f"><div><h3>Kimi K2: Open Agentic Intelligence</h3><div class="muted">arXiv · K et al. · 2025-07</div><p>1조 파라미터 모델을 손실 급등 없이 학습하고 도구 쓰는 능력을 키웠다.</p></div><img src="../../paper/2507.20534/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2502.16982/index.html" class="card pp f"><div><h3>Muon is Scalable for LLM Training</h3><div class="muted">arXiv · J et al. · 2025-02</div><p>새 최적화 방법 Muon을 큰 모델에 맞게 고쳐 학습 계산을 절반쯤으로 줄였다</p></div><img src="../../paper/2502.16982/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://www.moonshot.ai">moonshot.ai</a> · <a href="https://github.com/MoonshotAI/Kimi-K3">github.com</a> · <a href="https://sebastianraschka.com/blog/2026/kimi-k3-architecture-notes.html">sebastianraschka.com</a> · <a href="https://vllm.ai/blog/2026-11-04-kimi-k31-pro">vllm.ai</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

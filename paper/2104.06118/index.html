@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatic Correction of Internal Units in Generative Neural Networks | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="GAN 안에서 이상한 무늬를 만드는 유닛을 자동으로 찾아 고쳤다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../transformer-circuits/index.html">Transformer Circuits</a></b><a href="../../transformer-circuits/index.html" aria-current="true">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Automatic Correction of Internal Units in Generative Neural Networks</h1>
+    <p class="one">GAN 안에서 이상한 무늬를 만드는 유닛을 자동으로 찾아 고쳤다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ali Tousi,</span> <span class="author">Haedong Jeong,</span> <span class="author">Jiyeon Han,</span> <span class="author">Hwanil Choi,</span> <span class="author">Jaesik Choi</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CVPR 2021</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2021</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2104.06118;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>GAN은 사실적인 이미지를 만들지만 일부 결과에는 artifact라 부르는 깨진 무늬가 생긴다. 이를 고치는 연구는 대부분 입력인 latent code를 흔들 뿐, 생성기 내부를 살핀 경우는 드물었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>여러 종류의 결함 이미지를 만들어 내는 내부 유닛을 자동으로 찾아낸다. 그다음 층을 따라 차례로 그 유닛들을 조정해 생성 흐름을 바로잡는다. 원래 이미지의 큰 윤곽은 지키면서 품질을 올리는 것이 목표다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="574" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>생성 품질 지표인 FID에서 기준 방법보다 좋았고, 사람 평가에서도 만족스러운 결과를 얻었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2404.13081/index.html">SuRe: Summarizing Retrievals using Answer Candidates for Open-domain QA of LLMs</a><br>답 후보마다 검색 문서를 요약해 비교하고 가장 그럴듯한 답을 고른다</li>
+<li><a href="../1912.05827/index.html">An Efficient Explorative Sampling Considering the Generative Boundaries of Deep Generative Neural Networks</a><br>생성 모델 내부 경계를 따라 같은 속성의 표본을 모아 생성 원리를 들여다봤다</li>
+<li><a href="../2606.20560/index.html">How Transparent is DiffusionGemma?</a><br>텍스트 diffusion 모델 DiffusionGemma의 추론이 얼마나 투명한지 따졌다</li>
+<li><a href="../2407.14561/index.html">NNsight and NDIF: Democratizing Access to Open-Weight Foundation Model Internals</a><br>아주 큰 공개 모델의 내부를 원격으로 들여다보고 고쳐 보는 도구를 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

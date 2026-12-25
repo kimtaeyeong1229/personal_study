@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set Transformer: A Framework for Attention-based Permutation-Invariant Neural Networks | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="순서가 없는 집합을 다루는 attention 모델을 만들고 계산량을 선형으로 줄였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../ml/jev/index.html">Jev</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html" aria-current="true">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Set Transformer: A Framework for Attention-based Permutation-Invariant Neural Networks</h1>
+    <p class="one">순서가 없는 집합을 다루는 attention 모델을 만들고 계산량을 선형으로 줄였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Juho Lee,</span> <span class="author">Yoonho Lee,</span> <span class="author">Jungtaek Kim,</span> <span class="author">Adam Kosiorek,</span> <span class="author">Seungjin Choi,</span> <span class="author">Yee Whye Teh</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2019</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2018</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:1810.00825;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>3D 형태 인식이나 few-shot 이미지 분류처럼 입력이 집합인 문제가 많다. 이런 모델은 원소의 순서를 바꿔도 답이 같아야 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Set Transformer는 encoder와 decoder를 모두 attention으로 짜서 집합 원소들 사이의 관계를 담는다. 원소끼리 모두 비교하면 계산이 원소 수의 제곱으로 늘어난다. 그래서 Gaussian process에서 쓰는 inducing point처럼 소수의 대표점을 두는 방식을 빌려 왔다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="735" height="341" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>self-attention의 계산 시간이 원소 수에 비례하는 수준으로 줄었다. 여러 과제에서 집합 데이터를 다루는 최근 방법들보다 성능이 좋았다고 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2208.02140/index.html">KPI-BERT: A Joint Named Entity Recognition and Relation Extraction Model for Financial Reports</a><br>독일어 재무 보고서에서 매출 같은 핵심 지표를 찾아 서로 잇는 모델을 만들었다</li>
+<li><a href="../2210.01241/index.html">Is Reinforcement Learning (Not) for Natural Language Processing: Benchmarks, Baselines, and Building Blocks for Natural Language Policy Optimization</a><br>언어 모델을 RL로 사람 선호에 맞추는 도구, 벤치마크, 알고리즘을 함께 내놓았다</li>
+<li><a href="../2304.09431/index.html">Martingale Posterior Neural Processes</a><br>Neural Process의 불확실성을 잠재 변수 대신 미래 데이터 예측에서 얻었다</li>
+<li><a href="../pmlr-v306-jang26a/index.html">Confidence is Not Universal: Task-Dependent Calibration and Emergent Behavior in LLMs</a><br>LLM이 말하는 확신도는 과제 종류마다 뜻이 달라 한꺼번에 맞출 수 없음을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

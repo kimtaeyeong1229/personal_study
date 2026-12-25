@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Behavior Proximal Policy Optimization | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="PPO에 별다른 장치를 더하지 않고도 오프라인 강화학습을 풀었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html" aria-current="true">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Behavior Proximal Policy Optimization</h1>
+    <p class="one">PPO에 별다른 장치를 더하지 않고도 오프라인 강화학습을 풀었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zifeng Zhuang,</span> <span class="author">Kun Lei,</span> <span class="author">Jinxin Liu,</span> <span class="author">Donglin Wang,</span> <span class="author">Yilang Guo</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2302.11312;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>정해진 데이터만으로 배우는 오프라인 강화학습에서는 데이터에 없는 행동의 가치를 부풀려 보는 문제가 생긴다. 그래서 정책을 데이터 가까이에 묶어 두는 여러 장치를 덧붙여 왔다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 정책이 꾸준히 나아지는 조건을 오프라인 상황에서 분석했다. 그러자 일부 온라인 on-policy 알고리즘은 본래 조심스럽게 조금씩 바뀌므로, 과대평가를 막는 데 필요한 보수성을 이미 갖추고 있었다. 이 점을 살린 BPPO는 PPO에 추가 제약이나 정규화를 넣지 않는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="748" height="392" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>D4RL 벤치마크에서 이 간결한 방법이 최고 수준의 오프라인 강화학습 알고리즘보다 나았다고 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../1910.03771/index.html">Transformers: State-of-the-Art Natural Language Processing</a><br>여러 Transformer 모델을 같은 방식으로 쓰게 해 주는 공개 라이브러리</li>
+<li><a href="../2504.05299/index.html">SmolVLM: Redefining small and efficient multimodal models</a><br>메모리 1GB도 안 쓰면서 훨씬 큰 모델을 앞선 소형 시각 언어 모델</li>
+<li><a href="../2402.11530/index.html">Efficient Multimodal Learning from Data-centric Perspective</a><br>좋은 데이터를 골라 작은 멀티모달 모델로 큰 모델을 앞섰다</li>
+<li><a href="../2406.13642/index.html">SpatialBot: Precise Spatial Understanding with Vision Language Models</a><br>깊이 이미지를 함께 보게 해 시각 언어 모델의 공간 이해를 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

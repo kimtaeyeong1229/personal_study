@@ -58,20 +58,19 @@
         list.textContent = '';
         hit.slice(0, limit).forEach(r => {
             const d = document.createElement('a'), h = document.createElement('h3'), m = document.createElement('div');
-            d.className = 'paper small';
+            d.className = 'card pp' + (r[7] ? ' f' : '');
             d.href = up + 'paper/' + r[4] + '/index.html';
+            const t = document.createElement('div');
+            h.textContent = r[0];
+            m.className = 'muted';
+            m.textContent = r[1] + ' ' + r[2] + (r[5] ? ' Oral' : '') + (r[3] ? ' · ' + r[3] : '');
+            t.append(h, m);
+            if (r[6]) { const p = document.createElement('p'); p.textContent = r[6]; t.append(p); }
+            d.append(t);
             if (r[7]) {
                 const i = new Image();
                 i.loading = 'lazy'; i.alt = ''; i.src = up + 'paper/' + r[4] + '/t.webp';
                 d.append(i);
-            }
-            h.textContent = r[0];
-            m.className = 'byline';
-            m.textContent = r[1] + ' ' + r[2] + (r[5] ? ' Oral' : '') + (r[3] ? ' · ' + r[3] : '');
-            d.append(h, m);
-            if (r[6]) {
-                const p = document.createElement('div');
-                p.className = 'description'; p.textContent = r[6]; d.append(p);
             }
             list.append(d);
         });

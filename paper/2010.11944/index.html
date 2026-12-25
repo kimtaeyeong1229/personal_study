@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accelerating Reinforcement Learning with Learned Skill Priors | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="지금 상황에서 쓸 만한 기술이 무엇인지 미리 배워 새 과제의 강화 학습을 앞당겼다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../robotics/vla/index.html">Vision-Language-Action</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html" aria-current="true">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Accelerating Reinforcement Learning with Learned Skill Priors</h1>
+    <p class="one">지금 상황에서 쓸 만한 기술이 무엇인지 미리 배워 새 과제의 강화 학습을 앞당겼다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Karl Pertsch,</span> <span class="author">Youngwoon Lee,</span> <span class="author">Joseph J. Lim</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CoRL 2020</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2020</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2010.11944;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>강화 학습은 대개 과제마다 처음부터 배운다. 이전 과제의 기술을 가져다 쓸 수도 있지만, 경험이 많아질수록 기술 수도 늘어 모두 시험해 보기 어려워진다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>모든 기술을 똑같은 확률로 시도할 필요는 없다는 점에서 출발한다. SPiRL은 과거 경험 데이터에서 기술의 임베딩 공간과, 현재 상태에서 어떤 기술이 유망한지 알려 주는 skill prior를 함께 배운다. 새 과제를 배울 때는 maximum-entropy 강화 학습을 넓혀 이 prior가 탐색을 이끌게 한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="500" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>복잡한 길 찾기와 로봇 조작 과제에서 시험했다. 풍부한 데이터에서 기술을 잘 옮기려면 학습한 skill prior가 꼭 필요하다는 결과를 얻었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2012.03208/index.html">Factorizing Perception and Policy for Interactive Instruction Following</a><br>집안일 지시를 따르는 에이전트에서 보는 일과 움직이는 일을 나눠 성능을 높였다</li>
+<li><a href="../2103.17230/index.html">Rainbow Memory: Continual Learning with a Memory of Diverse Samples</a><br>다양한 표본을 골라 기억하게 해 과제 경계가 흐린 연속 학습의 정확도를 높였다</li>
+<li><a href="../2305.12821/index.html">FurnitureBench: Reproducible Real-World Benchmark for Long-Horizon Complex Manipulation</a><br>누구나 재현할 수 있는 실제 가구 조립 로봇 벤치마크를 만들었다</li>
+<li><a href="../2608.17163/index.html">Q-Learning With World Models</a><br>Q-learning에 world model의 미리 보기를 더해 로봇 학습의 표본 효율을 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

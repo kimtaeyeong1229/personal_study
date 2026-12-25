@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M6-T: Exploring Sparse Expert Models and Beyond | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="MoE에서 중요한 요소를 가려내고 1조 넘는 파라미터 모델을 GPU 480개로 학습했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/pre-training/index.html">Pre-training</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>M6-T: Exploring Sparse Expert Models and Beyond</h1>
+    <p class="one">MoE에서 중요한 요소를 가려내고 1조 넘는 파라미터 모델을 GPU 480개로 학습했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">An Yang,</span> <span class="author">Junyang Lin,</span> <span class="author">Rui Men,</span> <span class="author">...,</span> <span class="author">Jingren Zhou,</span> <span class="author">Hongxia Yang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv 2021</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2021</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2105.15082;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>MoE는 여러 전문가 층 중 일부만 켜서 계산량을 유지한 채 파라미터를 늘리는 구조다. 이렇게 드문드문 켜지는 파라미터가 어떻게 품질을 높이는지는 분명하지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MoE의 여러 요소를 하나씩 살폈다. 그다음 expert prototyping을 제안했다. 전문가들을 k개 무리로 나누고 무리마다 하나씩만 고르는 방식이라 계산 비용이 늘지 않는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="568" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>부하 불균형은 기존 주장과 달리 품질에 큰 문제가 아닐 수 있었고, 켜는 전문가 수와 전문가 용량이 중요했다. 제안한 방식은 모델이 클수록 효과가 컸다. 1조 넘는 파라미터 모델을 NVIDIA GPU 480개로 돌렸고, 같은 크기 기준 모델보다 훨씬 빨리 수렴했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2105.08919/index.html">Comparing Kullback-Leibler Divergence and Mean Squared Error Loss in Knowledge Distillation</a><br>지식 증류에서 KL 손실보다 logit을 바로 맞추는 MSE 손실이 낫다는 것을 보였다</li>
+<li><a href="../pmlr-v139-jang21a/index.html">Improved Regret Bounds of Bilinear Bandits using Action Space Analysis</a><br>쌍으로 고르는 bandit 문제에서 기존 추측을 깨고 더 작은 regret을 증명했다</li>
+<li><a href="../2202.03052/index.html">OFA: Unifying Architectures, Tasks, and Modalities Through a Simple Sequence-to-Sequence Learning Framework</a><br>이미지와 언어 과제를 하나의 sequence-to-sequence 틀로 합친 모델 OFA를 만들었다</li>
+<li><a href="../2309.16609/index.html">Qwen Technical Report</a><br>Qwen 시리즈의 첫 모델들을 기본, 대화, 코드, 수학용으로 나눠 공개했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

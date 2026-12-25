@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="KV cache를 이전 모델의 약 4분의 1로 줄인 멀티모달 MoE 모델을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/pre-training/index.html">Pre-training</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression</h1>
+    <p class="one">KV cache를 이전 모델의 약 4분의 1로 줄인 멀티모달 MoE 모델을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">DeepSeek-AI</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2609.19969;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>오래 일하는 에이전트가 늘면서 모델이 읽어야 할 입력이 크게 늘었다. 입력을 처리하는 prefill 계산과 커다란 KV cache를 저장하고 옮기는 일이 배포 비용을 낮추는 데 걸림돌이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>DeepSeek-V4.1-Flash는 본체 파라미터가 5520억 개이고 문맥은 100만 토큰까지 받는다. Causal Encoder-Decoder 구조 덕분에 토큰마다 생성 때는 160억, prefill 때는 80억 개만 켠다. 여러 층이 KV cache를 함께 쓰고 값을 FP4로 저장해 크기를 줄였다. 45조 토큰의 멀티모달 말뭉치로 사전 학습했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="486" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>HBM에 늘 두는 cache는 토큰당 890바이트로 DeepSeek-V4-Flash의 약 4분의 1이다. SSD나 호스트 메모리에 두는 cache는 약 8분의 1이다. 저자들은 그러면서도 성능은 더 좋았다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2601.01792/index.html">HyperCLOVA X 8B Omni</a><br>글, 소리, 이미지를 모두 입력과 출력으로 다루는 80억 규모 모델을 만들었다</li>
+<li><a href="../2612.08728/index.html">Solar Delta Attention: Channel-Grouped Decay Gates for Chunkwise Delta-Rule Linear Attention</a><br>감쇠 gate를 채널 16개씩 묶어 KDA와 비슷한 손실로 더 빠른 linear attention을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

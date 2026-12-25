@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Medical Imaging &amp; Computer Vision Lab (MICV) | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="비전언어 모델과 영상 생성 모델에서 소수의 어텐션 헤드가 맡은 일을 찾아, 다시 학습하지 않고 활용하는 연구실이다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">국내 · 연세대학교</p>
+    <h1>Medical Imaging &amp; Computer Vision Lab (MICV)</h1>
+    <p class="lede">비전언어 모델과 영상 생성 모델에서 소수의 어텐션 헤드가 맡은 일을 찾아, 다시 학습하지 않고 활용하는 연구실이다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Seong Jae Hwang</small></span><a class="pill" href="../../transformer-circuits/index.html#labs">Transformer Circuits</a><a class="pill" href="https://micv.yonsei.ac.kr/">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>비전언어 모델의 어텐션 헤드</h3><p>이미지와 글을 함께 다루는 모델에서 헤드별 역할을 가려낸다. 헤드 세 개의 어텐션 지도만으로 말이 가리키는 물체를 찾았고, 이미지 정보를 글로 옮기는 헤드의 기여도도 추정했다.</p><ul class="refs"><li><a href="../../paper/2503.06287/index.html">Your Large Vision-Language Model Only Needs A Few Attention Heads For Visual Grounding</a> <span class="muted">CVPR 2025</span></li><li><a href="../../paper/2509.17588/index.html">Interpreting Attention Heads for Image-to-Text Information Flow in Large Vision-Language Models</a> <span class="muted">NeurIPS 2025 Workshop</span></li></ul></div>
+            <div class="card text"><h3>ViT 회로 해석</h3><p>비전 트랜스포머(ViT)의 모든 층에서 SAE 특징 6.6K개를 사람이 살펴보았다. 층 사이를 흐르는 값의 특징끼리 이어 읽을 수 있는 회로를 만들고, 잘못된 단서를 끄는 데 썼다.</p><ul class="refs"><li><a href="../../paper/2509.17401/index.html">Interpreting vision transformers via residual replacement model</a> <span class="muted">NeurIPS 2025</span></li></ul></div>
+            <div class="card text"><h3>영상 생성 모델의 움직임</h3><p>글로 영상을 만드는 Video DiT에서 움직임이 언제 어디에 나타나는지 지도로 그린다(IMAP). HALO는 움직임과 형태를 맡은 헤드를 따로 골라 참고 영상의 움직임을 옮긴다.</p><ul class="refs"><li><a href="../../paper/2603.02919/index.html">Interpretable Motion-Attentive Maps: Spatio-Temporally Localizing Concepts in Video Diffusion Transformers</a> <span class="muted">CVPR 2026</span></li><li><a href="../../paper/2607.11081/index.html">Controlling Motion Transfer in Diffusion Transformers via Attention Heads</a> <span class="muted">ECCV 2026</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2024</div><div><h3><a href="../../paper/2403.01482/index.html">EAGLE: Eigen Aggregation Learning for Object-Centric Unsupervised Semantic Segmentation</a></h3><div class="muted">Chanyoung Kim, Woojung Han, Dayun Ju, Seong Jae Hwang · CVPR 2024</div><p>정답 표시 없이 이미지를 물체별로 나누는 연구다. 이미지 조각 특징끼리의 비슷함에서 물체 구조를 뽑아냈다. 이미 학습된 특징 안에 위치 정보가 있다는 생각이 IMAP의 지도와 위치 헤드 연구로 이어진다.</p></div></li>
+            <li><div class="y">2025</div><div><h3><a href="../../paper/2503.03321/index.html">See What You Are Told: Visual Attention Sink in Large Multimodal Models</a></h3><div class="muted">Seil Kang, Jinyeong Kim, Junhyeok Kim, Seong Jae Hwang · ICLR 2025</div><p>모델이 질문과 상관없는 이미지 조각에 계속 큰 어텐션을 주는 현상을 찾았다. 이미지를 보는 헤드를 고른 뒤 낭비된 어텐션을 필요한 곳으로 돌렸다. 헤드를 골라 추가 학습 없이 쓰는 방식이 이후 논문들의 틀이 되었다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">전체 평균에서는 흐릿한 신호를 헤드 단위로 쪼개 점수를 매기고, 뽑힌 몇 개를 곧바로 응용하는 방식으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>헤드를 고르는 간단한 기준을 새로 만든다. 위치 헤드는 어텐션이 한곳에 모이는 정도로, 움직임 헤드는 프레임 사이에서 값이 갈리는 정도나 이동한 거리로 고른다.</p><ul class="refs"><li><a href="../../paper/2503.06287/index.html">Your Large Vision-Language Model Only Needs A Few Attention Heads For Visual Grounding</a> <span class="muted">CVPR 2025</span></li><li><a href="../../paper/2603.02919/index.html">Interpretable Motion-Attentive Maps: Spatio-Temporally Localizing Concepts in Video Diffusion Transformers</a> <span class="muted">CVPR 2026</span></li><li><a href="../../paper/2607.11081/index.html">Controlling Motion Transfer in Diffusion Transformers via Attention Heads</a> <span class="muted">ECCV 2026</span></li></ul></div>
+            <div class="card text"><p>고른 부품을 다시 학습하지 않고 다른 과제에 쓴다. 위치 헤드는 물체 찾기에, 움직임 헤드는 영상의 움직임 옮기기에 쓰였다.</p><ul class="refs"><li><a href="../../paper/2503.06287/index.html">Your Large Vision-Language Model Only Needs A Few Attention Heads For Visual Grounding</a> <span class="muted">CVPR 2025</span></li><li><a href="../../paper/2607.11081/index.html">Controlling Motion Transfer in Diffusion Transformers via Attention Heads</a> <span class="muted">ECCV 2026</span></li></ul></div>
+            <div class="card text"><p>어텐션 지도를 그대로 믿지 않고 꺼 보며 확인한다. 헤드를 여러 개씩 무작위로 꺼 기여도를 추정하니, 이미지를 많이 보는 헤드가 꼭 중요한 것은 아니었다.</p><ul class="refs"><li><a href="../../paper/2509.17588/index.html">Interpreting Attention Heads for Image-to-Text Information Flow in Large Vision-Language Models</a> <span class="muted">NeurIPS 2025 Workshop</span></li><li><a href="../../paper/2509.17401/index.html">Interpreting vision transformers via residual replacement model</a> <span class="muted">NeurIPS 2025</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>영상 생성의 물리 오류 진단</h3><p>IMAP을 프레임마다 재어 &#x27;깨진다&#x27;, &#x27;던진다&#x27; 같은 말이 영상에서 실제로 일어났는지 검사하고, 어긋난 부분을 고치는 연구를 할 가능성이 크다.</p><p class="why">근거: IMAP 논문이 물체 상태 변화와 물리적 정확성을 진단하는 도구로 쓰는 방향을 직접 제안했다.</p><ul class="refs"><li><a href="../../paper/2603.02919/index.html">Interpretable Motion-Attentive Maps: Spatio-Temporally Localizing Concepts in Video Diffusion Transformers</a> <span class="muted">CVPR 2026</span></li><li><a href="../../paper/2607.11081/index.html">Controlling Motion Transfer in Diffusion Transformers via Attention Heads</a> <span class="muted">ECCV 2026</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>이미지 조각 사이까지 잇는 회로</h3><p>잔차 교체 모델을 넓혀 ViT의 이미지 조각끼리 주고받는 정보와 비전언어 모델의 글 쪽 연결까지 한 회로로 그리는 연구가 나올 수 있다.</p><p class="why">근거: ViT 논문은 조각들을 합쳐서 분석했다고 밝혔고, 헤드 기여도 논문은 추론과 위치 찾기 과제로 넓히는 일을 남겼다.</p><ul class="refs"><li><a href="../../paper/2509.17401/index.html">Interpreting vision transformers via residual replacement model</a> <span class="muted">NeurIPS 2025</span></li><li><a href="../../paper/2509.17588/index.html">Interpreting Attention Heads for Image-to-Text Information Flow in Large Vision-Language Models</a> <span class="muted">NeurIPS 2025 Workshop</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 낮음</span><h3>의료 영상 모델의 잘못된 단서 끄기</h3><p>ViT에서 엉뚱한 단서 특징을 끄던 방법을 의료 영상 모델에 써서, 병변 대신 촬영 흔적을 보고 답하는지 검사하는 연구를 할 수 있다.</p><p class="why">근거: 연구실은 MICCAI와 ISBI에도 꾸준히 논문을 내지만, 여기 모은 해석 논문은 아직 일반 이미지와 영상을 다룬다.</p><ul class="refs"><li><a href="../../paper/2509.17401/index.html">Interpreting vision transformers via residual replacement model</a> <span class="muted">NeurIPS 2025</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2607.11081/index.html" class="card pp f"><div><h3>Controlling Motion Transfer in Diffusion Transformers via Attention Heads</h3><div class="muted">ECCV 2026 · S et al. · 2026-07</div><p>참고 영상의 움직임을 새 영상에 옮길 때, 움직임과 형태를 맡은 어텐션 헤드를 따로 골라 썼다.</p></div><img src="../../paper/2607.11081/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2603.02919/index.html" class="card pp f"><div><h3>Interpretable Motion-Attentive Maps: Spatio-Temporally Localizing Concepts in Video Diffusion Transformers</h3><div class="muted">CVPR 2026 · Y et al. · 2026-03</div><p>영상 생성 모델 안에서 &quot;달린다&quot; 같은 움직임이 언제 어디서 일어나는지 보여 주는 지도를 만들었다.</p></div><img src="../../paper/2603.02919/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2509.17401/index.html" class="card pp f"><div><h3>Interpreting vision transformers via residual replacement model</h3><div class="muted">NeurIPS 2025 · J et al. · 2025-09</div><p>비전 트랜스포머의 모든 층에서 특징 6.6K개를 사람이 살펴보고, 이해하기 쉬운 회로로 바꿔 보였다.</p></div><img src="../../paper/2509.17401/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2509.17588/index.html" class="card pp f"><div><h3>Interpreting Attention Heads for Image-to-Text Information Flow in Large Vision-Language Models</h3><div class="muted">NeurIPS 2025 Workshop · J et al. · 2025-09</div><p>이미지 정보가 글로 넘어갈 때 어떤 어텐션 헤드가 일하는지 헤드별 기여도로 추적했다.</p></div><img src="../../paper/2509.17588/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2503.06287/index.html" class="card pp f"><div><h3>Your Large Vision-Language Model Only Needs A Few Attention Heads For Visual Grounding</h3><div class="muted">CVPR 2025 · S et al. · 2025-03</div><p>이미지와 글을 함께 다루는 모델에서 어텐션 헤드 세 개만으로 말로 가리킨 물체의 위치를 찾았다.</p></div><img src="../../paper/2503.06287/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://micv.yonsei.ac.kr/">micv.yonsei.ac.kr</a> · <a href="https://micv-yonsei.github.io/eagle2024">micv-yonsei.github.io</a> · <a href="https://youngjun-jun.github.io/imap-project">youngjun-jun.github.io</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

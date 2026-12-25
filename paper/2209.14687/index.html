@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diffusion Posterior Sampling for General Noisy Inverse Problems | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="노이즈가 섞인 비선형 역문제까지 diffusion 모델로 풀게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html" aria-current="true">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Diffusion Posterior Sampling for General Noisy Inverse Problems</h1>
+    <p class="one">노이즈가 섞인 비선형 역문제까지 diffusion 모델로 풀게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hyungjin Chung,</span> <span class="author">Jeongsol Kim,</span> <span class="author">Michael T. McCann,</span> <span class="author">Marc L. Klasky,</span> <span class="author">Jong Chul Ye</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2022</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2209.14687;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>diffusion 모델로 역문제를 푸는 연구는 대부분 노이즈가 없는 단순한 선형 문제만 다루었다. 실제 문제는 측정 노이즈가 있고 비선형인 경우도 많다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>측정값이 주어졌을 때의 사후 분포에서 샘플을 뽑는 과정을 근사했다. 결과로 나온 절차는 diffusion 샘플링에 manifold를 따르는 기울기를 섞은 모양이다. 측정값에 억지로 맞추는 투영 단계가 없어서 노이즈가 있을 때 더 알맞은 생성 경로를 따른다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="561" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Gaussian과 Poisson 같은 여러 측정 노이즈를 다룰 수 있었다. Fourier phase retrieval과 불균일 블러 제거 같은 비선형 문제도 효율적으로 풀었다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2308.06744/index.html">Token-Scaled Logit Distillation for Ternary Weight Generative Language Models</a><br>토큰별로 세기를 조절한 증류로 가중치를 세 값만 쓰는 언어 모델을 학습했다</li>
+<li><a href="../2112.05146/index.html">Come-Closer-Diffuse-Faster: Accelerating Conditional Diffusion Models for Inverse Problems through Stochastic Contraction</a><br>순수 노이즈 대신 괜찮은 초깃값에서 출발해 diffusion 복원을 빠르게 했다</li>
+<li><a href="../2010.10732/index.html">SCOP: Scientific Control for Reliable Neural Network Pruning</a><br>가짜 특징을 대조군으로 두어 지워도 되는 필터를 더 믿을 만하게 골랐다</li>
+<li><a href="../2106.02852/index.html">Patch Slimming for Efficient Vision Transformers</a><br>마지막 층부터 거꾸로 쓸모없는 패치를 버려 ViT 계산을 줄였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

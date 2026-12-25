@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Score identity Distillation: Exponentially Fast Distillation of Pretrained Diffusion Models for One-Step Generation | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="실제 데이터 없이 diffusion 모델을 한 번에 그리는 생성기로 압축했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../ml/jev/index.html">Jev</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html" aria-current="true">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Score identity Distillation: Exponentially Fast Distillation of Pretrained Diffusion Models for One-Step Generation</h1>
+    <p class="one">실제 데이터 없이 diffusion 모델을 한 번에 그리는 생성기로 압축했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Mingyuan Zhou,</span> <span class="author">...,</span> <span class="author">Hai Huang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2404.04057;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>diffusion 모델은 품질이 좋지만 여러 단계를 거쳐 그림을 만든다. 이를 한 단계 생성기로 증류할 때 학습 데이터가 필요하거나 품질이 떨어지는 문제가 있었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SiD는 노이즈를 더하는 과정을 semi-implicit 분포로 다시 표현한다. 여기서 나오는 score 관련 항등식 세 개로 새 손실을 만들었다. 생성기는 스스로 만든 이미지로 학습하므로 실제 데이터도, 교사 모델의 긴 역방향 생성도 필요 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="410" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>증류하는 동안 FID가 지수적으로 빠르게 줄었고, 교사 모델의 FID에 가깝거나 더 좋은 값에 이르렀다. 벤치마크 데이터셋 네 개에서 다른 증류 방법보다 생성 품질이 높았다고 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2106.14019/index.html">UMIC: An Unreferenced Metric for Image Captioning via Contrastive Learning</a><br>참조 문장 없이 이미지와 설명이 맞는지 직접 채점하는 지표</li>
+<li><a href="../1512.03081/index.html">Augmentable Gamma Belief Networks</a><br>층의 너비까지 데이터에서 추론하는 다층 비지도 생성 모델</li>
+<li><a href="../2208.02140/index.html">KPI-BERT: A Joint Named Entity Recognition and Relation Extraction Model for Financial Reports</a><br>독일어 재무 보고서에서 매출 같은 핵심 지표를 찾아 서로 잇는 모델을 만들었다</li>
+<li><a href="../2210.01241/index.html">Is Reinforcement Learning (Not) for Natural Language Processing: Benchmarks, Baselines, and Building Blocks for Natural Language Policy Optimization</a><br>언어 모델을 RL로 사람 선호에 맞추는 도구, 벤치마크, 알고리즘을 함께 내놓았다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come-Closer-Diffuse-Faster: Accelerating Conditional Diffusion Models for Inverse Problems through Stochastic Contraction | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="순수 노이즈 대신 괜찮은 초깃값에서 출발해 diffusion 복원을 빠르게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html" aria-current="true">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Come-Closer-Diffuse-Faster: Accelerating Conditional Diffusion Models for Inverse Problems through Stochastic Contraction</h1>
+    <p class="one">순수 노이즈 대신 괜찮은 초깃값에서 출발해 diffusion 복원을 빠르게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hyungjin Chung,</span> <span class="author">Byeongsu Sim,</span> <span class="author">Jong Chul Ye</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CVPR 2022</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2021</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2112.05146;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>diffusion 모델은 손상된 이미지를 되살리는 역문제에서 성능이 좋다. 하지만 순수한 노이즈에서 시작해 수천 단계를 반복해야 해서 느리다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 꼭 노이즈에서 시작할 필요가 없다고 본다. 더 나은 초깃값에 노이즈를 한 번만 입힌 뒤 거기서부터 거꾸로 걷어내면 단계가 크게 준다. 역확산과 데이터 일치 단계를 번갈아 적용하면 오차가 줄어드는 이유는 확률 차분 방정식의 수축 이론으로 설명했다. 기존 feed-forward 복원 신경망을 초깃값으로 쓰면 둘을 결합할 수도 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="485" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>초해상도, 이미지 빈 곳 채우기, 압축 센싱 MRI에서 훨씬 적은 단계로 최고 수준의 복원 성능을 냈다고 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../1805.06085/index.html">PACT: Parameterized Clipping Activation for Quantized Neural Networks</a><br>활성값을 자르는 기준을 학습시켜 4비트 신경망의 정확도를 지켰다</li>
+<li><a href="../2308.06744/index.html">Token-Scaled Logit Distillation for Ternary Weight Generative Language Models</a><br>토큰별로 세기를 조절한 증류로 가중치를 세 값만 쓰는 언어 모델을 학습했다</li>
+<li><a href="../2209.14687/index.html">Diffusion Posterior Sampling for General Noisy Inverse Problems</a><br>노이즈가 섞인 비선형 역문제까지 diffusion 모델로 풀게 했다</li>
+<li><a href="../2010.10732/index.html">SCOP: Scientific Control for Reliable Neural Network Pruning</a><br>가짜 특징을 대조군으로 두어 지워도 되는 필터를 더 믿을 만하게 골랐다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Microsoft Research | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="Microsoft Research의 이 줄기는 질문 난도에 따라 어느 모델로 보낼지, 얼마나 생각할지를 정해 LLM 서비스 비용을 줄이는 라우팅과 적응형 추론을 연구하는 곳이다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">해외 · Microsoft, 미국</p>
+    <h1>Microsoft Research</h1>
+    <p class="lede">Microsoft Research의 이 줄기는 질문 난도에 따라 어느 모델로 보낼지, 얼마나 생각할지를 정해 LLM 서비스 비용을 줄이는 라우팅과 적응형 추론을 연구하는 곳이다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Furu Wei, Victor Rühle</small></span><a class="pill" href="../../ml/query/index.html#labs">Query</a><a class="pill" href="https://github.com/microsoft/best-route-llm">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>질문별 모델 라우팅</h3><p>Hybrid LLM은 질문 난도를 미리 짐작해 쉬운 질문을 작은 모델로 보냈고, BEST-Route는 모델과 함께 답을 몇 개 뽑아 고를지도 정했다. M365 Research 팀은 2026년 이를 여러 단계 에이전트의 단계별 모델 선택으로 넓혔다.</p><ul class="refs"><li><a href="../../paper/2404.14618/index.html">Hybrid LLM: Cost-Efficient and Quality-Aware Query Routing</a> <span class="muted">ICLR 2024</span></li><li><a href="../../paper/2506.22716/index.html">BEST-Route: Adaptive LLM Routing with Test-Time Optimal Compute</a> <span class="muted">ICML 2025</span></li><li><a href="../../paper/2602.21227/index.html">Budget-Aware Agentic Routing via Boundary-Guided Training</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>필요할 때만 생각하는 모델</h3><p>Furu Wei 그룹은 CoT를 무조건 길게 늘리면 수학 성능이 오히려 떨어질 수 있음을 보이고 문제마다 짧은 정답으로 학습시켰다. 이어 질문에 따라 생각할지 말지를 스스로 고르는 하이브리드 추론 모델을 만들었다.</p><ul class="refs"><li><a href="../../paper/2502.18080/index.html">Towards Thinking-Optimal Scaling of Test-Time Compute for LLM Reasoning</a> <span class="muted">NeurIPS 2025</span></li><li><a href="../../paper/2505.14631/index.html">Think Only When You Need with Large Hybrid-Reasoning Models</a> <span class="muted">NeurIPS 2025</span></li></ul></div>
+            <div class="card text"><h3>에이전트와 MoE 강화학습의 병목</h3><p>에이전트 과제는 추론 난도와 별개로 행동 길이 자체가 학습을 불안정하게 만든다는 것을 통제 과제로 보였다. MoE 정책에서는 갱신마다 라우터 선택이 바뀌는 현상을 붕괴 원인으로 짚고 보정법을 냈다.</p><ul class="refs"><li><a href="../../paper/2605.02572/index.html">On Training Large Language Models for Long-Horizon Tasks: An Empirical Study of Horizon Length</a> <span class="muted">ICML 2026</span></li><li><a href="../../paper/2510.23027/index.html">Towards Stable and Effective Reinforcement Learning for Mixture-of-Experts</a> <span class="muted">ACL 2026</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2020</div><div><h3><a href="../../paper/2006.04152/index.html">BERT Loses Patience: Fast and Robust Inference with Early Exit</a></h3><div class="muted">Wangchunshu Zhou, Canwen Xu, Tao Ge, Julian McAuley, Ke Xu, Furu Wei · NeurIPS 2020</div><p>층마다 분류기를 달고 중간 예측이 몇 층 연속 같으면 멈추는 조기 종료로 속도와 강건성을 함께 얻었다. 입력마다 필요한 계산만 쓰자는 생각이 생각 길이를 줄이는 연구와 생각 여부를 고르는 하이브리드 추론 모델로 이어졌다.</p></div></li>
+            <li><div class="y">2023</div><div><h3><a href="../../paper/2303.04673/index.html">Cost-Effective Hyperparameter Optimization for Large Language Model Generation Inference</a></h3><div class="muted">Chi Wang, Susan Xueqing Liu, Ahmed H. Awadallah · AutoML 2023</div><p>응답 개수, 온도, 최대 토큰 같은 추론 설정이 품질과 비용을 함께 바꾼다는 점에서 출발해 예산 안에서 이를 조정했다. 공저자 Chi Wang과 Ahmed Awadallah가 Hybrid LLM에 참여했고, 응답 개수를 비용 축으로 보는 시각이 BEST-Route의 best-of-n 선택으로 이어진 것으로 보인다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">비용을 목적식 안에 직접 넣고, 가장 싼 정책과 가장 비싼 정책을 양 끝 기준으로 삼아 그 사이 어디에 설지 학습시키는 방식으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>작은 모델만 쓰기와 큰 모델만 쓰기를 기준선으로 두고 그 사이를 학습한다. Hybrid LLM은 품질 차이 라벨을 변환해 라우터를 학습했고, BAAR는 두 극단 정책을 경계로 삼아 희소 보상을 보완했다.</p><ul class="refs"><li><a href="../../paper/2404.14618/index.html">Hybrid LLM: Cost-Efficient and Quality-Aware Query Routing</a> <span class="muted">ICLR 2024</span></li><li><a href="../../paper/2602.21227/index.html">Budget-Aware Agentic Routing via Boundary-Guided Training</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>길게, 크게 할수록 좋다는 가정을 통제 실험으로 먼저 의심한다. 긴 CoT가 성능을 해치는 구간, 행동 길이만으로 생기는 학습 불안정을 따로 떼어 쟀다.</p><ul class="refs"><li><a href="../../paper/2502.18080/index.html">Towards Thinking-Optimal Scaling of Test-Time Compute for LLM Reasoning</a> <span class="muted">NeurIPS 2025</span></li><li><a href="../../paper/2605.02572/index.html">On Training Large Language Models for Long-Horizon Tasks: An Empirical Study of Horizon Length</a> <span class="muted">ICML 2026</span></li></ul></div>
+            <div class="card text"><p>한 번 고르는 문제를 여러 번 고르는 문제로 넓힌다. 모델 하나 고르기에서 모델과 샘플 수 고르기로, 다시 단계마다 고르기로 문제를 키웠다.</p><ul class="refs"><li><a href="../../paper/2404.14618/index.html">Hybrid LLM: Cost-Efficient and Quality-Aware Query Routing</a> <span class="muted">ICLR 2024</span></li><li><a href="../../paper/2506.22716/index.html">BEST-Route: Adaptive LLM Routing with Test-Time Optimal Compute</a> <span class="muted">ICML 2025</span></li><li><a href="../../paper/2602.21227/index.html">Budget-Aware Agentic Routing via Boundary-Guided Training</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>남은 예산을 보는 에이전트 라우터</h3><p>매 단계 남은 예산을 입력으로 받아 싼 모델과 비싼 모델 사이를 고르는 라우터를 학습해, 예산 상한이 달라져도 다시 학습하지 않고 쓸 수 있게 하는 연구가 이어질 가능성이 크다.</p><p class="why">근거: BAAR가 고정된 위험 성향이 예산 상한마다 맞지 않는다며 남은 예산을 조건으로 받는 정책을 다음 과제로 적었다.</p><ul class="refs"><li><a href="../../paper/2602.21227/index.html">Budget-Aware Agentic Routing via Boundary-Guided Training</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2506.22716/index.html">BEST-Route: Adaptive LLM Routing with Test-Time Optimal Compute</a> <span class="muted">ICML 2025</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 낮음</span><h3>단계마다 모델과 생각 여부를 함께 고르기</h3><p>에이전트의 각 단계에서 어느 모델을 부를지와 그 모델이 생각 모드를 켤지를 함께 고르는 정책을 강화학습으로 배우는 연구가 나올 수 있다.</p><p class="why">근거: 한 그룹은 생각 여부를 고르는 모델을, 다른 그룹은 단계별 모델 선택을 각각 냈고, 행동 길이 연구는 줄인 지평이 학습을 돕는다고 보였다.</p><ul class="refs"><li><a href="../../paper/2505.14631/index.html">Think Only When You Need with Large Hybrid-Reasoning Models</a> <span class="muted">NeurIPS 2025</span></li><li><a href="../../paper/2602.21227/index.html">Budget-Aware Agentic Routing via Boundary-Guided Training</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2605.02572/index.html">On Training Large Language Models for Long-Horizon Tasks: An Empirical Study of Horizon Length</a> <span class="muted">ICML 2026</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>라우팅과 추측 디코딩의 결합</h3><p>쉬운 질문은 작은 모델로 보내고, 큰 모델로 간 질문에는 작은 모델을 초안 작성기로 쓰는 추측 디코딩을 얹어 비용을 한 번 더 줄이는 연구가 예상된다.</p><p class="why">근거: Hybrid LLM이 이 결합을 다음 과제로 적었고, 2026년 Furu Wei 그룹이 강화학습으로 초안 작성을 조절하는 적응형 추측 디코딩 논문을 냈다.</p><ul class="refs"><li><a href="../../paper/2404.14618/index.html">Hybrid LLM: Cost-Efficient and Quality-Aware Query Routing</a> <span class="muted">ICLR 2024</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2602.21227/index.html" class="card pp f"><div><h3>Budget-Aware Agentic Routing via Boundary-Guided Training</h3><div class="muted">arXiv · C et al. · 2026-02</div><p>에이전트가 단계마다 싼 모델과 비싼 모델 중 하나를 고르게 하고, 두 극단 정책을 기준선으로 써서 학습했다.</p></div><img src="../../paper/2602.21227/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2506.22716/index.html" class="card pp f"><div><h3>BEST-Route: Adaptive LLM Routing with Test-Time Optimal Compute</h3><div class="muted">ICML 2025 · D et al. · 2025-06</div><p>질문 난이도에 따라 모델과 함께 답을 몇 개 뽑을지도 정해, 작은 모델의 best-of-n으로 비용을 최대 60% 줄였다.</p></div><img src="../../paper/2506.22716/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2505.14631/index.html" class="card pp f"><div><h3>Think Only When You Need with Large Hybrid-Reasoning Models</h3><div class="muted">NeurIPS 2025 · L et al. · 2025-05</div><p>수학부터 일상 대화까지 질문에 따라 생각할지 말지를 고르는 모델을 만들었다.</p></div><img src="../../paper/2505.14631/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2502.18080/index.html" class="card pp f"><div><h3>Towards Thinking-Optimal Scaling of Test-Time Compute for LLM Reasoning</h3><div class="muted">NeurIPS 2025 · W et al. · 2025-02</div><p>CoT를 무조건 길게 늘리면 오히려 성능이 떨어질 수 있음을 보이고, 문제마다 가장 짧은 정답으로 스스로 학습시켰다.</p></div><img src="../../paper/2502.18080/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2404.14618/index.html" class="card pp f"><div><h3>Hybrid LLM: Cost-Efficient and Quality-Aware Query Routing</h3><div class="muted">ICLR 2024 · D et al. · 2024-04</div><p>질문 난이도를 미리 짐작해 쉬운 질문은 작은 모델로 보내 비용을 줄인다.</p></div><img src="../../paper/2404.14618/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://github.com/microsoft/best-route-llm">github.com</a> · <a href="https://www.microsoft.com/en-us/research/people/fuwei/publications/">microsoft.com</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

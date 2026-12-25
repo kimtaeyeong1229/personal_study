@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distributionally Robust Language Modeling | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="가장 불리한 주제 조합까지 대비해 학습시켜 언어 모델의 perplexity를 낮췄다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/pre-training/index.html">Pre-training</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Distributionally Robust Language Modeling</h1>
+    <p class="one">가장 불리한 주제 조합까지 대비해 학습시켜 언어 모델의 perplexity를 낮췄다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yonatan Oren,</span> <span class="author">Shiori Sagawa,</span> <span class="author">Tatsunori B. Hashimoto,</span> <span class="author">Percy Liang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2019</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>2019</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">EMNLP 2019;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델은 뉴스, 리뷰, 소설 등 여러 주제로 배우지만 실제로는 어떤 글에 쓰일지 미리 알 수 없다. 저자들은 쓰일 곳과 다른 글로 학습하면 보통의 최대 우도 학습에서는 성능이 떨어질 수 있음을 보였다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>평균 성적 대신 가장 나쁜 경우의 성적을 줄이는 분포 강건 최적화(DRO)를 쓴다. topic CVaR는 학습 데이터와 충분히 겹치는 주제 조합들 가운데 손실이 가장 큰 조합을 놓고 손실을 최소화한다. 시험에 쓰일 분포를 알 필요가 없다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="595" height="732" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Yelp 리뷰와 뉴스를 섞어 학습하고 리뷰로만 시험했을 때, 최대 우도 학습보다 perplexity(낮을수록 좋음)가 5.5점 낮았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2202.03052/index.html">OFA: Unifying Architectures, Tasks, and Modalities Through a Simple Sequence-to-Sequence Learning Framework</a><br>이미지와 언어 과제를 하나의 sequence-to-sequence 틀로 합친 모델 OFA를 만들었다</li>
+<li><a href="../2309.16609/index.html">Qwen Technical Report</a><br>Qwen 시리즈의 첫 모델들을 기본, 대화, 코드, 수학용으로 나눠 공개했다</li>
+<li><a href="../2211.09110/index.html">Holistic Evaluation of Language Models</a><br>언어 모델 30개를 같은 조건에서 여러 상황과 지표로 폭넓게 비교했다</li>
+<li><a href="../2403.19270/index.html">sDPO: Don&#x27;t Use Your Data All at Once</a><br>DPO에 쓸 선호 데이터를 나눠 단계별로 학습해 정렬 성능을 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

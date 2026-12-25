@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>U Lab | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="여러 LLM 가운데 질문마다 어떤 모델을, 어떤 역할로, 몇 번 부를지 정하는 라우팅을 연구하는 곳이다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">해외 · University of Illinois Urbana-Champaign, 미국</p>
+    <h1>U Lab</h1>
+    <p class="lede">여러 LLM 가운데 질문마다 어떤 모델을, 어떤 역할로, 몇 번 부를지 정하는 라우팅을 연구하는 곳이다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Jiaxuan You</small></span><a class="pill" href="../../ml/query/index.html#labs">Query</a><a class="pill" href="https://cs.stanford.edu/~jiaxuan/">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>그래프로 모델 고르기</h3><p>GraphRouter는 작업, 질문, LLM을 그래프로 잇고 어떤 모델이 맞을지 예측한다. RouteProfile은 새 모델을 공개 정보만으로 소개해 바로 후보에 넣는다.</p><ul class="refs"><li><a href="../../paper/2410.03834/index.html">GraphRouter: A Graph-based Router for LLM Selections</a> <span class="muted">ICLR 2025</span></li><li><a href="../../paper/2605.00180/index.html">RouteProfile: Graph-Based Profiling for Cold-Start LLM Routing</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>여러 번 부르는 라우팅</h3><p>Router-R1은 생각하다가 필요할 때마다 다른 LLM을 부른다. GraphPlanner는 계획, 실행, 요약 역할과 그 역할을 맡을 모델을 차례로 정한다.</p><ul class="refs"><li><a href="../../paper/2506.09033/index.html">Router-R1: Teaching LLMs Multi-Round Routing and Aggregation via Reinforcement Learning</a> <span class="muted">NeurIPS 2025</span></li><li><a href="../../paper/2604.23626/index.html">GraphPlanner: Graph Memory-Augmented Agentic Routing for Multi-Agent LLMs</a> <span class="muted">ICLR 2026</span></li></ul></div>
+            <div class="card text"><h3>공개 도구와 평가</h3><p>LLMRouter는 16종이 넘는 라우터를 한 틀로 묶고, 여러 차례 대화와 개인 맞춤 라우팅까지 같은 조건에서 비교한다.</p><ul class="refs"><li><a href="../../paper/2608.06867/index.html">LLMRouter: Unified Infrastructure for Developing, Evaluating, and Deploying LLM Routers</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>기억에 쓰는 예산</h3><p>BudgetMem은 에이전트의 기억을 꺼낼 때 단계마다 낮음, 중간, 높음 가운데 어느 예산을 쓸지 질문에 맞춰 고른다. 난양공대 등과 함께 한 연구다.</p><ul class="refs"><li><a href="../../paper/2602.06025/index.html">Learning Query-Aware Budget-Tier Routing for Runtime Agent Memory</a> <span class="muted">ICML 2026</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2020</div><div><h3><a href="../../paper/2010.16418/index.html">Handling Missing Data with Graph Representation Learning</a></h3><div class="muted">Jiaxuan You, Xiaobai Ma, Daisy Yi Ding, Mykel Kochenderfer, Jure Leskovec · NeurIPS 2020</div><p>You가 스탠퍼드에 있을 때의 논문이다. 표의 행과 열을 그래프의 노드로 두고, 빈칸 채우기를 간선 예측으로 풀었다. 질문과 LLM 사이의 간선을 예측해 성능을 미리 아는 GraphRouter가 같은 꼴이다.</p></div></li>
+            <li><div class="y">2020</div><div><h3><a href="../../paper/2011.08843/index.html">Design Space for Graph Neural Networks</a></h3><div class="muted">Jiaxuan You, Rex Ying, Jure Leskovec · NeurIPS 2020</div><p>GNN(그래프를 다루는 신경망)의 설계를 12개 축으로 나눠 32개 과제에서 비교하고, 실험 도구 GraphGym을 공개했다. 방법을 축으로 나눠 비교하고 도구로 내놓는 방식이 RouteProfile과 LLMRouter로 이어진다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">모델 고르기를 그래프 예측이나 차례로 결정하는 문제로 바꾸고, 가능한 설계를 축으로 나눠 비교하는 것으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>질문, 모델, 과거 기록을 그래프로 묶어 처음 보는 모델에도 통하게 한다. GraphRouter, GraphPlanner, RouteProfile이 모두 그래프를 쓴다.</p><ul class="refs"><li><a href="../../paper/2410.03834/index.html">GraphRouter: A Graph-based Router for LLM Selections</a> <span class="muted">ICLR 2025</span></li><li><a href="../../paper/2604.23626/index.html">GraphPlanner: Graph Memory-Augmented Agentic Routing for Multi-Agent LLMs</a> <span class="muted">ICLR 2026</span></li><li><a href="../../paper/2605.00180/index.html">RouteProfile: Graph-Based Profiling for Cold-Start LLM Routing</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>한 번 고르고 끝나던 라우팅을 이어지는 결정으로 넓히고 RL로 가르친다. Router-R1은 여러 모델을 차례로 부르고, GraphPlanner는 역할까지 함께 고른다.</p><ul class="refs"><li><a href="../../paper/2506.09033/index.html">Router-R1: Teaching LLMs Multi-Round Routing and Aggregation via Reinforcement Learning</a> <span class="muted">NeurIPS 2025</span></li><li><a href="../../paper/2604.23626/index.html">GraphPlanner: Graph Memory-Augmented Agentic Routing for Multi-Agent LLMs</a> <span class="muted">ICLR 2026</span></li></ul></div>
+            <div class="card text"><p>흩어진 방법을 몇 개의 축으로 정리해 비교한다. RouteProfile은 모델 소개 방식을 네 축으로, LLMRouter는 라우터를 다섯 구성 요소로 나눴다.</p><ul class="refs"><li><a href="../../paper/2605.00180/index.html">RouteProfile: Graph-Based Profiling for Cold-Start LLM Routing</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2608.06867/index.html">LLMRouter: Unified Infrastructure for Developing, Evaluating, and Deploying LLM Routers</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag hi">가능성 높음</span><h3>쓰면서 고쳐지는 모델 프로필</h3><p>새 LLM을 처음에는 공개 정보로 소개하고, 실제 질문과 점수가 쌓이면 그래프의 프로필을 계속 고쳐 가는 라우터를 만들 가능성이 크다.</p><p class="why">근거: RouteProfile이 2026년에 콜드 스타트 문제를 시작했고, 이를 계속 적응하는 방식과 합치는 일을 중요한 다음 방향으로 적었다.</p><ul class="refs"><li><a href="../../paper/2605.00180/index.html">RouteProfile: Graph-Based Profiling for Cold-Start LLM Routing</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2410.03834/index.html">GraphRouter: A Graph-based Router for LLM Selections</a> <span class="muted">ICLR 2025</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>역할이 더 많은 에이전트 라우팅</h3><p>GraphPlanner의 세 역할에 검증이나 도구 사용 같은 역할을 더하고, 각 역할이 쓸 기억 예산까지 함께 고르는 연구를 할 법하다.</p><p class="why">근거: GraphPlanner가 더 풍부한 에이전트 역할을 넣겠다고 밝혔고, BudgetMem이 기억 단계별 예산 선택을 이미 다뤘다.</p><ul class="refs"><li><a href="../../paper/2604.23626/index.html">GraphPlanner: Graph Memory-Augmented Agentic Routing for Multi-Agent LLMs</a> <span class="muted">ICLR 2026</span></li><li><a href="../../paper/2602.06025/index.html">Learning Query-Aware Budget-Tier Routing for Runtime Agent Memory</a> <span class="muted">ICML 2026</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>질의응답 밖의 여러 차례 라우팅</h3><p>Router-R1을 코드 생성이나 긴 대화로 넓히고, 규칙으로 만든 보상 대신 학습한 보상을 써 LLMRouter의 평가 틀에서 견주는 연구가 나올 수 있다.</p><p class="why">근거: Router-R1은 평가가 질의응답에 치우치고 보상이 단순하다는 점을 한계로 들었고, LLMRouter가 여러 차례 라우팅의 공통 평가를 마련했다.</p><ul class="refs"><li><a href="../../paper/2506.09033/index.html">Router-R1: Teaching LLMs Multi-Round Routing and Aggregation via Reinforcement Learning</a> <span class="muted">NeurIPS 2025</span></li><li><a href="../../paper/2608.06867/index.html">LLMRouter: Unified Infrastructure for Developing, Evaluating, and Deploying LLM Routers</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2608.06867/index.html" class="card pp f"><div><h3>LLMRouter: Unified Infrastructure for Developing, Evaluating, and Deploying LLM Routers</h3><div class="muted">arXiv · T et al. · 2026-08</div><p>제각각이던 LLM 라우터 16종 이상을 한 틀로 묶어 같은 조건에서 비교할 수 있게 했다.</p></div><img src="../../paper/2608.06867/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2605.00180/index.html" class="card pp f"><div><h3>RouteProfile: Graph-Based Profiling for Cold-Start LLM Routing</h3><div class="muted">arXiv · J et al. · 2026-05</div><p>새로 나온 모델을 공개 정보만으로 소개하는 프로필을 만들어, 학습 없이도 라우팅에 쓸 수 있게 했다.</p></div><img src="../../paper/2605.00180/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2604.23626/index.html" class="card pp f"><div><h3>GraphPlanner: Graph Memory-Augmented Agentic Routing for Multi-Agent LLMs</h3><div class="muted">ICLR 2026 · T et al. · 2026-04</div><p>질문마다 어떤 역할에 어떤 모델을 쓸지 차례로 정하는 작은 라우터를 강화학습으로 만들었다.</p></div><img src="../../paper/2604.23626/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2506.09033/index.html" class="card pp f"><div><h3>Router-R1: Teaching LLMs Multi-Round Routing and Aggregation via Reinforcement Learning</h3><div class="muted">NeurIPS 2025 · H et al. · 2025-06</div><p>라우터가 직접 생각하면서 필요할 때마다 다른 LLM을 골라 여러 번 묻는다.</p></div><img src="../../paper/2506.09033/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2410.03834/index.html" class="card pp f"><div><h3>GraphRouter: A Graph-based Router for LLM Selections</h3><div class="muted">ICLR 2025 · T et al. · 2024-10</div><p>작업, 질문, LLM을 노드로 둔 그래프에서 간선을 예측해, 질문마다 성능과 비용이 맞는 LLM을 고른다.</p></div><img src="../../paper/2410.03834/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://github.com/ulab-uiuc">github.com</a> · <a href="https://siebelschool.illinois.edu/about/people/adjunct-faculty/jiaxuan">siebelschool.illinois.edu</a> · <a href="https://iclr.cc/virtual/2026/poster/10008792">iclr.cc</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

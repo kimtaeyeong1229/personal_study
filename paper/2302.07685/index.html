@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Probabilistic Diffusion Models in Projected Latent Space | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="영상을 2D 잠재 벡터로 눌러 담아 긴 고해상도 영상을 효율적으로 생성했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/looped-transformer/index.html">Looped Transformer</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Video Probabilistic Diffusion Models in Projected Latent Space</h1>
+    <p class="one">영상을 2D 잠재 벡터로 눌러 담아 긴 고해상도 영상을 효율적으로 생성했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sihyun Yu,</span> <span class="author">Kihyuk Sohn,</span> <span class="author">Subin Kim,</span> <span class="author">Jinwoo Shin</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CVPR 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2302.07685;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>영상은 차원이 높고 시간에 따른 변화가 복잡해 고해상도로 매끄럽게 만들기 어렵다. diffusion 모델이 가능성을 보였지만 계산량과 메모리가 너무 많이 들었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>PVDM은 픽셀 대신 낮은 차원의 잠재 공간에서 diffusion을 돌린다. autoencoder가 입체 덩어리 같은 영상을 2D 모양의 잠재 벡터들로 나누어 투영한다. 이 공간에 맞춘 diffusion 구조와 학습, 샘플링 절차를 만들어 모델 하나로 임의 길이의 영상을 생성한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="349" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>UCF-101의 128프레임 긴 영상 생성에서 FVD 639.7을 기록했다. 이전 최고 방법의 값은 1773.4였고, FVD는 낮을수록 좋다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2110.14118/index.html">Object-Aware Regularization for Addressing Causal Confusion in Imitation Learning</a><br>물체 단위로 정보를 가려 모방 학습이 엉뚱한 단서에 기대지 않게 했다</li>
+<li><a href="../2410.06940/index.html">Representation Alignment for Generation: Training Diffusion Transformers Is Easier Than You Think</a><br>외부 시각 표현에 맞춰 학습시켜 diffusion transformer 학습을 크게 앞당겼다</li>
+<li><a href="../2405.19327/index.html">MAP-Neo: Highly Capable and Transparent Bilingual Large Language Model Series</a><br>학습 자료와 코드까지 모두 공개한 7B 이중 언어 모델</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

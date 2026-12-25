@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stanford CRFM / Marin | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="Stanford CRFM과 Marin은 사전학습 데이터를 고르고 섞는 법, 작은 실험으로 큰 학습 결과를 미리 맞히는 법을 연구하고 그 과정을 공개 학습으로 검증하는 곳이다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">해외 · Stanford University, 미국</p>
+    <h1>Stanford CRFM / Marin</h1>
+    <p class="lede">Stanford CRFM과 Marin은 사전학습 데이터를 고르고 섞는 법, 작은 실험으로 큰 학습 결과를 미리 맞히는 법을 연구하고 그 과정을 공개 학습으로 검증하는 곳이다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Percy Liang, Tatsunori Hashimoto, Tengyu Ma</small></span><a class="pill" href="../../llm/pre-training/index.html#labs">Pre-training</a><a class="pill" href="https://crfm.stanford.edu">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>사전학습 데이터 선별과 혼합</h3><p>DoReMi는 작은 모델로 도메인 혼합 비율을 먼저 찾고, 퍼플렉시티 상관 연구는 공개 모델 90개의 손실과 점수 상관으로 데이터를 골랐다. Generative Curation은 규칙과 분류기 대신 LLM이 글로 쓴 기준을 읽고 웹 문서를 추출하고 걸러 17.1T 토큰 Atlantic-CC를 만들었다.</p><ul class="refs"><li><a href="../../paper/2305.10429/index.html">DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining</a> <span class="muted">NeurIPS 2023</span></li><li><a href="../../paper/2302.03169/index.html">Data Selection for Language Models via Importance Resampling</a> <span class="muted">NeurIPS 2023</span></li><li><a href="../../paper/2409.05816/index.html">Improving Pretraining Data Using Perplexity Correlations</a> <span class="muted">ICLR 2025</span></li><li><a href="../../paper/2612.02061/index.html">Generative Curation Yields Bigger and Better Data for Pretraining LLMs</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>스케일링 법칙과 성능 예측</h3><p>공개 모델 성적만 모아 학습 없이 스케일링 법칙을 만들었고, Hinted Scaling Laws는 정답 일부를 힌트로 줘 작은 모델도 0점을 넘게 한 뒤 그 추세로 큰 모델의 정확도를 예측한다.</p><ul class="refs"><li><a href="../../paper/neurips-2024-1cded4f9/index.html">Observational Scaling Laws and the Predictability of Langauge Model Performance</a> <span class="muted">NeurIPS 2024</span></li><li><a href="../../paper/2611.02270/index.html">Hinted Scaling Laws</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>사전학습 옵티마이저</h3><p>Sophia는 가벼운 대각 헤시안(손실이 휘는 정도) 추정과 클리핑으로 GPT-2 규모 사전학습을 AdamW보다 약 2배 빠르게 했다.</p><ul class="refs"><li><a href="../../paper/2305.14342/index.html">Sophia: A Scalable Stochastic Second-order Optimizer for Language Model Pre-training</a> <span class="muted">ICLR 2024</span></li></ul></div>
+            <div class="card text"><h3>공개 학습 프로젝트 Marin</h3><p>Marin은 학습 설정과 실패 기록까지 공개하며 Delphi 스케일링 사다리와 535B MoE 모델 Mochi를 학습했다. 2026년 보도에 따르면 Marin은 2024년 설립된 비영리 Open Athena가 운영하며, Mochi 사전학습을 끝내고 체크포인트 57개를 공개했다.</p><ul class="refs"><li><a href="../../paper/2611.02270/index.html">Hinted Scaling Laws</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2612.02061/index.html">Generative Curation Yields Bigger and Better Data for Pretraining LLMs</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2019</div><div><h3><a href="../../paper/acl-D19-1432/index.html">Distributionally Robust Language Modeling</a></h3><div class="muted">Yonatan Oren, Shiori Sagawa, Tatsunori B. Hashimoto, Percy Liang · EMNLP 2019</div><p>학습 글에 시험과 다른 분야가 섞이면 최대우도 학습이 손해를 본다는 점에서 출발해, 주제별 최악 손실을 줄이는 강건 최적화를 언어 모델에 썼다. DoReMi는 이 틀을 모델이 아닌 도메인 가중치를 찾는 데 옮겨 썼다.</p></div></li>
+            <li><div class="y">2022</div><div><h3><a href="../../paper/2211.09110/index.html">Holistic Evaluation of Language Models</a></h3><div class="muted">Percy Liang, Rishi Bommasani 등 · TMLR 2023</div><p>30개 모델을 42개 시나리오와 7개 지표로 같은 조건에서 비교하는 HELM을 만들었다. 많은 모델을 한 틀에서 재는 경험이 공개 모델 묶음을 측정 도구로 쓰는 관측 스케일링 법칙과 힌트 스케일링 법칙의 바탕이 됐다.</p></div></li>
+            <li><div class="y">2023</div><div><h3><a href="../../paper/2302.03169/index.html">Data Selection for Language Models via Importance Resampling</a></h3><div class="muted">Sang Michael Xie, Shibani Santurkar, Tengyu Ma, Percy Liang · NeurIPS 2023</div><p>목표 데이터와 n-gram 분포가 비슷한 글을 중요도 재표집으로 골라 사전학습 데이터를 만들었다. 학습을 다시 하지 않고 싼 통계로 데이터를 고르자는 생각이 퍼플렉시티 상관 선별과 Generative Curation으로 이어졌다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">다른 분야의 최적화 틀을 데이터 문제로 옮기고, 이미 있는 공개 모델을 측정 도구로 써서 비싼 학습 없이 큰 학습의 결과를 미리 맞히는 방식으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>강건 최적화, 중요도 재표집, 2차 최적화처럼 통계와 최적화의 도구를 언어 모델 학습에 옮긴다. DoReMi는 Group DRO를, DSIR은 중요도 재표집을, Sophia는 헤시안 추정을 썼다.</p><ul class="refs"><li><a href="../../paper/2305.10429/index.html">DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining</a> <span class="muted">NeurIPS 2023</span></li><li><a href="../../paper/2302.03169/index.html">Data Selection for Language Models via Importance Resampling</a> <span class="muted">NeurIPS 2023</span></li><li><a href="../../paper/2305.14342/index.html">Sophia: A Scalable Stochastic Second-order Optimizer for Language Model Pre-training</a> <span class="muted">ICLR 2024</span></li></ul></div>
+            <div class="card text"><p>직접 모델을 많이 학습하는 대신 남들이 학습한 공개 모델 묶음에서 신호를 뽑는다. 퍼플렉시티 상관 선별, 관측 스케일링 법칙, 힌트 스케일링 법칙이 모두 이 방식이다.</p><ul class="refs"><li><a href="../../paper/2409.05816/index.html">Improving Pretraining Data Using Perplexity Correlations</a> <span class="muted">ICLR 2025</span></li><li><a href="../../paper/neurips-2024-1cded4f9/index.html">Observational Scaling Laws and the Predictability of Langauge Model Performance</a> <span class="muted">NeurIPS 2024</span></li><li><a href="../../paper/2611.02270/index.html">Hinted Scaling Laws</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>작은 실험의 예측을 큰 실험에서 공개적으로 확인한다. DoReMi는 280M 모델의 비율을 8B에 옮겼고, Marin은 큰 MoE 학습의 손실을 시작 전에 미리 적어 두었다.</p><ul class="refs"><li><a href="../../paper/2305.10429/index.html">DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining</a> <span class="muted">NeurIPS 2023</span></li><li><a href="../../paper/2611.02270/index.html">Hinted Scaling Laws</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag hi">가능성 높음</span><h3>Mochi 사후학습과 예측 검증</h3><p>Mochi 535B의 사후학습과 기술 보고서를 내고, Delphi 사다리로 세운 손실과 힌트 정확도 예측이 실제 Mochi에서 얼마나 맞았는지, 벤치마크 오염이 이를 얼마나 흔들었는지 따지는 연구가 나올 가능성이 크다.</p><p class="why">근거: 2026년 11월 보도에서 Open Athena가 사후학습과 기술 보고서를 예고했고, 자체 오염 제거에서 놓친 벤치마크 유출을 발견했다고 밝혔다.</p><ul class="refs"><li><a href="../../paper/2611.02270/index.html">Hinted Scaling Laws</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>안전 평가용 힌트 스케일링</h3><p>레드팀이나 사이버 공격 평가처럼 한 번 재는 데 비용이 큰 과제에 힌트 수준을 도입해, 위험한 능력이 나타날 모델 규모를 미리 추정하는 연구가 예상된다.</p><p class="why">근거: Hinted Scaling Laws가 안전과 레드팀 평가로의 적용을 다음 과제로 적었고, 평가 한 번에 수천 달러가 든다는 계산을 함께 제시했다.</p><ul class="refs"><li><a href="../../paper/2611.02270/index.html">Hinted Scaling Laws</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 낮음</span><h3>글로 쓴 기준으로 데이터 혼합과 오염 제거</h3><p>Generative Curation의 자연어 기준을 바꿔 가며 도메인 혼합 비율을 DoReMi처럼 최적화하거나, 같은 LLM 큐레이터로 벤치마크 유출 문서를 걸러 내는 연구가 나올 수 있다.</p><p class="why">근거: Generative Curation은 기준 문서 하나로 큐레이션을 고칠 수 있다고 강조했고, Mochi 학습에서 기존 오염 제거가 유출을 놓쳤다.</p><ul class="refs"><li><a href="../../paper/2612.02061/index.html">Generative Curation Yields Bigger and Better Data for Pretraining LLMs</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2305.10429/index.html">DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining</a> <span class="muted">NeurIPS 2023</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2612.02061/index.html" class="card pp f"><div><h3>Generative Curation Yields Bigger and Better Data for Pretraining LLMs</h3><div class="muted">arXiv · M et al. · 2026-12</div><p>규칙과 분류기 대신 LLM이 글로 쓴 기준을 읽고 웹 문서를 추출하고 거르게 해, 더 많고 좋은 데이터를 얻었다.</p></div><img src="../../paper/2612.02061/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2611.02270/index.html" class="card pp f"><div><h3>Hinted Scaling Laws</h3><div class="muted">arXiv · S et al. · 2026-11</div><p>정답 일부를 힌트로 보여 줘 작은 모델도 0점을 넘게 만들고, 그 추세로 큰 모델의 정확도를 예측한다.</p></div><img src="../../paper/2611.02270/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2409.05816/index.html" class="card pp f"><div><h3>Improving Pretraining Data Using Perplexity Correlations</h3><div class="muted">ICLR 2025 · T et al. · 2024-09</div><p>공개 모델 90개의 손실과 점수 상관을 이용해, 직접 학습하지 않고 좋은 사전학습 데이터를 골랐다.</p></div><img src="../../paper/2409.05816/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2305.14342/index.html" class="card pp f"><div><h3>Sophia: A Scalable Stochastic Second-order Optimizer for Language Model Pre-training</h3><div class="muted">ICLR 2024 · H et al. · 2023-05</div><p>가벼운 대각 헤시안 추정과 클리핑을 쓰는 2차 최적화기 Sophia로, 사전학습을 AdamW보다 2배 빠르게 했다.</p></div><img src="../../paper/2305.14342/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2305.10429/index.html" class="card pp f"><div><h3>DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining</h3><div class="muted">NeurIPS 2023 · S et al. · 2023-05</div><p>작은 모델로 데이터를 섞는 비율을 먼저 찾은 뒤 큰 모델 학습에 쓴다</p></div><img src="../../paper/2305.10429/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://crfm.stanford.edu">crfm.stanford.edu</a> · <a href="https://magica.com/news/open-athena-marin-535b-open-frontier-training-run">magica.com</a> · <a href="https://dealroom.co/news/174808-open-athena-finishes-535b-parameter-model-trained-live-in-the-open/">dealroom.co</a> · <a href="https://alphasignal.ai/news/stanford-s-marin-trains-a-535b-open-model-anyone-can-watch-live">alphasignal.ai</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

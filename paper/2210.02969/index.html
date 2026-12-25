@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guess the Instruction! Flipped Learning Makes Language Models Stronger Zero-Shot Learners | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="답을 보고 지시문을 맞히게 학습해 처음 보는 과제에 강해졌다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../ml/jev/index.html">Jev</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html" aria-current="true">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Guess the Instruction! Flipped Learning Makes Language Models Stronger Zero-Shot Learners</h1>
+    <p class="one">답을 보고 지시문을 맞히게 학습해 처음 보는 과제에 강해졌다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Seonghyeon Ye,</span> <span class="author">Doyoung Kim,</span> <span class="author">Joel Jang,</span> <span class="author">Joongbo Shin,</span> <span class="author">Minjoon Seo</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2022</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Jev</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2210.02969;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>지시문과 입력을 주고 정답을 맞히게 하는 meta-training은 처음 보는 과제의 성능을 높여 준다. 하지만 학습 때 없던 라벨이 나오는 어려운 과제에는 여전히 약했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Flipped Learning은 방향을 뒤집는다. 입력과 정답을 주고 지시문을 생성하도록 학습한다. 문제를 풀 때는 후보 답을 하나씩 넣어 보고, 지시문이 나올 가능성을 가장 높게 만드는 답을 고른다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="471" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>BIG-bench 과제 14개에서 11B 모델이 zero-shot T0-11B보다 평균 8.4%p, 16배 큰 3-shot GPT-3보다 9.7%p 높았다. 처음 보는 라벨의 과제에서는 T0-11B보다 평균 F1이 최대 20% 높아, 새 라벨에 강한 것이 비결로 보인다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2301.13379/index.html">Faithful Chain-of-Thought Reasoning</a><br>문제를 기호로 옮기고 풀이는 solver에 맡겨 추론 과정과 답을 일치시켰다</li>
+<li><a href="../2110.03215/index.html">Towards Continual Knowledge Learning of Language Models</a><br>언어 모델의 낡은 지식을 갱신하는 문제를 정의하고 벤치마크를 만들었다</li>
+<li><a href="../2005.00192/index.html">KPQA: A Metric for Generative Question Answering Using Keyphrase Weights</a><br>핵심 단어에 더 큰 가중치를 두어 생성형 답변의 정답 여부를 잰다</li>
+<li><a href="../2106.14019/index.html">UMIC: An Unreferenced Metric for Image Captioning via Contrastive Learning</a><br>참조 문장 없이 이미지와 설명이 맞는지 직접 채점하는 지표</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

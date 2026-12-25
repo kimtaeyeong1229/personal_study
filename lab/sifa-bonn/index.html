@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Applied Machine Learning Lab | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="문서 이해처럼 실제 업무에 쓰는 언어 모델을 연구해 왔고, 요즘은 글 대신 확률을 내는 판단 모델을 어디까지 믿어도 되는지 검증한다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">해외 · University of Bonn, 독일</p>
+    <h1>Applied Machine Learning Lab</h1>
+    <p class="lede">문서 이해처럼 실제 업무에 쓰는 언어 모델을 연구해 왔고, 요즘은 글 대신 확률을 내는 판단 모델을 어디까지 믿어도 되는지 검증한다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Rafet Sifa</small></span><a class="pill" href="../../ml/jev/index.html#labs">Jev</a><a class="pill" href="https://appliedmachinelearning-lab.github.io/">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>Jev를 밖에서 검증하기</h3><p>Jev는 질문과 보기를 주면 답과 확률만 내는 상용 판단 모델이다. 공개 데이터 37개로 폭넓게 쟀고, 아랍어 43개 과제에서 표준어와 방언의 차이도 비교했다.</p><ul class="refs"><li><a href="../../paper/2609.37647/index.html">Evaluating and Benchmarking the System One Model Jev</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2611.10802/index.html">Evaluating Jev on Arabic: Comparing Decision Models and LLMs Across Arabic Tasks and Dialects</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>확률을 측정값으로 쓰기</h3><p>판단 모델의 확률을 평균 내어 불만 비율 같은 통계를 낼 때, 어떤 학습 방식과 입력에서 그 값이 틀어지는지 따졌다.</p><ul class="refs"><li><a href="../../paper/2612.07552/index.html">When Can You Trust a Jev Probability? Typed Decision Models as Measurements</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>판단 모델에 생각할 시간 주기</h3><p>RELOAD는 가운데 층을 여러 번 되풀이하게 학습시켜, 글을 쓰지 않고도 여러 단계 추론을 더 잘하게 했다.</p><ul class="refs"><li><a href="../../paper/2611.07736/index.html">Extending Reasoning in Typed Decision Models via Looping</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>작은 모델로 데이터 거르기</h3><p>LLM의 품질 판정을 작은 모델에 옮겨, 35개 언어의 사전학습 데이터를 걸렀다.</p><ul class="refs"><li><a href="../../paper/2505.22232/index.html">Judging Quality Across Languages: A Multilingual Approach to Pretraining Data Filtering with Language Models</a> <span class="muted">EMNLP 2025</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2022</div><div><h3><a href="../../paper/2208.02140/index.html">KPI-BERT: A Joint Named Entity Recognition and Relation Extraction Model for Financial Reports</a></h3><div class="muted">Lars Hillebrand, Tobias Deußer, ..., Rafet Sifa · ICPR 2022</div><p>독일어 재무 보고서에서 핵심 지표와 숫자를 찾아 서로 잇는 모델이다. 공저자 Tobias Deußer는 뒤에 Jev 평가 논문의 제1저자가 됐다. 문서에서 정해진 종류의 답을 뽑는 실무 과제가 판단 모델에 대한 관심으로 이어진 것으로 보인다.</p></div></li>
+            <li><div class="y">2023</div><div><h3><a href="../../paper/2210.01241/index.html">Is Reinforcement Learning (Not) for Natural Language Processing: Benchmarks, Baselines, and Building Blocks for Natural Language Policy Optimization</a></h3><div class="muted">Rajkumar Ramamurthy, ..., Rafet Sifa, ..., Yejin Choi · ICLR 2023</div><p>언어 모델을 RL로 학습하는 도구와 시험을 만들고, 고를 수 있는 토큰을 좁혀 학습하는 NLPO를 냈다. 여러 기관이 함께한 연구다. Ramamurthy와 Sifa는 Jev 확률 논문에서 NLPO를 다시 끌어와, 정답 보상만으로는 확률이 정직해지지 않는다는 분석으로 이었다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">새 모델의 홍보 문구를 검증할 수 있는 주장으로 바꾸고, 정확도와 별개로 확률이 정직한지를 따로 묻는 것으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>나온 지 얼마 안 된 모델을 고정된 질문 틀과 공개 데이터로 바로 재고, 응답 기록까지 남긴다. Jev 평가에서는 34만 건이 넘는 응답을 저장해 다시 계산할 수 있게 했다.</p><ul class="refs"><li><a href="../../paper/2609.37647/index.html">Evaluating and Benchmarking the System One Model Jev</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2611.10802/index.html">Evaluating Jev on Arabic: Comparing Decision Models and LLMs Across Arabic Tasks and Dialects</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>다른 분야의 오래된 도구로 새 모델을 읽는다. 확률 논문은 측정 이론과 적정 점수 규칙(정직한 확률에 가장 좋은 점수를 주는 채점법)으로 학습 목표를 비교했다.</p><ul class="refs"><li><a href="../../paper/2612.07552/index.html">When Can You Trust a Jev Probability? Typed Decision Models as Measurements</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>앞 논문에서 찾은 약점을 다음 논문의 문제로 삼는다. Jev가 이어지는 결정에 약하고 확률도 어긋난다는 결과 뒤에, 여러 단계 추론을 돕는 RELOAD와 확률 분석 논문이 나왔다.</p><ul class="refs"><li><a href="../../paper/2609.37647/index.html">Evaluating and Benchmarking the System One Model Jev</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2611.07736/index.html">Extending Reasoning in Typed Decision Models via Looping</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2612.07552/index.html">When Can You Trust a Jev Probability? Typed Decision Models as Measurements</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag hi">가능성 높음</span><h3>이어지는 결정의 확률 맞추기</h3><p>에이전트가 행동을 고르는 학습과 성공 확률을 예측하는 학습을 함께 시켜, 여러 단계 뒤의 결과까지 믿을 만한 확률을 내는지 실험할 가능성이 크다.</p><p class="why">근거: 2026년 12월의 확률 논문이 이 실험을 향후 과제로 적었고, Jev 평가에서도 한 번의 확률이 이어지는 작업에서는 맞지 않았다.</p><ul class="refs"><li><a href="../../paper/2612.07552/index.html">When Can You Trust a Jev Probability? Typed Decision Models as Measurements</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2609.37647/index.html">Evaluating and Benchmarking the System One Model Jev</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>난이도에 맞춘 반복 횟수</h3><p>RELOAD의 제어기가 글 길이가 아니라 필요한 추론 깊이를 보고 반복 횟수를 정하게 하고, 긴 자연어 추론 문제로 시험하는 후속 연구를 할 만하다.</p><p class="why">근거: RELOAD는 제어기가 추론 깊이보다 입력 길이를 따르고, 긴 추론은 틀에 맞춘 이야기와 합성 과제로만 시험했다고 적었다.</p><ul class="refs"><li><a href="../../paper/2611.07736/index.html">Extending Reasoning in Typed Decision Models via Looping</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>번역 오류율을 확률로 재기</h3><p>번역문마다 뜻이 바뀌었는지 판단 모델에 묻고, 적은 사람 표시로 확률을 보정해 여러 언어의 심각한 오류 비율을 어림잡는 연구가 나올 수 있다.</p><p class="why">근거: 확률 논문이 번역 업체의 오류율 추정을 예로 들었고, 연구실은 심각한 번역 오류 찾기와 아랍어 방언 평가도 해 왔다.</p><ul class="refs"><li><a href="../../paper/2612.07552/index.html">When Can You Trust a Jev Probability? Typed Decision Models as Measurements</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2611.10802/index.html">Evaluating Jev on Arabic: Comparing Decision Models and LLMs Across Arabic Tasks and Dialects</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2612.07552/index.html" class="card pp f"><div><h3>When Can You Trust a Jev Probability? Typed Decision Models as Measurements</h3><div class="muted">arXiv · R et al. · 2026-12</div><p>판단 모델이 준 확률을 언제 믿고 통계에 쓸 수 있는지, 학습 방식과 입력을 바꿔 가며 따졌다.</p></div><img src="../../paper/2612.07552/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2611.10802/index.html" class="card pp f"><div><h3>Evaluating Jev on Arabic: Comparing Decision Models and LLMs Across Arabic Tasks and Dialects</h3><div class="muted">arXiv · H et al. · 2026-11</div><p>결정 모델 Jev를 아랍어 43개 과제에서 67개 시스템과 비교하고, 방언에서 얼마나 떨어지는지 쟀다.</p></div><img src="../../paper/2611.10802/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2611.07736/index.html" class="card pp f"><div><h3>Extending Reasoning in Typed Decision Models via Looping</h3><div class="muted">arXiv · D et al. · 2026-11</div><p>판단 모델의 가운데 층을 여러 번 되풀이하게 가르쳐, 긴 추론 문제의 정확도를 높였다.</p></div><img src="../../paper/2611.07736/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2609.37647/index.html" class="card pp f"><div><h3>Evaluating and Benchmarking the System One Model Jev</h3><div class="muted">arXiv · T et al. · 2026-09</div><p>글을 쓰지 않고 고르기만 하는 Jev를 37개 시험으로 폭넓게 쟀다.</p></div><img src="../../paper/2609.37647/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://appliedmachinelearning-lab.github.io/">appliedmachinelearning-lab.github.io</a> · <a href="https://appliedmachinelearning-lab.github.io/news/">appliedmachinelearning-lab.github.io</a> · <a href="https://www.bit.uni-bonn.de/research-groups/applied-machine-learning-lab">bit.uni-bonn.de</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

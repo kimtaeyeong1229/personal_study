@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bau Lab | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="모델 내부 값을 직접 바꿔 보며 LLM이 정보를 저장하고 처리하는 방식을 밝히고, 그 실험 도구를 공개하는 연구실이다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">해외 · Northeastern University, 미국</p>
+    <h1>Bau Lab</h1>
+    <p class="lede">모델 내부 값을 직접 바꿔 보며 LLM이 정보를 저장하고 처리하는 방식을 밝히고, 그 실험 도구를 공개하는 연구실이다.</p>
+    <div class="pills"><span class="pill">책임자 <small>David Bau</small></span><a class="pill" href="../../transformer-circuits/index.html#labs">Transformer Circuits</a><a class="pill" href="https://baulab.info/">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>LLM 속의 재사용되는 계산</h3><p>모델이 과제나 조건을 옮겨 쓸 수 있는 형태로 담는다는 것을 보인다. function vector는 예시로 배운 과제를 벡터 하나로 나타내고, filter head는 &#x27;과일인가&#x27; 같은 조건을 담는다.</p><ul class="refs"><li><a href="../../paper/2310.15213/index.html">Function Vectors in Large Language Models</a> <span class="muted">ICLR 2024</span></li><li><a href="../../paper/2510.26784/index.html">LLMs Process Lists With General Filter Heads</a> <span class="muted">ICLR 2026</span></li></ul></div>
+            <div class="card text"><h3>회로 찾기와 평가</h3><p>SAE feature를 단위로 삼아 읽고 고칠 수 있는 회로를 만들었다. 여러 기관과 함께 만든 MIB는 회로와 변수를 찾는 방법들을 같은 조건에서 채점한다.</p><ul class="refs"><li><a href="../../paper/2403.19647/index.html">Sparse Feature Circuits: Discovering and Editing Interpretable Causal Graphs in Language Models</a> <span class="muted">ICLR 2025</span></li><li><a href="../../paper/2504.13151/index.html">MIB: A Mechanistic Interpretability Benchmark</a> <span class="muted">ICML 2025</span></li><li><a href="../../paper/2502.04577/index.html">Position-aware Automatic Circuit Discovery</a> <span class="muted">ACL 2025</span></li></ul></div>
+            <div class="card text"><h3>언어 밖의 모델 해석</h3><p>같은 개입 방법을 다른 분야에도 쓴다. 단백질 구조 예측 모델 세 개가 같은 두 단계로 접힘을 계산한다는 것을 밝혔고, 이미지 생성 모델에는 SAE를 붙였다.</p><ul class="refs"><li><a href="../../paper/2602.06020/index.html">Two Stages of Folding: Convergent Mechanisms in AI Protein Folding Trunks</a> <span class="muted">NeurIPS 2026</span></li><li><a href="../../paper/2410.22366/index.html">One-Step is Enough: Sparse Autoencoders for Text-to-Image Diffusion Models</a> <span class="muted">NeurIPS 2025</span></li></ul></div>
+            <div class="card text"><h3>공개 실험 기반</h3><p>NNsight와 NDIF로 외부 연구자가 큰 공개 모델의 내부를 원격으로 살피고 바꿀 수 있게 한다.</p><ul class="refs"><li><a href="../../paper/2407.14561/index.html">NNsight and NDIF: Democratizing Access to Open-Weight Foundation Model Internals</a> <span class="muted">ICLR 2025</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2017</div><div><h3><a href="../../paper/1704.05796/index.html">Network Dissection: Quantifying Interpretability of Deep Visual Representations</a></h3><div class="muted">David Bau, Bolei Zhou, Aditya Khosla, Aude Oliva, Antonio Torralba · CVPR 2017</div><p>David Bau의 MIT 시절 연구다. 이미지 모델의 유닛 하나하나가 사람이 아는 개념과 얼마나 맞는지 점수로 쟀다. 내부 부품의 뜻을 수치로 견주는 태도가 MIB 같은 공통 평가로 이어진다.</p></div></li>
+            <li><div class="y">2022</div><div><h3><a href="../../paper/2202.05262/index.html">Locating and Editing Factual Associations in GPT</a></h3><div class="muted">Kevin Meng, David Bau, Alex Andonian, Yonatan Belinkov · NeurIPS 2022</div><p>내부 값을 바꿔 보며 GPT가 사실을 저장한 위치를 찾고, 그 가중치를 고쳐 사실을 바꾸는 ROME을 냈다. 원인을 찾은 뒤 고쳐서 확인하는 방식이 function vector와 희소 특징 회로의 바탕이 되었다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">한 입력에서 꺼낸 내부 값을 전혀 다른 입력에 옮겨 심어, 그 값이 무엇을 뜻하는지 인과적으로 확인하는 방식으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>옮겨 심기를 분야마다 다시 쓴다. 과제 벡터를 예시 없는 문장에, 과일 조건을 다른 목록에, 접힘 정보를 다른 단백질의 계산에 넣어 결과가 따라 바뀌는지 보았다.</p><ul class="refs"><li><a href="../../paper/2310.15213/index.html">Function Vectors in Large Language Models</a> <span class="muted">ICLR 2024</span></li><li><a href="../../paper/2510.26784/index.html">LLMs Process Lists With General Filter Heads</a> <span class="muted">ICLR 2026</span></li><li><a href="../../paper/2602.06020/index.html">Two Stages of Folding: Convergent Mechanisms in AI Protein Folding Trunks</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+            <div class="card text"><p>프로그래밍의 개념을 가설로 빌린다. function vector 논문은 함수 참조에, filter head 논문은 map, filter, reduce에 빗대어 모델의 계산을 설명한다.</p><ul class="refs"><li><a href="../../paper/2310.15213/index.html">Function Vectors in Large Language Models</a> <span class="muted">ICLR 2024</span></li><li><a href="../../paper/2510.26784/index.html">LLMs Process Lists With General Filter Heads</a> <span class="muted">ICLR 2026</span></li></ul></div>
+            <div class="card text"><p>찾은 회로가 쓸모 있는지 고쳐서 확인한다. 희소 특징 회로는 성별 특징을 꺼서 직업 분류기의 잘못된 습관을 줄였다.</p><ul class="refs"><li><a href="../../paper/2403.19647/index.html">Sparse Feature Circuits: Discovering and Editing Interpretable Causal Graphs in Language Models</a> <span class="muted">ICLR 2025</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag hi">가능성 높음</span><h3>층을 되풀이해 쓰는 모델 읽기</h3><p>같은 층을 여러 번 도는 모델에서 중간 계산을 읽는 lens를 만들고, 반복마다 무엇이 달라지는지 개입으로 확인하는 연구를 할 가능성이 크다.</p><p class="why">근거: NDIF가 2026년 11월 Looped Lens Challenge를 열어 Inkling 2 Mini의 중간 계산을 읽는 도구를 모으고 있고, 주최자에 David Bau가 있다.</p></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>쌍 정보가 없는 단백질 모델과 복합체</h3><p>두 단계 접힘이 SimpleFold처럼 아미노산 쌍의 표현을 두지 않는 모델이나 여러 사슬이 붙은 단백질에서도 나타나는지 옮겨 심기로 시험할 법하다.</p><p class="why">근거: 단백질 논문이 이 두 경우를 아직 풀지 못한 범위로 적었다.</p><ul class="refs"><li><a href="../../paper/2602.06020/index.html">Two Stages of Folding: Convergent Mechanisms in AI Protein Folding Trunks</a> <span class="muted">NeurIPS 2026</span></li><li><a href="../../paper/2509.18480/index.html">SimpleFold: Folding Proteins is Simpler than You Think</a> <span class="muted">ICLR 2026</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>filter 다음의 계산 단위</h3><p>개수 세기나 있는지 확인하기처럼 filter head로 설명되지 않는 과제에서 모델이 쓰는 다른 계산 단위를 찾아, 작은 계산들의 목록을 넓히는 연구가 나올 수 있다.</p><p class="why">근거: filter head 논문이 존재 확인 과제에서는 이 헤드의 영향이 작아 모델이 다른 방법을 쓰는 것으로 보았다.</p><ul class="refs"><li><a href="../../paper/2510.26784/index.html">LLMs Process Lists With General Filter Heads</a> <span class="muted">ICLR 2026</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2602.06020/index.html" class="card pp f"><div><h3>Two Stages of Folding: Convergent Mechanisms in AI Protein Folding Trunks</h3><div class="muted">NeurIPS 2026 · K et al. · 2026-02</div><p>단백질 구조를 예측하는 AI 세 종류가 모두 두 단계로 접힘을 계산한다는 것을 밝혔다.</p></div><img src="../../paper/2602.06020/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2510.26784/index.html" class="card pp f"><div><h3>LLMs Process Lists With General Filter Heads</h3><div class="muted">ICLR 2026 · A et al. · 2025-10</div><p>&quot;과일만 골라라&quot; 같은 조건을 담아 두는 어텐션 헤드를 찾고, 다른 목록에 옮겨도 작동함을 보였다.</p></div><img src="../../paper/2510.26784/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2504.13151/index.html" class="card pp f"><div><h3>MIB: A Mechanistic Interpretability Benchmark</h3><div class="muted">ICML 2025 · A et al. · 2025-04</div><p>모델 속을 해석하는 방법들이 정말 나아졌는지 같은 조건에서 채점하는 벤치마크를 만들었다.</p></div><img src="../../paper/2504.13151/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2403.19647/index.html" class="card pp f"><div><h3>Sparse Feature Circuits: Discovering and Editing Interpretable Causal Graphs in Language Models</h3><div class="muted">ICLR 2025 · S et al. · 2024-03</div><p>모델의 행동을 사람이 읽을 수 있는 특징들의 회로로 그리고 직접 고쳤다.</p></div><img src="../../paper/2403.19647/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2310.15213/index.html" class="card pp f"><div><h3>Function Vectors in Large Language Models</h3><div class="muted">ICLR 2024 · E et al. · 2023-10</div><p>예시 몇 개로 배운 과제가 모델 안에서 벡터 하나로 옮겨 다님을 보였다.</p></div><img src="../../paper/2310.15213/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://baulab.info/">baulab.info</a> · <a href="https://ndif.us/looped-lens-challenge/">ndif.us</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

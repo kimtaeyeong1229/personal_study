@@ -3,381 +3,132 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Vision-Language-Action | personal_study</title>
+    <title>Vision-Language-Action | 모노즈쿠리(ものづくり)</title>
     <meta name="description" content="보고, 말을 이해하고, 움직이는 일을 한 모델로 하는 로봇 정책이다. RT-2에서 시작해 OpenVLA, π0, GR00T로 이어졌다.">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../../assets/site.css?v=2">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
 </head>
-<body class="section">
-
-    <div class="article-header">
-        <a class="home-link" href="../../index.html">personal_study</a>
-        <nav class="tabs" aria-label="분야"><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html" aria-current="true">robotics</a></nav>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html" aria-current="true">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <div class="pills" style="margin-bottom:26px"><a class="pill" href="../../robotics/vla/index.html" aria-current="page">vla</a><a class="pill" href="../../robotics/frontier-llm-vla/index.html">frontier llm + vla</a><a class="pill" href="../../robotics/local-llm-vla/index.html">local llm + vla</a></div>
+    <div class="row">
+        <div class="txt"><h1>Vision-Language-Action</h1><p>보고, 말을 이해하고, 움직이는 일을 한 모델로 하는 로봇 정책이다. RT-2에서 시작해 OpenVLA, π0, GR00T로 이어졌다.</p><p class="muted">이 분야 논문 556편이 지도에서 밝게 보인다. 점을 누르면 그 논문을 정리한 글이 열린다. <a href="../../map/index.html#s=vla">큰 지도에서 찾기</a></p></div>
+        <div class="mapw embed" data-map="vla" data-up="../../"><canvas role="img" aria-label="논문 지도에서 Vision-Language-Action 논문의 위치"></canvas><div class="z"><button type="button" class="zi" aria-label="확대">+</button><button type="button" class="zo" aria-label="축소">−</button></div></div>
     </div>
-
-    <nav class="tabs subtabs" aria-label="세부 분야"><a href="../../robotics/vla/index.html" aria-current="page">vla</a><a href="../../robotics/frontier-llm-vla/index.html">frontier llm + vla</a><a href="../../robotics/local-llm-vla/index.html">local llm + vla</a></nav>
-    <div class="title">
-        <h1>Vision-Language-Action</h1>
-        <p>보고, 말을 이해하고, 움직이는 일을 한 모델로 하는 로봇 정책이다. RT-2에서 시작해 OpenVLA, π0, GR00T로 이어졌다.</p>
-        <div class="views" role="tablist" aria-label="보기"><button type="button" role="tab" data-view="notes" aria-controls="panel-notes" aria-selected="true">글<span class="n">2</span></button><button type="button" role="tab" data-view="essential" aria-controls="panel-essential" aria-selected="false">필수 논문<span class="n">25</span></button><button type="button" role="tab" data-view="recent" aria-controls="panel-recent" aria-selected="false">최신 논문<span class="n">14</span></button><button type="button" role="tab" data-view="labs" aria-controls="panel-labs" aria-selected="false">연구실<span class="n">10</span></button><button type="button" role="tab" data-view="conf" aria-controls="panel-conf" aria-selected="false">학회별<span class="n">479</span></button></div>
-    </div>
-
-    <div class="container">
-        <div class="panel" id="panel-notes" role="tabpanel">
-            <div class="date">July 2024 –<br>December 2026</div>
-            <a href="../../2026/vla-after-pi0/index.html" class="paper">
-                <img src="../../images/vla-after-pi0.svg" alt="">
-                <h3>π0 이후의 VLA: 낯선 집, 사람 영상, 그리고 경험에서 배우기</h3>
-                <div class="byline">VLA · Part 2</div>
-                <div class="description">처음 보는 집에서도 움직이는 로봇을 만들려면 어떤 데이터가 필요할까. 행동이 적히지 않은 영상, 합성 데이터, 로봇 자신의 실패까지 π0 이후의 VLA를 따라간다.</div>
+    <div class="pills views" role="tablist" aria-label="보기"><button type="button" role="tab" class="pill" data-view="notes" id="tab-notes" aria-controls="panel-notes" aria-selected="true">글 <small>2</small></button><button type="button" role="tab" class="pill" data-view="essential" id="tab-essential" aria-controls="panel-essential" aria-selected="false">필수 논문 <small>25</small></button><button type="button" role="tab" class="pill" data-view="recent" id="tab-recent" aria-controls="panel-recent" aria-selected="false">최신 논문 <small>14</small></button><button type="button" role="tab" class="pill" data-view="labs" id="tab-labs" aria-controls="panel-labs" aria-selected="false">연구실 <small>10</small></button><button type="button" role="tab" class="pill" data-view="conf" id="tab-conf" aria-controls="panel-conf" aria-selected="false">학회별 <small>479</small></button></div>
+    <div class="panel" id="panel-notes" role="tabpanel" aria-labelledby="tab-notes">
+        <div class="grid wide">
+            <a href="../../2026/vla-after-pi0/index.html" class="card post">
+                <span class="pic"><img src="../../images/vla-after-pi0.svg" alt="" loading="lazy"></span>
+                <div class="b"><div class="muted">July 2024 –<br>December 2026 · VLA · Part 2</div><h3>π0 이후의 VLA: 낯선 집, 사람 영상, 그리고 경험에서 배우기</h3><p>처음 보는 집에서도 움직이는 로봇을 만들려면 어떤 데이터가 필요할까. 행동이 적히지 않은 영상, 합성 데이터, 로봇 자신의 실패까지 π0 이후의 VLA를 따라간다.</p></div>
             </a>
-            <div class="date">March 2023 –<br>February 2025</div>
-            <a href="../../2026/vla-rt2-to-pi0/index.html" class="paper">
-                <img src="../../images/vla-rt2-to-pi0.svg" alt="">
-                <h3>RT-2에서 π0까지: 로봇의 행동을 무엇으로 표현할 것인가</h3>
-                <div class="byline">VLA · Part 1</div>
-                <div class="description">언어 모델이 로봇을 움직이려면 행동을 무엇으로 적어야 할까. 글자 토큰(RT-2), 연속 곡선(π0), 압축 토큰(FAST)으로 이어진 답을 따라간다.</div>
+            <a href="../../2026/vla-rt2-to-pi0/index.html" class="card post">
+                <span class="pic"><img src="../../images/vla-rt2-to-pi0.svg" alt="" loading="lazy"></span>
+                <div class="b"><div class="muted">March 2023 –<br>February 2025 · VLA · Part 1</div><h3>RT-2에서 π0까지: 로봇의 행동을 무엇으로 표현할 것인가</h3><p>언어 모델이 로봇을 움직이려면 행동을 무엇으로 적어야 할까. 글자 토큰(RT-2), 연속 곡선(π0), 압축 토큰(FAST)으로 이어진 답을 따라간다.</p></div>
             </a>
-        </div>
-        <div class="panel" id="panel-essential" role="tabpanel">
-            <div class="date">2023</div>
-            <a href="../../paper/2303.04137/index.html" class="paper small">
-                <img src="../../paper/2303.04137/t.webp" alt="" loading="lazy">
-                <h3>Diffusion Policy: Visuomotor Policy Learning via Action Diffusion</h3>
-                <div class="byline">RSS 2023 · Cheng Chi et al. · 2023-03</div>
-                <div class="description">로봇의 동작을 잡음에서 조금씩 다듬어 만들어 기존 모방학습을 앞섰다.</div>
-            </a>
-            <a href="../../paper/2304.13705/index.html" class="paper small">
-                <img src="../../paper/2304.13705/t.webp" alt="" loading="lazy">
-                <h3>Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware</h3>
-                <div class="byline">RSS 2023 · Tony Z. Zhao et al. · 2023-04</div>
-                <div class="description">동작을 묶음으로 예측해, 값싼 두 팔 로봇이 10분 시범으로 정밀한 일을 배웠다.</div>
-            </a>
-            <a href="../../paper/2306.03310/index.html" class="paper small">
-                <img src="../../paper/2306.03310/t.webp" alt="" loading="lazy">
-                <h3>LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning</h3>
-                <div class="byline">NeurIPS 2023 · Bo Liu et al. · 2023-06</div>
-                <div class="description">로봇이 새 일을 배우며 옛 일을 잊는지 재는 130개 작업 시험대를 만들었다.</div>
-            </a>
-            <a href="../../paper/2307.15818/index.html" class="paper small">
-                <img src="../../paper/2307.15818/t.webp" alt="" loading="lazy">
-                <h3>RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control</h3>
-                <div class="byline">CoRL 2023 · Anthony Brohan et al. · 2023-07</div>
-                <div class="description">로봇 동작을 글자처럼 다뤄, 웹에서 배운 지식을 로봇 제어로 옮겼다.</div>
-            </a>
-            <a href="../../paper/2308.12952/index.html" class="paper small">
-                <img src="../../paper/2308.12952/t.webp" alt="" loading="lazy">
-                <h3>BridgeData V2: A Dataset for Robot Learning at Scale</h3>
-                <div class="byline">CoRL 2023 · Homer Walke et al. · 2023-08</div>
-                <div class="description">싼 로봇 팔로 24개 환경에서 6만 개 동작을 모아 공개했다.</div>
-            </a>
-            <a href="../../paper/2310.08864/index.html" class="paper small">
-                <img src="../../paper/2310.08864/t.webp" alt="" loading="lazy">
-                <h3>Open X-Embodiment: Robotic Learning Datasets and RT-X Models</h3>
-                <div class="byline">arXiv · Embodiment Collaboration et al. · 2023-10</div>
-                <div class="description">로봇 22종의 데이터를 한데 모으니 서로의 경험이 도움이 됐다.</div>
-            </a>
-            <div class="date">2024</div>
-            <a href="../../paper/2403.03954/index.html" class="paper small">
-                <img src="../../paper/2403.03954/t.webp" alt="" loading="lazy">
-                <h3>3D Diffusion Policy: Generalizable Visuomotor Policy Learning via Simple 3D Representations</h3>
-                <div class="byline">RSS 2024 · Yanjie Ze et al. · 2024-03</div>
-                <div class="description">카메라 사진 대신 3D 점 구름을 써서 시범 10개로도 로봇이 일을 배우게 했다.</div>
-            </a>
-            <a href="../../paper/2403.12945/index.html" class="paper small">
-                <img src="../../paper/2403.12945/t.webp" alt="" loading="lazy">
-                <h3>DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset</h3>
-                <div class="byline">RSS 2024 · Alexander Khazatsky et al. · 2024-03</div>
-                <div class="description">연구실 밖 564개 장면에서 7만 6천 개의 로봇 시범을 모았다.</div>
-            </a>
-            <a href="../../paper/2405.05941/index.html" class="paper small">
-                <img src="../../paper/2405.05941/t.webp" alt="" loading="lazy">
-                <h3>Evaluating Real-World Robot Manipulation Policies in Simulation</h3>
-                <div class="byline">CoRL 2024 · Xuanlin Li et al. · 2024-05</div>
-                <div class="description">실제 로봇의 실력 순위를 시뮬레이션으로 미리 알아낼 수 있음을 보였다.</div>
-            </a>
-            <a href="../../paper/2405.12213/index.html" class="paper small">
-                <img src="../../paper/2405.12213/t.webp" alt="" loading="lazy">
-                <h3>Octo: An Open-Source Generalist Robot Policy</h3>
-                <div class="byline">RSS 2024 · Octo Model Team et al. · 2024-05</div>
-                <div class="description">여러 로봇의 기록 80만 개로 배워, 새 로봇에 쉽게 맞춰 쓰는 공개 모델을 만들었다.</div>
-            </a>
-            <a href="../../paper/2406.09246/index.html" class="paper small">
-                <img src="../../paper/2406.09246/t.webp" alt="" loading="lazy">
-                <h3>OpenVLA: An Open-Source Vision-Language-Action Model</h3>
-                <div class="byline">CoRL 2024 · Moo Jin Kim et al. · 2024-06</div>
-                <div class="description">누구나 쓸 수 있는 7B 로봇 모델이 55B 비공개 모델을 앞섰다.</div>
-            </a>
-            <a href="../../paper/2407.08693/index.html" class="paper small">
-                <img src="../../paper/2407.08693/t.webp" alt="" loading="lazy">
-                <h3>Robotic Control via Embodied Chain-of-Thought Reasoning</h3>
-                <div class="byline">CoRL 2024 · Michał Zawalski et al. · 2024-07</div>
-                <div class="description">로봇이 움직이기 전에 계획과 물체 위치를 글로 먼저 적게 했다.</div>
-            </a>
-            <a href="../../paper/2410.07864/index.html" class="paper small">
-                <img src="../../paper/2410.07864/t.webp" alt="" loading="lazy">
-                <h3>RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation</h3>
-                <div class="byline">ICLR 2025 · Songming Liu et al. · 2024-10</div>
-                <div class="description">두 팔 로봇용 diffusion 모델을 12억 파라미터까지 키워 적은 시범으로 새 일을 배우게 했다.</div>
-            </a>
-            <a href="../../paper/2410.11758/index.html" class="paper small">
-                <img src="../../paper/2410.11758/t.webp" alt="" loading="lazy">
-                <h3>Latent Action Pretraining from Videos</h3>
-                <div class="byline">ICLR 2025 · Seonghyeon Ye et al. · 2024-10</div>
-                <div class="description">동작 기록이 없는 영상만 보고 로봇 모델을 사전학습하는 길을 열었다.</div>
-            </a>
-            <a href="../../paper/2410.24164/index.html" class="paper small">
-                <img src="../../paper/2410.24164/t.webp" alt="" loading="lazy">
-                <h3>π0: A Vision-Language-Action Flow Model for General Robot Control</h3>
-                <div class="byline">RSS 2025 · Kevin Black et al. · 2024-10</div>
-                <div class="description">언어와 그림을 아는 모델에 빠른 동작 전문가를 붙여 빨래 개기까지 해냈다.</div>
-            </a>
-            <a href="../../paper/2411.19650/index.html" class="paper small">
-                <img src="../../paper/2411.19650/t.webp" alt="" loading="lazy">
-                <h3>CogACT: A Foundational Vision-Language-Action Model for Synergizing Cognition and Action in Robotic Manipulation</h3>
-                <div class="byline">arXiv · Qixiu Li et al. · 2024-11</div>
-                <div class="description">이해는 큰 언어 모델이, 동작은 따로 둔 전문 모듈이 맡게 해 성공률을 높였다.</div>
-            </a>
-            <a href="../../paper/2412.14058/index.html" class="paper small">
-                <img src="../../paper/2412.14058/t.webp" alt="" loading="lazy">
-                <h3>What Matters in Building Vision-Language-Action Models for Generalist Robots</h3>
-                <div class="byline">arXiv · Xinghang Li et al. · 2024-12</div>
-                <div class="description">로봇용 VLA를 만들 때 무엇이 중요한지 600번 넘는 실험으로 정리했다.</div>
-            </a>
-            <div class="date">2025</div>
-            <a href="../../paper/2501.09747/index.html" class="paper small">
-                <img src="../../paper/2501.09747/t.webp" alt="" loading="lazy">
-                <h3>FAST: Efficient Action Tokenization for Vision-Language-Action Models</h3>
-                <div class="byline">RSS 2025 · Karl Pertsch et al. · 2025-01</div>
-                <div class="description">동작을 JPEG처럼 압축해 글자로 바꾸니 로봇 모델이 빠르게 배웠다.</div>
-            </a>
-            <a href="../../paper/2501.15830/index.html" class="paper small">
-                <img src="../../paper/2501.15830/t.webp" alt="" loading="lazy">
-                <h3>SpatialVLA: Exploring Spatial Representations for Visual-Language-Action Model</h3>
-                <div class="byline">RSS 2025 · Delin Qu et al. · 2025-01</div>
-                <div class="description">화면에 깊이 정보를 더하고 동작을 공간 격자로 적어 3D 감각을 갖췄다.</div>
-            </a>
-            <a href="../../paper/2502.19645/index.html" class="paper small">
-                <img src="../../paper/2502.19645/t.webp" alt="" loading="lazy">
-                <h3>Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success</h3>
-                <div class="byline">RSS 2025 · Moo Jin Kim et al. · 2025-02</div>
-                <div class="description">동작을 한꺼번에 내도록 고쳐, OpenVLA를 26배 빠르고 더 정확하게 만들었다.</div>
-            </a>
-            <a href="../../paper/2503.14734/index.html" class="paper small">
-                <img src="../../paper/2503.14734/t.webp" alt="" loading="lazy">
-                <h3>GR00T N1: An Open Foundation Model for Generalist Humanoid Robots</h3>
-                <div class="byline">arXiv · NVIDIA et al. · 2025-03</div>
-                <div class="description">사람 영상과 합성 데이터까지 섞어 휴머노이드용 공개 모델을 만들었다.</div>
-            </a>
-            <a href="../../paper/2504.16054/index.html" class="paper small">
-                <img src="../../paper/2504.16054/t.webp" alt="" loading="lazy">
-                <h3>π0.5: a Vision-Language-Action Model with Open-World Generalization</h3>
-                <div class="byline">CoRL 2025 · Physical Intelligence et al. · 2025-04</div>
-                <div class="description">온갖 데이터를 섞어 배워, 처음 가 본 집에서도 부엌과 침실을 치웠다.</div>
-            </a>
-            <a href="../../paper/2505.06111/index.html" class="paper small">
-                <img src="../../paper/2505.06111/t.webp" alt="" loading="lazy">
-                <h3>UniVLA: Learning to Act Anywhere with Task-centric Latent Actions</h3>
-                <div class="byline">RSS 2025 · Qingwen Bu et al. · 2025-05</div>
-                <div class="description">동작 기록이 없는 영상에서도 할 일과 관련된 움직임만 골라 배운다.</div>
-            </a>
-            <a href="../../paper/2506.21539/index.html" class="paper small">
-                <img src="../../paper/2506.21539/t.webp" alt="" loading="lazy">
-                <h3>WorldVLA: Towards Autoregressive Action World Model</h3>
-                <div class="byline">arXiv · Jun Cen et al. · 2025-06</div>
-                <div class="description">한 모델이 동작도 만들고 그 동작 뒤의 장면도 예측한다.</div>
-            </a>
-            <a href="../../paper/2511.14759/index.html" class="paper small">
-                <img src="../../paper/2511.14759/t.webp" alt="" loading="lazy">
-                <h3>π*0.6: a VLA That Learns From Experience</h3>
-                <div class="byline">arXiv · Physical Intelligence et al. · 2025-11</div>
-                <div class="description">로봇이 직접 일하며 겪은 성공과 실패로 스스로 나아지게 했다.</div>
-            </a>
-        </div>
-        <div class="panel" id="panel-recent" role="tabpanel">
-            <div class="date">December 2026</div>
-            <a href="../../paper/2612.24933/index.html" class="paper small">
-                <img src="../../paper/2612.24933/t.webp" alt="" loading="lazy">
-                <h3>HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling</h3>
-                <div class="byline">arXiv · Xinjiang Wang et al. · 2026-12</div>
-                <div class="description">사람, 로봇, 시뮬레이션 경험 10만 시간을 한 모델로 배워 이해, 예측, 동작을 함께 하게 했다.</div>
-            </a>
-            <a href="../../paper/2612.12304/index.html" class="paper small">
-                <img src="../../paper/2612.12304/t.webp" alt="" loading="lazy">
-                <h3>Never Stop Learning: Test-Time Reinforcement Learning for Vision-Language-Action Models</h3>
-                <div class="byline">NeurIPS 2026 · Xinying Yi et al. · 2026-12</div>
-                <div class="description">로봇 모델이 시험 중에도 시뮬레이터에서 여러 동작을 해 보고 점수로 스스로 고치게 했다.</div>
-            </a>
-            <div class="date">November 2026</div>
-            <a href="../../paper/2611.37948/index.html" class="paper small">
-                <img src="../../paper/2611.37948/t.webp" alt="" loading="lazy">
-                <h3>CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation</h3>
-                <div class="byline">arXiv · Yaobo Liang et al. · 2026-11</div>
-                <div class="description">단순한 2.4B 모델도 정지 사진에서 만든 동작 연습 문제로 사전학습하면 큰 모델과 겨룬다는 것을 보였다.</div>
-            </a>
-            <a href="../../paper/2611.37509/index.html" class="paper small">
-                <img src="../../paper/2611.37509/t.webp" alt="" loading="lazy">
-                <h3>How Much Has Embodied AI Progressed? A Meta-Analysis on Robot Manipulation Benchmarks vs. VLA, WAM, and LLM Agents</h3>
-                <div class="byline">arXiv · Gang Yang et al. · 2026-11</div>
-                <div class="description">서로 다른 로봇 시험의 점수를 하나의 Elo 눈금으로 이어 발전 속도를 쟀다.</div>
-            </a>
-            <a href="../../paper/2611.24940/index.html" class="paper small">
-                <img src="../../paper/2611.24940/t.webp" alt="" loading="lazy">
-                <h3>Z-sight: Unifying Vision-Language-Action and Latent World Modeling</h3>
-                <div class="byline">arXiv · Junjie Ye et al. · 2026-11</div>
-                <div class="description">로봇 모델이 자기 시각 표현 안에서 미래를 함께 그리며 움직이게 해 휴머노이드 작업 성공률을 높였다.</div>
-            </a>
-            <a href="../../paper/2611.18372/index.html" class="paper small">
-                <img src="../../paper/2611.18372/t.webp" alt="" loading="lazy">
-                <h3>Vision-Language-Action Models: A Life-Cycle Survey of Design, Training and Deployment</h3>
-                <div class="byline">arXiv · Suvarna Kadam et al. · 2026-11</div>
-                <div class="description">VLA 연구 89편을 설계, 학습, 배치의 일곱 가지 기준으로 정리한 조사 논문이다.</div>
-            </a>
-            <a href="../../paper/2611.08577/index.html" class="paper small">
-                <img src="../../paper/2611.08577/t.webp" alt="" loading="lazy">
-                <h3>Meituan-Robotics-0: A Vision-Language-Action Foundation Model for Desktop Manipulation</h3>
-                <div class="byline">arXiv · Meituan Robotics Team et al. · 2026-11</div>
-                <div class="description">로봇이 실패한 순간으로 되돌아가 사람이 고쳐 준 데이터를 써서 탁상 작업 정책을 개선했다.</div>
-            </a>
-            <a href="../../paper/2611.06905/index.html" class="paper small">
-                <img src="../../paper/2611.06905/t.webp" alt="" loading="lazy">
-                <h3>Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement</h3>
-                <div class="byline">arXiv · Michal Korniak et al. · 2026-11</div>
-                <div class="description">여러 과제를 함께 강화학습하면 로봇 범용 정책이 처음 보는 과제에서도 좋아짐을 보였다.</div>
-            </a>
-            <a href="../../paper/2611.04166/index.html" class="paper small">
-                <img src="../../paper/2611.04166/t.webp" alt="" loading="lazy">
-                <h3>Say the Same, Act Differently: Diagnosing and Steering Text-Action Divergence in Reasoning VLAs</h3>
-                <div class="byline">NeurIPS 2026 · Zihao Feng et al. · 2026-11</div>
-                <div class="description">추론형 VLA에서 설명 문장은 그대로 두고 행동만 바꾸는 영상 공격이 가능함을 보였다.</div>
-            </a>
-            <a href="../../paper/2611.03815/index.html" class="paper small">
-                <img src="../../paper/2611.03815/t.webp" alt="" loading="lazy">
-                <h3>AIRoA-0: Long-Horizon, Precise, Cross-Embodiment Manipulation from Handheld Data</h3>
-                <div class="byline">arXiv · Yueh-Hua Wu et al. · 2026-11</div>
-                <div class="description">로봇 없이 손에 드는 그리퍼로 모은 16,151시간 시연만으로 양팔 조작 시스템을 학습했다.</div>
-            </a>
-            <div class="date">October 2026</div>
-            <a href="../../paper/2610.20750/index.html" class="paper small">
-                <img src="../../paper/2610.20750/t.webp" alt="" loading="lazy">
-                <h3>Causal Analysis of Robot Foundation Models Enables Efficiency Gains</h3>
-                <div class="byline">arXiv · Aiden Swann et al. · 2026-10</div>
-                <div class="description">VLA에서 행동 생성을 좌우하는 좁은 층 구간을 찾아 계산량을 33% 줄였다.</div>
-            </a>
-            <a href="../../paper/2610.10846/index.html" class="paper small">
-                <img src="../../paper/2610.10846/t.webp" alt="" loading="lazy">
-                <h3>Cross-Embodiment Robot Foundation World Models with Latent Actions</h3>
-                <div class="byline">ICML 2026 · Huang Huang et al. · 2026-10</div>
-                <div class="description">여러 로봇이 공유하는 잠재 행동 공간에서 학습한 세계 모델이 새 로봇에 더 잘 적응함을 보였다.</div>
-            </a>
-            <div class="date">September 2026</div>
-            <a href="../../paper/2609.18259/index.html" class="paper small">
-                <img src="../../paper/2609.18259/t.webp" alt="" loading="lazy">
-                <h3>M2Tok: Multi-head Multi-codebook Discrete Action Tokenization for Vision-Language-Action Models</h3>
-                <div class="byline">ECCV 2026 · Chunpu Xu et al. · 2026-09</div>
-                <div class="description">여러 헤드와 코드북으로 행동을 토큰화해 재구성 오차를 줄인 M2Tok을 제안했다.</div>
-            </a>
-            <a href="../../paper/2609.13053/index.html" class="paper small">
-                <img src="../../paper/2609.13053/t.webp" alt="" loading="lazy">
-                <h3>Dynin-Robotics: Omnimodal Unified Diffusion Vision-Language-Action Model</h3>
-                <div class="byline">NeurIPS 2026 · Hoeun Lee et al. · 2026-09</div>
-                <div class="description">하나의 마스크 확산 모델로 행동, 미래 장면, 목표 상태를 함께 예측하는 VLA를 만들었다.</div>
-            </a>
-        </div>
-        <div class="panel" id="panel-labs" role="tabpanel">
-            <div class="date">국내</div>
-            <div class="entry lab">
-                <h3><a href="https://alinlab.kaist.ac.kr/">AGI-LAB (Algorithmic General Intelligence Laboratory, 구 ALIN Lab)</a></h3>
-                <div class="meta">KAIST 김재철AI대학원 · Jinwoo Shin</div>
-                <p>VLA의 이력 활용, 테스트 시점 샘플링, 촉각 결합을 연구</p>
-                <details><summary>대표 논문 5편</summary><ul><li><a href="../../paper/2510.00695/index.html">HAMLET: Switch your Vision-Language-Action Model into a History-Aware Policy</a> <span>ICLR 2026 · 2025-10</span></li><li><a href="../../paper/2510.05681/index.html">Verifier-free Test-Time Sampling for Vision-Language-Action Models</a> <span>ICLR 2026 · 2025-10</span></li><li><a href="../../paper/2510.27607/index.html">Dual-Stream Diffusion for World-Model Augmented Vision-Language-Action Model</a> <span>ICML 2026 · 2025-10</span></li><li><a href="../../paper/2604.23272/index.html">Modular Sensory Stream for Integrating Physical Feedback in Vision-Language-Action Models</a> <span>CoRL 2026 · 2026-04</span></li><li><a href="../../paper/2611.04391/index.html">Human-to-Robot Transfer via Bridging Representation and Action Space in VLAs</a> <span>ICLR 2027 · 2026-11</span></li></ul></details>
-            </div>
-            <div class="entry lab">
-                <h3><a href="https://bi.snu.ac.kr/">SNU Biointelligence Lab</a></h3>
-                <div class="meta">서울대학교 · Byoung-Tak Zhang</div>
-                <p>자연어 지도로 배우는 VLA와 실패 복구를 연구</p>
-                <details><summary>대표 논문 4편</summary><ul><li><a href="../../paper/2411.00508/index.html">CLIP-RT: Learning Language-Conditioned Robotic Policies from Natural Language Supervision</a> <span>RSS 2025 · 2024-11</span></li><li><a href="../../paper/2606.09258/index.html">Back to the Familiar Future: Failure Recovery for VLA Policies via Pre-Imagined Milestone Selection</a> <span>CoRL 2026 · 2026-06</span></li><li><a href="../../paper/2609.37165/index.html">Disentangling Spurious Correlations in Vision-Language-Action Models via Predicting Domain-Invariant Latent Lookahead</a> <span>CoRL 2026 · 2026-09</span></li><li><a href="../../paper/2609.25558/index.html">HABILIS Brain 0: Geometry-Change Supervision for Vision-Language-Action and Residual Flow Recovery</a> <span>arXiv · 2026-09</span></li></ul></details>
-            </div>
-            <div class="entry lab">
-                <h3><a href="https://mpr.snu.ac.kr/">Machine Perception &amp; Reasoning Lab (SNUMPR)</a></h3>
-                <div class="meta">서울대학교 · Jonghyun Choi</div>
-                <p>VLA의 테스트 시점 적응과 불확실성 활용을 연구</p>
-                <details><summary>대표 논문 4편</summary><ul><li><a href="../../paper/2602.04208/index.html">SCALE: Self-uncertainty Conditioned Adaptive Looking and Execution for Vision-Language-Action Models</a> <span>ICML 2026 · 2026-02</span></li><li><a href="../../paper/2607.00666/index.html">Domain Arithmetic: One-Shot VLA Adaptation under Environmental Shifts</a> <span>ECCV 2026 · 2026-07</span></li><li><a href="../../paper/2612.14355/index.html">Bind-and-Reconstruct Post-Training for VLA In-Context Learning</a> <span>arXiv · 2026-12</span></li><li><a href="../../paper/2612.16143/index.html">Visual State-Attention Stagnation for Detecting and Escaping VLA Failures</a> <span>arXiv · 2026-12</span></li></ul></details>
-            </div>
-            <div class="entry lab">
-                <h3><a href="https://srl.snu.ac.kr/">Scalable Robot Learning Lab</a></h3>
-                <div class="meta">서울대학교 · Youngwoon Lee</div>
-                <p>양팔 조작 VLA와 시뮬레이션 기반 VLA 학습을 연구</p>
-                <details><summary>대표 논문 3편</summary><ul><li><a href="../../paper/2511.05275/index.html">TwinVLA: Data-Efficient Bimanual Manipulation with Twin Single-Arm Vision-Language-Action Models</a> <span>ICLR 2026 · 2025-11</span></li><li><a href="../../paper/2505.08787/index.html">UniSkill: Imitating Human Videos via Cross-Embodiment Skill Representations</a> <span>CoRL 2025 · 2025-05</span></li><li><a href="../../paper/2610.11248/index.html">SimVLA: Zero-Shot Sim-to-Real VLA Learning for Mobile Manipulation</a> <span>ICLR 2027 · 2026-10</span></li></ul></details>
-            </div>
-            <div class="entry lab">
-                <h3><a href="https://davian-robotics.github.io/">DAVIAN Robotics (DAVIAN Lab)</a></h3>
-                <div class="meta">KAIST 김재철AI대학원 · Jaegul Choo</div>
-                <p>VLA의 동작 일관성과 3차원 정보 활용을 연구</p>
-                <details><summary>대표 논문 4편</summary><ul><li><a href="../../paper/2510.22201/index.html">ACG: Action Coherence Guidance for Flow-based Vision-Language-Action models</a> <span>ICRA 2026 · 2025-10</span></li><li><a href="../../paper/2606.31329/index.html">3D HAMSTER: Bridging Planning and Control in Hierarchical Vision Language Action Models through 3D Trajectory Guidance</a> <span>IROS 2026 · 2026-06</span></li><li><a href="../../paper/2607.11498/index.html">See like a Robot: Robot-Centric Pointmaps for VLA Models</a> <span>arXiv · 2026-07</span></li><li><a href="../../paper/2610.21211/index.html">An Agentic Framework for Proactive Robots with Procedural Assistance Memory</a> <span>CoRL 2026 · 2026-10</span></li></ul></details>
-            </div>
-            <div class="date">해외</div>
-            <div class="entry lab">
-                <h3><a href="https://github.com/Physical-Intelligence">Physical Intelligence</a></h3>
-                <div class="meta">Physical Intelligence, 미국 · Karol Hausman, Sergey Levine, Chelsea Finn</div>
-                <p>범용 로봇 정책 π 시리즈를 개발</p>
-                <details><summary>대표 논문 5편</summary><ul><li><a href="../../paper/2410.24164/index.html">π0: A Vision-Language-Action Flow Model for General Robot Control</a> <span>RSS 2025 · 2024-10</span></li><li><a href="../../paper/2501.09747/index.html">FAST: Efficient Action Tokenization for Vision-Language-Action Models</a> <span>RSS 2025 · 2025-01</span></li><li><a href="../../paper/2504.16054/index.html">π0.5: a Vision-Language-Action Model with Open-World Generalization</a> <span>CoRL 2025 · 2025-04</span></li><li><a href="../../paper/2511.14759/index.html">π*0.6: a VLA That Learns From Experience</a> <span>RSS 2026 · 2025-11</span></li><li><a href="../../paper/2604.15483/index.html">π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities</a> <span>arXiv · 2026-04</span></li></ul></details>
-            </div>
-            <div class="entry lab">
-                <h3><a href="https://deepmind.google/models/gemini-robotics/">Google DeepMind Robotics (Gemini Robotics Team)</a></h3>
-                <div class="meta">Google DeepMind, 미국·영국 · Carolina Parada</div>
-                <p>웹 지식을 로봇 동작으로 옮기는 VLA를 개발</p>
-                <details><summary>대표 논문 5편</summary><ul><li><a href="../../paper/2307.15818/index.html">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control</a> <span>CoRL 2023 · 2023-07</span></li><li><a href="../../paper/2310.08864/index.html">Open X-Embodiment: Robotic Learning Datasets and RT-X Models</a> <span>arXiv · 2023-10</span></li><li><a href="../../paper/2403.01823/index.html">RT-H: Action Hierarchies Using Language</a> <span>RSS 2024 · 2024-03</span></li><li><a href="../../paper/2510.03342/index.html">Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer</a> <span>arXiv · 2025-10</span></li><li><a href="../../paper/2512.10675/index.html">Evaluating Gemini Robotics Policies in a Veo World Simulator</a> <span>arXiv · 2025-12</span></li></ul></details>
-            </div>
-            <div class="entry lab">
-                <h3><a href="https://research.nvidia.com/labs/gear/">NVIDIA GEAR (Generalist Embodied Agent Research)</a></h3>
-                <div class="meta">NVIDIA, 미국 · Jim Fan, Yuke Zhu</div>
-                <p>휴머노이드용 공개 VLA와 월드 액션 모델을 개발</p>
-                <details><summary>대표 논문 5편</summary><ul><li><a href="../../paper/2503.14734/index.html">GR00T N1: An Open Foundation Model for Generalist Humanoid Robots</a> <span>arXiv · 2025-03</span></li><li><a href="../../paper/2505.15659/index.html">FLARE: Robot Learning with Implicit World Modeling</a> <span>CoRL 2025 · 2025-05</span></li><li><a href="../../paper/2511.00091/index.html">Self-Improving Vision-Language-Action Models with Data Generation via Residual RL</a> <span>ICLR 2026 · 2025-10</span></li><li><a href="../../paper/2602.15922/index.html">World Action Models are Zero-shot Policies</a> <span>CoRL 2026 · 2026-02</span></li><li><a href="../../paper/2610.19495/index.html">Robota-Embed: Unified VLA Embeddings for Robot In-Context Learning and Evolution</a> <span>arXiv · 2026-10</span></li></ul></details>
-            </div>
-            <div class="entry lab">
-                <h3><a href="https://irislab.stanford.edu/">IRIS Lab (Intelligence through Robotic Interaction at Scale)</a></h3>
-                <div class="meta">Stanford University, 미국 · Chelsea Finn</div>
-                <p>공개 VLA와 미세조정, 강화학습, 장기 기억을 연구</p>
-                <details><summary>대표 논문 4편</summary><ul><li><a href="../../paper/2406.09246/index.html">OpenVLA: An Open-Source Vision-Language-Action Model</a> <span>CoRL 2024 · 2024-06</span></li><li><a href="../../paper/2502.19645/index.html">Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success</a> <span>RSS 2025 · 2025-02</span></li><li><a href="../../paper/2602.12063/index.html">VLAW: Iterative Co-Improvement of Vision-Language-Action Policy and World Model</a> <span>ICML 2026 · 2026-02</span></li><li><a href="../../paper/2612.03534/index.html">LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning</a> <span>arXiv · 2026-12</span></li></ul></details>
-            </div>
-            <div class="entry lab">
-                <h3><a href="https://cs.pku.edu.cn/info/1236/2067.htm">HMI Lab (Human Machine Intelligence Lab)</a></h3>
-                <div class="meta">Peking University, 중국 · Shanghang Zhang</div>
-                <p>확산과 자기회귀를 합친 VLA와 잠재 추론을 연구</p>
-                <details><summary>대표 논문 5편</summary><ul><li><a href="../../paper/2503.10631/index.html">HybridVLA: Collaborative Diffusion and Autoregression in a Unified Vision-Language-Action Model</a> <span>ICLR 2026 · 2025-03</span></li><li><a href="../../paper/2602.01166/index.html">Latent Reasoning VLA: Latent Thinking and Prediction for Vision-Language-Action Models</a> <span>ICML 2026 · 2026-02</span></li><li><a href="../../paper/2601.05248/index.html">LaST0: Latent Spatio-Temporal Chain-of-Thought for Robotic Vision-Language-Action Model</a> <span>ICML 2026 · 2026-01</span></li><li><a href="../../paper/2511.17366/index.html">METIS: Multi-Source Egocentric Training for Integrated Dexterous Vision-Language-Action Model</a> <span>NeurIPS 2026 · 2025-11</span></li><li><a href="../../paper/2610.00575/index.html">Token-World: World Modeling in Vision-Language Model Token Space for Robot Manipulation</a> <span>arXiv · 2026-09</span></li></ul></details>
-            </div>
-        </div>
-        <div class="panel" id="panel-conf" role="tabpanel" data-src="../../data/list/vla.json" data-up="../../">
-            <div class="filters">
-                <input class="q" type="search" placeholder="제목, 저자, 요약" aria-label="제목, 저자, 요약로 찾기">
-                <select class="venue" aria-label="학회"><option value="">모든 학회</option></select>
-                <select class="year" aria-label="연도"><option value="">모든 연도</option></select>
-            </div>
-            <p class="count" aria-live="polite">목록을 불러오는 중입니다.</p>
-            <div class="list"></div>
-            <button type="button" class="more" hidden>더 보기</button>
         </div>
     </div>
-
-    <div class="footer">
-        <div class="info">
-            <h2>About</h2>
-            <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다.</p>
-            <ul>
-                <li><b>필수 논문:</b> 2023년 이후 논문 가운데 개념의 출발점이거나 널리 쓰이는 것을 골랐다.</li>
-                <li><b>최신 논문:</b> 2026년 9월부터 12월 사이에 나온 논문이다. 아직 검증이 덜 된 결과가 섞여 있다.</li>
-                <li><b>학회별:</b> 제목의 핵심어로 분류한 목록이라 빠지거나 잘못 들어간 논문이 있을 수 있다. 원문 PDF를 구한 논문만 실었다.</li>
-                <li><b>논문 글:</b> 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 AI의 도움을 받아 정리했다. 그림은 원문 PDF에서 잘라 냈다.</li>
-                <li><b>학회 표기:</b> 학회 목록이나 저자 표기로 확인한 것만 적고, 나머지는 arXiv로 두었다.</li>
-                <li><b>형식:</b> 구성은 <a href="https://transformer-circuits.pub/">Transformer Circuits Thread</a>를 참고했다.</li>
-            </ul>
+    <div class="panel" id="panel-essential" role="tabpanel" aria-labelledby="tab-essential">
+        <h2 class="gh">2023</h2>
+        <div class="grid wide">
+            <a href="../../paper/2303.04137/index.html" class="card pp f"><div><h3>Diffusion Policy: Visuomotor Policy Learning via Action Diffusion</h3><div class="muted">RSS 2023 · Cheng Chi et al. · 2023-03</div><p>로봇의 동작을 잡음에서 조금씩 다듬어 만들어 기존 모방학습을 앞섰다.</p></div><img src="../../paper/2303.04137/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2304.13705/index.html" class="card pp f"><div><h3>Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware</h3><div class="muted">RSS 2023 · Tony Z. Zhao et al. · 2023-04</div><p>동작을 묶음으로 예측해, 값싼 두 팔 로봇이 10분 시범으로 정밀한 일을 배웠다.</p></div><img src="../../paper/2304.13705/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2306.03310/index.html" class="card pp f"><div><h3>LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning</h3><div class="muted">NeurIPS 2023 · Bo Liu et al. · 2023-06</div><p>로봇이 새 일을 배우며 옛 일을 잊는지 재는 130개 작업 시험대를 만들었다.</p></div><img src="../../paper/2306.03310/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2307.15818/index.html" class="card pp f"><div><h3>RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control</h3><div class="muted">CoRL 2023 · Anthony Brohan et al. · 2023-07</div><p>로봇 동작을 글자처럼 다뤄, 웹에서 배운 지식을 로봇 제어로 옮겼다.</p></div><img src="../../paper/2307.15818/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2308.12952/index.html" class="card pp f"><div><h3>BridgeData V2: A Dataset for Robot Learning at Scale</h3><div class="muted">CoRL 2023 · Homer Walke et al. · 2023-08</div><p>싼 로봇 팔로 24개 환경에서 6만 개 동작을 모아 공개했다.</p></div><img src="../../paper/2308.12952/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2310.08864/index.html" class="card pp f"><div><h3>Open X-Embodiment: Robotic Learning Datasets and RT-X Models</h3><div class="muted">arXiv · Embodiment Collaboration et al. · 2023-10</div><p>로봇 22종의 데이터를 한데 모으니 서로의 경험이 도움이 됐다.</p></div><img src="../../paper/2310.08864/t.webp" alt="" loading="lazy"></a>
+        </div>
+        <h2 class="gh">2024</h2>
+        <div class="grid wide">
+            <a href="../../paper/2403.03954/index.html" class="card pp f"><div><h3>3D Diffusion Policy: Generalizable Visuomotor Policy Learning via Simple 3D Representations</h3><div class="muted">RSS 2024 · Yanjie Ze et al. · 2024-03</div><p>카메라 사진 대신 3D 점 구름을 써서 시범 10개로도 로봇이 일을 배우게 했다.</p></div><img src="../../paper/2403.03954/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2403.12945/index.html" class="card pp f"><div><h3>DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset</h3><div class="muted">RSS 2024 · Alexander Khazatsky et al. · 2024-03</div><p>연구실 밖 564개 장면에서 7만 6천 개의 로봇 시범을 모았다.</p></div><img src="../../paper/2403.12945/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2405.05941/index.html" class="card pp f"><div><h3>Evaluating Real-World Robot Manipulation Policies in Simulation</h3><div class="muted">CoRL 2024 · Xuanlin Li et al. · 2024-05</div><p>실제 로봇의 실력 순위를 시뮬레이션으로 미리 알아낼 수 있음을 보였다.</p></div><img src="../../paper/2405.05941/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2405.12213/index.html" class="card pp f"><div><h3>Octo: An Open-Source Generalist Robot Policy</h3><div class="muted">RSS 2024 · Octo Model Team et al. · 2024-05</div><p>여러 로봇의 기록 80만 개로 배워, 새 로봇에 쉽게 맞춰 쓰는 공개 모델을 만들었다.</p></div><img src="../../paper/2405.12213/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2406.09246/index.html" class="card pp f"><div><h3>OpenVLA: An Open-Source Vision-Language-Action Model</h3><div class="muted">CoRL 2024 · Moo Jin Kim et al. · 2024-06</div><p>누구나 쓸 수 있는 7B 로봇 모델이 55B 비공개 모델을 앞섰다.</p></div><img src="../../paper/2406.09246/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2407.08693/index.html" class="card pp f"><div><h3>Robotic Control via Embodied Chain-of-Thought Reasoning</h3><div class="muted">CoRL 2024 · Michał Zawalski et al. · 2024-07</div><p>로봇이 움직이기 전에 계획과 물체 위치를 글로 먼저 적게 했다.</p></div><img src="../../paper/2407.08693/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2410.07864/index.html" class="card pp f"><div><h3>RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation</h3><div class="muted">ICLR 2025 · Songming Liu et al. · 2024-10</div><p>두 팔 로봇용 diffusion 모델을 12억 파라미터까지 키워 적은 시범으로 새 일을 배우게 했다.</p></div><img src="../../paper/2410.07864/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2410.11758/index.html" class="card pp f"><div><h3>Latent Action Pretraining from Videos</h3><div class="muted">ICLR 2025 · Seonghyeon Ye et al. · 2024-10</div><p>동작 기록이 없는 영상만 보고 로봇 모델을 사전학습하는 길을 열었다.</p></div><img src="../../paper/2410.11758/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2410.24164/index.html" class="card pp f"><div><h3>π0: A Vision-Language-Action Flow Model for General Robot Control</h3><div class="muted">RSS 2025 · Kevin Black et al. · 2024-10</div><p>언어와 그림을 아는 모델에 빠른 동작 전문가를 붙여 빨래 개기까지 해냈다.</p></div><img src="../../paper/2410.24164/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2411.19650/index.html" class="card pp f"><div><h3>CogACT: A Foundational Vision-Language-Action Model for Synergizing Cognition and Action in Robotic Manipulation</h3><div class="muted">arXiv · Qixiu Li et al. · 2024-11</div><p>이해는 큰 언어 모델이, 동작은 따로 둔 전문 모듈이 맡게 해 성공률을 높였다.</p></div><img src="../../paper/2411.19650/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2412.14058/index.html" class="card pp f"><div><h3>What Matters in Building Vision-Language-Action Models for Generalist Robots</h3><div class="muted">arXiv · Xinghang Li et al. · 2024-12</div><p>로봇용 VLA를 만들 때 무엇이 중요한지 600번 넘는 실험으로 정리했다.</p></div><img src="../../paper/2412.14058/t.webp" alt="" loading="lazy"></a>
+        </div>
+        <h2 class="gh">2025</h2>
+        <div class="grid wide">
+            <a href="../../paper/2501.09747/index.html" class="card pp f"><div><h3>FAST: Efficient Action Tokenization for Vision-Language-Action Models</h3><div class="muted">RSS 2025 · Karl Pertsch et al. · 2025-01</div><p>동작을 JPEG처럼 압축해 글자로 바꾸니 로봇 모델이 빠르게 배웠다.</p></div><img src="../../paper/2501.09747/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2501.15830/index.html" class="card pp f"><div><h3>SpatialVLA: Exploring Spatial Representations for Visual-Language-Action Model</h3><div class="muted">RSS 2025 · Delin Qu et al. · 2025-01</div><p>화면에 깊이 정보를 더하고 동작을 공간 격자로 적어 3D 감각을 갖췄다.</p></div><img src="../../paper/2501.15830/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2502.19645/index.html" class="card pp f"><div><h3>Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success</h3><div class="muted">RSS 2025 · Moo Jin Kim et al. · 2025-02</div><p>동작을 한꺼번에 내도록 고쳐, OpenVLA를 26배 빠르고 더 정확하게 만들었다.</p></div><img src="../../paper/2502.19645/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2503.14734/index.html" class="card pp f"><div><h3>GR00T N1: An Open Foundation Model for Generalist Humanoid Robots</h3><div class="muted">arXiv · NVIDIA et al. · 2025-03</div><p>사람 영상과 합성 데이터까지 섞어 휴머노이드용 공개 모델을 만들었다.</p></div><img src="../../paper/2503.14734/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2504.16054/index.html" class="card pp f"><div><h3>π0.5: a Vision-Language-Action Model with Open-World Generalization</h3><div class="muted">CoRL 2025 · Physical Intelligence et al. · 2025-04</div><p>온갖 데이터를 섞어 배워, 처음 가 본 집에서도 부엌과 침실을 치웠다.</p></div><img src="../../paper/2504.16054/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2505.06111/index.html" class="card pp f"><div><h3>UniVLA: Learning to Act Anywhere with Task-centric Latent Actions</h3><div class="muted">RSS 2025 · Qingwen Bu et al. · 2025-05</div><p>동작 기록이 없는 영상에서도 할 일과 관련된 움직임만 골라 배운다.</p></div><img src="../../paper/2505.06111/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2506.21539/index.html" class="card pp f"><div><h3>WorldVLA: Towards Autoregressive Action World Model</h3><div class="muted">arXiv · Jun Cen et al. · 2025-06</div><p>한 모델이 동작도 만들고 그 동작 뒤의 장면도 예측한다.</p></div><img src="../../paper/2506.21539/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2511.14759/index.html" class="card pp f"><div><h3>π*0.6: a VLA That Learns From Experience</h3><div class="muted">arXiv · Physical Intelligence et al. · 2025-11</div><p>로봇이 직접 일하며 겪은 성공과 실패로 스스로 나아지게 했다.</p></div><img src="../../paper/2511.14759/t.webp" alt="" loading="lazy"></a>
         </div>
     </div>
-
-    <script src="../../assets/section.js?v=2"></script>
+    <div class="panel" id="panel-recent" role="tabpanel" aria-labelledby="tab-recent">
+        <h2 class="gh">2026년 12월</h2>
+        <div class="grid wide">
+            <a href="../../paper/2612.24933/index.html" class="card pp f"><div><h3>HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling</h3><div class="muted">arXiv · Xinjiang Wang et al. · 2026-12</div><p>사람, 로봇, 시뮬레이션 경험 10만 시간을 한 모델로 배워 이해, 예측, 동작을 함께 하게 했다.</p></div><img src="../../paper/2612.24933/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2612.12304/index.html" class="card pp f"><div><h3>Never Stop Learning: Test-Time Reinforcement Learning for Vision-Language-Action Models</h3><div class="muted">NeurIPS 2026 · Xinying Yi et al. · 2026-12</div><p>로봇 모델이 시험 중에도 시뮬레이터에서 여러 동작을 해 보고 점수로 스스로 고치게 했다.</p></div><img src="../../paper/2612.12304/t.webp" alt="" loading="lazy"></a>
+        </div>
+        <h2 class="gh">2026년 11월</h2>
+        <div class="grid wide">
+            <a href="../../paper/2611.37948/index.html" class="card pp f"><div><h3>CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation</h3><div class="muted">arXiv · Yaobo Liang et al. · 2026-11</div><p>단순한 2.4B 모델도 정지 사진에서 만든 동작 연습 문제로 사전학습하면 큰 모델과 겨룬다는 것을 보였다.</p></div><img src="../../paper/2611.37948/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2611.37509/index.html" class="card pp f"><div><h3>How Much Has Embodied AI Progressed? A Meta-Analysis on Robot Manipulation Benchmarks vs. VLA, WAM, and LLM Agents</h3><div class="muted">arXiv · Gang Yang et al. · 2026-11</div><p>서로 다른 로봇 시험의 점수를 하나의 Elo 눈금으로 이어 발전 속도를 쟀다.</p></div><img src="../../paper/2611.37509/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2611.24940/index.html" class="card pp f"><div><h3>Z-sight: Unifying Vision-Language-Action and Latent World Modeling</h3><div class="muted">arXiv · Junjie Ye et al. · 2026-11</div><p>로봇 모델이 자기 시각 표현 안에서 미래를 함께 그리며 움직이게 해 휴머노이드 작업 성공률을 높였다.</p></div><img src="../../paper/2611.24940/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2611.18372/index.html" class="card pp f"><div><h3>Vision-Language-Action Models: A Life-Cycle Survey of Design, Training and Deployment</h3><div class="muted">arXiv · Suvarna Kadam et al. · 2026-11</div><p>VLA 연구 89편을 설계, 학습, 배치의 일곱 가지 기준으로 정리한 조사 논문이다.</p></div><img src="../../paper/2611.18372/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2611.08577/index.html" class="card pp f"><div><h3>Meituan-Robotics-0: A Vision-Language-Action Foundation Model for Desktop Manipulation</h3><div class="muted">arXiv · Meituan Robotics Team et al. · 2026-11</div><p>로봇이 실패한 순간으로 되돌아가 사람이 고쳐 준 데이터를 써서 탁상 작업 정책을 개선했다.</p></div><img src="../../paper/2611.08577/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2611.06905/index.html" class="card pp f"><div><h3>Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement</h3><div class="muted">arXiv · Michal Korniak et al. · 2026-11</div><p>여러 과제를 함께 강화학습하면 로봇 범용 정책이 처음 보는 과제에서도 좋아짐을 보였다.</p></div><img src="../../paper/2611.06905/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2611.04166/index.html" class="card pp f"><div><h3>Say the Same, Act Differently: Diagnosing and Steering Text-Action Divergence in Reasoning VLAs</h3><div class="muted">NeurIPS 2026 · Zihao Feng et al. · 2026-11</div><p>추론형 VLA에서 설명 문장은 그대로 두고 행동만 바꾸는 영상 공격이 가능함을 보였다.</p></div><img src="../../paper/2611.04166/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2611.03815/index.html" class="card pp f"><div><h3>AIRoA-0: Long-Horizon, Precise, Cross-Embodiment Manipulation from Handheld Data</h3><div class="muted">arXiv · Yueh-Hua Wu et al. · 2026-11</div><p>로봇 없이 손에 드는 그리퍼로 모은 16,151시간 시연만으로 양팔 조작 시스템을 학습했다.</p></div><img src="../../paper/2611.03815/t.webp" alt="" loading="lazy"></a>
+        </div>
+        <h2 class="gh">2026년 10월</h2>
+        <div class="grid wide">
+            <a href="../../paper/2610.20750/index.html" class="card pp f"><div><h3>Causal Analysis of Robot Foundation Models Enables Efficiency Gains</h3><div class="muted">arXiv · Aiden Swann et al. · 2026-10</div><p>VLA에서 행동 생성을 좌우하는 좁은 층 구간을 찾아 계산량을 33% 줄였다.</p></div><img src="../../paper/2610.20750/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2610.10846/index.html" class="card pp f"><div><h3>Cross-Embodiment Robot Foundation World Models with Latent Actions</h3><div class="muted">ICML 2026 · Huang Huang et al. · 2026-10</div><p>여러 로봇이 공유하는 잠재 행동 공간에서 학습한 세계 모델이 새 로봇에 더 잘 적응함을 보였다.</p></div><img src="../../paper/2610.10846/t.webp" alt="" loading="lazy"></a>
+        </div>
+        <h2 class="gh">2026년 9월</h2>
+        <div class="grid wide">
+            <a href="../../paper/2609.18259/index.html" class="card pp f"><div><h3>M2Tok: Multi-head Multi-codebook Discrete Action Tokenization for Vision-Language-Action Models</h3><div class="muted">ECCV 2026 · Chunpu Xu et al. · 2026-09</div><p>여러 헤드와 코드북으로 행동을 토큰화해 재구성 오차를 줄인 M2Tok을 제안했다.</p></div><img src="../../paper/2609.18259/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2609.13053/index.html" class="card pp f"><div><h3>Dynin-Robotics: Omnimodal Unified Diffusion Vision-Language-Action Model</h3><div class="muted">NeurIPS 2026 · Hoeun Lee et al. · 2026-09</div><p>하나의 마스크 확산 모델로 행동, 미래 장면, 목표 상태를 함께 예측하는 VLA를 만들었다.</p></div><img src="../../paper/2609.13053/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </div>
+    <div class="panel" id="panel-labs" role="tabpanel" aria-labelledby="tab-labs">
+        <h2 class="gh">국내</h2>
+        <div class="grid wide">
+            <a class="card lab" href="../../lab/agi-lab/index.html" data-r="국내" data-s="looped-transformer vla local-llm-vla"><h3>Algorithmic General Intelligence Laboratory (AGI-LAB)</h3><div class="muted">KAIST · Jinwoo Shin</div><p>로봇의 VLA(보고 듣고 움직이는 모델)와 멀티모달 모델이 과거, 촉각, 시각 정보를 잃지 않고 빠르게 판단하게 만드는 연구실이다.</p><dl class="flow"><dt>뿌리</dt><dd>Object-Aware Regularization for Addressing Causal Confusion in Imitation Learning (2021)</dd><dt>지금</dt><dd>기억하고 느끼는 VLA, 로봇의 속도와 정밀도, 잠재 공간 추론, 긴 영상 생성</dd><dt class="y">2027</dt><dd>접촉까지 예측하는 3D 월드 액션 모델</dd></dl></a>
+            <a class="card lab" href="../../lab/snu-bi/index.html" data-r="국내" data-s="vla local-llm-vla"><h3>SNU Biointelligence Lab</h3><div class="muted">서울대학교 · Byoung-Tak Zhang</div><p>사람 말과 경험으로 배우고, 실패해도 스스로 돌아와 오래 일하는 로봇 모델을 만드는 연구실이다.</p><dl class="flow"><dt>뿌리</dt><dd>Overcoming Catastrophic Forgetting by Incremental Moment Matching (2017)</dd><dt>지금</dt><dd>말로 가르치는 로봇, 실패 복구와 겉모습에 덜 흔들리기, 기기 안에서 오래 도는 VLA, 평생 학습</dd><dt class="y">2027</dt><dd>일하면서 고치는 Habilis</dd></dl></a>
+            <a class="card lab" href="../../lab/snumpr/index.html" data-r="국내" data-s="vla"><h3>Machine Perception &amp; Reasoning Lab (SNUMPR)</h3><div class="muted">서울대학교 · Jonghyun Choi</div><p>이미 학습된 로봇 모델이 낯선 환경과 새 일을 만났을 때, 다시 크게 학습하지 않고 적응하게 하는 연구실이다.</p><dl class="flow"><dt>뿌리</dt><dd>Factorizing Perception and Policy for Interactive Instruction Following (2021)</dd><dt>지금</dt><dd>실행 중에 스스로 조절하는 VLA, 시범 몇 개로 적응하기, 집안일 지시를 따르는 에이전트, 계속 배우기</dd><dt class="y">2027</dt><dd>다른 과제의 시범에서 배우는 로봇</dd></dl></a>
+            <a class="card lab" href="../../lab/srl-snu/index.html" data-r="국내" data-s="vla"><h3>Scalable Robot Learning Lab</h3><div class="muted">서울대학교 · Youngwoon Lee</div><p>사람 영상, 한 팔 로봇 자료, 시뮬레이션처럼 구하기 쉬운 자료로 어려운 로봇 조작을 가르치는 연구실이다.</p><dl class="flow"><dt>뿌리</dt><dd>Accelerating Reinforcement Learning with Learned Skill Priors (2020)</dd><dt>지금</dt><dd>적은 자료로 두 팔 쓰기, 시뮬레이션만으로 배우기, 사람 영상에서 기술 옮기기, 함께 만드는 자료와 평가</dd><dt class="y">2027</dt><dd>코드를 쓰는 LLM으로 시뮬레이션 자료 늘리기</dd></dl></a>
+            <a class="card lab" href="../../lab/davian/index.html" data-r="국내" data-s="transformer-circuits vla"><h3>DAVIAN Lab</h3><div class="muted">KAIST · Jaegul Choo</div><p>비전 모델이 배운 개념을 SAE로 풀어 보고, 로봇 모델에는 3차원 정보와 매끄러운 동작을 더하는 연구실이다.</p><dl class="flow"><dt>뿌리</dt><dd>RetainVis: Visual Analytics with Interpretable and Interactive Recurrent Neural Networks on Electronic Medical Records (2018)</dd><dt>지금</dt><dd>비전 모델의 개념 찾기, SAE를 믿을 수 있게 만들기, 로봇 VLA의 3차원 정보와 동작, 먼저 돕는 로봇</dd><dt class="y">2027</dt><dd>더 큰 모델에서도 같은 개념이 나오는지</dd></dl></a>
+        </div>
+        <h2 class="gh">해외</h2>
+        <div class="grid wide">
+            <a class="card lab" href="../../lab/physical-intelligence/index.html" data-r="해외" data-s="vla"><h3>Physical Intelligence</h3><div class="muted">Physical Intelligence, 미국 · Karol Hausman, Sergey Levine, Chelsea Finn</div><p>어떤 로봇에서도 여러 일을 해내는 범용 로봇 모델 π 시리즈를 만드는 회사다.</p><dl class="flow"><dt>뿌리</dt><dd>MT-Opt: Continuous Multi-Task Robotic Reinforcement Learning at Scale (2021)</dd><dt>지금</dt><dd>범용 로봇 모델 π 시리즈, 동작을 배우고 내는 방식, 경험으로 나아지기, 사람 영상에서 배우기</dd><dt class="y">2027</dt><dd>배치된 로봇에서 계속 배우는 π1</dd></dl></a>
+            <a class="card lab" href="../../lab/gemini-robotics/index.html" data-r="해외" data-s="vla frontier-llm-vla"><h3>Google DeepMind Robotics (Gemini Robotics Team)</h3><div class="muted">Google DeepMind, 미국·영국 · Carolina Parada</div><p>Gemini 같은 큰 모델의 지식과 추론을 실제 로봇의 움직임으로 옮기는 Google DeepMind의 로봇 연구팀이다.</p><dl class="flow"><dt>뿌리</dt><dd>Do As I Can, Not As I Say: Grounding Language in Robotic Affordances (2022)</dd><dt>지금</dt><dd>큰 모델을 로봇 동작으로, 생각하고 나서 움직이기, 여러 로봇의 자료 모으기, 가상 세계에서 평가하기</dd><dt class="y">2027</dt><dd>사람 영상으로 배우는 전신 조작</dd></dl></a>
+            <a class="card lab" href="../../lab/nvidia-gear/index.html" data-r="해외" data-s="vla frontier-llm-vla"><h3>NVIDIA GEAR (Generalist Embodied Agent Research)</h3><div class="muted">NVIDIA, 미국 · Jim Fan, Yuke Zhu</div><p>휴머노이드가 쓸 공개 로봇 모델과, 미래 장면을 함께 예측하는 월드 모델, 스스로 코드를 고치는 로봇 에이전트를 만드는 연구팀이다.</p><dl class="flow"><dt>뿌리</dt><dd>MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge (2022)</dd><dt>지금</dt><dd>휴머노이드용 공개 모델, 월드 액션 모델, 코드를 쓰는 로봇 에이전트, 경험을 다시 쓰기</dd><dt class="y">2027</dt><dd>GR00T 2의 정밀도 높이기</dd></dl></a>
+            <a class="card lab" href="../../lab/iris-lab/index.html" data-r="해외" data-s="vla"><h3>IRIS Lab (Intelligence through Robotic Interaction at Scale)</h3><div class="muted">Stanford University, 미국 · Chelsea Finn</div><p>로봇이 많은 경험에서 두루 통하는 능력을 배우고, 새 상황에 빨리 적응하며 스스로 나아지게 하는 스탠퍼드 연구실이다.</p><dl class="flow"><dt>뿌리</dt><dd>Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks (2017)</dd><dt>지금</dt><dd>공개 로봇 모델과 빠른 미세조정, 상상 속에서 연습하기, 긴 기억, 언어 모델의 선호 학습과 확신도</dd><dt class="y">2027</dt><dd>집 안을 돌아다니는 로봇의 긴 기억</dd></dl></a>
+            <a class="card lab" href="../../lab/hmi-pku/index.html" data-r="해외" data-s="vla local-llm-vla"><h3>HMI Lab (Human Machine Intelligence Lab)</h3><div class="muted">Peking University, 중국 · Shanghang Zhang</div><p>이미지와 말을 받아 로봇 동작을 내는 VLA 모델을, 추론 능력은 살리면서 실제 로봇에서 쓸 만큼 빠르게 만드는 곳이다.</p><dl class="flow"><dt>뿌리</dt><dd>Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting (2021)</dd><dt>지금</dt><dd>생각과 동작을 한 모델에, 잠재 추론, 가벼운 VLA, 공간 이해와 새 데이터</dd><dt class="y">2027</dt><dd>손가락 로봇과 휴머노이드의 잠재 추론</dd></dl></a>
+        </div>
+    </div>
+    <div class="panel" id="panel-conf" role="tabpanel" aria-labelledby="tab-conf" data-src="../../data/list/vla.json" data-up="../../">
+        <div class="bar">
+            <input class="q" type="search" placeholder="제목, 저자, 요약" aria-label="제목, 저자, 요약으로 찾기">
+            <select class="venue" aria-label="학회"><option value="">모든 학회</option></select>
+            <select class="year" aria-label="연도"><option value="">모든 연도</option></select>
+            <span class="count muted" aria-live="polite">목록을 불러오는 중입니다.</span>
+        </div>
+        <div class="list grid wide"></div>
+        <button type="button" class="more btn s" style="margin-top:18px" hidden>더 보기</button>
+    </div>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+<script src="../../assets/map.js?v=3"></script>
+<script src="../../assets/section.js?v=3"></script>
 </body>
 </html>

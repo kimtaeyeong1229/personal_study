@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoBA: Mixture of Block Attention for Long-Context LLMs | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="MoE처럼 필요한 블록만 골라 보는 attention으로 긴 문맥을 다룬다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/pre-training/index.html">Pre-training</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>MoBA: Mixture of Block Attention for Long-Context LLMs</h1>
+    <p class="one">MoE처럼 필요한 블록만 골라 보는 attention으로 긴 문맥을 다룬다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Enzhe Lu,</span> <span class="author">...,</span> <span class="author">Jianlin Su,</span> <span class="author">...,</span> <span class="author">Zhilin Yang 등</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>February 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2502.13189;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>attention의 계산량은 문맥 길이의 제곱으로 늘어난다. 볼 곳을 미리 정하는 방식은 과제에 매이고, 선형 근사 방식은 복잡한 추론에서 성능이 충분히 확인되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MoBA는 어디를 볼지 사람이 정하지 않고 모델이 스스로 고르게 한다. 여러 전문가 가운데 필요한 것만 쓰는 Mixture of Experts의 원리를 attention에 옮겨, 문맥을 나눈 블록 가운데 일부에만 주목한다. 전체를 보는 full attention과 일부만 보는 sparse attention 사이를 매끄럽게 오갈 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="466" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>긴 문맥 과제에서 성능이 좋았고 Kimi의 긴 문맥 요청을 처리하는 데 이미 쓰이고 있다고 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2408.14158/index.html">Fire-Flyer AI-HPC: A Cost-Effective Software-Hardware Co-Design for Deep Learning</a><br>PCIe GPU 1만 개로 DGX급 학습 성능을 절반 비용에 얻은 클러스터</li>
+<li><a href="../1901.02860/index.html">Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context</a><br>앞 구간의 정보를 이어받아 고정 길이를 넘는 문맥을 배우는 Transformer</li>
+<li><a href="../2509.03972/index.html">Expanding Foundational Language Capabilities in Open-Source LLMs through a Korean Case Study</a><br>Llama 3를 102B로 키워 영어 실력을 지키며 한국어를 강화했다</li>
+<li><a href="../2109.04650/index.html">What Changes Can Large-scale Language Models Bring? Intensive Study on HyperCLOVA: Billions-scale Korean Generative Pretrained Transformers</a><br>한국어 중심 말뭉치로 GPT-3급 820억 모델 HyperCLOVA를 만들어 in-context 학습을 살폈다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

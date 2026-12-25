@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>See What You Are Told: Visual Attention Sink in Large Multimodal Models | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="쓸모없는 시각 토큰에 쏠린 attention을 이미지의 다른 곳으로 돌렸다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../transformer-circuits/index.html">Transformer Circuits</a></b><a href="../../transformer-circuits/index.html" aria-current="true">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>See What You Are Told: Visual Attention Sink in Large Multimodal Models</h1>
+    <p class="one">쓸모없는 시각 토큰에 쏠린 attention을 이미지의 다른 곳으로 돌렸다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Seil Kang,</span> <span class="author">Jinyeong Kim,</span> <span class="author">Junhyeok Kim,</span> <span class="author">Seong Jae Hwang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2025</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2503.03321;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>시각 언어 모델은 글과 관련된 이미지 부분에 주목해야 한다. 그런데 글과 상관없는 특정 시각 토큰에 늘 높은 attention을 주는 경향이 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>원인을 보니 hidden state의 특정 차원이 지나치게 크게 활성화되어 있었고, 언어 모델의 attention sink와 닮았다. 이 토큰들은 없애도 성능이 변하지 않았다. 그래서 VAR은 이미지에 집중하는 head를 골라, 이 토큰들에 가던 attention을 남는 예산처럼 이미지의 다른 부분에 나눠 준다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="604" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>추가 학습이나 추론 단계 없이 여러 모델에 바로 쓸 수 있었다. 일반 시각 언어 과제, 환각 과제, 시각 중심 과제에서 성능이 좋아졌다고 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2106.02997/index.html">Causal Abstractions of Neural Networks</a><br>신경망 내부가 해석 가능한 인과 모델과 같은 구조인지 실험으로 확인했다</li>
+<li><a href="../2403.01482/index.html">EAGLE: Eigen Aggregation Learning for Object-Centric Unsupervised Semantic Segmentation</a><br>패치가 아닌 물체 단위의 표현을 배워 라벨 없이 장면을 나눴다</li>
+<li><a href="../2305.19344/index.html">infoVerse: A Universal Framework for Dataset Characterization with Multidimensional Meta-information</a><br>모델이 주는 여러 신호를 합쳐 데이터셋에서 중요한 샘플을 골라냈다</li>
+<li><a href="../2404.13081/index.html">SuRe: Summarizing Retrievals using Answer Candidates for Open-domain QA of LLMs</a><br>답 후보마다 검색 문서를 요약해 비교하고 가장 그럴듯한 답을 고른다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

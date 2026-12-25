@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does Circuit Analysis Interpretability Scale? Evidence from Multiple Choice Capabilities in Chinchilla | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="회로 분석이 70B 모델 Chinchilla에서도 통하는지 객관식 문제로 시험했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../transformer-circuits/index.html">Transformer Circuits</a></b><a href="../../transformer-circuits/index.html" aria-current="true">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Does Circuit Analysis Interpretability Scale? Evidence from Multiple Choice Capabilities in Chinchilla</h1>
+    <p class="one">회로 분석이 70B 모델 Chinchilla에서도 통하는지 객관식 문제로 시험했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Tom Lieberum,</span> <span class="author">Matthew Rahtz,</span> <span class="author">János Kramár,</span> <span class="author">Neel Nanda,</span> <span class="author">Geoffrey Irving,</span> <span class="author">Rohin Shah,</span> <span class="author">Vladimir Mikulik</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2307.09458;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>회로 분석은 모델 내부의 작동 방식을 밝히는 유망한 방법이다. 하지만 지금까지는 최신 수준과 거리가 먼 작은 모델에서만 이루어졌다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>70B Chinchilla가 정답 내용을 알 때 정답 기호를 어떻게 고르는지 살폈다. logit attribution, attention 패턴 시각화, activation patching을 그대로 적용해 출력에 관여하는 head와 MLP를 추렸다. 그중 정답 글자를 고르는 head가 어떤 특징을 쓰는지 더 파고들었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="684" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>기존 기법은 큰 모델에서도 잘 통해 소수의 출력 노드를 찾아 분류할 수 있었다. 이 head는 나열된 것 중 N번째 항목이라는 특징을 어느 정도 쓰고 있었지만, 기호를 무작위로 바꾸면 이 설명은 일부만 맞았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2010.13984/index.html">Interpretation of NLP models through input marginalization</a><br>토큰을 0으로 지우는 대신 가능한 토큰들로 평균 내어 해석의 왜곡을 줄였다</li>
+<li><a href="../2306.01574/index.html">Probabilistic Concept Bottleneck Models</a><br>개념 예측의 불확실성까지 함께 알려 주는 해석 가능한 분류 모델</li>
+<li><a href="../2111.09259/index.html">Acquisition of Chess Knowledge in AlphaZero</a><br>AlphaZero가 스스로 체스를 익히며 사람의 체스 개념을 갖추는지 살폈다</li>
+<li><a href="../2106.02997/index.html">Causal Abstractions of Neural Networks</a><br>신경망 내부가 해석 가능한 인과 모델과 같은 구조인지 실험으로 확인했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

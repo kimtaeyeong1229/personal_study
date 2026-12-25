@@ -3,357 +3,128 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Looped Transformer | personal_study</title>
+    <title>Looped Transformer | 모노즈쿠리(ものづくり)</title>
     <meta name="description" content="층을 새로 쌓지 않고 같은 층을 여러 번 돌려 더 깊이 생각하게 하는 구조다. 2025년 Huginn, HRM, Ouro 이후 연구가 빠르게 늘었다.">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../../assets/site.css?v=2">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
 </head>
-<body class="section">
-
-    <div class="article-header">
-        <a class="home-link" href="../../index.html">personal_study</a>
-        <nav class="tabs" aria-label="분야"><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a></nav>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <div class="pills" style="margin-bottom:26px"><a class="pill" href="../../llm/pre-training/index.html">pre-training</a><a class="pill" href="../../llm/post-training/index.html">post-training</a><a class="pill" href="../../llm/looped-transformer/index.html" aria-current="page">looped-transformer</a></div>
+    <div class="row">
+        <div class="txt"><h1>Looped Transformer</h1><p>층을 새로 쌓지 않고 같은 층을 여러 번 돌려 더 깊이 생각하게 하는 구조다. 2025년 Huginn, HRM, Ouro 이후 연구가 빠르게 늘었다.</p><p class="muted">이 분야 논문 249편이 지도에서 밝게 보인다. 점을 누르면 그 논문을 정리한 글이 열린다. <a href="../../map/index.html#s=looped-transformer">큰 지도에서 찾기</a></p></div>
+        <div class="mapw embed" data-map="looped-transformer" data-up="../../"><canvas role="img" aria-label="논문 지도에서 Looped Transformer 논문의 위치"></canvas><div class="z"><button type="button" class="zi" aria-label="확대">+</button><button type="button" class="zo" aria-label="축소">−</button></div></div>
     </div>
-
-    <nav class="tabs subtabs" aria-label="세부 분야"><a href="../../llm/pre-training/index.html">pre-training</a><a href="../../llm/post-training/index.html">post-training</a><a href="../../llm/looped-transformer/index.html" aria-current="page">looped-transformer</a></nav>
-    <div class="title">
-        <h1>Looped Transformer</h1>
-        <p>층을 새로 쌓지 않고 같은 층을 여러 번 돌려 더 깊이 생각하게 하는 구조다. 2025년 Huginn, HRM, Ouro 이후 연구가 빠르게 늘었다.</p>
-        <div class="views" role="tablist" aria-label="보기"><button type="button" role="tab" data-view="notes" aria-controls="panel-notes" aria-selected="true">글<span class="n">2</span></button><button type="button" role="tab" data-view="essential" aria-controls="panel-essential" aria-selected="false">필수 논문<span class="n">21</span></button><button type="button" role="tab" data-view="recent" aria-controls="panel-recent" aria-selected="false">최신 논문<span class="n">14</span></button><button type="button" role="tab" data-view="labs" aria-controls="panel-labs" aria-selected="false">연구실<span class="n">10</span></button><button type="button" role="tab" data-view="conf" aria-controls="panel-conf" aria-selected="false">학회별<span class="n">183</span></button></div>
-    </div>
-
-    <div class="container">
-        <div class="panel" id="panel-notes" role="tabpanel">
-            <div class="date">October 2023 –<br>September 2026</div>
-            <a href="../../2026/latent-reasoning/index.html" class="paper">
-                <img src="../../images/latent-reasoning.svg" alt="">
-                <h3>글자 없이 생각하기: Pause Token에서 Coconut, HRM, TRM까지</h3>
-                <div class="byline">Looped Transformer · Part 2</div>
-                <div class="description">모델이 답하기 전에 하는 계산을 꼭 글로 적어야 할까? Pause token, Quiet-STaR, Coconut의 연속적인 생각과, 퍼즐 전용 소형 모델 HRM과 TRM을 차례로 살핀다.</div>
+    <div class="pills views" role="tablist" aria-label="보기"><button type="button" role="tab" class="pill" data-view="notes" id="tab-notes" aria-controls="panel-notes" aria-selected="true">글 <small>2</small></button><button type="button" role="tab" class="pill" data-view="essential" id="tab-essential" aria-controls="panel-essential" aria-selected="false">필수 논문 <small>21</small></button><button type="button" role="tab" class="pill" data-view="recent" id="tab-recent" aria-controls="panel-recent" aria-selected="false">최신 논문 <small>14</small></button><button type="button" role="tab" class="pill" data-view="labs" id="tab-labs" aria-controls="panel-labs" aria-selected="false">연구실 <small>10</small></button><button type="button" role="tab" class="pill" data-view="conf" id="tab-conf" aria-controls="panel-conf" aria-selected="false">학회별 <small>183</small></button></div>
+    <div class="panel" id="panel-notes" role="tabpanel" aria-labelledby="tab-notes">
+        <div class="grid wide">
+            <a href="../../2026/latent-reasoning/index.html" class="card post">
+                <span class="pic"><img src="../../images/latent-reasoning.svg" alt="" loading="lazy"></span>
+                <div class="b"><div class="muted">October 2023 –<br>September 2026 · Looped Transformer · Part 2</div><h3>글자 없이 생각하기: Pause Token에서 Coconut, HRM, TRM까지</h3><p>모델이 답하기 전에 하는 계산을 꼭 글로 적어야 할까? Pause token, Quiet-STaR, Coconut의 연속적인 생각과, 퍼즐 전용 소형 모델 HRM과 TRM을 차례로 살핀다.</p></div>
             </a>
-            <div class="date">January 2023 –<br>December 2026</div>
-            <a href="../../2026/looped-transformer/index.html" class="paper">
-                <img src="../../images/looped-transformer.svg" alt="">
-                <h3>Looped Transformer: 같은 층을 여러 번 돌려 깊이를 만드는 법</h3>
-                <div class="byline">Looped Transformer · Part 1</div>
-                <div class="description">같은 층을 여러 번 돌리면 파라미터를 늘리지 않고 깊이를 얻는다. 이 방법이 추론에는 도움이 되고 지식에는 그렇지 않은 이유와 비용을 살핀다.</div>
+            <a href="../../2026/looped-transformer/index.html" class="card post">
+                <span class="pic"><img src="../../images/looped-transformer.svg" alt="" loading="lazy"></span>
+                <div class="b"><div class="muted">January 2023 –<br>December 2026 · Looped Transformer · Part 1</div><h3>Looped Transformer: 같은 층을 여러 번 돌려 깊이를 만드는 법</h3><p>같은 층을 여러 번 돌리면 파라미터를 늘리지 않고 깊이를 얻는다. 이 방법이 추론에는 도움이 되고 지식에는 그렇지 않은 이유와 비용을 살핀다.</p></div>
             </a>
-        </div>
-        <div class="panel" id="panel-essential" role="tabpanel">
-            <div class="date">2023</div>
-            <a href="../../paper/2301.13196/index.html" class="paper small">
-                <img src="../../paper/2301.13196/t.webp" alt="" loading="lazy">
-                <h3>Looped Transformers as Programmable Computers</h3>
-                <div class="byline">ICML 2023 · Angeliki Giannou et al. · 2023-01</div>
-                <div class="description">얕은 Transformer를 반복해 돌리면 프로그램을 실행하는 컴퓨터가 됨을 보였다</div>
-            </a>
-            <a href="../../paper/2310.02226/index.html" class="paper small">
-                <img src="../../paper/2310.02226/t.webp" alt="" loading="lazy">
-                <h3>Think before you speak: Training Language Models With Pause Tokens</h3>
-                <div class="byline">ICLR 2024 · Sachin Goyal et al. · 2023-10</div>
-                <div class="description">답하기 전에 빈 토큰을 넣어 계산할 시간을 주니 여러 과제 점수가 올랐다</div>
-            </a>
-            <a href="../../paper/2310.07096/index.html" class="paper small">
-                <img src="../../paper/2310.07096/t.webp" alt="" loading="lazy">
-                <h3>Sparse Universal Transformer</h3>
-                <div class="byline">EMNLP 2023 · Shawn Tan et al. · 2023-10</div>
-                <div class="description">층을 공유하는 Transformer에 전문가 선택과 조기 종료를 넣어 계산을 줄였다</div>
-            </a>
-            <a href="../../paper/2310.10845/index.html" class="paper small">
-                <img src="../../paper/2310.10845/t.webp" alt="" loading="lazy">
-                <h3>CoTFormer: A Chain-of-Thought Driven Architecture with Budget-Adaptive Computation Cost at Inference</h3>
-                <div class="byline">ICLR 2025 · Amirkeivan Mohtashami et al. · 2023-10</div>
-                <div class="description">같은 층을 반복하되 이전 반복의 결과까지 보게 해 절반 층으로 같은 성능을 냈다</div>
-            </a>
-            <a href="../../paper/2311.12424/index.html" class="paper small">
-                <img src="../../paper/2311.12424/t.webp" alt="" loading="lazy">
-                <h3>Looped Transformers are Better at Learning Learning Algorithms</h3>
-                <div class="byline">ICLR 2024 · Liu Yang et al. · 2023-11</div>
-                <div class="description">층을 반복하는 Transformer가 훨씬 적은 파라미터로 학습 알고리즘을 익혔다</div>
-            </a>
-            <div class="date">2024</div>
-            <a href="../../paper/2402.13572/index.html" class="paper small">
-                <img src="../../paper/2402.13572/t.webp" alt="" loading="lazy">
-                <h3>AlgoFormer: An Efficient Transformer Framework with Algorithmic Structures</h3>
-                <div class="byline">TMLR · Yihang Gao et al. · 2024-02</div>
-                <div class="description">준비, 반복, 마무리 세 부분으로 나눈 Transformer로 알고리즘을 흉내 냈다</div>
-            </a>
-            <a href="../../paper/2403.09629/index.html" class="paper small">
-                <img src="../../paper/2403.09629/t.webp" alt="" loading="lazy">
-                <h3>Quiet-STaR: Language Models Can Teach Themselves to Think Before Speaking</h3>
-                <div class="byline">arXiv · Eric Zelikman et al. · 2024-03</div>
-                <div class="description">아무 글이나 읽으면서 토큰마다 속으로 생각하는 법을 스스로 배웠다</div>
-            </a>
-            <a href="../../paper/2404.02258/index.html" class="paper small">
-                <img src="../../paper/2404.02258/t.webp" alt="" loading="lazy">
-                <h3>Mixture-of-Depths: Dynamically allocating compute in transformer-based language models</h3>
-                <div class="byline">arXiv · David Raposo et al. · 2024-04</div>
-                <div class="description">중요한 토큰만 층을 통과시키고 나머지는 건너뛰게 해 계산을 아꼈다</div>
-            </a>
-            <a href="../../paper/2405.16039/index.html" class="paper small">
-                <img src="../../paper/2405.16039/t.webp" alt="" loading="lazy">
-                <h3>MoEUT: Mixture-of-Experts Universal Transformers</h3>
-                <div class="byline">NeurIPS 2024 · Róbert Csordás et al. · 2024-05</div>
-                <div class="description">층을 공유하면서도 언어 모델 성능이 보통 Transformer에 뒤지지 않게 만들었다</div>
-            </a>
-            <a href="../../paper/2409.15647/index.html" class="paper small">
-                <img src="../../paper/2409.15647/t.webp" alt="" loading="lazy">
-                <h3>Looped Transformers for Length Generalization</h3>
-                <div class="byline">ICLR 2025 · Ying Fan et al. · 2024-09</div>
-                <div class="description">문제 길이에 맞춰 반복 횟수를 늘리면 배운 것보다 긴 문제도 풀 수 있었다</div>
-            </a>
-            <a href="../../paper/2410.08292/index.html" class="paper small">
-                <img src="../../paper/2410.08292/t.webp" alt="" loading="lazy">
-                <h3>Can Looped Transformers Learn to Implement Multi-step Gradient Descent for In-context Learning?</h3>
-                <div class="byline">ICML 2024 · Khashayar Gatmiry et al. · 2024-10</div>
-                <div class="description">반복 Transformer가 여러 단계 경사하강법을 스스로 배운다는 것을 증명했다</div>
-            </a>
-            <a href="../../paper/2410.20672/index.html" class="paper small">
-                <img src="../../paper/2410.20672/t.webp" alt="" loading="lazy">
-                <h3>Relaxed Recursive Transformers: Effective Parameter Sharing with Layer-wise LoRA</h3>
-                <div class="byline">ICLR 2025 · Sangmin Bae et al. · 2024-10</div>
-                <div class="description">이미 학습된 모델의 층을 묶어 공유시키고 작은 차이만 덧붙여 크기를 줄였다</div>
-            </a>
-            <a href="../../paper/2412.06769/index.html" class="paper small">
-                <img src="../../paper/2412.06769/t.webp" alt="" loading="lazy">
-                <h3>Training Large Language Models to Reason in a Continuous Latent Space</h3>
-                <div class="byline">COLM 2025 · Shibo Hao et al. · 2024-12</div>
-                <div class="description">생각을 글 대신 내부 벡터로 이어 가게 하니 탐색이 필요한 문제에 강해졌다</div>
-            </a>
-            <div class="date">2025</div>
-            <a href="../../paper/2502.05171/index.html" class="paper small">
-                <img src="../../paper/2502.05171/t.webp" alt="" loading="lazy">
-                <h3>Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach</h3>
-                <div class="byline">NeurIPS 2025 · Jonas Geiping et al. · 2025-02</div>
-                <div class="description">같은 층 묶음을 원하는 만큼 더 돌려 답을 개선하는 3.5B 모델을 학습했다</div>
-            </a>
-            <a href="../../paper/2502.17416/index.html" class="paper small">
-                <img src="../../paper/2502.17416/t.webp" alt="" loading="lazy">
-                <h3>Reasoning with Latent Thoughts: On the Power of Looped Transformers</h3>
-                <div class="byline">ICLR 2025 · Nikunj Saunshi et al. · 2025-02</div>
-                <div class="description">추론에는 파라미터보다 깊이가 중요하며 층 반복으로 충분하다는 것을 보였다</div>
-            </a>
-            <a href="../../paper/2505.12514/index.html" class="paper small">
-                <img src="../../paper/2505.12514/t.webp" alt="" loading="lazy">
-                <h3>Reasoning by Superposition: A Theoretical Perspective on Chain of Continuous Thought</h3>
-                <div class="byline">NeurIPS 2025 · Hanlin Zhu et al. · 2025-05</div>
-                <div class="description">벡터로 생각하면 여러 길을 동시에 탐색할 수 있다는 이유를 수학으로 밝혔다</div>
-            </a>
-            <a href="../../paper/2506.21734/index.html" class="paper small">
-                <img src="../../paper/2506.21734/t.webp" alt="" loading="lazy">
-                <h3>Hierarchical Reasoning Model</h3>
-                <div class="byline">arXiv · Guan Wang et al. · 2025-06</div>
-                <div class="description">느린 모듈과 빠른 모듈이 번갈아 도는 27M 모델로 어려운 퍼즐을 풀었다</div>
-            </a>
-            <a href="../../paper/2507.02092/index.html" class="paper small">
-                <img src="../../paper/2507.02092/t.webp" alt="" loading="lazy">
-                <h3>Energy-Based Transformers are Scalable Learners and Thinkers</h3>
-                <div class="byline">ICLR 2026 Oral · Alexi Gladstone et al. · 2025-07</div>
-                <div class="description">답을 채점하는 모델을 학습해, 점수가 좋아지는 쪽으로 답을 고치게 했다</div>
-            </a>
-            <a href="../../paper/2507.10524/index.html" class="paper small">
-                <img src="../../paper/2507.10524/t.webp" alt="" loading="lazy">
-                <h3>Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation</h3>
-                <div class="byline">NeurIPS 2025 · Sangmin Bae et al. · 2025-07</div>
-                <div class="description">층을 공유하면서 쉬운 토큰은 일찍 내보내 크기와 계산을 함께 줄였다</div>
-            </a>
-            <a href="../../paper/2510.04871/index.html" class="paper small">
-                <img src="../../paper/2510.04871/t.webp" alt="" loading="lazy">
-                <h3>Less is More: Recursive Reasoning with Tiny Networks</h3>
-                <div class="byline">arXiv · Alexia Jolicoeur-Martineau · 2025-10</div>
-                <div class="description">HRM을 단순하게 줄인 7M짜리 2층 모델이 퍼즐에서 더 높은 점수를 냈다</div>
-            </a>
-            <a href="../../paper/2510.25741/index.html" class="paper small">
-                <img src="../../paper/2510.25741/t.webp" alt="" loading="lazy">
-                <h3>Scaling Latent Reasoning via Looped Language Models</h3>
-                <div class="byline">arXiv · Rui-Jie Zhu et al. · 2025-10</div>
-                <div class="description">층을 네 번 반복하는 언어 모델을 7.7조 토큰으로 학습해 큰 모델에 맞섰다</div>
-            </a>
-        </div>
-        <div class="panel" id="panel-recent" role="tabpanel">
-            <div class="date">December 2026</div>
-            <a href="../../paper/2612.13385/index.html" class="paper small">
-                <img src="../../paper/2612.13385/t.webp" alt="" loading="lazy">
-                <h3>Scaling Looped Language Models: Regularization and Efficiency in Depth</h3>
-                <div class="byline">arXiv · Boyi Zeng et al. · 2026-12</div>
-                <div class="description">700B 모델에 전문가만 공유하는 두 번째 패스를 더해 에이전트 성능을 높인다</div>
-            </a>
-            <div class="date">November 2026</div>
-            <a href="../../paper/2611.39694/index.html" class="paper small">
-                <img src="../../paper/2611.39694/t.webp" alt="" loading="lazy">
-                <h3>Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents</h3>
-                <div class="byline">arXiv · Dehong Zheng et al. · 2026-11</div>
-                <div class="description">층과 반복이 공유하는 토큰 latent로 루프 모델의 KV cache를 줄인다</div>
-            </a>
-            <a href="../../paper/2611.35712/index.html" class="paper small">
-                <img src="../../paper/2611.35712/t.webp" alt="" loading="lazy">
-                <h3>Looped Transformers: Architecture, Training, and Inference</h3>
-                <div class="byline">arXiv · Minh Le et al. · 2026-11</div>
-                <div class="description">루프 Transformer 연구를 구조, 훈련, 추론으로 나눠 정리한다</div>
-            </a>
-            <a href="../../paper/2611.33896/index.html" class="paper small">
-                <img src="../../paper/2611.33896/t.webp" alt="" loading="lazy">
-                <h3>Looped Models are Fast Multi-Token Predictors</h3>
-                <div class="byline">arXiv · Ayhan Suleymanzade et al. · 2026-11</div>
-                <div class="description">루프 한 번으로 여러 토큰을 미리 쓰고 전체 루프로 검증해 빨라진다</div>
-            </a>
-            <a href="../../paper/2611.05234/index.html" class="paper small">
-                <img src="../../paper/2611.05234/t.webp" alt="" loading="lazy">
-                <h3>ARLoop: Fully-Open Pre-trained Looped Transformers with Attention Residuals</h3>
-                <div class="byline">arXiv · Yuekun Yao et al. · 2026-11</div>
-                <div class="description">각 층이 이전 반복의 출력을 골라 보게 해 루프 모델을 키운다</div>
-            </a>
-            <div class="date">October 2026</div>
-            <a href="../../paper/2610.23036/index.html" class="paper small">
-                <img src="../../paper/2610.23036/t.webp" alt="" loading="lazy">
-                <h3>Towards Looped Models Done Right, Part I: Topology, Input Injection, Recurrent-State Design</h3>
-                <div class="byline">arXiv · Benhao Huang et al. · 2026-10</div>
-                <div class="description">루프는 전체 층보다 가운데 묶음만 돌리는 편이 낫다</div>
-            </a>
-            <a href="../../paper/2610.06833/index.html" class="paper small">
-                <img src="../../paper/2610.06833/t.webp" alt="" loading="lazy">
-                <h3>Towards Looped Models Done Right, Part II: Rethinking at Fixed Points</h3>
-                <div class="byline">arXiv · Benhao Huang et al. · 2026-10</div>
-                <div class="description">고정점에 가까운 루프 모델은 끝 상태만으로 훈련과 추론을 줄인다</div>
-            </a>
-            <a href="../../paper/2610.02741/index.html" class="paper small">
-                <img src="../../paper/2610.02741/t.webp" alt="" loading="lazy">
-                <h3>On the Chain-of-Thought Monitorability of Looped Language Models</h3>
-                <div class="byline">arXiv · Han Wang et al. · 2026-10</div>
-                <div class="description">루프를 깊게 돌리면 일부 과제에서 CoT 감시가 어려워진다</div>
-            </a>
-            <div class="date">September 2026</div>
-            <a href="../../paper/2609.40316/index.html" class="paper small">
-                <img src="../../paper/2609.40316/t.webp" alt="" loading="lazy">
-                <h3>Scaling Laws for Looped Mixture of Experts</h3>
-                <div class="byline">arXiv · Yanbei Chen et al. · 2026-09</div>
-                <div class="description">MoE 루프 모델의 반복 이득은 포화되며 전문가가 많을수록 커진다</div>
-            </a>
-            <a href="../../paper/2609.39967/index.html" class="paper small">
-                <img src="../../paper/2609.39967/t.webp" alt="" loading="lazy">
-                <h3>What Limits Recursive Reasoning Models: Optimization, Architecture and Test-Time Scaling</h3>
-                <div class="byline">arXiv · Yuliana Shakhvalieva et al. · 2026-09</div>
-                <div class="description">작은 재귀 추론 모델의 성능은 구조보다 훈련법이 좌우한다</div>
-            </a>
-            <a href="../../paper/2609.36636/index.html" class="paper small">
-                <img src="../../paper/2609.36636/t.webp" alt="" loading="lazy">
-                <h3>What Makes Recurrence Effective in Looped Language Models?</h3>
-                <div class="byline">arXiv · Xinlin Zhuang et al. · 2026-09</div>
-                <div class="description">루프를 더 돌리면 추론은 좋아지고 지식은 나빠진다</div>
-            </a>
-            <a href="../../paper/2609.24196/index.html" class="paper small">
-                <img src="../../paper/2609.24196/t.webp" alt="" loading="lazy">
-                <h3>LoopCD: Loop-wise Contrastive Decoding for Improving Reasoning in Looped Language Models</h3>
-                <div class="byline">EMNLP 2026 · Byeongho Yu et al. · 2026-09</div>
-                <div class="description">앞쪽 반복의 예측을 빼서 루프 모델의 추론을 훈련 없이 높인다</div>
-            </a>
-            <a href="../../paper/2609.20831/index.html" class="paper small">
-                <img src="../../paper/2609.20831/t.webp" alt="" loading="lazy">
-                <h3>Recursive Language Models Generalize Out of Domain</h3>
-                <div class="byline">arXiv · Chenxiao Yang et al. · 2026-09</div>
-                <div class="description">하위 문제를 새 맥락에서 푸는 재귀 모델이 긴 입력에서도 버틴다</div>
-            </a>
-            <a href="../../paper/2609.01343/index.html" class="paper small">
-                <img src="../../paper/2609.01343/t.webp" alt="" loading="lazy">
-                <h3>SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers</h3>
-                <div class="byline">arXiv · Shaowen Wang et al. · 2026-09</div>
-                <div class="description">계산량과 크기를 똑같이 맞춰도, 가운데 층을 두 번 도는 트랜스포머가 더 효율적임을 보였다.</div>
-            </a>
-        </div>
-        <div class="panel" id="panel-labs" role="tabpanel">
-            <div class="date">국내</div>
-            <div class="entry lab">
-                <h3><a href="https://osi.kaist.ac.kr/">Optimization and Statistical Inference Lab (OSI)</a></h3>
-                <div class="meta">KAIST · Se-Young Yun</div>
-                <p>층을 공유해 반복하는 재귀 트랜스포머를 만든다.</p>
-                <details><summary>대표 논문 3편</summary><ul><li><a href="../../paper/2507.10524/index.html">Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation</a> <span>NeurIPS 2025 · 2025-07</span></li><li><a href="../../paper/2410.20672/index.html">Relaxed Recursive Transformers: Effective Parameter Sharing with Layer-wise LoRA</a> <span>ICLR 2025 · 2024-10</span></li><li><a href="../../paper/2310.05424/index.html">Fast and Robust Early-Exiting Framework for Autoregressive Language Models with Synchronized Parallel Decoding</a> <span>EMNLP 2023 · 2023-10</span></li></ul></details>
-            </div>
-            <div class="entry lab">
-                <h3><a href="https://mlml.kaist.ac.kr/">Machine Learning and Mind Lab (MLML)</a></h3>
-                <div class="meta">KAIST · Sungjin Ahn</div>
-                <p>HRM·TRM 계열 재귀 추론을 확률적 생성 모델로 확장한다.</p>
-                <details><summary>대표 논문 2편</summary><ul><li><a href="../../paper/2605.19376/index.html">Generative Recursive Reasoning</a> <span>NeurIPS 2026 · 2026-05</span></li><li><a href="../../paper/2510.19304/index.html">Loopholing Discrete Diffusion: Deterministic Bypass of the Sampling Wall</a> <span>ICLR 2026 · 2025-10</span></li></ul></details>
-            </div>
-            <div class="entry lab">
-                <h3><a href="https://krafton.ai/">KRAFTON AI</a></h3>
-                <div class="meta">크래프톤 · Kangwook Lee (CAIO), Dongmin Park</div>
-                <p>루프 구조를 확산 언어 모델과 잠재 추론에 적용한다.</p>
-                <details><summary>대표 논문 3편</summary><ul><li><a href="../../paper/2606.31779/index.html">Bridging the Gap Between Latent and Explicit Reasoning with Looped Transformers</a> <span>arXiv · 2026-06</span></li><li><a href="../../paper/2605.26106/index.html">Looped Diffusion Language Models</a> <span>NeurIPS 2026 · 2026-05</span></li><li><a href="../../paper/2409.15647/index.html">Looped Transformers for Length Generalization</a> <span>ICLR 2025 · 2024-09</span></li></ul></details>
-            </div>
-            <div class="entry lab">
-                <h3><a href="https://seal-kaist.github.io/">Scalable and Efficient AI Lab (SEAL)</a></h3>
-                <div class="meta">KAIST · Sehoon Kim</div>
-                <p>루프 트랜스포머의 추론 속도와 KV 캐시를 최적화한다.</p>
-                <details><summary>대표 논문 3편</summary><ul><li><a href="../../paper/2611.33896/index.html">Looped Models are Fast Multi-Token Predictors</a> <span>arXiv · 2026-11</span></li><li><a href="../../paper/2610.10381/index.html">ResidualQuant: KV Cache Quantization for Looped Transformers with 2-Bit Residuals</a> <span>arXiv · 2026-10</span></li><li><a href="../../paper/2609.17184/index.html">LoopSpec: Pipelined Self-Speculative Decoding for Looped Transformers</a> <span>ICLR 2027 · 2026-09</span></li></ul></details>
-            </div>
-            <div class="entry lab">
-                <h3><a href="https://alinlab.kaist.ac.kr/">Algorithmic General Intelligence Laboratory (AGI-LAB)</a><span class="tag">인접 분야</span></h3>
-                <div class="meta">KAIST · Jinwoo Shin</div>
-                <p>멀티모달 모델이 잠재 공간에서 추론하게 만든다.</p>
-                <details><summary>대표 논문 3편</summary><ul><li><a href="../../paper/2610.42149/index.html">Latent Reasoning in Continuous Space for Unified Multimodal Models</a> <span>NeurIPS 2026 · 2026-10</span></li><li><a href="../../paper/2602.04476/index.html">Vision-aligned Latent Reasoning for Multi-modal Large Language Model</a> <span>ICML 2026 · 2026-02</span></li><li><a href="../../paper/2502.12632/index.html">MALT Diffusion: Memory-Augmented Latent Transformers for Any-Length Video Generation</a> <span>CVPR 2025 Workshop · 2025-02</span></li></ul></details>
-            </div>
-            <div class="date">해외</div>
-            <div class="entry lab">
-                <h3><a href="https://www.cs.umd.edu/~tomg/">Tom Goldstein Group</a></h3>
-                <div class="meta">University of Maryland, 미국 · Tom Goldstein</div>
-                <p>같은 층을 반복해 추론 시간을 늘리는 언어 모델을 학습한다.</p>
-                <details><summary>대표 논문 4편</summary><ul><li><a href="../../paper/2611.33896/index.html">Looped Models are Fast Multi-Token Predictors</a> <span>arXiv · 2026-11</span></li><li><a href="../../paper/2605.26099/index.html">Do Language Models Need Sleep? Offline Recurrence for Improved Online Inference</a> <span>NeurIPS 2026 · 2026-05</span></li><li><a href="../../paper/2511.07384/index.html">Teaching Pretrained Language Models to Think Deeper with Retrofitted Recurrence</a> <span>arXiv · 2025-11</span></li><li><a href="../../paper/2502.05171/index.html">Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach</a> <span>NeurIPS 2025 · 2025-02</span></li></ul></details>
-            </div>
-            <div class="entry lab">
-                <h3><a href="https://research.google/">Google Research</a></h3>
-                <div class="meta">Google, 미국 · Sanjiv Kumar, Sashank J. Reddi, Tal Schuster (논문 책임 저자 기준)</div>
-                <p>루프 트랜스포머의 표현력과 층 공유 압축을 연구한다.</p>
-                <details><summary>대표 논문 5편</summary><ul><li><a href="../../paper/2507.10524/index.html">Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation</a> <span>NeurIPS 2025 · 2025-07</span></li><li><a href="../../paper/2502.17416/index.html">Reasoning with Latent Thoughts: On the Power of Looped Transformers</a> <span>ICLR 2025 · 2025-02</span></li><li><a href="../../paper/2410.20672/index.html">Relaxed Recursive Transformers: Effective Parameter Sharing with Layer-wise LoRA</a> <span>ICLR 2025 · 2024-10</span></li><li><a href="../../paper/2410.21698/index.html">On the Role of Depth and Looping for In-Context Learning with Task Diversity</a> <span>arXiv · 2024-10</span></li><li><a href="../../paper/2410.08292/index.html">Can Looped Transformers Learn to Implement Multi-step Gradient Descent for In-context Learning?</a> <span>ICML 2024 · 2024-10</span></li></ul></details>
-            </div>
-            <div class="entry lab">
-                <h3><a href="https://seed.bytedance.com/en/">ByteDance Seed</a></h3>
-                <div class="meta">ByteDance, 중국 · Wenhao Huang, Ge Zhang (논문 교신 저자 기준)</div>
-                <p>루프 언어 모델을 대규모로 사전학습하고 스케일링 법칙을 잰다.</p>
-                <details><summary>대표 논문 4편</summary><ul><li><a href="../../paper/2609.01343/index.html">SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers</a> <span>arXiv · 2026-09</span></li><li><a href="../../paper/2606.18524/index.html">Loop-μP: Residual Scaling and Hyperparameter Transfer in Looped Transformers</a> <span>arXiv · 2026-06</span></li><li><a href="../../paper/2512.24617/index.html">Dynamic Large Concept Models: Latent Reasoning in an Adaptive Semantic Space</a> <span>arXiv · 2025-12</span></li><li><a href="../../paper/2510.25741/index.html">Scaling Latent Reasoning via Looped Language Models</a> <span>arXiv · 2025-10</span></li></ul></details>
-            </div>
-            <div class="entry lab">
-                <h3><a href="https://hpi.de/en/kaissis/">Human-Centered Transformative AI Lab (HTAIL)</a></h3>
-                <div class="meta">Hasso Plattner Institute, 독일 · Georgios Kaissis</div>
-                <p>루프 언어 모델의 반복 한 번이 주는 이득을 측정한다.</p>
-                <details><summary>대표 논문 3편</summary><ul><li><a href="../../paper/2608.09444/index.html">Depth-adaptive Inference of Looped Language Models via Continuous Depth Batching</a> <span>arXiv · 2026-08</span></li><li><a href="../../paper/2604.21106/index.html">How Much Is One Recurrence Worth? Iso-Depth Scaling Laws for Looped Language Models</a> <span>NeurIPS 2026 · 2026-04</span></li><li><a href="../../paper/2602.10097/index.html">Step-resolved data attribution for looped transformers</a> <span>ICML 2026 · 2026-02</span></li></ul></details>
-            </div>
-            <div class="entry lab">
-                <h3><a href="https://jonasgeiping.github.io/">ELLIS Institute Tübingen</a></h3>
-                <div class="meta">ELLIS Institute Tübingen / MPI for Intelligent Systems, 독일 · Jonas Geiping, Antonio Orvieto</div>
-                <p>반복 깊이 모델의 안정성과 병렬 샘플링을 연구한다.</p>
-                <details><summary>대표 논문 3편</summary><ul><li><a href="../../paper/2606.18206/index.html">Fixed-Point Reasoners: Stable and Adaptive Deep Looped Transformers</a> <span>NeurIPS 2026 · 2026-06</span></li><li><a href="../../paper/2510.14961/index.html">Efficient Parallel Samplers for Recurrent-Depth Models and Their Connection to Diffusion Language Models</a> <span>ICML 2026 · 2025-10</span></li><li><a href="../../paper/2502.05171/index.html">Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach</a> <span>NeurIPS 2025 · 2025-02</span></li></ul></details>
-            </div>
-        </div>
-        <div class="panel" id="panel-conf" role="tabpanel" data-src="../../data/list/looped-transformer.json" data-up="../../">
-            <div class="filters">
-                <input class="q" type="search" placeholder="제목, 저자, 요약" aria-label="제목, 저자, 요약로 찾기">
-                <select class="venue" aria-label="학회"><option value="">모든 학회</option></select>
-                <select class="year" aria-label="연도"><option value="">모든 연도</option></select>
-            </div>
-            <p class="count" aria-live="polite">목록을 불러오는 중입니다.</p>
-            <div class="list"></div>
-            <button type="button" class="more" hidden>더 보기</button>
         </div>
     </div>
-
-    <div class="footer">
-        <div class="info">
-            <h2>About</h2>
-            <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다.</p>
-            <ul>
-                <li><b>필수 논문:</b> 2023년 이후 논문 가운데 개념의 출발점이거나 널리 쓰이는 것을 골랐다.</li>
-                <li><b>최신 논문:</b> 2026년 9월부터 12월 사이에 나온 논문이다. 아직 검증이 덜 된 결과가 섞여 있다.</li>
-                <li><b>학회별:</b> 제목의 핵심어로 분류한 목록이라 빠지거나 잘못 들어간 논문이 있을 수 있다. 원문 PDF를 구한 논문만 실었다.</li>
-                <li><b>논문 글:</b> 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 AI의 도움을 받아 정리했다. 그림은 원문 PDF에서 잘라 냈다.</li>
-                <li><b>학회 표기:</b> 학회 목록이나 저자 표기로 확인한 것만 적고, 나머지는 arXiv로 두었다.</li>
-                <li><b>형식:</b> 구성은 <a href="https://transformer-circuits.pub/">Transformer Circuits Thread</a>를 참고했다.</li>
-            </ul>
+    <div class="panel" id="panel-essential" role="tabpanel" aria-labelledby="tab-essential">
+        <h2 class="gh">2023</h2>
+        <div class="grid wide">
+            <a href="../../paper/2301.13196/index.html" class="card pp f"><div><h3>Looped Transformers as Programmable Computers</h3><div class="muted">ICML 2023 · Angeliki Giannou et al. · 2023-01</div><p>얕은 Transformer를 반복해 돌리면 프로그램을 실행하는 컴퓨터가 됨을 보였다</p></div><img src="../../paper/2301.13196/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2310.02226/index.html" class="card pp f"><div><h3>Think before you speak: Training Language Models With Pause Tokens</h3><div class="muted">ICLR 2024 · Sachin Goyal et al. · 2023-10</div><p>답하기 전에 빈 토큰을 넣어 계산할 시간을 주니 여러 과제 점수가 올랐다</p></div><img src="../../paper/2310.02226/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2310.07096/index.html" class="card pp f"><div><h3>Sparse Universal Transformer</h3><div class="muted">EMNLP 2023 · Shawn Tan et al. · 2023-10</div><p>층을 공유하는 Transformer에 전문가 선택과 조기 종료를 넣어 계산을 줄였다</p></div><img src="../../paper/2310.07096/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2310.10845/index.html" class="card pp f"><div><h3>CoTFormer: A Chain-of-Thought Driven Architecture with Budget-Adaptive Computation Cost at Inference</h3><div class="muted">ICLR 2025 · Amirkeivan Mohtashami et al. · 2023-10</div><p>같은 층을 반복하되 이전 반복의 결과까지 보게 해 절반 층으로 같은 성능을 냈다</p></div><img src="../../paper/2310.10845/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2311.12424/index.html" class="card pp f"><div><h3>Looped Transformers are Better at Learning Learning Algorithms</h3><div class="muted">ICLR 2024 · Liu Yang et al. · 2023-11</div><p>층을 반복하는 Transformer가 훨씬 적은 파라미터로 학습 알고리즘을 익혔다</p></div><img src="../../paper/2311.12424/t.webp" alt="" loading="lazy"></a>
+        </div>
+        <h2 class="gh">2024</h2>
+        <div class="grid wide">
+            <a href="../../paper/2402.13572/index.html" class="card pp f"><div><h3>AlgoFormer: An Efficient Transformer Framework with Algorithmic Structures</h3><div class="muted">TMLR · Yihang Gao et al. · 2024-02</div><p>준비, 반복, 마무리 세 부분으로 나눈 Transformer로 알고리즘을 흉내 냈다</p></div><img src="../../paper/2402.13572/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2403.09629/index.html" class="card pp f"><div><h3>Quiet-STaR: Language Models Can Teach Themselves to Think Before Speaking</h3><div class="muted">arXiv · Eric Zelikman et al. · 2024-03</div><p>아무 글이나 읽으면서 토큰마다 속으로 생각하는 법을 스스로 배웠다</p></div><img src="../../paper/2403.09629/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2404.02258/index.html" class="card pp f"><div><h3>Mixture-of-Depths: Dynamically allocating compute in transformer-based language models</h3><div class="muted">arXiv · David Raposo et al. · 2024-04</div><p>중요한 토큰만 층을 통과시키고 나머지는 건너뛰게 해 계산을 아꼈다</p></div><img src="../../paper/2404.02258/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2405.16039/index.html" class="card pp f"><div><h3>MoEUT: Mixture-of-Experts Universal Transformers</h3><div class="muted">NeurIPS 2024 · Róbert Csordás et al. · 2024-05</div><p>층을 공유하면서도 언어 모델 성능이 보통 Transformer에 뒤지지 않게 만들었다</p></div><img src="../../paper/2405.16039/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2409.15647/index.html" class="card pp f"><div><h3>Looped Transformers for Length Generalization</h3><div class="muted">ICLR 2025 · Ying Fan et al. · 2024-09</div><p>문제 길이에 맞춰 반복 횟수를 늘리면 배운 것보다 긴 문제도 풀 수 있었다</p></div><img src="../../paper/2409.15647/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2410.08292/index.html" class="card pp f"><div><h3>Can Looped Transformers Learn to Implement Multi-step Gradient Descent for In-context Learning?</h3><div class="muted">ICML 2024 · Khashayar Gatmiry et al. · 2024-10</div><p>반복 Transformer가 여러 단계 경사하강법을 스스로 배운다는 것을 증명했다</p></div><img src="../../paper/2410.08292/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2410.20672/index.html" class="card pp f"><div><h3>Relaxed Recursive Transformers: Effective Parameter Sharing with Layer-wise LoRA</h3><div class="muted">ICLR 2025 · Sangmin Bae et al. · 2024-10</div><p>이미 학습된 모델의 층을 묶어 공유시키고 작은 차이만 덧붙여 크기를 줄였다</p></div><img src="../../paper/2410.20672/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2412.06769/index.html" class="card pp f"><div><h3>Training Large Language Models to Reason in a Continuous Latent Space</h3><div class="muted">COLM 2025 · Shibo Hao et al. · 2024-12</div><p>생각을 글 대신 내부 벡터로 이어 가게 하니 탐색이 필요한 문제에 강해졌다</p></div><img src="../../paper/2412.06769/t.webp" alt="" loading="lazy"></a>
+        </div>
+        <h2 class="gh">2025</h2>
+        <div class="grid wide">
+            <a href="../../paper/2502.05171/index.html" class="card pp f"><div><h3>Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach</h3><div class="muted">NeurIPS 2025 · Jonas Geiping et al. · 2025-02</div><p>같은 층 묶음을 원하는 만큼 더 돌려 답을 개선하는 3.5B 모델을 학습했다</p></div><img src="../../paper/2502.05171/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2502.17416/index.html" class="card pp f"><div><h3>Reasoning with Latent Thoughts: On the Power of Looped Transformers</h3><div class="muted">ICLR 2025 · Nikunj Saunshi et al. · 2025-02</div><p>추론에는 파라미터보다 깊이가 중요하며 층 반복으로 충분하다는 것을 보였다</p></div><img src="../../paper/2502.17416/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2505.12514/index.html" class="card pp f"><div><h3>Reasoning by Superposition: A Theoretical Perspective on Chain of Continuous Thought</h3><div class="muted">NeurIPS 2025 · Hanlin Zhu et al. · 2025-05</div><p>벡터로 생각하면 여러 길을 동시에 탐색할 수 있다는 이유를 수학으로 밝혔다</p></div><img src="../../paper/2505.12514/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2506.21734/index.html" class="card pp f"><div><h3>Hierarchical Reasoning Model</h3><div class="muted">arXiv · Guan Wang et al. · 2025-06</div><p>느린 모듈과 빠른 모듈이 번갈아 도는 27M 모델로 어려운 퍼즐을 풀었다</p></div><img src="../../paper/2506.21734/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2507.02092/index.html" class="card pp f"><div><h3>Energy-Based Transformers are Scalable Learners and Thinkers</h3><div class="muted">ICLR 2026 Oral · Alexi Gladstone et al. · 2025-07</div><p>답을 채점하는 모델을 학습해, 점수가 좋아지는 쪽으로 답을 고치게 했다</p></div><img src="../../paper/2507.02092/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2507.10524/index.html" class="card pp f"><div><h3>Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation</h3><div class="muted">NeurIPS 2025 · Sangmin Bae et al. · 2025-07</div><p>층을 공유하면서 쉬운 토큰은 일찍 내보내 크기와 계산을 함께 줄였다</p></div><img src="../../paper/2507.10524/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2510.04871/index.html" class="card pp f"><div><h3>Less is More: Recursive Reasoning with Tiny Networks</h3><div class="muted">arXiv · Alexia Jolicoeur-Martineau · 2025-10</div><p>HRM을 단순하게 줄인 7M짜리 2층 모델이 퍼즐에서 더 높은 점수를 냈다</p></div><img src="../../paper/2510.04871/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2510.25741/index.html" class="card pp f"><div><h3>Scaling Latent Reasoning via Looped Language Models</h3><div class="muted">arXiv · Rui-Jie Zhu et al. · 2025-10</div><p>층을 네 번 반복하는 언어 모델을 7.7조 토큰으로 학습해 큰 모델에 맞섰다</p></div><img src="../../paper/2510.25741/t.webp" alt="" loading="lazy"></a>
         </div>
     </div>
-
-    <script src="../../assets/section.js?v=2"></script>
+    <div class="panel" id="panel-recent" role="tabpanel" aria-labelledby="tab-recent">
+        <h2 class="gh">2026년 12월</h2>
+        <div class="grid wide">
+            <a href="../../paper/2612.13385/index.html" class="card pp f"><div><h3>Scaling Looped Language Models: Regularization and Efficiency in Depth</h3><div class="muted">arXiv · Boyi Zeng et al. · 2026-12</div><p>700B 모델에 전문가만 공유하는 두 번째 패스를 더해 에이전트 성능을 높인다</p></div><img src="../../paper/2612.13385/t.webp" alt="" loading="lazy"></a>
+        </div>
+        <h2 class="gh">2026년 11월</h2>
+        <div class="grid wide">
+            <a href="../../paper/2611.39694/index.html" class="card pp f"><div><h3>Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents</h3><div class="muted">arXiv · Dehong Zheng et al. · 2026-11</div><p>층과 반복이 공유하는 토큰 latent로 루프 모델의 KV cache를 줄인다</p></div><img src="../../paper/2611.39694/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2611.35712/index.html" class="card pp f"><div><h3>Looped Transformers: Architecture, Training, and Inference</h3><div class="muted">arXiv · Minh Le et al. · 2026-11</div><p>루프 Transformer 연구를 구조, 훈련, 추론으로 나눠 정리한다</p></div><img src="../../paper/2611.35712/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2611.33896/index.html" class="card pp f"><div><h3>Looped Models are Fast Multi-Token Predictors</h3><div class="muted">arXiv · Ayhan Suleymanzade et al. · 2026-11</div><p>루프 한 번으로 여러 토큰을 미리 쓰고 전체 루프로 검증해 빨라진다</p></div><img src="../../paper/2611.33896/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2611.05234/index.html" class="card pp f"><div><h3>ARLoop: Fully-Open Pre-trained Looped Transformers with Attention Residuals</h3><div class="muted">arXiv · Yuekun Yao et al. · 2026-11</div><p>각 층이 이전 반복의 출력을 골라 보게 해 루프 모델을 키운다</p></div><img src="../../paper/2611.05234/t.webp" alt="" loading="lazy"></a>
+        </div>
+        <h2 class="gh">2026년 10월</h2>
+        <div class="grid wide">
+            <a href="../../paper/2610.23036/index.html" class="card pp f"><div><h3>Towards Looped Models Done Right, Part I: Topology, Input Injection, Recurrent-State Design</h3><div class="muted">arXiv · Benhao Huang et al. · 2026-10</div><p>루프는 전체 층보다 가운데 묶음만 돌리는 편이 낫다</p></div><img src="../../paper/2610.23036/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2610.06833/index.html" class="card pp f"><div><h3>Towards Looped Models Done Right, Part II: Rethinking at Fixed Points</h3><div class="muted">arXiv · Benhao Huang et al. · 2026-10</div><p>고정점에 가까운 루프 모델은 끝 상태만으로 훈련과 추론을 줄인다</p></div><img src="../../paper/2610.06833/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2610.02741/index.html" class="card pp f"><div><h3>On the Chain-of-Thought Monitorability of Looped Language Models</h3><div class="muted">arXiv · Han Wang et al. · 2026-10</div><p>루프를 깊게 돌리면 일부 과제에서 CoT 감시가 어려워진다</p></div><img src="../../paper/2610.02741/t.webp" alt="" loading="lazy"></a>
+        </div>
+        <h2 class="gh">2026년 9월</h2>
+        <div class="grid wide">
+            <a href="../../paper/2609.40316/index.html" class="card pp f"><div><h3>Scaling Laws for Looped Mixture of Experts</h3><div class="muted">arXiv · Yanbei Chen et al. · 2026-09</div><p>MoE 루프 모델의 반복 이득은 포화되며 전문가가 많을수록 커진다</p></div><img src="../../paper/2609.40316/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2609.39967/index.html" class="card pp f"><div><h3>What Limits Recursive Reasoning Models: Optimization, Architecture and Test-Time Scaling</h3><div class="muted">arXiv · Yuliana Shakhvalieva et al. · 2026-09</div><p>작은 재귀 추론 모델의 성능은 구조보다 훈련법이 좌우한다</p></div><img src="../../paper/2609.39967/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2609.36636/index.html" class="card pp f"><div><h3>What Makes Recurrence Effective in Looped Language Models?</h3><div class="muted">arXiv · Xinlin Zhuang et al. · 2026-09</div><p>루프를 더 돌리면 추론은 좋아지고 지식은 나빠진다</p></div><img src="../../paper/2609.36636/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2609.24196/index.html" class="card pp f"><div><h3>LoopCD: Loop-wise Contrastive Decoding for Improving Reasoning in Looped Language Models</h3><div class="muted">EMNLP 2026 · Byeongho Yu et al. · 2026-09</div><p>앞쪽 반복의 예측을 빼서 루프 모델의 추론을 훈련 없이 높인다</p></div><img src="../../paper/2609.24196/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2609.20831/index.html" class="card pp f"><div><h3>Recursive Language Models Generalize Out of Domain</h3><div class="muted">arXiv · Chenxiao Yang et al. · 2026-09</div><p>하위 문제를 새 맥락에서 푸는 재귀 모델이 긴 입력에서도 버틴다</p></div><img src="../../paper/2609.20831/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2609.01343/index.html" class="card pp f"><div><h3>SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers</h3><div class="muted">arXiv · Shaowen Wang et al. · 2026-09</div><p>계산량과 크기를 똑같이 맞춰도, 가운데 층을 두 번 도는 트랜스포머가 더 효율적임을 보였다.</p></div><img src="../../paper/2609.01343/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </div>
+    <div class="panel" id="panel-labs" role="tabpanel" aria-labelledby="tab-labs">
+        <h2 class="gh">국내</h2>
+        <div class="grid wide">
+            <a class="card lab" href="../../lab/osi/index.html" data-r="국내" data-s="pre-training post-training looped-transformer query jev"><h3>OSI Lab (Optimization and Statistical Inference Lab)</h3><div class="muted">KAIST 김재철AI대학원 · Se-Young Yun (윤세영)</div><p>적은 계산으로 좋은 언어 모델을 만드는 구조와 증류법을 연구하고, 선호 학습의 이론도 함께 다루는 KAIST 연구실이다.</p><dl class="flow"><dt>뿌리</dt><dd>Comparing Kullback-Leibler Divergence and Mean Squared Error Loss in Knowledge Distillation (2021)</dd><dt>지금</dt><dd>층을 반복하는 재귀 Transformer, 언어 모델 증류, 선호 학습 이론과 LLM 심판, 사전학습을 싸게 가늠하기</dd><dt class="y">2027</dt><dd>확산 모델로 넓힌 재귀 구조</dd></dl></a>
+            <a class="card lab" href="../../lab/mlml/index.html" data-r="국내" data-s="looped-transformer"><h3>Machine Learning and Mind Lab (MLML)</h3><div class="muted">KAIST · Sungjin Ahn</div><p>같은 계산을 되풀이하며 내부 상태를 다듬는 모델로 추론하고, 세계의 구조를 스스로 배우게 하는 연구실이다.</p><dl class="flow"><dt>뿌리</dt><dd>Hierarchical Multiscale Recurrent Neural Networks (2017)</dd><dt>지금</dt><dd>재귀 추론, 이산 확산 언어 모델, 기억과 세계 모델</dd><dt class="y">2027</dt><dd>재귀 추론의 학습 원리와 효율</dd></dl></a>
+            <a class="card lab" href="../../lab/krafton-ai/index.html" data-r="국내" data-s="looped-transformer"><h3>KRAFTON AI</h3><div class="muted">크래프톤 · Kangwook Lee (CAIO), Dongmin Park</div><p>층을 반복하는 루프 Transformer와 학습 효율을 연구하고, 게임과 로봇에 쓸 AI 모델을 만드는 게임 기업의 연구 조직이다.</p><dl class="flow"><dt>뿌리</dt><dd>Looped Transformers as Programmable Computers (2023)</dd><dt>지금</dt><dd>루프 Transformer, 가벼운 학습과 배포, 평가와 보상</dd><dt class="y">2027</dt><dd>반복 횟수를 스스로 정하는 확산 언어 모델</dd></dl></a>
+            <a class="card lab" href="../../lab/seal/index.html" data-r="국내" data-s="looped-transformer"><h3>Scalable and Efficient AI Lab (SEAL)</h3><div class="muted">KAIST · Sehoon Kim</div><p>큰 언어 모델을 빠르고 가볍게 돌리는 방법을 연구하는 새 연구실로, 최근에는 같은 층을 반복해 쓰는 루프 Transformer의 추론을 다룬다.</p><dl class="flow"><dt>뿌리</dt><dd>Speculative Decoding with Big Little Decoder (2023)</dd><dt>지금</dt><dd>루프 모델의 추측 디코딩, 루프 모델의 메모리 줄이기</dd><dt class="y">2027</dt><dd>추측 디코딩과 KV 압축의 결합</dd></dl></a>
+            <a class="card lab" href="../../lab/agi-lab/index.html" data-r="국내" data-s="looped-transformer vla local-llm-vla"><h3>Algorithmic General Intelligence Laboratory (AGI-LAB)</h3><div class="muted">KAIST · Jinwoo Shin</div><p>로봇의 VLA(보고 듣고 움직이는 모델)와 멀티모달 모델이 과거, 촉각, 시각 정보를 잃지 않고 빠르게 판단하게 만드는 연구실이다.</p><dl class="flow"><dt>뿌리</dt><dd>Object-Aware Regularization for Addressing Causal Confusion in Imitation Learning (2021)</dd><dt>지금</dt><dd>기억하고 느끼는 VLA, 로봇의 속도와 정밀도, 잠재 공간 추론, 긴 영상 생성</dd><dt class="y">2027</dt><dd>접촉까지 예측하는 3D 월드 액션 모델</dd></dl></a>
+        </div>
+        <h2 class="gh">해외</h2>
+        <div class="grid wide">
+            <a class="card lab" href="../../lab/goldstein/index.html" data-r="해외" data-s="looped-transformer"><h3>Tom Goldstein Group</h3><div class="muted">University of Maryland, 미국 · Tom Goldstein</div><p>같은 층을 여러 번 반복해 더 깊이 생각하는 언어 모델을 만들고, 큰 모델의 학습 방법과 안전성도 함께 따지는 연구실이다.</p><dl class="flow"><dt>뿌리</dt><dd>Can You Learn an Algorithm? Generalizing from Easy to Hard Problems with Recurrent Networks (2021)</dd><dt>지금</dt><dd>반복 깊이 언어 모델, 문맥을 가중치로 옮기기, 학습 규모와 구조, 오염 데이터와 보상의 허점</dd><dt class="y">2027</dt><dd>난도에 따라 스스로 멈추는 반복 모델</dd></dl></a>
+            <a class="card lab" href="../../lab/google-research/index.html" data-r="해외" data-s="looped-transformer"><h3>Google Research</h3><div class="muted">Google, 미국 · Sanjiv Kumar, Sashank J. Reddi, Tal Schuster (논문 책임 저자 기준)</div><p>Google Research의 이 연구 줄기는 같은 층 묶음을 되풀이하는 루프 트랜스포머가 무엇을 표현하고 학습할 수 있는지 증명하고, 층 공유로 모델을 줄이는 방법을 찾는 곳이다.</p><dl class="flow"><dt>뿌리</dt><dd>Are Transformers universal approximators of sequence-to-sequence functions? (2019)</dd><dt>지금</dt><dd>루프 트랜스포머의 학습 이론, 추론에는 깊이가 필요하다, 층 공유 압축과 토큰별 깊이</dd><dt class="y">2027</dt><dd>선형 회귀 밖의 루프 이론</dd></dl></a>
+            <a class="card lab" href="../../lab/bytedance-seed/index.html" data-r="해외" data-s="looped-transformer"><h3>ByteDance Seed</h3><div class="muted">ByteDance, 중국 · Wenhao Huang, Ge Zhang (논문 교신 저자 기준)</div><p>ByteDance Seed의 이 연구 줄기는 같은 층을 여러 번 되풀이하는 루프 언어 모델을 조 단위 토큰으로 사전학습하고, 그 학습 규칙과 스케일링 법칙을 정리하는 곳이다.</p><dl class="flow"><dt>뿌리</dt><dd>MAP-Neo: Highly Capable and Transparent Bilingual Large Language Model Series (2024)</dd><dt>지금</dt><dd>루프 언어 모델의 대규모 사전학습, 루프 모델의 학습 규칙과 스케일링 법칙, 토큰보다 큰 단위의 잠재 추론</dd><dt class="y">2027</dt><dd>Loop-μP를 쓴 대형 MoE 루프 모델</dd></dl></a>
+            <a class="card lab" href="../../lab/htail/index.html" data-r="해외" data-s="looped-transformer"><h3>Human-Centered Transformative AI Lab (HTAIL)</h3><div class="muted">Hasso Plattner Institute, 독일 · Georgios Kaissis</div><p>루프 언어 모델에서 반복 한 번이 주는 이득과 비용을 재고, 그 이득을 실제 추론 속도로 바꾸는 연구실이다.</p><dl class="flow"><dt>뿌리</dt><dd>Beyond the Calibration Point: Mechanism Comparison in Differential Privacy (2024)</dd><dt>지금</dt><dd>반복의 가치 재기, 반복별 데이터 영향, 깊이가 다른 토큰의 서빙</dd><dt class="y">2027</dt><dd>추론 비용까지 넣은 루프 스케일링 법칙</dd></dl></a>
+            <a class="card lab" href="../../lab/ellis-tuebingen/index.html" data-r="해외" data-s="looped-transformer"><h3>ELLIS Institute Tübingen</h3><div class="muted">ELLIS Institute Tübingen / MPI for Intelligent Systems, 독일 · Jonas Geiping, Antonio Orvieto</div><p>같은 층을 반복하는 모델을 더 빠르고 안정되게 만들고, 그 밑에 있는 학습과 신호의 움직임을 이론으로 설명하는 두 그룹(Geiping, Orvieto)이다.</p><dl class="flow"><dt>뿌리</dt><dd>Resurrecting Recurrent Neural Networks for Long Sequences (2023)</dd><dt>지금</dt><dd>반복 깊이 언어 모델, 안정된 루프와 멈춤, 학습 설정의 이론과 실측, 시퀀스 구조 비교</dd><dt class="y">2027</dt><dd>여러 요청을 함께 처리하는 병렬 샘플러</dd></dl></a>
+        </div>
+    </div>
+    <div class="panel" id="panel-conf" role="tabpanel" aria-labelledby="tab-conf" data-src="../../data/list/looped-transformer.json" data-up="../../">
+        <div class="bar">
+            <input class="q" type="search" placeholder="제목, 저자, 요약" aria-label="제목, 저자, 요약으로 찾기">
+            <select class="venue" aria-label="학회"><option value="">모든 학회</option></select>
+            <select class="year" aria-label="연도"><option value="">모든 연도</option></select>
+            <span class="count muted" aria-live="polite">목록을 불러오는 중입니다.</span>
+        </div>
+        <div class="list grid wide"></div>
+        <button type="button" class="more btn s" style="margin-top:18px" hidden>더 보기</button>
+    </div>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+<script src="../../assets/map.js?v=3"></script>
+<script src="../../assets/section.js?v=3"></script>
 </body>
 </html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documenting Large Webtext Corpora: A Case Study on the Colossal Clean Crawled Corpus | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="웹 말뭉치 C4에 무엇이 들어 있고 무엇이 걸러졌는지 조사해 기록했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/pre-training/index.html">Pre-training</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Documenting Large Webtext Corpora: A Case Study on the Colossal Clean Crawled Corpus</h1>
+    <p class="one">웹 말뭉치 C4에 무엇이 들어 있고 무엇이 걸러졌는지 조사해 기록했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Jesse Dodge,</span> <span class="author">Maarten Sap,</span> <span class="author">Ana Marasović,</span> <span class="author">William Agnew,</span> <span class="author">Gabriel Ilharco,</span> <span class="author">Dirk Groeneveld,</span> <span class="author">Margaret Mitchell,</span> <span class="author">Matt Gardner</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2021</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2021</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2104.08758;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>언어 모델은 인터넷을 긁어 만든 거대한 말뭉치로 학습하지만, 그런 말뭉치는 설명이 거의 없는 채로 공개되곤 한다. 무엇을 배우는지 알기 어렵다는 뜻이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Common Crawl의 한 시점 자료에 필터를 걸어 만든 C4를 골라 뜯어보았다. 글의 출처, 글의 내용, 필터가 버린 글을 차례로 조사했다. 끝으로 웹 규모 데이터를 만들고 기록하는 방법을 권고했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="690" height="588" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>특허나 미군 웹사이트처럼 예상 밖의 출처가 많았고, 기계가 만든 글과 다른 NLP 평가 세트의 문제도 섞여 있었다. 금칙어 필터는 소수자가 썼거나 소수자를 다룬 글을 유독 많이 지웠다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-2020.acl-main.740/index.html">Don&#x27;t Stop Pretraining: Adapt Language Models to Domains and Tasks</a><br>목표 분야와 과제의 글로 한 번 더 사전학습하면 성능이 오른다</li>
+<li><a href="../2401.02954/index.html">DeepSeek LLM: Scaling Open-Source Language Models with Longtermism</a><br>스케일링 법칙을 다시 살펴 7B와 67B 공개 언어 모델을 만들었다</li>
+<li><a href="../2408.14158/index.html">Fire-Flyer AI-HPC: A Cost-Effective Software-Hardware Co-Design for Deep Learning</a><br>PCIe GPU 1만 개로 DGX급 학습 성능을 절반 비용에 얻은 클러스터</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HERALD: High-Throughput Block Diffusion LLM Inference via CPU-GPU Cooperative KV Cache Retrieval | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="다음 블록에 쓸 KV를 CPU가 미리 찾아 두어 block diffusion LLM을 최대 3.70배 빠르게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/looped-transformer/index.html">Looped Transformer</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>HERALD: High-Throughput Block Diffusion LLM Inference via CPU-GPU Cooperative KV Cache Retrieval</h1>
+    <p class="one">다음 블록에 쓸 KV를 CPU가 미리 찾아 두어 block diffusion LLM을 최대 3.70배 빠르게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Omin Kwon,</span> <span class="author">Doyeon Kim,</span> <span class="author">Jongseok Park,</span> <span class="author">Seung Yul Lee,</span> <span class="author">Sehoon Kim,</span> <span class="author">Ion Stoica,</span> <span class="author">Jae W. Lee</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2606.21633;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>토큰을 블록 단위로 한꺼번에 만드는 block diffusion LLM도 문맥이 길면 KV cache가 발목을 잡는다. cache를 CPU 메모리에 두고 일부만 GPU로 가져오는 방법은, 고르고 옮기는 동안 GPU가 놀게 된다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>한 블록에서 한 번 고른 KV는 그 블록의 모든 복원 단계에서 다시 쓸 수 있다. HERALD는 GPU가 지금 블록을 만드는 동안 CPU가 다음 블록에 쓸 후보를 미리 찾게 한다. 다음 블록이 시작되면 GPU가 실제 query로 후보를 추려 최종 KV를 정한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="739" height="1141" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>모델 네 개에서 전체 KV를 쓸 때와 거의 같은 정확도를 냈다. 처리량은 GPU만 쓰는 방식의 최대 3.70배, 기존 방법 MAGE의 2.59배였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2605.03413/index.html">Learning to Theorize the World from Observation</a><br>관찰만 보고 세상의 작동 원리를 프로그램 형태의 이론으로 배우게 했다</li>
+<li><a href="../2502.10424/index.html">QuantSpec: Self-Speculative Decoding with Hierarchical Quantized KV Cache</a><br>4비트로 줄인 자기 자신을 초안 모델로 써서 긴 문맥 생성을 최대 2.5배 빠르게 했다</li>
+<li><a href="../2610.04537/index.html">PhaseGate: Phase-Aware CPU Retrieval Scheduling for On-Device LLMs on Unified Memory</a><br>LLM의 단계에 따라 CPU 검색량을 조절해 기기 안에서 검색 처리량을 2.0배로 높였다</li>
+<li><a href="../2610.37651/index.html">GEPA-Curator: Curated Learning for Self Improving Agents</a><br>배울 가치가 있는 과제만 골라 주어 에이전트의 프롬프트 최적화를 개선했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

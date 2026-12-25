@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delta Tuning: A Comprehensive Study of Parameter Efficient Methods for Pre-trained Language Models | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="파라미터 일부만 고치는 미세 조정법들을 delta tuning으로 묶어 정리하고 비교했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/post-training/index.html">Post-training</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Delta Tuning: A Comprehensive Study of Parameter Efficient Methods for Pre-trained Language Models</h1>
+    <p class="one">파라미터 일부만 고치는 미세 조정법들을 delta tuning으로 묶어 정리하고 비교했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Ning Ding,</span> <span class="author">Yujia Qin,</span> <span class="author">Guang Yang,</span> <span class="author">...,</span> <span class="author">Zhiyuan Liu,</span> <span class="author">...,</span> <span class="author">Maosong Sun</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv 2022</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2022</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2203.06904;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사전 학습 언어 모델은 클수록 성능이 좋은 편이다. 하지만 큰 모델의 파라미터를 전부 미세 조정하고 과제마다 따로 저장하는 것은 현실적으로 거의 불가능하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>파라미터의 작은 일부만 바꾸고 나머지는 그대로 두는 방법들을 delta tuning이라 부르고 정리했다. 새 부품을 더하는 방식, 고칠 부분을 지정하는 방식, 파라미터를 다르게 표현하는 방식의 세 무리로 나눴다. 왜 잘되는지를 최적화와 최적 제어의 눈으로 설명하는 틀도 제안한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="427" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>대표 방법들을 NLP 과제 100개 이상에서 비교했다. 저자들은 전체 미세 조정과 맞먹는 성능을 낸 방법들이 있음을 최근 연구들에서 짚는다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../1606.03476/index.html">Generative Adversarial Imitation Learning</a><br>GAN처럼 전문가와 겨루게 해 시범에서 정책을 바로 배우는 GAIL을 만들었다</li>
+<li><a href="../1904.02792/index.html">Unifying Human and Statistical Evaluation for Natural Language Generation</a><br>사람 평가와 통계 평가를 합쳐 생성문의 품질과 다양성을 한 번에 재는 HUSE를 만들었다</li>
+<li><a href="../2305.14233/index.html">Enhancing Chat Language Models by Scaling High-quality Instructional Conversations</a><br>여러 번 주고받는 대화 150만 개로 LLaMA를 학습해 Vicuna보다 나은 모델을 얻었다</li>
+<li><a href="../2404.02078/index.html">Advancing LLM Reasoning Generalists with Preference Trees</a><br>추론용 정렬 데이터 UltraInteract로 학습해 GPT-3.5 Turbo를 넘는 공개 모델을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

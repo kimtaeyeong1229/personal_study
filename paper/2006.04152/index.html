@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BERT Loses Patience: Fast and Robust Inference with Early Exit | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="중간 층의 예측이 계속 같으면 멈춰 BERT류 추론을 빠르게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../ml/query/index.html">Query</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html" aria-current="true">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>BERT Loses Patience: Fast and Robust Inference with Early Exit</h1>
+    <p class="one">중간 층의 예측이 계속 같으면 멈춰 BERT류 추론을 빠르게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wangchunshu Zhou,</span> <span class="author">Canwen Xu,</span> <span class="author">Tao Ge,</span> <span class="author">Julian McAuley,</span> <span class="author">Ke Xu,</span> <span class="author">Furu Wei</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2020</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>June 2020</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2006.04152;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사전학습 언어 모델은 층이 많아 추론이 느리다. 일찍 답을 낼 수 있는 입력도 끝까지 계산하다가 오히려 틀리는 overthinking 문제도 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>층마다 작은 분류기를 하나씩 붙인다. 층을 올라가며 나온 예측이 정해 둔 횟수만큼 연달아 바뀌지 않으면 그 자리에서 계산을 멈추고 답을 낸다. 기존 모델에 덧붙이기만 하면 되는 간단한 방법이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="598" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>더 적은 층으로 예측하니 추론이 효율적이었다. ALBERT 실험에서는 정확도와 견고함도 좋아져, 기존 조기 종료 방법보다 정확도와 속도의 균형이 나았다고 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2306.04176/index.html">When to Read Documents or QA History: On Unified and Selective Open-domain QA</a><br>답의 확신도를 보고 문서와 기존 문답 가운데 무엇을 쓸지 고른다</li>
+<li><a href="../2402.15838/index.html">ListT5: Listwise Reranking with Fusion-in-Decoder Improves Zero-shot Retrieval</a><br>문서 여러 개를 함께 비교해 순위를 다시 매기는 모델로 검색을 개선했다</li>
+<li><a href="../2303.04673/index.html">Cost-Effective Hyperparameter Optimization for Large Language Model Generation Inference</a><br>응답 개수나 temperature 같은 추론 설정을 적은 비용으로 최적화했다</li>
+<li><a href="../2305.18395/index.html">Knowledge-Augmented Reasoning Distillation for Small Language Models in Knowledge-Intensive Tasks</a><br>외부 지식을 찾아 주며 LLM의 추론을 작은 모델에 가르쳤다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

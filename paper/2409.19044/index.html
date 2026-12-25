@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the Inductive Bias of Stacking Towards Improving Reasoning | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="층을 조금씩 쌓는 학습이 속도뿐 아니라 추론 능력에도 이로웠다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/looped-transformer/index.html">Looped Transformer</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>On the Inductive Bias of Stacking Towards Improving Reasoning</h1>
+    <p class="one">층을 조금씩 쌓는 학습이 속도뿐 아니라 추론 능력에도 이로웠다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Nikunj Saunshi,</span> <span class="author">Stefani Karp,</span> <span class="author">Shankar Krishnan,</span> <span class="author">Sobhan Miryoosefi,</span> <span class="author">Sashank J. Reddi,</span> <span class="author">Sanjiv Kumar</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>September 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2409.19044;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>gradual stacking은 작은 모델의 층으로 더 깊은 모델을 초기화하며 단계적으로 키우는 학습법이다. 효율은 좋지만 이렇게 키운 모델이 어떤 성향을 갖는지는 거의 연구되지 않았다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 변형 방법인 MIDAS를 제안하고 보통의 학습과 비교했다. 추론의 기본 조각이 되는 간단한 합성 과제들도 만들어, 미세조정을 할 때와 하지 않을 때를 모두 시험했다. 원인은 같은 층을 반복하는 looped 모델과의 관련성에서 찾았다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="415" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>언어 모델 학습이 최대 40% 빨라졌다. perplexity는 보통 학습과 비슷하거나 조금 나빴는데도 독해와 수학 같은 추론 과제는 더 잘했다. 1B, 2B, 8B 모델에서 확인했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2405.17399/index.html">Transformers Can Do Arithmetic with the Right Embeddings</a><br>숫자의 자릿수 위치를 알려 주는 임베딩으로 긴 덧셈을 풀게 했다</li>
+<li><a href="../1912.10077/index.html">Are Transformers universal approximators of sequence-to-sequence functions?</a><br>Transformer가 거의 모든 연속 시퀀스 변환 함수를 흉내 낼 수 있음을 증명했다</li>
+<li><a href="../2207.07061/index.html">Confident Adaptive Language Modeling</a><br>쉬운 토큰은 앞 층에서 일찍 끝내 생성 속도를 최대 3배로 높였다</li>
+<li><a href="../2406.08918/index.html">Beyond the Calibration Point: Mechanism Comparison in Differential Privacy</a><br>같은 (ε, δ)를 내세운 프라이버시 기법들의 숨은 위험 차이를 쟀다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

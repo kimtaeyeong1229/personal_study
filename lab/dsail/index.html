@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Data Science &amp; AI Laboratory (DSAIL) | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="SAE와 어텐션 헤드 분석으로 의료 시계열 모델과 비전언어 모델이 무엇을 근거로 답하는지 밝히는 연구실이다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">국내 · 서울대학교</p>
+    <h1>Data Science &amp; AI Laboratory (DSAIL)</h1>
+    <p class="lede">SAE와 어텐션 헤드 분석으로 의료 시계열 모델과 비전언어 모델이 무엇을 근거로 답하는지 밝히는 연구실이다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Sungroh Yoon</small></span><a class="pill" href="../../transformer-circuits/index.html#labs">Transformer Circuits</a><a class="pill" href="https://data.snu.ac.kr/">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>비전언어 모델의 내부 부품</h3><p>이미지를 받는 언어 모델에서 어떤 특징과 어텐션 헤드가 일하는지 찾는다. SAVE는 이미지를 제대로 볼 때 켜지는 특징을 키워 환각을 줄였고, 다른 논문은 이미지를 바라보는 헤드와 내용을 옮기는 헤드가 다름을 보였다.</p><ul class="refs"><li><a href="../../paper/2512.07730/index.html">SAVE: Sparse Autoencoder-Driven Visual Information Enhancement for Mitigating Object Hallucination</a> <span class="muted">WACV 2026</span></li><li><a href="../../paper/2611.04903/index.html">Heads That Write, Not Just Point: Image Retrieval Heads in Vision-Language Models</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+            <div class="card text"><h3>임상 시계열 해석</h3><p>중환자실 기록으로 예측하는 모델을 의사가 쓰는 말에 가깝게 설명한다. TI-SAE는 언제, 어떤 검사 항목들이 함께 쓰였는지를 개념 하나로 묶는다.</p><ul class="refs"><li><a href="../../paper/2611.03420/index.html">Temporal Island Sparse Autoencoders for Interpreting Clinical Time-Series Models</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+            <div class="card text"><h3>설명 가능한 언어 모델과 편향 교정</h3><p>LLM 안의 유도 헤드(앞에 나온 패턴을 이어 쓰는 부품)를 투명한 모듈로 다시 만들었다. 예·아니오 질문에서 &#x27;아니오&#x27;로 쏠리는 헤드를 찾아 그 부분만 고치기도 했다.</p><ul class="refs"><li><a href="../../paper/2411.00066/index.html">Interpretable Next-token Prediction via the Generalized Induction Head</a> <span class="muted">NeurIPS 2025</span></li><li><a href="../../paper/2408.00137/index.html">Correcting Negative Bias in Large Language Models through Negative Attention Score Alignment</a> <span class="muted">NAACL 2025</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2020</div><div><h3><a href="../../paper/2010.13984/index.html">Interpretation of NLP models through input marginalization</a></h3><div class="muted">Siwon Kim, Jihun Yi, Eunji Kim, Sungroh Yoon · EMNLP 2020</div><p>단어의 중요도를 잴 때 단어를 그냥 지우면 모델이 본 적 없는 이상한 문장이 된다. 이 논문은 그 문제를 피하는 계산법을 냈다. 설명을 재는 방법 자체를 의심하는 태도가 어텐션 지도만으로 헤드를 판단하지 않는 최근 연구로 이어졌다.</p></div></li>
+            <li><div class="y">2023</div><div><h3><a href="../../paper/2306.01574/index.html">Probabilistic Concept Bottleneck Models</a></h3><div class="muted">Eunji Kim, Dahuin Jung, Sangha Park, Siwon Kim, Sungroh Yoon · ICML 2023</div><p>사람이 아는 개념을 먼저 예측하고 그 개념으로 답을 내는 모델에 불확실성을 더했다. 개념을 거쳐 설명한다는 목표가 SAE로 개념을 찾는 SAVE와 TI-SAE로 이어졌다. SAVE의 1저자 Sangha Park도 이 논문의 저자다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">이미 알려진 해석 도구를 가져오되, 그 도구의 기본 단위를 자기 문제에 맞게 바꾸는 방식으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>도구의 단위를 분야에 맞춘다. TI-SAE는 토큰 하나에 반응하던 SAE 특징을 시간 구간과 검사 항목의 묶음으로 바꾸었고, GIM은 유도 헤드의 원리만 떼어 투명한 예측기로 만들었다.</p><ul class="refs"><li><a href="../../paper/2611.03420/index.html">Temporal Island Sparse Autoencoders for Interpreting Clinical Time-Series Models</a> <span class="muted">NeurIPS 2026</span></li><li><a href="../../paper/2411.00066/index.html">Interpretable Next-token Prediction via the Generalized Induction Head</a> <span class="muted">NeurIPS 2025</span></li></ul></div>
+            <div class="card text"><p>흔히 하나로 보던 것을 둘로 나누어 잰다. 헤드가 이미지를 바라보는 정도와 실제로 내보낸 내용을 따로 재어 두 역할이 상당히 나뉘어 있음을 보였다.</p><ul class="refs"><li><a href="../../paper/2611.04903/index.html">Heads That Write, Not Just Point: Image Retrieval Heads in Vision-Language Models</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+            <div class="card text"><p>찾은 부품을 곧바로 고치는 데 쓴다. 환각과 부정 편향을 일으키는 특징이나 헤드를 먼저 가려내고 그 부분만 조정한다.</p><ul class="refs"><li><a href="../../paper/2512.07730/index.html">SAVE: Sparse Autoencoder-Driven Visual Information Enhancement for Mitigating Object Hallucination</a> <span class="muted">WACV 2026</span></li><li><a href="../../paper/2408.00137/index.html">Correcting Negative Bias in Large Language Models through Negative Attention Score Alignment</a> <span class="muted">NAACL 2025</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>내용을 옮기는 헤드만 고치기</h3><p>이미지는 잘 바라보지만 내용을 옮기지 못하는 헤드를 골라 value와 출력 쪽 가중치만 조금 학습시키고, 여러 이미지를 비교하는 질문까지 다루는 연구를 할 가능성이 크다.</p><p class="why">근거: 이미지 검색 헤드 논문이 이 방법을 가능한 다음 방향으로 직접 적었다.</p><ul class="refs"><li><a href="../../paper/2611.04903/index.html">Heads That Write, Not Just Point: Image Retrieval Heads in Vision-Language Models</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>SAE 개념의 위치 검증과 환각 줄이기</h3><p>SAE 특징이 이미지의 맞는 자리에서 켜지는지 먼저 채점하고, 통과한 특징만 써서 SAVE처럼 답을 조종하는 연구가 나올 수 있다.</p><p class="why">근거: 연구실 목록에 비전 SAE의 개념 위치와 특징 쪼개짐을 평가하는 연구가 2027년 학회 채택작으로 올라 있다.</p><ul class="refs"><li><a href="../../paper/2512.07730/index.html">SAVE: Sparse Autoencoder-Driven Visual Information Enhancement for Mitigating Object Hallucination</a> <span class="muted">WACV 2026</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>입원 기간이 다른 환자까지 설명하기</h3><p>TI-SAE를 48시간 고정 칸에서 길이가 제각각인 기록으로 넓히고, 병원 기록용 foundation model이 쓰는 개념을 환자 사이에서 비교하는 연구를 할 법하다.</p><p class="why">근거: TI-SAE가 48시간 밖의 자료를 검증하지 못했다고 밝혔고, 연구실은 2026년에 병원 기록 foundation model 논문도 냈다.</p><ul class="refs"><li><a href="../../paper/2611.03420/index.html">Temporal Island Sparse Autoencoders for Interpreting Clinical Time-Series Models</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2611.04903/index.html" class="card pp f"><div><h3>Heads That Write, Not Just Point: Image Retrieval Heads in Vision-Language Models</h3><div class="muted">NeurIPS 2026 · J et al. · 2026-11</div><p>여러 이미지를 받은 모델에서, 맞는 이미지를 바라보는 헤드와 그 내용을 전달하는 헤드가 다름을 보였다.</p></div><img src="../../paper/2611.04903/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2611.03420/index.html" class="card pp f"><div><h3>Temporal Island Sparse Autoencoders for Interpreting Clinical Time-Series Models</h3><div class="muted">NeurIPS 2026 · M et al. · 2026-11</div><p>병원 기록으로 예측하는 AI가 언제, 어떤 검사 값을 보고 판단했는지 묶음으로 설명해 준다.</p></div><img src="../../paper/2611.03420/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2512.07730/index.html" class="card pp f"><div><h3>SAVE: Sparse Autoencoder-Driven Visual Information Enhancement for Mitigating Object Hallucination</h3><div class="muted">WACV 2026 · S et al. · 2025-12</div><p>이미지를 제대로 볼 때 켜지는 내부 특징을 키워, 없는 물체를 말하는 실수를 줄였다.</p></div><img src="../../paper/2512.07730/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2411.00066/index.html" class="card pp f"><div><h3>Interpretable Next-token Prediction via the Generalized Induction Head</h3><div class="muted">NeurIPS 2025 · E et al. · 2024-10</div><p>LLM 속 유도 헤드의 원리를 따로 떼어, 근거를 짚을 수 있는 다음 단어 예측기를 만들었다.</p></div><img src="../../paper/2411.00066/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://data.snu.ac.kr/index.php/publications/">data.snu.ac.kr</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

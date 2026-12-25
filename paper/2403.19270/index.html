@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sDPO: Don&#x27;t Use Your Data All at Once | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="DPO에 쓸 선호 데이터를 나눠 단계별로 학습해 정렬 성능을 높였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/pre-training/index.html">Pre-training</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>sDPO: Don&#x27;t Use Your Data All at Once</h1>
+    <p class="one">DPO에 쓸 선호 데이터를 나눠 단계별로 학습해 정렬 성능을 높였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Dahyun Kim,</span> <span class="author">Yungi Kim,</span> <span class="author">Wonho Song,</span> <span class="author">Hyeonwoo Kim,</span> <span class="author">Yunsu Kim,</span> <span class="author">Sanghoon Kim,</span> <span class="author">Chanjun Park</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>COLING 2025 Industry Track</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2403.19270;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM을 사람의 선호에 맞추는 일이 중요해졌고, 좋은 답과 나쁜 답의 쌍으로 바로 배우는 DPO가 널리 쓰인다. DPO에서는 학습의 기준이 되는 참조 모델이 함께 필요하다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>sDPO는 선호 데이터를 한꺼번에 쓰지 않고 여러 조각으로 나눠 차례로 학습한다. 단계가 넘어갈 때마다 더 잘 정렬된 모델을 다음 단계의 참조 모델로 삼을 수 있다. DPO 자체는 그대로 두고 데이터를 쓰는 순서를 바꾼 확장이다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="320" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>저자들은 참조 모델의 정렬이 더 정확해지고 최종 모델의 전체 성능도 크게 올랐다고 보고했다. 파라미터가 더 많은 유명 LLM들보다도 성능이 좋았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../acl-D19-1432/index.html">Distributionally Robust Language Modeling</a><br>가장 불리한 주제 조합까지 대비해 학습시켜 언어 모델의 perplexity를 낮췄다</li>
+<li><a href="../2211.09110/index.html">Holistic Evaluation of Language Models</a><br>언어 모델 30개를 같은 조건에서 여러 상황과 지표로 폭넓게 비교했다</li>
+<li><a href="../2601.01792/index.html">HyperCLOVA X 8B Omni</a><br>글, 소리, 이미지를 모두 입력과 출력으로 다루는 80억 규모 모델을 만들었다</li>
+<li><a href="../2612.08728/index.html">Solar Delta Attention: Channel-Grouped Decay Gates for Chunkwise Delta-Rule Linear Attention</a><br>감쇠 gate를 채널 16개씩 묶어 KDA와 비슷한 손실로 더 빠른 linear attention을 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

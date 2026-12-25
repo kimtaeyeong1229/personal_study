@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MINT-SJTU (Machine Intelligence and Interaction Lab) | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="10억 파라미터가 안 되는 작은 VLA에 깊이, 움직임 예측, 기억 같은 능력을 가볍게 더하는 곳이다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">해외 · Shanghai Jiao Tong University, 중국</p>
+    <h1>MINT-SJTU (Machine Intelligence and Interaction Lab)</h1>
+    <p class="lede">10억 파라미터가 안 되는 작은 VLA에 깊이, 움직임 예측, 기억 같은 능력을 가볍게 더하는 곳이다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Bo Zhao</small></span><a class="pill" href="../../robotics/local-llm-vla/index.html#labs">Local LLM + VLA</a><a class="pill" href="https://mint-sjtu.github.io/">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>Evo 소형 VLA</h3><p>작은 시각 언어 모델의 이해 능력을 지키면서 행동을 내는 부분을 붙인다. Evo-1은 0.77B 크기로 로봇 데이터 사전학습 없이 학습했다.</p><ul class="refs"><li><a href="../../paper/2511.04555/index.html">Evo-1: Lightweight Vision-Language-Action Model with Preserved Semantic Alignment</a> <span class="muted">CVPR 2026</span></li></ul></div>
+            <div class="card text"><h3>공간과 움직임 이해</h3><p>깊이 센서 없이 RGB 이미지에서 깊이 단서를 뽑고, 미래 이미지 대신 미래의 움직임을 예측하게 한다.</p><ul class="refs"><li><a href="../../paper/2605.14950/index.html">Evo-Depth: A Lightweight Depth-Enhanced Vision-Language-Action Model</a> <span class="muted">NeurIPS 2026</span></li><li><a href="../../paper/2610.12936/index.html">Evo-World: A Lightweight Vision-Language-Action Model with Future Motion Prediction via Optical-Flow Supervision</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>짧은 기억</h3><p>지난 여러 프레임을 몇 개의 토큰으로 압축해 행동 생성에 넣는다. 하얼빈공대가 이끌고 Bo Zhao가 함께한 연구다.</p><ul class="refs"><li><a href="../../paper/2610.25927/index.html">CondenseVLA: Learnable History Condensation for Efficient Multi-Frame VLA</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2024</div><div><h3><a href="../../paper/2402.11530/index.html">Efficient Multimodal Learning from Data-centric Perspective</a></h3><div class="muted">Muyang He, Yexin Liu, Boya Wu, Jianhao Yuan, Yueze Wang, Tiejun Huang, Bo Zhao · arXiv 2024</div><p>작은 멀티모달 모델 Bunny를 소개한 논문이다. 20억 장 규모의 LAION-2B에서 좋은 자료 200만 개를 골라 학습하면 작은 모델도 큰 모델에 맞설 수 있음을 보였다. 크기를 키우지 않고 성능을 얻는 목표가 Evo 시리즈로 이어졌다.</p></div></li>
+            <li><div class="y">2024</div><div><h3><a href="../../paper/2406.13642/index.html">SpatialBot: Precise Spatial Understanding with Vision Language Models</a></h3><div class="muted">Wenxiao Cai, ..., Bo Zhao · ICRA 2025</div><p>VLM에 RGB와 깊이 이미지를 함께 넣어 거리와 위치를 묻는 질문에 답하게 했다. 로봇에게 깊이 이해가 필요하다는 문제의식이 Evo-Depth로 이어졌고, 이때는 깊이 입력 없이 RGB만 쓰도록 바뀌었다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">모델 크기를 먼저 묶어 두고, 큰 모델이 무거운 장치로 얻던 능력을 작은 특징으로 바꿔 넣는 방식으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>무거운 예측 대상을 행동에 필요한 최소 신호로 바꾼다. Evo-Depth는 깊이 지도 대신 깊이 특징을, Evo-World는 미래 이미지 대신 움직임의 잠재 표현을 쓴다.</p><ul class="refs"><li><a href="../../paper/2605.14950/index.html">Evo-Depth: A Lightweight Depth-Enhanced Vision-Language-Action Model</a> <span class="muted">NeurIPS 2026</span></li><li><a href="../../paper/2610.12936/index.html">Evo-World: A Lightweight Vision-Language-Action Model with Future Motion Prediction via Optical-Flow Supervision</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>새 부품이 원래의 이해 능력을 망치지 않게 학습 순서와 기울기를 나눈다. Evo-1은 두 단계, Evo-Depth는 세 단계로 학습하고, Evo-World는 움직임 학습과 행동 학습의 기울기를 분리했다.</p><ul class="refs"><li><a href="../../paper/2511.04555/index.html">Evo-1: Lightweight Vision-Language-Action Model with Preserved Semantic Alignment</a> <span class="muted">CVPR 2026</span></li><li><a href="../../paper/2605.14950/index.html">Evo-Depth: A Lightweight Depth-Enhanced Vision-Language-Action Model</a> <span class="muted">NeurIPS 2026</span></li><li><a href="../../paper/2610.12936/index.html">Evo-World: A Lightweight Vision-Language-Action Model with Future Motion Prediction via Optical-Flow Supervision</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>한 번에 한 가지 부족한 능력을 고른다. Evo-1 뒤에 공간 감각과 움직임 예측을 각각 별도 논문으로 더했고, 매번 메모리와 속도를 성공률과 함께 쟀다.</p><ul class="refs"><li><a href="../../paper/2511.04555/index.html">Evo-1: Lightweight Vision-Language-Action Model with Preserved Semantic Alignment</a> <span class="muted">CVPR 2026</span></li><li><a href="../../paper/2605.14950/index.html">Evo-Depth: A Lightweight Depth-Enhanced Vision-Language-Action Model</a> <span class="muted">NeurIPS 2026</span></li><li><a href="../../paper/2610.12936/index.html">Evo-World: A Lightweight Vision-Language-Action Model with Future Motion Prediction via Optical-Flow Supervision</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag hi">가능성 높음</span><h3>3D 움직임을 예측하는 Evo</h3><p>Evo-World의 2D 광학 흐름 목표에 Evo-Depth의 깊이 특징을 합쳐, 물체가 앞뒤로 움직이는 것까지 예측하는 1B 이하 VLA를 만들 가능성이 크다.</p><p class="why">근거: Evo-World는 2D 이동만 배우는 점을 한계로 들고, 기하를 고려한 학습 신호를 다음 과제로 적었다.</p><ul class="refs"><li><a href="../../paper/2610.12936/index.html">Evo-World: A Lightweight Vision-Language-Action Model with Future Motion Prediction via Optical-Flow Supervision</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2605.14950/index.html">Evo-Depth: A Lightweight Depth-Enhanced Vision-Language-Action Model</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>실제 로봇 기록으로 하는 강화학습</h3><p>2026년 10월에 낸 Evo-RL의 학습 방식을 1B 이하 Evo 모델에 붙여, 저가 로봇 팔의 성공과 실패 기록으로 작은 VLA를 다듬는 연구를 할 법하다.</p><p class="why">근거: Evo-RL은 더 큰 π0.5에서 시작한 정책으로 실험했고, 지금까지의 Evo 모델 논문은 주로 시범을 따라 하는 학습을 썼다.</p><ul class="refs"><li><a href="../../paper/2511.04555/index.html">Evo-1: Lightweight Vision-Language-Action Model with Preserved Semantic Alignment</a> <span class="muted">CVPR 2026</span></li><li><a href="../../paper/2610.12936/index.html">Evo-World: A Lightweight Vision-Language-Action Model with Future Motion Prediction via Optical-Flow Supervision</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2610.13345/index.html">Evo-RL: Iterative Robot Reinforcement Learning from Selective Experience</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>이동 로봇과 전신 조작</h3><p>Evo-Depth의 가벼운 깊이 특징을 바퀴 달린 로봇에 옮겨, 카메라 위치가 계속 바뀌는 조작을 시험할 가능성이 있다.</p><p class="why">근거: Evo-Depth는 고정된 팔의 탁자 작업만 다뤘다고 밝히고 이동 조작과 전신 동작을 남은 범위로 들었다.</p><ul class="refs"><li><a href="../../paper/2605.14950/index.html">Evo-Depth: A Lightweight Depth-Enhanced Vision-Language-Action Model</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2511.04555/index.html" class="card pp f"><div><h3>Evo-1: Lightweight Vision-Language-Action Model with Preserved Semantic Alignment</h3><div class="muted">CVPR 2026 · T et al. · 2025-11</div><p>로봇 데이터 사전학습 없이 0.77B 크기로 큰 VLA보다 높은 성공률을 냈다</p></div><img src="../../paper/2511.04555/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2605.14950/index.html" class="card pp f"><div><h3>Evo-Depth: A Lightweight Depth-Enhanced Vision-Language-Action Model</h3><div class="muted">NeurIPS 2026 · T et al. · 2026-05</div><p>깊이 센서 없이 여러 카메라 RGB에서 깊이 단서를 뽑아 쓰는 0.9B 크기의 작은 VLA를 만들었다.</p></div><img src="../../paper/2605.14950/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2610.25927/index.html" class="card pp f"><div><h3>CondenseVLA: Learnable History Condensation for Efficient Multi-Frame VLA</h3><div class="muted">NeurIPS 2026 · F et al. · 2026-10</div><p>지난 여러 프레임 정보를 몇 개의 슬롯 토큰으로 압축해 확산 VLA에 과거 기억을 넣었다.</p></div><img src="../../paper/2610.25927/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2610.12936/index.html" class="card pp f"><div><h3>Evo-World: A Lightweight Vision-Language-Action Model with Future Motion Prediction via Optical-Flow Supervision</h3><div class="muted">arXiv · Z et al. · 2026-10</div><p>미래 이미지 대신 미래 움직임을 잠재 공간에서 예측하도록 작은 VLA를 학습했다.</p></div><img src="../../paper/2610.12936/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://mint-sjtu.github.io/">mint-sjtu.github.io</a> · <a href="https://github.com/MINT-SJTU">github.com</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

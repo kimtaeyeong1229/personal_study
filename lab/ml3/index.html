@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Machine and Language Learning Lab (ML3) | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="LLM의 답과 채점을 믿어도 되는지 따지고, 모델 내부 값을 읽거나 밀어서 행동을 바로잡는 연구실이다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">국내 · 연세대학교</p>
+    <h1>Machine and Language Learning Lab (ML3)</h1>
+    <p class="lede">LLM의 답과 채점을 믿어도 되는지 따지고, 모델 내부 값을 읽거나 밀어서 행동을 바로잡는 연구실이다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Jaehyung Kim</small></span><a class="pill" href="../../transformer-circuits/index.html#labs">Transformer Circuits</a><a class="pill" href="../../ml/jev/index.html#labs">Jev</a><a class="pill" href="https://ml3.yonsei.ac.kr/">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>내부 활성값 해석과 조종</h3><p>모델 안을 흐르는 숫자(활성값)에서 의미 있는 부분을 찾고, 그 부분만 밀어 행동을 바꾼다. 유난히 큰 차원이 분야 지식을 맡는다는 것을 보였고, DIRECTER는 지시를 강조하되 문장이 어색해지면 힘을 뺀다.</p><ul class="refs"><li><a href="../../paper/2603.00029/index.html">Embracing Anisotropy: Turning Massive Activations into Interpretable Control Knobs for Large Language Models</a> <span class="muted">ACL 2026</span></li><li><a href="../../paper/2603.06745/index.html">Enhancing Instruction Following of LLMs via Activation Steering with Dynamic Rejection</a> <span class="muted">ICLR 2026</span></li><li><a href="../../paper/2606.08236/index.html">Shared Semantics, Divergent Mechanisms: Unsupervised Feature Discovery by Aligning Semantics and Mechanisms</a> <span class="muted">ICML 2026</span></li></ul></div>
+            <div class="card text"><h3>답 고르기와 확신도</h3><p>여러 답 중 좋은 답을 따로 학습한 채점 모델 없이 고르는 문제를 다룬다. ReFeri는 풀이 예시를 답 고르기에 다시 쓰고, 다른 논문은 확신 점수가 추론의 논리를 거의 보지 못한다는 것을 보였다.</p><ul class="refs"><li><a href="../../paper/2506.17251/index.html">Training-free LLM Verification via Recycling Few-shot Examples</a> <span class="muted">EMNLP 2026</span></li><li><a href="../../paper/2601.13735/index.html">Reasoning or Fluency? Dissecting Probabilistic Confidence in Best-of-N Selection</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>LLM 심판과 안전성</h3><p>LLM이 채점자로 일할 때 생기는 편향을 사람의 판단과 견주어 찾고 줄인다. AMIS는 안전장치를 뚫는 문장과 채점 기준을 함께 다듬어 모델의 빈틈을 찾는다.</p><ul class="refs"><li><a href="../../paper/2611.33065/index.html">Auditing the Judge: Human-Derived Bias Discovery, Quantification, and Mitigation in LLM Judges</a> <span class="muted">NeurIPS 2026</span></li><li><a href="../../paper/2511.01375/index.html">Align to Misalign: Automatic LLM Jailbreak with Meta-Optimized LLM Judges</a> <span class="muted">ICLR 2026</span></li></ul></div>
+            <div class="card text"><h3>학습 데이터 오염 탐지</h3><p>강화학습(RL)으로 훈련한 모델이 시험 문제를 미리 봤는지 알아낸다. LaRA는 출력 확률 대신 층마다의 내부 반응을 본다.</p><ul class="refs"><li><a href="../../paper/2605.29888/index.html">LaRA: Layer-wise Representation Analysis for Detecting Data Contamination in RL Post-Training</a> <span class="muted">Findings of EMNLP 2026</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2023</div><div><h3><a href="../../paper/2305.19344/index.html">infoVerse: A Universal Framework for Dataset Characterization with Multidimensional Meta-information</a></h3><div class="muted">Jaehyung Kim, Yekyung Kim, Karin de Langis, Jinwoo Shin, Dongyeop Kang · ACL 2023</div><p>김재형 교수가 1저자인 연구실 이전의 연구다. 데이터 하나하나를 모델에서 얻은 여러 신호로 나타내고, 어떤 데이터를 골라 쓸지 정했다. 모델이 내는 신호로 데이터의 성질을 읽는다는 생각이 LaRA의 오염 탐지와 이어진다.</p></div></li>
+            <li><div class="y">2024</div><div><h3><a href="../../paper/2404.13081/index.html">SuRe: Summarizing Retrievals using Answer Candidates for Open-domain QA of LLMs</a></h3><div class="muted">Jaehyung Kim, Jaehyun Nam, Sangwoo Mo, Jongjin Park, Sang-Woo Lee, Minjoon Seo, Jung-Woo Ha, Jinwoo Shin · ICLR 2024</div><p>답 후보를 먼저 만들고, 후보마다 검색 문서를 요약한 뒤 근거가 가장 튼튼한 답을 고른다. 추가 학습 없이 여러 답 중 하나를 검증해 고르는 틀이 ReFeri와 Best-of-N 연구로 이어졌다.</p></div></li>
+            <li><div class="y">2025</div><div><h3><a href="../../paper/2406.04412/index.html">Spread Preference Annotation: Direct Preference Judgment for Efficient LLM Alignment</a></h3><div class="muted">Dongyoung Kim, Kimin Lee, Jinwoo Shin, Jaehyung Kim · ICLR 2025</div><p>사람이 고른 선호 데이터를 조금만 주고, 모델이 스스로 어느 답이 나은지 판단해 데이터를 늘렸다. 모델의 판단을 얼마나 믿을 수 있는지가 지금의 LLM 심판 편향 연구에서 직접적인 질문이 되었다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">널리 쓰는 신호가 정말 무엇을 재는지 먼저 시험하고, 추가 학습 없이 그 신호를 고쳐 쓰는 방식으로 아이디어를 얻는 것으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>당연하게 믿던 점수를 일부러 흔들어 본다. 풀이 문장을 뒤섞어도 확신 점수로 고른 답의 정확도가 거의 그대로임을 보였고, 사람과 LLM 심판이 갈린 사례를 모아 편향을 찾아냈다.</p><ul class="refs"><li><a href="../../paper/2601.13735/index.html">Reasoning or Fluency? Dissecting Probabilistic Confidence in Best-of-N Selection</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2611.33065/index.html">Auditing the Judge: Human-Derived Bias Discovery, Quantification, and Mitigation in LLM Judges</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+            <div class="card text"><p>버려지던 것을 다시 쓴다. ReFeri는 답을 만들 때 쓴 예시를 검증에 다시 쓰고, 부작용으로 여겨지던 큰 활성값은 분야별 손잡이로 쓴다.</p><ul class="refs"><li><a href="../../paper/2506.17251/index.html">Training-free LLM Verification via Recycling Few-shot Examples</a> <span class="muted">EMNLP 2026</span></li><li><a href="../../paper/2603.00029/index.html">Embracing Anisotropy: Turning Massive Activations into Interpretable Control Knobs for Large Language Models</a> <span class="muted">ACL 2026</span></li></ul></div>
+            <div class="card text"><p>출력만으로 가려지지 않으면 내부로 내려간다. LaRA는 확률 대신 층별 반응을 보고, 답을 묶는 Shared Semantics 논문은 뜻이 같은 답도 내부 과정으로 다시 나눈다.</p><ul class="refs"><li><a href="../../paper/2605.29888/index.html">LaRA: Layer-wise Representation Analysis for Detecting Data Contamination in RL Post-Training</a> <span class="muted">Findings of EMNLP 2026</span></li><li><a href="../../paper/2606.08236/index.html">Shared Semantics, Divergent Mechanisms: Unsupervised Feature Discovery by Aligning Semantics and Mechanisms</a> <span class="muted">ICML 2026</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>긴 추론과 에이전트 기록의 내부 묶기</h3><p>한 질문에 나온 여러 답을 뜻과 내부 과정으로 묶는 방법을 가볍게 만들어, 긴 추론이나 에이전트 기록에서 같은 결론에 이르는 서로 다른 과정을 찾는 연구를 할 가능성이 크다.</p><p class="why">근거: ICML 2026 논문이 긴 문맥으로 넓히는 것을 구체적인 다음 과제로 적었고, 계산 비용을 한계로 들었다.</p><ul class="refs"><li><a href="../../paper/2606.08236/index.html">Shared Semantics, Divergent Mechanisms: Unsupervised Feature Discovery by Aligning Semantics and Mechanisms</a> <span class="muted">ICML 2026</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 낮음</span><h3>LLM 심판의 편향을 내부에서 빼기</h3><p>HUB-J가 찾은 &#x27;망라한 목록&#x27;, &#x27;전문 용어&#x27; 같은 편향이 심판 모델의 어느 차원에 담기는지 찾고, 그 차원만 조종해 판정을 보정하는 연구가 나올 수 있다.</p><p class="why">근거: HUB-J는 지금 출력 점수만 회귀로 보정하는데, 같은 연구실에 소수 차원만 미는 조종법이 이미 있다.</p><ul class="refs"><li><a href="../../paper/2611.33065/index.html">Auditing the Judge: Human-Derived Bias Discovery, Quantification, and Mitigation in LLM Judges</a> <span class="muted">NeurIPS 2026</span></li><li><a href="../../paper/2603.00029/index.html">Embracing Anisotropy: Turning Massive Activations into Interpretable Control Knobs for Large Language Models</a> <span class="muted">ACL 2026</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>RL 오염의 원인 추적</h3><p>LaRA가 본 층별 반응이 외운 문제에서 왜 생기는지 훈련 중간 모델들을 따라가며 인과 개입으로 확인하고, 더 적은 계산으로 오염을 찾는 연구를 할 법하다.</p><p class="why">근거: LaRA 논문이 RL 훈련 과정과 외우기의 관계를 일부만 이해했다고 밝히고, 인과 분석과 값싼 변형 방법을 다음 과제로 들었다.</p><ul class="refs"><li><a href="../../paper/2605.29888/index.html">LaRA: Layer-wise Representation Analysis for Detecting Data Contamination in RL Post-Training</a> <span class="muted">Findings of EMNLP 2026</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2606.08236/index.html" class="card pp f"><div><h3>Shared Semantics, Divergent Mechanisms: Unsupervised Feature Discovery by Aligning Semantics and Mechanisms</h3><div class="muted">ICML 2026 · H et al. · 2026-06</div><p>같은 질문에 나온 여러 답을 뜻과 내부 작동 방식 두 가지로 함께 묶어, 숨은 차이를 찾았다.</p></div><img src="../../paper/2606.08236/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2603.06745/index.html" class="card pp f"><div><h3>Enhancing Instruction Following of LLMs via Activation Steering with Dynamic Rejection</h3><div class="muted">ICLR 2026 · M et al. · 2026-03</div><p>지시를 강조하되 문장이 어색해지면 바로 힘을 빼는 방식으로, 지시 따르기와 정답률을 함께 높였다.</p></div><img src="../../paper/2603.06745/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2603.00029/index.html" class="card pp f"><div><h3>Embracing Anisotropy: Turning Massive Activations into Interpretable Control Knobs for Large Language Models</h3><div class="muted">ACL 2026 · Y et al. · 2026-02</div><p>값이 유난히 큰 소수의 내부 차원이 분야별 지식을 담는다고 보고, 그 차원만 밀어 모델을 조종했다.</p></div><img src="../../paper/2603.00029/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2605.29888/index.html" class="card pp f"><div><h3>LaRA: Layer-wise Representation Analysis for Detecting Data Contamination in RL Post-Training</h3><div class="muted">Findings of EMNLP 2026 · M et al. · 2026-05</div><p>강화학습으로 훈련한 모델이 시험 문제를 미리 봤는지, 층마다의 내부 반응으로 알아냈다.</p></div><img src="../../paper/2605.29888/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2611.33065/index.html" class="card pp f"><div><h3>Auditing the Judge: Human-Derived Bias Discovery, Quantification, and Mitigation in LLM Judges</h3><div class="muted">NeurIPS 2026 · H et al. · 2026-11</div><p>사람과 LLM 채점이 갈린 사례에서 편향을 찾아내고, 얼마나 센지 재서 채점 결과에서 빼냈다.</p></div><img src="../../paper/2611.33065/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2601.13735/index.html" class="card pp f"><div><h3>Reasoning or Fluency? Dissecting Probabilistic Confidence in Best-of-N Selection</h3><div class="muted">arXiv · H et al. · 2026-01</div><p>모델의 확신 점수는 추론이 옳은지보다 글이 매끄러운지를 주로 본다.</p></div><img src="../../paper/2601.13735/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2511.01375/index.html" class="card pp f"><div><h3>Align to Misalign: Automatic LLM Jailbreak with Meta-Optimized LLM Judges</h3><div class="muted">ICLR 2026 · H et al. · 2025-11</div><p>공격 문장과 그 채점 기준을 함께 다듬어 언어 모델의 안전장치 빈틈을 찾는다.</p></div><img src="../../paper/2511.01375/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2506.17251/index.html" class="card pp f"><div><h3>Training-free LLM Verification via Recycling Few-shot Examples</h3><div class="muted">EMNLP 2026 · D et al. · 2025-06</div><p>문제를 풀 때 보여 준 예시를 다시 써서 여러 답 중 좋은 답을 고른다.</p></div><img src="../../paper/2506.17251/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://ml3.yonsei.ac.kr/">ml3.yonsei.ac.kr</a> · <a href="https://ml3.yonsei.ac.kr/news/">ml3.yonsei.ac.kr</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

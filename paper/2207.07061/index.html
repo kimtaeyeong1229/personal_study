@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confident Adaptive Language Modeling | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="쉬운 토큰은 앞 층에서 일찍 끝내 생성 속도를 최대 3배로 높였다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/looped-transformer/index.html">Looped Transformer</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Confident Adaptive Language Modeling</h1>
+    <p class="one">쉬운 토큰은 앞 층에서 일찍 끝내 생성 속도를 최대 3배로 높였다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Tal Schuster,</span> <span class="author">Adam Fisch,</span> <span class="author">Jai Gupta,</span> <span class="author">Mostafa Dehghani,</span> <span class="author">Dara Bahri,</span> <span class="author">Vinh Q. Tran,</span> <span class="author">Yi Tay,</span> <span class="author">Donald Metzler</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2022</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>July 2022</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2207.07061;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM은 커질수록 추론이 느리고 비싸다. 하지만 생성하는 토큰의 난이도는 제각각이라, 쉬운 토큰에까지 모델 전체를 쓰는 것은 낭비다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>CALM은 입력과 생성 시점마다 계산량을 다르게 준다. 모델이 충분히 확신하면 남은 층을 건너뛰고 바로 토큰을 낸다. 이를 위해 어떤 확신 척도를 쓸지, 글 전체의 품질 조건을 토큰별 결정과 어떻게 이을지, 일찍 끝내 비어 버린 앞 토큰의 표현을 어떻게 참조할지를 다루었다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="369" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>서로 다른 세 가지 텍스트 생성 과제에서 높은 성능을 이론적으로 보장하면서 속도를 최대 3배 높였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../1912.10077/index.html">Are Transformers universal approximators of sequence-to-sequence functions?</a><br>Transformer가 거의 모든 연속 시퀀스 변환 함수를 흉내 낼 수 있음을 증명했다</li>
+<li><a href="../2409.19044/index.html">On the Inductive Bias of Stacking Towards Improving Reasoning</a><br>층을 조금씩 쌓는 학습이 속도뿐 아니라 추론 능력에도 이로웠다</li>
+<li><a href="../2406.08918/index.html">Beyond the Calibration Point: Mechanism Comparison in Differential Privacy</a><br>같은 (ε, δ)를 내세운 프라이버시 기법들의 숨은 위험 차이를 쟀다</li>
+<li><a href="../2305.02942/index.html">Incentivising the federation: gradient-based metrics for data selection and valuation in private decentralised training</a><br>노이즈가 섞인 학습에서도 기울기로 쓸모 있는 데이터를 고를 수 있음을 보였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

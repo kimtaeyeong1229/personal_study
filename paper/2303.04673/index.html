@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost-Effective Hyperparameter Optimization for Large Language Model Generation Inference | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="응답 개수나 temperature 같은 추론 설정을 적은 비용으로 최적화했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../ml/query/index.html">Query</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html" aria-current="true">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Cost-Effective Hyperparameter Optimization for Large Language Model Generation Inference</h1>
+    <p class="one">응답 개수나 temperature 같은 추론 설정을 적은 비용으로 최적화했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chi Wang,</span> <span class="author">Susan Xueqing Liu,</span> <span class="author">Ahmed H. Awadallah</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AutoML 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2303.04673;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>상용 LLM은 쓸 때마다 돈이 든다. 응답 개수, temperature, 최대 토큰 수 같은 설정이 생성 결과의 가치와 비용을 크게 좌우하므로, 정해진 예산 안에서 좋은 설정을 찾아야 한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>EcoOptiGen은 비용을 아끼며 설정을 탐색하는 최적화 기법을 쓴다. 여기에 비용을 기준으로 가망 없는 후보를 일찍 쳐내는 가지치기를 더했다. 구현은 FLAML 라이브러리의 autogen 패키지에 들어 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="381" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GPT-3.5와 GPT-4로 여러 과제를 실험해 효과를 확인했다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2402.15838/index.html">ListT5: Listwise Reranking with Fusion-in-Decoder Improves Zero-shot Retrieval</a><br>문서 여러 개를 함께 비교해 순위를 다시 매기는 모델로 검색을 개선했다</li>
+<li><a href="../2006.04152/index.html">BERT Loses Patience: Fast and Robust Inference with Early Exit</a><br>중간 층의 예측이 계속 같으면 멈춰 BERT류 추론을 빠르게 했다</li>
+<li><a href="../2305.18395/index.html">Knowledge-Augmented Reasoning Distillation for Small Language Models in Knowledge-Intensive Tasks</a><br>외부 지식을 찾아 주며 LLM의 추론을 작은 모델에 가르쳤다</li>
+<li><a href="../1805.09653/index.html">Uncertainty-Aware Attention for Reliable Interpretation and Prediction</a><br>attention에 불확실성을 넣어 모를 때는 모른다고 할 수 있게 했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

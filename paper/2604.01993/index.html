@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAFE: An LLM-as-Verifier Framework for Evidence-Grounded Multi-Hop Reasoning | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="추론 단계마다 근거를 확인해 여러 문서를 잇는 질의응답 정확도를 8.8%p 올렸다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../ml/query/index.html">Query</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html" aria-current="true">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>SAFE: An LLM-as-Verifier Framework for Evidence-Grounded Multi-Hop Reasoning</h1>
+    <p class="one">추론 단계마다 근거를 확인해 여러 문서를 잇는 질의응답 정확도를 8.8%p 올렸다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Daeyong Kwon,</span> <span class="author">Soyoung Yoon,</span> <span class="author">Seung-won Hwang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>EMNLP 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2604.01993;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>여러 근거를 이어야 답이 나오는 multi-hop 질의응답에서, 모델이 엉터리 중간 추론으로도 정답을 맞히는 일이 있다. 최종 답만 채점하는 벤치마크는 이런 답에도 점수를 준다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SAFE는 답이 다 나온 뒤가 아니라 생성하는 도중에 검사한다. 추론을 지식 그래프의 세 항 묶음처럼 작은 단위로 쪼개고, 검증용 LLM이 각 단계를 주어진 글과 앞선 추론에 비춰 본다. 틀린 단계를 찾으면 오류가 번지기 전에 고칠 점을 알려 준다. 학습 때는 벤치마크 정답도 검사해 검증기용 데이터를 만든다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="680" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>multi-hop 질의응답 벤치마크 세 개에서 정확도가 평균 8.8%p 올랐다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2301.12900/index.html">DepGraph: Towards Any Structural Pruning</a><br>층 사이의 의존 관계를 그래프로 그려 어떤 구조의 신경망이든 자동으로 가지치기했다</li>
+<li><a href="../2305.11627/index.html">LLM-Pruner: On the Structural Pruning of Large Language Models</a><br>LLM의 덜 중요한 구조를 잘라 내고 데이터 5만 개로 3시간 만에 성능을 되살렸다</li>
+<li><a href="../2606.09498/index.html">Self-Harness: Harnesses That Improve Themselves</a><br>LLM 에이전트가 자기 실행 환경인 harness를 스스로 고쳐 통과율을 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

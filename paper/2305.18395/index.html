@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge-Augmented Reasoning Distillation for Small Language Models in Knowledge-Intensive Tasks | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="외부 지식을 찾아 주며 LLM의 추론을 작은 모델에 가르쳤다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../ml/query/index.html">Query</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html" aria-current="true">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Knowledge-Augmented Reasoning Distillation for Small Language Models in Knowledge-Intensive Tasks</h1>
+    <p class="one">외부 지식을 찾아 주며 LLM의 추론을 작은 모델에 가르쳤다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Minki Kang,</span> <span class="author">Seanie Lee,</span> <span class="author">Jinheon Baek,</span> <span class="author">Kenji Kawaguchi,</span> <span class="author">Sung Ju Hwang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NeurIPS 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2023</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Query</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2305.18395;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>LLM은 지식이 많이 필요한 추론을 잘하지만 비용과 개인정보 문제로 쓰기 어려울 때가 있다. 작은 모델은 필요한 지식을 다 외울 용량이 부족해, 그냥 증류하는 것만으로는 이런 과제에 맞지 않는다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>KARD는 작은 모델이 지식을 다 외우게 하지 않는다. 외부 지식 베이스에서 관련 문서를 찾아 함께 주고, LLM이 만든 풀이 과정을 생성하도록 미세조정한다. 풀이에 도움이 되는 문서를 고르는 신경망 reranker도 더했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="348" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>MedQA-USMLE, StrategyQA, OpenbookQA에서 작은 T5와 GPT 모델의 성능이 크게 올랐다. 250M T5는 MedQA-USMLE와 StrategyQA에서 파라미터가 12배 많은 미세조정된 3B 모델을 앞섰다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2006.04152/index.html">BERT Loses Patience: Fast and Robust Inference with Early Exit</a><br>중간 층의 예측이 계속 같으면 멈춰 BERT류 추론을 빠르게 했다</li>
+<li><a href="../2303.04673/index.html">Cost-Effective Hyperparameter Optimization for Large Language Model Generation Inference</a><br>응답 개수나 temperature 같은 추론 설정을 적은 비용으로 최적화했다</li>
+<li><a href="../1805.09653/index.html">Uncertainty-Aware Attention for Reliable Interpretation and Prediction</a><br>attention에 불확실성을 넣어 모를 때는 모른다고 할 수 있게 했다</li>
+<li><a href="../1708.01547/index.html">Lifelong Learning with Dynamically Expandable Networks</a><br>과제가 올 때마다 필요한 만큼만 커지는 평생 학습 신경망</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

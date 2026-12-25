@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AAI Lab (Applied Artificial Intelligence Lab) | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="확률 분포 사이의 거리를 무엇으로 잴지 연구해, 언어 모델의 증류와 정렬에 쓰는 학습 목적함수를 만드는 연구실이다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">국내 · KAIST 산업및시스템공학과</p>
+    <h1>AAI Lab (Applied Artificial Intelligence Lab)</h1>
+    <p class="lede">확률 분포 사이의 거리를 무엇으로 잴지 연구해, 언어 모델의 증류와 정렬에 쓰는 학습 목적함수를 만드는 연구실이다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Il-Chul Moon (문일철)</small></span><a class="pill" href="../../llm/post-training/index.html#labs">Post-training</a><a class="pill" href="https://github.com/aailab-kaist">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>언어 모델 증류</h3><p>증류는 큰 교사 모델의 출력 분포를 작은 학생 모델이 따라 하게 하는 일이다. CSD는 로짓(확률로 바꾸기 전 점수)의 차이를, AMiD는 교사와 학생을 섞은 중간 분포를, WASD는 토큰 뜻의 거리를 이용한다.</p><ul class="refs"><li><a href="../../paper/2509.25837/index.html">Distillation of Large Language Models via Concrete Score Matching</a> <span class="muted">ICLR 2026</span></li><li><a href="../../paper/2510.15982/index.html">AMiD: Knowledge Distillation for LLMs with α-mixture Assistant Distribution</a> <span class="muted">ICLR 2026</span></li><li><a href="../../paper/2610.07706/index.html">WASD: Wasserstein-based Knowledge Distillation for Large Language Models</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+            <div class="card text"><h3>선호 정렬</h3><p>BPO는 보상 모델 없이 선호 데이터로 배우는 DPO를 확률 비율 맞추기로 다시 풀어 일반화했다. WPR은 RLHF에서 원래 모델과 너무 멀어지지 않게 하는 규제를 뜻을 반영하는 거리로 바꿨다.</p><ul class="refs"><li><a href="../../paper/2505.19601/index.html">Preference Optimization by Estimating the Ratio of the Data Distribution</a> <span class="muted">NeurIPS 2025</span></li><li><a href="../../paper/2602.01685/index.html">Semantic-aware Wasserstein Policy Regularization for Large Language Model Alignment</a> <span class="muted">ICLR 2026</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2023</div><div><h3><a href="../../paper/2211.17091/index.html">Refining Generative Process with Discriminator Guidance in Score-based Diffusion Models</a></h3><div class="muted">Dongjun Kim, Yeongmin Kim, Se Jung Kwon, Wanmo Kang, Il-Chul Moon · ICML 2023</div><p>이미 학습한 확산 모델(잡음을 조금씩 지워 그림을 만드는 모델)은 그대로 두고, 진짜와 가짜를 가리는 판별기를 따로 배워 생성 과정을 바로잡았다. 두 분포의 비율을 추정해 차이를 메우는 생각이 BPO의 비율 추정과 통한다.</p></div></li>
+            <li><div class="y">2024</div><div><h3><a href="../../paper/2403.01189/index.html">Training Unbiased Diffusion Models From Biased Dataset</a></h3><div class="muted">Yeongmin Kim, Byeonghu Na, Minsang Park, JoonHo Jang, Dongjun Kim, Wanmo Kang, Il-Chul Moon · ICLR 2024</div><p>치우친 데이터로도 고른 분포를 배우도록, 확산 시점마다 달라지는 확률 밀도 비율로 학습 가중치와 score(확률이 커지는 방향)를 고쳤다. 제1저자는 이후 BPO와 CSD도 이끌어, 비율과 score를 다루는 도구를 언어 모델로 옮겼다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">따로 나온 손실 함수들을 하나의 수식 가족으로 묶고, 그 안에서 지금까지 쓰지 않던 거리를 꺼내 쓰는 방식으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>흩어진 방법을 일반화한다. BPO는 DPO를 Bregman 발산이라는 넓은 틀의 한 경우로, AMiD는 산술평균과 기하평균으로 섞던 보조 분포를 α 하나로 이어지는 가족으로 정리했다.</p><ul class="refs"><li><a href="../../paper/2505.19601/index.html">Preference Optimization by Estimating the Ratio of the Data Distribution</a> <span class="muted">NeurIPS 2025</span></li><li><a href="../../paper/2510.15982/index.html">AMiD: Knowledge Distillation for LLMs with α-mixture Assistant Distribution</a> <span class="muted">ICLR 2026</span></li></ul></div>
+            <div class="card text"><p>기존 거리가 구별하지 못하는 아주 작은 예를 만든다. WPR의 새끼고양이와 탁자, WASD의 couch와 apple처럼 KL이 똑같이 틀렸다고 보는 경우를 보인 뒤 Wasserstein 거리로 바꾼다.</p><ul class="refs"><li><a href="../../paper/2602.01685/index.html">Semantic-aware Wasserstein Policy Regularization for Large Language Model Alignment</a> <span class="muted">ICLR 2026</span></li><li><a href="../../paper/2610.07706/index.html">WASD: Wasserstein-based Knowledge Distillation for Large Language Models</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+            <div class="card text"><p>확산 모델의 도구를 언어 모델로 가져온다. CSD는 이산 데이터용 score matching에서 나왔고, BPO도 이산 확산 모델의 비율 추정 연구를 배경으로 든다.</p><ul class="refs"><li><a href="../../paper/2509.25837/index.html">Distillation of Large Language Models via Concrete Score Matching</a> <span class="muted">ICLR 2026</span></li><li><a href="../../paper/2505.19601/index.html">Preference Optimization by Estimating the Ratio of the Data Distribution</a> <span class="muted">NeurIPS 2025</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>과제에 맞게 배우는 토큰 거리</h3><p>WASD에서 고정해 둔 토큰 임베딩 거리를 과제나 분야에 따라 바뀌는 비용 행렬로 바꾸고, 더 빠른 Sinkhorn 계산(두 분포 사이의 이동 비용을 반복해서 푸는 방법)을 붙이는 연구를 할 가능성이 크다.</p><p class="why">근거: WASD는 학습 시간이 약 두 배 드는 점과 거리 행렬이 과제별 정보를 담지 못하는 점을 한계로 적었다.</p><ul class="refs"><li><a href="../../paper/2610.07706/index.html">WASD: Wasserstein-based Knowledge Distillation for Large Language Models</a> <span class="muted">NeurIPS 2026</span></li><li><a href="../../paper/2602.01685/index.html">Semantic-aware Wasserstein Policy Regularization for Large Language Model Alignment</a> <span class="muted">ICLR 2026</span></li></ul></div>
+            <div class="card text next"><span class="tag hi">가능성 높음</span><h3>생성할 때 보상으로 이끄는 확산 모델</h3><p>LiDAR와 BoNG처럼 모델을 다시 학습하지 않고 생성 도중 보상으로 결과를 이끄는 방법을, 더 적은 표본으로 작동하게 하거나 여러 보상을 함께 쓰게 넓힐 가능성이 크다.</p><p class="why">근거: LiDAR가 ICML 2026에 실렸고, 연구실 GitHub에는 Best-of-N 안내를 다룬 NeurIPS 2026 논문 BoNG의 코드가 있다.</p><ul class="refs"><li><a href="../../paper/2610.05108/index.html">Best-of-N Guidance for Test-time Diffusion Alignment</a> <span class="muted">NeurIPS 2026</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>확산 언어 모델의 증류와 정렬</h3><p>CSD의 로짓 차이 맞추기나 BPO의 비율 추정을, 여러 토큰을 한꺼번에 채우는 이산 확산 언어 모델의 증류와 선호 학습에 적용하는 연구가 나올 수 있다.</p><p class="why">근거: CSD가 이산 score matching에서 나왔고, BPO와 CSD의 제1저자가 2026년에 외부 기관과 한 단계 언어 생성 연구를 냈다.</p><ul class="refs"><li><a href="../../paper/2509.25837/index.html">Distillation of Large Language Models via Concrete Score Matching</a> <span class="muted">ICLR 2026</span></li><li><a href="../../paper/2505.19601/index.html">Preference Optimization by Estimating the Ratio of the Data Distribution</a> <span class="muted">NeurIPS 2025</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2610.07706/index.html" class="card pp f"><div><h3>WASD: Wasserstein-based Knowledge Distillation for Large Language Models</h3><div class="muted">NeurIPS 2026 · B et al. · 2026-10</div><p>토큰 임베딩 거리를 반영한 Wasserstein 기반 증류로, 뜻이 비슷한 토큰을 구분하는 지식 증류를 만들었다.</p></div><img src="../../paper/2610.07706/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2602.01685/index.html" class="card pp f"><div><h3>Semantic-aware Wasserstein Policy Regularization for Large Language Model Alignment</h3><div class="muted">ICLR 2026 · B et al. · 2026-02</div><p>RLHF의 KL 규제를 토큰 뜻의 거리를 반영하는 Wasserstein 거리로 바꿔, 정렬 성능을 높였다.</p></div><img src="../../paper/2602.01685/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2510.15982/index.html" class="card pp f"><div><h3>AMiD: Knowledge Distillation for LLMs with α-mixture Assistant Distribution</h3><div class="muted">ICLR 2026 · D et al. · 2025-10</div><p>교사와 학생 분포를 섞는 보조 분포를 α로 일반화해, 언어 모델 증류를 더 안정적으로 만들었다.</p></div><img src="../../paper/2510.15982/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2509.25837/index.html" class="card pp f"><div><h3>Distillation of Large Language Models via Concrete Score Matching</h3><div class="muted">ICLR 2026 · Y et al. · 2025-09</div><p>확률이 아니라 로짓 사이의 상대적 차이를 맞추는 증류 손실로, 교사 지식을 더 잘 옮겼다.</p></div><img src="../../paper/2509.25837/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2505.19601/index.html" class="card pp f"><div><h3>Preference Optimization by Estimating the Ratio of the Data Distribution</h3><div class="muted">NeurIPS 2025 · Y et al. · 2025-05</div><p>DPO를 확률 비율 맞추기로 다시 보고 일반화해, 답의 품질과 다양성을 함께 높였다.</p></div><img src="../../paper/2505.19601/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://github.com/aailab-kaist">github.com</a> · <a href="https://sites.google.com/view/yeongmin-space">sites.google.com</a> · <a href="https://mlanthology.org/authors/m/moon-il-chul/">mlanthology.org</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

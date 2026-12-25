@@ -5,7 +5,7 @@ window.REFS = {
   deepseekv3: { title: "DeepSeek-V3 Technical Report", authors: "DeepSeek-AI", venue: "arXiv, 2024", url: "../../paper/2412.19437/index.html" },
   deepseekv32: { title: "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models", authors: "DeepSeek-AI", venue: "arXiv, 2025", url: "../../paper/2512.02556/index.html" },
   xie2026: { title: "mHC: Manifold-Constrained Hyper-Connections", authors: "Z. Xie, Y. Wei, H. Cao, C. Zhao, C. Deng, J. Li, D. Dai, H. Gao, J. Chang, K. Yu, L. Zhao, S. Zhou, Z. Xu, Z. Zhang, W. Zeng, S. Hu, Y. Wang, J. Yuan, L. Wang, W. Liang", venue: "arXiv, 2026", url: "../../paper/2512.24880/index.html" },
-  zhu2025: { title: "Hyper-Connections", authors: "D. Zhu, H. Huang, Z. Huang, Y. Zeng, Y. Mao, B. Wu, Q. Min, X. Zhou", venue: "ICLR, 2025", url: "https://arxiv.org/abs/2409.19606" },
+  zhu2025: { title: "Hyper-Connections", authors: "D. Zhu, H. Huang, Z. Huang, Y. Zeng, Y. Mao, B. Wu, Q. Min, X. Zhou", venue: "ICLR, 2025", url: "../../paper/2409.19606/index.html" },
   jordan2024: { title: "Muon: An Optimizer for Hidden Layers in Neural Networks", authors: "K. Jordan, Y. Jin, V. Boza, J. You, F. Cesista, L. Newhouse, J. Bernstein", venue: "Blog post, 2024", url: "https://kellerjordan.github.io/posts/muon/" },
   liu2025: { title: "Muon is Scalable for LLM Training", authors: "J. Liu, J. Su, X. Yao, Z. Jiang, G. Lai, Y. Du, Y. Qin, W. Xu, E. Lu, J. Yan, et al.", venue: "arXiv, 2025", url: "../../paper/2502.16982/index.html" },
   wang2024: { title: "Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts", authors: "L. Wang, H. Gao, C. Zhao, X. Sun, D. Dai", venue: "arXiv, 2024", url: "https://arxiv.org/abs/2408.15664" },

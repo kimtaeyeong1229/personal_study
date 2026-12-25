@@ -3,447 +3,165 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Transformer Circuits | personal_study</title>
+    <title>Transformer Circuits | 모노즈쿠리(ものづくり)</title>
     <meta name="description" content="모델이 안에서 어떻게 계산하는지 역설계하는 분야다. SAE와 transcoder로 feature를 나누고, 그 연결을 회로로 그려 행동의 이유를 찾는다.">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/site.css?v=2">
+    <link rel="stylesheet" href="../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../assets/site.css?v=3">
 </head>
-<body class="section">
-
-    <div class="article-header">
-        <a class="home-link" href="../index.html">personal_study</a>
-        <nav class="tabs" aria-label="분야"><a href="../transformer-circuits/index.html" aria-current="true">transformer circuits</a><a href="../llm/pre-training/index.html">llm</a><a href="../ml/query/index.html">ml</a><a href="../robotics/vla/index.html">robotics</a></nav>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../index.html">모노즈쿠리(ものづくり)</a></b><a href="../transformer-circuits/index.html" aria-current="true">transformer circuits</a><a href="../llm/pre-training/index.html">llm</a><a href="../ml/query/index.html">ml</a><a href="../robotics/vla/index.html">robotics</a><a href="../labs/index.html">연구실</a><a href="../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <div class="row">
+        <div class="txt"><h1>Transformer Circuits</h1><p>모델이 안에서 <i>어떻게</i> 계산하는지 역설계하는 분야다. SAE와 transcoder로 feature를 나누고, 그 연결을 회로로 그려 행동의 이유를 찾는다.</p><p class="muted">이 분야 논문 413편이 지도에서 밝게 보인다. 점을 누르면 그 논문을 정리한 글이 열린다. <a href="../map/index.html#s=transformer-circuits">큰 지도에서 찾기</a></p></div>
+        <div class="mapw embed" data-map="transformer-circuits" data-up="../"><canvas role="img" aria-label="논문 지도에서 Transformer Circuits 논문의 위치"></canvas><div class="z"><button type="button" class="zi" aria-label="확대">+</button><button type="button" class="zo" aria-label="축소">−</button></div></div>
     </div>
-
-    <div class="title">
-        <h1>Transformer Circuits</h1>
-        <p>모델이 안에서 <i>어떻게</i> 계산하는지 역설계하는 분야다. SAE와 transcoder로 feature를 나누고, 그 연결을 회로로 그려 행동의 이유를 찾는다.</p>
-        <div class="views" role="tablist" aria-label="보기"><button type="button" role="tab" data-view="notes" aria-controls="panel-notes" aria-selected="true">글<span class="n">9</span></button><button type="button" role="tab" data-view="essential" aria-controls="panel-essential" aria-selected="false">필수 논문<span class="n">28</span></button><button type="button" role="tab" data-view="recent" aria-controls="panel-recent" aria-selected="false">최신 논문<span class="n">14</span></button><button type="button" role="tab" data-view="labs" aria-controls="panel-labs" aria-selected="false">연구실<span class="n">10</span></button><button type="button" role="tab" data-view="conf" aria-controls="panel-conf" aria-selected="false">학회별<span class="n">345</span></button></div>
-    </div>
-
-    <div class="container">
-        <div class="panel" id="panel-notes" role="tabpanel">
-            <div class="date">December 2026</div>
-            <a href="../2026/interp-landscape/index.html" class="paper">
-                <img src="../images/interp-landscape.svg" alt="">
-                <h3>2026 Interpretability 연구·채용·산업 지형도</h3>
-                <div class="byline">Research Landscape</div>
-                <div class="description">앞의 기법들로 무엇을 연구하고, 어디에 내고, 어디로 갈 것인가. 2026년 주요 학회의 해석 논문 비중(NLP·ML·Vision·Others), 국내 8개 대학의 해석 연구실, Wanted와 해외 채용 시장, 해석 스타트업과 AI Safety 정책의 흐름을 같은 날 조사한 수치로 정리한다.</div>
+    <div class="pills views" role="tablist" aria-label="보기"><button type="button" role="tab" class="pill" data-view="notes" id="tab-notes" aria-controls="panel-notes" aria-selected="true">글 <small>9</small></button><button type="button" role="tab" class="pill" data-view="essential" id="tab-essential" aria-controls="panel-essential" aria-selected="false">필수 논문 <small>28</small></button><button type="button" role="tab" class="pill" data-view="recent" id="tab-recent" aria-controls="panel-recent" aria-selected="false">최신 논문 <small>14</small></button><button type="button" role="tab" class="pill" data-view="labs" id="tab-labs" aria-controls="panel-labs" aria-selected="false">연구실 <small>10</small></button><button type="button" role="tab" class="pill" data-view="conf" id="tab-conf" aria-controls="panel-conf" aria-selected="false">학회별 <small>345</small></button></div>
+    <div class="panel" id="panel-notes" role="tabpanel" aria-labelledby="tab-notes">
+        <div class="grid wide">
+            <a href="../2026/interp-landscape/index.html" class="card post">
+                <span class="pic"><img src="../images/interp-landscape.svg" alt="" loading="lazy"></span>
+                <div class="b"><div class="muted">December 2026 · Research Landscape</div><h3>2026 Interpretability 연구·채용·산업 지형도</h3><p>앞의 기법들로 무엇을 연구하고, 어디에 내고, 어디로 갈 것인가. 2026년 주요 학회의 해석 논문 비중(NLP·ML·Vision·Others), 국내 8개 대학의 해석 연구실, Wanted와 해외 채용 시장, 해석 스타트업과 AI Safety 정책의 흐름을 같은 날 조사한 수치로 정리한다.</p></div>
             </a>
-            <div class="date">May 2026</div>
-            <a href="../2026/lenses-nla/index.html" class="paper">
-                <img src="../images/lenses-nla.svg" alt="">
-                <h3>Lens에서 Natural Language Autoencoder까지: 활성화를 언어로 읽기</h3>
-                <div class="byline">Model Interpretability · Part 2</div>
-                <div class="description">중간층 활성화를 Unembedding으로 읽는 Logit Lens에서 출발해, 층별 번역기를 학습하는 Tuned Lens와 평균 Jacobian으로 &ldquo;말할 준비가 된&rdquo; 개념을 드러내는 Jacobian Lens까지 렌즈 계열 기법을 따라간다. 이어서 활성화를 자연어 문장으로 설명하고 다시 복원하도록 학습하는 Natural Language Autoencoder와 2026년 12월의 평가·개선 결과를 다룬다.</div>
+            <a href="../2026/lenses-nla/index.html" class="card post">
+                <span class="pic"><img src="../images/lenses-nla.svg" alt="" loading="lazy"></span>
+                <div class="b"><div class="muted">May 2026 · Model Interpretability · Part 2</div><h3>Lens에서 Natural Language Autoencoder까지: 활성화를 언어로 읽기</h3><p>중간층 활성화를 Unembedding으로 읽는 Logit Lens에서 출발해, 층별 번역기를 학습하는 Tuned Lens와 평균 Jacobian으로 &ldquo;말할 준비가 된&rdquo; 개념을 드러내는 Jacobian Lens까지 렌즈 계열 기법을 따라간다. 이어서 활성화를 자연어 문장으로 설명하고 다시 복원하도록 학습하는 Natural Language Autoencoder와 2026년 12월의 평가·개선 결과를 다룬다.</p></div>
             </a>
-            <div class="date">April 2025</div>
-            <a href="../2026/attention-qk/index.html" class="paper">
-                <img src="../images/attention-qk.svg" alt="">
-                <h3>Attention을 Feature로 설명하기: QK Tracing과 HeadVis</h3>
-                <div class="byline">Mechanistic Interpretability · Part 6</div>
-                <div class="description">Attribution Graph는 attention 패턴을 상수로 얼려 두어 OV 경로만 설명하고 &ldquo;왜 그곳을 보는가&rdquo;는 비워 두었다. 이 글은 Progress on Attention, attention score를 query feature × key feature 상호작용으로 분해하는 QK Attribution, 그리고 Head를 전체 데이터 분포에서 살펴보는 HeadVis를 따라가며 그 빈칸이 채워지는 과정을 다룬다.</div>
+            <a href="../2026/attention-qk/index.html" class="card post">
+                <span class="pic"><img src="../images/attention-qk.svg" alt="" loading="lazy"></span>
+                <div class="b"><div class="muted">April 2025 · Mechanistic Interpretability · Part 6</div><h3>Attention을 Feature로 설명하기: QK Tracing과 HeadVis</h3><p>Attribution Graph는 attention 패턴을 상수로 얼려 두어 OV 경로만 설명하고 &ldquo;왜 그곳을 보는가&rdquo;는 비워 두었다. 이 글은 Progress on Attention, attention score를 query feature × key feature 상호작용으로 분해하는 QK Attribution, 그리고 Head를 전체 데이터 분포에서 살펴보는 HeadVis를 따라가며 그 빈칸이 채워지는 과정을 다룬다.</p></div>
             </a>
-            <div class="date">March 2025</div>
-            <a href="../2026/attribution-graphs/index.html" class="paper">
-                <img src="../images/attribution-graphs.svg" alt="">
-                <h3>Transcoder와 Attribution Graph: Circuit Tracing으로 한 번의 답을 추적하기</h3>
-                <div class="byline">Mechanistic Interpretability · Part 5</div>
-                <div class="description">MLP를 희소한 Transcoder로 바꿔 피처 사이의 연결을 선형으로 만들고, 이를 층을 가로지르는 CLT와 Local Replacement Model로 확장해 프롬프트 하나의 계산을 attribution graph로 그리는 Circuit Tracing의 논리를 따라간다. Claude 3.5 Haiku의 Dallas→Texas→Austin 추론, 시의 운율 계획, 덧셈 회로를 개입 실험과 함께 살펴보고 MOLT 같은 후속 연구까지 정리한다.</div>
+            <a href="../2026/attribution-graphs/index.html" class="card post">
+                <span class="pic"><img src="../images/attribution-graphs.svg" alt="" loading="lazy"></span>
+                <div class="b"><div class="muted">March 2025 · Mechanistic Interpretability · Part 5</div><h3>Transcoder와 Attribution Graph: Circuit Tracing으로 한 번의 답을 추적하기</h3><p>MLP를 희소한 Transcoder로 바꿔 피처 사이의 연결을 선형으로 만들고, 이를 층을 가로지르는 CLT와 Local Replacement Model로 확장해 프롬프트 하나의 계산을 attribution graph로 그리는 Circuit Tracing의 논리를 따라간다. Claude 3.5 Haiku의 Dallas→Texas→Austin 추론, 시의 운율 계획, 덧셈 회로를 개입 실험과 함께 살펴보고 MOLT 같은 후속 연구까지 정리한다.</p></div>
             </a>
-            <div class="date">October 2024</div>
-            <a href="../2026/crosscoders/index.html" class="paper">
-                <img src="../images/crosscoders.svg" alt="">
-                <h3>CrossCoder와 Model Diffing: 층과 모델을 가로지르는 Feature</h3>
-                <div class="byline">Mechanistic Interpretability · Part 4</div>
-                <div class="description">층마다 따로 학습한 SAE는 여러 층에 걸쳐 존재하는 feature를 중복되거나 조각난 latent로 쪼갠다. Sparse Crosscoder는 여러 층(나아가 여러 모델)을 함께 읽고 복원해 이를 하나의 feature로 묶고, base와 fine-tuned 모델의 공유·전용 feature를 비교하는 Model Diffing으로 이어지며, 그 한계와 보정책까지 함께 살펴본다.</div>
+            <a href="../2026/crosscoders/index.html" class="card post">
+                <span class="pic"><img src="../images/crosscoders.svg" alt="" loading="lazy"></span>
+                <div class="b"><div class="muted">October 2024 · Mechanistic Interpretability · Part 4</div><h3>CrossCoder와 Model Diffing: 층과 모델을 가로지르는 Feature</h3><p>층마다 따로 학습한 SAE는 여러 층에 걸쳐 존재하는 feature를 중복되거나 조각난 latent로 쪼갠다. Sparse Crosscoder는 여러 층(나아가 여러 모델)을 함께 읽고 복원해 이를 하나의 feature로 묶고, base와 fine-tuned 모델의 공유·전용 feature를 비교하는 Model Diffing으로 이어지며, 그 한계와 보정책까지 함께 살펴본다.</p></div>
             </a>
-            <a href="../2026/probes/index.html" class="paper">
-                <img src="../images/probes.svg" alt="">
-                <h3>Probe와 Steering: 모델의 표현을 읽고 쓰기</h3>
-                <div class="byline">Model Interpretability · Part 1</div>
-                <div class="description">모델의 중간 활성값에 작은 분류기를 붙여 &ldquo;이 표현은 무엇을 담고 있는가&rdquo;를 읽어내는 Probe의 10년을 따라간다. Alain &amp; Bengio의 층별 선형 분류기에서 Control Task가 드러낸 함정, 평균 차이 방향과 인과적 개입, SAE feature를 분류기로 쓰는 실험, 그리고 같은 방향을 더해 모델을 움직이는 Emotion Vector steering까지 이어진다.</div>
+            <a href="../2026/probes/index.html" class="card post">
+                <span class="pic"><img src="../images/probes.svg" alt="" loading="lazy"></span>
+                <div class="b"><div class="muted">October 2024 · Model Interpretability · Part 1</div><h3>Probe와 Steering: 모델의 표현을 읽고 쓰기</h3><p>모델의 중간 활성값에 작은 분류기를 붙여 &ldquo;이 표현은 무엇을 담고 있는가&rdquo;를 읽어내는 Probe의 10년을 따라간다. Alain &amp; Bengio의 층별 선형 분류기에서 Control Task가 드러낸 함정, 평균 차이 방향과 인과적 개입, SAE feature를 분류기로 쓰는 실험, 그리고 같은 방향을 더해 모델을 움직이는 Emotion Vector steering까지 이어진다.</p></div>
             </a>
-            <div class="date">September 2022</div>
-            <a href="../2026/sparse-autoencoders/index.html" class="paper">
-                <img src="../images/sparse-autoencoders.svg" alt="">
-                <h3>Superposition에서 Sparse Autoencoder까지: Dictionary Learning으로 Feature 찾기</h3>
-                <div class="byline">Mechanistic Interpretability · Part 3</div>
-                <div class="description">언어 모델의 Neuron이 여러 개념을 겹쳐 담는 Superposition 현상을 Toy Model로 확인하고, Sparse Autoencoder로 그 겹침을 풀어 해석 가능한 Feature를 찾아내는 과정을 따라간다. 1층 Transformer에서 Claude 3 Sonnet까지의 확장, Feature Steering과 안전 관련 Feature, TopK SAE와 평가 지표를 브라우저에서 직접 학습하는 인터랙티브와 함께 정리한다.</div>
+            <a href="../2026/sparse-autoencoders/index.html" class="card post">
+                <span class="pic"><img src="../images/sparse-autoencoders.svg" alt="" loading="lazy"></span>
+                <div class="b"><div class="muted">September 2022 · Mechanistic Interpretability · Part 3</div><h3>Superposition에서 Sparse Autoencoder까지: Dictionary Learning으로 Feature 찾기</h3><p>언어 모델의 Neuron이 여러 개념을 겹쳐 담는 Superposition 현상을 Toy Model로 확인하고, Sparse Autoencoder로 그 겹침을 풀어 해석 가능한 Feature를 찾아내는 과정을 따라간다. 1층 Transformer에서 Claude 3 Sonnet까지의 확장, Feature Steering과 안전 관련 Feature, TopK SAE와 평가 지표를 브라우저에서 직접 학습하는 인터랙티브와 함께 정리한다.</p></div>
             </a>
-            <div class="date">March 2022</div>
-            <a href="../2026/activation-patching/index.html" class="paper">
-                <img src="../images/activation-patching.svg" alt="">
-                <h3>Activation Patching과 Ablation: 인과적 개입으로 회로 찾기</h3>
-                <div class="byline">Mechanistic Interpretability · Part 2</div>
-                <div class="description">Probe가 보여 주는 상관을 넘어, 모델 내부 값을 직접 바꿔 넣는 Ablation과 Activation Patching이 어떻게 회로의 인과적 증거가 되는지를 Causal Mediation Analysis부터 ROME의 Causal Tracing, IOI의 Path Patching, ACDC, Attribution Patching까지 따라간다. Denoising과 Noising의 비대칭, Zero·Mean·Resample Ablation의 차이, Metric과 Corruption 선택의 함정을 작은 장난감 회로에서 직접 계산해 본다.</div>
+            <a href="../2026/activation-patching/index.html" class="card post">
+                <span class="pic"><img src="../images/activation-patching.svg" alt="" loading="lazy"></span>
+                <div class="b"><div class="muted">March 2022 · Mechanistic Interpretability · Part 2</div><h3>Activation Patching과 Ablation: 인과적 개입으로 회로 찾기</h3><p>Probe가 보여 주는 상관을 넘어, 모델 내부 값을 직접 바꿔 넣는 Ablation과 Activation Patching이 어떻게 회로의 인과적 증거가 되는지를 Causal Mediation Analysis부터 ROME의 Causal Tracing, IOI의 Path Patching, ACDC, Attribution Patching까지 따라간다. Denoising과 Noising의 비대칭, Zero·Mean·Resample Ablation의 차이, Metric과 Corruption 선택의 함정을 작은 장난감 회로에서 직접 계산해 본다.</p></div>
             </a>
-            <div class="date">December 2021</div>
-            <a href="../2026/circuits-framework/index.html" class="paper">
-                <img src="../images/circuits-framework.svg" alt="">
-                <h3>A Mathematical Framework: QK/OV 회로와 Induction Head로 Transformer를 가중치에서 읽기</h3>
-                <div class="byline">Mechanistic Interpretability · Part 1</div>
-                <div class="description">Residual Stream을 통신 채널로, Attention Head를 QK·OV 두 저랭크 회로로 다시 써서 작은 attention-only Transformer의 동작을 가중치 곱만으로 bigram·skip-trigram·Induction Head로 읽어내는 프레임워크를 정리한다. 이어 Induction Head가 학습 초반의 phase change와 함께 나타나 In-Context Learning의 상당 부분을 담당한다는 여섯 갈래의 증거와 그 한계를 직접 조작하는 toy 모델과 함께 살펴본다.</div>
+            <a href="../2026/circuits-framework/index.html" class="card post">
+                <span class="pic"><img src="../images/circuits-framework.svg" alt="" loading="lazy"></span>
+                <div class="b"><div class="muted">December 2021 · Mechanistic Interpretability · Part 1</div><h3>A Mathematical Framework: QK/OV 회로와 Induction Head로 Transformer를 가중치에서 읽기</h3><p>Residual Stream을 통신 채널로, Attention Head를 QK·OV 두 저랭크 회로로 다시 써서 작은 attention-only Transformer의 동작을 가중치 곱만으로 bigram·skip-trigram·Induction Head로 읽어내는 프레임워크를 정리한다. 이어 Induction Head가 학습 초반의 phase change와 함께 나타나 In-Context Learning의 상당 부분을 담당한다는 여섯 갈래의 증거와 그 한계를 직접 조작하는 toy 모델과 함께 살펴본다.</p></div>
             </a>
-        </div>
-        <div class="panel" id="panel-essential" role="tabpanel">
-            <div class="date">2022</div>
-            <a href="../paper/2211.00593/index.html" class="paper small">
-                <img src="../paper/2211.00593/t.webp" alt="" loading="lazy">
-                <h3>Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small</h3>
-                <div class="byline">ICLR 2023 · Kevin Wang et al. · 2022-11</div>
-                <div class="description">GPT-2 small이 문장 속 이름을 알맞게 고르는 과정을 attention head 26개로 설명했다.</div>
-            </a>
-            <div class="date">2023</div>
-            <a href="../paper/2301.05217/index.html" class="paper small">
-                <img src="../paper/2301.05217/t.webp" alt="" loading="lazy">
-                <h3>Progress measures for grokking via mechanistic interpretability</h3>
-                <div class="byline">ICLR 2023 Oral · Neel Nanda et al. · 2023-01</div>
-                <div class="description">갑자기 일반화하는 grokking이 실은 천천히 준비된 결과임을 회로 분석으로 보였다.</div>
-            </a>
-            <a href="../paper/2303.08112/index.html" class="paper small">
-                <img src="../paper/2303.08112/t.webp" alt="" loading="lazy">
-                <h3>Eliciting Latent Predictions from Transformers with the Tuned Lens</h3>
-                <div class="byline">arXiv · Nora Belrose et al. · 2023-03</div>
-                <div class="description">층마다 작은 변환기를 붙여 모델이 중간에 무엇을 예측하는지 더 정확히 읽었다.</div>
-            </a>
-            <a href="../paper/2304.14997/index.html" class="paper small">
-                <img src="../paper/2304.14997/t.webp" alt="" loading="lazy">
-                <h3>Towards Automated Circuit Discovery for Mechanistic Interpretability</h3>
-                <div class="byline">NeurIPS 2023 · Arthur Conmy et al. · 2023-04</div>
-                <div class="description">모델에서 특정 행동을 맡은 회로를 찾는 지루한 작업을 자동으로 하게 만들었다.</div>
-            </a>
-            <a href="../paper/2309.08600/index.html" class="paper small">
-                <img src="../paper/2309.08600/t.webp" alt="" loading="lazy">
-                <h3>Sparse Autoencoders Find Highly Interpretable Features in Language Models</h3>
-                <div class="byline">ICLR 2024 · Hoagy Cunningham et al. · 2023-09</div>
-                <div class="description">여러 뜻이 섞인 뉴런 대신 뜻이 하나인 특징을 sparse autoencoder로 찾았다.</div>
-            </a>
-            <a href="../paper/2309.16042/index.html" class="paper small">
-                <img src="../paper/2309.16042/t.webp" alt="" loading="lazy">
-                <h3>Towards Best Practices of Activation Patching in Language Models: Metrics and Methods</h3>
-                <div class="byline">ICLR 2024 · Fred Zhang et al. · 2023-09</div>
-                <div class="description">모델 부품의 역할을 찾는 실험이 설정에 따라 다른 답을 낸다는 것을 보였다.</div>
-            </a>
-            <a href="../paper/2310.01405/index.html" class="paper small">
-                <img src="../paper/2310.01405/t.webp" alt="" loading="lazy">
-                <h3>Representation Engineering: A Top-Down Approach to AI Transparency</h3>
-                <div class="byline">arXiv · Andy Zou et al. · 2023-10</div>
-                <div class="description">뉴런이 아니라 전체 내부 상태에서 정직함 같은 개념을 읽고 조절했다.</div>
-            </a>
-            <a href="../paper/2310.06824/index.html" class="paper small">
-                <img src="../paper/2310.06824/t.webp" alt="" loading="lazy">
-                <h3>The Geometry of Truth: Emergent Linear Structure in Large Language Model Representations of True/False Datasets</h3>
-                <div class="byline">COLM 2024 · Samuel Marks et al. · 2023-10</div>
-                <div class="description">LLM 안에서 참인 문장과 거짓인 문장이 한 방향으로 나뉘어 있음을 보였다.</div>
-            </a>
-            <a href="../paper/2310.10348/index.html" class="paper small">
-                <img src="../paper/2310.10348/t.webp" alt="" loading="lazy">
-                <h3>Attribution Patching Outperforms Automated Circuit Discovery</h3>
-                <div class="byline">arXiv · Aaquib Syed et al. · 2023-10</div>
-                <div class="description">연결을 하나씩 바꿔 보지 않고 기울기로 한 번에 어림해 회로를 더 잘 찾았다.</div>
-            </a>
-            <a href="../paper/2310.15213/index.html" class="paper small">
-                <img src="../paper/2310.15213/t.webp" alt="" loading="lazy">
-                <h3>Function Vectors in Large Language Models</h3>
-                <div class="byline">ICLR 2024 · Eric Todd et al. · 2023-10</div>
-                <div class="description">예시 몇 개로 배운 과제가 모델 안에서 벡터 하나로 옮겨 다님을 보였다.</div>
-            </a>
-            <a href="../2026/sparse-autoencoders/index.html" class="paper small">
-                
-                <h3>Towards Monosemanticity: Decomposing Language Models With Dictionary Learning</h3>
-                <div class="byline">Transformer Circuits · Trenton Bricken et al. · 2023-10</div>
-                <div class="description">1층 모델을 SAE로 풀어 뜻이 하나인 feature를 얻은, SAE 연구의 출발점</div>
-            </a>
-            <a href="../paper/2311.03658/index.html" class="paper small">
-                <img src="../paper/2311.03658/t.webp" alt="" loading="lazy">
-                <h3>The Linear Representation Hypothesis and the Geometry of Large Language Models</h3>
-                <div class="byline">ICML 2024 · Kiho Park et al. · 2023-11</div>
-                <div class="description">개념이 모델 안에서 방향으로 나타난다는 말의 뜻을 수학으로 정리했다.</div>
-            </a>
-            <div class="date">2024</div>
-            <a href="../paper/2403.00745/index.html" class="paper small">
-                <img src="../paper/2403.00745/t.webp" alt="" loading="lazy">
-                <h3>AtP*: An efficient and scalable method for localizing LLM behaviour to components</h3>
-                <div class="byline">arXiv · János Kramár et al. · 2024-03</div>
-                <div class="description">모델 부품의 중요도를 빠르게 어림하는 방법의 약점을 찾아 고쳤다.</div>
-            </a>
-            <a href="../paper/2403.19647/index.html" class="paper small">
-                <img src="../paper/2403.19647/t.webp" alt="" loading="lazy">
-                <h3>Sparse Feature Circuits: Discovering and Editing Interpretable Causal Graphs in Language Models</h3>
-                <div class="byline">ICLR 2025 Oral · Samuel Marks et al. · 2024-03</div>
-                <div class="description">모델의 행동을 사람이 읽을 수 있는 특징들의 회로로 그리고 직접 고쳤다.</div>
-            </a>
-            <a href="../paper/2404.16014/index.html" class="paper small">
-                <img src="../paper/2404.16014/t.webp" alt="" loading="lazy">
-                <h3>Improving Dictionary Learning with Gated Sparse Autoencoders</h3>
-                <div class="byline">arXiv · Senthooran Rajamanoharan et al. · 2024-04</div>
-                <div class="description">특징을 고르는 일과 크기를 재는 일을 나눠 SAE가 값을 작게 재는 문제를 고쳤다.</div>
-            </a>
-            <a href="../2026/sparse-autoencoders/index.html" class="paper small">
-                
-                <h3>Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet</h3>
-                <div class="byline">Transformer Circuits · Adly Templeton et al. · 2024-05</div>
-                <div class="description">실제 서비스 모델 Claude 3 Sonnet에서 feature 수백만 개를 뽑고 조종</div>
-            </a>
-            <a href="../paper/2406.04093/index.html" class="paper small">
-                <img src="../paper/2406.04093/t.webp" alt="" loading="lazy">
-                <h3>Scaling and evaluating sparse autoencoders</h3>
-                <div class="byline">ICLR 2025 Oral · Leo Gao et al. · 2024-06</div>
-                <div class="description">SAE를 GPT-4에 쓸 만큼 크게 키우는 학습법과 크기에 따른 법칙을 찾았다.</div>
-            </a>
-            <a href="../paper/2406.11717/index.html" class="paper small">
-                <img src="../paper/2406.11717/t.webp" alt="" loading="lazy">
-                <h3>Refusal in Language Models Is Mediated by a Single Direction</h3>
-                <div class="byline">NeurIPS 2024 · Andy Arditi et al. · 2024-06</div>
-                <div class="description">챗봇이 위험한 요청을 거절하는 행동이 내부의 한 방향에 달려 있음을 보였다.</div>
-            </a>
-            <a href="../paper/2406.11944/index.html" class="paper small">
-                <img src="../paper/2406.11944/t.webp" alt="" loading="lazy">
-                <h3>Transcoders Find Interpretable LLM Feature Circuits</h3>
-                <div class="byline">NeurIPS 2024 · Jacob Dunefsky et al. · 2024-06</div>
-                <div class="description">MLP 층을 읽기 쉬운 층으로 바꿔 끼워 모델의 회로를 특징 단위로 추적했다.</div>
-            </a>
-            <a href="../paper/2407.14435/index.html" class="paper small">
-                <img src="../paper/2407.14435/t.webp" alt="" loading="lazy">
-                <h3>Jumping Ahead: Improving Reconstruction Fidelity with JumpReLU Sparse Autoencoders</h3>
-                <div class="byline">arXiv · Senthooran Rajamanoharan et al. · 2024-07</div>
-                <div class="description">문턱을 넘는 값만 그대로 통과시켜 SAE의 복원 품질을 높였다.</div>
-            </a>
-            <a href="../paper/2408.05147/index.html" class="paper small">
-                <img src="../paper/2408.05147/t.webp" alt="" loading="lazy">
-                <h3>Gemma Scope: Open Sparse Autoencoders Everywhere All At Once on Gemma 2</h3>
-                <div class="byline">arXiv · Tom Lieberum et al. · 2024-08</div>
-                <div class="description">Gemma 2의 모든 층을 들여다볼 수 있는 SAE 400개 이상을 무료로 공개했다.</div>
-            </a>
-            <a href="../2026/crosscoders/index.html" class="paper small">
-                
-                <h3>Sparse Crosscoders for Cross-Layer Features and Model Diffing</h3>
-                <div class="byline">Transformer Circuits · Jack Lindsey et al. · 2024-10</div>
-                <div class="description">여러 층이나 두 모델을 한 사전으로 묶어 비교하는 crosscoder</div>
-            </a>
-            <a href="../paper/2412.06410/index.html" class="paper small">
-                <img src="../paper/2412.06410/t.webp" alt="" loading="lazy">
-                <h3>BatchTopK Sparse Autoencoders</h3>
-                <div class="byline">arXiv · Bart Bussmann et al. · 2024-12</div>
-                <div class="description">특징 개수를 샘플마다가 아니라 묶음 단위로 정해 SAE의 복원력을 높였다.</div>
-            </a>
-            <div class="date">2025</div>
-            <a href="../paper/2501.16496/index.html" class="paper small">
-                <img src="../paper/2501.16496/t.webp" alt="" loading="lazy">
-                <h3>Open Problems in Mechanistic Interpretability</h3>
-                <div class="byline">arXiv · Lee Sharkey et al. · 2025-01</div>
-                <div class="description">모델 속을 뜯어보는 연구에서 아직 못 푼 문제들을 한곳에 정리했다.</div>
-            </a>
-            <a href="../paper/2501.17148/index.html" class="paper small">
-                <img src="../paper/2501.17148/t.webp" alt="" loading="lazy">
-                <h3>AxBench: Steering LLMs? Even Simple Baselines Outperform Sparse Autoencoders</h3>
-                <div class="byline">ICML 2025 · Zhengxuan Wu et al. · 2025-01</div>
-                <div class="description">모델 조종법을 한 시험대에 올리니 프롬프트가 SAE보다 나았다.</div>
-            </a>
-            <a href="../paper/2503.09532/index.html" class="paper small">
-                <img src="../paper/2503.09532/t.webp" alt="" loading="lazy">
-                <h3>SAEBench: A Comprehensive Benchmark for Sparse Autoencoders in Language Model Interpretability</h3>
-                <div class="byline">ICML 2025 · Adam Karvonen et al. · 2025-03</div>
-                <div class="description">SAE를 여덟 가지 시험으로 재 보니 복원 점수만으로는 쓸모를 알 수 없었다.</div>
-            </a>
-            <a href="../2026/attribution-graphs/index.html" class="paper small">
-                
-                <h3>Circuit Tracing: Revealing Computational Graphs in Language Models</h3>
-                <div class="byline">Transformer Circuits · Emmanuel Ameisen et al. · 2025-03</div>
-                <div class="description">transcoder로 대체 모델을 만들어 attribution graph를 그리는 방법</div>
-            </a>
-            <a href="../2026/attribution-graphs/index.html" class="paper small">
-                
-                <h3>On the Biology of a Large Language Model</h3>
-                <div class="byline">Transformer Circuits · Jack Lindsey et al. · 2025-03</div>
-                <div class="description">Claude 3.5 Haiku의 추론, 계획, 거절을 attribution graph로 읽은 사례집</div>
-            </a>
-        </div>
-        <div class="panel" id="panel-recent" role="tabpanel">
-            <div class="date">December 2026</div>
-            <a href="../paper/2612.21282/index.html" class="paper small">
-                <img src="../paper/2612.21282/t.webp" alt="" loading="lazy">
-                <h3>Matryoshka Transcoders and Hierarchy Misalignment: When SAE Absorption Protection Does Not Transfer</h3>
-                <div class="byline">NeurIPS 2026 · Quoc Dat Ngo et al. · 2026-12</div>
-                <div class="description">SAE에서 흡수를 줄이던 Matryoshka 학습이 transcoder에서는 효과가 없음을 보이고 원인을 밝혔다.</div>
-            </a>
-            <div class="date">November 2026</div>
-            <a href="../paper/2611.09233/index.html" class="paper small">
-                <img src="../paper/2611.09233/t.webp" alt="" loading="lazy">
-                <h3>Cross-Layer TopK: Dynamically Allocating Sparsity Across Layers in Transcoders</h3>
-                <div class="byline">arXiv · Anyuan Zhuo et al. · 2026-11</div>
-                <div class="description">Cross-Layer Transcoder의 희소성 예산을 층 사이에 동적으로 나누는 Cross-Layer TopK를 제안했다.</div>
-            </a>
-            <a href="../paper/2611.08438/index.html" class="paper small">
-                <img src="../paper/2611.08438/t.webp" alt="" loading="lazy">
-                <h3>Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety</h3>
-                <div class="byline">arXiv · Fazl Barez et al. · 2026-11</div>
-                <div class="description">AI 안전을 위한 기계적 해석 가능성 연구를 기초부터 응용, 한계까지 넓게 정리한 서베이다.</div>
-            </a>
-            <a href="../paper/2611.07756/index.html" class="paper small">
-                <img src="../paper/2611.07756/t.webp" alt="" loading="lazy">
-                <h3>Scaling Laws for SAE Training Data</h3>
-                <div class="byline">NeurIPS 2026 · Nikita Koriagin et al. · 2026-11</div>
-                <div class="description">SAE 학습에 필요한 고유 활성값 수가 일정 수준에서 포화한다는 데이터 스케일링 법칙을 세웠다.</div>
-            </a>
-            <a href="../paper/2611.00606/index.html" class="paper small">
-                <img src="../paper/2611.00606/t.webp" alt="" loading="lazy">
-                <h3>Sparse Autoencoder Attribution Graphs Are Decided at the Margin</h3>
-                <div class="byline">arXiv · Karl Li · 2026-11</div>
-                <div class="description">TopK SAE의 attribution graph가 특징 선택 변화를 놓친다는 점을 고친 margin graph를 제안했다.</div>
-            </a>
-            <a href="../paper/2611.00420/index.html" class="paper small">
-                <img src="../paper/2611.00420/t.webp" alt="" loading="lazy">
-                <h3>Circuit Oracle: Automating Attribution Graph Analysis via Natural-Language Queries</h3>
-                <div class="byline">arXiv · Shariar Kabir et al. · 2026-11</div>
-                <div class="description">LLM 에이전트가 attribution graph를 읽고 질문에 답하게 한 Circuit Oracle을 만들고 시험했다.</div>
-            </a>
-            <div class="date">October 2026</div>
-            <a href="../paper/2610.30474/index.html" class="paper small">
-                <img src="../paper/2610.30474/t.webp" alt="" loading="lazy">
-                <h3>Rethinking SAE Evaluation: An Atomic Interpretable Unit Framework Reveals Hidden Polysemanticity and Redundancy</h3>
-                <div class="byline">NeurIPS 2026 · Riteng Zhang et al. · 2026-10</div>
-                <div class="description">SAE 평가에 지배적 특징 기준을 더하면 숨은 다의성과 중복이 드러남을 보였다.</div>
-            </a>
-            <a href="../paper/2610.22655/index.html" class="paper small">
-                <img src="../paper/2610.22655/t.webp" alt="" loading="lazy">
-                <h3>Is a Linear Probe Evidence of a Linear Representation?</h3>
-                <div class="byline">NeurIPS 2026 · Nadir Kutluozen et al. · 2026-10</div>
-                <div class="description">선형 탐침이 잘 맞는다는 것만으로는 선형 표현의 증거가 되지 않음을 보였다.</div>
-            </a>
-            <a href="../paper/2610.10276/index.html" class="paper small">
-                <img src="../paper/2610.10276/t.webp" alt="" loading="lazy">
-                <h3>PatchBench: Measuring Collateral Damage in Activation Patching</h3>
-                <div class="byline">NeurIPS 2026 · Alexi Canesse et al. · 2026-10</div>
-                <div class="description">탈옥 수리 패치가 주변의 정상 질문까지 막는 부작용을 재는 벤치마크를 만들었다.</div>
-            </a>
-            <div class="date">September 2026</div>
-            <a href="../paper/2609.35210/index.html" class="paper small">
-                <img src="../paper/2609.35210/t.webp" alt="" loading="lazy">
-                <h3>Understanding On-Policy Distillation: A Mechanistic Interpretability Perspective via Sparse Crosscoders</h3>
-                <div class="byline">arXiv · Zichao Yu et al. · 2026-09</div>
-                <div class="description">온폴리시 증류가 새 특징을 넣지 않고 학생이 가진 특징의 사용 비중만 바꾼다는 것을 보였다.</div>
-            </a>
-            <a href="../paper/2609.30996/index.html" class="paper small">
-                <img src="../paper/2609.30996/t.webp" alt="" loading="lazy">
-                <h3>The Linear Representation Hypothesis for Vision-Language-Action Models</h3>
-                <div class="byline">arXiv · Minseok Jeong et al. · 2026-09</div>
-                <div class="description">VLA 모델에서 물리량의 미래 값을 선형으로 읽고 조향할 수 있는 이론을 세우고 확인했다.</div>
-            </a>
-            <a href="../paper/2609.22695/index.html" class="paper small">
-                <img src="../paper/2609.22695/t.webp" alt="" loading="lazy">
-                <h3>A Survey on the Linear Representation Hypothesis</h3>
-                <div class="byline">arXiv · Sewoong Lee et al. · 2026-09</div>
-                <div class="description">선형 표현 가설이 쓰여 온 방식을 정리하고, 반증 가능한 형태로 다시 정의했다.</div>
-            </a>
-            <a href="../paper/2609.15064/index.html" class="paper small">
-                <img src="../paper/2609.15064/t.webp" alt="" loading="lazy">
-                <h3>What Does an LLM Learn from Reinforcement Learning? A Mechanistic Interpretability Perspective with Fixed-SAE Track</h3>
-                <div class="byline">arXiv · Lingheng Du et al. · 2026-09</div>
-                <div class="description">RL이 바꾸는 내부 특징을 고정 SAE로 추적해, 새 능력보다 형식 특징을 키운다는 것을 보였다.</div>
-            </a>
-            <a href="../paper/2609.01924/index.html" class="paper small">
-                <img src="../paper/2609.01924/t.webp" alt="" loading="lazy">
-                <h3>Looped Transformers under the Jacobian Lens: Does the Global Workspace Survive Recurrence?</h3>
-                <div class="byline">arXiv · Wenlong Wang et al. · 2026-09</div>
-                <div class="description">반복형 Transformer를 Jacobian lens로 읽으려면 반복마다 렌즈가 따로 필요함을 보였다.</div>
-            </a>
-        </div>
-        <div class="panel" id="panel-labs" role="tabpanel">
-            <div class="date">국내</div>
-            <div class="entry lab">
-                <h3><a href="https://ml3.yonsei.ac.kr/">Machine and Language Learning Lab (ML3)</a></h3>
-                <div class="meta">연세대학교 · Jaehyung Kim</div>
-                <p>LLM 내부 활성값을 조향하고 특징을 찾아 모델 행동을 해석한다.</p>
-                <details><summary>대표 논문 4편</summary><ul><li><a href="../paper/2606.08236/index.html">Shared Semantics, Divergent Mechanisms: Unsupervised Feature Discovery by Aligning Semantics and Mechanisms</a> <span>ICML 2026 · 2026-06</span></li><li><a href="../paper/2603.06745/index.html">Enhancing Instruction Following of LLMs via Activation Steering with Dynamic Rejection</a> <span>ICLR 2026 · 2026-03</span></li><li><a href="../paper/2603.00029/index.html">Embracing Anisotropy: Turning Massive Activations into Interpretable Control Knobs for Large Language Models</a> <span>ACL 2026 · 2026-02</span></li><li><a href="../paper/2605.29888/index.html">LaRA: Layer-wise Representation Analysis for Detecting Data Contamination in RL Post-Training</a> <span>Findings of EMNLP 2026 · 2026-05</span></li></ul></details>
-            </div>
-            <div class="entry lab">
-                <h3><a href="https://data.snu.ac.kr/">Data Science &amp; AI Laboratory (DSAIL)</a></h3>
-                <div class="meta">서울대학교 · Sungroh Yoon</div>
-                <p>SAE와 어텐션 헤드 분석으로 시계열·비전언어 모델을 해석한다.</p>
-                <details><summary>대표 논문 4편</summary><ul><li><a href="../paper/2611.04903/index.html">Heads That Write, Not Just Point: Image Retrieval Heads in Vision-Language Models</a> <span>NeurIPS 2026 · 2026-11</span></li><li><a href="../paper/2611.03420/index.html">Temporal Island Sparse Autoencoders for Interpreting Clinical Time-Series Models</a> <span>NeurIPS 2026 · 2026-11</span></li><li><a href="../paper/2512.07730/index.html">SAVE: Sparse Autoencoder-Driven Visual Information Enhancement for Mitigating Object Hallucination</a> <span>WACV 2026 · 2025-12</span></li><li><a href="../paper/2411.00066/index.html">Interpretable Next-token Prediction via the Generalized Induction Head</a> <span>NeurIPS 2025 · 2024-10</span></li></ul></details>
-            </div>
-            <div class="entry lab">
-                <h3><a href="https://sites.google.com/site/jaegulchoo">DAVIAN Lab</a></h3>
-                <div class="meta">KAIST · Jaegul Choo</div>
-                <p>SAE와 희소 코딩으로 비전 모델이 배운 개념을 찾아낸다.</p>
-                <details><summary>대표 논문 4편</summary><ul><li><a href="../paper/2610.23801/index.html">Beyond SAEs: Consistent Concept Discovery with Sparse Coding</a> <span>arXiv · 2026-10</span></li><li><a href="../paper/2603.07335/index.html">VisualScratchpad: Inference-time Visual Concepts Analysis in Vision Language Models</a> <span>ICLR 2026 Workshop · 2026-03</span></li><li><a href="../paper/2510.26186/index.html">ConceptScope: Characterizing Dataset Bias via Disentangled Visual Concepts</a> <span>NeurIPS 2025 · 2025-10</span></li><li><a href="../paper/2412.05276/index.html">Sparse autoencoders reveal selective remapping of visual concepts during adaptation</a> <span>ICLR 2025 · 2024-12</span></li></ul></details>
-            </div>
-            <div class="entry lab">
-                <h3><a href="https://micv.yonsei.ac.kr/">Medical Imaging &amp; Computer Vision Lab (MICV)</a></h3>
-                <div class="meta">연세대학교 · Seong Jae Hwang</div>
-                <p>ViT와 비전언어 모델의 어텐션 헤드와 회로를 분석한다.</p>
-                <details><summary>대표 논문 5편</summary><ul><li><a href="../paper/2607.11081/index.html">Controlling Motion Transfer in Diffusion Transformers via Attention Heads</a> <span>ECCV 2026 · 2026-07</span></li><li><a href="../paper/2603.02919/index.html">Interpretable Motion-Attentive Maps: Spatio-Temporally Localizing Concepts in Video Diffusion Transformers</a> <span>CVPR 2026 · 2026-03</span></li><li><a href="../paper/2509.17401/index.html">Interpreting vision transformers via residual replacement model</a> <span>NeurIPS 2025 · 2025-09</span></li><li><a href="../paper/2509.17588/index.html">Interpreting Attention Heads for Image-to-Text Information Flow in Large Vision-Language Models</a> <span>NeurIPS 2025 Workshop · 2025-09</span></li><li><a href="../paper/2503.06287/index.html">Your Large Vision-Language Model Only Needs A Few Attention Heads For Visual Grounding</a> <span>CVPR 2025 · 2025-03</span></li></ul></details>
-            </div>
-            <div class="entry lab">
-                <h3><a href="https://sailab.kaist.ac.kr/en/about">Statistical Artificial Intelligence Lab (SAIL)</a></h3>
-                <div class="meta">KAIST · Jaesik Choi</div>
-                <p>뉴런이 담은 여러 개념을 분리하고 개념 회로를 찾는다.</p>
-                <details><summary>대표 논문 4편</summary><ul><li><a href="../paper/2609.05871/index.html">Where Does the Sound Go? Tracing Acoustic Information Loss in Audio-Conditioned LLMs</a> <span>Findings of EMNLP 2026 · 2026-09</span></li><li><a href="../paper/2609.13198/index.html">SPICE: Simple Polysemantic Feature Interpretation via Clustering-based Explanation</a> <span>ECCV 2026 · 2026-08</span></li><li><a href="../paper/2508.01728/index.html">Granular Concept Circuits: Toward a Fine-Grained Circuit Discovery for Concept Representations</a> <span>ICCV 2025 · 2025-08</span></li><li><a href="../paper/2312.17285/index.html">Understanding Distributed Representations of Concepts in Deep Neural Networks without Supervision</a> <span>AAAI 2024 · 2023-12</span></li></ul></details>
-            </div>
-            <div class="date">해외</div>
-            <div class="entry lab">
-                <h3><a href="https://www.anthropic.com/research/team/interpretability">Interpretability Team</a></h3>
-                <div class="meta">Anthropic, 미국 · Chris Olah, Jack Lindsey</div>
-                <p>Claude 내부의 특징과 회로를 추적해 계산 과정을 설명한다.</p>
-                <details><summary>대표 논문 5편</summary><ul><li><a href="../2026/lenses-nla/index.html">Verbalizable Representations Form a Global Workspace in Language Models</a> <span>Transformer Circuits Thread · 2026-07</span></li><li><a href="../2026/lenses-nla/index.html">Natural Language Autoencoders Produce Unsupervised Explanations of LLM Activations</a> <span>Transformer Circuits Thread · 2026-05</span></li><li><a href="../2026/attribution-graphs/index.html">Circuit Tracing: Revealing Computational Graphs in Language Models</a> <span>Transformer Circuits Thread · 2025-03</span></li><li><a href="../2026/attribution-graphs/index.html">On the Biology of a Large Language Model</a> <span>Transformer Circuits Thread · 2025-03</span></li><li><a href="../2026/sparse-autoencoders/index.html">Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet</a> <span>Transformer Circuits Thread · 2024-05</span></li></ul></details>
-            </div>
-            <div class="entry lab">
-                <h3><a href="https://deepmind.google/blog/gemma-scope-2-helping-the-ai-safety-community-deepen-understanding-of-complex-language-model-behavior/">Language Model Interpretability Team</a></h3>
-                <div class="meta">Google DeepMind, 영국 · Neel Nanda (2026년 12월까지, 후임 미확인)</div>
-                <p>SAE와 트랜스코더를 학습해 Gemma 내부를 공개 분석한다.</p>
-                <details><summary>대표 논문 5편</summary><ul><li><a href="../paper/2606.00995/index.html">Subliminal Learning Is Steering Vector Distillation</a> <span>NeurIPS 2026 · 2026-05</span></li><li><a href="../paper/2408.05147/index.html">Gemma Scope: Open Sparse Autoencoders Everywhere All At Once on Gemma 2</a> <span>arXiv · 2024-08</span></li><li><a href="../paper/2407.14435/index.html">Jumping Ahead: Improving Reconstruction Fidelity with JumpReLU Sparse Autoencoders</a> <span>arXiv · 2024-07</span></li><li><a href="../paper/2406.11944/index.html">Transcoders Find Interpretable LLM Feature Circuits</a> <span>NeurIPS 2024 · 2024-06</span></li><li><a href="../paper/2404.16014/index.html">Improving Dictionary Learning with Gated Sparse Autoencoders</a> <span>NeurIPS 2024 · 2024-04</span></li></ul></details>
-            </div>
-            <div class="entry lab">
-                <h3><a href="https://baulab.info/">Bau Lab</a></h3>
-                <div class="meta">Northeastern University, 미국 · David Bau</div>
-                <p>인과 개입으로 LLM이 정보를 저장하고 처리하는 회로를 찾는다.</p>
-                <details><summary>대표 논문 5편</summary><ul><li><a href="../paper/2602.06020/index.html">Two Stages of Folding: Convergent Mechanisms in AI Protein Folding Trunks</a> <span>NeurIPS 2026 · 2026-02</span></li><li><a href="../paper/2510.26784/index.html">LLMs Process Lists With General Filter Heads</a> <span>ICLR 2026 · 2025-10</span></li><li><a href="../paper/2504.13151/index.html">MIB: A Mechanistic Interpretability Benchmark</a> <span>ICML 2025 · 2025-04</span></li><li><a href="../paper/2403.19647/index.html">Sparse Feature Circuits: Discovering and Editing Interpretable Causal Graphs in Language Models</a> <span>ICLR 2025 · 2024-03</span></li><li><a href="../paper/2310.15213/index.html">Function Vectors in Large Language Models</a> <span>ICLR 2024 · 2023-10</span></li></ul></details>
-            </div>
-            <div class="entry lab">
-                <h3><a href="https://www.goodfire.com/research">Goodfire Research</a></h3>
-                <div class="meta">Goodfire, 미국 · Tom McGrath (Chief Scientist)</div>
-                <p>내부 표현을 읽고 바꿔 모델을 감시하고 설계한다.</p>
-                <details><summary>대표 논문 5편</summary><ul><li><a href="../paper/2612.06811/index.html">Cross-Model Circuit Discovery</a> <span>NeurIPS 2026 · 2026-12</span></li><li><a href="../paper/2610.20750/index.html">Causal Analysis of Robot Foundation Models Enables Efficiency Gains</a> <span>arXiv · 2026-10</span></li><li><a href="../paper/2609.19101/index.html">Monitoring and Discovering Reward Hacking with Internal Representations during LLM Evaluations</a> <span>arXiv · 2026-09</span></li><li><a href="../paper/2606.12360/index.html">Anatomy of Post-Training: Using Interpretability to Characterize Data and Shape the Learning Signal</a> <span>arXiv · 2026-06</span></li><li><a href="../paper/2604.28119/index.html">Do Sparse Autoencoders Capture Concept Manifolds?</a> <span>arXiv · 2026-04</span></li></ul></details>
-            </div>
-            <div class="entry lab">
-                <h3><a href="https://belinkov.com/">Belinkov Group</a></h3>
-                <div class="meta">Technion, 이스라엘 · Yonatan Belinkov</div>
-                <p>회로 탐색과 SAE 조향 방법을 만들고 평가한다.</p>
-                <details><summary>대표 논문 5편</summary><ul><li><a href="../paper/2604.24302/index.html">Differentiable Faithfulness Alignment for Cross-Model Circuit Transfer</a> <span>COLM 2026 · 2026-04</span></li><li><a href="../paper/2508.13650/index.html">CRISP: Persistent Concept Unlearning via Sparse Autoencoders</a> <span>ACL 2026 · 2025-08</span></li><li><a href="../paper/2505.20063/index.html">SAEs Are Good for Steering -- If You Select the Right Features</a> <span>EMNLP 2025 · 2025-05</span></li><li><a href="../paper/2504.13151/index.html">MIB: A Mechanistic Interpretability Benchmark</a> <span>ICML 2025 · 2025-04</span></li><li><a href="../paper/2502.04577/index.html">Position-aware Automatic Circuit Discovery</a> <span>ACL 2025 · 2025-02</span></li></ul></details>
-            </div>
-        </div>
-        <div class="panel" id="panel-conf" role="tabpanel" data-src="../data/list/transformer-circuits.json" data-up="../">
-            <div class="filters">
-                <input class="q" type="search" placeholder="제목, 저자, 요약" aria-label="제목, 저자, 요약로 찾기">
-                <select class="venue" aria-label="학회"><option value="">모든 학회</option></select>
-                <select class="year" aria-label="연도"><option value="">모든 연도</option></select>
-            </div>
-            <p class="count" aria-live="polite">목록을 불러오는 중입니다.</p>
-            <div class="list"></div>
-            <button type="button" class="more" hidden>더 보기</button>
         </div>
     </div>
-
-    <div class="footer">
-        <div class="info">
-            <h2>About</h2>
-            <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다.</p>
-            <ul>
-                <li><b>필수 논문:</b> 2023년 이후 논문 가운데 개념의 출발점이거나 널리 쓰이는 것을 골랐다.</li>
-                <li><b>최신 논문:</b> 2026년 9월부터 12월 사이에 나온 논문이다. 아직 검증이 덜 된 결과가 섞여 있다.</li>
-                <li><b>학회별:</b> 제목의 핵심어로 분류한 목록이라 빠지거나 잘못 들어간 논문이 있을 수 있다. 원문 PDF를 구한 논문만 실었다.</li>
-                <li><b>논문 글:</b> 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 AI의 도움을 받아 정리했다. 그림은 원문 PDF에서 잘라 냈다.</li>
-                <li><b>학회 표기:</b> 학회 목록이나 저자 표기로 확인한 것만 적고, 나머지는 arXiv로 두었다.</li>
-                <li><b>형식:</b> 구성은 <a href="https://transformer-circuits.pub/">Transformer Circuits Thread</a>를 참고했다.</li>
-            </ul>
+    <div class="panel" id="panel-essential" role="tabpanel" aria-labelledby="tab-essential">
+        <h2 class="gh">2022</h2>
+        <div class="grid wide">
+            <a href="../paper/2211.00593/index.html" class="card pp f"><div><h3>Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small</h3><div class="muted">ICLR 2023 · Kevin Wang et al. · 2022-11</div><p>GPT-2 small이 문장 속 이름을 알맞게 고르는 과정을 attention head 26개로 설명했다.</p></div><img src="../paper/2211.00593/t.webp" alt="" loading="lazy"></a>
+        </div>
+        <h2 class="gh">2023</h2>
+        <div class="grid wide">
+            <a href="../paper/2301.05217/index.html" class="card pp f"><div><h3>Progress measures for grokking via mechanistic interpretability</h3><div class="muted">ICLR 2023 Oral · Neel Nanda et al. · 2023-01</div><p>갑자기 일반화하는 grokking이 실은 천천히 준비된 결과임을 회로 분석으로 보였다.</p></div><img src="../paper/2301.05217/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2303.08112/index.html" class="card pp f"><div><h3>Eliciting Latent Predictions from Transformers with the Tuned Lens</h3><div class="muted">arXiv · Nora Belrose et al. · 2023-03</div><p>층마다 작은 변환기를 붙여 모델이 중간에 무엇을 예측하는지 더 정확히 읽었다.</p></div><img src="../paper/2303.08112/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2304.14997/index.html" class="card pp f"><div><h3>Towards Automated Circuit Discovery for Mechanistic Interpretability</h3><div class="muted">NeurIPS 2023 · Arthur Conmy et al. · 2023-04</div><p>모델에서 특정 행동을 맡은 회로를 찾는 지루한 작업을 자동으로 하게 만들었다.</p></div><img src="../paper/2304.14997/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2309.08600/index.html" class="card pp f"><div><h3>Sparse Autoencoders Find Highly Interpretable Features in Language Models</h3><div class="muted">ICLR 2024 · Hoagy Cunningham et al. · 2023-09</div><p>여러 뜻이 섞인 뉴런 대신 뜻이 하나인 특징을 sparse autoencoder로 찾았다.</p></div><img src="../paper/2309.08600/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2309.16042/index.html" class="card pp f"><div><h3>Towards Best Practices of Activation Patching in Language Models: Metrics and Methods</h3><div class="muted">ICLR 2024 · Fred Zhang et al. · 2023-09</div><p>모델 부품의 역할을 찾는 실험이 설정에 따라 다른 답을 낸다는 것을 보였다.</p></div><img src="../paper/2309.16042/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2310.01405/index.html" class="card pp f"><div><h3>Representation Engineering: A Top-Down Approach to AI Transparency</h3><div class="muted">arXiv · Andy Zou et al. · 2023-10</div><p>뉴런이 아니라 전체 내부 상태에서 정직함 같은 개념을 읽고 조절했다.</p></div><img src="../paper/2310.01405/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2310.06824/index.html" class="card pp f"><div><h3>The Geometry of Truth: Emergent Linear Structure in Large Language Model Representations of True/False Datasets</h3><div class="muted">COLM 2024 · Samuel Marks et al. · 2023-10</div><p>LLM 안에서 참인 문장과 거짓인 문장이 한 방향으로 나뉘어 있음을 보였다.</p></div><img src="../paper/2310.06824/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2310.10348/index.html" class="card pp f"><div><h3>Attribution Patching Outperforms Automated Circuit Discovery</h3><div class="muted">arXiv · Aaquib Syed et al. · 2023-10</div><p>연결을 하나씩 바꿔 보지 않고 기울기로 한 번에 어림해 회로를 더 잘 찾았다.</p></div><img src="../paper/2310.10348/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2310.15213/index.html" class="card pp f"><div><h3>Function Vectors in Large Language Models</h3><div class="muted">ICLR 2024 · Eric Todd et al. · 2023-10</div><p>예시 몇 개로 배운 과제가 모델 안에서 벡터 하나로 옮겨 다님을 보였다.</p></div><img src="../paper/2310.15213/t.webp" alt="" loading="lazy"></a>
+            <a href="../2026/sparse-autoencoders/index.html" class="card pp"><div><h3>Towards Monosemanticity: Decomposing Language Models With Dictionary Learning</h3><div class="muted">Transformer Circuits · Trenton Bricken et al. · 2023-10</div><p>1층 모델을 SAE로 풀어 뜻이 하나인 feature를 얻은, SAE 연구의 출발점</p></div></a>
+            <a href="../paper/2311.03658/index.html" class="card pp f"><div><h3>The Linear Representation Hypothesis and the Geometry of Large Language Models</h3><div class="muted">ICML 2024 · Kiho Park et al. · 2023-11</div><p>개념이 모델 안에서 방향으로 나타난다는 말의 뜻을 수학으로 정리했다.</p></div><img src="../paper/2311.03658/t.webp" alt="" loading="lazy"></a>
+        </div>
+        <h2 class="gh">2024</h2>
+        <div class="grid wide">
+            <a href="../paper/2403.00745/index.html" class="card pp f"><div><h3>AtP*: An efficient and scalable method for localizing LLM behaviour to components</h3><div class="muted">arXiv · János Kramár et al. · 2024-03</div><p>모델 부품의 중요도를 빠르게 어림하는 방법의 약점을 찾아 고쳤다.</p></div><img src="../paper/2403.00745/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2403.19647/index.html" class="card pp f"><div><h3>Sparse Feature Circuits: Discovering and Editing Interpretable Causal Graphs in Language Models</h3><div class="muted">ICLR 2025 Oral · Samuel Marks et al. · 2024-03</div><p>모델의 행동을 사람이 읽을 수 있는 특징들의 회로로 그리고 직접 고쳤다.</p></div><img src="../paper/2403.19647/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2404.16014/index.html" class="card pp f"><div><h3>Improving Dictionary Learning with Gated Sparse Autoencoders</h3><div class="muted">arXiv · Senthooran Rajamanoharan et al. · 2024-04</div><p>특징을 고르는 일과 크기를 재는 일을 나눠 SAE가 값을 작게 재는 문제를 고쳤다.</p></div><img src="../paper/2404.16014/t.webp" alt="" loading="lazy"></a>
+            <a href="../2026/sparse-autoencoders/index.html" class="card pp"><div><h3>Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet</h3><div class="muted">Transformer Circuits · Adly Templeton et al. · 2024-05</div><p>실제 서비스 모델 Claude 3 Sonnet에서 feature 수백만 개를 뽑고 조종</p></div></a>
+            <a href="../paper/2406.04093/index.html" class="card pp f"><div><h3>Scaling and evaluating sparse autoencoders</h3><div class="muted">ICLR 2025 Oral · Leo Gao et al. · 2024-06</div><p>SAE를 GPT-4에 쓸 만큼 크게 키우는 학습법과 크기에 따른 법칙을 찾았다.</p></div><img src="../paper/2406.04093/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2406.11717/index.html" class="card pp f"><div><h3>Refusal in Language Models Is Mediated by a Single Direction</h3><div class="muted">NeurIPS 2024 · Andy Arditi et al. · 2024-06</div><p>챗봇이 위험한 요청을 거절하는 행동이 내부의 한 방향에 달려 있음을 보였다.</p></div><img src="../paper/2406.11717/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2406.11944/index.html" class="card pp f"><div><h3>Transcoders Find Interpretable LLM Feature Circuits</h3><div class="muted">NeurIPS 2024 · Jacob Dunefsky et al. · 2024-06</div><p>MLP 층을 읽기 쉬운 층으로 바꿔 끼워 모델의 회로를 특징 단위로 추적했다.</p></div><img src="../paper/2406.11944/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2407.14435/index.html" class="card pp f"><div><h3>Jumping Ahead: Improving Reconstruction Fidelity with JumpReLU Sparse Autoencoders</h3><div class="muted">arXiv · Senthooran Rajamanoharan et al. · 2024-07</div><p>문턱을 넘는 값만 그대로 통과시켜 SAE의 복원 품질을 높였다.</p></div><img src="../paper/2407.14435/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2408.05147/index.html" class="card pp f"><div><h3>Gemma Scope: Open Sparse Autoencoders Everywhere All At Once on Gemma 2</h3><div class="muted">arXiv · Tom Lieberum et al. · 2024-08</div><p>Gemma 2의 모든 층을 들여다볼 수 있는 SAE 400개 이상을 무료로 공개했다.</p></div><img src="../paper/2408.05147/t.webp" alt="" loading="lazy"></a>
+            <a href="../2026/crosscoders/index.html" class="card pp"><div><h3>Sparse Crosscoders for Cross-Layer Features and Model Diffing</h3><div class="muted">Transformer Circuits · Jack Lindsey et al. · 2024-10</div><p>여러 층이나 두 모델을 한 사전으로 묶어 비교하는 crosscoder</p></div></a>
+            <a href="../paper/2412.06410/index.html" class="card pp f"><div><h3>BatchTopK Sparse Autoencoders</h3><div class="muted">arXiv · Bart Bussmann et al. · 2024-12</div><p>특징 개수를 샘플마다가 아니라 묶음 단위로 정해 SAE의 복원력을 높였다.</p></div><img src="../paper/2412.06410/t.webp" alt="" loading="lazy"></a>
+        </div>
+        <h2 class="gh">2025</h2>
+        <div class="grid wide">
+            <a href="../paper/2501.16496/index.html" class="card pp f"><div><h3>Open Problems in Mechanistic Interpretability</h3><div class="muted">arXiv · Lee Sharkey et al. · 2025-01</div><p>모델 속을 뜯어보는 연구에서 아직 못 푼 문제들을 한곳에 정리했다.</p></div><img src="../paper/2501.16496/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2501.17148/index.html" class="card pp f"><div><h3>AxBench: Steering LLMs? Even Simple Baselines Outperform Sparse Autoencoders</h3><div class="muted">ICML 2025 · Zhengxuan Wu et al. · 2025-01</div><p>모델 조종법을 한 시험대에 올리니 프롬프트가 SAE보다 나았다.</p></div><img src="../paper/2501.17148/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2503.09532/index.html" class="card pp f"><div><h3>SAEBench: A Comprehensive Benchmark for Sparse Autoencoders in Language Model Interpretability</h3><div class="muted">ICML 2025 · Adam Karvonen et al. · 2025-03</div><p>SAE를 여덟 가지 시험으로 재 보니 복원 점수만으로는 쓸모를 알 수 없었다.</p></div><img src="../paper/2503.09532/t.webp" alt="" loading="lazy"></a>
+            <a href="../2026/attribution-graphs/index.html" class="card pp"><div><h3>Circuit Tracing: Revealing Computational Graphs in Language Models</h3><div class="muted">Transformer Circuits · Emmanuel Ameisen et al. · 2025-03</div><p>transcoder로 대체 모델을 만들어 attribution graph를 그리는 방법</p></div></a>
+            <a href="../2026/attribution-graphs/index.html" class="card pp"><div><h3>On the Biology of a Large Language Model</h3><div class="muted">Transformer Circuits · Jack Lindsey et al. · 2025-03</div><p>Claude 3.5 Haiku의 추론, 계획, 거절을 attribution graph로 읽은 사례집</p></div></a>
         </div>
     </div>
-
-    <script src="../assets/section.js?v=2"></script>
+    <div class="panel" id="panel-recent" role="tabpanel" aria-labelledby="tab-recent">
+        <h2 class="gh">2026년 12월</h2>
+        <div class="grid wide">
+            <a href="../paper/2612.21282/index.html" class="card pp f"><div><h3>Matryoshka Transcoders and Hierarchy Misalignment: When SAE Absorption Protection Does Not Transfer</h3><div class="muted">NeurIPS 2026 · Quoc Dat Ngo et al. · 2026-12</div><p>SAE에서 흡수를 줄이던 Matryoshka 학습이 transcoder에서는 효과가 없음을 보이고 원인을 밝혔다.</p></div><img src="../paper/2612.21282/t.webp" alt="" loading="lazy"></a>
+        </div>
+        <h2 class="gh">2026년 11월</h2>
+        <div class="grid wide">
+            <a href="../paper/2611.09233/index.html" class="card pp f"><div><h3>Cross-Layer TopK: Dynamically Allocating Sparsity Across Layers in Transcoders</h3><div class="muted">arXiv · Anyuan Zhuo et al. · 2026-11</div><p>Cross-Layer Transcoder의 희소성 예산을 층 사이에 동적으로 나누는 Cross-Layer TopK를 제안했다.</p></div><img src="../paper/2611.09233/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2611.08438/index.html" class="card pp f"><div><h3>Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety</h3><div class="muted">arXiv · Fazl Barez et al. · 2026-11</div><p>AI 안전을 위한 기계적 해석 가능성 연구를 기초부터 응용, 한계까지 넓게 정리한 서베이다.</p></div><img src="../paper/2611.08438/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2611.07756/index.html" class="card pp f"><div><h3>Scaling Laws for SAE Training Data</h3><div class="muted">NeurIPS 2026 · Nikita Koriagin et al. · 2026-11</div><p>SAE 학습에 필요한 고유 활성값 수가 일정 수준에서 포화한다는 데이터 스케일링 법칙을 세웠다.</p></div><img src="../paper/2611.07756/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2611.00606/index.html" class="card pp f"><div><h3>Sparse Autoencoder Attribution Graphs Are Decided at the Margin</h3><div class="muted">arXiv · Karl Li · 2026-11</div><p>TopK SAE의 attribution graph가 특징 선택 변화를 놓친다는 점을 고친 margin graph를 제안했다.</p></div><img src="../paper/2611.00606/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2611.00420/index.html" class="card pp f"><div><h3>Circuit Oracle: Automating Attribution Graph Analysis via Natural-Language Queries</h3><div class="muted">arXiv · Shariar Kabir et al. · 2026-11</div><p>LLM 에이전트가 attribution graph를 읽고 질문에 답하게 한 Circuit Oracle을 만들고 시험했다.</p></div><img src="../paper/2611.00420/t.webp" alt="" loading="lazy"></a>
+        </div>
+        <h2 class="gh">2026년 10월</h2>
+        <div class="grid wide">
+            <a href="../paper/2610.30474/index.html" class="card pp f"><div><h3>Rethinking SAE Evaluation: An Atomic Interpretable Unit Framework Reveals Hidden Polysemanticity and Redundancy</h3><div class="muted">NeurIPS 2026 · Riteng Zhang et al. · 2026-10</div><p>SAE 평가에 지배적 특징 기준을 더하면 숨은 다의성과 중복이 드러남을 보였다.</p></div><img src="../paper/2610.30474/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2610.22655/index.html" class="card pp f"><div><h3>Is a Linear Probe Evidence of a Linear Representation?</h3><div class="muted">NeurIPS 2026 · Nadir Kutluozen et al. · 2026-10</div><p>선형 탐침이 잘 맞는다는 것만으로는 선형 표현의 증거가 되지 않음을 보였다.</p></div><img src="../paper/2610.22655/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2610.10276/index.html" class="card pp f"><div><h3>PatchBench: Measuring Collateral Damage in Activation Patching</h3><div class="muted">NeurIPS 2026 · Alexi Canesse et al. · 2026-10</div><p>탈옥 수리 패치가 주변의 정상 질문까지 막는 부작용을 재는 벤치마크를 만들었다.</p></div><img src="../paper/2610.10276/t.webp" alt="" loading="lazy"></a>
+        </div>
+        <h2 class="gh">2026년 9월</h2>
+        <div class="grid wide">
+            <a href="../paper/2609.35210/index.html" class="card pp f"><div><h3>Understanding On-Policy Distillation: A Mechanistic Interpretability Perspective via Sparse Crosscoders</h3><div class="muted">arXiv · Zichao Yu et al. · 2026-09</div><p>온폴리시 증류가 새 특징을 넣지 않고 학생이 가진 특징의 사용 비중만 바꾼다는 것을 보였다.</p></div><img src="../paper/2609.35210/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2609.30996/index.html" class="card pp f"><div><h3>The Linear Representation Hypothesis for Vision-Language-Action Models</h3><div class="muted">arXiv · Minseok Jeong et al. · 2026-09</div><p>VLA 모델에서 물리량의 미래 값을 선형으로 읽고 조향할 수 있는 이론을 세우고 확인했다.</p></div><img src="../paper/2609.30996/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2609.22695/index.html" class="card pp f"><div><h3>A Survey on the Linear Representation Hypothesis</h3><div class="muted">arXiv · Sewoong Lee et al. · 2026-09</div><p>선형 표현 가설이 쓰여 온 방식을 정리하고, 반증 가능한 형태로 다시 정의했다.</p></div><img src="../paper/2609.22695/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2609.15064/index.html" class="card pp f"><div><h3>What Does an LLM Learn from Reinforcement Learning? A Mechanistic Interpretability Perspective with Fixed-SAE Track</h3><div class="muted">arXiv · Lingheng Du et al. · 2026-09</div><p>RL이 바꾸는 내부 특징을 고정 SAE로 추적해, 새 능력보다 형식 특징을 키운다는 것을 보였다.</p></div><img src="../paper/2609.15064/t.webp" alt="" loading="lazy"></a>
+            <a href="../paper/2609.01924/index.html" class="card pp f"><div><h3>Looped Transformers under the Jacobian Lens: Does the Global Workspace Survive Recurrence?</h3><div class="muted">arXiv · Wenlong Wang et al. · 2026-09</div><p>반복형 Transformer를 Jacobian lens로 읽으려면 반복마다 렌즈가 따로 필요함을 보였다.</p></div><img src="../paper/2609.01924/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </div>
+    <div class="panel" id="panel-labs" role="tabpanel" aria-labelledby="tab-labs">
+        <h2 class="gh">국내</h2>
+        <div class="grid wide">
+            <a class="card lab" href="../lab/ml3/index.html" data-r="국내" data-s="transformer-circuits jev"><h3>Machine and Language Learning Lab (ML3)</h3><div class="muted">연세대학교 · Jaehyung Kim</div><p>LLM의 답과 채점을 믿어도 되는지 따지고, 모델 내부 값을 읽거나 밀어서 행동을 바로잡는 연구실이다.</p><dl class="flow"><dt>뿌리</dt><dd>infoVerse: A Universal Framework for Dataset Characterization with Multidimensional Meta-information (2023)</dd><dt>지금</dt><dd>내부 활성값 해석과 조종, 답 고르기와 확신도, LLM 심판과 안전성, 학습 데이터 오염 탐지</dd><dt class="y">2027</dt><dd>긴 추론과 에이전트 기록의 내부 묶기</dd></dl></a>
+            <a class="card lab" href="../lab/dsail/index.html" data-r="국내" data-s="transformer-circuits"><h3>Data Science &amp; AI Laboratory (DSAIL)</h3><div class="muted">서울대학교 · Sungroh Yoon</div><p>SAE와 어텐션 헤드 분석으로 의료 시계열 모델과 비전언어 모델이 무엇을 근거로 답하는지 밝히는 연구실이다.</p><dl class="flow"><dt>뿌리</dt><dd>Interpretation of NLP models through input marginalization (2020)</dd><dt>지금</dt><dd>비전언어 모델의 내부 부품, 임상 시계열 해석, 설명 가능한 언어 모델과 편향 교정</dd><dt class="y">2027</dt><dd>내용을 옮기는 헤드만 고치기</dd></dl></a>
+            <a class="card lab" href="../lab/davian/index.html" data-r="국내" data-s="transformer-circuits vla"><h3>DAVIAN Lab</h3><div class="muted">KAIST · Jaegul Choo</div><p>비전 모델이 배운 개념을 SAE로 풀어 보고, 로봇 모델에는 3차원 정보와 매끄러운 동작을 더하는 연구실이다.</p><dl class="flow"><dt>뿌리</dt><dd>RetainVis: Visual Analytics with Interpretable and Interactive Recurrent Neural Networks on Electronic Medical Records (2018)</dd><dt>지금</dt><dd>비전 모델의 개념 찾기, SAE를 믿을 수 있게 만들기, 로봇 VLA의 3차원 정보와 동작, 먼저 돕는 로봇</dd><dt class="y">2027</dt><dd>더 큰 모델에서도 같은 개념이 나오는지</dd></dl></a>
+            <a class="card lab" href="../lab/micv/index.html" data-r="국내" data-s="transformer-circuits"><h3>Medical Imaging &amp; Computer Vision Lab (MICV)</h3><div class="muted">연세대학교 · Seong Jae Hwang</div><p>비전언어 모델과 영상 생성 모델에서 소수의 어텐션 헤드가 맡은 일을 찾아, 다시 학습하지 않고 활용하는 연구실이다.</p><dl class="flow"><dt>뿌리</dt><dd>EAGLE: Eigen Aggregation Learning for Object-Centric Unsupervised Semantic Segmentation (2024)</dd><dt>지금</dt><dd>비전언어 모델의 어텐션 헤드, ViT 회로 해석, 영상 생성 모델의 움직임</dd><dt class="y">2027</dt><dd>영상 생성의 물리 오류 진단</dd></dl></a>
+            <a class="card lab" href="../lab/sail-kaist/index.html" data-r="국내" data-s="transformer-circuits"><h3>Statistical Artificial Intelligence Lab (SAIL)</h3><div class="muted">KAIST · Jaesik Choi</div><p>신경망의 뉴런들이 어떤 개념을 어떻게 나누어 담는지 풀고, 결정에 이르는 경로를 추적하는 XAI(설명 가능한 AI) 연구실이다.</p><dl class="flow"><dt>뿌리</dt><dd>An Efficient Explorative Sampling Considering the Generative Boundaries of Deep Generative Neural Networks (2020)</dd><dt>지금</dt><dd>뉴런 묶음에서 개념 찾기, 회로와 결정 경로 추적, 음성 언어 모델 진단</dd><dt class="y">2027</dt><dd>결정 경로로 오류를 찾고 줄이기</dd></dl></a>
+        </div>
+        <h2 class="gh">해외</h2>
+        <div class="grid wide">
+            <a class="card lab" href="../lab/anthropic-interp/index.html" data-r="해외" data-s="transformer-circuits"><h3>Interpretability Team</h3><div class="muted">Anthropic, 미국 · Chris Olah, Jack Lindsey</div><p>Claude 같은 LLM의 내부 계산을 사람이 읽을 수 있는 형태로 바꾸고, 그 도구를 안전 점검에 쓰는 회사 연구팀이다.</p><dl class="flow"><dt>뿌리</dt><dd>A Mathematical Framework for Transformer Circuits (2021)</dd><dt>지금</dt><dd>feature와 회로 추적, 활성값을 말로 읽기, 모델의 인지 구조, 안전 감시</dd><dt class="y">2027</dt><dd>긴 문맥을 통째로 읽는 메타모델</dd></dl></a>
+            <a class="card lab" href="../lab/gdm-interp/index.html" data-r="해외" data-s="transformer-circuits"><h3>Language Model Interpretability Team</h3><div class="muted">Google DeepMind, 영국 · Neel Nanda (2026년 12월까지, 후임 미확인)</div><p>SAE 같은 해석 도구를 만들어 공개해 왔고, 최근에는 모델 내부를 읽어 안전 문제를 푸는 쪽으로 옮긴 Google DeepMind의 연구팀이다.</p><dl class="flow"><dt>뿌리</dt><dd>Progress measures for grokking via mechanistic interpretability (2023)</dd><dt>지금</dt><dd>SAE 개선과 공개, 회로 분석 방법, 안전과 학습 과정의 해석</dd><dt class="y">2027</dt><dd>실제 RL 환경의 보상 해킹 감시</dd></dl></a>
+            <a class="card lab" href="../lab/bau-lab/index.html" data-r="해외" data-s="transformer-circuits"><h3>Bau Lab</h3><div class="muted">Northeastern University, 미국 · David Bau</div><p>모델 내부 값을 직접 바꿔 보며 LLM이 정보를 저장하고 처리하는 방식을 밝히고, 그 실험 도구를 공개하는 연구실이다.</p><dl class="flow"><dt>뿌리</dt><dd>Network Dissection: Quantifying Interpretability of Deep Visual Representations (2017)</dd><dt>지금</dt><dd>LLM 속의 재사용되는 계산, 회로 찾기와 평가, 언어 밖의 모델 해석, 공개 실험 기반</dd><dt class="y">2027</dt><dd>층을 되풀이해 쓰는 모델 읽기</dd></dl></a>
+            <a class="card lab" href="../lab/goodfire/index.html" data-r="해외" data-s="transformer-circuits"><h3>Goodfire Research</h3><div class="muted">Goodfire, 미국 · Tom McGrath (Chief Scientist)</div><p>모델 내부의 표현을 읽어, 학습과 감시와 설계에 바로 쓸 수 있는 도구로 바꾸는 해석 전문 연구 기업이다.</p><dl class="flow"><dt>뿌리</dt><dd>Acquisition of Chess Knowledge in AlphaZero (2022)</dd><dt>지금</dt><dd>표현의 기하 구조, 사후학습 점검과 감시, 인과 분석과 회로</dd><dt class="y">2027</dt><dd>곡면을 통째로 찾는 해석 도구</dd></dl></a>
+            <a class="card lab" href="../lab/belinkov/index.html" data-r="해외" data-s="transformer-circuits"><h3>Belinkov Group</h3><div class="muted">Technion, 이스라엘 · Yonatan Belinkov</div><p>언어 모델 안에서 어떤 부품이 어떤 일을 하는지 인과 실험으로 밝히고, 그 방법이 믿을 만한지 평가하는 연구실이다.</p><dl class="flow"><dt>뿌리</dt><dd>What do Neural Machine Translation Models Learn about Morphology? (2017)</dd><dt>지금</dt><dd>회로 찾기, SAE로 조종하고 지우기, 해석 방법의 평가, 과학 모델의 해석</dd><dt class="y">2027</dt><dd>단백질 모델의 회로 분석</dd></dl></a>
+        </div>
+    </div>
+    <div class="panel" id="panel-conf" role="tabpanel" aria-labelledby="tab-conf" data-src="../data/list/transformer-circuits.json" data-up="../">
+        <div class="bar">
+            <input class="q" type="search" placeholder="제목, 저자, 요약" aria-label="제목, 저자, 요약으로 찾기">
+            <select class="venue" aria-label="학회"><option value="">모든 학회</option></select>
+            <select class="year" aria-label="연도"><option value="">모든 연도</option></select>
+            <span class="count muted" aria-live="polite">목록을 불러오는 중입니다.</span>
+        </div>
+        <div class="list grid wide"></div>
+        <button type="button" class="more btn s" style="margin-top:18px" hidden>더 보기</button>
+    </div>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../labs/index.html">연구실</a> · <a href="../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+<script src="../assets/map.js?v=3"></script>
+<script src="../assets/section.js?v=3"></script>
 </body>
 </html>

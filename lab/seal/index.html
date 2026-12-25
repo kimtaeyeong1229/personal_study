@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scalable and Efficient AI Lab (SEAL) | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="큰 언어 모델을 빠르고 가볍게 돌리는 방법을 연구하는 새 연구실로, 최근에는 같은 층을 반복해 쓰는 루프 Transformer의 추론을 다룬다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">국내 · KAIST</p>
+    <h1>Scalable and Efficient AI Lab (SEAL)</h1>
+    <p class="lede">큰 언어 모델을 빠르고 가볍게 돌리는 방법을 연구하는 새 연구실로, 최근에는 같은 층을 반복해 쓰는 루프 Transformer의 추론을 다룬다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Sehoon Kim</small></span><a class="pill" href="../../llm/looped-transformer/index.html#labs">Looped Transformer</a><a class="pill" href="https://seal-kaist.github.io/">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>루프 모델의 추측 디코딩</h3><p>추측 디코딩은 싼 계산으로 다음 토큰을 미리 써 보고 본 모델로 검증하는 방법이다. LoopSpec과 Floodgates는 루프를 적게 돌린 결과를 초안으로 써서 별도의 초안 모델 없이 생성을 빠르게 했다.</p><ul class="refs"><li><a href="../../paper/2609.17184/index.html">LoopSpec: Pipelined Self-Speculative Decoding for Looped Transformers</a> <span class="muted">ICLR 2027</span></li><li><a href="../../paper/2611.33896/index.html">Looped Models are Fast Multi-Token Predictors</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>루프 모델의 메모리 줄이기</h3><p>루프마다 KV 캐시(앞 토큰 정보를 담은 메모리)가 따로 쌓인다. ResidualQuant는 마지막 루프의 값을 기준으로 두고 나머지는 차이만 2비트로 저장한다.</p><ul class="refs"><li><a href="../../paper/2610.10381/index.html">ResidualQuant: KV Cache Quantization for Looped Transformers with 2-Bit Residuals</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2023</div><div><h3><a href="../../paper/2302.07863/index.html">Speculative Decoding with Big Little Decoder</a></h3><div class="muted">Sehoon Kim, Karttikeya Mangalam, Suhong Moon, Jitendra Malik, Michael W. Mahoney, Amir Gholami, Kurt Keutzer · NeurIPS 2023</div><p>작은 모델이 글을 쓰다가 자신이 없으면 큰 모델에 넘기고, 틀린 부분은 큰 모델이 되돌려 고치게 했다. 새 연구실이라 Sehoon Kim 교수의 버클리 박사 시절 연구를 뿌리로 골랐고, 이 생각은 한 모델의 얕은 루프와 깊은 루프로 옮겨 갔다.</p></div></li>
+            <li><div class="y">2024</div><div><h3><a href="../../paper/2401.18079/index.html">KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization</a></h3><div class="muted">Coleman Hooper, Sehoon Kim, Hiva Mohammadzadeh, ..., Kurt Keutzer, Amir Gholami · NeurIPS 2024</div><p>키와 값의 분포가 다르다는 점에 맞춰 KV 캐시를 3비트 수준까지 줄였다. Sehoon Kim 교수가 버클리에서 공저자로 참여한 연구로, 저장할 값의 모양을 먼저 살피는 방식이 ResidualQuant로 이어졌다.</p></div></li>
+            <li><div class="y">2024</div><div><h3><a href="../../paper/2312.04511/index.html">An LLM Compiler for Parallel Function Calling</a></h3><div class="muted">Sehoon Kim, Suhong Moon, Ryan Tabrizi, Nicholas Lee, Michael W. Mahoney, Kurt Keutzer, Amir Gholami · ICML 2024</div><p>컴파일러처럼 도구 호출의 앞뒤 관계를 먼저 계획하고, 서로 기다릴 필요가 없는 호출은 동시에 실행했다. 역시 버클리 시절 연구로, 연구실이 내건 또 다른 주제인 효율적인 에이전트의 바탕이다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">새 모델 구조가 같은 계산을 되풀이할 때 생기는 닮음과 중복을 찾아, 기존 추론 가속 기법을 그 구조에 맞게 다시 짜는 방식으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>약점으로 보이던 반복을 자원으로 쓴다. LoopSpec과 Floodgates는 얕은 루프를 초안 작성에, ResidualQuant는 루프끼리 비슷한 값을 압축에 썼다.</p><ul class="refs"><li><a href="../../paper/2609.17184/index.html">LoopSpec: Pipelined Self-Speculative Decoding for Looped Transformers</a> <span class="muted">ICLR 2027</span></li><li><a href="../../paper/2611.33896/index.html">Looped Models are Fast Multi-Token Predictors</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2610.10381/index.html">ResidualQuant: KV Cache Quantization for Looped Transformers with 2-Bit Residuals</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>출력을 지키면서 실제 속도를 잰다. 두 디코딩 방법은 전체 루프로 초안을 검증해 결과를 바꾸지 않고, ResidualQuant는 저장량과 함께 GPU에서의 처리량까지 보고했다.</p><ul class="refs"><li><a href="../../paper/2609.17184/index.html">LoopSpec: Pipelined Self-Speculative Decoding for Looped Transformers</a> <span class="muted">ICLR 2027</span></li><li><a href="../../paper/2611.33896/index.html">Looped Models are Fast Multi-Token Predictors</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2610.10381/index.html">ResidualQuant: KV Cache Quantization for Looped Transformers with 2-Bit Residuals</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>추측 디코딩과 KV 압축의 결합</h3><p>얕은 루프로 초안을 쓰는 동안에는 압축된 KV 캐시를, 검증할 때는 더 정밀한 값을 읽게 해 루프 모델을 큰 배치로 돌리는 연구를 할 가능성이 크다.</p><p class="why">근거: LoopSpec과 ResidualQuant가 같은 병목의 두 면을 풀었고, 연구실 목록의 QuantSpec(ICML 2025)이 일반 모델에서 양자화한 KV 캐시로 추측 디코딩을 했다.</p><ul class="refs"><li><a href="../../paper/2609.17184/index.html">LoopSpec: Pipelined Self-Speculative Decoding for Looped Transformers</a> <span class="muted">ICLR 2027</span></li><li><a href="../../paper/2610.10381/index.html">ResidualQuant: KV Cache Quantization for Looped Transformers with 2-Bit Residuals</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2611.33896/index.html">Looped Models are Fast Multi-Token Predictors</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2502.10424/index.html">QuantSpec: Self-Speculative Decoding with Hierarchical Quantized KV Cache</a> <span class="muted">ICML 2025</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>CPU와 GPU를 나눠 쓰는 확산 언어 모델 추론</h3><p>토큰 묶음을 한꺼번에 채우는 블록 확산 언어 모델에서, 긴 KV 캐시를 CPU에 두고 필요한 부분만 GPU로 불러오는 추론 시스템을 넓힐 법하다.</p><p class="why">근거: 연구실 목록에 블록 확산 모델이 CPU에 둔 KV 캐시에서 필요한 항목만 찾아오게 한 HERALD와, 기기 안 LLM의 CPU 검색 순서를 정하는 PhaseGate가 2026년 논문으로 올라 있다.</p><ul class="refs"><li><a href="../../paper/2610.10381/index.html">ResidualQuant: KV Cache Quantization for Looped Transformers with 2-Bit Residuals</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2606.21633/index.html">HERALD: High-Throughput Block Diffusion LLM Inference via CPU-GPU Cooperative KV Cache Retrieval</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2610.04537/index.html">PhaseGate: Phase-Aware CPU Retrieval Scheduling for On-Device LLMs on Unified Memory</a> <span class="muted">NeurIPS 2026 Workshop</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>스스로 나아지는 에이전트의 비용 줄이기</h3><p>에이전트가 지난 경험으로 자기 지시문을 고칠 때 어떤 예시를 골라 배울지 정해, 적은 실행 횟수로 나아지게 하는 연구가 나올 수 있다.</p><p class="why">근거: 연구실이 자기 개선과 긴 작업용 에이전트를 연구 주제로 내걸었고, 2026년 논문 목록에 GEPA-Curator가 있다.</p><ul class="refs"><li><a href="../../paper/2610.37651/index.html">GEPA-Curator: Curated Learning for Self Improving Agents</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2611.33896/index.html" class="card pp f"><div><h3>Looped Models are Fast Multi-Token Predictors</h3><div class="muted">arXiv · A et al. · 2026-11</div><p>루프 한 번으로 여러 토큰을 미리 쓰고 전체 루프로 검증해 빨라진다</p></div><img src="../../paper/2611.33896/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2610.10381/index.html" class="card pp f"><div><h3>ResidualQuant: KV Cache Quantization for Looped Transformers with 2-Bit Residuals</h3><div class="muted">arXiv · H et al. · 2026-10</div><p>루프마다 쌓이는 KV 캐시를 마지막 루프 값과의 차이만 2비트로 저장해 크게 줄였다.</p></div><img src="../../paper/2610.10381/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2609.17184/index.html" class="card pp f"><div><h3>LoopSpec: Pipelined Self-Speculative Decoding for Looped Transformers</h3><div class="muted">ICLR 2027 · S et al. · 2026-09</div><p>루프 모델의 얕은 반복 결과로 다음 토큰을 미리 짐작해 파이프라인으로 돌려, 디코딩을 최대 6.83배 빠르게 했다.</p></div><img src="../../paper/2609.17184/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://seal-kaist.github.io/">seal-kaist.github.io</a> · <a href="https://seal-kaist.github.io/publications">seal-kaist.github.io</a> · <a href="https://www.alphaxiv.org/@sehoon-kim">alphaxiv.org</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

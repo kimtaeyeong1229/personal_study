@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Motif Technologies | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="새로운 attention 구조를 직접 시험해 고르고, 그 구조로 언어 모델을 사전학습해 공개하는 기업이다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">국내 · 모티프테크놀로지스</p>
+    <h1>Motif Technologies</h1>
+    <p class="lede">새로운 attention 구조를 직접 시험해 고르고, 그 구조로 언어 모델을 사전학습해 공개하는 기업이다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Junghwan Lim (임정환)</small></span><a class="pill" href="../../llm/pre-training/index.html#labs">Pre-training</a><a class="pill" href="https://motiftech.io">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>잡음을 빼는 attention</h3><p>Differential Attention은 신호를 잡는 attention에서 잡음을 잡는 attention을 뺀다. 신호 쪽에 헤드를 더 많이 주는 Grouped Differential Attention(GDA)으로 같은 계산에서 성능을 높였다.</p><ul class="refs"><li><a href="../../paper/2510.06949/index.html">Grouped Differential Attention</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>작은 모델에서 시작한 확장</h3><p>2.6B 모델로 여러 구조를 시험한 뒤, 그 가중치를 복제해 12.7B로 넓혔다. 학습 데이터의 구성은 조금씩 바꾸는 방식을 쓴다.</p><ul class="refs"><li><a href="../../paper/2508.09148/index.html">Motif 2.6B Technical Report</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2511.07464/index.html">Motif 2 12.7B technical report</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>대규모 MoE와 에이전트</h3><p>Motif 3는 층마다 전문가 384개 중 8개만 켜는 314B MoE다. GDA에 메모리를 줄이는 구조를 합치고, 전문 교사 일곱의 능력을 한 모델로 증류했다.</p><ul class="refs"><li><a href="../../paper/2608.09119/index.html">Motif 3: Technical Report</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2025</div><div><h3><a href="../../paper/2509.03972/index.html">Expanding Foundational Language Capabilities in Open-Source LLMs through a Korean Case Study</a></h3><div class="muted">Junghwan Lim 외 18명 · arXiv 2025</div><p>임정환이 제1저자인 Llama-3-Motif 102B 보고서다. 공개된 Llama 3의 층을 늘리고 한국어와 영어 데이터를 균형 있게 넣어 추가 학습했다. 논문은 2.6B 보고서보다 늦게 올라왔지만, 남의 모델을 키우던 방식에서 직접 설계하는 방식으로 넘어가기 전의 접근을 보여 준다.</p></div></li>
+            <li><div class="y">2025</div><div><h3><a href="../../paper/2508.09148/index.html">Motif 2.6B Technical Report</a></h3><div class="muted">Motif Technologies · arXiv 2025</div><p>여러 새 구조를 작은 모델에서 비교해 Differential Attention과 PolyNorm을 골랐고, AMD GPU용 연산도 직접 만들었다. Differential Attention 자체는 다른 연구진의 Differential Transformer에서 왔다. 여기서 고른 구조가 GDA와 Motif 3의 attention으로 이어진다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">다른 곳에서 나온 구조를 작은 모델에서 먼저 시험하고, 비효율적인 부분을 고친 뒤 다음 모델에 넣는 방식으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>새 구조를 여럿 견준 뒤 남길 것만 고른다. Motif 2.6B에서는 정규화, attention, 활성화 함수의 새 방법을 함께 시험해 일부만 채택했다.</p><ul class="refs"><li><a href="../../paper/2508.09148/index.html">Motif 2.6B Technical Report</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>채택한 구조의 가정을 다시 고친다. Differential Attention이 두 역할에 헤드를 반씩 나누는 점을 문제로 보고 비율을 바꿨고, Motif 3에서는 KV 캐시를 줄이는 Multi-head Latent Attention과 합쳤다.</p><ul class="refs"><li><a href="../../paper/2510.06949/index.html">Grouped Differential Attention</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2608.09119/index.html">Motif 3: Technical Report</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>논문으로 낸 부품을 곧 다음 모델에서 확인한다. GDA는 0.9B 규모 실험으로 나온 뒤 Motif 2 12.7B에 쓰였고, 다시 314B 모델로 이어졌다.</p><ul class="refs"><li><a href="../../paper/2510.06949/index.html">Grouped Differential Attention</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2511.07464/index.html">Motif 2 12.7B technical report</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2608.09119/index.html">Motif 3: Technical Report</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag hi">가능성 높음</span><h3>비용을 더 줄인 구조의 Motif 4</h3><p>Motif 3의 GDLA(잡음을 빼는 attention과 압축된 KV 캐시를 합친 구조)를 고쳐, 더 큰 모델에서도 학습과 추론 비용을 낮춘 Motif 4를 공개할 가능성이 크다.</p><p class="why">근거: 회사가 2027년 1분기 Motif 4 공개를 목표로 한다고 보도됐고, Motif 3 보고서는 비용을 줄이면서 더 크게 안정적으로 커지는 새 구조를 첫 과제로 적었다.</p><ul class="refs"><li><a href="../../paper/2608.09119/index.html">Motif 3: Technical Report</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>이미지와 영상을 읽는 Motif</h3><p>글만 다루는 Motif 3에 이미지와 영상 입력을 붙이고, 잡음을 빼는 attention이 시각 토큰에서도 도움이 되는지 확인하는 연구를 할 법하다.</p><p class="why">근거: Motif 3 보고서가 글 중심이라는 점을 한계로 들고 이미지와 영상 입력을 앞으로의 방향으로 밝혔다. Motif 4에 들어갈지는 알려지지 않았다.</p><ul class="refs"><li><a href="../../paper/2608.09119/index.html">Motif 3: Technical Report</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2510.06949/index.html">Grouped Differential Attention</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>100만 토큰을 넘는 에이전트 학습</h3><p>문맥을 100만 토큰 이상으로 늘리고, 더 긴 작업 기록과 실행 결과로 계획과 복구를 가르치는 RL 및 증류 방법을 낼 가능성이 있다.</p><p class="why">근거: Motif 3 보고서가 100만 토큰을 넘는 문맥과 더 긴 상호작용 학습을 계획으로 적었고, 전문 교사를 합치는 증류 과정을 이미 갖췄다.</p><ul class="refs"><li><a href="../../paper/2608.09119/index.html">Motif 3: Technical Report</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2608.09119/index.html" class="card pp f"><div><h3>Motif 3: Technical Report</h3><div class="muted">arXiv · J et al. · 2026-08</div><p>GDA와 MLA를 합친 주의를 쓴 314B MoE를 만들고, 전문 교사 7개를 증류해 에이전트 과제에서 강한 모델을 얻었다.</p></div><img src="../../paper/2608.09119/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2511.07464/index.html" class="card pp f"><div><h3>Motif 2 12.7B technical report</h3><div class="muted">arXiv · J et al. · 2025-11</div><p>2.6B 모델을 복제해 12.7B로 키우고 GDA와 학습 최적화로 더 큰 모델과 겨루는 성능을 냈다.</p></div><img src="../../paper/2511.07464/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2510.06949/index.html" class="card pp f"><div><h3>Grouped Differential Attention</h3><div class="muted">arXiv · J et al. · 2025-10</div><p>잡음 제거용 헤드를 줄이고 신호용 헤드를 늘린 Differential Attention으로 같은 계산에서 성능을 높였다.</p></div><img src="../../paper/2510.06949/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2508.09148/index.html" class="card pp f"><div><h3>Motif 2.6B Technical Report</h3><div class="muted">arXiv · J et al. · 2025-08</div><p>Differential Attention과 PolyNorm을 넣은 2.6B 모델로 비슷한 크기의 공개 모델과 겨뤘다.</p></div><img src="../../paper/2508.09148/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://motiftech.io">motiftech.io</a> · <a href="https://zdnet.co.kr/view?no=20261202160146">zdnet.co.kr</a> · <a href="https://wowtale.net/2026/08/13/262915/">wowtale.net</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

@@ -53,7 +53,7 @@ def figure(n, g, num):
 '''
 
 
-def page(n, notes, secs, arts, icon):
+def page(n, notes, secs, arts, icon, nav, v, title):
     main = secs[n['secs'][0]]
     body, toc, num = '', '', 0
     for k, name in PARTS:
@@ -76,7 +76,7 @@ def page(n, notes, secs, arts, icon):
         toc += '        <div><a href="#near">함께 볼 논문</a></div>\n'
         body += '\n<h2 id="near"><a href="#near">함께 볼 논문</a></h2>\n<ul>\n' + ''.join(
             f'<li><a href="../{m["id"]}/index.html">{esc(m["title"])}</a><br>{esc(m["one"])}</li>\n' for m in near) + '</ul>\n'
-    crumbs = ''.join(f'\n    <a class="home-link" href="../../{secs[s][1]}index.html">{secs[s][3]}</a>' for s in n['secs'][:3])
+    bar = nav('../../', n['secs'][0], 'page', [(main[1], main[3])])
     base = '논문 본문을 읽고 정리' if n['deep'] else '논문 초록을 바탕으로 짧게 정리'
     src = f'arXiv:{n["id"]}' if re.match(r'\d{4}\.\d', n['id']) else n['venue']
     return f'''<!DOCTYPE html>
@@ -84,17 +84,16 @@ def page(n, notes, secs, arts, icon):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(n['title'])} | personal_study</title>
+<title>{esc(n['title'])} | {title}</title>
 <meta name="description" content="{esc(n['one'])}">
 {icon}
 <link rel="stylesheet" href="../../assets/thread.css?v=4">
 <link rel="stylesheet" href="../../assets/paper.css?v={PV}">
+<link rel="stylesheet" href="../../assets/nav.css?v={v}">
 </head>
 <body class="paper-note">
 
-<div class="article-header">
-    <a class="home-link" href="../../index.html">personal_study</a>{crumbs}
-</div>
+{bar}
 
 <d-title>
     <h1>{esc(n['title'])}</h1>
@@ -144,7 +143,7 @@ def page(n, notes, secs, arts, icon):
 '''
 
 
-def build(secs, articles, icon):
+def build(secs, articles, icon, nav, v, title):
     notes = load_notes()
     cites = {}
     for a in articles:
@@ -154,5 +153,5 @@ def build(secs, articles, icon):
     for i, n in notes.items():
         d = ROOT / 'paper' / i
         d.mkdir(parents=True, exist_ok=True)
-        (d / 'index.html').write_text(page(n, notes, secs, cites.get(i, []), icon))
+        (d / 'index.html').write_text(page(n, notes, secs, cites.get(i, []), icon, nav, v, title))
     return notes

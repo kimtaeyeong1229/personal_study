@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Google Research | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="Google Research의 이 연구 줄기는 같은 층 묶음을 되풀이하는 루프 트랜스포머가 무엇을 표현하고 학습할 수 있는지 증명하고, 층 공유로 모델을 줄이는 방법을 찾는 곳이다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">해외 · Google, 미국</p>
+    <h1>Google Research</h1>
+    <p class="lede">Google Research의 이 연구 줄기는 같은 층 묶음을 되풀이하는 루프 트랜스포머가 무엇을 표현하고 학습할 수 있는지 증명하고, 층 공유로 모델을 줄이는 방법을 찾는 곳이다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Sanjiv Kumar, Sashank J. Reddi, Tal Schuster (논문 책임 저자 기준)</small></span><a class="pill" href="../../llm/looped-transformer/index.html#labs">Looped Transformer</a><a class="pill" href="https://research.google/">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>루프 트랜스포머의 학습 이론</h3><p>루프 트랜스포머가 문맥 내 선형 회귀에서 여러 단계 경사하강법을 실제로 학습한다는 것을 증명했다. 과제가 다양해지면 필요한 층 수가 늘어나며, 루프 모델이 분포 변화에 더 강건하다는 것도 보였다.</p><ul class="refs"><li><a href="../../paper/2410.08292/index.html">Can Looped Transformers Learn to Implement Multi-step Gradient Descent for In-context Learning?</a> <span class="muted">ICML 2024</span></li><li><a href="../../paper/2410.21698/index.html">On the Role of Depth and Looping for In-Context Learning with Task Diversity</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>추론에는 깊이가 필요하다</h3><p>많은 추론 문제는 파라미터보다 깊이가 필요하고 층 반복으로 충분하다는 것을 이론과 실험으로 보였다. 답하기 전에 빈 토큰을 넣어 계산할 시간을 주는 pause token 연구도 같은 관심에서 나왔다.</p><ul class="refs"><li><a href="../../paper/2502.17416/index.html">Reasoning with Latent Thoughts: On the Power of Looped Transformers</a> <span class="muted">ICLR 2025</span></li><li><a href="../../paper/2310.02226/index.html">Think before you speak: Training Language Models With Pause Tokens</a> <span class="muted">ICLR 2024</span></li></ul></div>
+            <div class="card text"><h3>층 공유 압축과 토큰별 깊이</h3><p>KAIST와 함께 이미 학습된 모델의 층을 묶어 공유시키고 층별 LoRA로 차이를 보정했으며, 이어 토큰마다 되풀이 횟수를 라우터가 정하는 Mixture-of-Recursions를 냈다. MoR에서 Google 저자는 자문 역할만 했다고 밝혔다.</p><ul class="refs"><li><a href="../../paper/2410.20672/index.html">Relaxed Recursive Transformers: Effective Parameter Sharing with Layer-wise LoRA</a> <span class="muted">ICLR 2025</span></li><li><a href="../../paper/2507.10524/index.html">Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation</a> <span class="muted">NeurIPS 2025</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2019</div><div><h3><a href="../../paper/1912.10077/index.html">Are Transformers universal approximators of sequence-to-sequence functions?</a></h3><div class="muted">Chulhee Yun, Srinadh Bhojanapalli, Ankit Singh Rawat, Sashank J. Reddi, Sanjiv Kumar · ICLR 2020</div><p>트랜스포머가 연속 시퀀스 함수를 근사할 수 있음을 보이고, 자기 어텐션이 문맥 의존 사상을 계산한다는 핵심 단계를 증명했다. 구조의 표현력을 정리로 따지는 이 습관이 루프 모델의 표현력과 학습 가능성 증명으로 이어졌다.</p></div></li>
+            <li><div class="y">2022</div><div><h3><a href="../../paper/2207.07061/index.html">Confident Adaptive Language Modeling</a></h3><div class="muted">Tal Schuster, Adam Fisch, Jai Gupta, Mostafa Dehghani, Dara Bahri, Vinh Q. Tran, Yi Tay, Donald Metzler · NeurIPS 2022</div><p>생성 단계마다 확신도를 보고 일찍 끝내 계산을 최대 약 3배 줄이면서 품질을 통계적으로 보장했다. 쉬운 토큰은 덜 계산하자는 이 생각이 Relaxed Recursive Transformers의 조기 종료와 MoR의 토큰별 깊이로 이어졌다.</p></div></li>
+            <li><div class="y">2024</div><div><h3><a href="../../paper/2409.19044/index.html">On the Inductive Bias of Stacking Towards Improving Reasoning</a></h3><div class="muted">Nikunj Saunshi, Stefani Karp, Shankar Krishnan, Sobhan Miryoosefi, Sashank J. Reddi, Sanjiv Kumar · NeurIPS 2024</div><p>작은 모델의 가운데 층을 복사해 큰 모델을 키우는 MIDAS가 같은 퍼플렉시티에서 추론 과제를 더 잘 푼다는 것을 보였다. 그 원인으로 루프 모델과의 연결을 가설로 세웠고, 이 가설을 직접 검증한 것이 루프 트랜스포머 추론 연구다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">실험에서 보인 현상을 선형 회귀 같은 작은 이론 모델로 줄여 증명하고, 파라미터 수와 깊이를 따로 떼어 비교하는 방식으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>문맥 내 학습과 추론을 선형 회귀나 합성 추론 과제로 줄여 정리를 세운다. 여러 단계 경사하강법 학습 가능성과 과제 다양성에 필요한 깊이를 이렇게 증명했다.</p><ul class="refs"><li><a href="../../paper/2410.08292/index.html">Can Looped Transformers Learn to Implement Multi-step Gradient Descent for In-context Learning?</a> <span class="muted">ICML 2024</span></li><li><a href="../../paper/2410.21698/index.html">On the Role of Depth and Looping for In-Context Learning with Task Diversity</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>같은 파라미터 기준선과 같은 계산량 기준선을 나란히 두어 깊이와 파라미터의 효과를 가른다. 루프 모델 연구가 이 두 기준선 사이의 격차를 얼마나 메우는지로 결과를 보고했다.</p><ul class="refs"><li><a href="../../paper/2502.17416/index.html">Reasoning with Latent Thoughts: On the Power of Looped Transformers</a> <span class="muted">ICLR 2025</span></li></ul></div>
+            <div class="card text"><p>처음부터 새로 학습하기보다 학습된 모델을 재활용한다. 원래 가중치로 공유 층을 초기화하고 짧게 추가 학습하는 uptraining이 층 공유 압축의 출발점이었다.</p><ul class="refs"><li><a href="../../paper/2410.20672/index.html">Relaxed Recursive Transformers: Effective Parameter Sharing with Layer-wise LoRA</a> <span class="muted">ICLR 2025</span></li><li><a href="../../paper/2507.10524/index.html">Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation</a> <span class="muted">NeurIPS 2025</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>선형 회귀 밖의 루프 이론</h3><p>루프 모델의 깊이 최적성 증명을 선형 회귀에서 다단계 추론이나 그래프 탐색 같은 합성 추론 과제로 넓히고, 추론 문제 자체를 형식화하는 연구를 할 것으로 보인다.</p><p class="why">근거: 깊이와 루프 논문은 추론 같은 다른 설정으로의 확장을, 잠재 사고 논문은 추론 문제의 간결한 형식화를 다음 과제로 적었다.</p><ul class="refs"><li><a href="../../paper/2410.21698/index.html">On the Role of Depth and Looping for In-Context Learning with Task Diversity</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2502.17416/index.html">Reasoning with Latent Thoughts: On the Power of Looped Transformers</a> <span class="muted">ICLR 2025</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>루프 모델의 조기 종료 이론</h3><p>루프 모델에서 반복 횟수에 따라 손실이 단조롭게 줄어드는 성질을 이용해, 언제 멈춰도 되는지 보장하는 조기 종료 규칙을 이론과 언어 모델 실험으로 내는 연구가 예상된다.</p><p class="why">근거: 깊이와 루프 논문이 루프 모델이 조기 종료에 자연스럽게 맞는다며 추가 탐구가 필요하다고 적었고, MoR이 토큰별 깊이를 실험으로 보였다.</p><ul class="refs"><li><a href="../../paper/2410.21698/index.html">On the Role of Depth and Looping for In-Context Learning with Task Diversity</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2507.10524/index.html">Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation</a> <span class="muted">NeurIPS 2025</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 낮음</span><h3>루프 정규화를 쓴 사전학습</h3><p>루프 구조를 정규화로 써서 일반 모델의 층들이 비슷해지게 학습하는 방법을 더 큰 규모로 키워, 같은 퍼플렉시티에서 추론 점수를 올리는 사전학습 레시피를 낼 수 있다.</p><p class="why">근거: 잠재 사고 논문이 루프 기반 정규화의 효과와, 같은 퍼플렉시티에서 추론이 좋아지는 귀납 편향을 더 탐구할 가치가 있다고 적었다.</p><ul class="refs"><li><a href="../../paper/2502.17416/index.html">Reasoning with Latent Thoughts: On the Power of Looped Transformers</a> <span class="muted">ICLR 2025</span></li><li><a href="../../paper/2410.20672/index.html">Relaxed Recursive Transformers: Effective Parameter Sharing with Layer-wise LoRA</a> <span class="muted">ICLR 2025</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2507.10524/index.html" class="card pp f"><div><h3>Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation</h3><div class="muted">NeurIPS 2025 · S et al. · 2025-07</div><p>층을 공유하면서 쉬운 토큰은 일찍 내보내 크기와 계산을 함께 줄였다</p></div><img src="../../paper/2507.10524/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2502.17416/index.html" class="card pp f"><div><h3>Reasoning with Latent Thoughts: On the Power of Looped Transformers</h3><div class="muted">ICLR 2025 · N et al. · 2025-02</div><p>추론에는 파라미터보다 깊이가 중요하며 층 반복으로 충분하다는 것을 보였다</p></div><img src="../../paper/2502.17416/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2410.20672/index.html" class="card pp f"><div><h3>Relaxed Recursive Transformers: Effective Parameter Sharing with Layer-wise LoRA</h3><div class="muted">ICLR 2025 · S et al. · 2024-10</div><p>이미 학습된 모델의 층을 묶어 공유시키고 작은 차이만 덧붙여 크기를 줄였다</p></div><img src="../../paper/2410.20672/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2410.21698/index.html" class="card pp f"><div><h3>On the Role of Depth and Looping for In-Context Learning with Task Diversity</h3><div class="muted">arXiv · K et al. · 2024-10</div><p>다양한 과제의 문맥 내 학습에 필요한 층 수를 밝히고, 루프 트랜스포머가 더 강건함을 증명했다.</p></div><img src="../../paper/2410.21698/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2410.08292/index.html" class="card pp f"><div><h3>Can Looped Transformers Learn to Implement Multi-step Gradient Descent for In-context Learning?</h3><div class="muted">ICML 2024 · K et al. · 2024-10</div><p>반복 Transformer가 여러 단계 경사하강법을 스스로 배운다는 것을 증명했다</p></div><img src="../../paper/2410.08292/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://research.google/">research.google</a> · <a href="https://research.google/people/106138/">research.google</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BISPL (Bio Imaging, Signal Processing &amp; Learning Lab) | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="확산 모델의 원리와 가속을 오래 연구해 온 곳으로, 최근에는 그 기술로 로봇용 VLA의 계산과 지연을 줄인다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">국내 · KAIST 김재철AI대학원</p>
+    <h1>BISPL (Bio Imaging, Signal Processing &amp; Learning Lab)</h1>
+    <p class="lede">확산 모델의 원리와 가속을 오래 연구해 온 곳으로, 최근에는 그 기술로 로봇용 VLA의 계산과 지연을 줄인다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Jong Chul Ye</small></span><a class="pill" href="../../robotics/local-llm-vla/index.html#labs">Local LLM + VLA</a><a class="pill" href="https://gsai.kaist.ac.kr/people/">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>적은 단계로 행동 만들기</h3><p>확산이나 flow 방식의 VLA는 잡음을 여러 번 다듬어 행동을 만든다. 이 과정을 한두 단계로 줄이는 증류(큰 모델이나 느린 모델의 답을 배우는 학습)를 연구한다.</p><ul class="refs"><li><a href="../../paper/2610.00317/index.html">DriftOPD: Sequence-Level Reverse-KL Distillation for One-Step VLA Policies</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2610.02832/index.html">FastOPD: On-Policy Distillation for Lightweight VLA Deployment</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>정책 호출과 지연 줄이기</h3><p>이미 계산한 행동을 더 오래 쓰거나, 움직이면서 다음 행동을 계산할 때 생기는 시간 차이를 보정한다.</p><ul class="refs"><li><a href="../../paper/2609.34911/index.html">Don&#x27;t Throw Away the Tail: Action Upcycling for Policy Acceleration</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2611.30534/index.html">DelayOPSD: On-Policy Self-Distillation from a Synchronous Teacher for Real-time Asynchronous Policies</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2022</div><div><h3><a href="../../paper/2112.05146/index.html">Come-Closer-Diffuse-Faster: Accelerating Conditional Diffusion Models for Inverse Problems through Stochastic Contraction</a></h3><div class="muted">Hyungjin Chung, Byeongsu Sim, Jong Chul Ye · CVPR 2022</div><p>확산 모델이 완전한 잡음에서 시작할 필요가 없음을 보였다. 신경망이 먼저 만든 결과에 잡음을 조금만 넣고 시작해, 영상 복원에 드는 단계를 크게 줄였다. 확산 과정의 단계를 줄이는 관심이 지금의 한두 단계 VLA로 이어진 것으로 보인다.</p></div></li>
+            <li><div class="y">2022</div><div><h3><a href="../../paper/2209.14687/index.html">Diffusion Posterior Sampling for General Noisy Inverse Problems</a></h3><div class="muted">Hyungjin Chung, Jeongsol Kim, Michael T. McCann, Marc L. Klasky, Jong Chul Ye · ICLR 2023</div><p>흐리거나 잡음이 낀 측정값에서 원래 영상을 찾는 문제를 확산 모델로 풀었다. 생성 과정을 수식으로 나누고 원하는 조건을 기울기로 넣는 방법이다. 공저자 Jeongsol Kim은 지금 FastOPD와 DelayOPSD의 공동 제1저자다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">새 모델을 키우기보다, 이미 있는 계산과 정책 자신을 다시 써서 비용을 없애는 길을 찾는 것으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>버려지거나 되풀이되는 계산을 찾아 없앤다. Action Upcycling은 버리던 행동 뒷부분을 계속 쓰고, FastOPD는 단계마다 부르던 교사를 한 지점에서만 부른다.</p><ul class="refs"><li><a href="../../paper/2609.34911/index.html">Don&#x27;t Throw Away the Tail: Action Upcycling for Policy Acceleration</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2610.02832/index.html">FastOPD: On-Policy Distillation for Lightweight VLA Deployment</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>비싼 교사나 로봇 실행을 가까이 있는 것으로 바꾼다. DelayOPSD는 지연 없이 본 같은 정책을 교사로 삼고, DriftOPD는 교사와 추가 실행 없이 시범 데이터만으로 학습한다.</p><ul class="refs"><li><a href="../../paper/2611.30534/index.html">DelayOPSD: On-Policy Self-Distillation from a Synchronous Teacher for Real-time Asynchronous Policies</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2610.00317/index.html">DriftOPD: Sequence-Level Reverse-KL Distillation for One-Step VLA Policies</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>방법을 만들기 전에 차이가 생기는 조건을 잰다. 버린 행동은 속도가 매끄러운 구간에서 새 계획과 거의 같았고, 지연의 피해는 시범 상태보다 정책이 직접 만든 상태에서 컸다는 측정이 각 방법의 출발점이다.</p><ul class="refs"><li><a href="../../paper/2609.34911/index.html">Don&#x27;t Throw Away the Tail: Action Upcycling for Policy Acceleration</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2611.30534/index.html">DelayOPSD: On-Policy Self-Distillation from a Synchronous Teacher for Real-time Asynchronous Policies</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag hi">가능성 높음</span><h3>지연이 계속 바뀌는 실시간 VLA</h3><p>DelayOPSD를 넓혀 한 작업 안에서도 통신 지연이 달라지는 조건을 다루고, 필요한 실행 기록 수를 줄이는 연구를 할 가능성이 크다.</p><p class="why">근거: DelayOPSD는 에피소드 안에서 변하는 지연과 실행 기록 줄이기를 후속 과제로 직접 적었다.</p><ul class="refs"><li><a href="../../paper/2611.30534/index.html">DelayOPSD: On-Policy Self-Distillation from a Synchronous Teacher for Real-time Asynchronous Policies</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>교사를 넘어서는 한 단계 정책</h3><p>DriftOPD의 비평가(행동이 성공으로 이어질지 점수를 매기는 모델)를 더 넓은 데이터로 배우고, 정책이 나아질 때마다 다시 추정하는 반복 학습을 할 법하다.</p><p class="why">근거: DriftOPD는 비평가가 시범의 범위에 묶인다고 밝혔고, 갱신을 되풀이하는 정책 개선을 남은 일로 적었다.</p><ul class="refs"><li><a href="../../paper/2610.00317/index.html">DriftOPD: Sequence-Level Reverse-KL Distillation for One-Step VLA Policies</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>World Action Model의 경량화</h3><p>영상을 예측하며 행동하는 World Action Model을 교사로 두고, FastOPD 방식으로 작은 정책에 한두 단계 증류하는 연구를 시도할 가능성이 있다.</p><p class="why">근거: FastOPD는 이런 모델의 큰 계산 비용을 문제로 들었고, Action Upcycling은 이미 FastWAM에서도 시험했다.</p><ul class="refs"><li><a href="../../paper/2610.02832/index.html">FastOPD: On-Policy Distillation for Lightweight VLA Deployment</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2609.34911/index.html">Don&#x27;t Throw Away the Tail: Action Upcycling for Policy Acceleration</a> <span class="muted">arXiv</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2610.02832/index.html" class="card pp f"><div><h3>FastOPD: On-Policy Distillation for Lightweight VLA Deployment</h3><div class="muted">arXiv · Y et al. · 2026-10</div><p>큰 VLA 교사를 한 지점에서만 불러, 작은 SmolVLA를 적은 단계로 빠르게 증류했다.</p></div><img src="../../paper/2610.02832/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2610.00317/index.html" class="card pp f"><div><h3>DriftOPD: Sequence-Level Reverse-KL Distillation for One-Step VLA Policies</h3><div class="muted">arXiv · Y et al. · 2026-09</div><p>교사 모델 없이 시범 데이터만으로, 한 번에 행동을 만드는 VLA를 학습했다.</p></div><img src="../../paper/2610.00317/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2609.34911/index.html" class="card pp f"><div><h3>Don&#x27;t Throw Away the Tail: Action Upcycling for Policy Acceleration</h3><div class="muted">arXiv · T et al. · 2026-09</div><p>버리던 행동 묶음의 뒷부분을 움직임이 매끄러울 때 계속 실행해 정책 호출 수를 줄였다.</p></div><img src="../../paper/2609.34911/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2611.30534/index.html" class="card pp f"><div><h3>DelayOPSD: On-Policy Self-Distillation from a Synchronous Teacher for Real-time Asynchronous Policies</h3><div class="muted">arXiv · H et al. · 2026-11</div><p>로봇이 움직이는 동안 다음 행동을 계산할 때 생기는 지연을 자기 증류로 보정했다.</p></div><img src="../../paper/2611.30534/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://yj-jun.github.io/DriftOPD/">yj-jun.github.io</a> · <a href="https://youngjun-jun.github.io/">youngjun-jun.github.io</a> · <a href="https://maths4dl.ac.uk/team-member/professor-jong-chul-ye">maths4dl.ac.uk</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

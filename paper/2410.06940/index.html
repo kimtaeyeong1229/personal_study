@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Representation Alignment for Generation: Training Diffusion Transformers Is Easier Than You Think | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="외부 시각 표현에 맞춰 학습시켜 diffusion transformer 학습을 크게 앞당겼다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/looped-transformer/index.html">Looped Transformer</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Representation Alignment for Generation: Training Diffusion Transformers Is Easier Than You Think</h1>
+    <p class="one">외부 시각 표현에 맞춰 학습시켜 diffusion transformer 학습을 크게 앞당겼다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Sihyun Yu,</span> <span class="author">Sangkyung Kwak,</span> <span class="author">Huiwon Jang,</span> <span class="author">Jongheon Jeong,</span> <span class="author">Jonathan Huang,</span> <span class="author">Jinwoo Shin,</span> <span class="author">Saining Xie</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.06940;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>diffusion 모델도 학습하면서 쓸 만한 이미지 표현을 익히지만 자기지도 학습 모델의 표현보다는 질이 낮다. 저자들은 이 표현을 배우는 일이 대규모 학습의 주된 병목이라고 본다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>좋은 표현을 혼자 익히게 두지 말고 밖에서 가져다 주자는 생각이다. REPA는 노이즈 낀 입력에서 나온 중간 상태를 투영해, 미리 학습된 시각 인코더가 깨끗한 이미지에서 뽑은 표현과 가깝게 맞추는 정규화 항이다. 이를 DiT와 SiT에 적용했다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="410" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>SiT-XL이 700만 스텝에 도달한 성능을 40만 스텝 안에 따라잡아 학습이 17.5배 넘게 빨라졌다. 최종 생성 품질은 classifier-free guidance를 썼을 때 FID 1.42였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2110.14118/index.html">Object-Aware Regularization for Addressing Causal Confusion in Imitation Learning</a><br>물체 단위로 정보를 가려 모방 학습이 엉뚱한 단서에 기대지 않게 했다</li>
+<li><a href="../2302.07685/index.html">Video Probabilistic Diffusion Models in Projected Latent Space</a><br>영상을 2D 잠재 벡터로 눌러 담아 긴 고해상도 영상을 효율적으로 생성했다</li>
+<li><a href="../2405.19327/index.html">MAP-Neo: Highly Capable and Transparent Bilingual Large Language Model Series</a><br>학습 자료와 코드까지 모두 공개한 7B 이중 언어 모델</li>
+<li><a href="../2409.19606/index.html">Hyper-Connections</a><br>residual connection을 대신해 층 사이 연결 세기를 배우는 연결 방식</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

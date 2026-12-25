@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EAGLE: Eigen Aggregation Learning for Object-Centric Unsupervised Semantic Segmentation | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="패치가 아닌 물체 단위의 표현을 배워 라벨 없이 장면을 나눴다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../transformer-circuits/index.html">Transformer Circuits</a></b><a href="../../transformer-circuits/index.html" aria-current="true">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>EAGLE: Eigen Aggregation Learning for Object-Centric Unsupervised Semantic Segmentation</h1>
+    <p class="one">패치가 아닌 물체 단위의 표현을 배워 라벨 없이 장면을 나눴다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Chanyoung Kim,</span> <span class="author">Woojung Han,</span> <span class="author">Dayun Ju,</span> <span class="author">Seong Jae Hwang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>CVPR 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2403.01482;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>픽셀마다 라벨을 다는 비용 때문에 라벨 없는 의미 분할이 연구되어 왔다. 자기지도 ViT의 특징이 도움이 되지만, 패치 단위 특징에는 물체 단위의 의미가 뚜렷이 담기지 않아 구조가 복잡한 물체를 제대로 나누지 못했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>EAGLE은 먼저 EiCue라는 단서를 만든다. 특징끼리의 의미 유사도와 이미지의 색 유사도를 합친 행렬에서 고유벡터를 구하면 물체의 의미와 구조가 드러난다. 이 단서와 물체 중심 contrastive loss로 같은 물체의 특징이 이미지 안에서도, 이미지 사이에서도 일관되도록 학습한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="797" height="1038" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>COCO-Stuff, Cityscapes, Potsdam-3 데이터셋에서 라벨 없는 의미 분할의 최고 성능을 냈다고 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2111.09259/index.html">Acquisition of Chess Knowledge in AlphaZero</a><br>AlphaZero가 스스로 체스를 익히며 사람의 체스 개념을 갖추는지 살폈다</li>
+<li><a href="../2106.02997/index.html">Causal Abstractions of Neural Networks</a><br>신경망 내부가 해석 가능한 인과 모델과 같은 구조인지 실험으로 확인했다</li>
+<li><a href="../2503.03321/index.html">See What You Are Told: Visual Attention Sink in Large Multimodal Models</a><br>쓸모없는 시각 토큰에 쏠린 attention을 이미지의 다른 곳으로 돌렸다</li>
+<li><a href="../2305.19344/index.html">infoVerse: A Universal Framework for Dataset Characterization with Multidimensional Meta-information</a><br>모델이 주는 여러 신호를 합쳐 데이터셋에서 중요한 샘플을 골라냈다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

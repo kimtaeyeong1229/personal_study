@@ -8,7 +8,7 @@ window.REFS = {
   msa: { title: 'MiniMax Sparse Attention', authors: 'X. Lai, W. Xu, Y. Yang, et al.', venue: 'arXiv:2606.13392, 2026', url: 'https://arxiv.org/abs/2606.13392' },
   minimaxm4: { title: 'MiniMax-M4: Scaling Model Intelligence Under Compute Constraints', authors: 'MiniMax', venue: 'Technical Report, 2026', url: 'https://github.com/MiniMax-AI/MiniMax-M4' },
   altup: { title: 'Alternating Updates for Efficient Transformers', authors: 'C. Baykal, D. Cutler, N. Dikkala, N. Ghosh, R. Panigrahy, X. Wang', venue: 'arXiv:2301.13310, 2023', url: 'https://arxiv.org/abs/2301.13310' },
-  hc: { title: 'Hyper-Connections', authors: 'D. Zhu, H. Huang, Z. Huang, et al.', venue: 'arXiv:2409.19606, 2024', url: 'https://arxiv.org/abs/2409.19606' },
+  hc: { title: 'Hyper-Connections', authors: 'D. Zhu, H. Huang, Z. Huang, et al.', venue: 'arXiv:2409.19606, 2024', url: '../../paper/2409.19606/index.html' },
   mhc: { title: 'mHC: Manifold-Constrained Hyper-Connections', authors: 'Z. Xie, Y. Wei, H. Cao, et al.', venue: 'arXiv:2512.24880, 2025', url: '../../paper/2512.24880/index.html' },
   attnres: { title: 'Attention Residuals', authors: 'Kimi Team', venue: 'arXiv:2603.15031, 2026', url: '../../paper/2603.15031/index.html' },
   qiu2026: { title: 'A Unified View of Attention and Residual Sinks: Outlier-Driven Rescaling Is Essential for Transformer Training', authors: 'Z. Qiu, Z. Huang, K. Wen, et al.', venue: 'arXiv:2601.22966, 2026', url: 'https://arxiv.org/abs/2601.22966' },

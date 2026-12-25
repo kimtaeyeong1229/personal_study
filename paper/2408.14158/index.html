@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fire-Flyer AI-HPC: A Cost-Effective Software-Hardware Co-Design for Deep Learning | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="PCIe GPU 1만 개로 DGX급 학습 성능을 절반 비용에 얻은 클러스터">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/pre-training/index.html">Pre-training</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Fire-Flyer AI-HPC: A Cost-Effective Software-Hardware Co-Design for Deep Learning</h1>
+    <p class="one">PCIe GPU 1만 개로 DGX급 학습 성능을 절반 비용에 얻은 클러스터</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Wei An,</span> <span class="author">Xiao Bi,</span> <span class="author">...,</span> <span class="author">Wenfeng Liang,</span> <span class="author">...,</span> <span class="author">Yuheng Zou</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>SC 2024</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>August 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Pre-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2408.14158;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>딥러닝과 LLM에 필요한 계산력과 통신 대역폭이 급격히 늘었다. 빠른 칩과 연결 장치도 비싸서 고성능 컴퓨팅 시설을 짓는 비용이 크게 뛰었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Fire-Flyer는 하드웨어와 소프트웨어를 함께 설계해 비용을 낮추는 구조다. PCIe 방식 A100 GPU 1만 개로 Fire-Flyer 2를 꾸렸다. GPU들의 값을 합치는 allreduce 통신은 HFReduce로 빠르게 했고, 계산과 저장을 합친 네트워크가 막히지 않게 여러 장치를 두었다. 계산과 통신을 겹쳐 돌리는 소프트웨어도 갖췄다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="795" height="480" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>DGX-A100에 가까운 성능을 내면서 비용은 절반으로, 에너지 소비는 40% 줄였다고 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2104.08758/index.html">Documenting Large Webtext Corpora: A Case Study on the Colossal Clean Crawled Corpus</a><br>웹 말뭉치 C4에 무엇이 들어 있고 무엇이 걸러졌는지 조사해 기록했다</li>
+<li><a href="../2401.02954/index.html">DeepSeek LLM: Scaling Open-Source Language Models with Longtermism</a><br>스케일링 법칙을 다시 살펴 7B와 67B 공개 언어 모델을 만들었다</li>
+<li><a href="../1901.02860/index.html">Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context</a><br>앞 구간의 정보를 이어받아 고정 길이를 넘는 문맥을 배우는 Transformer</li>
+<li><a href="../2502.13189/index.html">MoBA: Mixture of Block Attention for Long-Context LLMs</a><br>MoE처럼 필요한 블록만 골라 보는 attention으로 긴 문맥을 다룬다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

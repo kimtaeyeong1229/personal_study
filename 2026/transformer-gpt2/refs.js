@@ -24,7 +24,7 @@ window.REFS = {
   fan2018: { title: "Hierarchical Neural Story Generation", authors: "A. Fan, M. Lewis, Y. Dauphin", venue: "ACL, 2018", url: "https://arxiv.org/abs/1805.04833" },
   holtzman2019: { title: "The Curious Case of Neural Text Degeneration", authors: "A. Holtzman, J. Buys, L. Du, M. Forbes, Y. Choi", venue: "ICLR, 2020", url: "https://arxiv.org/abs/1904.09751" },
   solaiman2019: { title: "Release Strategies and the Social Impacts of Language Models", authors: "I. Solaiman, M. Brundage, J. Clark, A. Askell, et al.", venue: "arXiv, 2019", url: "https://arxiv.org/abs/1908.09203" },
-  wolf2019: { title: "HuggingFace's Transformers: State-of-the-art Natural Language Processing", authors: "T. Wolf, L. Debut, V. Sanh, J. Chaumond, et al.", venue: "arXiv, 2019", url: "https://arxiv.org/abs/1910.03771" },
+  wolf2019: { title: "HuggingFace's Transformers: State-of-the-art Natural Language Processing", authors: "T. Wolf, L. Debut, V. Sanh, J. Chaumond, et al.", venue: "arXiv, 2019", url: "../../paper/1910.03771/index.html" },
   karpathy2024: { title: "Reproducing GPT-2 (124M) in llm.c in 90 minutes for $20", authors: "A. Karpathy", venue: "GitHub Discussion, karpathy/llm.c #481, 2024", url: "https://github.com/karpathy/llm.c/discussions/481" },
   nostalgebraist2020: { title: "interpreting GPT: the logit lens", authors: "nostalgebraist", venue: "LessWrong, 2020", url: "https://www.lesswrong.com/posts/AcKRB8wDpdaN6v6ru/interpreting-gpt-the-logit-lens" },
   kaplan2020: { title: "Scaling Laws for Neural Language Models", authors: "J. Kaplan, S. McCandlish, T. Henighan, T.B. Brown, B. Chess, R. Child, S. Gray, A. Radford, J. Wu, D. Amodei", venue: "arXiv, 2020", url: "https://arxiv.org/abs/2001.08361" },

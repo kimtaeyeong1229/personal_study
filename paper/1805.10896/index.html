@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptive Network Sparsification with Dependent Variational Beta-Bernoulli Dropout | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="입력마다 다른 뉴런을 끄는 dropout으로 신경망을 더 작게 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/post-training/index.html">Post-training</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Adaptive Network Sparsification with Dependent Variational Beta-Bernoulli Dropout</h1>
+    <p class="one">입력마다 다른 뉴런을 끄는 dropout으로 신경망을 더 작게 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Juho Lee,</span> <span class="author">Saehoon Kim,</span> <span class="author">Jaehong Yoon,</span> <span class="author">Hae Beom Lee,</span> <span class="author">Eunho Yang,</span> <span class="author">Sung Ju Hwang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv 2018</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>May 2018</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:1805.10896;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>variational dropout은 신경망을 희소하게 만드는 데 쓸모가 있다. 하지만 입력과 상관없이 뉴런마다 같은 확률을 써서 모든 뉴런이 두루 쓰이는 쪽으로 자라고, 정확도를 잃지 않고 줄이기가 어려웠다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>저자들은 dropout 확률을 입력에 따라 바꾸고, 희소성을 유도하는 beta-Bernoulli 분포에서 그 확률을 뽑는다. 그러면 뉴런은 두루 쓰이거나, 특정 입력에만 쓰이거나, 아예 제거된다. 특징끼리 겹치는 부분이 없어져 표현력을 지키면서 더 많이 줄일 수 있다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="268" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>여러 공개 데이터셋에서 기준 방법보다 훨씬 작은 네트워크를 얻었고, 정확도는 줄이기 전의 네트워크보다 꾸준히 높았다고 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2303.00957/index.html">Preference Transformer: Modeling Human Preferences using Transformers for RL</a><br>사람의 선호를 Transformer로 모델링해 중요한 순간에 무게를 둔 보상을 배웠다</li>
+<li><a href="../2302.12192/index.html">Aligning Text-to-Image Models using Human Feedback</a><br>사람 평가로 만든 보상으로 그림이 글의 지시를 더 잘 따르게 했다</li>
+<li><a href="../2109.02100/index.html">Cluster-Promoting Quantization with Bit-Drop for Minimizing Network Quantization Loss</a><br>가중치가 양자화 눈금 근처로 모이게 학습해 양자화 손실을 줄였다</li>
+<li><a href="../2407.12863/index.html">Token-Supervised Value Models for Enhancing Mathematical Problem-Solving Capabilities of Large Language Models</a><br>토큰마다 정답에 이를 확률을 매겨 수학 풀이의 트리 탐색을 개선했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

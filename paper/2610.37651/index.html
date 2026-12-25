@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEPA-Curator: Curated Learning for Self Improving Agents | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="배울 가치가 있는 과제만 골라 주어 에이전트의 프롬프트 최적화를 개선했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/looped-transformer/index.html">Looped Transformer</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>GEPA-Curator: Curated Learning for Self Improving Agents</h1>
+    <p class="one">배울 가치가 있는 과제만 골라 주어 에이전트의 프롬프트 최적화를 개선했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Zack Yu,</span> <span class="author">Nicholas Lee,</span> <span class="author">Minjae Lee,</span> <span class="author">Lakshya Agarwal,</span> <span class="author">Luca Manolache,</span> <span class="author">Wonjun Kang,</span> <span class="author">Matei Zaharia,</span> <span class="author">Michael W. Mahoney</span> <span class="author">외 3명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Looped Transformer</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.37651;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>GEPA 같은 방법은 실패한 실행 기록을 돌아보며 프롬프트를 고친다. 하지만 에이전트의 실패는 프롬프트 말고도 주변 도구의 한계, 우연, 부정확한 채점 때문에 생기기도 해서 잘못된 교훈을 줄 수 있다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>GEPA-Curator는 최적화기에 어떤 경험을 보여 줄지 고른다. 먼저 믿기 어려운 신호를 줄 만한 과제를 걸러 낸다. 그다음 같은 과제에서 예전에 성공한 기록이 있으면 찾아서 참고 자료로 함께 준다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="739" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>GoBrowse, ALFWorld, AppWorld, τ-bench에서 Gemini 3.1 Pro와 Claude Opus 5를 최적화 모델로 써서 시험했다. 평균 성능이 두 기준 방법과 같거나 높았고, 향상 폭은 GEPA보다 최대 20.7%, ACE보다 최대 21.2%였다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2606.21633/index.html">HERALD: High-Throughput Block Diffusion LLM Inference via CPU-GPU Cooperative KV Cache Retrieval</a><br>다음 블록에 쓸 KV를 CPU가 미리 찾아 두어 block diffusion LLM을 최대 3.70배 빠르게 했다</li>
+<li><a href="../2610.04537/index.html">PhaseGate: Phase-Aware CPU Retrieval Scheduling for On-Device LLMs on Unified Memory</a><br>LLM의 단계에 따라 CPU 검색량을 조절해 기기 안에서 검색 처리량을 2.0배로 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

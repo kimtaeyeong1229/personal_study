@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="attention 계산을 줄이고 긴 미래를 한 번에 예측하는 시계열 Transformer">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../robotics/vla/index.html">Vision-Language-Action</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html" aria-current="true">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting</h1>
+    <p class="one">attention 계산을 줄이고 긴 미래를 한 번에 예측하는 시계열 Transformer</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Haoyi Zhou,</span> <span class="author">Shanghang Zhang,</span> <span class="author">...,</span> <span class="author">Wancai Zhang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>AAAI 2021</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>December 2020</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Vision-Language-Action</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2012.07436;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>전력 사용 계획처럼 먼 미래까지 길게 예측해야 하는 일이 많다. Transformer는 가능성이 있지만 계산량이 길이의 제곱으로 늘고 메모리를 많이 쓰며, 한 단계씩 예측하는 구조도 걸림돌이었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>Informer는 세 가지를 바꿨다. ProbSparse self-attention은 시간과 메모리를 O(L log L)로 줄인다. distilling은 층을 지날 때마다 입력을 절반으로 줄여 중요한 attention만 남긴다. 디코더는 한 단계씩 이어 가지 않고 긴 예측을 한 번의 계산으로 내놓는다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="746" height="494" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>대규모 데이터셋 네 개에서 기존 방법보다 크게 나았고, 긴 예측의 추론 속도도 많이 빨라졌다고 보고했다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2204.01691/index.html">Do As I Can, Not As I Say: Grounding Language in Robotic Affordances</a><br>언어 모델의 지식과 로봇이 할 수 있는 일을 합쳐 긴 지시를 수행했다</li>
+<li><a href="../2212.06817/index.html">RT-1: Robotics Transformer for Real-World Control at Scale</a><br>다양한 로봇 데이터를 크게 모아 하나의 Transformer 정책으로 학습했다</li>
+<li><a href="../2212.00972/index.html">Cloud-Device Collaborative Adaptation to Continual Changing Environments in the Real-world</a><br>클라우드의 큰 모델이 기기의 작은 모델을 변하는 환경에 맞춰 준다</li>
+<li><a href="../1703.03400/index.html">Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks</a><br>몇 번의 갱신만으로 새 과제에 적응하는 초기 파라미터를 학습했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

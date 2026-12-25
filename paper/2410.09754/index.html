@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SimBa: Simplicity Bias for Scaling Up Parameters in Deep Reinforcement Learning | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="단순한 해를 선호하는 구조로 강화학습 네트워크를 크게 키웠다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../transformer-circuits/index.html">Transformer Circuits</a></b><a href="../../transformer-circuits/index.html" aria-current="true">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>SimBa: Simplicity Bias for Scaling Up Parameters in Deep Reinforcement Learning</h1>
+    <p class="one">단순한 해를 선호하는 구조로 강화학습 네트워크를 크게 키웠다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Hojoon Lee,</span> <span class="author">Dongyoon Hwang,</span> <span class="author">Donghu Kim,</span> <span class="author">Hyunseung Kim,</span> <span class="author">...,</span> <span class="author">Jaegul Choo,</span> <span class="author">Peter Stone,</span> <span class="author">Takuma Seno</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Transformer Circuits</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2410.09754;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>시각과 언어 분야는 모델을 키워 발전했다. 큰 모델이 과적합을 피하는 것은 단순한 해로 이끄는 부품 덕분이다. 그런데 심층 강화학습에서는 네트워크를 키우는 설계가 덜 연구되었다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>SimBa는 단순함을 선호하는 성질을 구조에 넣었다. 관측값을 누적 통계로 표준화하는 층, 입력에서 출력까지 선형 길을 터 주는 residual feedforward 블록, 특징의 크기를 다스리는 layer normalization의 세 부분으로 이루어진다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="577" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>off-policy, on-policy, 비지도 강화학습 모두에서 샘플 효율이 꾸준히 좋아졌다. SAC에 이 구조만 넣어도 DMC, MyoSuite, HumanoidBench에서 최고 수준 방법과 같거나 더 나았고 계산도 효율적이었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2004.12265/index.html">Causal Mediation Analysis for Interpreting Neural NLP: The Case of Gender Bias</a><br>인과 매개 분석으로 언어 모델의 성별 편향이 흐르는 부품을 찾았다</li>
+<li><a href="../1805.10724/index.html">RetainVis: Visual Analytics with Interpretable and Interactive Recurrent Neural Networks on Electronic Medical Records</a><br>환자 기록을 예측하는 RNN의 근거를 의료진이 보고 조정하는 시각화 도구</li>
+<li><a href="../2010.13984/index.html">Interpretation of NLP models through input marginalization</a><br>토큰을 0으로 지우는 대신 가능한 토큰들로 평균 내어 해석의 왜곡을 줄였다</li>
+<li><a href="../2306.01574/index.html">Probabilistic Concept Bottleneck Models</a><br>개념 예측의 불확실성까지 함께 알려 주는 해석 가능한 분류 모델</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

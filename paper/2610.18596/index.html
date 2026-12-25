@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACCRUE: Continual Off-Policy Reinforcement Learning for Robot Foundation Models | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="로봇이 새 과제를 이어 배우면서도 앞서 배운 행동을 거의 잊지 않게 했다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/post-training/index.html">Post-training</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>ACCRUE: Continual Off-Policy Reinforcement Learning for Robot Foundation Models</h1>
+    <p class="one">로봇이 새 과제를 이어 배우면서도 앞서 배운 행동을 거의 잊지 않게 했다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Changyeon Kim,</span> <span class="author">Kimin Lee,</span> <span class="author">Yashraj Narang,</span> <span class="author">Yijie Guo</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>arXiv</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>October 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2610.18596;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>로봇 기초 모델을 강화 학습으로 다듬을 때는 새 과제를 빨리 배우면서 옛 과제도 지켜야 한다. 기존 연속 학습법은 앞의 경험을 새 과제에 잘 살리지 못하고, 표본 효율이 좋은 off-policy 방법은 과제 하나만 다뤘다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>ACCRUE는 가벼운 actor와 critic 신경망을 과제마다 이어서 쓴다. 물려받은 critic은 지금 과제의 경험으로만 고쳐 새 과제 학습을 이끈다. 옛 행동은 남겨 둔 소수의 에피소드에서 actor가 예전 출력을 따라 하게 해 지킨다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="462" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>접촉이 많은 조립 과제들을 시뮬레이션과 실제 로봇에서 차례로 배우게 했다. 뒤 과제를 더 빨리 배웠고 망각은 거의 없었다. 실제 로봇 학습 시간은 31.0~68.5% 줄었다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2404.02078/index.html">Advancing LLM Reasoning Generalists with Preference Trees</a><br>추론용 정렬 데이터 UltraInteract로 학습해 GPT-3.5 Turbo를 넘는 공개 모델을 만들었다</li>
+<li><a href="../2610.05108/index.html">Best-of-N Guidance for Test-time Diffusion Alignment</a><br>가장 보상이 높은 표본이 나머지를 이끌게 해 diffusion 생성 품질을 전체로 높였다</li>
+<li><a href="../2410.17520/index.html">MobileSafetyBench: Evaluating Safety of Autonomous Agents in Mobile Device Control</a><br>스마트폰을 조작하는 LLM 에이전트가 안전하게 행동하는지 재는 벤치마크를 만들었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

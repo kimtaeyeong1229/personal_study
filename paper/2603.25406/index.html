@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MMaDA-VLA: Large Diffusion Vision-Language-Action Model with Unified Multi-Modal Instruction and Generation | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="목표 장면과 행동을 함께 복원하는 diffusion VLA로 LIBERO 성공률 98.0%를 얻었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../robotics/local-llm-vla/index.html">Local LLM + VLA</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html" aria-current="true">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>MMaDA-VLA: Large Diffusion Vision-Language-Action Model with Unified Multi-Modal Instruction and Generation</h1>
+    <p class="one">목표 장면과 행동을 함께 복원하는 diffusion VLA로 LIBERO 성공률 98.0%를 얻었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Yang Liu,</span> <span class="author">Pengxiang Ding,</span> <span class="author">Tengyue Jiang,</span> <span class="author">Xudong Wang,</span> <span class="author">Wenxuan Song,</span> <span class="author">Minghui Lin,</span> <span class="author">Han Zhao,</span> <span class="author">Hongyin Zhang</span> <span class="author">외 5명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ACM MM 2026</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>March 2026</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Local LLM + VLA</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2603.25406;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>보고 듣고 움직이는 VLA 모델 중 계층형이나 차례로 토큰을 내는 방식은 구조가 복잡하고, 긴 과제에서 오류가 쌓인다. 환경 변화를 담으려면 별도 모듈도 필요했다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>MMaDA-VLA는 이미지와 행동을 모두 같은 이산 토큰으로 나타낸다. 미래의 목표 장면과 한 묶음의 행동을 잡음에서 동시에 복원하므로, 예측한 장면이 행동의 근거가 된다. 별도 world model이 필요 없고, 순서에 얽매이지 않고 한꺼번에 다듬어 긴 과제에서 일관성이 좋아진다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="318" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>평균 성공률은 LIBERO에서 98.0%였고, CALVIN에서는 평균 4.78개 과제를 연달아 성공했다. 실제 로봇 환경에서도 성능이 좋았다고 한다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2406.13642/index.html">SpatialBot: Precise Spatial Understanding with Vision Language Models</a><br>깊이 이미지를 함께 보게 해 시각 언어 모델의 공간 이해를 높였다</li>
+<li><a href="../2609.04971/index.html">BeaconKV: Key-Value Cache Compression Guided by Beacon Queries for Efficient Large Reasoning Model Inference</a><br>나중에 다시 볼 토큰을 미리 짚어 추론 모델의 KV cache를 최대 5.8배 줄였다</li>
+<li><a href="../2511.01718/index.html">Unified Diffusion VLA: Vision-Language-Action Model via Joint Discrete Denoising Diffusion Process</a><br>미래 이미지와 행동을 한 과정에서 함께 복원해 VLA 추론을 4배 빠르게 했다</li>
+<li><a href="../2610.13345/index.html">Evo-RL: Iterative Robot Reinforcement Learning from Selective Experience</a><br>쓸모 있는 경험만 골라 배우게 해 정밀 로봇 조작의 성공률을 높였다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

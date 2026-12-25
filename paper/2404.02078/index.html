@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advancing LLM Reasoning Generalists with Preference Trees | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="추론용 정렬 데이터 UltraInteract로 학습해 GPT-3.5 Turbo를 넘는 공개 모델을 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/post-training/index.html">Post-training</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Advancing LLM Reasoning Generalists with Preference Trees</h1>
+    <p class="one">추론용 정렬 데이터 UltraInteract로 학습해 GPT-3.5 Turbo를 넘는 공개 모델을 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Lifan Yuan,</span> <span class="author">Ganqu Cui,</span> <span class="author">Hanbin Wang,</span> <span class="author">Ning Ding,</span> <span class="author">...,</span> <span class="author">Bowen Zhou,</span> <span class="author">Hao Peng,</span> <span class="author">Zhiyuan Liu</span> <span class="author">외 1명</span></div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICLR 2025</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2024</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2404.02078;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>수학, 코딩, 논리처럼 여러 단계의 추론이 필요한 과제에서 공개 모델의 성능을 끌어올리는 것이 이 연구의 과제다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>UltraInteract는 지시문마다 선호 트리를 담은 데이터셋이다. 트리에는 여러 전략의 추론 과정, 환경과 비평을 주고받은 기록, 좋고 나쁨을 비교한 쌍이 들어 있다. 이 데이터로 Mistral-7B와 CodeLlama-70B를 미세 조정해 Eurus 모델들을 만들고, 추론에 맞는 선호 학습법도 살폈다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="901" height="451" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>Eurus-70B는 다섯 과제에 걸친 시험 12개에서 GPT-3.5 Turbo를 앞섰다. LeetCode에서 33.3%, TheoremQA에서 32.6%를 얻어 기존 공개 모델보다 13.3% 넘게 높았다. 대화에서 잘 통하던 선호 학습법 일부는 추론에 덜 맞았다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2203.06904/index.html">Delta Tuning: A Comprehensive Study of Parameter Efficient Methods for Pre-trained Language Models</a><br>파라미터 일부만 고치는 미세 조정법들을 delta tuning으로 묶어 정리하고 비교했다</li>
+<li><a href="../2305.14233/index.html">Enhancing Chat Language Models by Scaling High-quality Instructional Conversations</a><br>여러 번 주고받는 대화 150만 개로 LLaMA를 학습해 Vicuna보다 나은 모델을 얻었다</li>
+<li><a href="../2610.05108/index.html">Best-of-N Guidance for Test-time Diffusion Alignment</a><br>가장 보상이 높은 표본이 나머지를 이끌게 해 diffusion 생성 품질을 전체로 높였다</li>
+<li><a href="../2610.18596/index.html">ACCRUE: Continual Off-Policy Reinforcement Learning for Robot Foundation Models</a><br>로봇이 새 과제를 이어 배우면서도 앞서 배운 행동을 거의 잊지 않게 했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chris Callison-Burch&#x27;s Lab | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="언어 모델의 답을 얼마나 믿을 수 있는지, 그리고 그 답을 채점하는 모델은 또 얼마나 믿을 수 있는지를 재는 연구실이다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">해외 · University of Pennsylvania, 미국</p>
+    <h1>Chris Callison-Burch&#x27;s Lab</h1>
+    <p class="lede">언어 모델의 답을 얼마나 믿을 수 있는지, 그리고 그 답을 채점하는 모델은 또 얼마나 믿을 수 있는지를 재는 연구실이다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Chris Callison-Burch</small></span><a class="pill" href="../../ml/jev/index.html#labs">Jev</a><a class="pill" href="https://www.cis.upenn.edu/~ccb/">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>채점 모델 검증</h3><p>글마다 한 번에 확률만 내는 결정 모델과 LLM 채점자를 사람의 점수와 비교한다. 비용과 속도뿐 아니라 두 채점자가 같은 곳에서 틀리는지도 본다.</p><ul class="refs"><li><a href="../../paper/2609.29769/index.html">Decision Models vs. LLMs as Rubric Judges: Cheaper, Faster, and Wrong in the Same Places</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>위치 편향 없애기</h3><p>선택지 순서만 바꿔도 답이 달라지는 문제를 다룬다. Rev는 선택지마다 상태를 따로 계산해, 순서가 답에 영향을 주지 못하게 구조를 짠 결정 모델이다.</p><ul class="refs"><li><a href="../../paper/2612.17970/index.html">Removing Position Bias in Decision Models</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>확신도 보정</h3><p>모델이 말하는 확신과 실제 정답률을 맞추는 calibration을 연구한다. 같은 질문을 여러 번 묻고 답이 모이는 정도로 확신을 잰다.</p><ul class="refs"><li><a href="../../paper/2402.13904/index.html">Calibrating Large Language Models with Sample Consistency</a> <span class="muted">AAAI 2025</span></li></ul></div>
+            <div class="card text"><h3>근거를 읽을 수 있는 탐지기</h3><p>AI가 쓴 글을 가려내는 신경망에 SAE(내부 신호를 개념 단위로 푸는 도구)를 붙인다. 사람이 판정 근거를 읽고 따질 수 있는 분류기로 바꾼다.</p><ul class="refs"><li><a href="../../paper/2610.30006/index.html">Building Auditable AI Text Detectors with Sparse Autoencoders</a> <span class="muted">EMNLP 2026</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2006</div><div><h3><a href="../../paper/acl-E06-1032/index.html">Re-evaluating the Role of Bleu in Machine Translation Research</a></h3><div class="muted">Chris Callison-Burch, Miles Osborne, Philipp Koehn · EACL 2006</div><p>번역 자동 점수인 BLEU가 올라도 번역이 나아졌다고 볼 수 없음을 보였다. 서로 다른 많은 번역이 같은 점수를 받는다는 점을 짚었다. 자동 채점기를 먼저 의심하고 사람 판단과 맞춰 보는 태도가 지금의 채점 모델 연구와 이어진다.</p></div></li>
+            <li><div class="y">2009</div><div><h3><a href="../../paper/acl-D09-1030/index.html">Fast, Cheap, and Creative: Evaluating Translation Quality Using Amazon&#x27;s Mechanical Turk</a></h3><div class="muted">Chris Callison-Burch · EMNLP 2009</div><p>전문가가 아닌 여러 작업자에게 번역 품질 평가를 싸게 맡길 수 있는지 살폈다. 싼 평가자가 비싼 평가자를 대신할 수 있는가라는 질문이다. 지금은 그 자리에 결정 모델과 LLM 채점자가 들어왔다.</p></div></li>
+            <li><div class="y">2023</div><div><h3><a href="../../paper/2301.13379/index.html">Faithful Chain-of-Thought Reasoning</a></h3><div class="muted">Qing Lyu, ..., Chris Callison-Burch · IJCNLP-AACL 2023</div><p>질문을 실행할 수 있는 코드로 바꾼 뒤 풀이 프로그램이 답을 내게 했다. 답이 풀이 과정에서 나오도록 구조로 보장한 것이다. 같은 제1저자의 확신도 보정 연구와, 구조로 편향을 막는 Rev로 이어지는 흐름으로 볼 수 있다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">평가 도구를 믿기 전에 그 도구가 어디서 틀리는지 먼저 재고, 틀리는 원인을 구조에서 없애려는 것으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>정확도 하나로 끝내지 않고 오류가 겹치는 모양을 본다. 결정 모델과 LLM 채점자를 비교한 논문은 결정 모델이 가장 확신하며 틀린 문제를 LLM도 대부분 똑같이 틀린다는 점을 찾아, 둘을 이어 붙여도 이득이 작은 이유를 설명했다.</p><ul class="refs"><li><a href="../../paper/2609.29769/index.html">Decision Models vs. LLMs as Rubric Judges: Cheaper, Faster, and Wrong in the Same Places</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>입력을 조금 흔들거나 여러 번 물어 답이 유지되는지를 신뢰의 잣대로 쓴다. 선택지 순서를 돌린 Rev 연구와 같은 질문을 반복한 확신도 보정 연구가 모두 이 방식이다.</p><ul class="refs"><li><a href="../../paper/2612.17970/index.html">Removing Position Bias in Decision Models</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2402.13904/index.html">Calibrating Large Language Models with Sample Consistency</a> <span class="muted">AAAI 2025</span></li></ul></div>
+            <div class="card text"><p>결과를 나중에 고치기보다 판정 과정 자체를 검사할 수 있게 다시 만든다. Rev는 선택지끼리 상태를 나누지 않게 했고, 탐지기 연구는 사람이 읽을 수 있는 feature만 남겨 분류기를 새로 짰다.</p><ul class="refs"><li><a href="../../paper/2612.17970/index.html">Removing Position Bias in Decision Models</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2610.30006/index.html">Building Auditable AI Text Detectors with Sparse Autoencoders</a> <span class="muted">EMNLP 2026</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag hi">가능성 높음</span><h3>질문 순서에도 흔들리지 않는 결정 모델</h3><p>Rev의 상태 분리를 선택지에서 질문 묶음으로 넓혀, 여러 채점 기준을 한 번에 물어도 기준의 순서가 점수를 바꾸지 않게 하는 연구가 나올 가능성이 크다. 어텐션 가림만으로 학습한 모델과의 비교도 함께 나올 법하다.</p><p class="why">근거: Rev 논문의 결론이 다음 실험으로 질문 순서 섞기와 가림만 쓴 학습을 직접 적었다.</p><ul class="refs"><li><a href="../../paper/2612.17970/index.html">Removing Position Bias in Decision Models</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>LLM과 다르게 틀리는 채점 모델</h3><p>LLM 채점자가 자주 놓치는 기준과 등급별 예시를 모아 결정 모델을 학습시켜, 둘을 이어 썼을 때 실제로 점수가 오르게 하는 연구를 할 가능성이 있다.</p><p class="why">근거: 채점 비교 논문이 다음 결정 모델은 LLM 채점자가 틀리는 것을 맞히도록 설계해야 한다고 결론지었다.</p><ul class="refs"><li><a href="../../paper/2609.29769/index.html">Decision Models vs. LLMs as Rubric Judges: Cheaper, Faster, and Wrong in the Same Places</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>과학 주장 검증에 채점 모델 쓰기</h3><p>논문 속 주장이 근거와 맞는지 가리는 일에 결정 모델을 넣고, 확신이 낮은 주장만 추론 모델이나 사람에게 넘기는 방식을 시험할 법하다.</p><p class="why">근거: PI의 이력서에 2027년까지 이어지는 DARPA SciFy 과제와 2026년 주장 검증 논문 여러 편이 있고, Rev 논문도 이 과제의 지원을 받았다.</p><ul class="refs"><li><a href="../../paper/2612.17970/index.html">Removing Position Bias in Decision Models</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2402.13904/index.html">Calibrating Large Language Models with Sample Consistency</a> <span class="muted">AAAI 2025</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2612.17970/index.html" class="card pp f"><div><h3>Removing Position Bias in Decision Models</h3><div class="muted">arXiv · D et al. · 2026-12</div><p>선택지마다 따로 계산하게 만들어, 선택지 순서를 바꿔도 답이 거의 바뀌지 않는 결정 모델을 만들었다.</p></div><img src="../../paper/2612.17970/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2609.29769/index.html" class="card pp f"><div><h3>Decision Models vs. LLMs as Rubric Judges: Cheaper, Faster, and Wrong in the Same Places</h3><div class="muted">arXiv · D et al. · 2026-09</div><p>싼 결정 모델이 채점에서 언어 모델을 대신할 수 있는지 견줬다.</p></div><img src="../../paper/2609.29769/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2402.13904/index.html" class="card pp f"><div><h3>Calibrating Large Language Models with Sample Consistency</h3><div class="muted">AAAI 2025 · Q et al. · 2024-02</div><p>같은 질문을 여러 번 물어 답이 얼마나 모이는지로 모델의 확신을 잰다.</p></div><img src="../../paper/2402.13904/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://www.cis.upenn.edu/~ccb/">cis.upenn.edu</a> · <a href="https://www.cis.upenn.edu/~ccb/resume.html">cis.upenn.edu</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>

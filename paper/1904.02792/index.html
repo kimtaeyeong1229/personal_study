@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unifying Human and Statistical Evaluation for Natural Language Generation | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="사람 평가와 통계 평가를 합쳐 생성문의 품질과 다양성을 한 번에 재는 HUSE를 만들었다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/post-training/index.html">Post-training</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Unifying Human and Statistical Evaluation for Natural Language Generation</h1>
+    <p class="one">사람 평가와 통계 평가를 합쳐 생성문의 품질과 다양성을 한 번에 재는 HUSE를 만들었다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Tatsunori Hashimoto,</span> <span class="author">Hugh Zhang,</span> <span class="author">Percy Liang</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>NAACL 2019</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>April 2019</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:1904.02792;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>사람 평가는 글의 품질은 보지만, 학습 데이터를 그대로 베끼는 모델을 잡아내지 못한다. 반대로 perplexity 같은 통계 평가는 다양성은 보지만, 가끔 나오는 질 낮은 문장을 충분히 벌하지 못한다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>어떤 문장이 사람이 쓴 것인지 기계가 쓴 것인지 맞힐 때 가장 잘해도 얼마나 틀리는지를 기준으로 삼는다. 구별하기 어려울수록 좋은 생성기다. 이 오류율은 사람 평가와 통계 평가를 합치면 효율적으로 추정할 수 있고, 저자들은 이를 HUSE라 부른다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig1.webp" width="676" height="561" loading="lazy" alt="Figure 1"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 1, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>요약과 잡담 대화에서 HUSE는 사람 평가만으로는 놓치는 다양성 문제를 찾아냈다. 품질을 높이려고 쓰는 annealing은 다양성을 줄여 오히려 HUSE를 떨어뜨렸다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2307.15936/index.html">A Theory for Emergence of Complex Skills in Language Models</a><br>규모를 키우면 복합 능력이 나타나는 현상을 scaling law와 통계 틀로 설명했다</li>
+<li><a href="../1606.03476/index.html">Generative Adversarial Imitation Learning</a><br>GAN처럼 전문가와 겨루게 해 시범에서 정책을 바로 배우는 GAIL을 만들었다</li>
+<li><a href="../2203.06904/index.html">Delta Tuning: A Comprehensive Study of Parameter Efficient Methods for Pre-trained Language Models</a><br>파라미터 일부만 고치는 미세 조정법들을 delta tuning으로 묶어 정리하고 비교했다</li>
+<li><a href="../2305.14233/index.html">Enhancing Chat Language Models by Scaling High-quality Instructional Conversations</a><br>여러 번 주고받는 대화 150만 개로 LLaMA를 학습해 Vicuna보다 나은 모델을 얻었다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

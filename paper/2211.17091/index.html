@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refining Generative Process with Discriminator Guidance in Score-based Diffusion Models | 모노즈쿠리(ものづくり)</title>
+<meta name="description" content="학습이 끝난 diffusion 모델의 샘플링을 판별자로 보정해 FID를 낮췄다">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+<link rel="stylesheet" href="../../assets/thread.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=1">
+<link rel="stylesheet" href="../../assets/nav.css?v=3">
+</head>
+<body class="paper-note">
+
+<nav class="nav page" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a><a class="in" href="../../llm/post-training/index.html">Post-training</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html" aria-current="true">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+
+<d-title>
+    <h1>Refining Generative Process with Discriminator Guidance in Score-based Diffusion Models</h1>
+    <p class="one">학습이 끝난 diffusion 모델의 샘플링을 판별자로 보정해 FID를 낮췄다</p>
+</d-title>
+
+<div class="d-byline-container base-grid">
+    <div class="d-byline">
+        <div class="authors" style="grid-area: authors;">
+            <h3>Authors</h3>
+            <div><span class="author">Dongjun Kim,</span> <span class="author">Yeongmin Kim,</span> <span class="author">Se Jung Kwon,</span> <span class="author">Wanmo Kang,</span> <span class="author">Il-Chul Moon</span> </div>
+        </div>
+        <div class="affiliations" style="grid-area: affiliations;">
+            <h3>Venue</h3>
+            <div>ICML 2023</div>
+        </div>
+        <div class="published" style="grid-area: published;">
+            <h3>Published</h3>
+            <div>November 2022</div>
+        </div>
+        <div class="timeline" style="grid-area: timeline;">
+            <h3>Field</h3>
+            <div>Post-training</div>
+        </div>
+        <div class="info" style="grid-area: info; margin-top: -15px;">
+            <div>
+                <span style="margin-right: 10px;">arXiv:2211.17091;</span>
+                <span>논문 초록을 바탕으로 짧게 정리</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<d-article>
+
+<d-contents>
+    <nav class="l-text toc figcaption">
+        <h3>Contents</h3>
+        <div><a href="#problem">무엇이 문제였나</a></div>
+        <div><a href="#method">어떻게 풀었나</a></div>
+        <div><a href="#result">결과</a></div>
+        <div><a href="#near">함께 볼 논문</a></div>
+    </nav>
+</d-contents>
+
+<h2 id="problem"><a href="#problem">무엇이 문제였나</a></h2>
+<p>미리 학습한 diffusion 모델도 score 추정에 오차가 남아 있어 생성 품질을 더 높일 여지가 있었다. 여기서 score는 노이즈를 어느 쪽으로 걷어낼지 알려 주는 값이다.</p>
+
+<h2 id="method"><a href="#method">어떻게 풀었나</a></h2>
+<p>노이즈를 걷어내는 중간 결과가 진짜 같은지 판별자가 직접 알려 주게 한다. GAN처럼 둘을 함께 학습하지 않고 score 모델을 다 학습한 뒤 판별자만 따로 학습하므로 안정적이고 빨리 수렴한다. 생성할 때는 판별자를 속이는 방향의 보정항을 원래 score에 더한다.</p>
+
+<figure class="paper-capture">
+    <div class="capture"><img src="fig2.webp" width="901" height="675" loading="lazy" alt="Figure 2"></div>
+    <figcaption><b>Figure 1:</b> </figcaption>
+    <div class="src">Figure 2, 원 논문 PDF에서 캡처</div>
+</figure>
+
+<h2 id="result"><a href="#result">결과</a></h2>
+<p>ImageNet 256x256에서 FID 1.83, recall 0.64를 얻었다. 검증 데이터 자체의 FID 1.68, recall 0.66에 가까운 값이다.</p>
+
+<h2 id="near"><a href="#near">함께 볼 논문</a></h2>
+<ul>
+<li><a href="../2403.01189/index.html">Training Unbiased Diffusion Models From Biased Dataset</a><br>편향된 데이터로도 편향 없는 분포를 배우는 diffusion 학습법</li>
+<li><a href="../2106.05091/index.html">PEBBLE: Feedback-Efficient Interactive Reinforcement Learning via Relabeling Experience and Unsupervised Pre-training</a><br>지난 경험에 보상을 다시 매겨 적은 사람 피드백으로 강화학습을 했다</li>
+</ul>
+
+</d-article>
+
+<script src="../../assets/thread.js?v=3"></script>
+</body>
+</html>

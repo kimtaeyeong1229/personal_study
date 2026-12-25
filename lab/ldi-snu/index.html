@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Language and Data Intelligence Lab | 모노즈쿠리(ものづくり)</title>
+    <meta name="description" content="검색과 언어 모델 추론에서 답이 애매한 부분에만 계산을 더 쓰는 방법을 찾는 연구실이다.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇰🇷</text></svg>">
+    <link rel="stylesheet" href="../../assets/nav.css?v=3">
+    <link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><b><a href="../../index.html">모노즈쿠리(ものづくり)</a></b><a href="../../transformer-circuits/index.html">transformer circuits</a><a href="../../llm/pre-training/index.html">llm</a><a href="../../ml/query/index.html">ml</a><a href="../../robotics/vla/index.html">robotics</a><a href="../../labs/index.html" aria-current="true">연구실</a><a href="../../map/index.html">논문 지도</a></nav>
+<main class="wrap">
+    <p class="eyebrow">국내 · 서울대학교</p>
+    <h1>Language and Data Intelligence Lab</h1>
+    <p class="lede">검색과 언어 모델 추론에서 답이 애매한 부분에만 계산을 더 쓰는 방법을 찾는 연구실이다.</p>
+    <div class="pills"><span class="pill">책임자 <small>Seung-won Hwang</small></span><a class="pill" href="../../ml/query/index.html#labs">Query</a><a class="pill" href="https://seungwonh.github.io/">연구실 홈페이지</a></div>
+
+    <section id="topics">
+        <h2>무엇을 연구하나</h2>
+        <div class="grid three">
+            <div class="card text"><h3>불확실한 문서만 다시 보기</h3><p>AcuRank는 문서마다 관련도의 추정값과 불확실성을 함께 두고, 순위가 애매한 문서만 LLM으로 다시 순위를 매긴다.</p><ul class="refs"><li><a href="../../paper/2505.18512/index.html">AcuRank: Uncertainty-Aware Adaptive Computation for Listwise Reranking</a> <span class="muted">NeurIPS 2025</span></li></ul></div>
+            <div class="card text"><h3>지나친 생각 줄이기</h3><p>SMR은 검색용 추론을 질의 고치기, 순위 다시 매기기, 멈추기의 세 행동으로 바꾼다. Gold-Switch는 추론 모델에서 과잉 사고에 해당하는 가중치만 껐다 켠다.</p><ul class="refs"><li><a href="../../paper/2505.23059/index.html">From Token to Action: State Machine Reasoning to Mitigate Overthinking in Information Retrieval</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2510.06750/index.html">Gold-Switch: Training-Free Superposition of Slow- and Fast- Thinking LLMs</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><h3>전문가 고르기와 줄이기</h3><p>GR2는 문서 번호를 직접 만들어 내는 생성 검색에서 질문을 알맞은 전문가로 보낸다. STUN은 MoE(여러 전문가 중 일부만 켜는 구조)를 두 단계로 잘라 작게 만든다.</p><ul class="refs"><li><a href="../../paper/acl-2026.emnlp-main.1928/index.html">GR2: Mitigating Granularity Collapse via Adaptive Query Routing in Generative Retrieval</a> <span class="muted">EMNLP 2026</span></li><li><a href="../../paper/2409.06211/index.html">STUN: Structured-Then-Unstructured Pruning for Scalable MoE Pruning</a> <span class="muted">ACL 2025</span></li></ul></div>
+        </div>
+    </section>
+    <section id="roots">
+        <h2>뿌리 연구</h2>
+        <p class="lede">지금 연구가 자라난 앞선 작업이다. 오래된 것부터 놓았다.</p>
+        <ol class="steps">
+            <li><div class="y">2023</div><div><h3><a href="../../paper/2306.04176/index.html">When to Read Documents or QA History: On Unified and Selective Open-domain QA</a></h3><div class="muted">Kyungjae Lee, Sang-eun Han, Seung-won Hwang, Moontae Lee · Findings of ACL 2023</div><p>질문마다 문서를 읽을지, 예전 질문과 답의 모음을 볼지를 모델의 보정된 확신으로 골랐다. 확신에 따라 처리를 바꾸는 점이 AcuRank와 Gold-Switch로 이어진다. Hwang은 2000년대 초 데이터베이스 연구에서도 비싼 조건을 꼭 필요한 대상에만 확인하는 방법을 다뤘다.</p></div></li>
+            <li><div class="y">2024</div><div><h3><a href="../../paper/2402.15838/index.html">ListT5: Listwise Reranking with Fusion-in-Decoder Improves Zero-shot Retrieval</a></h3><div class="muted">Soyoung Yoon, Eunbi Choi, Jiyeon Kim, Hyeongu Yun, Yireun Kim, Seung-won Hwang · ACL 2024</div><p>여러 문서를 따로 읽은 뒤 한꺼번에 비교해 순위를 매기는 모델을 만들어, 목록 가운데의 문서를 놓치는 문제를 줄였다. 같은 제1저자가 다음 해에 어떤 문서를 몇 번 비교할지 정하는 AcuRank를 냈다.</p></div></li>
+        </ol>
+    </section>
+    <section id="idea">
+        <h2>아이디어를 얻는 방식 <span class="tag">추정</span></h2>
+        <p class="say">고정된 계산 절차를 상태와 불확실성을 가진 절차로 바꾸고, 더 볼 필요가 없으면 멈추게 하는 것으로 보인다.</p>
+        <div class="grid three">
+            <div class="card text"><p>답이 정해진 부분은 건너뛰고 애매한 부분만 다시 계산한다. AcuRank는 게임 실력 평가에 쓰던 TrueSkill을 가져와 문서 순위의 불확실성을 추적했다.</p><ul class="refs"><li><a href="../../paper/2505.18512/index.html">AcuRank: Uncertainty-Aware Adaptive Computation for Listwise Reranking</a> <span class="muted">NeurIPS 2025</span></li></ul></div>
+            <div class="card text"><p>자유로운 긴 생각을 몇 개의 정해진 행동이나 스위치로 바꾼다. SMR은 같은 상태를 다시 찾는 추론을 줄이고, Gold-Switch는 두 모델을 띄우는 대신 하나를 켜고 끈다.</p><ul class="refs"><li><a href="../../paper/2505.23059/index.html">From Token to Action: State Machine Reasoning to Mitigate Overthinking in Information Retrieval</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2510.06750/index.html">Gold-Switch: Training-Free Superposition of Slow- and Fast- Thinking LLMs</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text"><p>추가 학습에 앞서 이미 있는 가중치의 구조를 이용한다. Gold-Switch는 두 모델의 차이에서 낮은 차원의 성분만 뽑고, STUN은 비슷한 전문가를 먼저 통째로 덜어 낸 뒤 나머지를 자른다.</p><ul class="refs"><li><a href="../../paper/2510.06750/index.html">Gold-Switch: Training-Free Superposition of Slow- and Fast- Thinking LLMs</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2409.06211/index.html">STUN: Structured-Then-Unstructured Pruning for Scalable MoE Pruning</a> <span class="muted">ACL 2025</span></li></ul></div>
+        </div>
+    </section>
+    <section id="next">
+        <h2>2027년에 할 것 같은 연구 <span class="tag">예상</span></h2>
+        <div class="grid three">
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>추론에 도움이 되는 문서의 불확실성</h3><p>AcuRank의 불확실성을 주제가 맞는지에서 여러 단계 추론에 실제로 보탬이 되는지로 바꿔, 중요한 근거에만 계산을 더 쓰는 연구를 할 가능성이 크다.</p><p class="why">근거: AcuRank 논문이 추론을 고려한 검색을 유망한 방향으로 적었고, 홈페이지의 2026년 목록에도 근거에 기반한 여러 단계 추론을 검증하는 논문(SAFE)이 있다.</p><ul class="refs"><li><a href="../../paper/2505.18512/index.html">AcuRank: Uncertainty-Aware Adaptive Computation for Listwise Reranking</a> <span class="muted">NeurIPS 2025</span></li><li><a href="../../paper/2604.01993/index.html">SAFE: An LLM-as-Verifier Framework for Evidence-Grounded Multi-Hop Reasoning</a> <span class="muted">EMNLP 2026</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 중간</span><h3>행동이 더 많은 검색 상태 기계</h3><p>SMR의 세 행동에 문서 거르기, 분야별 검색기 고르기 같은 행동을 더하고 사용자의 클릭을 상태에 넣는 연구가 나올 법하다.</p><p class="why">근거: SMR 논문이 상태가 질의와 상위 문서뿐이라는 점을 한계로 들고, 이런 행동과 신호의 추가를 제안했다.</p><ul class="refs"><li><a href="../../paper/2505.23059/index.html">From Token to Action: State Machine Reasoning to Mitigate Overthinking in Information Retrieval</a> <span class="muted">arXiv</span></li></ul></div>
+            <div class="card text next"><span class="tag">가능성 낮음</span><h3>분류기 없이 켜고 끄는 Gold-Switch</h3><p>난도 분류기 대신 모델의 불확실성으로, 질문 전체가 아니라 풀이 단계마다 과잉 사고 성분을 켜고 끄는 연구를 시도할 수 있다.</p><p class="why">근거: Gold-Switch는 기존 난도 분류기에 기대며 정답 표시가 붙은 데이터가 적다는 한계를 그대로 안고 있다고 적었다.</p><ul class="refs"><li><a href="../../paper/2510.06750/index.html">Gold-Switch: Training-Free Superposition of Slow- and Fast- Thinking LLMs</a> <span class="muted">arXiv</span></li><li><a href="../../paper/2505.18512/index.html">AcuRank: Uncertainty-Aware Adaptive Computation for Listwise Reranking</a> <span class="muted">NeurIPS 2025</span></li></ul></div>
+        </div>
+    </section>
+    <section id="papers">
+        <h2>대표 논문</h2>
+        <div class="grid wide">
+            <a href="../../paper/2510.06750/index.html" class="card pp f"><div><h3>Gold-Switch: Training-Free Superposition of Slow- and Fast- Thinking LLMs</h3><div class="muted">arXiv · J et al. · 2025-10</div><p>추론 모델에서 과잉 사고에 해당하는 저차원 가중치 차이를 뽑아, 쉬운 입력에서만 꺼서 빠르게 답하게 한다.</p></div><img src="../../paper/2510.06750/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2505.23059/index.html" class="card pp f"><div><h3>From Token to Action: State Machine Reasoning to Mitigate Overthinking in Information Retrieval</h3><div class="muted">arXiv · D et al. · 2025-05</div><p>검색용 추론을 긴 CoT 대신 질의 고치기, 재정렬, 멈춤 세 행동의 상태 전이로 바꿔 토큰을 74.4% 줄였다.</p></div><img src="../../paper/2505.23059/t.webp" alt="" loading="lazy"></a>
+            <a href="../../paper/2505.18512/index.html" class="card pp f"><div><h3>AcuRank: Uncertainty-Aware Adaptive Computation for Listwise Reranking</h3><div class="muted">NeurIPS 2025 · S et al. · 2025-05</div><p>문서 관련도의 불확실성을 TrueSkill로 추적해, 순위가 애매한 문서만 LLM으로 다시 순위를 매긴다.</p></div><img src="../../paper/2505.18512/t.webp" alt="" loading="lazy"></a>
+        </div>
+    </section>
+    <p class="note">주제와 뿌리 연구는 논문과 공개 자료로 확인했다. 아이디어 방식과 2027년 연구는 그 논문들의 흐름을 보고 짐작한 것이며 연구실이 밝힌 내용이 아니다. 2026년 12월 기준. 참고: <a href="https://seungwonh.github.io/">seungwonh.github.io</a> · <a href="https://ldilab.github.io/">ldilab.github.io</a> · <a href="https://experts.illinois.edu/en/publications/minimal-probing-supporting-expensive-predicates-for-top-k-queries/">experts.illinois.edu</a></p>
+</main>
+<footer>
+    <p>공개 논문과 자료로 공부하며 정리하는 개인 노트다. 논문 정리와 연구실 분석은 AI의 도움을 받았다. 필수, 최신, 연구실 논문은 본문을 읽고, 학회별 논문은 초록을 바탕으로 썼다. 그림은 원문 PDF에서 잘라 냈다.</p>
+    <p>학회별 목록은 제목의 핵심어로 분류해 빠지거나 잘못 들어간 논문이 있을 수 있다. 최신 논문에는 아직 검증이 덜 된 결과가 섞여 있다. 학회 이름은 확인한 것만 적고 나머지는 arXiv로 두었다. 논문 제목과 그림의 권리는 각 저자에게 있다.</p>
+    <p><a href="../../labs/index.html">연구실</a> · <a href="../../map/index.html">논문 지도</a> · <a href="https://github.com/kimtaeyeong1229/personal_study">GitHub</a></p>
+</footer>
+</body>
+</html>
